@@ -1298,17 +1298,14 @@ TABS.home = {
       const cnP = ng.filter(r => r.cnNo && r.cnStatus !== 'deducted'), gl = GOOD().filter(g => goodBal(g) > 0);
       const pg = t => allowed(t) ? '#' + t : '';
       out.push(card('t-ng', 'swap', '#' + firstRR(), 'Returns &amp; replacement', 'គ្រប់គ្រងទំនិញខូច និងទំនិញប្តូរ',
-        st(num(wh.length), `${wh.length === 1 ? 'line' : 'lines'}, ${num(sum(wh, r => r.qty))} pcs`, pg('ng'), wh.length ? '' : 'mute', 'At warehouse') +
-        st(num(sp.length), `${sp.length === 1 ? 'line' : 'lines'}, ${num(sum(sp, r => r.qty))} pcs`, pg('sup'), sp.length ? '' : 'mute', 'At supplier') +
-        st(money(sum(cnP, r => r.cnAmount)), `${plural(cnP.length, 'credit note')} pending`, pg('sup'), cnP.length ? '' : 'mute', 'Credit notes') +
-        st(num(sum(gl, goodBal)), 'pcs to send to stores', pg('good'), gl.length ? '' : 'mute', 'Good stock'),
+        st(num(wh.length), 'At warehouse', pg('ng'), wh.length ? '' : 'mute') + st(num(sp.length), 'At supplier', pg('sup'), sp.length ? '' : 'mute') +
+        st(money(sum(cnP, r => r.cnAmount)), 'CN pending', pg('sup'), cnP.length ? '' : 'mute') + st(num(sum(gl, goodBal)), 'Good pcs to send', pg('good'), gl.length ? '' : 'mute'),
         [['dash', 'grid', 'Overview'], ['ng', 'alert', 'Not Good'], ['sup', 'truck', 'Supplier'], ['good', 'box', 'Good']].filter(x => allowed(x[0])).map(x => lk('#' + x[0], x[1], x[2])).join('')));
     }
     if (ts.includes('cycle')) {
       const all = [...BR(), 'Warehouse'], mine = ME && (ME.role === 'gm' || allStores(ME)) ? all : all.filter(b => (ME?.outlets || []).includes(b));
       const stats = mine.slice(0, 4).map(b => { const d = CYC?.get(b), m = d?.countMeta;
-        return m ? st(num(m.n), m.n === 1 ? 'product in the count list' : 'products in the count list', '', '', esc(b))
-          : st(CYC ? '–' : '…', CYC || !FS ? 'No count list yet' : 'Loading', '', 'mute', esc(b)); }).join('');
+        return m ? st(num(m.n), `${esc(b)} · products`) : st(CYC ? '–' : '…', `${esc(b)} · ${CYC || !FS ? 'no count list' : 'loading'}`, '', 'mute'); }).join('');
       out.push(card('t-bl', 'scan', 'cyclecount.html', 'Cycle Count', 'ឆែកស្តុក', stats || st('–', 'No branch for this user', '', 'mute'),
         [['scan', 'scan', 'Scan'], ['report', 'chart', 'Report'], ['setup', 'gear', 'Setup']].filter(x => can('cc.' + x[0])).map(x => lk('cyclecount.html#' + x[0], x[1], x[2])).join('')));
     }
