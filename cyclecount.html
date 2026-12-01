@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#2563eb">
+<title>Baby Town Cycle Count</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE   professional retail operations tool: quiet and precise, loud only when a scan is wrong
+   IDEA    a store-operations console; the counting place travels as a colour tag (blue shelf, orange backroom)
+   PICTURE the scan card with its location ring and live progress; the product entry card with its stock split bar
+   COLOUR  light only: canvas #f4f6f9, white cards, ink #101828; display #2563eb, backroom #c2410c, success #047857, danger #dc2626
+   TYPE    Inter for Latin, Kantumruy Pro for Khmer; 13/15/20/28
+   LAYOUT  computer: left sidebar + two-column workspace; PDA: slim top bar, one column, bottom tab bar */
+:root{color-scheme:light;--bg:#f4f6f9;--card:#fff;--ink:#101828;--ink2:#344054;--mut:#667085;--line:#e4e7ec;--line2:#f2f4f7;--brand:#2563eb;--brand2:#eff4ff;--d:#2563eb;--d2:#eff4ff;--d3:#c7d7fe;--b:#c2410c;--b2:#fff4ed;--b3:#fdd5b4;--ok:#047857;--ok2:#ecfdf3;--bad:#dc2626;--bad2:#fef3f2;--wn:#b54708;--wn2:#fffaeb;--wn3:#fedf89;--loc:var(--d);--loc2:var(--d2);--loc3:var(--d3);--sh:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.07);--r:14px}
+body.mode-rec{--loc:var(--wn);--loc2:var(--wn2);--loc3:var(--wn3)}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,"Kantumruy Pro","Noto Sans Khmer",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body.modal{overflow:hidden}
+.km{font-family:"Kantumruy Pro","Noto Sans Khmer",Inter,sans-serif}
+.mut{color:var(--mut);font-weight:400}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* shell */
+.app{display:flex;min-height:100vh}
+.side{width:248px;flex:none;background:var(--card);border-right:1px solid var(--line);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:22px 14px 16px}
+.logo{display:flex;gap:12px;align-items:center;padding:0 8px 22px}
+.mark{width:40px;height:40px;border-radius:11px;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none}
+.logo b{display:block;font-size:16px;line-height:1.25}
+.logo span{font-size:13px;color:var(--mut)}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:12px;border:0;background:none;padding:9px 12px;border-radius:10px;color:var(--ink2);font-weight:600;text-align:left;min-height:48px;position:relative;line-height:1.25}
+.nav button small{display:block;font-size:12px;color:var(--mut);font-weight:400}
+.nav button .i{color:var(--mut)}
+.nav button:hover{background:var(--line2)}
+.nav button.on{background:var(--brand2);color:var(--brand)}
+.nav button.on .i{color:var(--brand)}
+.nav button.home{margin-bottom:6px;border-bottom:1px solid var(--line);border-radius:10px 10px 0 0}
+.nav i{margin-left:auto;background:var(--wn);color:#fff;font-style:normal;font-size:12px;font-weight:700;border-radius:9px;padding:0 7px;line-height:20px}
+.nav i:empty{display:none}
+.sess{margin-top:auto;border:1px solid var(--line);border-radius:12px;padding:6px 12px;background:#fcfcfd}
+.sess div{display:flex;justify-content:space-between;gap:8px;padding:7px 0;font-size:13px;border-bottom:1px solid var(--line2)}
+.sess div:last-child{border:0}
+.sess span{color:var(--mut)}
+.sess b{font-weight:600;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.main{flex:1;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:6;background:rgba(244,246,249,.94);border-bottom:1px solid var(--line)}
+@supports (backdrop-filter:blur(8px)){.top{background:rgba(244,246,249,.8);backdrop-filter:blur(10px)}}
+.topin{max-width:1180px;margin:0 auto;padding:16px 32px 14px;display:flex;align-items:center;gap:16px;justify-content:space-between}
+h1{font-size:22px;margin:0;line-height:1.2;letter-spacing:-.02em}
+.top p{margin:2px 0 0;font-size:13px;color:var(--mut)}
+#pMeta{display:none}
+.locchip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--loc3);background:var(--loc2);color:var(--loc);font-weight:600;border-radius:999px;padding:6px 14px 6px 10px;font-size:14px;min-height:38px;white-space:nowrap;flex:none}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--loc);flex:none;display:inline-block}
+.dot.D{background:var(--d)}
+.dot.B{background:var(--b)}
+main{max-width:1180px;width:100%;margin:0 auto;padding:22px 32px 48px}
+/* building blocks */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.card-h h2{margin:0;font-size:16px;line-height:1.3}
+.card-b{padding:18px}
+.mt{margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 16px;border-radius:10px;border:1px solid #d0d5dd;background:#fff;color:var(--ink2);font-weight:600;font-size:14px;box-shadow:0 1px 2px rgba(16,24,40,.05);text-decoration:none;white-space:nowrap;cursor:pointer}
+.btn:hover{background:#f9fafb}
+.btn .i{width:18px;height:18px}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.pri:hover{background:#1d2939}
+.btn.loc{background:var(--loc);border-color:var(--loc);color:#fff}
+.btn.dang{color:var(--bad);border-color:#fecdca}
+.btn.dang:hover{background:var(--bad2)}
+.btn.sm{min-height:34px;padding:4px 12px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:default}
+.note{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--brand2);border:1px solid var(--d3);border-radius:12px;padding:10px 12px 10px 14px;font-size:14px;margin-bottom:18px;color:#1e3a8a}
+.note .i{color:var(--brand)}
+.note>span{display:flex;gap:10px;align-items:center}
+.note.bad{background:var(--bad2);border-color:#fecdca;color:#912018}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:500;min-height:34px;color:var(--ink2)}
+.chip em{font-style:normal;font-size:12px;font-weight:600;background:var(--line2);border-radius:999px;padding:0 7px;color:var(--mut)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip[aria-pressed=true] em{background:rgba(255,255,255,.2);color:#fff}
+.chip.x{border-color:#fecdca;color:var(--bad)}
+.pic{width:52px;height:52px;border-radius:10px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none;color:#98a2b3;font-size:11px;text-align:center;line-height:1.2}
+.pic img{max-width:100%;max-height:100%;object-fit:contain}
+.sub{font-size:13px;color:var(--mut)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap;background:var(--line2);color:var(--mut)}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.counted{background:var(--ok2);color:var(--ok)}
+.pill.recount{background:var(--wn2);color:var(--wn)}
+.pill.diff{background:var(--bad2);color:var(--bad)}
+.track{height:6px;border-radius:3px;background:var(--line2);overflow:hidden;margin-top:10px}
+.track div{height:100%;background:var(--ok);width:0;border-radius:3px;transition:width .4s}
+/* scan */
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:900px;margin:0 auto}
+.colA{display:contents}
+#demoScan{order:5}
+.feed{order:4}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px;box-shadow:var(--sh)}
+.mode button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border:0;border-radius:10px;background:var(--line2);color:var(--mut);font-weight:700;font-size:17px}
+.mode button .i{width:20px;height:20px}
+.mode button em{font-style:normal;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;background:#fff;color:var(--mut)}
+.mode button em:empty{display:none}
+.mode #mCount[aria-pressed=true]{background:var(--brand);color:#fff}
+.mode #mRec[aria-pressed=true]{background:var(--wn);color:#fff}
+.mode [aria-pressed=true] em{background:rgba(255,255,255,.25);color:#fff}
+.mode #mRec[aria-pressed=false] em{background:var(--wn);color:#fff}
+.prog{padding:14px 18px}
+.ph{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.ph b{font-size:28px;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ph b small{font-size:15px;color:var(--mut);font-weight:500;letter-spacing:0}
+.ph span{font-size:16px;font-weight:700;color:var(--loc);font-variant-numeric:tabular-nums}
+.prog .track{height:8px;margin-top:10px}
+.prog .track div{background:var(--loc)}
+.tbl .wait{color:var(--wn);font-size:13px}
+.pf{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:10px}
+.pf b{color:var(--ink);font-variant-numeric:tabular-nums}
+.pf .r b{color:var(--wn)}
+.pf .w b{color:var(--bad)}
+.lastc{display:flex;gap:14px;align-items:center;padding:14px}
+.lastc .pic{width:84px;height:84px;border-radius:12px}
+.lastc .sub{display:block}
+.lastc b{display:block;font-size:15px;line-height:1.3;margin:2px 0}
+.lastc .lq{font-weight:700;color:var(--ok);font-variant-numeric:tabular-nums}
+.ptabs{display:flex;border-bottom:1px solid var(--line);padding:0 6px}
+.ptabs button{flex:1;border:0;background:none;padding:12px 6px;font-weight:600;font-size:14px;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px;min-height:50px;white-space:nowrap}
+.ptabs button.on{color:var(--loc);border-bottom-color:var(--loc)}
+.ptabs em{font-style:normal;font-size:12px;background:var(--line2);border-radius:999px;padding:1px 8px;margin-left:6px;color:var(--mut)}
+.ptabs .on em{background:var(--loc2);color:var(--loc)}
+#pl{list-style:none;margin:0;padding:0}
+.pi{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 18px;border-top:1px solid var(--line2)}
+.pi:first-child{border-top:0}
+.pi .pic{width:44px;height:44px;border-radius:8px}
+.pi .nm{font-weight:600;font-size:14px;line-height:1.3}
+.pi .sub{font-size:12px;margin-top:1px}
+.lh{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
+.lh b{font-size:15px}
+.lg{display:flex;gap:6px;flex-wrap:wrap}
+.lg button{font:inherit;font-size:12px;font-weight:600;border:0;border-radius:999px;padding:4px 11px;min-height:28px;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:5px;-webkit-tap-highlight-color:transparent;transition:opacity .12s}
+.lg button.on{box-shadow:inset 0 0 0 2px currentColor}
+.lg.f button:not(.on){opacity:.45}
+.lg button .x{font-size:12px;line-height:1;opacity:.8}
+.lg .l-todo{background:var(--line2);color:var(--ink2)}
+.lg .l-short{background:#fee4e2;color:#b42318}
+.lg .l-over{background:#fef0c7;color:#93370d}
+.lg .l-match{background:#d1fadf;color:#05603a}
+.pi.st-short{background:#fef3f2;box-shadow:inset 4px 0 0 #f04438}
+.pi.st-over{background:#fffaeb;box-shadow:inset 4px 0 0 #f79009}
+.pi.st-match{background:#f6fef9;box-shadow:inset 4px 0 0 #12b76a}
+.pr b{display:block;font-size:15px;font-variant-numeric:tabular-nums}
+.dtg{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;margin-top:3px;white-space:nowrap;color:#fff}
+.dtg.short{background:#d92d20}
+.dtg.over{background:#f79009}
+.dtg.match{background:#12b76a}
+.pi .tm{display:inline-flex;align-items:center;gap:3px;margin-left:8px;font-size:12px;color:var(--ink2);font-weight:600;white-space:nowrap;vertical-align:-1px}
+.pi .tm .i{width:13px;height:13px;stroke-width:2}
+.kpi.ovr b{color:#dc6803}
+.pill.over{background:#fef0c7;color:#93370d}
+.tbl th.grp{text-align:center;color:var(--brand);border-left:1px solid var(--line)}
+.tbl th.grp.rc{color:var(--wn)}
+.tbl .sep{border-left:1px solid var(--line)}
+.tbl thead tr+tr th:first-child{padding-left:12px}
+.tbl .ev{white-space:nowrap}
+.tbl .ev small{display:block;font-size:12px;color:var(--mut);font-weight:400}
+.tbl .bt{font-weight:700}
+.nextc{display:flex;gap:18px;align-items:center;padding:16px 18px;border:1.5px solid var(--loc3)}
+.nextc .pic{width:132px;height:132px;border-radius:14px}
+.nextc .nb{flex:1;min-width:0}
+.nextc .nh{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin-bottom:4px}
+.nextc .nh .nx{margin:0;font-size:12px;padding:1px 8px}
+.nextc b{display:block;font-size:20px;line-height:1.3;letter-spacing:-.01em}
+.nextc .nbc{display:block;font-size:22px;font-weight:700;letter-spacing:.06em;font-variant-numeric:tabular-nums;margin-top:4px;color:var(--ink2)}
+.nextc .nppc{font-size:14px;color:var(--mut)}
+.nextc .btn{flex:none;min-width:120px;min-height:52px;font-size:16px}
+.rtag.sk{background:#7f56d9;color:#fff;font-size:11px;padding:1px 7px}
+.pi.st-skip{background:#f9f5ff;box-shadow:inset 4px 0 0 #7f56d9}
+.lg .l-skip{background:#ebe9fe;color:#5925dc}
+.login{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px}
+.lbox{width:100%;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 48px -12px rgba(16,24,40,.18);padding:28px 24px}
+.lbox .mark{margin-bottom:14px}
+.lbox h2{margin:0 0 2px;font-size:22px}
+.lbox p{margin:0 0 18px;color:var(--mut);font-size:14px}
+.lbox .fld{margin-bottom:12px}
+.lbox .btn{width:100%;min-height:48px;margin-top:6px;font-size:16px}
+.lerr{color:var(--bad);font-size:14px;min-height:20px;margin:8px 0 0}
+.acct{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.acct p{margin:2px 0 0;font-size:13px;color:var(--mut)}
+.pbar{display:none;position:sticky;top:0;z-index:8;background:var(--card);border-bottom:1px solid var(--line);align-items:center;gap:6px;padding:6px 8px 8px}
+.pbtrack{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--line2)}
+.pbtrack div{height:100%;width:0;background:var(--loc);transition:width .3s}
+.pbm{display:grid;grid-template-columns:1fr 1fr;gap:3px;flex:1;background:var(--line2);border-radius:10px;padding:3px}
+.pbm button{border:0;background:none;border-radius:8px;min-height:36px;font-weight:700;font-size:14px;color:var(--mut);display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+.pbm em{font-style:normal;font-size:11px;background:var(--wn);color:#fff;border-radius:999px;padding:0 6px;line-height:17px}
+.pbm em:empty{display:none}
+#pmC[aria-pressed=true]{background:var(--brand);color:#fff}
+#pmR[aria-pressed=true]{background:var(--wn);color:#fff}
+#pmR[aria-pressed=true] em{background:#fff;color:var(--wn)}
+.pbt{flex:1;display:flex;align-items:center;gap:6px;min-width:0}
+.pbt button{border:0;background:var(--line2);border-radius:8px;min-height:36px;padding:0 10px;font-weight:600;font-size:13px;color:var(--ink2);white-space:nowrap}
+.pbt b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbp{font-weight:700;font-size:14px;color:var(--loc);font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 2px}
+.pbmenu{border:1px solid var(--line);background:#fff;border-radius:8px;width:38px;height:38px;display:grid;place-items:center;flex:none;color:var(--ink2)}
+.pmenu{position:fixed;top:52px;right:8px;z-index:9;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 28px -6px rgba(16,24,40,.25);padding:6px;min-width:200px}
+.pmenu button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;border-radius:8px;padding:10px;font-weight:600;font-size:15px;color:var(--ink2);text-align:left}
+.pmenu button.on{background:var(--brand2);color:var(--brand)}
+.pmenu p{margin:4px 10px 6px;font-size:12px;color:var(--mut);border-top:1px solid var(--line2);padding-top:8px}
+body:not([data-tab=scan]) .pbm{display:none}
+body[data-tab=scan] .pbt{display:none}
+.kpi .ks{display:none}
+.kpi i{font-style:normal}
+.nav .out,.pmenu .out{color:var(--bad)}
+.nav .out .i{color:var(--bad)}
+.nav .out:hover{background:var(--bad2)}
+.pmenu .out{border-top:1px solid var(--line2);border-radius:0 0 8px 8px;margin-top:4px}
+.pic img{cursor:zoom-in}
+.zoom{z-index:35;align-items:center;padding:16px;background:rgba(16,24,40,.82);cursor:zoom-out}
+.zbox{background:#fff;border-radius:18px;padding:14px;max-width:min(94vw,560px);width:100%;text-align:center;box-shadow:0 24px 48px -12px rgba(0,0,0,.4);animation:pop .15s ease-out}
+.zbox img{display:block;width:100%;max-height:68vh;object-fit:contain;border-radius:10px;background:#fff}
+.zbox p{margin:10px 4px 2px;font-weight:600;font-size:16px;line-height:1.35}
+.zbox span{display:block;font-size:13px;color:var(--mut);margin-top:4px}
+.bcs{display:flex;flex-wrap:wrap;gap:4px 6px;margin:3px 0 2px}
+.bcc{display:inline-flex;align-items:baseline;gap:5px;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:13px;font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums;background:#fff}
+.bcc small{font-size:10px;font-weight:700;color:var(--mut)}
+.bcc.on{border-color:var(--loc);background:var(--loc2);color:var(--loc)}
+.place{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--line2);border-radius:11px;padding:3px;margin-bottom:10px}
+.place button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;border:0;background:none;border-radius:8px;font-weight:700;font-size:15px;color:var(--mut);white-space:nowrap}
+.place button .i{width:18px;height:18px}
+.place button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:0 1px 2px rgba(16,24,40,.2)}
+.place button em{font-style:normal;font-size:12px;font-weight:800;color:#12b76a;margin-left:-3px}
+.place button[aria-pressed=true] em{color:#6ce9a6}
+.pst{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:13px;color:var(--ink2);min-height:32px}
+.pst span{min-width:0}
+.pst b{color:var(--ink)}
+.pst button{flex:none;border:1px solid #d0d5dd;background:#fff;border-radius:8px;padding:4px 12px;font:inherit;font-weight:700;font-size:13px;color:var(--ink);min-height:32px;cursor:pointer}
+.pst.done{color:#05603a}
+.pst.done b{color:#05603a}
+.pst.done button{color:var(--ink2)}
+.lg .l-wait{background:#d1e9ff;color:#175cd3}
+.pi.st-wait{background:#f5faff;box-shadow:inset 4px 0 0 #2e90fa}
+.dtg.wait{background:#2e90fa}
+.dtg.nf{background:#98a2b3}
+.pill.partial{background:#d1e9ff;color:#175cd3}
+.tbl .nf{color:var(--mut)}
+.rpl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--ink2);margin:-6px 0 14px}
+.rpl b{font-weight:700;color:var(--ink)}
+.rpl span{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 10px;background:var(--line2);font-weight:600}
+.rpl span.f{background:var(--ok2);color:var(--ok)}
+.bar .bs.here{background:var(--d);color:#fff}
+.rtag{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:0 6px;margin-left:6px;background:var(--wn2);color:var(--wn);vertical-align:1px}
+.nx{display:inline-block;background:var(--loc);color:#fff;font-size:11px;font-weight:700;border-radius:5px;padding:0 6px;margin-right:6px;vertical-align:1px}
+.pi .pr{text-align:right;white-space:nowrap}
+.pi .pr small{display:block;font-size:12px;color:var(--mut)}
+.okq{display:inline-flex;align-items:center;gap:4px;color:var(--ok);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.okq .i{width:16px;height:16px;stroke-width:2.6}
+.todo{font-size:12px;color:#98a2b3}
+.plmore{display:block;width:100%;border:0;border-top:1px solid var(--line2);background:none;padding:12px;font-weight:600;color:var(--brand);min-height:46px}
+.pempty{padding:36px 18px;text-align:center;color:var(--mut);font-size:14px}
+.lgh{display:flex;justify-content:flex-end;padding:10px 14px;border-bottom:1px solid var(--line2)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px;box-shadow:var(--sh)}
+.seg button{display:flex;align-items:center;gap:12px;border:0;border-radius:10px;padding:10px 12px;background:none;text-align:left;min-height:64px;color:var(--ink2);line-height:1.25;transition:background .2s,color .2s}
+.seg button:hover{background:var(--line2)}
+.seg .ic{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:var(--line2);color:var(--mut);flex:none}
+.seg b{display:block;font-size:15px}
+.seg .k{font-size:13px;color:var(--mut)}
+#locD[aria-pressed=true]{background:var(--d);color:#fff}
+#locB[aria-pressed=true]{background:var(--b);color:#fff}
+.seg [aria-pressed=true] .ic{background:rgba(255,255,255,.18);color:#fff}
+.seg [aria-pressed=true] .k{color:rgba(255,255,255,.88)}
+.scan-card{padding:18px;border-color:var(--loc3);box-shadow:0 0 0 4px var(--loc2),var(--sh);transition:box-shadow .25s,border-color .25s}
+.scan-card label{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:10px}
+.scan-card label .i{color:var(--loc)}
+.scanrow{display:flex;gap:8px}
+#scan{flex:1;height:58px;border:1.5px solid #d0d5dd;border-radius:12px;padding:0 16px;font-size:21px;font-weight:600;letter-spacing:.03em;background:#fff;font-variant-numeric:tabular-nums}
+#scan::placeholder{font-weight:400;letter-spacing:0;font-size:16px;color:#98a2b3}
+#scan:focus{outline:none;border-color:var(--loc);box-shadow:0 0 0 4px var(--loc2)}
+.scan-card p{margin:10px 0 0;font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:center}
+.live{width:8px;height:8px;border-radius:50%;background:#98a2b3;flex:none}
+.scan-card.ready .live{background:#12b76a;box-shadow:0 0 0 3px #d1fadf;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(18,183,106,.15)}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--sh)}
+.stat span{font-size:13px;color:var(--mut);display:block}
+.stat b{font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.02em;font-weight:700}
+.stat small{font-size:14px;color:var(--mut);font-weight:500}
+.stat.wn b{color:var(--wn)}
+.stat.bad b{color:var(--bad)}
+.rec{border-color:var(--wn3);background:var(--wn2);padding:14px 16px}
+.rec-h{display:flex;align-items:center;gap:8px;color:var(--wn);margin-bottom:6px}
+.rec-h b{color:var(--ink)}
+.rec ul{margin:0;padding-left:28px;font-size:14px}
+.rec li{padding:2px 0}
+details.demo{padding:12px 16px;box-shadow:none;border-style:dashed}
+details.demo summary{cursor:pointer;font-weight:600;font-size:14px}
+details.demo .chips{margin-top:10px}
+#recentOl{list-style:none;margin:0;padding:0}
+#recentOl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:11px 18px;border-top:1px solid var(--line2)}
+#recentOl li:first-child{border-top:0}
+#recentOl .nm{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#recentOl .meta{grid-column:1;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+#recentOl .q{grid-row:1/span 2;grid-column:2;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px;text-align:right}
+#recentOl .k-wrong .q{color:var(--bad)}
+#recentOl .k-recount .q,#recentOl .k-cancel .q{color:var(--wn)}
+.tag{font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.tag.D{background:var(--d2);color:var(--d)}
+.tag.B{background:var(--b2);color:var(--b)}
+#recentOl .none{padding:28px 18px;text-align:center;color:var(--mut);display:block;border:0}
+.empty{text-align:center;padding:48px 20px;max-width:520px;margin:20px auto}
+.empty .eic{width:56px;height:56px;border-radius:14px;background:var(--brand2);color:var(--brand);display:grid;place-items:center;margin:0 auto 14px}
+.empty .eic .i{width:28px;height:28px}
+.empty b{display:block;font-size:20px;margin-bottom:4px}
+.empty p{color:var(--mut);margin:0 0 18px}
+/* products list */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
+.search{position:relative;flex:1 1 260px;max-width:420px}
+.search .i{position:absolute;left:12px;top:50%;margin-top:-10px;color:var(--mut)}
+.search input{width:100%;height:42px;border:1px solid #d0d5dd;border-radius:10px;padding:0 12px 0 40px;background:#fff;font-size:15px}
+.search input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px var(--brand2)}
+.lhead,.lrow{display:grid;grid-template-columns:52px minmax(0,2.4fr) minmax(0,1fr) minmax(0,1fr) 92px 128px 150px;gap:14px;align-items:center;padding:0 18px}
+.lhead{font-size:13px;color:var(--mut);font-weight:600;background:#f9fafb;border-bottom:1px solid var(--line);padding-top:9px;padding-bottom:9px}
+.lhead span:first-child{grid-column:span 2}
+.lrow{padding-top:12px;padding-bottom:12px;border-bottom:1px solid var(--line2)}
+.lrow:last-child{border-bottom:0}
+.lrow .nm{font-weight:600;line-height:1.3}
+.lrow .locs{display:contents}
+.lrow .lv{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lrow .lv.no{color:#98a2b3}
+.lrow .tt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lrow .ac{text-align:right}
+.more{margin:14px auto 0;display:flex}
+/* report */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--sh)}
+.kpi span{font-size:13px;color:var(--mut);display:block}
+.kpi b{display:block;font-size:28px;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:2px}
+.kpi small{font-size:13px;color:var(--mut)}
+.kpi.ok b{color:var(--ok)}
+.kpi.wn b{color:var(--wn)}
+.kpi.bad b{color:var(--bad)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.scroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;background:#f9fafb;border-bottom:1px solid var(--line);padding:9px 12px;white-space:nowrap}
+.tbl td{border-bottom:1px solid var(--line2);padding:11px 12px;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl th:first-child,.tbl td:first-child{padding-left:18px}
+.tbl th:last-child,.tbl td:last-child{padding-right:18px}
+.tbl .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl .pn b{font-weight:600}
+.tbl .neg{color:var(--bad);font-weight:700}
+.tbl .pos{color:#dc6803;font-weight:700}
+.tbl .zero{color:var(--ok);font-weight:700}
+.tbl .emp{text-align:center;color:var(--mut);padding:28px}
+.pc{display:flex;gap:12px;align-items:center}
+.pic.sm{width:40px;height:40px;border-radius:8px}
+/* setup */
+.setgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.span2{grid-column:1/-1}
+.files{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.drop{display:flex;gap:14px;border:1.5px dashed #d0d5dd;border-radius:12px;padding:16px;background:#fcfcfd;transition:border-color .2s,background .2s}
+.drop.over{border-color:var(--brand);background:var(--brand2)}
+.drop.has{border-style:solid;border-color:var(--line);background:#fff}
+.dic{width:44px;height:44px;border-radius:10px;background:var(--ok2);color:var(--ok);display:grid;place-items:center;flex:none}
+.drop .dt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.drop .dt b{font-size:15px}
+.badge{font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px;background:var(--line2);color:var(--mut)}
+.badge.req{background:var(--brand2);color:var(--brand)}
+.fs{margin:8px 0 12px;font-size:13px;color:var(--ink2);min-height:20px}
+.fs.busy{color:var(--brand);font-weight:600}
+.fb{display:flex;gap:8px;flex-wrap:wrap}
+.hint{font-size:13px;color:var(--mut);margin:16px 0 0;line-height:1.6}
+.fields{display:grid;gap:14px}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--ink2)}
+.fld input,.fld select{height:44px;border:1px solid #d0d5dd;border-radius:10px;padding:0 12px;background:#fff;font-size:15px;font-weight:400;color:var(--ink)}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px var(--brand2)}
+.sw{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line2);font-weight:600;cursor:pointer}
+.sw:first-child{padding-top:0}
+.sw:last-child{border:0;padding-bottom:0}
+.sw span{display:block;font-weight:400;font-size:13px;color:var(--mut);margin-top:2px}
+.tg{-webkit-appearance:none;appearance:none;width:44px;height:26px;border-radius:13px;background:#d0d5dd;position:relative;flex:none;margin:0;cursor:pointer;transition:background .2s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.2);transition:left .2s}
+.tg:checked{background:var(--brand)}
+.tg:checked::after{left:21px}
+.danger .card-b{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.danger p{margin:2px 0 0;font-size:13px;color:var(--mut)}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-start;justify-content:center;background:rgba(16,24,40,.5);overflow-y:auto}
+.sbox{background:#fff;width:100%;max-width:560px;min-height:100%;display:flex;flex-direction:column}
+.shead{background:var(--loc);color:#fff;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 16px}
+.hic{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
+.shead>div{flex:1;line-height:1.25}
+.shead b{font-size:18px;display:block}
+.shead span{font-size:13px;opacity:.9}
+.shead em{font-style:normal;background:#fff;color:var(--wn);font-weight:700;font-size:12px;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.shead button{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:10px;min-height:42px;padding:0 12px;font-weight:600;font-size:14px}
+.sbody{padding:16px 18px 22px;display:flex;flex-direction:column;gap:14px}
+.prod{display:flex;gap:14px;align-items:center}
+.prod .pic{width:92px;height:92px;border-radius:12px}
+.prod h3{margin:0;font-size:18px;line-height:1.3;letter-spacing:-.01em}
+.ppc{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;background:var(--line2);border-radius:6px;padding:2px 8px;color:var(--ink2)}
+.act{border:1.5px solid var(--loc3);background:var(--loc2);border-radius:12px;padding:14px}
+.prev{font-size:14px;margin-bottom:12px}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:3px}
+.mode button{min-height:38px;border:0;background:none;border-radius:8px;font-weight:600;font-size:13px;color:var(--ink2)}
+.mode button[aria-pressed=true]{background:var(--loc);color:#fff}
+.bar{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:#f9fafb}
+.bar.on{border-color:var(--d3);background:var(--d2)}
+.bh{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:14px;flex-wrap:wrap}
+.bh b{font-weight:600}
+.bs{font-size:12px;font-weight:600;border-radius:999px;padding:1px 9px;background:var(--line2);color:var(--mut)}
+.bar.on .bs{background:var(--d);color:#fff}
+.bar.saved .bs{background:var(--ok2);color:var(--ok)}
+.bh .bt{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+.qty{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qty.one{grid-template-columns:1fr}
+.qty label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--ink2)}
+.qty input{height:58px;border:1.5px solid #d0d5dd;border-radius:12px;background:#fff;font-size:28px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;width:100%}
+.qty input:focus{border-color:var(--loc);outline:none;box-shadow:0 0 0 4px rgba(255,255,255,.9),0 0 0 6px var(--loc3)}
+.eq{margin:10px 0 0;font-size:13px;color:var(--mut)}
+.oth{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:10px 12px 10px 14px;font-size:14px}
+.oth .lab{display:flex;align-items:center;gap:8px}
+.tot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:end;padding-top:4px}
+.tot .tl span{font-weight:600}
+.tot small{display:block;font-size:13px;color:var(--mut)}
+.tot b{font-size:30px;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em}
+.split{grid-column:1/-1;display:flex;height:8px;border-radius:4px;background:var(--line2);overflow:hidden;margin-top:6px}
+.split i{display:block;height:100%;width:0;transition:width .25s}
+.big{width:100%;min-height:56px;font-size:17px;border-radius:12px}
+.lnk{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--wn);font-weight:600;padding:6px 0;align-self:center;min-height:44px;font-size:14px}
+.alert{--ac:var(--bad);--ac2:var(--bad2);background:var(--ac);align-items:center;padding:16px;z-index:22}
+.alert.typed,.alert.nolist,.alert.notrec,.alert.inrec{--ac:var(--wn);--ac2:var(--wn2)}
+.abox button.alt{background:#fff;color:var(--ac);border:1.5px solid var(--ac);margin-top:8px}
+.abox{background:#fff;width:100%;max-width:460px;text-align:center;border-radius:20px;padding:26px 22px 22px;box-shadow:0 24px 48px -12px rgba(16,24,40,.35)}
+.aic{width:64px;height:64px;border-radius:50%;background:var(--ac2);color:var(--ac);display:grid;place-items:center;margin:0 auto 12px}
+.aic .i{width:32px;height:32px}
+.ak{margin:0;color:var(--ac);font-weight:700;font-size:14px}
+.abox h2{font-size:24px;line-height:1.2;margin:6px 0 4px;letter-spacing:-.02em}
+.akm{margin:0 0 16px;color:var(--mut);font-size:15px}
+.aprod{background:#f9fafb;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center;text-align:left}
+.aprod .pic{width:72px;height:72px}
+.aprod b{display:block;font-size:15px;line-height:1.35}
+.aprod span{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.abox .h{margin:14px 0 18px;font-size:14px;color:var(--ink2)}
+.abox button{width:100%;min-height:52px;border-radius:12px;border:0;background:var(--ac);color:#fff;font-weight:700;font-size:17px}
+.dlg{align-items:center;padding:16px;z-index:25}
+.dbox{background:#fff;border-radius:16px;padding:22px;width:100%;max-width:420px;box-shadow:0 24px 48px -12px rgba(16,24,40,.3)}
+.dbox h3{margin:0 0 6px;font-size:18px;line-height:1.3}
+.dbox p{margin:0 0 18px;font-size:14px;color:var(--mut)}
+.dbtn{display:flex;flex-direction:column;gap:8px}
+.dbtn button{min-height:46px;border-radius:10px;border:1px solid #d0d5dd;background:#fff;font-weight:600;color:var(--ink2)}
+.dbtn button.p{background:var(--ink);border-color:var(--ink);color:#fff}
+.dbtn button.x{background:var(--bad);border-color:var(--bad);color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;font-weight:500;max-width:min(92vw,520px);z-index:30;transition:opacity .2s,transform .2s;pointer-events:none;text-align:center;box-shadow:0 12px 24px -6px rgba(16,24,40,.3)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.bad{background:var(--bad)}
+@keyframes pop{0%{transform:translateY(8px) scale(.98);opacity:.6}100%{transform:none;opacity:1}}
+.abox,.sbox,.dbox{animation:pop .18s ease-out}
+/* computer: centred modal */
+@media(min-width:600px){.sheet{padding:48px 16px}.sbox{min-height:0;border-radius:18px;overflow:hidden;box-shadow:0 24px 48px -12px rgba(16,24,40,.3)}}
+/* tablet + PDA */
+@media(max-width:1100px){.topin,main{padding-left:24px;padding-right:24px}}
+@media(max-width:959px){
+.app{display:block}
+.side{position:fixed;top:auto;bottom:0;left:0;right:0;width:auto;height:auto;padding:0 4px env(safe-area-inset-bottom,0px);border-right:0;border-top:1px solid var(--line);z-index:15;box-shadow:0 -2px 8px rgba(16,24,40,.04)}
+.side .logo,.side .sess{display:none}
+.nav{flex-direction:row}
+.nav button{flex:1;flex-direction:column;gap:3px;padding:8px 2px 7px;font-size:12px;border-radius:0;justify-content:center;text-align:center;min-height:62px}
+.nav button small{display:none}
+.nav button.on{background:none}
+.nav button:hover{background:none}
+.nav i{position:absolute;top:5px;left:calc(50% + 6px);margin:0}
+.topin{padding:12px 16px 10px}
+h1{font-size:19px}
+#pSub{display:none}
+#pMeta{display:block}
+main{padding:16px 16px 100px}
+.sgrid,.setgrid,.files{grid-template-columns:minmax(0,1fr);gap:14px}
+.toast{bottom:84px}
+.lhead{display:none}
+.lrow{grid-template-columns:52px minmax(0,1fr) auto;grid-template-areas:"pic prod prod" "pic locs tt" "pic st ac";gap:6px 12px;padding:12px 16px}
+.lrow .pic{grid-area:pic;align-self:start}
+.lrow .pr{grid-area:prod}
+.lrow .st{grid-area:st;align-self:center}
+.lrow .tt{grid-area:tt;text-align:right}
+.lrow .ac{grid-area:ac;align-self:center}
+.lrow .locs{grid-area:locs;display:flex;flex-wrap:wrap;gap:2px 12px;align-self:start}
+.lrow .lv{font-size:13px}
+.lrow .lv::before{content:attr(data-l) " ";color:var(--mut)}
+.toolbar{padding:12px 14px}
+.search{max-width:none}
+}
+@media(max-width:600px){
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.stat{border:0;border-radius:0;box-shadow:none;border-left:1px solid var(--line2);padding:10px 10px 12px}
+.stat:first-child{border-left:0}
+.stat span{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat b{font-size:20px}
+.stat small{font-size:12px}
+.stat .track{margin-top:6px}
+.stat .dk{display:none}
+.kpis{gap:6px}
+.kpi{padding:8px 8px 10px}
+.kpi span{font-size:12px;line-height:1.3}
+.kpi b{font-size:20px}
+.kpi small{font-size:11px}
+.locchip{padding:5px 12px 5px 9px;font-size:13px;min-height:34px}
+.seg button{min-height:58px;padding:8px;gap:10px}
+.seg .ic{width:36px;height:36px}
+.tbl.stack thead{display:none}
+.tbl.stack tr{display:grid;padding:10px 16px;border-bottom:1px solid var(--line2)}
+.tbl.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0!important;text-align:right}
+.tbl.stack td::before{content:attr(data-l);color:var(--mut);font-size:13px;text-align:left}
+.tbl.stack td.pn{display:block;text-align:left;padding-bottom:4px!important}
+.tbl.stack td.pn::before{content:none}
+.tbl.stack td:empty{display:none}
+.tbl.stack td.emp{display:block;text-align:center}
+.tbl.stack td.emp::before{content:none}
+.card-h,.card-b{padding-left:16px;padding-right:16px}
+.drop{padding:14px}
+}
+@media(max-width:600px){
+.top,.side{display:none!important}
+.pbar{display:flex}
+main{padding:8px 8px 16px}
+.toast{bottom:16px}
+#v-scan .mode,#v-scan .prog{display:none}
+.sgrid{gap:8px}
+.scan-card{padding:6px;box-shadow:none;border-radius:12px}
+.scan-card label,.scan-card p{display:none}
+#scan{height:46px;font-size:18px;border-radius:9px;padding:0 12px}
+.place{margin-bottom:6px}
+.place button{min-height:36px;font-size:13px;gap:4px;padding:0 2px}
+.place button .i{display:none}
+.pst{margin-top:6px;font-size:12px}
+.pst button{min-height:30px;padding:3px 10px}
+.rpl{margin:0 0 8px;font-size:12px}
+#scan::placeholder{font-size:15px}
+.nextc{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:2px 10px;padding:8px;align-items:center;border-radius:12px}
+.nextc .pic{width:58px;height:58px;border-radius:9px}
+.nextc .nh{margin:0 0 1px}
+.nextc .nht,.nextc .nppc{display:none}
+.nextc b{font-size:14px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nextc .nbc{font-size:15px;letter-spacing:.02em;margin-top:1px}
+.nextc .btn{min-width:0;min-height:40px;padding:4px 10px;font-size:13px;flex-direction:column;gap:0;line-height:1.2}
+.nextc .btn .km{display:block;font-size:11px}
+.feed{border-radius:12px}
+.feed .lh{padding:7px 10px}
+.lh b{display:none}
+.lg{gap:4px}
+.lg button{font-size:12px;padding:3px 9px;min-height:28px}
+.pi{grid-template-columns:40px minmax(0,1fr) auto;gap:8px;padding:7px 10px}
+.pi .pic{width:40px;height:40px;border-radius:7px}
+.pi .nm{font-size:13px;line-height:1.25}
+.pi .sub{font-size:11px}
+.pi .tm{margin-left:4px;font-size:11px}
+.rtag{font-size:10px;margin-left:4px}
+.pr b{font-size:13px}
+.dtg{font-size:11px;padding:1px 6px}
+.nx{font-size:10px;padding:0 5px;margin-right:4px}
+.kpis{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px;margin-bottom:8px}
+.kpi{padding:6px 6px 7px;border-radius:9px}
+.kpi span{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .kl{display:none}
+.kpi .ks{display:inline}
+.kpi b{font-size:18px;white-space:nowrap}
+.kpi small{font-size:10px}
+#v-report .toolbar{flex-wrap:nowrap;gap:6px;padding:8px}
+#rf{flex-wrap:nowrap;overflow-x:auto;flex:1;scrollbar-width:none}
+#rf::-webkit-scrollbar{display:none}
+#rf .chip{flex:none;min-height:32px;padding:3px 10px}
+#exp{min-height:34px;padding:4px 10px;font-size:13px}
+#exp .xl{display:none}
+.tbl.stack tr{padding:8px 10px}
+.setgrid{gap:8px}
+.card-h{padding:10px 12px}.card-b{padding:12px}
+.shead{padding:6px 6px 6px 12px;gap:8px}
+.hic{display:none}
+.shead b{font-size:16px}
+.shead span{font-size:11px}
+.shead button{min-height:36px;padding:0 10px;font-size:13px}
+.sbody{padding:8px 10px 10px;gap:8px}
+.prod{gap:10px}
+.prod .pic{width:54px;height:54px;border-radius:9px}
+.prod h3{font-size:15px}
+.prod .sub{font-size:12px}
+.ppc{margin-top:2px;font-size:11px}
+.bar{padding:7px 9px;border-radius:10px}
+.bh{margin-bottom:5px;font-size:13px}
+.qty{gap:8px}
+.qty label{font-size:12px;gap:3px}
+.qty input{height:46px;font-size:24px;border-radius:9px}
+#sEq{margin:8px 0 0;font-size:13px;color:#b54708;font-weight:600}
+#sEq[hidden]{display:none}
+.tot{padding-top:0}
+.tot b{font-size:24px}
+.tot small{font-size:12px}
+.big{min-height:48px;position:sticky;bottom:6px;z-index:2}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="loc-D">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M8 8.5v7M11 8.5v7M13.5 8.5v7M16 8.5v7"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.5M4.5 12h.5M4.5 17.5h.5"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16.5V11M12 16.5V6.5M17 16.5V9"/></symbol>
+<symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+<symbol id="i-shelf" viewBox="0 0 24 24"><path d="M4 3.5v17M20 3.5v17M4 10h16M4 16.5h16M6.5 10V6.5H10V10M12 10V7.5h3V10M6.5 16.5v-3H9v3M11 16.5v-4h3.5v4"/></symbol>
+<symbol id="i-stairs" viewBox="0 0 24 24"><path d="M3.5 20.5h5V16h4.5v-4.5h4.5V7h3"/><path d="M3.5 20.5V4"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5 12 11.5l8.5-4M12 11.5v9M7.8 5.5l8.4 4"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4.5 9.5 9 5M4.5 9.5H14a5.5 5.5 0 0 1 0 11h-3"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15.5V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11.5M7.5 11 12 15.5l4.5-4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M10.3 4.3 2.8 17.5a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0zM12 9.5V14M12 17.2v.1"/></symbol>
+<symbol id="i-rec" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9M19.5 4.5V9H15"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3.5V8h4.5M9.5 12.5l5 5M14.5 12.5l-5 5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M10 4H6.5A1.5 1.5 0 0 0 5 5.5v13A1.5 1.5 0 0 0 6.5 20H10M15 8l4 4-4 4M19 12H9.5"/></symbol>
+<symbol id="i-apps" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.1"/></symbol>
+</svg>
+<div class="app">
+  <aside class="side">
+    <div class="logo"><span class="mark"><svg class="i"><use href="#i-scan"/></svg></span><div><b>Cycle Count</b><span>Baby Town · <span class="km">ឆែកស្តុក</span></span></div></div>
+    <nav class="nav" id="nav" aria-label="Main">
+      <button id="t-home" class="home"><svg class="i"><use href="#i-apps"/></svg><span>Apps<small class="km">កម្មវិធី</small></span></button>
+      <button id="t-scan" data-tab="scan" class="on"><svg class="i"><use href="#i-scan"/></svg><span>Scan<small class="km">ស្កេន</small></span></button>
+      <button id="t-report" data-tab="report"><svg class="i"><use href="#i-chart"/></svg><span>Report<small class="km">របាយការណ៍</small></span></button>
+      <button id="t-setup" data-tab="setup"><svg class="i"><use href="#i-set"/></svg><span>Setup<small class="km">ការកំណត់</small></span></button>
+      <button id="t-out" class="out" hidden><svg class="i"><use href="#i-out"/></svg><span>Log out<small class="km">ចាកចេញ</small></span></button>
+    </nav>
+    <div class="sess">
+      <div><span>Branch</span><b id="sBranch"></b></div>
+      <div><span>Count date</span><b id="sDate"></b></div>
+      <div><span>Counter</span><b id="sCounter"></b></div>
+      <div><span>Data</span><b id="sCloud"></b></div>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="pbar" id="pbar">
+      <div class="pbm"><button id="pmC" aria-pressed="true">Count</button><button id="pmR" aria-pressed="false">Recount<em id="pmRN"></em></button></div>
+      <div class="pbt"><button id="pbBack">‹ Scan</button><b id="pbT"></b></div>
+      <span class="pbp" id="pbP"></span>
+      <button class="pbmenu" id="pbMenu" aria-label="Menu"><svg class="i"><use href="#i-list"/></svg></button>
+      <div class="pbtrack"><div id="pbBar"></div></div>
+    </div>
+    <div class="pmenu" id="pmenu" hidden>
+      <button id="pmHome"><svg class="i"><use href="#i-apps"/></svg>Apps · <span class="km">កម្មវិធី</span></button>
+      <button data-tab="scan"><svg class="i"><use href="#i-scan"/></svg>Scan · <span class="km">ស្កេន</span></button>
+      <button data-tab="report"><svg class="i"><use href="#i-chart"/></svg>Report · <span class="km">របាយការណ៍</span></button>
+      <button data-tab="setup"><svg class="i"><use href="#i-set"/></svg>Setup · <span class="km">ការកំណត់</span></button>
+      <button id="pmOut" class="out" hidden><svg class="i"><use href="#i-out"/></svg>Log out · <span class="km">ចាកចេញ</span></button>
+      <p id="pmSess"></p>
+    </div>
+    <header class="top"><div class="topin">
+      <div><h1 id="pTitle">Scan</h1><p id="pSub"></p><p id="pMeta"></p></div>
+      
+    </div></header>
+    <main>
+      <div class="note" id="demoBar" hidden><span><svg class="i"><use href="#i-info"/></svg><span><b>Demo data:</b> 8 products from your file, with sample counts and system stock.</span></span><button class="btn sm" id="clearDemo">Clear demo</button></div>
+      <div class="note bad" id="storeBar" hidden><span><svg class="i"><use href="#i-warn"/></svg>This browser is not saving data. Export the report before you close the page.</span></div>
+
+      <section id="v-scan">
+        <div id="scanEmpty" class="card empty" hidden>
+          <div class="eic"><svg class="i"><use href="#i-file"/></svg></div>
+          <b>No count list yet</b><p id="noListTx">Upload the list of products to count, then start scanning.</p>
+          <button class="btn pri" id="goSetup">Go to Setup</button>
+        </div>
+        <div id="scanMain" class="sgrid">
+          <div class="colA">
+            <div class="mode" role="group" aria-label="Type"><button id="mCount" data-m="count" aria-pressed="true"><svg class="i"><use href="#i-scan"/></svg>Count</button><button id="mRec" data-m="recount" aria-pressed="false"><svg class="i"><use href="#i-rec"/></svg>Recount<em id="mRecN"></em></button></div>
+            <div class="card prog">
+              <div class="ph"><b id="pgN"></b><span id="pgPct"></span></div>
+              <div class="track"><div id="progBar"></div></div>
+              <div class="pf"><span>Balance <b id="pgBal"></b></span><span class="r" id="pgRec"></span></div>
+            </div>
+            <div class="card scan-card" id="scanCard">
+              <label for="scan"><svg class="i"><use href="#i-scan"/></svg>Scan barcode <span class="km mut">· ស្កេនបាកូដ</span></label>
+              <div class="place" role="group" aria-label="Counting place"><button id="plU" aria-pressed="false"><svg class="i"><use href="#i-stairs"/></svg>Upper floor<em></em></button><button id="plD" aria-pressed="true"><svg class="i"><use href="#i-box"/></svg>Backroom<em></em></button><button id="plB" aria-pressed="false"><svg class="i"><use href="#i-shelf"/></svg>Display shelf<em></em></button></div>
+              <div class="scanrow"><input id="scan" type="text" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="Waiting for scan…"><button class="btn" id="kbd" hidden>Type</button></div>
+              <div class="pst" id="pst"><span id="pstT"></span><button type="button" tabindex="-1" id="pFin">Finish</button></div>
+              <p><span class="live"></span><span>Choose the place, scan, enter cartons and pieces, press Enter. Tap Finish when a place is done.</span></p>
+            </div>
+            <div class="card nextc" id="nextCard" hidden><div class="pic" id="ncPic"></div><div class="nb"><div class="nh"><span class="nx">NEXT</span><span class="nht">Next to scan · <span class="km">ផលិតផលបន្ទាប់</span></span></div><b id="ncName"></b><span class="nbc" id="ncBc"></span><span class="nppc" id="ncPpc"></span></div><button class="btn" id="ncSkip">Skip · <span class="km">រំលង</span></button></div>
+            <details class="card demo" id="demoScan" hidden><summary>Demo scanner <span class="mut">· tap a barcode to simulate a PDA scan</span></summary><div class="chips" id="demoChips"></div></details>
+          </div>
+          <div class="card feed">
+            <div class="lh"><b id="lhT">Products</b><div class="lg" id="lhLg"></div></div>
+            <ol id="pl"></ol>
+            <button class="plmore" id="plMore" hidden>Show more</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="v-report" hidden>
+        <div class="kpis" id="rTiles"></div>
+        <div class="rpl" id="rPl"></div>
+        <div class="card">
+          <div class="toolbar"><div class="chips" id="rf"></div><div class="acts"><button class="btn pri" id="exp"><svg class="i"><use href="#i-down"/></svg><span class="xl">Export </span>Excel</button></div></div>
+          <div class="scroll"><table class="tbl stack" id="rTbl"></table></div>
+        </div>
+      </section>
+
+      <section id="v-setup" hidden>
+        <div class="setgrid">
+          <div class="card span2">
+            <div class="card-h"><h2>Product files <span class="km mut">· ឯកសារ</span></h2></div>
+            <div class="card-b">
+              <div class="files">
+                <div class="drop" id="dropCount" data-kind="count">
+                  <div class="dic"><svg class="i"><use href="#i-file"/></svg></div>
+                  <div>
+                    <div class="dt"><b>1. Count list</b><span class="badge req">Required</span></div>
+                    <span class="sub km">បញ្ជីផលិតផលត្រូវរាប់</span>
+                    <p class="fs" id="fsCount"></p>
+                    <div class="fb"><label class="btn pri" for="upCount"><svg class="i"><use href="#i-up"/></svg>Upload</label><input type="file" id="upCount" accept=".xlsx,.xlsm,.xls,.csv" hidden><button class="btn" id="rmCount">Remove</button></div>
+                  </div>
+                </div>
+                <div class="drop" id="dropAll" data-kind="all">
+                  <div class="dic"><svg class="i"><use href="#i-file"/></svg></div>
+                  <div>
+                    <div class="dt"><b>2. All products</b><span class="badge">Optional</span></div>
+                    <span class="sub km">ផលិតផលទាំងអស់</span>
+                    <p class="fs" id="fsAll"></p>
+                    <div class="fb"><label class="btn" for="upAll"><svg class="i"><use href="#i-up"/></svg>Upload</label><input type="file" id="upAll" accept=".xlsx,.xlsm,.xls,.csv" hidden><button class="btn" id="rmAll">Remove</button></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h2>Count session</h2></div>
+            <div class="card-b fields">
+              <label class="fld"><span>Branch · <span class="km">សាខា</span></span><select id="setBranch"><option>BT1-TPR</option><option>BT2-PS</option><option>Warehouse</option></select></label>
+              <label class="fld"><span>Counter name · <span class="km">អ្នកឆែក</span></span><input id="setCounter" autocomplete="off" placeholder="Name of staff counting"></label>
+              <label class="fld"><span>Count date · <span class="km">ថ្ងៃទី</span></span><input id="setDate" type="date"></label>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h2>Scanner</h2></div>
+            <div class="card-b">
+              <label class="sw"><div>Scanner only<span>Block barcodes typed by hand, so every product must be scanned. Turn off to test on a computer.</span></div><input type="checkbox" class="tg" id="setScanOnly"></label>
+              <label class="sw"><div>Beep and vibrate<span>Short beep when a product is found, long buzz for a wrong product.</span></div><input type="checkbox" class="tg" id="setSound"></label>
+            </div>
+          </div>
+          <div class="card span2" id="acctCard" hidden>
+            <div class="card-b acct"><div><b>Signed in as <span id="acctId"></span></b><p>Counts are saved to the cloud and shared by every PDA and computer of this branch.</p></div><button class="btn dang" id="signOut2"><svg class="i"><use href="#i-out"/></svg>Log out</button></div>
+          </div>
+          <div class="card span2 danger">
+            <div class="card-b"><div><b>Start a new count</b><p>Clears all counts, recounts and wrong scans. Both files stay loaded. Export the report first.</p></div><button class="btn dang" id="newCount">Start new count</button></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="ov sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sName" hidden>
+  <div class="sbox">
+    <div class="shead"><span class="hic"><svg class="i"><use href="#i-scan"/></svg></span><div><b id="sTitle">Count stock</b><span class="km" id="sTitleKm">រាប់ស្តុក</span></div><em id="sRound" hidden></em><button id="sClose"><svg class="i"><use href="#i-x"/></svg>Cancel</button></div>
+    <div class="sbody">
+      <div class="prod"><div class="pic" id="sPic"></div><div><h3 id="sName"></h3><div class="sub" id="sSub"></div><span class="ppc" id="sPpc"></span></div></div>
+      <div class="bar" id="bar1"><div class="bh"><b id="b1n">Backroom · <span class="km">ឃ្លាំងខាងក្រោយ</span></b><span class="bs" id="b1s"></span><span class="bt" id="b1t"></span></div>
+        <div class="qty" id="q1"><label id="lc1"><span>Carton · <span class="km">កេស</span></span><input id="c1" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></label><label><span>Pieces · <span class="km">ដុំ</span></span><input id="p1" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></label></div></div>
+      <div class="bar" id="bar2" hidden><div class="bh"><b>Display shelf · <span class="km">ធ្នើតាំងលក់</span></b><span class="bs" id="b2s"></span><span class="bt" id="b2t"></span></div>
+        <div class="qty" id="q2"><label id="lc2"><span>Carton · <span class="km">កេស</span></span><input id="c2" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></label><label><span>Pieces · <span class="km">ដុំ</span></span><input id="p2" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></label></div></div>
+      <p class="eq" id="sEq" hidden></p>
+      <div class="tot"><div class="tl"><span>Total here · <span class="km">សរុបនៅទីនេះ</span></span><small id="sTotC"></small></div><b id="sTot"></b></div>
+      <button class="btn loc big" id="sSave">Save · <span class="km">រក្សាទុក</span></button>
+      
+    </div>
+  </div>
+</div>
+
+<div class="ov alert" id="alert" role="alertdialog" aria-labelledby="aTitle" hidden>
+  <div class="abox">
+    <div class="aic"><svg class="i"><use href="#i-warn"/></svg></div>
+    <p class="ak" id="aKick"></p>
+    <h2 id="aTitle"></h2>
+    <p class="akm km" id="aKm"></p>
+    <div class="aprod" id="aProd"><div class="pic" id="aPic"></div><div><b id="aName"></b><span id="aBc"></span></div></div>
+    <p class="h" id="aHelp"></p>
+    <button id="aOk">OK</button>
+    <button id="aAlt" class="alt" hidden></button>
+  </div>
+</div>
+
+<div class="ov dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dT" hidden><div class="dbox"><h3 id="dT"></h3><p id="dP"></p><div class="dbtn" id="dB"></div></div></div>
+<div class="login" id="login" hidden>
+  <div class="lbox" id="lgBox">
+    <span class="mark"><svg class="i"><use href="#i-scan"/></svg></span>
+    <h2>Cycle Count</h2>
+    <p id="lgMsg">Checking your sign-in… · <span class="km">កំពុងពិនិត្យ</span></p>
+    <button class="btn pri" id="lgHome" type="button" hidden>Back to Apps · <span class="km">កម្មវិធី</span></button>
+    <button class="btn" id="lgOut" type="button" hidden>Sign out · <span class="km">ចាកចេញ</span></button>
+    <p class="lerr" id="lgErr"></p>
+  </div>
+</div>
+<div class="ov zoom" id="zoom" hidden><div class="zbox"><img id="zImg" alt=""><p id="zCap"></p><span>Tap anywhere to close · <span class="km" style="display:inline">ចុចដើម្បីបិទ</span></span></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- libraries: the copies in lib/ first, the internet only if they are missing -->
+<script src="lib/xlsx-js-style.bundle.js"></script>
+<script>window.XLSX || document.write('<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"><\/script>')</script>
+<script src="lib/jszip.min.js"></script>
+<script>window.JSZip || document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"><\/script>')</script>
+<script src="lib/firebase-app-compat.js"></script>
+<script>window.firebase || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"><\/script>')</script>
+<script src="lib/firebase-auth-compat.js"></script>
+<script>(window.firebase && firebase.auth) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"><\/script>')</script>
+<script src="lib/firebase-firestore-compat.js"></script>
+<script>(window.firebase && firebase.firestore) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"><\/script>')</script>
+<script>
+{
+const DEMO_ITEMS = [{"bc": "8801069400457", "name": "STAR GROW PLUS 4 800g (1x12)", "group": "A: ម្សៅដោះគោ - Milk Powder", "ppc": 12, "img": "data:image/jpeg;base64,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"}, {"bc": "8801069400440", "name": "STAR GROW PLUS 3 800g (1x12)", "group": "A: ម្សៅដោះគោ - Milk Powder", "ppc": 12, "img": "data:image/jpeg;base64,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"}, {"bc": "8801069400433", "name": "STAR GROW PLUS 2 800g (1x12)", "group": "A: ម្សៅដោះគោ - Milk Powder", "ppc": 12, "img": "data:image/jpeg;base64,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"}, {"bc": "8801069400426", "name": "STAR GROW PLUS 1 800g (1x12)", "group": "A: ម្សៅដោះគោ - Milk Powder", "ppc": 12, "img": "data:image/jpeg;base64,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"}, {"bc": "5099864019186", "name": "Similac Total Protection 1 800g (1x12)", "group": "A: ម្សៅដោះគោ - Milk Powder", "ppc": 12, "img": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABkAGQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6oooooAjmmihXdNIkY9WYComv7QLu+0REDuGzXlPjhNRfX0u54JvJR2jRWBbdgnkKoYgY710Wl3Wo6rpW23htIlRjGwl8wOrDqCCBjrXG6mLd5Qpe70b6ml6Kag569jo7rxRotqcXGowIfx/wotvFOiXJxBqMLn2z/hXn2seAb3VJC019bR57LGx/mabpfw5msG3JqURPvDn+tc/tMwt8C+//AIJty4f+ZnpNx4g0q3GZr2NB75qqnjDQHfauqQbvTn/CuN1HwPc3keyXUYgD0/cEf1rDT4WzwzeZHqMROejRH/GhVMw6wj9//BBRw/8AMz16DVrCcZhuonHsanS8tncIlxCzHoocZrzdbTVdAhtwp0yYPII8zSPEq8E5Lc46VyfjS71e/vfKOnwRXFtIVPk3isSRzwCAenNbQnjOXmlTV/J/8E4quKwdKfJOpb5P/I97orF8ITXE2iQtdxyxvwAJcEkYHOQeRnNbVdkJOUU2rGjsnoFFFFUIKKKKAPPfidLbwvZtdm1MRkK+XcSOisdvH3AScf1q74Hkjn0mSeGSGRZbh2/cBgi9BgbgCcY64rQ8TzR23nXU5IigjMrkLkgKuT/KuIsvihas0YfSroROMhluIixH0yMH8aqeKUIKnJ6GuGyqtiputRje3ovzsejlWY4QZ9Segqa2jG4E8n1NeeX/AMVbCG3Jt9H1FwF3AN5aDHrnca9JswXhR2GCygkZ6ZFTCrCfwseJwWIw1nWja/6E5UOu1lBU9jWfc2UkeXtfnXvEx/8AQT/Q/pWlRTuc7jc4/wAQiOayhnaza8jtZhLJbdGOAeCD6Eg474ryq71W0uNSmlBmzNMZP38McrZP+1wa901O2Zv9ItsC4Ud+A4/un/HtXmniDwhBqt//AGjpsyWu45lhdDw4POMdD6j1rpo1IpWkfN5zgMRWkp0NX1XfzT027X9D0/Rv+QTaf9c1/lV2qmkrs022X+6gFW65WfSRVkkFFFFBQUUUUAct4xtje2l1aBtpuI2iz1xuXH9a461+G2iKBZ/8JBO10iBGj3Qbhj/Z25Fd7q43ajCucfN19OK8q8PXFlo9qPB/j3T/ALNKbhpLXVdoKzsX3CTf1DZ7/gcVtSwcMRdvVrp1t1fnYuOaYjArlpS5U/z6dDol+EGmSki61C7eNvvBIooyf+BBcj8K9NgjEMKRrkqihRk5OAMV5P8A8Jz/AGFqfjy8liv71dPuIAbeW5HlqGbZ+6+X5R0JBrXHxImTV9Gsrnw/cRjWIBNZFbhGZiRwGHAUe+enOO1WstnDWEfxXa/fomRXzieKt7ed7f526LrY9EpNw3YyM+ma8o174gHUPDPi+0uLO703UNK2xzfZboFsM4Xcj7eoPbHQ9awdM1JH+KnhPUm+0Mj+HhO5c75XAjk5Yj7zYH41vDL6ji3LS1/PZX/E4pY2CaUdb2/Ox7nJ0rkNTX7JrK7eI7ocj/bA6/iP/Qao2vxGtpLjS/ttmbWz1K0lu4ZvM3MixgkiRcDBwp6Eis6XxLPrFzY79LktYXihvoJmk3BonYqAeMB/VQTwetYPDVYXckVLEU5pOL1X9fkz0jTv+PKL6VZqtp3/AB5RfSrNcx1hRRRQAUUUUAc7ruTfKoOCQVB9MjFcnrOl63rfhGPw7rdvprXcgRP7R+0jaMEfvAhAbfgEYHBJ64rq9fBN2McGlmtZNUtbdoJVhniLncVyVYxsv6Fs1vRqum0101ObExcotLXy7rqcHrHw11W5XxvFbTW5j1cW72jO5zmNslX446deetaF/wCEb2TWfAGorPaBNIhWC5RpcE4UAlD/ABcjFb9zpeowNMw1OGKWfaVZ5mBULvwo9QNy8+1TJpEDQ6fb3N5btHAs4mVXwXWQnp6e9dP12ppd/h/dt+SPPtq0qdn5v+9f9W/wOM1P4catc33jsxzWvla3GjWrljwwkD7WGOOmM80lv4A8QW2q+HtQs57WC4stDbT3YvkxT7HCsOPmGWH0xXYyWF0ESMa0g6iTdMTjL5GAT/c+XHHrUdpZ3kMUedXgMMflrsFyQpQKAy5xkHIJBB5zgiq+vVbWuvu8rfkK0eZfu39673OKh+H+t3kmiHVYrSMxQXNvfTLcmWaQyIR5pJHJ5+7njH4Vb0u08RaZoVjpPiEWPl2skVvbPbuWaVQ3DN2GFGMdfWusGh36wH7NqYRGTbuRmPO4ndn6HGPc1jzCSbW4bNpjMmnK8kshJPzuTsTJ7hST+VRVxU6seWVrflv/AJjpx5be403putdvySud7pn/AB4Q/wC7Vmq2ncWMP0qzXAeyFFFFABRRRQBzuu/8fi0qJcQqZ7RTISMSw7tpceqnsw/I/rSa6cXy/hVqzbCDvx09apGc48ysLplxaX6yCC6maRT88UjYkjPoVIyKuLYqDnz5zznlh/hWLrcWlSJ52qeUnl4AnEnlSIe2GBz+FVrW2u5YFl0fxJcvAfu+ciTj/vrGf1q+S+qZxOpKEuRx5n5NX+5tfmzojYAnJuJz+I/wqN7FAuftFwFHPDgD+Vc3cjW45UiuPFNrA0n3V+yorN9MmnN4ZS6YHWdU1LUh/wA8nk8uM/8AAVp8lt2R7aU7qFJ382l+Tk/wDUdYNxdGx8Ou95fHhpN+YLf3Y9CfYd6SDTE0qxEKO0sjMZJpX+9K56sa2tPFlb25ttPjgjSIkGOLA2npz/8AXqlqj5FKT6I3w9Fp+1qO78tl6fq/y2N7T/8Ajyi+lWKrad/x5RfSrNZHaFFFFABRRTJo/MQqGK/SgDifGWoXNtqqC3j8yIgAt5ZcKenJByO3atDw9qUepWpKJLHLHgSxyxNGVJGeh7Vma74O1Ke/a70zWJoHJ3GNhlSf0NWLWLxLZxBJrW1uyB99bhkJ/AqavmVrW1Js7lrV7VLgTIlvdpM+CLiEA8gcd/wq3oNpHbRY2XHmlcvJKMbzn0z1/wAK5u9vPGqsTaaXYbfSSQsfzAFFpq/jJP8Aj70O1b/rlKB/M0c+ljBYWKqe06/1/Xcn8SaH/aPiOC83XnkxBUmiWHIdVyfkPrk1093MY4Q0cMrsw4CrkqccZGa5a51rxYw/0bQYgf8AppKP6GqUeoeP3k+fStLSP03tmm6jdiaWDjSlOUd5O7NrTrSa2v7q7eK4lmutiu7oke0KMdAeak1Q7QD71DHP4lkiw+mWqyf3jckD8gn9azb3wv4j1eUG71f7HDnJjtlJ/UmpcrmtGiqMeWP9X3O60pg9hCQQeMcVbrI0LSDpdokJuZZiOrSHkmtepNgooooAKKKKACiiigAooooAMUUUUAFFFFAAKKKKACiiigD/2Q=="}, {"bc": "5099864013528", "name": "Similac Total Protection 2 800g (1x12)", "group": "A: ម្សៅដោះគោ - Milk Powder", "ppc": 12, "img": "data:image/jpeg;base64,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"}, {"bc": "4987244173102", "name": "Wakodo Lebens Premium 01 810g (1x8)", "group": "A: ម្សៅដោះគោ - Milk Powder", "ppc": 8, "img": "data:image/jpeg;base64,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"}, {"bc": "4987244181459", "name": "Wakodo Lebens Premium 03 830g (1x8)", "group": "A: ម្សៅដោះគោ - Milk Powder", "ppc": 8, "img": "data:image/jpeg;base64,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"}, {"bc": "4987244173119", "name": "Wakodo Lebens Premium 02 830g (1x8)", "group": "A: ម្សៅដោះគោ - Milk Powder", "ppc": 8, "img": "data:image/jpeg;base64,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"}, {"bc": "4987244173126", "name": "Wakodo Lebens Premium 01 300g (1x12)", "group": "A: ម្សៅដោះគោ - Milk Powder", "ppc": 12, "img": "data:image/jpeg;base64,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"}, {"bc": "8999099932908", "name": "Dumex Dupro Sure 400g (1x12)", "group": "A: ម្សៅដោះគោ - Milk Powder", "ppc": 12, "img": ""}];
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const clone = o => o == null ? null : JSON.parse(JSON.stringify(o));
+const pad = n => String(n).padStart(2, '0');
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) };
+const hm = t => { const d = new Date(t); return pad(d.getHours()) + ':' + pad(d.getMinutes()) };
+const dmy = s => s ? s.split('-').reverse().join('/') : '';
+const ymd = t => { const d = new Date(t); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) };
+
+/* ---------- storage (IndexedDB, falls back to memory) ---------- */
+let storeOk = true;
+const mem = {};
+let dbp = null;
+function idb() {
+  if (!dbp) dbp = new Promise((res, rej) => {
+    try {
+      const r = indexedDB.open('bt-cycle-count', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('kv');
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    } catch (e) { rej(e) }
+  });
+  return dbp;
+}
+function storeFail() { storeOk = false; $('#storeBar').hidden = false }
+async function sget(k) {
+  if (!storeOk) return mem[k];
+  try { const db = await idb(); return await new Promise((res, rej) => { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error) }) }
+  catch (e) { storeFail(); return mem[k] }
+}
+async function sset(k, v) {
+  mem[k] = v;
+  if (!storeOk) return;
+  try { const db = await idb(); await new Promise((res, rej) => { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(v, k); tx.oncomplete = res; tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error) }) }
+  catch (e) { storeFail() }
+}
+
+/* ---------- state ---------- */
+const newState = settings => ({v: 3, skip: [], fin: {c: {}, r: {}}, settings: settings || {branch: 'BT1-TPR', counter: '', scanOnly: true, sound: true, loc: 'D'}, session: {started: Date.now(), date: today()}, counts: {}, log: []});
+let S = newState();
+let P = {count: null, all: null};
+let idxC = new Map(), idxA = new Map(), mOf = new Map();
+let tab = 'scan';
+let saveChain = Promise.resolve();
+function save() { const snap = clone(S); saveChain = saveChain.then(() => sset('state', snap)) }
+
+const keyOf = s => String(s).trim().replace(/\s+/g, '').toUpperCase();
+const strip0 = s => s.replace(/^0+(?=.)/, '');
+function buildIndex(items) {
+  const m = new Map();
+  items.forEach(it => { const k = keyOf(it.bc); if (!m.has(k)) m.set(k, it) });
+  items.forEach(it => { if (it.bc2) { const k = keyOf(it.bc2); if (!m.has(k)) m.set(k, it) } });
+  items.forEach(it => { const z = strip0(keyOf(it.bc)); if (!m.has(z)) m.set(z, it) });
+  items.forEach(it => { if (it.bc2) { const z = strip0(keyOf(it.bc2)); if (!m.has(z)) m.set(z, it) } });
+  return m;
+}
+function lookup(m, code) { const k = keyOf(code); return m.get(k) || m.get(strip0(k)) || null }
+function rebuild() {
+  idxA = buildIndex(P.all ? P.all.items : []);
+  mOf = new Map();
+  const items = P.count ? P.count.items : [];
+  items.forEach(it => mOf.set(it.bc, lookup(idxA, it.bc)));
+  idxC = buildIndex(items);
+}
+const mst = it => mOf.get(it.bc) || {};
+const nm = it => it.name || mst(it).name || 'No name';
+const imgOf = it => it.img || mst(it).img || '';
+const ppcOf = it => it.ppc || mst(it).ppc || 1;
+const grpOf = it => it.group || mst(it).group || '';
+const items = () => P.count ? P.count.items : [];
+const hasSys = () => !!(P.count && P.count.hasSys);
+
+const lastR = bc => { const r = S.counts[bc]; return r ? r.rounds[r.rounds.length - 1] : null };
+const own = l => !!(l && !l.carried && l.e.length);
+const sumL = (l, p) => l ? l.e.reduce((s, x) => s + x.c * p + x.p, 0) : 0;
+const sumC = l => l ? l.e.reduce((s, x) => s + x.c, 0) : 0;
+const sumP = l => l ? l.e.reduce((s, x) => s + x.p, 0) : 0;
+const LK = ['U', 'D', 'B'];
+const PLACES = {U: {id: 'up', en: 'Upper floor', km: 'ជាន់លើ', s: 'Upper'}, D: {id: 'back', en: 'Backroom', km: 'ឃ្លាំងខាងក្រោយ', s: 'Backroom'}, B: {id: 'disp', en: 'Display shelf', km: 'ធ្នើតាំងលក់', s: 'Display'}};
+const actK = () => ({up: 'U', disp: 'B'})[S.settings.place] || 'D';
+const finOf = (sc, k) => (S.fin && S.fin[sc] && S.fin[sc][k]) || null;
+const allFin = sc => LK.every(k => finOf(sc, k));
+/* a round is complete when every place is counted or finished (finished = not scanned there counts as 0) */
+const roundFinal = (r, sc) => LK.every(k => own(r && r.loc[k]) || !!finOf(sc, k));
+const missing = (r, sc) => LK.filter(k => !own(r && r.loc[k]) && !finOf(sc, k));
+function status(it) {
+  const rs = S.counts[it.bc] ? S.counts[it.bc].rounds : [], r1 = rs[0];
+  if (rs.length > 1) return roundFinal(rs[rs.length - 1], 'r') ? 'counted' : 'recount';
+  if (roundFinal(r1, 'c')) return 'counted';
+  return LK.some(k => own(r1 && r1.loc[k])) ? 'partial' : 'none';
+}
+function totalOf(it) { const r = lastR(it.bc), p = ppcOf(it); return r ? LK.reduce((s, k) => s + sumL(r.loc[k], p), 0) : 0 }
+const diffOf = it => (hasSys() && it.sys != null && status(it) === 'counted') ? totalOf(it) - it.sys : null;
+const cp = (n, p) => p > 1 && n >= p ? Math.floor(n / p) + ' ctn' + (n % p ? ' ' + (n % p) + ' pcs' : '') : n + ' pcs';
+function locTxt(l, p) {
+  if (!l || !l.e.length) return 'Not counted';
+  const t = sumL(l, p);
+  return p > 1 && sumC(l) ? sumC(l) + ' ctn + ' + sumP(l) + ' pcs = ' + t + ' pcs' : t + ' pcs';
+}
+const entryTxt = (c, p, ppc) => ppc > 1 && c ? c + ' ctn' + (p ? ' ' + p + ' pcs' : '') : (c * ppc + p) + ' pcs';
+const signed = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
+
+/* ---------- sound + toast ---------- */
+let AC = null;
+function tone(seq) {
+  if (!S.settings.sound) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    let t = AC.currentTime;
+    seq.forEach(s => {
+      const o = AC.createOscillator(), g = AC.createGain();
+      o.type = s[2] || 'sine'; o.frequency.value = s[0];
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.3, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + s[1]);
+      o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + s[1] + 0.02); t += s[1] + 0.05;
+    });
+  } catch (e) {}
+}
+const beepFound = () => tone([[1400, 0.07]]);
+const beepSaved = () => tone([[900, 0.06], [1400, 0.09]]);
+function beepBad() { tone([[230, 0.28, 'square'], [170, 0.4, 'square']]); if (S.settings.sound) try { navigator.vibrate && navigator.vibrate([250, 100, 250]) } catch (e) {} }
+let toastT = 0;
+function toast(msg, bad) { const t = $('#toast'); t.textContent = msg; t.className = 'toast on' + (bad ? ' bad' : ''); clearTimeout(toastT); toastT = setTimeout(() => { t.className = 'toast' + (bad ? ' bad' : '') }, bad ? 3200 : 2200) }
+
+/* ---------- dialog ---------- */
+let dlgDone = null;
+function ask(title, text, buttons) {
+  return new Promise(res => {
+    $('#dT').textContent = title; $('#dP').textContent = text || '';
+    const box = $('#dB');
+    box.innerHTML = buttons.map((b, i) => '<button data-i="' + i + '" class="' + (b.cls || '') + '">' + esc(b.label) + '</button>').join('');
+    dlgDone = v => { $('#dlg').hidden = true; dlgDone = null; res(v); setTimeout(focusScan, 30) };
+    box.onclick = e => { const b = e.target.closest('button'); if (b && dlgDone) dlgDone(buttons[+b.dataset.i].v) };
+    $('#dlg').hidden = false;
+    box.querySelector('button').focus();
+  });
+}
+
+/* ---------- reading Excel files ---------- */
+const HDR = {
+  bc: /bar\s*-?\s*codes?|^ean\b|^upc\b|បាកូដ/i,
+  ppc: /pcs\s*\/\s*c(?:tn|arton|ase)|pcs\s*per|per\s*(?:ctn|carton|case)|pack\s*size|case\s*size|qty\s*\/\s*c|ដុំ\s*\/\s*កេស/i,
+  name: /^(?:product\s*|item\s*)?name|^description|^product$|ឈ្មោះ/i,
+  pic: /pic|image|photo|រូប/i,
+  grp: /group|category|ប្រភេទ|ក្រុម/i,
+  sys: /system|stock\s*qty|qty\s*stock|stock\s*on\s*hand|\bsoh\b|on\s*-?\s*hand|book\s*(?:qty|stock)|ប្រព័ន្ធ/i
+};
+const hstr = c => c == null ? '' : String(c).replace(/\s+/g, ' ').trim();
+function findHeader(rows) {
+  for (let i = 0; i < Math.min(25, rows.length); i++) {
+    const row = (rows[i] || []).map(hstr);
+    const bc = row.findIndex(c => HDR.bc.test(c));
+    if (bc < 0) continue;
+    const cols = {bc}, used = new Set([bc]);
+    cols.bc2 = row.findIndex((c, x) => x !== bc && HDR.bc.test(c)); if (cols.bc2 >= 0) used.add(cols.bc2);
+    ['ppc', 'name', 'pic', 'grp', 'sys'].forEach(k => { const j = row.findIndex((c, x) => c && !used.has(x) && HDR[k].test(c)); cols[k] = j; if (j >= 0) used.add(j) });
+    return {row: i, cols};
+  }
+  return null;
+}
+function cleanBc(v) {
+  if (v == null) return '';
+  let s = typeof v === 'number' ? (Number.isInteger(v) ? v.toFixed(0) : String(v)) : String(v);
+  s = s.trim().replace(/\s+/g, '').replace(/\.0+$/, '').replace(/^'/, '');
+  return /[0-9A-Za-z]/.test(s) && !/^#/.test(s) ? s : '';
+}
+const cleanTxt = v => v == null ? '' : String(v).replace(/\s+/g, ' ').trim();
+function toNum(v) { if (typeof v === 'number') return isFinite(v) ? v : null; if (v == null) return null; const n = parseFloat(String(v).replace(/,/g, '')); return isNaN(n) ? null : n }
+function ppcFromName(n) { const m = /\(\s*\d+\s*[x×*]\s*(\d+)\s*\)/i.exec(n || ''); return m ? +m[1] : null }
+function urlFromCell(cell) {
+  if (!cell) return '';
+  const f = cell.f && /IMAGE\(\s*"([^"]+)"/i.exec(cell.f);
+  if (f) return f[1];
+  if (typeof cell.v === 'string' && /^https?:\/\/\S+$/i.test(cell.v.trim())) return cell.v.trim();
+  return '';
+}
+const colNum = s => s.split('').reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0) - 1;
+const R_NS = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+const tags = (d, n) => Array.prototype.slice.call(d.getElementsByTagNameNS('*', n));
+const xmlDoc = s => new DOMParser().parseFromString(s, 'application/xml');
+const ridOf = (el, a) => el.getAttributeNS(R_NS, a || 'id') || el.getAttribute('r:' + (a || 'id'));
+function resolvePath(dir, t) {
+  if (t.charAt(0) === '/') return t.slice(1);
+  const o = [];
+  (dir + t).split('/').forEach(p => { if (p === '..') o.pop(); else if (p && p !== '.') o.push(p) });
+  return o.join('/');
+}
+async function thumb(u8, ext) {
+  const type = {png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', bmp: 'image/bmp', webp: 'image/webp'}[ext];
+  if (!type) return '';
+  const url = URL.createObjectURL(new Blob([u8], {type}));
+  try {
+    const im = new Image(); im.src = url; await im.decode();
+    const k = Math.min(1, 480 / Math.max(im.naturalWidth, im.naturalHeight));
+    const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.82);
+  } catch (e) { return '' } finally { URL.revokeObjectURL(url) }
+}
+async function extractImages(buf, sheetName, picCol, progress) {
+  const out = new Map();
+  if (!window.JSZip) return out;
+  const zip = await JSZip.loadAsync(buf);
+  const txt = async p => { const f = p && zip.file(p); return f ? f.async('string') : null };
+  async function rels(part) {
+    const i = part.lastIndexOf('/'), dir = part.slice(0, i + 1);
+    const s = await txt(dir + '_rels/' + part.slice(i + 1) + '.rels'), m = {};
+    if (s) tags(xmlDoc(s), 'Relationship').forEach(r => { m[r.getAttribute('Id')] = r.getAttribute('TargetMode') === 'External' ? {ext: true} : {path: resolvePath(dir, r.getAttribute('Target')), type: r.getAttribute('Type') || ''} });
+    return m;
+  }
+  const wbx = xmlDoc(await txt('xl/workbook.xml') || '<x/>');
+  const wr = await rels('xl/workbook.xml');
+  const sheets = tags(wbx, 'sheet');
+  const sh = sheets.find(s => s.getAttribute('name') === sheetName) || sheets[0];
+  const sheetPath = sh && wr[ridOf(sh)] ? wr[ridOf(sh)].path : null;
+  const sheetXml = await txt(sheetPath);
+  if (!sheetXml) return out;
+  const found = [];
+  /* pictures placed in cells (Excel 365 "Place in cell" and web images) */
+  const metaS = await txt('xl/metadata.xml');
+  const relByType = suf => { for (const k in wr) if (wr[k].type && wr[k].type.toLowerCase().slice(-suf.length) === suf.toLowerCase()) return wr[k].path; return null };
+  if (metaS) {
+    const md = xmlDoc(metaS);
+    const types = tags(md, 'metadataType').map(t => t.getAttribute('name'));
+    const fut = tags(md, 'futureMetadata').find(f => f.getAttribute('name') === 'XLRICHVALUE');
+    const futIdx = fut ? tags(fut, 'bk').map(b => { const r = tags(b, 'rvb')[0]; return r ? +r.getAttribute('i') : -1 }) : [];
+    const vmd = tags(md, 'valueMetadata')[0];
+    const vms = vmd ? tags(vmd, 'bk').map(b => { const rc = tags(b, 'rc')[0]; return rc ? {t: +rc.getAttribute('t'), v: +rc.getAttribute('v')} : null }) : [];
+    const rvPath = relByType('/rdRichValue') || 'xl/richData/rdrichvalue.xml';
+    const stPath = relByType('/rdRichValueStructure') || 'xl/richData/rdrichvaluestructure.xml';
+    const webPath = relByType('/rdRichValueWebImage') || 'xl/richData/rdRichValueWebImage.xml';
+    const relPath = relByType('/richValueRel') || 'xl/richData/richValueRel.xml';
+    const rvS = await txt(rvPath), stS = await txt(stPath);
+    if (rvS && stS) {
+      const structs = tags(xmlDoc(stS), 's').map(s => tags(s, 'k').map(k => k.getAttribute('n')));
+      const rvs = tags(xmlDoc(rvS), 'rv').map(r => ({s: +r.getAttribute('s'), v: tags(r, 'v').map(v => v.textContent)}));
+      let web = [], loc = [];
+      const webS = await txt(webPath);
+      if (webS) { const wrl = await rels(webPath); web = tags(xmlDoc(webS), 'webImageSrd').map(w => { const b = tags(w, 'blip')[0], r = b && wrl[ridOf(b)]; return r && !r.ext ? r.path : null }) }
+      const relS = await txt(relPath);
+      if (relS) { const rrl = await rels(relPath); loc = tags(xmlDoc(relS), 'rel').map(r => { const x = rrl[ridOf(r)]; return x && !x.ext ? x.path : null }) }
+      const rvImg = rvs.map(rv => {
+        const keys = structs[rv.s] || [];
+        let i = keys.indexOf('_rvRel:LocalImageIdentifier');
+        if (i >= 0) return loc[+rv.v[i]] || null;
+        i = keys.indexOf('WebImageIdentifier');
+        return i >= 0 ? web[+rv.v[i]] || null : null;
+      });
+      const xlrv = types.indexOf('XLRICHVALUE') + 1;
+      const re = /<(?:[A-Za-z]+:)?c\s([^>]*)>/g;
+      let m;
+      while ((m = re.exec(sheetXml))) {
+        const vm = /\bvm="(\d+)"/.exec(m[1]); if (!vm) continue;
+        const r = /\br="([A-Z]+)(\d+)"/.exec(m[1]); if (!r) continue;
+        const md1 = vms[+vm[1] - 1];
+        if (!md1 || (xlrv && md1.t !== xlrv)) continue;
+        const path = rvImg[futIdx[md1.v]];
+        if (path) found.push({row: +r[2], col: colNum(r[1]), path});
+      }
+    }
+  }
+  /* pictures floating over cells */
+  const sr = await rels(sheetPath);
+  for (const k in sr) {
+    const x = sr[k];
+    if (!x.type || !/\/drawing$/.test(x.type)) continue;
+    const ds = await txt(x.path); if (!ds) continue;
+    const dd = xmlDoc(ds), dr = await rels(x.path);
+    ['twoCellAnchor', 'oneCellAnchor'].forEach(an => tags(dd, an).forEach(a => {
+      const from = tags(a, 'from')[0], to = tags(a, 'to')[0], blip = tags(a, 'blip')[0];
+      if (!from || !blip) return;
+      const fv = n => +((tags(from, n)[0] || {}).textContent || 0);
+      let row = fv('row') + 1;
+      if (to && +(tags(to, 'row')[0] || {}).textContent > fv('row') && fv('rowOff') > 150000) row++;
+      const t = dr[ridOf(blip, 'embed')];
+      if (t && !t.ext) found.push({row, col: fv('col'), path: t.path});
+    }));
+  }
+  const byRow = new Map();
+  found.forEach(f => { const cur = byRow.get(f.row); if (!cur || (f.col === picCol && cur.col !== picCol)) byRow.set(f.row, f) });
+  const cache = new Map();
+  let i = 0;
+  for (const [row, f] of byRow) {
+    if (++i % 25 === 0 && progress) progress('Reading pictures ' + i + ' / ' + byRow.size + '…');
+    let d = cache.get(f.path);
+    if (d === undefined) { const file = zip.file(f.path); d = file ? await thumb(await file.async('uint8array'), f.path.split('.').pop().toLowerCase()) : ''; cache.set(f.path, d) }
+    if (d) out.set(row, d);
+  }
+  return out;
+}
+async function readProducts(file, progress) {
+  if (!window.XLSX) throw new Error('The Excel reader did not load. Check the internet connection and reload the page.');
+  const buf = await file.arrayBuffer();
+  const wb = XLSX.read(buf, {type: 'array', cellFormula: true});
+  let hit = null;
+  for (const sn of wb.SheetNames) {
+    const ws = wb.Sheets[sn];
+    if (!ws || !ws['!ref']) continue;
+    const rows = XLSX.utils.sheet_to_json(ws, {header: 1, raw: true, defval: null, blankrows: true});
+    const h = findHeader(rows);
+    if (h) { hit = {sn, ws, rows, h}; break }
+  }
+  if (!hit) throw new Error('No BARCODE column found in the first 25 rows of ' + file.name + '.');
+  const {sn, ws, rows, h} = hit, c = h.cols;
+  const rg = XLSX.utils.decode_range(ws['!ref']);
+  let images = new Map();
+  const u8 = new Uint8Array(buf, 0, 2);
+  if (u8[0] === 0x50 && u8[1] === 0x4b) { progress('Reading pictures…'); try { images = await extractImages(buf, sn, c.pic >= 0 ? rg.s.c + c.pic : -1, progress) } catch (e) { console.warn('pictures', e) } }
+  const list = [], seen = new Set();
+  let dup = 0, pics = 0, sysN = 0;
+  for (let i = h.row + 1; i < rows.length; i++) {
+    const row = rows[i] || [];
+    const bc = cleanBc(row[c.bc]);
+    if (!bc || /^(total|សរុប)/i.test(bc)) continue;
+    const k = keyOf(bc);
+    if (seen.has(k)) { dup++; continue }
+    seen.add(k);
+    const name = c.name >= 0 ? cleanTxt(row[c.name]) : '';
+    let ppc = c.ppc >= 0 ? toNum(row[c.ppc]) : null;
+    if (!(ppc > 0)) ppc = ppcFromName(name);
+    const sys = c.sys >= 0 ? toNum(row[c.sys]) : null;
+    if (sys != null) sysN++;
+    let img = images.get(rg.s.r + i + 1) || '';
+    if (!img && c.pic >= 0) img = urlFromCell(ws[XLSX.utils.encode_cell({r: rg.s.r + i, c: rg.s.c + c.pic})]);
+    if (img) pics++;
+    let bc2 = c.bc2 >= 0 ? cleanBc(row[c.bc2]) : '';
+    if (bc2 && keyOf(bc2) === k) bc2 = '';
+    list.push({bc, bc2, name, group: c.grp >= 0 ? cleanTxt(row[c.grp]) : '', ppc: ppc > 0 ? Math.round(ppc) : null, sys, img});
+  }
+  if (!list.length) throw new Error('No products found under the BARCODE column of ' + file.name + '.');
+  return {file: file.name, at: Date.now(), items: list, pics, dup, hasSys: sysN > 0, sheet: sn};
+}
+
+/* ---------- counting ---------- */
+function pushLog(e, bc) {
+  e.before = S.counts[bc] ? clone(S.counts[bc]) : null;
+  S.log.push(e);
+  let n = 0;
+  for (let i = S.log.length - 1; i >= 0; i--) if ('before' in S.log[i] && ++n > 30) delete S.log[i].before;
+}
+function startRecount(it, scope) {
+  if (!S.counts[it.bc]) S.counts[it.bc] = {rounds: [{no: 1, scope: 'UDB', at: Date.now(), loc: {U: null, D: null, B: null}}]};
+  const rec = S.counts[it.bc], last = lastR(it.bc);
+  pushLog({t: Date.now(), type: 'recount', bc: it.bc, scope: 'UDB', round: last.no + 1, by: S.settings.counter}, it.bc);
+  rec.rounds.push({no: last.no + 1, scope: 'UDB', at: Date.now(), loc: {U: null, D: null, B: null}});
+}
+
+/* ---------- scanning ---------- */
+function onScan(raw, manual) {
+  const code = String(raw).trim().replace(/\s+/g, '');
+  if (!code) return;
+  if (S.settings.scanOnly && manual) { showAlert('typed', code, null); return }
+  if (!items().length) { showAlert('nolist', code, lookup(idxA, code)); return }
+  const it = lookup(idxC, code);
+  if (it) {
+    if (modeRec() && needsRec(it)) { startRecount(it, 'UDB'); S.log[S.log.length - 1].auto = true; save(); cloudPut(it.bc) }
+    if (modeRec() && !isRec(it)) { showAlert('notrec', code, {name: nm(it), img: imgOf(it), ppc: ppcOf(it)}, it); return }
+    if (!modeRec() && isRec(it)) { showAlert('inrec', code, {name: nm(it), img: imgOf(it), ppc: ppcOf(it)}, it); return }
+    beepFound(); openSheet(it, code); return;
+  }
+  const m = lookup(idxA, code);
+  S.log.push({t: Date.now(), type: 'wrong', bc: code, name: m ? m.name : '', known: !!m, by: S.settings.counter});
+  save(); renderAll();
+  showAlert(m ? 'wrong' : 'unknown', code, m);
+}
+const ALERTS = {
+  wrong: {k: 'Wrong product · ផលិតផលខុស', t: 'Not on the count list', km: 'ផលិតផលនេះមិនស្ថិតក្នុងបញ្ជីរាប់ស្តុកទេ', h: "Don't count it. Put it aside and scan the next product."},
+  unknown: {k: 'Unknown barcode · បាកូដមិនស្គាល់', t: 'Not on the count list', km: 'បាកូដនេះមិនមានក្នុងបញ្ជីរាប់ស្តុកទេ', h: "Don't count it. Check the barcode or show it to the supervisor."},
+  typed: {k: 'Please scan · សូមស្កេន', t: 'Barcode was typed by hand', km: 'មិនអនុញ្ញាតឱ្យវាយបាកូដដោយដៃទេ', h: 'Scan the barcode with the PDA. A supervisor can allow typing in Setup.'},
+  notrec: {k: 'Recount mode · រាប់ឡើងវិញ', t: 'Not on the recount list', km: 'ផលិតផលនេះមិនស្ថិតក្នុងបញ្ជីរាប់ឡើងវិញទេ', h: 'Recount only the products on the list. To count it normally, switch to Count.', alt: ['count', 'Switch to Count and open it']},
+  inrec: {k: 'Recount product · ត្រូវរាប់ឡើងវិញ', t: 'This product is on the recount list', km: 'ផលិតផលនេះត្រូវរាប់ឡើងវិញ', h: 'Count it again in Recount.', alt: ['recount', 'Switch to Recount and open it']},
+  nolist: {k: 'No count list · មិនទាន់មានបញ្ជី', t: 'Upload the count list first', km: 'សូមបញ្ចូលបញ្ជីផលិតផលត្រូវរាប់ជាមុនសិន', h: 'Go to Setup → 1. Count list.'}
+};
+function setPic(el, src, name) { el.textContent = ''; if (src) { const im = new Image(); im.alt = name || ''; im.src = src; el.appendChild(im) } else el.textContent = 'No picture' }
+let altIt = null;
+function showAlert(kind, code, m, it) {
+  const a = ALERTS[kind];
+  $('#alert').className = 'ov alert ' + kind;
+  $('#aKick').textContent = a.k; $('#aTitle').textContent = a.t; $('#aKm').textContent = a.km; $('#aHelp').textContent = a.h;
+  $('#aProd').hidden = kind === 'typed';
+  setPic($('#aPic'), m ? m.img : '', m ? m.name : '');
+  $('#aName').textContent = m ? (m.name || 'No name') : (kind === 'unknown' && !P.all ? 'Name unknown: upload All products in Setup' : 'Product not found in the files');
+  $('#aBc').textContent = code + (m && m.ppc ? ' · 1 ctn = ' + m.ppc + ' pcs' : '');
+  altIt = a.alt ? {m: a.alt[0], it, code} : null;
+  $('#aAlt').hidden = !a.alt; if (a.alt) $('#aAlt').textContent = a.alt[1];
+  $('#alert').hidden = false; document.body.classList.add('modal');
+  if (kind === 'typed' || kind === 'nolist' || kind === 'notrec' || kind === 'inrec') tone([[400, 0.25, 'square']]); else beepBad();
+  $('#aOk').focus();
+}
+function closeAlert() { $('#alert').hidden = true; document.body.classList.remove('modal'); focusScan() }
+$('#aOk').addEventListener('click', closeAlert);
+$('#aAlt').addEventListener('click', () => { const x = altIt; closeAlert(); if (x) { setMode(x.m); if (x.it) { beepFound(); openSheet(x.it, x.code) } } });
+$('#mCount').addEventListener('click', () => setMode('count'));
+$('#mRec').addEventListener('click', () => setMode('recount'));
+
+/* ---------- entry sheet: entry 1, then entry 2 on the next scan ---------- */
+let SH = null;
+const QF = ['#c1', '#p1', '#c2', '#p2'];
+function openSheet(it, code) {
+  let created = false;
+  if (!S.counts[it.bc]) { S.counts[it.bc] = {rounds: [{no: 1, scope: 'UDB', at: Date.now(), loc: {U: null, D: null, B: null}}]}; created = true }
+  SH = {it, created, code: code || ''};
+  $('#sheet').hidden = false; document.body.classList.add('modal');
+  renderSheet();
+}
+const slotVal = l => own(l) ? {c: sumC(l), p: sumP(l)} : null;
+function renderSheet() {
+  const it = SH.it, p = ppcOf(it), r = lastR(it.bc), k = actK(), PL_ = PLACES[k], l = r.loc[k];
+  SH.k = k; SH.v1 = slotVal(l);
+  $('#sRound').hidden = true;
+  $('#sTitle').textContent = (r.no > 1 ? 'Recount' : 'Count') + ' · ' + PL_.en;
+  $('#sTitleKm').textContent = (r.no > 1 ? 'រាប់ឡើងវិញ' : 'រាប់ស្តុក') + ' · ' + PL_.km;
+  setPic($('#sPic'), imgOf(it), nm(it));
+  $('#sName').textContent = nm(it);
+  const sc = keyOf(SH.code || ''), hit = b => b && sc && (keyOf(b) === sc || strip0(keyOf(b)) === strip0(sc));
+  const chip = b => '<span class="bcc' + (hit(b) ? ' on' : '') + '">' + esc(b) + (hit(b) ? ' ✓' : '') + '</span>';
+  $('#sSub').innerHTML = '<div class="bcs">' + chip(it.bc) + (it.bc2 ? chip(it.bc2) : '') + '</div>' + (grpOf(it) ? '<div>' + esc(grpOf(it)) + '</div>' : '');
+  $('#sPpc').textContent = p > 1 ? '1 ctn = ' + p + ' pcs' : 'Counted by piece';
+  const one = p <= 1;
+  $('#lc1').hidden = one; $('#q1').className = 'qty' + (one ? ' one' : '');
+  const v = SH.v1;
+  $('#c1').value = v && !one ? String(v.c) : ''; $('#p1').value = v ? String(one ? v.c * p + v.p : v.p) : '';
+  $('#c1')._val = $('#c1').value; $('#p1')._val = $('#p1').value;
+  $('#bar2').hidden = true;
+  $('#b1n').innerHTML = esc(PL_.en) + ' · <span class="km">' + PL_.km + '</span>';
+  $('#bar1').className = 'bar on' + (v ? ' saved' : '');
+  $('#b1s').hidden = !v; $('#b1s').className = 'bs'; $('#b1s').textContent = v ? 'Saved ' + hm(Math.max(...l.e.map(e => e.t))) : '';
+  $('#sEq').hidden = !v; $('#sEq').textContent = 'Already counted at ' + PL_.en + '. Change the number to the new total, or press Cancel. · បានរាប់រួចហើយ';
+  updTotal();
+  const f = '#' + (one ? 'p' : 'c') + '1';
+  setTimeout(() => { const el = $(f); el.focus(); el.select() }, 30);
+}
+function readBar(n) {
+  const a = $('#c' + n).value, b = $('#p' + n).value, p = ppcOf(SH.it), one = p <= 1;
+  if ((one || a === '') && b === '') return null;
+  return one ? {c: 0, p: parseInt(b, 10) || 0} : {c: parseInt(a, 10) || 0, p: parseInt(b, 10) || 0};
+}
+function updTotal() {
+  if (!SH) return;
+  const p = ppcOf(SH.it), b = readBar(1), t = b ? b.c * p + b.p : 0;
+  $('#b1t').textContent = '';
+  $('#sTot').textContent = t + ' pcs';
+  $('#sTotC').textContent = p > 1 && t >= p ? cp(t, p) : '';
+}
+const same = (a, b) => (!a && !b) || (a && b && a.c === b.c && a.p === b.p);
+function saveSheet() {
+  if (!SH) return;
+  const it = SH.it, bc = it.bc, p = ppcOf(it), r = lastR(bc), k = SH.k, PL_ = PLACES[k];
+  const b = readBar(1), af = '#' + (p <= 1 ? 'p' : 'c') + '1';
+  if (!b) { toast('Enter a quantity. 0 is OK. · សូមបញ្ចូលចំនួន', true); $(af).focus(); return }
+  if (same(b, SH.v1)) { cancelSheet(); toast('No change · ' + PL_.en); return }
+  if (b.c > 9999 || b.p > 99999) { toast('That quantity looks too large. Check it.', true); return }
+  const t = Date.now(), by = S.settings.counter || '';
+  const before = SH.created ? null : clone(S.counts[bc]);
+  r.loc[k] = {e: [{c: b.c, p: b.p, t, by}], carried: false};
+  const here = b.c * p + b.p;
+  cloudPut(bc);
+  S.log.push({t, type: 'count', bc, round: r.no, place: k, c: b.c, p: b.p, tot: here, by, before});
+  let n = 0;
+  for (let i = S.log.length - 1; i >= 0; i--) if ('before' in S.log[i] && ++n > 30) delete S.log[i].before;
+  const key = (r.no > 1 ? 'r' : 'c') + k + ':' + bc;
+  if (S.skip && S.skip.indexOf(key) >= 0) S.skip = S.skip.filter(x => x !== key);
+  SH = null; closeSheetUI(); save(); beepSaved(); renderAll();
+  toast('Saved · ' + PL_.en + ' · ' + here + ' pcs' + (p > 1 && here >= p ? ' (' + cp(here, p) + ')' : ''));
+}
+function closeSheetUI() { $('#sheet').hidden = true; document.body.classList.remove('modal'); focusScan() }
+function cancelSheet() {
+  if (SH && SH.created) { const r = S.counts[SH.it.bc]; if (r && r.rounds.length === 1 && !roundDone(r.rounds[0])) delete S.counts[SH.it.bc] }
+  SH = null; closeSheetUI();
+}
+function scanInSheet(code) {
+  if (!SH) return;
+  if (lookup(idxC, code) === SH.it) { toast('Same product. Enter the quantity. · ផលិតផលដដែល'); return }
+  beepBad(); toast('Another product was scanned. Save or cancel this one first. · សូមរក្សាទុក ឬបោះបង់សិន', true);
+}
+function nextField(inp) {
+  const n = inp.id.slice(1), vis = ['#c' + n, '#p' + n].map(s => $(s)).filter(el => el.offsetParent !== null);
+  const i = vis.indexOf(inp);
+  if (i >= 0 && i < vis.length - 1) { vis[i + 1].focus(); vis[i + 1].select() } else saveSheet();
+}
+function guardQty(inp) {
+  let last = 0, t0 = 0, n = 0, base = '', tm = 0;
+  const burst = () => n >= 5 && (last - t0) / (n - 1) < 30;
+  function takeScan() { const code = inp.value.slice(base.length); inp.value = base; inp._val = base; n = 0; updTotal(); scanInSheet(code) }
+  inp.addEventListener('input', () => {
+    const now = performance.now(), before = inp._val || '';
+    const v = inp.value.replace(/\D/g, ''); if (v !== inp.value) inp.value = v;
+    if (now - last > 100) { base = before; t0 = now; n = 0 }
+    n += Math.max(1, inp.value.length - before.length); last = now; inp._val = inp.value;
+    clearTimeout(tm); tm = setTimeout(() => { if (burst()) takeScan() }, 200);
+    updTotal();
+  });
+  inp.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.keyCode !== 13 && e.key !== 'Tab') return;
+    if (e.key === 'Tab' && !burst()) return;
+    e.preventDefault(); clearTimeout(tm);
+    if (burst() && performance.now() - last < 400) { takeScan(); return }
+    nextField(inp);
+  });
+}
+QF.forEach(s => guardQty($(s)));
+$('#sSave').addEventListener('click', saveSheet);
+$('#sClose').addEventListener('click', cancelSheet);
+
+/* ---------- keyboard: PDA scanners type the barcode and press Enter ---------- */
+const scanEl = $('#scan');
+let sf = {t0: 0, t1: 0, l0: 0, len: 0, bulk: false}, sfTm = 0;
+const fastScan = () => sf.bulk || (sf.len - sf.l0 >= 3 && (sf.t1 - sf.t0) / Math.max(1, sf.len - sf.l0 - 1) < 45);
+function submitScanField() { clearTimeout(sfTm); const v = scanEl.value, man = !fastScan(); scanEl.value = ''; sf = {t0: 0, t1: 0, l0: 0, len: 0, bulk: false}; if (v.trim()) onScan(v, man) }
+scanEl.addEventListener('input', e => {
+  const now = performance.now(), len = scanEl.value.length, prev = sf.len;
+  if (!len) { sf = {t0: 0, t1: 0, l0: 0, len: 0, bulk: false}; return }
+  if (!sf.t0 || now - sf.t1 > 600) { sf.t0 = now; sf.l0 = prev; sf.bulk = false }
+  if (len - prev >= 3) sf.bulk = true;
+  sf.t1 = now; sf.len = len;
+  clearTimeout(sfTm); sfTm = setTimeout(() => { if (scanEl.value.length >= 6 && fastScan()) submitScanField() }, 250);
+});
+scanEl.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.keyCode === 13 || (e.key === 'Tab' && scanEl.value)) { e.preventDefault(); submitScanField() }
+});
+let kb = {s: '', t0: 0, t1: 0}, kbTm = 0;
+const kbFast = () => kb.s.length >= 4 && (kb.t1 - kb.t0) / (kb.s.length - 1) < 45;
+function kbSubmit() {
+  closeZoom();
+  clearTimeout(kbTm);
+  const code = kb.s, man = !kbFast(); kb = {s: '', t0: 0, t1: 0};
+  if (!code) return;
+  if (SH) { scanInSheet(code); return }
+  if (!$('#dlg').hidden) return;
+  if (!$('#alert').hidden) closeAlert();
+  if (tab !== 'scan') showTab('scan');
+  onScan(code, man);
+}
+document.addEventListener('keydown', e => {
+  const t = e.target, tag = t && t.tagName;
+  if (!$('#dlg').hidden && e.key === 'Escape' && dlgDone) { dlgDone(null); return }
+  if (!$('#zoom').hidden && (e.key === 'Escape' || ((e.key === 'Enter' || e.keyCode === 13) && !kb.s))) { e.preventDefault(); closeZoom(); return }
+  if (SH && e.key === 'Escape') { e.preventDefault(); cancelSheet(); return }
+  if (t === scanEl) return;
+  if ((tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') && t.type !== 'checkbox' && t.type !== 'file') return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 'Enter' || e.keyCode === 13) {
+    if (kb.s) { e.preventDefault(); kbSubmit() }
+    else if (!$('#alert').hidden) { e.preventDefault(); closeAlert() }
+    return;
+  }
+  if (e.key === 'Escape' && !$('#alert').hidden) { closeAlert(); return }
+  if (e.key && e.key.length === 1 && e.key !== ' ') {
+    const now = performance.now();
+    if (now - kb.t1 > 600) { kb.s = ''; kb.t0 = now }
+    kb.s += e.key; kb.t1 = now; e.preventDefault();
+    clearTimeout(kbTm); kbTm = setTimeout(() => { if (kb.s.length >= 6 && kbFast()) kbSubmit(); else kb = {s: '', t0: 0, t1: 0} }, 300);
+  }
+});
+let zBack = null, lastQty = null;
+document.addEventListener('focusin', e => { if (e.target && /^[cp][12]$/.test(e.target.id)) lastQty = e.target });
+function openZoom(img) {
+  zBack = document.activeElement;
+  $('#zImg').src = img.src; $('#zCap').textContent = img.alt || '';
+  $('#zoom').hidden = false;
+}
+function closeZoom() {
+  if ($('#zoom').hidden) return;
+  $('#zoom').hidden = true;
+  if (SH) { const f = (lastQty && lastQty.offsetParent !== null) ? lastQty : QF.map(q => $(q)).find(el => el.offsetParent !== null); if (f) f.focus() }
+  else if (zBack && zBack !== document.body && document.contains(zBack) && zBack.offsetParent !== null) zBack.focus(); else focusScan();
+  zBack = null;
+}
+document.addEventListener('click', e => {
+  if (!$('#zoom').hidden) { closeZoom(); e.stopPropagation(); return }
+  const im = e.target.closest('.pic img');
+  if (im) { e.stopPropagation(); openZoom(im) }
+}, true);
+function focusScan() {
+  if (!$('#zoom').hidden) return;
+  if (!$('#login').hidden || !$('#pmenu').hidden) return;
+  if (tab !== 'scan' || SH || !$('#alert').hidden || !$('#dlg').hidden || $('#scanMain').hidden) return;
+  if (document.activeElement !== scanEl) scanEl.focus({preventScroll: true});
+}
+document.addEventListener('click', e => { if (!e.target.closest('button,input,select,label,a,summary,details')) focusScan() });
+window.addEventListener('focus', focusScan);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) focusScan() });
+$('#kbd').addEventListener('click', () => { scanEl.setAttribute('inputmode', 'text'); scanEl.blur(); setTimeout(() => scanEl.focus(), 20) });
+scanEl.addEventListener('blur', () => { scanEl.setAttribute('inputmode', 'none'); $('#scanCard').classList.remove('ready') });
+scanEl.addEventListener('focus', () => $('#scanCard').classList.add('ready'));
+
+/* ---------- access: which menus this user may open (privileges are set in Settings on the Home page) ---------- */
+let ME = null, ACC = null;   // ACC: null = no check (this device only), otherwise the set of allowed menus
+const canTab = t => !ACC || ACC.has(t);
+function applyMenus() {
+  ['scan', 'report', 'setup'].forEach(t => {
+    $('#t-' + t).hidden = !canTab(t);
+    document.querySelectorAll('#pmenu [data-tab="' + t + '"]').forEach(b => { b.hidden = !canTab(t) });
+  });
+  $('#goSetup').hidden = !canTab('setup');
+  $('#noListTx').textContent = canTab('setup') ? 'Upload the list of products to count, then start scanning.' : 'Ask a manager to upload the list of products to count.';
+  $('#pbBack').hidden = !canTab('scan');
+  if (!canTab(tab)) showTab(tab);
+}
+
+/* ---------- views ---------- */
+const TITLES = {scan: ['Scan', 'Scan each product and enter cartons and pieces · ស្កេនផលិតផល'], list: ['Products', 'Everything on the count list and where it stands · បញ្ជីផលិតផល'], report: ['Report', 'Results, differences and Excel export · របាយការណ៍'], setup: ['Setup', 'Product files, count session and scanner · ការកំណត់']};
+function showTab(t) {
+  if (!canTab(t)) t = ['scan', 'report', 'setup'].find(canTab) || 'scan';
+  tab = t; document.body.dataset.tab = t; $('#pmenu').hidden = true;
+  ['scan', 'report', 'setup'].forEach(x => { $('#v-' + x).hidden = x !== t; $('#t-' + x).classList.toggle('on', x === t) });
+  $('#pTitle').textContent = TITLES[t][0]; $('#pSub').textContent = TITLES[t][1];
+  renderAll(); window.scrollTo(0, 0); focusScan();
+}
+$('#nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.tab) showTab(b.dataset.tab) });
+$('#goSetup').addEventListener('click', () => showTab('setup'));
+
+const rec0 = it => S.counts[it.bc] ? S.counts[it.bc].rounds : [];
+const isRec = it => rec0(it).length > 1;
+const roundTot = (r, p) => r ? LK.reduce((s, k) => s + sumL(r.loc[k], p), 0) : 0;
+const roundDone = r => !!r && LK.some(k => own(r.loc[k]));
+const r1Counted = it => roundFinal(rec0(it)[0], 'c');
+const modeRec = () => S.settings.mode === 'recount';
+const needsRec = it => hasSys() && it.sys != null && !isRec(it) && r1Counted(it) && roundTot(rec0(it)[0], ppcOf(it)) !== it.sys;
+const pendRec = it => status(it) === 'recount' || needsRec(it);
+function setMode(m) {
+  S.settings.mode = m; save(); PV.n = 100; PV.f = '';
+  document.body.classList.toggle('mode-rec', m === 'recount');
+  document.querySelector('meta[name=theme-color]').content = m === 'recount' ? '#b54708' : '#2563eb';
+  renderAll(); focusScan();
+}
+function counts() {
+  const c = {all: 0, none: 0, partial: 0, counted: 0, recount: 0, diff: 0, match: 0, over: 0, short: 0, pcs: 0};
+  items().forEach(it => { c.all++; const s = status(it); c[s]++; if (s === 'counted') c.pcs += totalOf(it); const d = diffOf(it); if (d != null) { if (d === 0) c.match++; else { c.diff++; if (d > 0) c.over++; else c.short++ } } });
+  c.wrong = S.log.filter(x => x.type === 'wrong').length;
+  c.recAll = 0; c.recDone = 0; c.c1 = 0;
+  items().forEach(it => { if (needsRec(it)) c.recAll++; else if (isRec(it)) { c.recAll++; if (status(it) === 'counted') c.recDone++ } if (r1Counted(it)) c.c1++ });
+  c.recount = c.recAll - c.recDone;
+  return c;
+}
+/* the list for the place this device is counting at */
+function placeView() {
+  const R_ = modeRec(), k = actK(), sc = R_ ? 'r' : 'c', fin = finOf(sc, k);
+  const pool = R_ ? items().filter(it => isRec(it) || needsRec(it)) : items();
+  const rOf = it => R_ ? (isRec(it) ? lastR(it.bc) : null) : rec0(it)[0];
+  const here = it => { const r = rOf(it); return own(r && r.loc[k]) };
+  const doneL = pool.filter(here), left = pool.filter(it => !here(it));
+  return {R_, k, sc, fin, pool, rOf, doneL, left, tot: pool.length, done: doneL.length + (fin ? left.length : 0)};
+}
+function renderPbar() {
+  const c = counts(), R_ = modeRec(), V = placeView(), tot = V.tot, done = V.done;
+  $('#pbP').textContent = done + '/' + tot;
+  $('#pbBar').style.width = (tot ? done / tot * 100 : 0) + '%';
+  $('#pmC').setAttribute('aria-pressed', String(!R_)); $('#pmR').setAttribute('aria-pressed', String(R_));
+  $('#pmRN').textContent = c.recount || '';
+  $('#pbT').textContent = TITLES[tab][0];
+  $('#pmSess').textContent = S.settings.branch + ' · ' + dmy(S.session.date) + (S.settings.counter ? ' · ' + S.settings.counter : '');
+  Array.prototype.forEach.call(document.querySelectorAll('#pmenu button'), b => b.classList.toggle('on', b.dataset.tab === tab));
+}
+$('#pmC').addEventListener('click', () => { $('#pmenu').hidden = true; setMode('count') });
+$('#pmR').addEventListener('click', () => { $('#pmenu').hidden = true; setMode('recount') });
+$('#pbBack').addEventListener('click', () => showTab('scan'));
+$('#pbMenu').addEventListener('click', e => { e.stopPropagation(); $('#pmenu').hidden = !$('#pmenu').hidden; renderPbar() });
+$('#pmenu').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.tab) showTab(b.dataset.tab) });
+async function logOut() {
+  $('#pmenu').hidden = true;
+  const v = await ask('Sign out ' + uid() + '?', 'Counts are already saved. The next person signs in with their own User ID. · ចាកចេញ', [{v: 1, label: 'Sign out · ចាកចេញ', cls: 'x'}, {v: null, label: 'Cancel · បោះបង់'}]);
+  if (!v) return;
+  if (CLOUD && window.firebase) { try { await firebase.auth().signOut() } catch (e) {} }
+  location.replace('index.html');
+}
+const goHome = () => { location.href = 'index.html#home' };
+$('#t-home').addEventListener('click', goHome);
+$('#pmHome').addEventListener('click', goHome);
+$('#lgHome').addEventListener('click', goHome);
+$('#lgOut').addEventListener('click', async () => { try { await firebase.auth().signOut() } catch (e) {} location.replace('index.html') });
+$('#t-out').addEventListener('click', logOut);
+$('#pmOut').addEventListener('click', logOut);
+document.addEventListener('click', e => { if (!$('#pmenu').hidden && !e.target.closest('#pmenu,#pbMenu')) $('#pmenu').hidden = true });
+function renderHead() {
+  renderPbar();
+  $('#sCloud').textContent = CLOUD ? (navigator.onLine ? 'Cloud · online' : 'Offline · will sync') : 'This device only';
+  $('#sBranch').textContent = S.settings.branch; $('#sDate').textContent = dmy(S.session.date); $('#sCounter').textContent = S.settings.counter || 'Not set';
+  $('#pMeta').textContent = S.settings.branch + ' · ' + dmy(S.session.date) + (S.settings.counter ? ' · ' + S.settings.counter : '');
+  const c = counts();
+  $('#demoBar').hidden = !(P.count && P.count.demo);
+}
+const $$ = s => Array.prototype.slice.call(document.querySelectorAll(s));
+let PV = {v: 'todo', n: 100}, NEXT = null;
+$('#ncSkip').addEventListener('click', () => {
+  if (!NEXT) return;
+  const key = (modeRec() ? 'r' : 'c') + actK() + ':' + NEXT;
+  S.skip = (S.skip || []).filter(x => x !== key); S.skip.push(key);
+  const it = lookup(idxC, NEXT); save(); renderScan(); focusScan();
+  toast('Skipped ' + (it ? nm(it) : '') + ' · moved to the end');
+});
+const roundT = r => r ? Math.max(0, ...LK.map(l => own(r.loc[l]) ? Math.max(...r.loc[l].e.map(e => e.t)) : 0)) : 0;
+const lastT = it => { const r = lastR(it.bc); return r ? Math.max(0, ...LK.map(l => own(r.loc[l]) ? Math.max(...r.loc[l].e.map(e => e.t)) : 0)) : 0 };
+$('#plMore').addEventListener('click', () => { PV.n += 100; renderScan(); focusScan() });
+$('#lhLg').addEventListener('mousedown', e => e.preventDefault());
+$('#lhLg').addEventListener('click', e => {
+  const b = e.target.closest('button[data-f]'); if (!b) return;
+  PV.f = PV.f === b.dataset.f ? '' : b.dataset.f; PV.n = 100;
+  renderScan(); focusScan();
+  const h = $('#lhLg').closest('.feed'); if (h && h.getBoundingClientRect().top < 0) h.scrollIntoView({block: 'start'});
+});
+function setPlace(pl) {
+  S.settings.place = pl; save(); PV.n = 100; renderAll();
+  const P_ = PLACES[actK()]; toast('Counting at ' + P_.en + ' · ' + P_.km); focusScan();
+}
+LK.forEach(k => $('#pl' + k).addEventListener('click', () => setPlace(PLACES[k].id)));
+function setFin(sc, k, v) {
+  S.fin = S.fin || {c: {}, r: {}}; S.fin[sc] = S.fin[sc] || {};
+  if (v) S.fin[sc][k] = v; else delete S.fin[sc][k];
+  if (CLOUD && fdb && user) bRef().set({['fin_' + sc + k]: v || null}, {merge: true}).catch(cloudErr);
+}
+async function toggleFinish() {
+  const V = placeView(), P_ = PLACES[V.k], what = (V.R_ ? 'recount at ' : '') + P_.en;
+  if (V.fin) {
+    const v = await ask('Reopen ' + what + '? · បើកវិញ', 'Products not scanned at ' + P_.en + ' will no longer count as 0 there.', [{v: 1, label: 'Reopen ' + P_.en, cls: 'p'}, {v: null, label: 'Cancel'}]);
+    if (!v) return;
+    setFin(V.sc, V.k, null); save(); renderAll(); toast(P_.en + ' is open again');
+    return;
+  }
+  const n = V.left.length;
+  const v = await ask('Finish ' + what + '? · បញ្ចប់', (n ? n + ' product' + (n === 1 ? '' : 's') + ' not scanned at ' + P_.en + ' will count as 0 there. ' : 'Every product was scanned here. ') + 'You can still scan here later, or reopen it.', [{v: 1, label: 'Finish ' + P_.en, cls: 'p'}, {v: null, label: 'Cancel'}]);
+  if (!v) return;
+  setFin(V.sc, V.k, {t: Date.now(), by: S.settings.counter || ''});
+  if (V.sc === 'r' && allFin('r')) items().filter(needsRec).forEach(it => { startRecount(it, 'UDB'); cloudPut(it.bc) });
+  save(); renderAll();
+  toast(allFin(V.sc) ? 'All 3 places finished · results are ready' : P_.en + ' finished');
+}
+$('#pFin').addEventListener('mousedown', e => e.preventDefault());
+$('#pFin').addEventListener('click', toggleFinish);
+function renderScan() {
+  const k = actK();
+  LK.forEach(x => $('#pl' + x).setAttribute('aria-pressed', String(x === k)));
+  const has = items().length > 0;
+  $('#scanEmpty').hidden = has; $('#scanMain').hidden = !has;
+  $('#kbd').hidden = S.settings.scanOnly;
+  scanEl.setAttribute('inputmode', 'none');
+  if (!has) return;
+  const c = counts(), V = placeView(), R_ = V.R_, PL_ = PLACES[k];
+  $('#mCount').setAttribute('aria-pressed', String(!R_)); $('#mRec').setAttribute('aria-pressed', String(R_));
+  $('#mRecN').textContent = c.recount || '';
+  LK.forEach(x => { $('#pl' + x).querySelector('em').textContent = finOf(V.sc, x) ? ' ✓' : '' });
+  const tot = V.tot, done = V.done, bal = tot - done, pct = tot ? Math.round(done / tot * 100) : 0;
+  $('#pgN').innerHTML = done + '<small> / ' + tot + ' · ' + esc(PL_.en) + '</small>';
+  $('#pgPct').textContent = pct + '%';
+  $('#progBar').style.width = pct + '%';
+  $('#pgBal').textContent = bal;
+  $('#pgRec').innerHTML = !R_ && c.recount ? 'Recount <b>' + c.recount + '</b>' : '';
+  $('#pst').classList.toggle('done', !!V.fin);
+  $('#pstT').innerHTML = V.fin ? '<b>✓ ' + esc(PL_.en) + ' finished</b> ' + hm(V.fin.t) + ' · not scanned = 0' : '<b>' + esc(PL_.en) + '</b> · ' + V.doneL.length + ' counted · ' + V.left.length + ' left';
+  $('#pFin').textContent = V.fin ? 'Reopen' : 'Finish ' + PL_.s;
+  $('#pst').hidden = !tot;
+  /* one list for this place: to scan first (first one = NEXT), then counted here, newest first */
+  const sk = S.skip || [], skk = it => V.sc + k + ':' + it.bc, skipped = it => sk.indexOf(skk(it)) >= 0;
+  const todo = V.fin ? [] : V.left.filter(it => !skipped(it)).concat(sk.map(x => V.left.find(it => skk(it) === x)).filter(Boolean));
+  const nx = todo[0];
+  NEXT = nx ? nx.bc : null;
+  $('#nextCard').hidden = !nx;
+  if (nx) { setPic($('#ncPic'), imgOf(nx), nm(nx)); $('#ncName').textContent = nm(nx); $('#ncBc').textContent = nx.bc; $('#ncPpc').textContent = (ppcOf(nx) > 1 ? '1 ctn = ' + ppcOf(nx) + ' pcs' : 'Counted by piece') + (skipped(nx) ? ' · skipped before' : ''); $('#ncSkip').disabled = todo.length < 2 }
+  const IN = new Map();
+  const inf = it => {
+    if (IN.has(it)) return IN.get(it);
+    const p = ppcOf(it), r = V.rOf(it), l = r && r.loc[k];
+    const fn = R_ ? status(it) === 'counted' : r1Counted(it);
+    const fr = R_ ? r : (isRec(it) && status(it) === 'counted' ? lastR(it.bc) : rec0(it)[0]);
+    const t = roundTot(fr, p), d = fn && hasSys() && it.sys != null ? t - it.sys : null;
+    const x = {p, here: sumL(l, p), t, d, fn, k: !fn ? 'wait' : d == null ? 'match' : d < 0 ? 'short' : d > 0 ? 'over' : 'match', tm: own(l) ? Math.max(...l.e.map(e => e.t)) : 0};
+    IN.set(it, x); return x;
+  };
+  const doneL = V.doneL.slice().sort((a, b) => inf(b).tm - inf(a).tm);
+  const tally = {wait: 0, short: 0, over: 0, match: 0};
+  doneL.forEach(it => tally[inf(it).k]++);
+  $('#lhT').textContent = (R_ ? 'Recount · ' : '') + PL_.en;
+  const skN = todo.filter(skipped).length, F = PV.f || '', nfL = V.fin ? V.left : [];
+  const chip = (f, cls, label, n) => '<button type="button" tabindex="-1" data-f="' + f + '" class="' + cls + (F === f ? ' on' : '') + '" aria-pressed="' + (F === f) + '">' + label + ' ' + n + (F === f ? '<span class="x" aria-hidden="true">✕</span>' : '') + '</button>';
+  const lg = $('#lhLg'); lg.classList.toggle('f', !!F);
+  lg.innerHTML = (V.fin ? chip('nf', 'l-todo', 'Not found', nfL.length) : chip('todo', 'l-todo', R_ ? 'To recount' : 'To scan', todo.length - skN)) + (skN || F === 'skip' ? chip('skip', 'l-skip', 'Skipped', skN) : '') + (tally.wait || F === 'wait' ? chip('wait', 'l-wait', 'Waiting', tally.wait) : '') + (hasSys() ? chip('short', 'l-short', 'Short', tally.short) + chip('over', 'l-over', 'Over', tally.over) + chip('match', 'l-match', 'Equal', tally.match) : chip('done', 'l-match', 'Counted', doneL.length - tally.wait));
+  const rest = todo.slice(1), tset = new Set(rest), nfset = new Set(nfL);
+  const list = !F ? rest.concat(doneL) : F === 'todo' ? rest.filter(it => !skipped(it)) : F === 'skip' ? rest.filter(skipped) : F === 'nf' ? nfL : doneL.filter(it => F === 'done' ? inf(it).fn : inf(it).k === F);
+  const FE = {todo: nx && !skipped(nx) ? 'Only the NEXT product is left to scan here.' : 'Nothing left to scan here.', skip: nx && skipped(nx) ? 'Only the NEXT product is skipped.' : 'No skipped products.', wait: 'Nothing is waiting for other places.', short: 'No short products here.', over: 'No over products here.', match: 'No equal products here.', done: 'Nothing counted here yet.', nf: 'Every product was found here.'};
+  const emptyTxt = F ? FE[F] + ' Tap the chip again to see all.' : R_ && !tot ? (hasSys() ? 'No differences yet. Products whose total is different from system stock appear here when all 3 places are counted.' : 'Recount needs system stock. Add a Stock Qty. Pcs column to the count list.') : V.fin ? 'Nothing was counted at ' + PL_.en + '.' : 'No products on the count list.';
+  const pic = it => '<div class="pic">' + (imgOf(it) ? '<img alt="' + esc(nm(it)) + '" loading="lazy" src="' + esc(imgOf(it)) + '">' : '') + '</div>';
+  $('#pl').innerHTML = list.length ? list.slice(0, PV.n).map(it => {
+    const isTodo = tset.has(it), isNf = nfset.has(it), x = inf(it);
+    const sub = esc(it.bc) + (x.p > 1 ? ' · 1 ctn = ' + x.p + ' pcs' : '') + (isTodo && skipped(it) ? '<span class="rtag sk">Skipped</span>' : '') + (!R_ && pendRec(it) ? '<span class="rtag">Recount</span>' : !R_ && isRec(it) ? '<span class="rtag">Recounted</span>' : '') + (isTodo || isNf ? '' : '<span class="tm"><svg class="i"><use href="#i-clock"/></svg>' + hm(x.tm) + '</span>');
+    const right = isTodo ? '' : isNf ? '<b>0 pcs</b><span class="dtg nf">Not found</span>' : '<b>' + x.here + ' pcs</b>' + (!x.fn ? '<span class="dtg wait">Waiting</span>' : x.d == null ? '<span class="dtg match">✓ Counted</span>' : x.d === 0 ? '<span class="dtg match">✓ Equal</span>' : x.d < 0 ? '<span class="dtg short">▼ ' + (-x.d) + ' Short</span>' : '<span class="dtg over">▲ +' + x.d + ' Over</span>');
+    return '<li class="pi ' + (isTodo ? (skipped(it) ? 'st-skip' : 'st-todo') : isNf ? 'st-todo' : 'st-' + x.k) + '">' + pic(it) + '<div><div class="nm">' + esc(nm(it)) + '</div><div class="sub">' + sub + '</div></div><div class="pr">' + right + '</div></li>';
+  }).join('') : '<li class="pempty">' + emptyTxt + '</li>';
+  $('#plMore').hidden = list.length <= PV.n;
+  const demo = P.count && P.count.demo;
+  $('#demoScan').hidden = !demo;
+  if (demo && !$('#demoChips').children.length) {
+    const cl = items().map(it => '<button class="chip" data-bc="' + esc(it.bc) + '">' + esc(nm(it).replace(/\s*\(.*\)$/, '')) + '</button>');
+    const wr = P.all ? P.all.items.filter(x => !lookup(idxC, x.bc)).map(x => '<button class="chip x" data-bc="' + esc(x.bc) + '">Wrong: ' + esc(x.name.replace(/\s*\(.*\)$/, '')) + '</button>') : [];
+    $('#demoChips').innerHTML = cl.concat(wr, ['<button class="chip x" data-bc="8850123456789">Unknown barcode</button>']).join('');
+  }
+}
+$('#demoChips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) onScan(b.dataset.bc, false) });
+
+function chipsHTML(defs, cur) { return defs.map(d => '<button class="chip" data-f="' + d[0] + '" aria-pressed="' + (d[0] === cur) + '">' + esc(d[1]) + ' <em>' + d[2] + '</em></button>').join('') }
+const ST = {none: ['To count', ''], partial: ['In progress', 'partial'], counted: ['Counted', 'counted'], recount: ['Recount', 'recount']};
+
+let RF = null;
+function renderReport() {
+  const c = counts(), sys = hasSys();
+  if (!RF || (!sys && ['short', 'over', 'equal'].indexOf(RF) >= 0)) RF = 'all';
+  const tiles = [[c.counted, 'Counted', '', ' / ' + c.all, 'Counted'], [c.all - c.counted, 'Not counted', c.all - c.counted ? 'wn' : '', '', 'Left'], [c.recDone, 'Recounted', c.recAll ? 'wn' : '', ' / ' + c.recAll, 'Recount']];
+  if (sys) tiles.push([c.over, 'Over', c.over ? 'ovr' : ''], [c.short, 'Short', c.short ? 'bad' : '']);
+  $('#rTiles').style.gridTemplateColumns = 'repeat(' + tiles.length + ', minmax(0, 1fr))';
+  $('#rTiles').innerHTML = tiles.map(t => '<div class="kpi ' + t[2] + '"><span><i class="kl">' + t[1] + '</i><i class="ks">' + (t[4] || t[1]) + '</i></span><b>' + t[0] + (t[3] ? '<small>' + t[3] + '</small>' : '') + '</b></div>').join('');
+  const plc = sc => LK.map(k => { const f = finOf(sc, k); return '<span class="' + (f ? 'f' : '') + '">' + (f ? '✓ ' : '') + esc(PLACES[k].en) + (f ? ' ' + hm(f.t) : ' · open') + '</span>' }).join('');
+  $('#rPl').innerHTML = '<b>Count</b>' + plc('c') + (c.recAll ? '<b>Recount</b>' + plc('r') : '');
+  const defs = [['all', 'All', c.all]];
+  if (sys) defs.push(['short', 'Short', c.short], ['over', 'Over', c.over], ['equal', 'Equal', c.match]);
+  defs.push(['partial', 'In progress', c.partial], ['none', 'Not counted', c.none], ['recount', 'Waiting recount', c.recount], ['recd', 'Recounted', c.recDone]);
+  $('#rf').innerHTML = chipsHTML(defs, RF);
+  const flt = it => { const d = diffOf(it); switch (RF) { case 'all': return true; case 'short': return d != null && d < 0; case 'over': return d != null && d > 0; case 'equal': return d === 0; case 'recd': return isRec(it) && status(it) === 'counted'; case 'recount': return pendRec(it); default: return status(it) === RF } };
+  const rows = items().filter(flt);
+  const ph = LK.map((k, i) => '<th' + (i ? '' : ' class="sep"') + '>' + PLACES[k].s + '</th>').join('') + '<th class="n">Total</th>';
+  const head = '<thead><tr><th rowspan="2">Product</th><th class="grp" colspan="4">Count</th><th class="grp rc" colspan="4">Recount</th>' + (sys ? '<th class="n sep" rowspan="2">System</th><th class="n" rowspan="2">Diff.</th>' : '') + '<th rowspan="2">Status</th></tr><tr>' + ph + ph + '</tr></thead>';
+  const ec = (r, k, sc, p, lab, sep) => { const l = r && r.loc[k]; return '<td class="' + (sep ? 'sep' : '') + '" data-l="' + lab + '">' + (own(l) ? '<span class="ev">' + esc(entryTxt(sumC(l), sumP(l), p)) + '<small>' + hm(Math.max(...l.e.map(e => e.t))) + '</small></span>' : (sc === 'c' || r) && finOf(sc, k) ? '<span class="nf">0</span>' : '') + '</td>' };
+  const cells = (r, sc, p, g) => LK.map((k, i) => ec(r, k, sc, p, g + ' · ' + PLACES[k].s, !i)).join('');
+  $('#rTbl').innerHTML = head + '<tbody>' + (rows.length ? rows.map(it => {
+    const s = status(it), r = lastR(it.bc), p = ppcOf(it), d = diffOf(it);
+    const r1 = rec0(it)[0], rr = isRec(it) ? r : null, f1 = r1Counted(it), d1 = roundDone(r1), fr = rr && roundFinal(rr, 'r');
+    const wait = (rd, sc) => '<span class="wait">waiting · ' + missing(rd, sc).map(k => PLACES[k].s).join(', ') + '</span>';
+    return '<tr><td class="pn" data-l="Product"><div class="pc"><div class="pic sm">' + (imgOf(it) ? '<img alt="' + esc(nm(it)) + '" loading="lazy" src="' + esc(imgOf(it)) + '">' : '') + '</div><div><b>' + esc(nm(it)) + '</b><div class="sub">' + esc(it.bc) + '</div></div></div></td>' +
+      cells(r1, 'c', p, 'Count') + '<td class="n' + (f1 && !rr ? ' bt' : '') + '" data-l="Count total">' + (f1 ? roundTot(r1, p) : d1 ? wait(r1, 'c') : '') + '</td>' +
+      cells(rr, 'r', p, 'Recount') + '<td class="n' + (fr ? ' bt' : '') + '" data-l="Recount total">' + (rr ? (fr ? roundTot(rr, p) : roundDone(rr) ? wait(rr, 'r') : '<span class="wait">waiting</span>') : needsRec(it) ? '<span class="wait">waiting</span>' : '') + '</td>' +
+      (sys ? '<td class="n sep" data-l="System">' + (it.sys == null ? '' : it.sys) + '</td><td class="n ' + (d == null ? '' : d < 0 ? 'neg' : d > 0 ? 'pos' : 'zero') + '" data-l="Difference">' + (d == null ? '' : d === 0 ? '0' : signed(d)) + '</td>' : '') +
+      '<td data-l="Status"><span class="pill ' + ST[s][1] + (d ? (d > 0 ? ' over' : ' diff') : '') + '">' + (d ? (d > 0 ? 'Over' : 'Short') : d === 0 ? 'Equal' : ST[s][0]) + (rr && s === 'counted' ? ' · recount' : '') + '</span>' + (needsRec(it) ? ' <span class="pill recount">Recount</span>' : '') + '</td></tr>';
+  }).join('') : '<tr><td class="emp" colspan="13">Nothing in this filter.</td></tr>') + '</tbody>';
+}
+$('#rf').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { RF = b.dataset.f; renderReport() } });
+
+function fileTxt(f, kind) {
+  if (!f) return kind === 'count' ? 'No file yet. Products scanned must be on this list.' : 'No file. Wrong scans will show the barcode only.';
+  if (f.demo) return 'Demo · ' + f.items.length + ' products';
+  return f.file + ' · ' + f.items.length + ' products · loaded ' + dmy(ymd(f.at)) + ' ' + hm(f.at);
+}
+function renderSetup() {
+  $('#setBranch').value = S.settings.branch;
+  if ($('#setBranch').value !== S.settings.branch) { const o = document.createElement('option'); o.textContent = S.settings.branch; $('#setBranch').appendChild(o); $('#setBranch').value = S.settings.branch }
+  if (document.activeElement !== $('#setCounter')) $('#setCounter').value = S.settings.counter;
+  $('#setCounter').disabled = CLOUD; $('#acctCard').hidden = !CLOUD; $('#acctId').textContent = ME ? ME.name + ' (' + ME.uid + ')' : uid();
+  $('#setDate').value = S.session.date;
+  $('#setScanOnly').checked = S.settings.scanOnly; $('#setSound').checked = S.settings.sound;
+  if (!busy.count) $('#fsCount').textContent = fileTxt(P.count, 'count');
+  if (!busy.all) $('#fsAll').textContent = fileTxt(P.all, 'all');
+  $('#rmCount').hidden = !P.count; $('#rmAll').hidden = !P.all;
+  $('#dropCount').classList.toggle('has', !!P.count); $('#dropAll').classList.toggle('has', !!P.all);
+}
+function renderAll() { renderHead(); if (tab === 'scan') renderScan(); if (tab === 'report') renderReport(); if (tab === 'setup') renderSetup() }
+
+function fillBranches(list) {
+  const sel = $('#setBranch'), cur = S.settings.branch;
+  sel.innerHTML = list.map(b => '<option>' + esc(b) + '</option>').join('');
+  if (list.length && !list.includes(cur)) { S.settings.branch = list[0]; S.counts = {}; save(); if (fdb && user) attach() }
+  sel.value = S.settings.branch;
+}
+$('#setBranch').addEventListener('change', e => { S.settings.branch = e.target.value; if (CLOUD && user) { S.counts = {}; attach() } save(); renderAll() });
+$('#setCounter').addEventListener('input', e => { S.settings.counter = e.target.value.trim(); save(); renderHead() });
+$('#setDate').addEventListener('change', e => { S.session.date = e.target.value || today(); if (CLOUD && user) bRef().set({date: S.session.date}, {merge: true}); save(); renderHead() });
+$('#setScanOnly').addEventListener('change', e => { S.settings.scanOnly = e.target.checked; save() });
+$('#setSound').addEventListener('change', e => { S.settings.sound = e.target.checked; save() });
+
+const busy = {count: false, all: false};
+function setBusy(kind, msg) { busy[kind] = !!msg; const el = kind === 'count' ? $('#fsCount') : $('#fsAll'); el.classList.toggle('busy', !!msg); if (msg) el.textContent = msg; else renderSetup() }
+async function upload(kind, f) {
+  setBusy(kind, 'Reading ' + f.name + '…');
+  let clearCloud = false;
+  try {
+    const res = await readProducts(f, m => setBusy(kind, m));
+    if (kind === 'count') {
+      const demo = P.count && P.count.demo;
+      if (demo) { S = newState(S.settings); if (P.all && P.all.demo) P.all = null; $('#demoChips').innerHTML = '' }
+      else if (Object.keys(S.counts).length) {
+        const v = await ask('Keep the counts already entered?', 'Counts are matched to the new list by barcode.', [{v: 'keep', label: 'Keep counts', cls: 'p'}, {v: 'new', label: 'Start a new count'}, {v: null, label: 'Cancel upload'}]);
+        if (!v) { setBusy(kind, ''); return }
+        if (v === 'new') { S = newState(S.settings); clearCloud = true }
+      }
+      P.count = res;
+    } else {
+      if (P.all && P.all.demo && P.count && P.count.demo) { S = newState(S.settings); P.count = null; $('#demoChips').innerHTML = '' }
+      P.all = res;
+    }
+    if (CLOUD) { setBusy(kind, 'Saving to the cloud…'); if (clearCloud) await cloudClearCounts(); await cloudPutList(kind, res) }
+    await sset('pCount', P.count); await sset('pAll', P.all); save();
+    rebuild(); setBusy(kind, '');
+    toast(res.items.length + ' products loaded' + (res.pics ? ' with ' + res.pics + ' pictures' : ''));
+    renderAll();
+  } catch (err) { setBusy(kind, ''); toast(err.message || 'Could not read the file', true) }
+}
+$('#upCount').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) upload('count', f) });
+$('#upAll').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) upload('all', f) });
+['#dropCount', '#dropAll'].forEach(sel => {
+  const el = $(sel);
+  el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('over') });
+  el.addEventListener('dragleave', () => el.classList.remove('over'));
+  el.addEventListener('drop', e => { e.preventDefault(); el.classList.remove('over'); const f = e.dataTransfer && e.dataTransfer.files[0]; if (f) upload(el.dataset.kind, f) });
+});
+$('#rmCount').addEventListener('click', async () => {
+  const v = await ask('Remove the count list?', 'All counts and scans are cleared too.', [{v: 1, label: 'Remove list and counts', cls: 'x'}, {v: null, label: 'Cancel'}]);
+  if (!v) return;
+  if (P.all && P.all.demo) P.all = null;
+  P.count = null; S = newState(S.settings); $('#demoChips').innerHTML = '';
+  if (CLOUD) { await cloudPutList('count', null); await cloudClearCounts() }
+  await sset('pCount', null); await sset('pAll', P.all); save(); rebuild(); renderAll();
+});
+$('#rmAll').addEventListener('click', async () => { if (CLOUD) await cloudPutList('all', null); P.all = null; await sset('pAll', null); rebuild(); renderAll() });
+$('#newCount').addEventListener('click', async () => {
+  const v = await ask('Start a new count?', 'All counts, recounts and wrong scans are cleared. Both files stay loaded.', [{v: 1, label: 'Clear counts and start', cls: 'x'}, {v: null, label: 'Cancel'}]);
+  if (!v) return;
+  S = newState(S.settings); if (CLOUD) await cloudClearCounts(); save(); renderAll(); toast('New count started');
+});
+$('#clearDemo').addEventListener('click', async () => { P.count = null; P.all = null; S = newState(S.settings); $('#demoChips').innerHTML = ''; await sset('pCount', null); await sset('pAll', null); save(); rebuild(); showTab('setup') });
+
+/* ---------- Excel export ---------- */
+let dlNS = null;
+try { if (window.claude && window.claude.use) window.claude.use('downloads').then(n => { dlNS = n }).catch(() => {}) } catch (e) {}
+async function saveFile(name, data) {
+  if (dlNS) {
+    try { await dlNS.save({filename: name, data: new Blob([data])}); toast('Saved ' + name); return }
+    catch (e) { if (e && e.code === 'declined') return; if (e && e.code !== 'unavailable' && e.code !== 'host_unavailable') { toast('Could not save: ' + (e.message || e.code), true); return } }
+  }
+  const url = URL.createObjectURL(new Blob([data], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+  const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  toast('Exporting ' + name);
+}
+const BD = {style: 'thin', color: {rgb: 'C9CED6'}};
+const ST_BORDER = {top: BD, bottom: BD, left: BD, right: BD};
+const F = (o) => Object.assign({name: 'Noto Sans Khmer', sz: 10, color: {rgb: '16181D'}}, o || {});
+function styleRange(ws, r, c0, c1, s) { for (let c = c0; c <= c1; c++) { const a = XLSX.utils.encode_cell({r, c}); if (!ws[a]) ws[a] = {t: 's', v: ''}; ws[a].s = s } }
+function sheetFrom(aoa, widths, headRow, headFills) {
+  const ws = XLSX.utils.aoa_to_sheet(aoa);
+  ws['!cols'] = widths.map(w => ({wch: w}));
+  const last = widths.length - 1;
+  for (let r = headRow + 1; r < aoa.length; r++) for (let c = 0; c <= last; c++) {
+    const a = XLSX.utils.encode_cell({r, c}); if (!ws[a]) ws[a] = {t: 's', v: ''};
+    const num = typeof ws[a].v === 'number';
+    ws[a].s = {font: F(), border: ST_BORDER, alignment: {vertical: 'center', horizontal: num ? 'right' : 'left', wrapText: !num}};
+    if (num) ws[a].s.numFmt = '#,##0';
+  }
+  for (let c = 0; c <= last; c++) styleRange(ws, headRow, c, c, {font: F({bold: true, color: {rgb: 'FFFFFF'}}), fill: {fgColor: {rgb: headFills[c] || '2B2F36'}}, border: ST_BORDER, alignment: {horizontal: 'center', vertical: 'center', wrapText: true}});
+  return ws;
+}
+function exportXlsx() {
+  if (!window.XLSX) { toast('Excel library did not load. Check the internet.', true); return }
+  if (!items().length) { toast('Nothing to export yet', true); return }
+  const sys = hasSys(), demo = P.count.demo;
+  const H = ['No', 'BARCODES', 'BARCODE 1', 'NAME', 'Group Product', 'Pcs/Ctn'];
+  ['Count', 'Recount'].forEach(g => { LK.forEach(k => { const n = g + ' ' + PLACES[k].s; H.push(n + '\nកេស Ctn', n + '\nដុំ Pcs', n + '\nTime') }); H.push(g + '\ntotal pcs') });
+  H.push('Final pcs\nសរុប', 'Final\nctn + pcs');
+  if (sys) H.push('System stock\nស្តុកប្រព័ន្ធ', 'Difference\nខុសគ្នា');
+  H.push('Count #', 'Status', 'Counter\nអ្នកឆែក');
+  const FIN = 26, DIF = 29;
+  const fills = H.map((h, i) => i >= 6 && i <= 15 ? '2563EB' : i >= 16 && i <= 25 ? 'B54708' : i === FIN || i === FIN + 1 ? '101828' : '475467');
+  const aoa = [['របាយការណ៍ឆែកស្តុក · Stock Counting Report' + (demo ? ' (DEMO)' : '')], ['ទីតាំង / Branch: ' + S.settings.branch, '', '', 'អ្នកឆែក / Counter: ' + (S.settings.counter || '')], ['ថ្ងៃទី / Date: ' + dmy(S.session.date), '', '', 'Exported: ' + dmy(today()) + ' ' + hm(Date.now())], H];
+  const when = t => (ymd(t) === S.session.date ? '' : dmy(ymd(t)).slice(0, 5) + ' ') + hm(t);
+  items().forEach((it, i) => {
+    const s = status(it), r = lastR(it.bc), p = ppcOf(it), cnt = s === 'counted', d = diffOf(it);
+    const r1 = rec0(it)[0], rr = isRec(it) ? r : null;
+    const ent = (rd, k, sc) => { const l = rd && rd.loc[k]; return own(l) ? [sumC(l), sumP(l), when(Math.max(...l.e.map(e => e.t)))] : (sc === 'c' || rd) && finOf(sc, k) ? ['', '', 'Not found'] : ['', '', ''] };
+    const rv = (rd, sc, fn) => [].concat(...LK.map(k => ent(rd, k, sc)), [fn ? roundTot(rd, p) : '']);
+    const who = [];
+    rec0(it).forEach(rd => LK.forEach(l => { if (own(rd.loc[l])) rd.loc[l].e.forEach(e => { if (e.by && who.indexOf(e.by) < 0) who.push(e.by) }) }));
+    const row = [i + 1, it.bc, it.bc2 || '', nm(it), grpOf(it), p, ...rv(r1, 'c', r1Counted(it)), ...(rr ? rv(rr, 'r', roundFinal(rr, 'r')) : rv(null, 'r', false)), cnt ? totalOf(it) : '', cnt ? cp(totalOf(it), p) : ''];
+    if (sys) row.push(it.sys == null ? '' : it.sys, d == null ? '' : d);
+    const stx = s === 'counted' ? (d ? (d > 0 ? 'Over' : 'Short') : sys && it.sys != null ? 'Equal' : 'Counted') : s === 'recount' ? 'Waiting for recount' + (roundDone(rr) ? ' – ' + missing(rr, 'r').map(k => PLACES[k].s).join(', ') : '') : s === 'partial' ? 'In progress – waiting: ' + missing(r1, 'c').map(k => PLACES[k].s).join(', ') : 'Not counted';
+    row.push(s !== 'none' && r ? r.no : '', stx + (rr && s === 'counted' ? ' (recounted)' : needsRec(it) ? ' – needs recount' : ''), roundDone(r1) ? (who.join(', ') || S.settings.counter || '') : '');
+    aoa.push(row);
+  });
+  const pw = [8, 8, 9, 8, 8, 9, 8, 8, 9, 10];
+  const widths = [5, 16, 16, 40, 22, 8].concat(pw, pw, [11, 15], sys ? [12, 12] : [], [8, 30, 14]);
+  const ws = sheetFrom(aoa, widths, 3, fills);
+  ws['!merges'] = [{s: {r: 0, c: 0}, e: {r: 0, c: widths.length - 1}}, {s: {r: 1, c: 0}, e: {r: 1, c: 2}}, {s: {r: 2, c: 0}, e: {r: 2, c: 2}}];
+  ws['!rows'] = [{hpt: 30}, {hpt: 20}, {hpt: 20}, {hpt: 40}];
+  styleRange(ws, 0, 0, widths.length - 1, {font: F({bold: true, sz: 16, color: {rgb: '142D3E'}}), alignment: {horizontal: 'center', vertical: 'center'}});
+  [1, 2].forEach(r => { styleRange(ws, r, 0, 2, {font: F({bold: true})}); styleRange(ws, r, 3, 6, {font: F({bold: true})}) });
+  for (let r = 4; r < aoa.length; r++) {
+    [1, 2].forEach(c => { const b = XLSX.utils.encode_cell({r, c}); ws[b].t = 's'; ws[b].v = String(ws[b].v); ws[b].s.alignment = {horizontal: 'left', vertical: 'center'} });
+    [8, 11, 14, 18, 21, 24].forEach(c => { const a = XLSX.utils.encode_cell({r, c}); ws[a].s = Object.assign({}, ws[a].s, {alignment: {horizontal: 'center', vertical: 'center'}, font: F({color: {rgb: '667085'}})}) });
+    const tc = XLSX.utils.encode_cell({r, c: FIN}); ws[tc].s = Object.assign({}, ws[tc].s, {font: F({bold: true})});
+    if (sys) { const dc = XLSX.utils.encode_cell({r, c: DIF}), dv = ws[dc].v; if (typeof dv === 'number') { ws[dc].s = Object.assign({}, ws[dc].s, {numFmt: '+#,##0;-#,##0;0', font: F({bold: true, color: {rgb: dv < 0 ? 'C91F1F' : dv > 0 ? 'DC6803' : '13804F'}})}) } }
+  }
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Stock Count');
+  const out = XLSX.write(wb, {bookType: 'xlsx', type: 'array'});
+  saveFile((demo ? 'DEMO_' : '') + 'CycleCount_' + S.settings.branch.replace(/[^\w-]+/g, '') + '_' + S.session.date + '.xlsx', out);
+}
+$('#exp').addEventListener('click', exportXlsx);
+
+/* ---------- cloud: Firebase (same project and staff accounts as the returns app) ---------- */
+const FB_CONFIG = {
+  apiKey: "AIzaSyCM9xnAS4d32CuMRshOhmjkitPmt4w_g2k",
+  authDomain: "babytown-55b45.firebaseapp.com",
+  projectId: "babytown-55b45",
+  storageBucket: "babytown-55b45.firebasestorage.app",
+  messagingSenderId: "773828999625",
+  appId: "1:773828999625:web:19892ab63b8fb0b27d5018"
+};
+const CLOUD = !!window.firebase && !/claude/.test(location.hostname);
+let fdb = null, user = null, unsubs = [];
+function uid() { return ME ? ME.name : (S.settings.counter || '') }
+const did = bc => String(bc).replace(/\//g, '_');
+function bRef() { return fdb.collection('cyclecount').doc(S.settings.branch) }
+function cloudErr(e) { toast('Cloud: ' + (e && e.message ? e.message : e), true) }
+function cloudPut(bc) {
+  if (!CLOUD || !fdb || !user) return;
+  const ref = bRef().collection('counts').doc(did(bc)), r = S.counts[bc];
+  (r ? ref.set({bc, rounds: r.rounds, by: uid(), at: Date.now()}) : ref.delete()).catch(cloudErr);
+}
+async function delColl(col) {
+  const qs = await col.get();
+  for (let i = 0; i < qs.docs.length; i += 400) { const b = fdb.batch(); qs.docs.slice(i, i + 400).forEach(d => b.delete(d.ref)); await b.commit() }
+}
+async function cloudClearCounts() {
+  if (!CLOUD || !user) return;
+  try { await delColl(bRef().collection('counts')); const nf = {}; ['c', 'r'].forEach(sc => LK.forEach(k => { nf['fin_' + sc + k] = null })); await bRef().set(Object.assign({date: S.session.date, started: Date.now()}, nf), {merge: true}) } catch (e) { cloudErr(e) }
+}
+async function cloudPutList(kind, res) {
+  if (!CLOUD || !user) return;
+  try {
+    const col = bRef().collection(kind === 'count' ? 'countItems' : 'allItems');
+    await delColl(col);
+    if (!res) { await bRef().set({[kind + 'Meta']: null}, {merge: true}); return }
+    const chunks = []; let cur = [], size = 0;
+    res.items.forEach(it => { const n = JSON.stringify(it).length; if (cur.length && size + n > 700000) { chunks.push(cur); cur = []; size = 0 } cur.push(it); size += n });
+    if (cur.length) chunks.push(cur);
+    for (let i = 0; i < chunks.length; i++) await col.doc(String(i).padStart(4, '0')).set({items: chunks[i]});
+    await bRef().set({[kind + 'Meta']: {file: res.file, at: res.at, n: res.items.length, pics: res.pics || 0, dup: res.dup || 0, hasSys: !!res.hasSys, chunks: chunks.length}}, {merge: true});
+  } catch (e) { cloudErr(e) }
+}
+async function syncList(kind, meta) {
+  const key = kind === 'count' ? 'pCount' : 'pAll', cur = P[kind];
+  if (!meta) { if (cur) { P[kind] = null; await sset(key, null); return true } return false }
+  if (cur && !cur.demo && cur.at === meta.at && cur.file === meta.file && cur.items && cur.items.length === meta.n) return false;
+  const qs = await bRef().collection(kind === 'count' ? 'countItems' : 'allItems').get();
+  const docs = qs.docs.slice().sort((a, b) => a.id < b.id ? -1 : 1);
+  if (docs.length < meta.chunks) return false;
+  let list = [];
+  docs.forEach(d => { list = list.concat(d.data().items || []) });
+  P[kind] = Object.assign({}, meta, {items: list});
+  await sset(key, P[kind]);
+  return true;
+}
+function detach() { unsubs.forEach(f => { try { f() } catch (e) {} }); unsubs = [] }
+function attach() {
+  detach();
+  const ref = bRef();
+  unsubs.push(ref.onSnapshot(async snap => {
+    const d = snap.exists ? snap.data() : {};
+    if (d.date) S.session.date = d.date;
+    S.fin = {c: {}, r: {}}; ['c', 'r'].forEach(sc => LK.forEach(k => { const v = d['fin_' + sc + k]; if (v) S.fin[sc][k] = v }));
+    try { await syncList('count', d.countMeta || null); await syncList('all', d.allMeta || null) } catch (e) { cloudErr(e) }
+    rebuild(); save(); renderAll();
+  }, cloudErr));
+  let first = true;
+  unsubs.push(ref.collection('counts').onSnapshot(qs => {
+    if (first) { first = false; const fresh = {}; qs.docs.forEach(d => { const x = d.data(); fresh[x.bc || d.id] = {rounds: x.rounds || []} }); S.counts = fresh; save(); renderAll(); return }
+    qs.docChanges().forEach(c => { const d = c.doc.data(), bc = d.bc || c.doc.id; if (c.type === 'removed') delete S.counts[bc]; else S.counts[bc] = {rounds: d.rounds || []} });
+    save(); renderAll();
+  }, cloudErr));
+}
+async function cloudStart() {
+  firebase.initializeApp(FB_CONFIG);
+  fdb = firebase.firestore();
+  try { await fdb.enablePersistence({synchronizeTabs: true}) } catch (e) {}
+  if (P.count && P.count.demo) { P.count = null; P.all = null; S.counts = {}; S.log = []; sset('pCount', null); sset('pAll', null) }
+  let attached = false, users = new Map(), roles = new Map(), appCfg = {}, seen = new Set(), watching = false;
+  const OWNER = 'babytown@babytown.app';
+  const CC_DEF = {wh: ['app.cycle', 'cc.scan', 'cc.report'], sm: ['app.cycle', 'cc.scan', 'cc.report'], cc: ['app.cycle', 'cc.scan']};
+  const screen = (msg, home, out) => { $('#login').hidden = false; $('#lgMsg').innerHTML = msg; $('#lgHome').hidden = !home; $('#lgOut').hidden = !out };
+  const decide = () => {
+    if (!user || seen.size < 3) return;
+    const all = [...users.values()];
+    const me = all.find(x => x.fbUid === user.uid) || (user.email === OWNER ? all.find(x => x.uid === 'babytown') : null);
+    if (!me || me.status === 'inactive') {
+      try { sessionStorage.setItem('fb_note', me ? 'This user is inactive. Ask a General Manager.' : 'This user is not set up yet. Ask a General Manager.') } catch (e) {}
+      firebase.auth().signOut(); return;
+    }
+    ME = me;
+    const r = roles.get(me.role), perms = me.role === 'gm' ? null : (r ? (r.perms || []) : (CC_DEF[me.role] || []));
+    const has = p => !perms || perms.includes(p);
+    ACC = new Set(['scan', 'report', 'setup'].filter(t => has('app.cycle') && has('cc.' + t)));
+    if (!ACC.size) { detach(); attached = false; screen('Your privilege does not open Cycle Count. Ask a General Manager. · <span class="km">គ្មានសិទ្ធិ</span>', true, true); return }
+    const brs = (Array.isArray(appCfg.branches) && appCfg.branches.length ? appCfg.branches : ['BT1-TPR', 'BT2-PS']).concat('Warehouse');
+    const mine = me.role === 'gm' || (me.outlets || []).includes('ALL') ? brs : brs.filter(b => (me.outlets || []).includes(b));
+    fillBranches(mine.length ? mine : brs.slice(0, 1));
+    $('#login').hidden = true; S.settings.counter = me.name; save();
+    applyMenus();
+    if (!attached) { attached = true; attach() }
+    renderAll(); focusScan();
+  };
+  const watch = () => {
+    if (watching) return; watching = true;
+    const denied = e => { if (e && e.code === 'permission-denied') { try { sessionStorage.setItem('fb_note', 'This user cannot open the data. Ask a General Manager.') } catch (er) {} firebase.auth().signOut() } else cloudErr(e) };
+    fdb.collection('users').onSnapshot(qs => { users = new Map(qs.docs.map(d => [d.id, d.data()])); seen.add('u'); decide() }, denied);
+    fdb.collection('roles').onSnapshot(qs => { roles = new Map(qs.docs.map(d => [d.id, d.data()])); seen.add('r'); decide() }, denied);
+    fdb.collection('settings').doc('app').onSnapshot(d => { appCfg = d.exists ? d.data() : {}; seen.add('s'); decide() }, denied);
+  };
+  firebase.auth().onAuthStateChanged(u => {
+    user = u;
+    if (!u) { attached = false; detach(); location.replace('index.html'); return }   /* not signed in: sign in on the Home page */
+    watch(); decide();
+  });
+  $('#signOut2').addEventListener('click', logOut);
+  $('#t-out').hidden = false; $('#pmOut').hidden = false;
+  window.addEventListener('online', renderHead); window.addEventListener('offline', renderHead);
+}
+
+/* ---------- demo + start ---------- */
+function makeDemo() {
+  const all = DEMO_ITEMS.map(x => ({bc: x.bc, name: x.name, group: x.group, ppc: x.ppc, sys: null, img: x.img}));
+  const sys = [31, 26, 45, 30, 18, 24, 14, 16];
+  const cnt = all.slice(0, 8).map((x, i) => Object.assign({}, x, {sys: sys[i]}));
+  P.count = {file: 'demo', demo: true, at: Date.now(), items: cnt, pics: cnt.filter(x => x.img).length, dup: 0, hasSys: true};
+  P.all = {file: 'demo', demo: true, at: Date.now(), items: all, pics: all.filter(x => x.img).length, dup: 0};
+  S = newState(S.settings);
+  let t = Date.now() - 40 * 60000;
+  const put = (i, k, c, p) => {
+    const it = cnt[i]; t += 3 * 60000;
+    if (!S.counts[it.bc]) S.counts[it.bc] = {rounds: [{no: 1, scope: 'UDB', at: t, loc: {U: null, D: null, B: null}}]};
+    const r = lastR(it.bc);
+    r.loc[k] = {e: [{c, p, t, by: ''}], carried: false};
+    S.log.push({t, type: 'count', bc: it.bc, round: r.no, place: k, c, p, tot: c * ppcOf(it) + p, by: ''});
+  };
+  put(0, 'D', 0, 7); put(1, 'D', 0, 5); put(2, 'D', 0, 9); put(4, 'D', 0, 6); put(6, 'D', 0, 4);
+  t += 2 * 60000; S.log.push({t, type: 'wrong', bc: all[8].bc, name: all[8].name, known: true, by: ''});
+  put(0, 'B', 2, 0); put(1, 'B', 1, 6); put(2, 'B', 3, 0); put(6, 'B', 1, 2);
+  S.fin.c.U = {t: t - 60000, by: ''};
+  t += 2 * 60000; S.log.push({t, type: 'wrong', bc: all[10].bc, name: all[10].name, known: true, by: ''});
+}
+async function start() {
+  const [st, pc, pa] = await Promise.all([sget('state'), sget('pCount'), sget('pAll')]);
+  const oldV = st ? st.v : 0;
+  if (st && st.v >= 1 && st.v <= 3) { S = st; S.v = 3; if (!S.fin) S.fin = {c: {}, r: {}}; if (!S.settings.place) S.settings.place = 'back' }
+  P.count = pc || null; P.all = pa || null;
+  if (!CLOUD && DEMO_ITEMS.length && ((!P.count && !P.all && !st) || (oldV === 1 && P.count && P.count.demo) || (P.count && P.count.demo && oldV < 3))) { makeDemo(); sset('pCount', P.count); sset('pAll', P.all); save() }
+  try { navigator.storage && navigator.storage.persist && navigator.storage.persist() } catch (e) {}
+  rebuild();
+  if (!S.settings.mode) S.settings.mode = 'count';
+  document.body.classList.toggle('mode-rec', modeRec());
+  showTab('scan');
+  if (CLOUD) { $('#login').hidden = false; cloudStart() }
+}
+start();
+}
+</script>
+</body>
+</html>
