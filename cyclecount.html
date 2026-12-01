@@ -8,7 +8,7 @@
 <title>Baby Town Cycle Count</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE   professional retail operations tool: quiet and precise, loud only when a scan is wrong
    IDEA    a store-operations console; the counting place travels as a colour tag (blue shelf, orange backroom)
@@ -38,9 +38,9 @@ body.mode-free{--loc:#0e7490;--loc2:#ecfeff;--loc3:#a5f0fc}
 [hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;min-height:100%}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,"Kantumruy Pro","Noto Sans Khmer",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 'IBM Plex Sans',"Kantumruy Pro","Noto Sans Khmer",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 body.modal{overflow:hidden}
-.km{font-family:"Kantumruy Pro","Noto Sans Khmer",Inter,sans-serif}
+.km{font-family:"Kantumruy Pro","Noto Sans Khmer","IBM Plex Sans",sans-serif}
 .mut{color:var(--mut);font-weight:400}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -621,6 +621,84 @@ main{padding:8px 8px 16px}
 .big{min-height:48px;position:sticky;bottom:6px;z-index:2}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- top bar shared with the Returns app ---------- */
+.tb{display:none;--r1:#e4e7ec;--r3:#eef0f3;--hv:#f5f7fa;--i3:#667085;--i4:#98a2b3;--nv:#1b2b44}
+.tg-ink{--tc:#1b2b44;--tbg:#f1f3f6}.tg-ng{--tc:#b42318;--tbg:#fef3f2}.tg-sup{--tc:#b54708;--tbg:#fff7ea}.tg-good{--tc:#067647;--tbg:#ecfbf2}.tg-bl{--tc:#175cd3;--tbg:#eff5ff}
+.tb-in{display:flex;align-items:center;gap:4px;height:68px;padding:0 24px;max-width:1600px;margin:0 auto}
+.tb-logo{display:flex;align-items:center;gap:10px;margin-right:8px;text-decoration:none;color:var(--ink);flex:none}
+.tmark{width:40px;height:40px;border-radius:11px;background:#1b2b44;color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;letter-spacing:.02em;flex:none;box-shadow:0 1px 2px rgba(16,24,40,.2),inset 0 1px 0 rgba(255,255,255,.12)}
+.tco b{display:block;font-size:15px;font-weight:600;line-height:1.2;white-space:nowrap}
+.tco span{display:block;font-size:12px;color:var(--i3);white-space:nowrap}
+.tb-apps{width:42px;height:42px;flex:none;border-radius:10px;background:#f2f4f7;color:var(--ink2);display:grid;place-items:center;margin-right:10px}
+.tb-apps:hover{background:#e9edf2;color:var(--ink)}
+.tb-nav{display:flex;align-items:center;gap:2px;min-width:0}
+.tmn{position:relative}
+.tm-b{display:flex;align-items:center;gap:7px;height:42px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--ink2);font:inherit;font-size:13.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background .12s,color .12s}
+.tm-b>.i{color:var(--i3)}
+.tm-b .car{color:var(--i4);margin-left:-3px;transition:transform .15s}
+.tm-b:hover,.tmn.open .tm-b{background:var(--hv);color:var(--ink)}
+.tmn.open .tm-b .car{transform:rotate(180deg)}
+.tmn.on .tm-b{background:var(--tbg);color:var(--tc)}
+.tmn.on .tm-b>.i{color:var(--tc)}
+.dd{position:absolute;top:calc(100% + 10px);left:0;min-width:248px;background:#fff;border:1px solid var(--r1);border-radius:14px;box-shadow:0 18px 40px -10px rgba(16,24,40,.24),0 4px 8px -4px rgba(16,24,40,.06);padding:8px;z-index:45}
+.dd-i{display:flex;align-items:center;gap:12px;width:100%;min-height:42px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:500;text-decoration:none;text-align:left;cursor:pointer;white-space:nowrap}
+.dd-i>.i{color:var(--i3)}
+.dd-i:hover,.dd-i:focus-visible{background:var(--hv);outline:none}
+.dd-i.on{background:var(--tbg);color:var(--tc)}.dd-i.on>.i{color:var(--tc)}
+.tb-r{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none;padding-left:10px}
+.tb-live{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:0;border-radius:10px;background:#98a2b3;color:#fff;font:inherit;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.tb-live .tdot{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.9}
+.tb-live[data-mode=online]{background:#079455}.tb-live[data-mode=offline]{background:#dc6803}
+.tb-out{position:relative}
+.out-b{display:flex;align-items:center;gap:10px;height:50px;min-width:206px;padding:0 12px 0 6px;border:1px solid var(--r1);border-radius:12px;background:#fff;cursor:pointer;text-align:left;font:inherit;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.out-b:disabled{cursor:default}
+.tb-out.open .out-b{border-color:#7fa4ee;box-shadow:0 0 0 3px rgba(46,91,218,.12)}
+.out-av{width:36px;height:36px;border-radius:9px;background:#e6f4ee;color:#067647;display:grid;place-items:center;font-size:11.5px;font-weight:700;letter-spacing:.02em;flex:none}
+.out-t{min-width:0;flex:1;line-height:1.15}
+.out-t small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--i3)}
+.out-t b{display:block;font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.out-b .car{color:var(--i4);transition:transform .15s}
+.tb-out.open .out-b .car{transform:rotate(180deg)}
+.dd.out-dd{left:auto;right:0;min-width:300px}
+.out-o{min-height:58px}
+.out-o .out-t small{text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:400}
+.out-o.on{background:#f1f8f4;color:var(--ink)}
+.out-o .ok{margin-left:auto;color:#079455}
+.tb-ham{width:44px;height:44px;flex:none;border-radius:10px;border:0;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.tb-ham:hover{background:#f2f4f7}
+.tb-ham.on{background:#1b2b44;color:#fff}
+.hp{position:fixed;z-index:45;width:min(540px,calc(100vw - 20px));max-height:calc(100vh - 88px);overflow:auto;background:#fff;border:1px solid #e4e7ec;border-radius:16px;box-shadow:0 24px 48px -12px rgba(16,24,40,.28);padding:10px}
+.hp-sec{padding:4px 0 8px;border-bottom:1px solid #eef0f3;margin-bottom:8px}
+.hp-lb{padding:8px 12px 6px;font-size:12px;font-weight:600;color:#667085}
+.hp-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.hp-i{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-size:14.5px;font-weight:500;text-align:left;cursor:pointer;text-decoration:none}
+.hp-i>.i{color:#667085;width:18px;height:18px}
+.hp-i:hover{background:#f5f7fa}
+.hp-i.on{background:#eef2f8;color:#1b2b44}
+.hp-nav{display:none}
+.hp-me{display:flex;align-items:center;gap:12px;padding:12px 10px 6px}
+.hp-me .av{width:32px;height:32px;border-radius:50%;background:#e4e9f2;color:#1b2b44;display:grid;place-items:center;font-size:12px;font-weight:600;flex:none}
+.hp-me b{display:block;font-weight:600;line-height:1.25;font-size:14px}
+.hp-me small{display:block;font-size:12.5px;color:#667085}
+.hp-me .lo{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border:1px solid #fcd3cd;border-radius:7px;background:#fff;color:#b42318;font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.hp-me .lo:hover{background:#fef3f2}
+@media(min-width:601px){
+  .tb{display:block;position:sticky;top:0;z-index:7;background:#fff;border-bottom:1px solid #e4e7ec;box-shadow:0 1px 3px rgba(16,24,40,.04)}
+  .top{position:static;background:transparent;border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .topin{padding-top:28px;padding-bottom:2px}
+  h1{font-size:26px;font-weight:600;letter-spacing:-.015em}
+  .top p{font-size:14px;margin-top:6px}
+  #pMeta{display:block;font-weight:500;color:var(--ink2)}
+}
+@media(min-width:960px){ .side{display:none} }
+@media(max-width:1480px){.tco{display:none}}
+@media(max-width:1300px){.tm-b>.i:first-child{display:none}.tm-b{padding:0 10px}.out-b{min-width:0}}
+@media(max-width:1180px){.tb-nav{display:none}.hp-nav{display:block}.tco{display:block}}
+@media(max-width:959px){.nav button.home{border-bottom:0;margin-bottom:0}.tb-in{height:60px;padding:0 12px}.tb-apps{display:none}.tb-live{width:40px;padding:0;justify-content:center}#xLiveTx{display:none}.out-b{height:44px;max-width:190px}}
+body.ccwait .tb::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:28%;border-radius:1px;background:#2e5bda;animation:ccBar 1s ease-in-out infinite}
+@keyframes ccBar{0%{left:-28%}100%{left:100%}}
+body.ccwait .tb-in{pointer-events:none}
 </style>
 </head>
 <body class="loc-D">
@@ -645,6 +723,20 @@ main{padding:8px 8px 16px}
 <symbol id="i-out" viewBox="0 0 24 24"><path d="M10 4H6.5A1.5 1.5 0 0 0 5 5.5v13A1.5 1.5 0 0 0 6.5 20H10M15 8l4 4-4 4M19 12H9.5"/></symbol>
 <symbol id="i-apps" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.1"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol>
+<symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="19" cy="5" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/><circle cx="5" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-5.5h4V20"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></symbol>
 <symbol id="i-free" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M8 8.5v7M11 8.5v7M14 8.5v3M17.5 14.5v6M14.5 17.5h6"/></symbol>
 </svg>
 <div class="app">
@@ -665,6 +757,20 @@ main{padding:8px 8px 16px}
     </div>
   </aside>
   <div class="main">
+    <header class="tb" id="tb"><div class="tb-in">
+      <a class="tb-logo" href="index.html#home" title="Home"><span class="tmark" id="bMark">BT</span><span class="tco"><b id="bName">Baby Town</b><span>Store apps</span></span></a>
+      <a class="tb-apps" href="index.html#home" title="Home" aria-label="Home"><svg class="i" style="width:19px;height:19px"><use href="#i-dots"/></svg></a>
+      <nav class="tb-nav" id="tbNav" aria-label="Pages">
+        <div class="tmn tg-ng" id="tmRR"><button type="button" class="tm-b" data-tmo="rr" aria-haspopup="menu" aria-expanded="false"><svg class="i" style="width:17px;height:17px"><use href="#i-swap"/></svg><span>Returns</span><svg class="i car" style="width:15px;height:15px"><use href="#i-car"/></svg></button>
+          <div class="dd" role="menu" hidden><a class="dd-i" role="menuitem" data-rr="dash" href="index.html#dash"><svg class="i" style="width:17px;height:17px"><use href="#i-apps"/></svg><span>Overview</span></a><a class="dd-i" role="menuitem" data-rr="ng" href="index.html#ng"><svg class="i" style="width:17px;height:17px"><use href="#i-alert"/></svg><span>Not Good</span></a><a class="dd-i" role="menuitem" data-rr="sup" href="index.html#sup"><svg class="i" style="width:17px;height:17px"><use href="#i-truck"/></svg><span>Supplier</span></a><a class="dd-i" role="menuitem" data-rr="good" href="index.html#good"><svg class="i" style="width:17px;height:17px"><use href="#i-cube"/></svg><span>Good</span></a></div></div>
+        <div class="tmn tg-bl on" id="tmCC"><button type="button" class="tm-b" data-tmo="cc" aria-haspopup="menu" aria-expanded="false" aria-current="page"><svg class="i" style="width:17px;height:17px"><use href="#i-scan"/></svg><span>Cycle Count</span><svg class="i car" style="width:15px;height:15px"><use href="#i-car"/></svg></button>
+          <div class="dd" role="menu" hidden><button type="button" class="dd-i" role="menuitem" data-ccm="scan"><svg class="i" style="width:17px;height:17px"><use href="#i-scan"/></svg><span>Scan</span></button><button type="button" class="dd-i" role="menuitem" data-ccm="report"><svg class="i" style="width:17px;height:17px"><use href="#i-chart"/></svg><span>Report</span></button><button type="button" class="dd-i" role="menuitem" data-ccm="setup"><svg class="i" style="width:17px;height:17px"><use href="#i-set"/></svg><span>Setup</span></button></div></div>
+      </nav>
+      <div class="tb-r">
+        <button type="button" class="tb-live" id="xLive" title="Where data is saved"><span class="tdot"></span><span id="xLiveTx">Live</span></button>
+        <div class="tb-out" id="outW"><button type="button" class="out-b" id="outBtn" aria-haspopup="listbox" title="Choose outlet"></button></div>
+        <button type="button" class="tb-ham" id="hamBtn" aria-haspopup="menu" aria-expanded="false" title="Menu" aria-label="Menu"><svg class="i" style="width:22px;height:22px"><use href="#i-menu"/></svg></button>
+      </div></div></header>
     <div class="pbar" id="pbar">
       <div class="pbm"><button id="pmC" aria-pressed="true">Count</button><button id="pmR" aria-pressed="false">Recount<em id="pmRN"></em></button><button id="pmF" aria-pressed="false">Free</button></div>
       <div class="pbt"><button id="pbBack">‹ Scan</button><b id="pbT"></b></div>
@@ -1494,7 +1600,7 @@ let ME = null, ACC = null;   // ACC: null = no check (this device only), otherwi
 const canTab = t => !ACC || ACC.has(t);
 function applyMenus() {
   ['scan', 'report', 'setup'].forEach(t => {
-    $('#t-' + t).hidden = !canTab(t);
+    $('#t-' + t).hidden = !canTab(t); document.querySelector('[data-ccm="' + t + '"]').hidden = !canTab(t);
     document.querySelectorAll('#pmenu [data-tab="' + t + '"]').forEach(b => { b.hidden = !canTab(t) });
   });
   $('#goSetup').hidden = !canTab('setup');
@@ -1508,7 +1614,7 @@ const TITLES = {scan: ['Scan', 'Scan each product and enter cartons and pieces �
 function showTab(t) {
   if (!canTab(t)) t = ['scan', 'report', 'setup'].find(canTab) || 'scan';
   tab = t; document.body.dataset.tab = t; $('#pmenu').hidden = true; if (t === 'report') RS = modeFree() ? 'free' : 'list';
-  ['scan', 'report', 'setup'].forEach(x => { $('#v-' + x).hidden = x !== t; $('#t-' + x).classList.toggle('on', x === t) });
+  ['scan', 'report', 'setup'].forEach(x => { $('#v-' + x).hidden = x !== t; $('#t-' + x).classList.toggle('on', x === t); const m = document.querySelector('[data-ccm="' + x + '"]'); if (m) m.classList.toggle('on', x === t) });
   $('#pTitle').textContent = TITLES[t][0]; $('#pSub').textContent = TITLES[t][1];
   renderAll(); window.scrollTo(0, 0); focusScan();
 }
@@ -1574,6 +1680,60 @@ async function logOut() {
   location.replace('index.html');
 }
 const goHome = () => { location.href = 'index.html#home' };
+/* ---------- top bar: menus, outlet, ☰ ---------- */
+const initials = n => String(n || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+let BRS = Array.prototype.map.call(document.querySelectorAll('#setBranch option'), o => o.value), HAS = null, ROLE = '';
+const lsG = k => { try { return localStorage.getItem(k) } catch (e) { return null } };
+const lsS = (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} };
+const outCode = o => o === 'Warehouse' ? 'WH' : (o.includes('-') ? o.split('-').pop() : o).slice(0, 3).toUpperCase();
+function renderOut() {
+  const o = S.settings.branch;
+  $('#outBtn').innerHTML = '<span class="out-av">' + esc(outCode(o)) + '</span><span class="out-t"><small>Outlet</small><b>' + esc(o) + '</b></span>' + (BRS.length > 1 ? '<svg class="i car" style="width:15px;height:15px"><use href="#i-car"/></svg>' : '');
+  $('#outBtn').disabled = BRS.length < 2;
+}
+function closeDD() { document.querySelectorAll('.tmn.open').forEach(m => { m.classList.remove('open'); m.querySelector('.dd').hidden = true; m.querySelector('[data-tmo]').setAttribute('aria-expanded', 'false') }) }
+function closeOut() { $('#outW').classList.remove('open'); const d = document.getElementById('outDd'); if (d) d.remove() }
+let hpEl = null;
+function closeHP() { if (!hpEl) return; hpEl.remove(); hpEl = null; $('#hamBtn').classList.remove('on'); $('#hamBtn').setAttribute('aria-expanded', 'false') }
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-tmo]');
+  if (t) { const m = t.closest('.tmn'), open = !m.classList.contains('open'); closeDD(); closeOut(); closeHP(); if (open) { m.classList.add('open'); m.querySelector('.dd').hidden = false; t.setAttribute('aria-expanded', 'true') } return }
+  const c = e.target.closest('[data-ccm]');
+  if (c) { closeDD(); closeHP(); showTab(c.dataset.ccm); return }
+  if (!e.target.closest('.tmn')) closeDD();
+  const o = e.target.closest('[data-out]');
+  if (o) { closeOut(); const v = o.dataset.out; if (v === S.settings.branch) return; lsS('bt_outlet', v); $('#setBranch').value = v; $('#setBranch').dispatchEvent(new Event('change')); renderHead(); toast('Counting at ' + v); return }
+});
+document.addEventListener('mousedown', e => { if (!e.target.closest('#outW')) closeOut(); if (hpEl && !hpEl.contains(e.target) && !e.target.closest('#hamBtn')) closeHP() }, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDD(); closeOut(); closeHP() } });
+$('#outBtn').addEventListener('click', () => {
+  if (document.getElementById('outDd')) return closeOut(); closeDD(); closeHP();
+  $('#outW').classList.add('open');
+  const d = document.createElement('div'); d.className = 'dd out-dd'; d.id = 'outDd'; d.setAttribute('role', 'listbox');
+  d.innerHTML = BRS.map(o => '<button type="button" class="dd-i out-o' + (o === S.settings.branch ? ' on' : '') + '" role="option" data-out="' + esc(o) + '"><span class="out-av">' + esc(outCode(o)) + '</span><span class="out-t"><b>' + esc(o) + '</b><small>' + (o === 'Warehouse' ? 'Main warehouse' : 'Branch') + '</small></span>' + (o === S.settings.branch ? '<span class="ok"><svg class="i"><use href="#i-ok"/></svg></span>' : '') + '</button>').join('');
+  $('#outW').appendChild(d);
+});
+$('#setBranch').addEventListener('change', e => { lsS('bt_outlet', e.target.value); renderOut() });
+$('#xLive').addEventListener('click', () => toast(CLOUD ? (navigator.onLine ? 'Counts are shared live with every PDA and computer.' : 'No internet. Counts are kept here and sync when the internet is back.') : 'Counts are kept on this device only.'));
+$('#hamBtn').addEventListener('click', () => {
+  if (hpEl) return closeHP(); closeDD(); closeOut();
+  const has = HAS || (() => true), it = (href, i, l) => '<a class="hp-i" href="' + href + '"><svg class="i"><use href="#i-' + i + '"/></svg><span>' + l + '</span></a>';
+  const rr = [['dash', 'apps', 'Dashboard'], ['ng', 'alert', 'Not Good'], ['sup', 'truck', 'Supplier'], ['good', 'cube', 'Good']].filter(x => has('app.returns') && has('rr.' + x[0]));
+  const pages = [it('index.html#home', 'home', 'Home')].concat(rr.map(x => it('index.html#' + x[0], x[1], x[2])),
+    ['scan', 'report', 'setup'].filter(canTab).map(k => '<button type="button" class="hp-i' + (tab === k ? ' on' : '') + '" data-ccm="' + k + '"><svg class="i"><use href="#i-' + (k === 'scan' ? 'scan' : k === 'report' ? 'chart' : 'set') + '"/></svg><span>Cycle Count: ' + TITLES[k][0] + '</span></button>'));
+  const secs = [['general', 'apps', 'Company', has('set.company') || has('set.branches')], ['users', 'user', 'Users', has('adm.users')], ['roles', 'shield', 'Privileges', has('adm.roles')],
+    ['account', 'key', 'My account', true], ['data', 'db', 'Backup', has('backup') || has('adm.restore')],
+    ['returns', 'swap', 'Returns settings', has('app.returns') && (has('set.limits') || has('export') || has('adm.import') || has('adm.wipe'))]].filter(x => x[3]);
+  hpEl = document.createElement('div'); hpEl.className = 'hp'; hpEl.setAttribute('role', 'menu');
+  hpEl.innerHTML = '<div class="hp-sec hp-nav"><div class="hp-lb">Pages</div><div class="hp-grid">' + pages.join('') + '</div></div>' +
+    '<div class="hp-sec"><div class="hp-lb">Settings</div><div class="hp-grid">' + secs.map(x => it('index.html#settings/' + x[0], x[1], x[2])).join('') + '</div></div>' +
+    (ME ? '<div class="hp-me"><span class="av">' + esc(initials(ME.name)) + '</span><span><b>' + esc(ME.name) + '</b><small>' + esc(ROLE) + (ROLE ? ', ' : '') + 'User ID ' + esc(ME.uid || '') + '</small></span><button type="button" class="lo" id="hpOut"><svg class="i" style="width:15px;height:15px"><use href="#i-out"/></svg>Log out</button></div>' : '');
+  document.body.appendChild(hpEl);
+  const r = $('#hamBtn').getBoundingClientRect(); hpEl.style.top = (r.bottom + 10) + 'px'; hpEl.style.right = Math.max(10, window.innerWidth - r.right) + 'px';
+  $('#hamBtn').classList.add('on'); $('#hamBtn').setAttribute('aria-expanded', 'true');
+  const lo = document.getElementById('hpOut'); if (lo) lo.addEventListener('click', () => { closeHP(); logOut() });
+});
+window.addEventListener('resize', () => { closeHP(); closeOut(); closeDD() });
 $('#t-home').addEventListener('click', goHome);
 $('#pmHome').addEventListener('click', goHome);
 $('#lgHome').addEventListener('click', goHome);
@@ -1583,6 +1743,9 @@ $('#pmOut').addEventListener('click', logOut);
 document.addEventListener('click', e => { if (!$('#pmenu').hidden && !e.target.closest('#pmenu,#pbMenu')) $('#pmenu').hidden = true });
 function renderHead() {
   renderPbar();
+  $('#xLiveTx').textContent = CLOUD ? (navigator.onLine ? 'Live' : 'Offline') : 'This device';
+  $('#xLive').dataset.mode = CLOUD ? (navigator.onLine ? 'online' : 'offline') : 'local';
+  renderOut();
   $('#sCloud').textContent = CLOUD ? (navigator.onLine ? 'Cloud · online' : 'Offline · will sync') : 'This device only';
   $('#sBranch').textContent = S.settings.branch; $('#sDate').textContent = dmy(S.session.date); $('#sCounter').textContent = S.settings.counter || 'Not set';
   $('#pMeta').textContent = S.settings.branch + ' · ' + dmy(S.session.date) + (S.settings.counter ? ' · ' + S.settings.counter : '');
@@ -2058,10 +2221,10 @@ async function cloudStart() {
   fdb = firebase.firestore();
   try { await fdb.enablePersistence({synchronizeTabs: true}) } catch (e) {}
   if (P.count && P.count.demo) { P.count = null; P.all = null; S.counts = {}; S.log = []; sset('pCount', null); sset('pAll', null) }
-  let attached = false, users = new Map(), roles = new Map(), appCfg = {}, seen = new Set(), watching = false;
+  let outDone = false, attached = false, users = new Map(), roles = new Map(), appCfg = {}, seen = new Set(), watching = false;
   const OWNER = 'babytown@babytown.app';
   const CC_DEF = {wh: ['app.cycle', 'cc.scan', 'cc.report'], sm: ['app.cycle', 'cc.scan', 'cc.report'], cc: ['app.cycle', 'cc.scan']};
-  const screen = (msg, home, out) => { $('#login').hidden = false; $('#lgMsg').innerHTML = msg; $('#lgHome').hidden = !home; $('#lgOut').hidden = !out };
+  const screen = (msg, home, out) => { document.body.classList.remove('ccwait'); $('#login').hidden = false; $('#lgMsg').innerHTML = msg; $('#lgHome').hidden = !home; $('#lgOut').hidden = !out };
   const decide = () => {
     if (!user || seen.size < 3) return;
     const all = [...users.values()];
@@ -2077,8 +2240,13 @@ async function cloudStart() {
     if (!ACC.size) { detach(); attached = false; screen('Your privilege does not open Cycle Count. Ask a General Manager. · <span class="km">គ្មានសិទ្ធិ</span>', true, true); return }
     const brs = (Array.isArray(appCfg.branches) && appCfg.branches.length ? appCfg.branches : ['BT1-TPR', 'BT2-PS']).concat('Warehouse');
     const mine = me.role === 'gm' || (me.outlets || []).includes('ALL') ? brs : brs.filter(b => (me.outlets || []).includes(b));
-    fillBranches(mine.length ? mine : brs.slice(0, 1));
-    $('#login').hidden = true; S.settings.counter = me.name; save();
+    BRS = mine.length ? mine : brs.slice(0, 1); fillBranches(BRS);
+    /* the outlet chosen at the top of the Returns app (or last time here) is the branch to count */
+    if (!outDone) { outDone = true; const o0 = lsG('bt_outlet'); if (o0 && BRS.includes(o0) && o0 !== S.settings.branch) { S.settings.branch = o0; S.counts = {}; S.free = {}; save(); $('#setBranch').value = o0; if (attached) attach() } }
+    HAS = has; ROLE = me.role === 'gm' ? 'General Manager' : (r ? r.name || '' : '');
+    const nm = appCfg.company || 'Baby Town'; $('#bName').textContent = nm; $('#bMark').textContent = initials(nm) || 'BT';
+    let anyRR = false; document.querySelectorAll('#tmRR [data-rr]').forEach(m => { m.hidden = !(has('app.returns') && has('rr.' + m.dataset.rr)); anyRR = anyRR || !m.hidden }); $('#tmRR').hidden = !anyRR;
+    $('#login').hidden = true; document.body.classList.remove('ccwait'); S.settings.counter = me.name; save();
     applyMenus();
     if (!attached) { attached = true; attach() }
     renderAll(); focusScan();
@@ -2136,7 +2304,7 @@ async function start() {
   document.body.classList.toggle('mode-free', modeFree());
   document.querySelector('meta[name=theme-color]').content = modeRec() ? '#b54708' : modeFree() ? '#0e7490' : '#2563eb';
   const h0 = location.hash.slice(1); showTab(['scan', 'report', 'setup'].includes(h0) ? h0 : 'scan');   /* shortcuts from the Home page */
-  if (CLOUD) { $('#login').hidden = false; cloudStart() }
+  if (CLOUD) { document.body.classList.add('ccwait'); setTimeout(() => { if (document.body.classList.contains('ccwait')) $('#login').hidden = false }, 3000); cloudStart() }
 }
 /* count date follows today: when the app is opened again on a new day, the date moves to today */
 document.addEventListener('visibilitychange', () => {
