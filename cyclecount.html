@@ -18,6 +18,23 @@
    LAYOUT  computer: left sidebar + two-column workspace; PDA: slim top bar, one column, bottom tab bar */
 :root{color-scheme:light;--bg:#f4f6f9;--card:#fff;--ink:#101828;--ink2:#344054;--mut:#667085;--line:#e4e7ec;--line2:#f2f4f7;--brand:#2563eb;--brand2:#eff4ff;--d:#2563eb;--d2:#eff4ff;--d3:#c7d7fe;--b:#c2410c;--b2:#fff4ed;--b3:#fdd5b4;--ok:#047857;--ok2:#ecfdf3;--bad:#dc2626;--bad2:#fef3f2;--wn:#b54708;--wn2:#fffaeb;--wn3:#fedf89;--loc:var(--d);--loc2:var(--d2);--loc3:var(--d3);--sh:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.07);--r:14px}
 body.mode-rec{--loc:var(--wn);--loc2:var(--wn2);--loc3:var(--wn3)}
+body.mode-free{--loc:#0e7490;--loc2:#ecfeff;--loc3:#a5f0fc}
+#v-scan .mode{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mode #mFree[aria-pressed=true]{background:#0e7490;color:#fff}
+.pbar .pbm{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pbar .pbm button{font-size:13px;padding:0 4px;gap:3px}
+#pmF[aria-pressed=true]{background:#0e7490;color:#fff}
+.pi.st-free{background:#f5feff;box-shadow:inset 4px 0 0 #06aed4}
+.lg .l-free{background:#cff9fe;color:#0e7490}
+.dtg.tot{background:#0e7490}
+.rtag.uk{background:#fee4e2;color:#b42318}
+.unk{margin-top:4px;font-size:13px;font-weight:600;color:#b42318}
+.fo{margin-top:2px;font-size:13px;color:var(--ink2)}
+.empty .acts{justify-content:center}
+.rsrc{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--line2);border-radius:11px;padding:3px;margin-bottom:12px;max-width:100%}
+.rsrc button{border:0;background:none;border-radius:8px;min-height:38px;padding:0 14px;font-weight:700;font-size:14px;color:var(--mut);white-space:nowrap}
+.rsrc button[aria-pressed=true]{background:var(--ink);color:#fff}
+@media(max-width:600px){.rsrc{display:grid;width:100%;margin-bottom:8px}.rsrc button{padding:0 6px;font-size:13px;min-height:34px}}
 [hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;min-height:100%}
@@ -628,6 +645,7 @@ main{padding:8px 8px 16px}
 <symbol id="i-out" viewBox="0 0 24 24"><path d="M10 4H6.5A1.5 1.5 0 0 0 5 5.5v13A1.5 1.5 0 0 0 6.5 20H10M15 8l4 4-4 4M19 12H9.5"/></symbol>
 <symbol id="i-apps" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.1"/></symbol>
+<symbol id="i-free" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M8 8.5v7M11 8.5v7M14 8.5v3M17.5 14.5v6M14.5 17.5h6"/></symbol>
 </svg>
 <div class="app">
   <aside class="side">
@@ -648,7 +666,7 @@ main{padding:8px 8px 16px}
   </aside>
   <div class="main">
     <div class="pbar" id="pbar">
-      <div class="pbm"><button id="pmC" aria-pressed="true">Count</button><button id="pmR" aria-pressed="false">Recount<em id="pmRN"></em></button></div>
+      <div class="pbm"><button id="pmC" aria-pressed="true">Count</button><button id="pmR" aria-pressed="false">Recount<em id="pmRN"></em></button><button id="pmF" aria-pressed="false">Free</button></div>
       <div class="pbt"><button id="pbBack">‹ Scan</button><b id="pbT"></b></div>
       <span class="pbp" id="pbP"></span>
       <button class="pbmenu" id="pbMenu" aria-label="Menu"><svg class="i"><use href="#i-list"/></svg></button>
@@ -664,7 +682,7 @@ main{padding:8px 8px 16px}
     </div>
     <header class="top"><div class="topin">
       <div><h1 id="pTitle">Scan</h1><p id="pSub"></p><p id="pMeta"></p></div>
-      
+
     </div></header>
     <main>
       <div class="note" id="demoBar" hidden><span><svg class="i"><use href="#i-info"/></svg><span><b>Demo data:</b> 8 products from your file, with sample counts and system stock.</span></span><button class="btn sm" id="clearDemo">Clear demo</button></div>
@@ -673,16 +691,16 @@ main{padding:8px 8px 16px}
       <section id="v-scan">
         <div id="scanEmpty" class="card empty" hidden>
           <div class="eic"><svg class="i"><use href="#i-file"/></svg></div>
-          <b>No count list yet</b><p id="noListTx">Upload the list of products to count, then start scanning.</p>
-          <button class="btn pri" id="goSetup">Go to Setup</button>
+          <b>No count list yet</b><p id="noListTx">Upload the list of products to count, then start scanning. Or use Free count: every product you scan is counted.</p>
+          <div class="acts"><button class="btn pri" id="goSetup">Go to Setup</button><button class="btn" id="goFree"><svg class="i"><use href="#i-free"/></svg>Free count · <span class="km">រាប់សេរី</span></button></div>
         </div>
         <div id="scanMain" class="sgrid">
           <div class="colA">
-            <div class="mode" role="group" aria-label="Type"><button id="mCount" data-m="count" aria-pressed="true"><svg class="i"><use href="#i-scan"/></svg>Count</button><button id="mRec" data-m="recount" aria-pressed="false"><svg class="i"><use href="#i-rec"/></svg>Recount<em id="mRecN"></em></button></div>
+            <div class="mode" role="group" aria-label="Type"><button id="mCount" data-m="count" aria-pressed="true"><svg class="i"><use href="#i-scan"/></svg>Count</button><button id="mRec" data-m="recount" aria-pressed="false"><svg class="i"><use href="#i-rec"/></svg>Recount<em id="mRecN"></em></button><button id="mFree" data-m="free" aria-pressed="false"><svg class="i"><use href="#i-free"/></svg>Free count</button></div>
             <div class="card prog">
               <div class="ph"><b id="pgN"></b><span id="pgPct"></span></div>
               <div class="track"><div id="progBar"></div></div>
-              <div class="pf"><span>Balance <b id="pgBal"></b></span><span class="r" id="pgRec"></span></div>
+              <div class="pf"><span id="pgBalW">Balance <b id="pgBal"></b></span><span class="r" id="pgRec"></span><span id="pgAll" hidden></span></div>
             </div>
             <div class="card scan-card" id="scanCard">
               <label for="scan"><svg class="i"><use href="#i-scan"/></svg>Scan barcode <span class="km mut">· ស្កេនបាកូដ</span></label>
@@ -703,6 +721,7 @@ main{padding:8px 8px 16px}
       </section>
 
       <section id="v-report" hidden>
+        <div class="rsrc" id="rSrc" hidden><button type="button" data-s="list">Count list · <span class="km">បញ្ជីរាប់</span></button><button type="button" data-s="free">Free count · <span class="km">រាប់សេរី</span></button></div>
         <div class="kpis" id="rTiles"></div>
         <div class="rpl" id="rPl"></div>
         <div class="card">
@@ -757,7 +776,7 @@ main{padding:8px 8px 16px}
             <div class="card-b acct"><div><b>Signed in as <span id="acctId"></span></b><p>Counts are saved to the cloud and shared by every PDA and computer of this branch.</p></div><button class="btn dang" id="signOut2"><svg class="i"><use href="#i-out"/></svg>Log out</button></div>
           </div>
           <div class="card span2 danger">
-            <div class="card-b"><div><b>Start a new count</b><p>Clears all counts, recounts and wrong scans. Both files stay loaded. Export the report first.</p></div><button class="btn dang" id="newCount">Start new count</button></div>
+            <div class="card-b"><div><b>Start a new count</b><p>Clears all counts, recounts, free counts and wrong scans. Both files stay loaded. Export the report first.</p></div><button class="btn dang" id="newCount">Start new count</button></div>
           </div>
         </div>
       </section>
@@ -777,7 +796,7 @@ main{padding:8px 8px 16px}
       <p class="eq" id="sEq" hidden></p>
       <div class="tot"><div class="tl"><span>Total here · <span class="km">សរុបនៅទីនេះ</span></span><small id="sTotC"></small></div><b id="sTot"></b></div>
       <button class="btn loc big" id="sSave">Save · <span class="km">រក្សាទុក</span></button>
-      
+
     </div>
   </div>
 </div>
@@ -822,7 +841,7 @@ main{padding:8px 8px 16px}
 <script>(window.firebase && firebase.firestore) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"><\/script>')</script>
 <script>
 {
-const DEMO_ITEMS = [{"bc": "8801069400457", "name": "STAR GROW PLUS 4 800g (1x12)", "group": "A: ម្សៅដោះគោ - Milk Powder", "ppc": 12, "img": "data:image/jpeg;base64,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"}, {"bc": "8801069400440", "name": "STAR GROW PLUS 3 800g (1x12)", "group": "A: ម្សៅដោះគោ - Milk Powder", "ppc": 12, "img": "data:image/jpeg;base64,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"}, {"bc": "8801069400433", "name": "STAR GROW PLUS 2 800g (1x12)", "group": "A: ម្សៅដោះគោ - Milk Powder", "ppc": 12, "img": "data:image/jpeg;base64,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"}, {"bc": "8801069400426", "name": "STAR GROW PLUS 1 800g (1x12)", "group": "A: ម្សៅដោះគោ - Milk Powder", "ppc": 12, "img": "data:image/jpeg;base64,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"}, {"bc": "5099864019186", "name": "Similac Total Protection 1 800g (1x12)", "group": "A: ម្សៅដោះគោ - Milk Powder", "ppc": 12, "img": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABkAGQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6oooooAjmmihXdNIkY9WYComv7QLu+0REDuGzXlPjhNRfX0u54JvJR2jRWBbdgnkKoYgY710Wl3Wo6rpW23htIlRjGwl8wOrDqCCBjrXG6mLd5Qpe70b6ml6Kag569jo7rxRotqcXGowIfx/wotvFOiXJxBqMLn2z/hXn2seAb3VJC019bR57LGx/mabpfw5msG3JqURPvDn+tc/tMwt8C+//AIJty4f+ZnpNx4g0q3GZr2NB75qqnjDQHfauqQbvTn/CuN1HwPc3keyXUYgD0/cEf1rDT4WzwzeZHqMROejRH/GhVMw6wj9//BBRw/8AMz16DVrCcZhuonHsanS8tncIlxCzHoocZrzdbTVdAhtwp0yYPII8zSPEq8E5Lc46VyfjS71e/vfKOnwRXFtIVPk3isSRzwCAenNbQnjOXmlTV/J/8E4quKwdKfJOpb5P/I97orF8ITXE2iQtdxyxvwAJcEkYHOQeRnNbVdkJOUU2rGjsnoFFFFUIKKKKAPPfidLbwvZtdm1MRkK+XcSOisdvH3AScf1q74Hkjn0mSeGSGRZbh2/cBgi9BgbgCcY64rQ8TzR23nXU5IigjMrkLkgKuT/KuIsvihas0YfSroROMhluIixH0yMH8aqeKUIKnJ6GuGyqtiputRje3ovzsejlWY4QZ9Segqa2jG4E8n1NeeX/AMVbCG3Jt9H1FwF3AN5aDHrnca9JswXhR2GCygkZ6ZFTCrCfwseJwWIw1nWja/6E5UOu1lBU9jWfc2UkeXtfnXvEx/8AQT/Q/pWlRTuc7jc4/wAQiOayhnaza8jtZhLJbdGOAeCD6Eg474ryq71W0uNSmlBmzNMZP38McrZP+1wa901O2Zv9ItsC4Ud+A4/un/HtXmniDwhBqt//AGjpsyWu45lhdDw4POMdD6j1rpo1IpWkfN5zgMRWkp0NX1XfzT027X9D0/Rv+QTaf9c1/lV2qmkrs022X+6gFW65WfSRVkkFFFFBQUUUUAct4xtje2l1aBtpuI2iz1xuXH9a461+G2iKBZ/8JBO10iBGj3Qbhj/Z25Fd7q43ajCucfN19OK8q8PXFlo9qPB/j3T/ALNKbhpLXVdoKzsX3CTf1DZ7/gcVtSwcMRdvVrp1t1fnYuOaYjArlpS5U/z6dDol+EGmSki61C7eNvvBIooyf+BBcj8K9NgjEMKRrkqihRk5OAMV5P8A8Jz/AGFqfjy8liv71dPuIAbeW5HlqGbZ+6+X5R0JBrXHxImTV9Gsrnw/cRjWIBNZFbhGZiRwGHAUe+enOO1WstnDWEfxXa/fomRXzieKt7ed7f526LrY9EpNw3YyM+ma8o174gHUPDPi+0uLO703UNK2xzfZboFsM4Xcj7eoPbHQ9awdM1JH+KnhPUm+0Mj+HhO5c75XAjk5Yj7zYH41vDL6ji3LS1/PZX/E4pY2CaUdb2/Ox7nJ0rkNTX7JrK7eI7ocj/bA6/iP/Qao2vxGtpLjS/ttmbWz1K0lu4ZvM3MixgkiRcDBwp6Eis6XxLPrFzY79LktYXihvoJmk3BonYqAeMB/VQTwetYPDVYXckVLEU5pOL1X9fkz0jTv+PKL6VZqtp3/AB5RfSrNcx1hRRRQAUUUUAc7ruTfKoOCQVB9MjFcnrOl63rfhGPw7rdvprXcgRP7R+0jaMEfvAhAbfgEYHBJ64rq9fBN2McGlmtZNUtbdoJVhniLncVyVYxsv6Fs1vRqum0101ObExcotLXy7rqcHrHw11W5XxvFbTW5j1cW72jO5zmNslX446deetaF/wCEb2TWfAGorPaBNIhWC5RpcE4UAlD/ABcjFb9zpeowNMw1OGKWfaVZ5mBULvwo9QNy8+1TJpEDQ6fb3N5btHAs4mVXwXWQnp6e9dP12ppd/h/dt+SPPtq0qdn5v+9f9W/wOM1P4catc33jsxzWvla3GjWrljwwkD7WGOOmM80lv4A8QW2q+HtQs57WC4stDbT3YvkxT7HCsOPmGWH0xXYyWF0ESMa0g6iTdMTjL5GAT/c+XHHrUdpZ3kMUedXgMMflrsFyQpQKAy5xkHIJBB5zgiq+vVbWuvu8rfkK0eZfu39673OKh+H+t3kmiHVYrSMxQXNvfTLcmWaQyIR5pJHJ5+7njH4Vb0u08RaZoVjpPiEWPl2skVvbPbuWaVQ3DN2GFGMdfWusGh36wH7NqYRGTbuRmPO4ndn6HGPc1jzCSbW4bNpjMmnK8kshJPzuTsTJ7hST+VRVxU6seWVrflv/AJjpx5be403putdvySud7pn/AB4Q/wC7Vmq2ncWMP0qzXAeyFFFFABRRRQBzuu/8fi0qJcQqZ7RTISMSw7tpceqnsw/I/rSa6cXy/hVqzbCDvx09apGc48ysLplxaX6yCC6maRT88UjYkjPoVIyKuLYqDnz5zznlh/hWLrcWlSJ52qeUnl4AnEnlSIe2GBz+FVrW2u5YFl0fxJcvAfu+ciTj/vrGf1q+S+qZxOpKEuRx5n5NX+5tfmzojYAnJuJz+I/wqN7FAuftFwFHPDgD+Vc3cjW45UiuPFNrA0n3V+yorN9MmnN4ZS6YHWdU1LUh/wA8nk8uM/8AAVp8lt2R7aU7qFJ382l+Tk/wDUdYNxdGx8Ou95fHhpN+YLf3Y9CfYd6SDTE0qxEKO0sjMZJpX+9K56sa2tPFlb25ttPjgjSIkGOLA2npz/8AXqlqj5FKT6I3w9Fp+1qO78tl6fq/y2N7T/8Ajyi+lWKrad/x5RfSrNZHaFFFFABRRTJo/MQqGK/SgDifGWoXNtqqC3j8yIgAt5ZcKenJByO3atDw9qUepWpKJLHLHgSxyxNGVJGeh7Vma74O1Ke/a70zWJoHJ3GNhlSf0NWLWLxLZxBJrW1uyB99bhkJ/AqavmVrW1Js7lrV7VLgTIlvdpM+CLiEA8gcd/wq3oNpHbRY2XHmlcvJKMbzn0z1/wAK5u9vPGqsTaaXYbfSSQsfzAFFpq/jJP8Aj70O1b/rlKB/M0c+ljBYWKqe06/1/Xcn8SaH/aPiOC83XnkxBUmiWHIdVyfkPrk1093MY4Q0cMrsw4CrkqccZGa5a51rxYw/0bQYgf8AppKP6GqUeoeP3k+fStLSP03tmm6jdiaWDjSlOUd5O7NrTrSa2v7q7eK4lmutiu7oke0KMdAeak1Q7QD71DHP4lkiw+mWqyf3jckD8gn9azb3wv4j1eUG71f7HDnJjtlJ/UmpcrmtGiqMeWP9X3O60pg9hCQQeMcVbrI0LSDpdokJuZZiOrSHkmtepNgooooAKKKKACiiigAooooAMUUUUAFFFFAAKKKKACiiigD/2Q=="}, {"bc": "5099864013528", "name": "Similac Total Protection 2 800g (1x12)", "group": "A: ម្សៅដោះគោ - Milk Powder", "ppc": 12, "img": "data:image/jpeg;base64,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"}, {"bc": "4987244173102", "name": "Wakodo Lebens Premium 01 810g (1x8)", "group": "A: ម្សៅដោះគោ - Milk Powder", "ppc": 8, "img": "data:image/jpeg;base64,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"}, {"bc": "4987244181459", "name": "Wakodo Lebens Premium 03 830g (1x8)", "group": "A: ម្សៅដោះគោ - Milk Powder", "ppc": 8, "img": "data:image/jpeg;base64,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"}, {"bc": "4987244173119", "name": "Wakodo Lebens Premium 02 830g (1x8)", "group": "A: ម្សៅដោះគោ - Milk Powder", "ppc": 8, "img": "data:image/jpeg;base64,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"}, {"bc": "4987244173126", "name": "Wakodo Lebens Premium 01 300g (1x12)", "group": "A: ម្សៅដោះគោ - Milk Powder", "ppc": 12, "img": "data:image/jpeg;base64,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"}, {"bc": "8999099932908", "name": "Dumex Dupro Sure 400g (1x12)", "group": "A: ម្សៅដោះគោ - Milk Powder", "ppc": 12, "img": ""}];
+const DEMO_ITEMS = [];
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const clone = o => o == null ? null : JSON.parse(JSON.stringify(o));
@@ -861,7 +880,7 @@ async function sset(k, v) {
 }
 
 /* ---------- state ---------- */
-const newState = settings => ({v: 3, skip: [], fin: {c: {}, r: {}}, settings: settings || {branch: 'BT1-TPR', counter: '', scanOnly: true, sound: true, loc: 'D'}, session: {started: Date.now(), date: today()}, counts: {}, log: []});
+const newState = settings => ({v: 3, skip: [], free: {}, fin: {c: {}, r: {}}, settings: settings || {branch: 'BT1-TPR', counter: '', scanOnly: true, sound: true, loc: 'D'}, session: {started: Date.now(), date: today()}, counts: {}, log: []});
 let S = newState();
 let P = {count: null, all: null};
 let idxC = new Map(), idxA = new Map(), mOf = new Map();
@@ -1175,6 +1194,7 @@ function onScan(raw, manual) {
   const code = String(raw).trim().replace(/\s+/g, '');
   if (!code) return;
   if (S.settings.scanOnly && manual) { showAlert('typed', code, null); return }
+  if (modeFree()) { scanFree(code); return }
   if (!items().length) { showAlert('nolist', code, lookup(idxA, code)); return }
   const it = lookup(idxC, code);
   if (it) {
@@ -1194,7 +1214,7 @@ const ALERTS = {
   typed: {k: 'Please scan · សូមស្កេន', t: 'Barcode was typed by hand', km: 'មិនអនុញ្ញាតឱ្យវាយបាកូដដោយដៃទេ', h: 'Scan the barcode with the PDA. A supervisor can allow typing in Setup.'},
   notrec: {k: 'Recount mode · រាប់ឡើងវិញ', t: 'Not on the recount list', km: 'ផលិតផលនេះមិនស្ថិតក្នុងបញ្ជីរាប់ឡើងវិញទេ', h: 'Recount only the products on the list. To count it normally, switch to Count.', alt: ['count', 'Switch to Count and open it']},
   inrec: {k: 'Recount product · ត្រូវរាប់ឡើងវិញ', t: 'This product is on the recount list', km: 'ផលិតផលនេះត្រូវរាប់ឡើងវិញ', h: 'Count it again in Recount.', alt: ['recount', 'Switch to Recount and open it']},
-  nolist: {k: 'No count list · មិនទាន់មានបញ្ជី', t: 'Upload the count list first', km: 'សូមបញ្ចូលបញ្ជីផលិតផលត្រូវរាប់ជាមុនសិន', h: 'Go to Setup → 1. Count list.'}
+  nolist: {k: 'No count list · មិនទាន់មានបញ្ជី', t: 'Upload the count list first', km: 'សូមបញ្ចូលបញ្ជីផលិតផលត្រូវរាប់ជាមុនសិន', h: 'Go to Setup → 1. Count list. Or use Free count to count any product you scan.', alt: ['free', 'Use Free count and count it']}
 };
 function setPic(el, src, name) { el.textContent = ''; if (src) { const im = new Image(); im.alt = name || ''; im.src = src; el.appendChild(im) } else el.textContent = 'No picture' }
 let altIt = null;
@@ -1214,32 +1234,90 @@ function showAlert(kind, code, m, it) {
 }
 function closeAlert() { $('#alert').hidden = true; document.body.classList.remove('modal'); focusScan() }
 $('#aOk').addEventListener('click', closeAlert);
-$('#aAlt').addEventListener('click', () => { const x = altIt; closeAlert(); if (x) { setMode(x.m); if (x.it) { beepFound(); openSheet(x.it, x.code) } } });
+$('#aAlt').addEventListener('click', () => { const x = altIt; closeAlert(); if (x) { setMode(x.m); if (x.m === 'free') scanFree(x.code); else if (x.it) { beepFound(); openSheet(x.it, x.code) } } });
 $('#mCount').addEventListener('click', () => setMode('count'));
 $('#mRec').addEventListener('click', () => setMode('recount'));
+$('#mFree').addEventListener('click', () => setMode('free'));
+
+/* ---------- free count: scan any product and count it, no count list needed ---------- */
+const modeFree = () => S.settings.mode === 'free';
+const fProd = code => lookup(idxC, code) || lookup(idxA, code) || null;
+function fItem(bc) {
+  const m = fProd(bc); if (m) return m;
+  const f = S.free && S.free[bc];
+  return {bc, name: (f && f.name) || 'Unknown barcode', ppc: (f && f.ppc) || null, unknown: true};
+}
+const newFree = (it, code) => ({fbc: it.bc, code: code || it.bc, name: it.unknown ? '' : nm(it), ppc: it.unknown ? null : ppcOf(it), first: Date.now(), at: Date.now(), loc: {U: null, D: null, B: null}});
+const freeList = () => Object.keys(S.free || {}).map(x => S.free[x]).filter(f => f && f.loc && LK.some(l => own(f.loc[l])));
+const fT = f => Math.max(0, ...LK.map(l => own(f.loc[l]) ? Math.max(...f.loc[l].e.map(e => e.t)) : 0));
+function freeRows(fl) {
+  return fl.map(f => {
+    const it = fItem(f.fbc), p = ppcOf(it), tot = LK.reduce((s, l) => s + sumL(f.loc[l], p), 0), sys = !it.unknown && it.sys != null ? it.sys : null;
+    return {f, it, p, tot, sys, d: sys == null ? null : tot - sys, inList: !!lookup(idxC, f.fbc), first: f.first || f.at || 0};
+  }).sort((a, b) => a.first - b.first);
+}
+function freeOther(r, k, p) {
+  const o = LK.filter(x => x !== k && own(r.loc[x])).map(x => PLACES[x].s + ' ' + sumL(r.loc[x], p) + ' pcs');
+  return o.length ? '<div class="fo">Also counted: ' + esc(o.join(' · ')) + '</div>' : '';
+}
+function scanFree(code) {
+  const it = fProd(code) || fItem(code);
+  if (it.unknown) tone([[700, 0.1], [520, 0.16]]); else beepFound();
+  openSheet(it, code, true);
+}
+function renderFree(k) {
+  const PL_ = PLACES[k], all = freeList().sort((a, b) => fT(b) - fT(a)), here = all.filter(f => own(f.loc[k]));
+  const pOf = f => ppcOf(fItem(f.fbc)), herePcs = here.reduce((s, f) => s + sumL(f.loc[k], pOf(f)), 0);
+  LK.forEach(x => { $('#pl' + x).querySelector('em').textContent = '' });
+  $('#pgN').innerHTML = here.length + '<small> product' + (here.length === 1 ? '' : 's') + ' · ' + esc(PL_.en) + '</small>';
+  $('#pgPct').textContent = herePcs + ' pcs';
+  $('#pgRec').innerHTML = '';
+  $('#pgAll').innerHTML = 'All places <b>' + all.length + '</b> product' + (all.length === 1 ? '' : 's');
+  $('#pst').hidden = false; $('#pst').classList.remove('done');
+  $('#pstT').innerHTML = '<b>Free count · ' + esc(PL_.en) + '</b> · scan any product to count it';
+  NEXT = null; $('#nextCard').hidden = true;
+  $('#lhT').textContent = 'Free count · ' + PL_.en;
+  const unk = all.filter(f => fItem(f.fbc).unknown), away = all.filter(f => !own(f.loc[k]));
+  const F = ['fh', 'fn', 'fu'].indexOf(PV.f) >= 0 ? PV.f : '';
+  const chip = (f, cls, label, n) => '<button type="button" tabindex="-1" data-f="' + f + '" class="' + cls + (F === f ? ' on' : '') + '" aria-pressed="' + (F === f) + '">' + label + ' ' + n + (F === f ? '<span class="x" aria-hidden="true">✕</span>' : '') + '</button>';
+  const lg = $('#lhLg'); lg.classList.toggle('f', !!F);
+  lg.innerHTML = chip('fh', 'l-free', 'Here', here.length) + (away.length || F === 'fn' ? chip('fn', 'l-todo', 'Not here', away.length) : '') + (unk.length || F === 'fu' ? chip('fu', 'l-short', 'Not in files', unk.length) : '');
+  const list = F === 'fh' ? here : F === 'fn' ? away : F === 'fu' ? unk : all;
+  const FE = {fh: 'Nothing counted at ' + PL_.en + ' yet.', fn: 'Every product is counted here too.', fu: 'Every product is in your files.'};
+  const pic = it => '<div class="pic">' + (imgOf(it) ? '<img alt="' + esc(nm(it)) + '" loading="lazy" src="' + esc(imgOf(it)) + '">' : '') + '</div>';
+  $('#pl').innerHTML = list.length ? list.slice(0, PV.n).map(f => {
+    const it = fItem(f.fbc), p = ppcOf(it), h = own(f.loc[k]), tot = LK.reduce((s, x) => s + sumL(f.loc[x], p), 0);
+    const oth = LK.some(x => x !== k && own(f.loc[x]));
+    const sub = esc(it.bc) + (p > 1 ? ' · 1 ctn = ' + p + ' pcs' : '') + (it.unknown ? '<span class="rtag uk">Not in files</span>' : '') + '<span class="tm"><svg class="i"><use href="#i-clock"/></svg>' + hm(fT(f)) + '</span>';
+    const right = h ? '<b>' + sumL(f.loc[k], p) + ' pcs</b><span class="dtg tot">' + (oth ? 'Total ' + tot : '✓ Counted') + '</span>' : '<b class="mut">–</b><span class="dtg nf">Total ' + tot + '</span>';
+    return '<li class="pi ' + (h ? 'st-free' : 'st-todo') + '">' + pic(it) + '<div><div class="nm">' + esc(nm(it)) + '</div><div class="sub">' + sub + '</div></div><div class="pr">' + right + '</div></li>';
+  }).join('') : '<li class="pempty">' + (F ? FE[F] + ' Tap the chip again to see all.' : 'Nothing counted yet. Scan any product to count it. · <span class="km">ស្កេនផលិតផលណាមួយដើម្បីរាប់</span>' + (P.all ? '' : '<br>Tip: upload All products in Setup so names and pictures show.')) + '</li>';
+  $('#plMore').hidden = list.length <= PV.n;
+}
 
 /* ---------- entry sheet: entry 1, then entry 2 on the next scan ---------- */
 let SH = null;
 const QF = ['#c1', '#p1', '#c2', '#p2'];
-function openSheet(it, code) {
+function openSheet(it, code, free) {
   let created = false;
-  if (!S.counts[it.bc]) { S.counts[it.bc] = {rounds: [{no: 1, scope: 'UDB', at: Date.now(), loc: {U: null, D: null, B: null}}]}; created = true }
-  SH = {it, created, code: code || ''};
+  if (free) { if (!S.free[it.bc]) { S.free[it.bc] = newFree(it, code); created = true } }
+  else if (!S.counts[it.bc]) { S.counts[it.bc] = {rounds: [{no: 1, scope: 'UDB', at: Date.now(), loc: {U: null, D: null, B: null}}]}; created = true }
+  SH = {it, created, code: code || '', free: !!free};
   $('#sheet').hidden = false; document.body.classList.add('modal');
   renderSheet();
 }
 const slotVal = l => own(l) ? {c: sumC(l), p: sumP(l)} : null;
 function renderSheet() {
-  const it = SH.it, p = ppcOf(it), r = lastR(it.bc), k = actK(), PL_ = PLACES[k], l = r.loc[k];
+  const it = SH.it, p = ppcOf(it), r = SH.free ? S.free[it.bc] : lastR(it.bc), k = actK(), PL_ = PLACES[k], l = r.loc[k];
   SH.k = k; SH.v1 = slotVal(l);
   $('#sRound').hidden = true;
-  $('#sTitle').textContent = (r.no > 1 ? 'Recount' : 'Count') + ' · ' + PL_.en;
-  $('#sTitleKm').textContent = (r.no > 1 ? 'រាប់ឡើងវិញ' : 'រាប់ស្តុក') + ' · ' + PL_.km;
+  $('#sTitle').textContent = (SH.free ? 'Free count' : r.no > 1 ? 'Recount' : 'Count') + ' · ' + PL_.en;
+  $('#sTitleKm').textContent = (SH.free ? 'រាប់សេរី' : r.no > 1 ? 'រាប់ឡើងវិញ' : 'រាប់ស្តុក') + ' · ' + PL_.km;
   setPic($('#sPic'), imgOf(it), nm(it));
   $('#sName').textContent = nm(it);
   const sc = keyOf(SH.code || ''), hit = b => b && sc && (keyOf(b) === sc || strip0(keyOf(b)) === strip0(sc));
   const chip = b => '<span class="bcc' + (hit(b) ? ' on' : '') + '">' + esc(b) + (hit(b) ? ' ✓' : '') + '</span>';
-  $('#sSub').innerHTML = '<div class="bcs">' + chip(it.bc) + (it.bc2 ? chip(it.bc2) : '') + '</div>' + (grpOf(it) ? '<div>' + esc(grpOf(it)) + '</div>' : '');
+  $('#sSub').innerHTML = '<div class="bcs">' + chip(it.bc) + (it.bc2 ? chip(it.bc2) : '') + '</div>' + (grpOf(it) ? '<div>' + esc(grpOf(it)) + '</div>' : '') + (it.unknown ? '<div class="unk">Not in your product files. Check the barcode. · <span class="km">មិនមានក្នុងឯកសារ</span></div>' : '') + (SH.free ? freeOther(r, k, p) : '');
   $('#sPpc').textContent = p > 1 ? '1 ctn = ' + p + ' pcs' : 'Counted by piece';
   const one = p <= 1;
   $('#lc1').hidden = one; $('#q1').className = 'qty' + (one ? ' one' : '');
@@ -1270,32 +1348,34 @@ function updTotal() {
 const same = (a, b) => (!a && !b) || (a && b && a.c === b.c && a.p === b.p);
 function saveSheet() {
   if (!SH) return;
-  const it = SH.it, bc = it.bc, p = ppcOf(it), r = lastR(bc), k = SH.k, PL_ = PLACES[k];
+  const it = SH.it, bc = it.bc, p = ppcOf(it), k = SH.k, PL_ = PLACES[k], fr = SH.free;
+  if (fr && !S.free[bc]) S.free[bc] = newFree(it, SH.code);
+  const r = fr ? S.free[bc] : lastR(bc);
   const b = readBar(1), af = '#' + (p <= 1 ? 'p' : 'c') + '1';
   if (!b) { toast('Enter a quantity. 0 is OK. · សូមបញ្ចូលចំនួន', true); $(af).focus(); return }
   if (same(b, SH.v1)) { cancelSheet(); toast('No change · ' + PL_.en); return }
   if (b.c > 9999 || b.p > 99999) { toast('That quantity looks too large. Check it.', true); return }
   const t = Date.now(), by = S.settings.counter || '';
-  const before = SH.created ? null : clone(S.counts[bc]);
+  const before = SH.created ? null : clone(fr ? S.free[bc] : S.counts[bc]);
   r.loc[k] = {e: [{c: b.c, p: b.p, t, by}], carried: false};
   const here = b.c * p + b.p;
-  cloudPut(bc);
-  S.log.push({t, type: 'count', bc, round: r.no, place: k, c: b.c, p: b.p, tot: here, by, before});
+  if (fr) { r.at = t; if (!it.unknown) { r.name = nm(it); r.ppc = p } cloudPutFree(bc, k) } else cloudPut(bc);
+  S.log.push({t, type: fr ? 'free' : 'count', bc, round: fr ? 0 : r.no, place: k, c: b.c, p: b.p, tot: here, by, before});
   let n = 0;
   for (let i = S.log.length - 1; i >= 0; i--) if ('before' in S.log[i] && ++n > 30) delete S.log[i].before;
-  const key = (r.no > 1 ? 'r' : 'c') + k + ':' + bc;
-  if (S.skip && S.skip.indexOf(key) >= 0) S.skip = S.skip.filter(x => x !== key);
+  const key = fr ? '' : (r.no > 1 ? 'r' : 'c') + k + ':' + bc;
+  if (key && S.skip && S.skip.indexOf(key) >= 0) S.skip = S.skip.filter(x => x !== key);
   SH = null; closeSheetUI(); save(); beepSaved(); renderAll();
-  toast('Saved · ' + PL_.en + ' · ' + here + ' pcs' + (p > 1 && here >= p ? ' (' + cp(here, p) + ')' : ''));
+  toast('Saved · ' + (fr ? 'Free · ' : '') + PL_.en + ' · ' + here + ' pcs' + (p > 1 && here >= p ? ' (' + cp(here, p) + ')' : ''));
 }
 function closeSheetUI() { $('#sheet').hidden = true; document.body.classList.remove('modal'); focusScan() }
 function cancelSheet() {
-  if (SH && SH.created) { const r = S.counts[SH.it.bc]; if (r && r.rounds.length === 1 && !roundDone(r.rounds[0])) delete S.counts[SH.it.bc] }
+  if (SH && SH.created) { if (SH.free) { const f = S.free[SH.it.bc]; if (f && !LK.some(x => own(f.loc[x]))) delete S.free[SH.it.bc] } else { const r = S.counts[SH.it.bc]; if (r && r.rounds.length === 1 && !roundDone(r.rounds[0])) delete S.counts[SH.it.bc] } }
   SH = null; closeSheetUI();
 }
 function scanInSheet(code) {
   if (!SH) return;
-  if (lookup(idxC, code) === SH.it) { toast('Same product. Enter the quantity. · ផលិតផលដដែល'); return }
+  if (SH.free ? keyOf((fProd(code) || {bc: code}).bc) === keyOf(SH.it.bc) : lookup(idxC, code) === SH.it) { toast('Same product. Enter the quantity. · ផលិតផលដដែល'); return }
   beepBad(); toast('Another product was scanned. Save or cancel this one first. · សូមរក្សាទុក ឬបោះបង់សិន', true);
 }
 function nextField(inp) {
@@ -1418,7 +1498,7 @@ function applyMenus() {
     document.querySelectorAll('#pmenu [data-tab="' + t + '"]').forEach(b => { b.hidden = !canTab(t) });
   });
   $('#goSetup').hidden = !canTab('setup');
-  $('#noListTx').textContent = canTab('setup') ? 'Upload the list of products to count, then start scanning.' : 'Ask a manager to upload the list of products to count.';
+  $('#noListTx').textContent = canTab('setup') ? 'Upload the list of products to count, then start scanning. Or use Free count: every product you scan is counted.' : 'Ask a manager to upload the list of products to count. Or use Free count: every product you scan is counted.';
   $('#pbBack').hidden = !canTab('scan');
   if (!canTab(tab)) showTab(tab);
 }
@@ -1427,13 +1507,14 @@ function applyMenus() {
 const TITLES = {scan: ['Scan', 'Scan each product and enter cartons and pieces · ស្កេនផលិតផល'], list: ['Products', 'Everything on the count list and where it stands · បញ្ជីផលិតផល'], report: ['Report', 'Results, differences and Excel export · របាយការណ៍'], setup: ['Setup', 'Product files, count session and scanner · ការកំណត់']};
 function showTab(t) {
   if (!canTab(t)) t = ['scan', 'report', 'setup'].find(canTab) || 'scan';
-  tab = t; document.body.dataset.tab = t; $('#pmenu').hidden = true;
+  tab = t; document.body.dataset.tab = t; $('#pmenu').hidden = true; if (t === 'report') RS = modeFree() ? 'free' : 'list';
   ['scan', 'report', 'setup'].forEach(x => { $('#v-' + x).hidden = x !== t; $('#t-' + x).classList.toggle('on', x === t) });
   $('#pTitle').textContent = TITLES[t][0]; $('#pSub').textContent = TITLES[t][1];
   renderAll(); window.scrollTo(0, 0); focusScan();
 }
 $('#nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.tab) showTab(b.dataset.tab) });
 $('#goSetup').addEventListener('click', () => showTab('setup'));
+$('#goFree').addEventListener('click', () => setMode('free'));
 
 const rec0 = it => S.counts[it.bc] ? S.counts[it.bc].rounds : [];
 const isRec = it => rec0(it).length > 1;
@@ -1446,7 +1527,9 @@ const pendRec = it => status(it) === 'recount' || needsRec(it);
 function setMode(m) {
   S.settings.mode = m; save(); PV.n = 100; PV.f = '';
   document.body.classList.toggle('mode-rec', m === 'recount');
-  document.querySelector('meta[name=theme-color]').content = m === 'recount' ? '#b54708' : '#2563eb';
+  document.body.classList.toggle('mode-free', m === 'free');
+  document.querySelector('meta[name=theme-color]').content = m === 'recount' ? '#b54708' : m === 'free' ? '#0e7490' : '#2563eb';
+  if (m === 'free') toast('Free count · scan any product to count it');
   renderAll(); focusScan();
 }
 function counts() {
@@ -1468,10 +1551,10 @@ function placeView() {
   return {R_, k, sc, fin, pool, rOf, doneL, left, tot: pool.length, done: doneL.length + (fin ? left.length : 0)};
 }
 function renderPbar() {
-  const c = counts(), R_ = modeRec(), V = placeView(), tot = V.tot, done = V.done;
-  $('#pbP').textContent = done + '/' + tot;
-  $('#pbBar').style.width = (tot ? done / tot * 100 : 0) + '%';
-  $('#pmC').setAttribute('aria-pressed', String(!R_)); $('#pmR').setAttribute('aria-pressed', String(R_));
+  const c = counts(), R_ = modeRec(), FM = modeFree(), V = placeView(), tot = V.tot, done = V.done;
+  if (FM) { $('#pbP').textContent = freeList().filter(f => own(f.loc[actK()])).length + ' here'; $('#pbBar').style.width = '0%' }
+  else { $('#pbP').textContent = done + '/' + tot; $('#pbBar').style.width = (tot ? done / tot * 100 : 0) + '%' }
+  $('#pmC').setAttribute('aria-pressed', String(!R_ && !FM)); $('#pmR').setAttribute('aria-pressed', String(R_)); $('#pmF').setAttribute('aria-pressed', String(FM));
   $('#pmRN').textContent = c.recount || '';
   $('#pbT').textContent = TITLES[tab][0];
   $('#pmSess').textContent = S.settings.branch + ' · ' + dmy(S.session.date) + (S.settings.counter ? ' · ' + S.settings.counter : '');
@@ -1479,6 +1562,7 @@ function renderPbar() {
 }
 $('#pmC').addEventListener('click', () => { $('#pmenu').hidden = true; setMode('count') });
 $('#pmR').addEventListener('click', () => { $('#pmenu').hidden = true; setMode('recount') });
+$('#pmF').addEventListener('click', () => { $('#pmenu').hidden = true; setMode('free') });
 $('#pbBack').addEventListener('click', () => showTab('scan'));
 $('#pbMenu').addEventListener('click', e => { e.stopPropagation(); $('#pmenu').hidden = !$('#pmenu').hidden; renderPbar() });
 $('#pmenu').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.tab) showTab(b.dataset.tab) });
@@ -1555,14 +1639,16 @@ $('#pFin').addEventListener('click', toggleFinish);
 function renderScan() {
   const k = actK();
   LK.forEach(x => $('#pl' + x).setAttribute('aria-pressed', String(x === k)));
-  const has = items().length > 0;
+  const FM = modeFree(), has = items().length > 0 || FM;
   $('#scanEmpty').hidden = has; $('#scanMain').hidden = !has;
   $('#kbd').hidden = S.settings.scanOnly;
   scanEl.setAttribute('inputmode', 'none');
   if (!has) return;
   const c = counts(), V = placeView(), R_ = V.R_, PL_ = PLACES[k];
-  $('#mCount').setAttribute('aria-pressed', String(!R_)); $('#mRec').setAttribute('aria-pressed', String(R_));
+  $('#mCount').setAttribute('aria-pressed', String(!R_ && !FM)); $('#mRec').setAttribute('aria-pressed', String(R_)); $('#mFree').setAttribute('aria-pressed', String(FM));
   $('#mRecN').textContent = c.recount || '';
+  $('#progBar').parentNode.hidden = FM; $('#pgBalW').hidden = FM; $('#pgAll').hidden = !FM; $('#pFin').hidden = FM;
+  if (FM) { renderFree(k); renderDemo(); return }
   LK.forEach(x => { $('#pl' + x).querySelector('em').textContent = finOf(V.sc, x) ? ' ✓' : '' });
   const tot = V.tot, done = V.done, bal = tot - done, pct = tot ? Math.round(done / tot * 100) : 0;
   $('#pgN').innerHTML = done + '<small> / ' + tot + ' · ' + esc(PL_.en) + '</small>';
@@ -1611,6 +1697,9 @@ function renderScan() {
     return '<li class="pi ' + (isTodo ? (skipped(it) ? 'st-skip' : 'st-todo') : isNf ? 'st-todo' : 'st-' + x.k) + '">' + pic(it) + '<div><div class="nm">' + esc(nm(it)) + '</div><div class="sub">' + sub + '</div></div><div class="pr">' + right + '</div></li>';
   }).join('') : '<li class="pempty">' + emptyTxt + '</li>';
   $('#plMore').hidden = list.length <= PV.n;
+  renderDemo();
+}
+function renderDemo() {
   const demo = P.count && P.count.demo;
   $('#demoScan').hidden = !demo;
   if (demo && !$('#demoChips').children.length) {
@@ -1624,8 +1713,13 @@ $('#demoChips').addEventListener('click', e => { const b = e.target.closest('but
 function chipsHTML(defs, cur) { return defs.map(d => '<button class="chip" data-f="' + d[0] + '" aria-pressed="' + (d[0] === cur) + '">' + esc(d[1]) + ' <em>' + d[2] + '</em></button>').join('') }
 const ST = {none: ['To count', ''], partial: ['In progress', 'partial'], counted: ['Counted', 'counted'], recount: ['Recount', 'recount']};
 
-let RF = null;
+let RF = null, RS = 'list', RFF = 'all';
 function renderReport() {
+  const fl = freeList(), hasL = items().length > 0;
+  if (!hasL && fl.length) RS = 'free';
+  $('#rSrc').hidden = !(hasL && (fl.length || modeFree()));
+  Array.prototype.forEach.call(document.querySelectorAll('#rSrc button'), b => b.setAttribute('aria-pressed', String(b.dataset.s === RS)));
+  if (RS === 'free') { renderFreeReport(fl); return }
   const c = counts(), sys = hasSys();
   if (!RF || (!sys && ['short', 'over', 'equal'].indexOf(RF) >= 0)) RF = 'all';
   const tiles = [[c.counted, 'Counted', '', ' / ' + c.all, 'Counted'], [c.all - c.counted, 'Not counted', c.all - c.counted ? 'wn' : '', '', 'Left'], [c.recDone, 'Recounted', c.recAll ? 'wn' : '', ' / ' + c.recAll, 'Recount']];
@@ -1655,10 +1749,30 @@ function renderReport() {
       '<td data-l="Status"><span class="pill ' + ST[s][1] + (d ? (d > 0 ? ' over' : ' diff') : '') + '">' + (d ? (d > 0 ? 'Over' : 'Short') : d === 0 ? 'Equal' : ST[s][0]) + (rr && s === 'counted' ? ' · recount' : '') + '</span>' + (needsRec(it) ? ' <span class="pill recount">Recount</span>' : '') + '</td></tr>';
   }).join('') : '<tr><td class="emp" colspan="13">Nothing in this filter.</td></tr>') + '</tbody>';
 }
-$('#rf').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { RF = b.dataset.f; renderReport() } });
+$('#rf').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { if (RS === 'free') RFF = b.dataset.f; else RF = b.dataset.f; renderReport() } });
+$('#rSrc').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (b) { RS = b.dataset.s; renderReport() } });
+function renderFreeReport(fl) {
+  const R = freeRows(fl), sysAny = R.some(x => x.sys != null), hasL = items().length > 0, unk = R.filter(x => x.it.unknown).length;
+  const over = R.filter(x => x.d != null && x.d > 0).length, short = R.filter(x => x.d != null && x.d < 0).length, eq = R.filter(x => x.d === 0).length, pcs = R.reduce((s, x) => s + x.tot, 0);
+  if ((!sysAny && ['short', 'over', 'equal'].indexOf(RFF) >= 0) || (!unk && RFF === 'unk')) RFF = 'all';
+  const tiles = [[R.length, 'Products counted', '', '', 'Products'], [pcs, 'Total pieces', '', '', 'Pcs'], [unk, 'Not in files', unk ? 'wn' : '', '', 'Unknown']];
+  if (sysAny) tiles.push([over, 'Over', over ? 'ovr' : ''], [short, 'Short', short ? 'bad' : '']);
+  $('#rTiles').style.gridTemplateColumns = 'repeat(' + tiles.length + ', minmax(0, 1fr))';
+  $('#rTiles').innerHTML = tiles.map(t => '<div class="kpi ' + t[2] + '"><span><i class="kl">' + t[1] + '</i><i class="ks">' + (t[4] || t[1]) + '</i></span><b>' + t[0] + (t[3] ? '<small>' + t[3] + '</small>' : '') + '</b></div>').join('');
+  $('#rPl').innerHTML = '<b>Free count</b>' + LK.map(k => '<span>' + esc(PLACES[k].en) + ' · ' + R.filter(x => own(x.f.loc[k])).length + '</span>').join('');
+  const defs = [['all', 'All', R.length]];
+  if (unk) defs.push(['unk', 'Not in files', unk]);
+  if (sysAny) defs.push(['short', 'Short', short], ['over', 'Over', over], ['equal', 'Equal', eq]);
+  $('#rf').innerHTML = chipsHTML(defs, RFF);
+  const rows = R.filter(x => RFF === 'all' || (RFF === 'unk' ? x.it.unknown : x.d != null && (RFF === 'short' ? x.d < 0 : RFF === 'over' ? x.d > 0 : x.d === 0)));
+  const head = '<thead><tr><th>Product</th>' + LK.map((k, i) => '<th' + (i ? '' : ' class="sep"') + '>' + PLACES[k].s + '</th>').join('') + '<th class="n">Total</th>' + (sysAny ? '<th class="n sep">System</th><th class="n">Diff.</th>' : '') + '<th>Note</th></tr></thead>';
+  const cell = (x, k, i) => { const l = x.f.loc[k]; return '<td class="' + (i ? '' : 'sep') + '" data-l="' + PLACES[k].s + '">' + (own(l) ? '<span class="ev">' + esc(entryTxt(sumC(l), sumP(l), x.p)) + '<small>' + hm(Math.max(...l.e.map(e => e.t))) + '</small></span>' : '') + '</td>' };
+  const note = x => x.it.unknown ? '<span class="pill diff">Not in files</span>' : hasL ? (x.inList ? '<span class="pill">On count list</span>' : '<span class="pill partial">Not on count list</span>') : '';
+  $('#rTbl').innerHTML = head + '<tbody>' + (rows.length ? rows.map(x => '<tr><td class="pn" data-l="Product"><div class="pc"><div class="pic sm">' + (imgOf(x.it) ? '<img alt="' + esc(nm(x.it)) + '" loading="lazy" src="' + esc(imgOf(x.it)) + '">' : '') + '</div><div><b>' + esc(nm(x.it)) + '</b><div class="sub">' + esc(x.it.bc) + '</div></div></div></td>' + LK.map((k, i) => cell(x, k, i)).join('') + '<td class="n bt" data-l="Total">' + x.tot + '</td>' + (sysAny ? '<td class="n sep" data-l="System">' + (x.sys == null ? '' : x.sys) + '</td><td class="n ' + (x.d == null ? '' : x.d < 0 ? 'neg' : x.d > 0 ? 'pos' : 'zero') + '" data-l="Difference">' + (x.d == null ? '' : x.d === 0 ? '0' : signed(x.d)) + '</td>' : '') + '<td data-l="Note">' + note(x) + '</td></tr>').join('') : '<tr><td class="emp" colspan="' + (6 + (sysAny ? 2 : 0)) + '">' + (R.length ? 'Nothing in this filter.' : 'Nothing counted in Free count yet.') + '</td></tr>') + '</tbody>';
+}
 
 function fileTxt(f, kind) {
-  if (!f) return kind === 'count' ? 'No file yet. Products scanned must be on this list.' : 'No file. Wrong scans will show the barcode only.';
+  if (!f) return kind === 'count' ? 'No file yet. Products scanned must be on this list.' : 'No file. Wrong scans and Free count will show the barcode only.';
   if (f.demo) return 'Demo · ' + f.items.length + ' products';
   return f.file + ' · ' + f.items.length + ' products · loaded ' + dmy(ymd(f.at)) + ' ' + hm(f.at);
 }
@@ -1679,10 +1793,10 @@ function renderAll() { renderHead(); if (tab === 'scan') renderScan(); if (tab =
 function fillBranches(list) {
   const sel = $('#setBranch'), cur = S.settings.branch;
   sel.innerHTML = list.map(b => '<option>' + esc(b) + '</option>').join('');
-  if (list.length && !list.includes(cur)) { S.settings.branch = list[0]; S.counts = {}; save(); if (fdb && user) attach() }
+  if (list.length && !list.includes(cur)) { S.settings.branch = list[0]; S.counts = {}; S.free = {}; save(); if (fdb && user) attach() }
   sel.value = S.settings.branch;
 }
-$('#setBranch').addEventListener('change', e => { S.settings.branch = e.target.value; if (CLOUD && user) { S.counts = {}; attach() } save(); renderAll() });
+$('#setBranch').addEventListener('change', e => { S.settings.branch = e.target.value; if (CLOUD && user) { S.counts = {}; S.free = {}; attach() } save(); renderAll() });
 $('#setCounter').addEventListener('input', e => { S.settings.counter = e.target.value.trim(); save(); renderHead() });
 $('#setDate').addEventListener('change', e => { S.session.date = e.target.value || today(); if (CLOUD && user) bRef().set({date: S.session.date}, {merge: true}); save(); renderHead() });
 $('#setScanOnly').addEventListener('change', e => { S.settings.scanOnly = e.target.checked; save() });
@@ -1733,7 +1847,7 @@ $('#rmCount').addEventListener('click', async () => {
 });
 $('#rmAll').addEventListener('click', async () => { if (CLOUD) await cloudPutList('all', null); P.all = null; await sset('pAll', null); rebuild(); renderAll() });
 $('#newCount').addEventListener('click', async () => {
-  const v = await ask('Start a new count?', 'All counts, recounts and wrong scans are cleared. Both files stay loaded.', [{v: 1, label: 'Clear counts and start', cls: 'x'}, {v: null, label: 'Cancel'}]);
+  const v = await ask('Start a new count?', 'All counts, recounts, free counts and wrong scans are cleared. Both files stay loaded.', [{v: 1, label: 'Clear counts and start', cls: 'x'}, {v: null, label: 'Cancel'}]);
   if (!v) return;
   S = newState(S.settings); if (CLOUD) await cloudClearCounts(); save(); renderAll(); toast('New count started');
 });
@@ -1771,8 +1885,16 @@ function sheetFrom(aoa, widths, headRow, headFills) {
 }
 function exportXlsx() {
   if (!window.XLSX) { toast('Excel library did not load. Check the internet.', true); return }
-  if (!items().length) { toast('Nothing to export yet', true); return }
-  const sys = hasSys(), demo = P.count.demo;
+  const fl = freeList();
+  if (!items().length && !fl.length) { toast('Nothing to export yet', true); return }
+  const wb = XLSX.utils.book_new(), demo = !!(P.count && P.count.demo);
+  if (items().length) XLSX.utils.book_append_sheet(wb, listSheet(demo), 'Stock Count');
+  if (fl.length) XLSX.utils.book_append_sheet(wb, freeSheet(fl), 'Free Count');
+  const out = XLSX.write(wb, {bookType: 'xlsx', type: 'array'});
+  saveFile((demo ? 'DEMO_' : '') + (items().length ? 'CycleCount_' : 'FreeCount_') + S.settings.branch.replace(/[^\w-]+/g, '') + '_' + S.session.date + '.xlsx', out);
+}
+function listSheet(demo) {
+  const sys = hasSys();
   const H = ['No', 'BARCODES', 'BARCODE 1', 'NAME', 'Group Product', 'Pcs/Ctn'];
   ['Count', 'Recount'].forEach(g => { LK.forEach(k => { const n = g + ' ' + PLACES[k].s; H.push(n + '\nកេស Ctn', n + '\nដុំ Pcs', n + '\nTime') }); H.push(g + '\ntotal pcs') });
   H.push('Final pcs\nសរុប', 'Final\nctn + pcs');
@@ -1808,10 +1930,43 @@ function exportXlsx() {
     const tc = XLSX.utils.encode_cell({r, c: FIN}); ws[tc].s = Object.assign({}, ws[tc].s, {font: F({bold: true})});
     if (sys) { const dc = XLSX.utils.encode_cell({r, c: DIF}), dv = ws[dc].v; if (typeof dv === 'number') { ws[dc].s = Object.assign({}, ws[dc].s, {numFmt: '+#,##0;-#,##0;0', font: F({bold: true, color: {rgb: dv < 0 ? 'C91F1F' : dv > 0 ? 'DC6803' : '13804F'}})}) } }
   }
-  const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, 'Stock Count');
-  const out = XLSX.write(wb, {bookType: 'xlsx', type: 'array'});
-  saveFile((demo ? 'DEMO_' : '') + 'CycleCount_' + S.settings.branch.replace(/[^\w-]+/g, '') + '_' + S.session.date + '.xlsx', out);
+  return ws;
+}
+function freeSheet(fl) {
+  const R = freeRows(fl), sysAny = R.some(x => x.sys != null), hasL = items().length > 0;
+  const H = ['No', 'BARCODES', 'Scanned code', 'NAME', 'Group Product', 'Pcs/Ctn'];
+  LK.forEach(k => { const n = PLACES[k].s; H.push(n + '\nកេស Ctn', n + '\nដុំ Pcs', n + '\nTime') });
+  H.push('Total pcs\nសរុប', 'Total\nctn + pcs');
+  if (sysAny) H.push('System stock\nស្តុកប្រព័ន្ធ', 'Difference\nខុសគ្នា');
+  H.push('Note', 'Counter\nអ្នកឆែក');
+  const TOT = 15, DIF = 18;
+  const fills = H.map((h, i) => i >= 6 && i <= 14 ? '0E7490' : i === TOT || i === TOT + 1 ? '101828' : '475467');
+  const aoa = [['របាយការណ៍រាប់សេរី · Free Count Report'], ['ទីតាំង / Branch: ' + S.settings.branch, '', '', 'អ្នកឆែក / Counter: ' + (S.settings.counter || '')], ['ថ្ងៃទី / Date: ' + dmy(S.session.date), '', '', 'Exported: ' + dmy(today()) + ' ' + hm(Date.now())], H];
+  const when = t => (ymd(t) === S.session.date ? '' : dmy(ymd(t)).slice(0, 5) + ' ') + hm(t);
+  R.forEach((x, i) => {
+    const ent = k => { const l = x.f.loc[k]; return own(l) ? [sumC(l), sumP(l), when(Math.max(...l.e.map(e => e.t)))] : ['', '', ''] };
+    const who = [];
+    LK.forEach(k => { const l = x.f.loc[k]; if (own(l)) l.e.forEach(e => { if (e.by && who.indexOf(e.by) < 0) who.push(e.by) }) });
+    const code = x.f.code && keyOf(x.f.code) !== keyOf(x.it.bc) ? x.f.code : '';
+    const row = [i + 1, x.it.bc, code, nm(x.it), x.it.unknown ? '' : grpOf(x.it), x.p, ...[].concat(...LK.map(ent)), x.tot, cp(x.tot, x.p)];
+    if (sysAny) row.push(x.sys == null ? '' : x.sys, x.d == null ? '' : x.d);
+    row.push(x.it.unknown ? 'Not in product files' : hasL ? (x.inList ? 'On count list' : 'Not on count list') : '', who.join(', ') || S.settings.counter || '');
+    aoa.push(row);
+  });
+  const pw = [8, 8, 9];
+  const widths = [5, 16, 16, 40, 22, 8].concat(pw, pw, pw, [11, 15], sysAny ? [12, 12] : [], [22, 14]);
+  const ws = sheetFrom(aoa, widths, 3, fills);
+  ws['!merges'] = [{s: {r: 0, c: 0}, e: {r: 0, c: widths.length - 1}}, {s: {r: 1, c: 0}, e: {r: 1, c: 2}}, {s: {r: 2, c: 0}, e: {r: 2, c: 2}}];
+  ws['!rows'] = [{hpt: 30}, {hpt: 20}, {hpt: 20}, {hpt: 40}];
+  styleRange(ws, 0, 0, widths.length - 1, {font: F({bold: true, sz: 16, color: {rgb: '0E4F5C'}}), alignment: {horizontal: 'center', vertical: 'center'}});
+  [1, 2].forEach(r => { styleRange(ws, r, 0, 2, {font: F({bold: true})}); styleRange(ws, r, 3, 6, {font: F({bold: true})}) });
+  for (let r = 4; r < aoa.length; r++) {
+    [1, 2].forEach(c => { const b = XLSX.utils.encode_cell({r, c}); ws[b].t = 's'; ws[b].v = String(ws[b].v); ws[b].s.alignment = {horizontal: 'left', vertical: 'center'} });
+    [8, 11, 14].forEach(c => { const a = XLSX.utils.encode_cell({r, c}); ws[a].s = Object.assign({}, ws[a].s, {alignment: {horizontal: 'center', vertical: 'center'}, font: F({color: {rgb: '667085'}})}) });
+    const tc = XLSX.utils.encode_cell({r, c: TOT}); ws[tc].s = Object.assign({}, ws[tc].s, {font: F({bold: true})});
+    if (sysAny) { const dc = XLSX.utils.encode_cell({r, c: DIF}), dv = ws[dc].v; if (typeof dv === 'number') ws[dc].s = Object.assign({}, ws[dc].s, {numFmt: '+#,##0;-#,##0;0', font: F({bold: true, color: {rgb: dv < 0 ? 'C91F1F' : dv > 0 ? 'DC6803' : '13804F'}})}) }
+  }
+  return ws;
 }
 $('#exp').addEventListener('click', exportXlsx);
 
@@ -1834,6 +1989,14 @@ function cloudPut(bc) {
   if (!CLOUD || !fdb || !user) return;
   const ref = bRef().collection('counts').doc(did(bc)), r = S.counts[bc];
   (r ? ref.set({bc, rounds: r.rounds, by: uid(), at: Date.now()}) : ref.delete()).catch(cloudErr);
+}
+function cloudPutFree(bc, k) {
+  if (!CLOUD || !fdb || !user) return;
+  const ref = bRef().collection('counts').doc('free_' + did(bc)), f = S.free[bc];
+  if (!f) { ref.delete().catch(cloudErr); return }
+  const d = {free: true, fbc: bc, code: f.code || bc, name: f.name || '', ppc: f.ppc || null, first: f.first || Date.now(), at: f.at || Date.now(), by: uid()};
+  d.loc = k ? {[k]: f.loc[k] || null} : f.loc;
+  ref.set(d, {merge: true}).catch(cloudErr);
 }
 async function delColl(col) {
   const qs = await col.get();
@@ -1876,14 +2039,17 @@ function attach() {
   unsubs.push(ref.onSnapshot(async snap => {
     const d = snap.exists ? snap.data() : {};
     if (d.date) S.session.date = d.date;
+    if (S.session.date < today()) { S.session.date = today(); bRef().set({date: S.session.date}, {merge: true}).catch(cloudErr) }
     S.fin = {c: {}, r: {}}; ['c', 'r'].forEach(sc => LK.forEach(k => { const v = d['fin_' + sc + k]; if (v) S.fin[sc][k] = v }));
     try { await syncList('count', d.countMeta || null); await syncList('all', d.allMeta || null) } catch (e) { cloudErr(e) }
     rebuild(); save(); renderAll();
   }, cloudErr));
   let first = true;
   unsubs.push(ref.collection('counts').onSnapshot(qs => {
-    if (first) { first = false; const fresh = {}; qs.docs.forEach(d => { const x = d.data(); fresh[x.bc || d.id] = {rounds: x.rounds || []} }); S.counts = fresh; save(); renderAll(); return }
-    qs.docChanges().forEach(c => { const d = c.doc.data(), bc = d.bc || c.doc.id; if (c.type === 'removed') delete S.counts[bc]; else S.counts[bc] = {rounds: d.rounds || []} });
+    const isF = (id, x) => !!(x && (x.free || /^free_/.test(id)));
+    const putF = x => { if (x && x.fbc) S.free[x.fbc] = {fbc: x.fbc, code: x.code || x.fbc, name: x.name || '', ppc: x.ppc || null, first: x.first || x.at || 0, at: x.at || 0, loc: Object.assign({U: null, D: null, B: null}, x.loc || {})} };
+    if (first) { first = false; const fresh = {}; S.free = {}; qs.docs.forEach(d => { const x = d.data(); if (isF(d.id, x)) putF(x); else fresh[x.bc || d.id] = {rounds: x.rounds || []} }); S.counts = fresh; save(); renderAll(); return }
+    qs.docChanges().forEach(c => { const d = c.doc.data(), bc = d.bc || c.doc.id; if (isF(c.doc.id, d)) { if (c.type === 'removed') { if (d.fbc) delete S.free[d.fbc] } else putF(d) } else if (c.type === 'removed') delete S.counts[bc]; else S.counts[bc] = {rounds: d.rounds || []} });
     save(); renderAll();
   }, cloudErr));
 }
@@ -1959,16 +2125,26 @@ function makeDemo() {
 async function start() {
   const [st, pc, pa] = await Promise.all([sget('state'), sget('pCount'), sget('pAll')]);
   const oldV = st ? st.v : 0;
-  if (st && st.v >= 1 && st.v <= 3) { S = st; S.v = 3; if (!S.fin) S.fin = {c: {}, r: {}}; if (!S.settings.place) S.settings.place = 'back' }
+  if (st && st.v >= 1 && st.v <= 3) { S = st; S.v = 3; if (!S.fin) S.fin = {c: {}, r: {}}; if (!S.free) S.free = {}; if (!S.settings.place) S.settings.place = 'back' }
   P.count = pc || null; P.all = pa || null;
   if (!CLOUD && DEMO_ITEMS.length && ((!P.count && !P.all && !st) || (oldV === 1 && P.count && P.count.demo) || (P.count && P.count.demo && oldV < 3))) { makeDemo(); sset('pCount', P.count); sset('pAll', P.all); save() }
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist() } catch (e) {}
   rebuild();
   if (!S.settings.mode) S.settings.mode = 'count';
+  if (S.session.date < today()) { S.session.date = today(); save() }
   document.body.classList.toggle('mode-rec', modeRec());
+  document.body.classList.toggle('mode-free', modeFree());
+  document.querySelector('meta[name=theme-color]').content = modeRec() ? '#b54708' : modeFree() ? '#0e7490' : '#2563eb';
   const h0 = location.hash.slice(1); showTab(['scan', 'report', 'setup'].includes(h0) ? h0 : 'scan');   /* shortcuts from the Home page */
   if (CLOUD) { $('#login').hidden = false; cloudStart() }
 }
+/* count date follows today: when the app is opened again on a new day, the date moves to today */
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden || S.session.date >= today()) return;
+  S.session.date = today(); save();
+  if (CLOUD && fdb && user) bRef().set({date: S.session.date}, {merge: true}).catch(cloudErr);
+  renderAll();
+});
 start();
 }
 </script>
