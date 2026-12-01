@@ -1966,7 +1966,7 @@ async function start() {
   rebuild();
   if (!S.settings.mode) S.settings.mode = 'count';
   document.body.classList.toggle('mode-rec', modeRec());
-  showTab('scan');
+  const h0 = location.hash.slice(1); showTab(['scan', 'report', 'setup'].includes(h0) ? h0 : 'scan');   /* shortcuts from the Home page */
   if (CLOUD) { $('#login').hidden = false; cloudStart() }
 }
 start();

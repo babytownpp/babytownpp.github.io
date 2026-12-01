@@ -404,20 +404,32 @@ tr.dim td{opacity:.6}
 .store-pick{display:flex;flex-wrap:wrap;gap:6px 16px}
 .store-pick label{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink)}
 
-/* ---------- home: one tile per app ---------- */
-.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-.app-t{display:flex;flex-direction:column;gap:14px;padding:20px 20px 18px;background:#fff;border:1px solid var(--rule);border-radius:12px;text-decoration:none;color:var(--ink);cursor:pointer;text-align:left;font:inherit;
-  border-top:4px solid var(--c);transition:border-color .15s,box-shadow .15s}
-.app-t:hover{border-color:var(--bd);border-top-color:var(--c);box-shadow:0 10px 24px -14px rgba(16,24,40,.35)}
-.app-t .at-h{display:flex;align-items:center;gap:14px}
-.app-t .at-ic{width:46px;height:46px;border-radius:11px;background:var(--bg);color:var(--c);display:grid;place-items:center;flex:none}
-.app-t b{display:block;font-size:17px;font-weight:600;line-height:1.25}
-.app-t .kh{font-size:13px;color:var(--ink3)}
-.app-t p{margin:0;color:var(--ink2);font-size:13.5px}
-.app-t .at-f{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:12px;border-top:1px solid #EEF0F3;font-size:13px;color:var(--ink3)}
-.app-t .at-go{margin-left:auto;color:var(--c);font-weight:600;display:inline-flex;align-items:center;gap:4px}
-.app-t .at-f b{display:inline;font-size:13px;color:var(--ink)}
-.home-none{background:#fff;border:1px dashed var(--rule2);border-radius:12px;padding:36px 20px;text-align:center;color:var(--ink3)}
+/* ---------- home: one card per app, with its key numbers and shortcuts ---------- */
+.home-h{margin:4px 0 24px}
+.home-h h1{font-size:26px;line-height:1.2;font-weight:600;margin:0;letter-spacing:-.01em}
+.home-h p{margin:6px 0 0;color:var(--ink3)}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:20px;align-items:start}
+.app-c{background:#fff;border:1px solid var(--rule);border-radius:14px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.app-c:hover{border-color:var(--rule2);box-shadow:0 14px 32px -22px rgba(16,24,40,.45)}
+.ac-h{display:flex;align-items:center;gap:16px;padding:20px 22px;color:inherit;text-decoration:none}
+.ac-ic{width:50px;height:50px;border-radius:13px;background:var(--c);color:#fff;display:grid;place-items:center;flex:none}
+.ac-nm b{display:block;font-size:17px;font-weight:600;line-height:1.25}
+.ac-nm .kh{display:block;font-size:13px;color:var(--ink3);margin-top:1px}
+.ac-go{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 16px;border-radius:8px;background:var(--c);color:#fff;font-weight:500;white-space:nowrap}
+.ac-h:hover .ac-go{filter:brightness(1.08)}
+.ac-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));border-top:1px solid var(--rule)}
+.ac-st{padding:14px 22px 15px;border-right:1px solid #EEF0F3;color:inherit;text-decoration:none}
+.ac-st:last-child{border-right:0}
+a.ac-st:hover{background:var(--hover)}
+.ac-st b{display:block;font-size:22px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+.ac-st b.mute{color:var(--ink4)}
+.ac-st span{display:block;font-size:12.5px;color:var(--ink3);margin-top:2px}
+.ac-links{display:flex;gap:8px;flex-wrap:wrap;padding:14px 22px;border-top:1px solid var(--rule);background:#FAFBFC}
+.ac-links a{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border:1px solid var(--rule2);border-radius:8px;background:#fff;color:var(--ink2);font-weight:500;font-size:13.5px;text-decoration:none}
+.ac-links a:hover{border-color:var(--c);color:var(--c)}
+.ac-links a svg{color:var(--c)}
+.home-none{background:#fff;border:1px dashed var(--rule2);border-radius:14px;padding:40px 20px;text-align:center;color:var(--ink3)}
+@media(max-width:560px){.ac-h{padding:16px}.ac-go span{display:none}.ac-go{padding:0 11px}.ac-st{padding:12px 16px}.ac-links{padding:12px 16px}.ac-stats{grid-template-columns:1fr 1fr}.ac-st:nth-child(2n){border-right:0}.ac-st{border-bottom:1px solid #EEF0F3}}
 
 /* ---------- print (RTV document) ---------- */
 #print{display:none}
@@ -531,6 +543,7 @@ const IC = {
   apps:'<circle cx="5" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="19" cy="5" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/><circle cx="5" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/>',
   scan:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 8v8M11 8v8M14 8v8M17 8v8"/>',
   arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  chart:'<path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/>',
 };
 const ic = (n, s = 16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 
@@ -896,8 +909,7 @@ function shell() {
     <span class="ct"><b>${num(gl.length)}</b><small>${num(sum(gl, goodBal))} pcs to send</small></span>`;
   document.querySelectorAll('#track [data-go]').forEach(b => { b.classList.toggle('on', b.dataset.go === tab); b.setAttribute('aria-current', b.dataset.go === tab ? 'page' : 'false');
     if (ME) b.hidden = !allowed(b.dataset.go); });
-  const inRR = RR_TABS.includes(tab) || (tab === 'settings' && ME && firstRR());
-  $('.track-w').hidden = !!ME && !inRR;
+  $('.track-w').hidden = !!ME && !RR_TABS.includes(tab);
   $('#coSub').innerHTML = RR_TABS.includes(tab) ? 'Returns &amp; replacement control <span class="kh" style="margin-left:6px">គ្រប់គ្រងទំនិញខូច និងទំនិញប្តូរ</span>'
     : 'Store apps <span class="kh" style="margin-left:6px">កម្មវិធីហាង</span>';
   $('#setBtn').classList.toggle('on', tab === 'settings'); $('#appsBtn').classList.toggle('on', tab === 'home'); $('#appsBtn').hidden = !ME;
@@ -1008,29 +1020,49 @@ function homeTiles() {
   const t = [];
   if (can('app.returns') && firstRR()) t.push('returns');
   if (can('app.cycle') && CC_MENUS.some(can)) t.push('cycle');
-  if (ME && SECS.some(x => x[0] !== 'account' && x[3]())) t.push('settings');
   return t;
 }
-function openTile(k) { if (k === 'returns') go(firstRR()); else if (k === 'cycle') location.href = 'cyclecount.html'; else go('settings'); }
+function openTile(k) { if (k === 'returns') go(firstRR()); else if (k === 'cycle') location.href = 'cyclecount.html'; }
+/* Cycle Count: the count list of each branch (one small read per branch, at most once a minute) */
+let CYC = null, cycAt = 0;
+function loadCycle() {
+  if (!FS || Date.now() - cycAt < 60000) return; cycAt = Date.now();
+  FS.collection('cyclecount').get().then(qs => { CYC = new Map(qs.docs.map(d => [d.id, d.data()])); if (tab === 'home') TABS.home.refresh(); }).catch(() => {});
+}
+const hello = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; };
 TABS.home = {
   html: () => `
-  <div class="ph"><div><h1>${ME ? `Hello, ${esc(ME.name)}` : 'Apps'}<span class="kh">កម្មវិធី</span></h1>
-    <p>Choose an app. You see only the apps your privilege allows.</p></div></div>
+  <div class="home-h"><h1>${ME ? `${hello()}, ${esc(ME.name)}` : 'Apps'}</h1>
+    <p>${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · Choose an app to start.</p></div>
   <div class="apps" id="appTiles"></div>`,
-  init() { $('#appTiles').onclick = e => { const b = e.target.closest('[data-tile]'); if (b) { e.preventDefault(); openTile(b.dataset.tile); } }; },
   refresh() {
-    const ts = homeTiles(), ng = NG(), wh = ng.filter(r => r.status === 'WH'), sp = ng.filter(r => r.status === 'SUP'), gl = [...S.good.values()].filter(g => goodBal(g) > 0);
-    const T = {
-      returns: ['t-ng', 'swap', 'Returns &amp; replacement', 'គ្រប់គ្រងទំនិញខូច និងទំនិញប្តូរ', 'Expired and damaged product from the branches, returns to suppliers, credit notes and good stock back to the stores.',
-        `<span><b>${num(wh.length)}</b> at warehouse</span><span><b>${num(sp.length)}</b> at supplier</span><span><b>${num(gl.length)}</b> good to send</span>`, '#' + (firstRR() || 'dash')],
-      cycle: ['t-bl', 'scan', 'Cycle Count', 'ឆែកស្តុក', 'Scan and count stock with the PDA on the display shelf and in the backroom, recount and report.',
-        `<span>${['Scan','Report','Setup'].filter((x, i) => can(CC_MENUS[i])).join(' · ')}</span>`, 'cyclecount.html'],
-      settings: ['t-ink', 'gear', 'Settings', 'ការកំណត់', 'Users, privileges, company details and backups.', '', '#settings'],
-    };
-    $('#appTiles').innerHTML = ts.length ? ts.map(k => { const [tone, icon, name, kh, desc, foot, href] = T[k];
-      return `<a class="app-t ${tone}" href="${href}" data-tile="${k}"><div class="at-h"><span class="at-ic">${ic(icon, 24)}</span><div><b>${name}</b><span class="kh">${kh}</span></div></div>
-        <p>${desc}</p><div class="at-f">${foot}<span class="at-go">Open ${ic('arrow', 15)}</span></div></a>`; }).join('')
-      : `<div class="home-none">${ic('lock', 28)}<p style="margin:8px 0 0"><b style="color:var(--ink)">No apps yet</b><br>Your privilege does not open any app. Ask a General Manager.</p></div>`;
+    const ts = homeTiles();
+    if (ts.includes('cycle')) loadCycle();
+    const card = (tone, icon, href, name, kh, stats, links) => `<section class="app-c ${tone}">
+      <a class="ac-h" href="${href}"><span class="ac-ic">${ic(icon, 26)}</span><span class="ac-nm"><b>${name}</b><span class="kh">${kh}</span></span>
+        <span class="ac-go"><span>Open</span>${ic('arrow', 16)}</span></a>
+      <div class="ac-stats">${stats}</div>
+      ${links ? `<div class="ac-links">${links}</div>` : ''}</section>`;
+    const st = (big, label, href, cls = '') => href ? `<a class="ac-st" href="${href}"><b class="${cls}">${big}</b><span>${label}</span></a>` : `<div class="ac-st"><b class="${cls}">${big}</b><span>${label}</span></div>`;
+    const lk = (href, icon, label) => `<a href="${href}">${ic(icon, 15)}${label}</a>`;
+    const out = [];
+    if (ts.includes('returns')) {
+      const ng = NG(), wh = ng.filter(r => r.status === 'WH'), sp = ng.filter(r => r.status === 'SUP');
+      const cnP = ng.filter(r => r.cnNo && r.cnStatus !== 'deducted'), gl = [...S.good.values()].filter(g => goodBal(g) > 0);
+      const pg = t => allowed(t) ? '#' + t : '';
+      out.push(card('t-ng', 'swap', '#' + firstRR(), 'Returns &amp; replacement', 'គ្រប់គ្រងទំនិញខូច និងទំនិញប្តូរ',
+        st(num(wh.length), 'At warehouse', pg('ng'), wh.length ? '' : 'mute') + st(num(sp.length), 'At supplier', pg('sup'), sp.length ? '' : 'mute') +
+        st(money(sum(cnP, r => r.cnAmount)), 'CN pending', pg('sup'), cnP.length ? '' : 'mute') + st(num(sum(gl, goodBal)), 'Good pcs to send', pg('good'), gl.length ? '' : 'mute'),
+        [['dash', 'grid', 'Overview'], ['ng', 'alert', 'Not Good'], ['sup', 'truck', 'Supplier'], ['good', 'box', 'Good']].filter(x => allowed(x[0])).map(x => lk('#' + x[0], x[1], x[2])).join('')));
+    }
+    if (ts.includes('cycle')) {
+      const all = [...BR(), 'Warehouse'], mine = ME && (ME.role === 'gm' || allStores(ME)) ? all : all.filter(b => (ME?.outlets || []).includes(b));
+      const stats = mine.slice(0, 4).map(b => { const d = CYC?.get(b), m = d?.countMeta;
+        return m ? st(num(m.n), `${esc(b)} · products`) : st(CYC ? '–' : '…', `${esc(b)} · ${CYC || !FS ? 'no count list' : 'loading'}`, '', 'mute'); }).join('');
+      out.push(card('t-bl', 'scan', 'cyclecount.html', 'Cycle Count', 'ឆែកស្តុក', stats || st('–', 'No branch for this user', '', 'mute'),
+        [['scan', 'scan', 'Scan'], ['report', 'chart', 'Report'], ['setup', 'gear', 'Setup']].filter(x => can('cc.' + x[0])).map(x => lk('cyclecount.html#' + x[0], x[1], x[2])).join('')));
+    }
+    $('#appTiles').innerHTML = out.join('') || `<div class="home-none">${ic('lock', 28)}<p style="margin:8px 0 0"><b style="color:var(--ink)">No apps yet</b><br>Your privilege does not open any app. Ask a General Manager.</p></div>`;
   }
 };
 
@@ -2095,7 +2127,7 @@ function signIn(u) {
     const r = DEFAULT_ROLES.find(x => x.id === 'cc');
     put('roles', { ...clone(r), order: S.roles.size }); put('settings', { ...clone(cfg()), id: 'app', ccRole: true });
   }
-  if (LANDING && tab === 'home') { const ts = homeTiles().filter(k => k !== 'settings'); if (ts.length === 1 && homeTiles().length === 1) openTile(ts[0]); }
+  if (LANDING && tab === 'home') { const ts = homeTiles(); if (ts.length === 1) openTile(ts[0]); }
   LANDING = false;
 }
 const laterArchive = () => setTimeout(() => runArchive().catch(() => {}), 6000);
