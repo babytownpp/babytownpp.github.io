@@ -40,7 +40,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* ---------- top bar: logo, Home, page menus with drop-downs, outlet, live, ☰ ---------- */
 .tb{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--rule);box-shadow:0 1px 3px rgba(16,24,40,.04)}
 .tb-in{display:flex;align-items:center;gap:4px;height:68px;padding:0 24px;max-width:1600px;margin:0 auto}
-.tb-logo{display:flex;align-items:center;gap:10px;margin-right:8px;padding:0;border:0;background:none;cursor:pointer;text-align:left;flex:none}
+.tb-logo{display:flex;align-items:center;gap:10px;margin-right:18px;padding:0;border:0;background:none;cursor:pointer;text-align:left;flex:none;border-radius:12px}
+.tb-logo:hover .mark{filter:brightness(1.25)}
 .mark{width:40px;height:40px;border-radius:11px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;letter-spacing:.02em;flex:none;box-shadow:0 1px 2px rgba(16,24,40,.2),inset 0 1px 0 rgba(255,255,255,.12)}
 .co{min-width:0}
 .co b{display:block;font-size:15px;font-weight:600;line-height:1.2;white-space:nowrap}
@@ -96,20 +97,21 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tb-ham:hover{background:#F2F4F7}
 .tb-ham.on{background:var(--navy);color:#fff}
 /* ☰ panel: settings, the signed-in user and Log out */
-.hp{position:fixed;z-index:45;width:min(540px,calc(100vw - 20px));max-height:calc(100vh - var(--navH,68px) - 20px);overflow:auto;background:#fff;border:1px solid var(--rule);border-radius:16px;box-shadow:0 24px 48px -12px rgba(16,24,40,.28);padding:10px;animation:tin .12s ease-out}
-.hp-sec{padding:4px 0 8px;border-bottom:1px solid var(--rule3);margin-bottom:8px}
-.hp-lb{padding:8px 12px 6px;font-size:12px;font-weight:600;color:var(--ink3)}
+.hp{position:fixed;z-index:45;width:min(400px,calc(100vw - 20px));max-height:calc(100vh - var(--navH,68px) - 20px);overflow:auto;background:#fff;border:1px solid var(--rule);border-radius:16px;box-shadow:0 24px 48px -12px rgba(16,24,40,.28);padding:10px;animation:tin .12s ease-out}
+.hp-sec{padding:2px 0 6px;border-bottom:1px solid var(--rule3);margin-bottom:6px}
+.hp-lb{padding:6px 10px 4px;font-size:11.5px;font-weight:600;color:var(--ink3)}
 .hp-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
-.hp-i{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--ink);font-size:14.5px;font-weight:500;text-align:left;cursor:pointer;text-decoration:none}
-.hp-i>svg{color:var(--ink3);flex:none}
+.hp-i{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--ink);font-size:13.5px;font-weight:500;text-align:left;cursor:pointer;text-decoration:none}
+.hp-i>svg{color:var(--ink3);flex:none;width:16px;height:16px}
 .hp-i:hover,.hp-i:focus-visible{background:var(--hover);outline:none}
 .hp-i.on{background:#EEF2F8;color:var(--navy)}.hp-i.on>svg{color:var(--navy)}
 .hp-i .n{margin-left:auto;font-size:12.5px;color:var(--ink3)}
 .hp-nav{display:none}
-.hp-me{display:flex;align-items:center;gap:12px;padding:12px 10px 6px}
-.hp-me b{display:block;font-weight:600;line-height:1.25}
-.hp-me small{display:block;font-size:12.5px;color:var(--ink3)}
-.hp-me .btn{margin-left:auto;color:#B42318;border-color:#FCD3CD}
+.hp-me{display:flex;align-items:center;gap:10px;padding:8px 8px 2px}
+.hp-me b{display:block;font-weight:600;line-height:1.25;font-size:13.5px}
+.hp-me .avatar{width:30px;height:30px;font-size:11.5px}
+.hp-me small{display:block;font-size:12px;color:var(--ink3)}
+.hp-me .btn{margin-left:auto;height:30px;padding:0 10px;color:#B42318;border-color:#FCD3CD}
 .hp-me .btn:hover{background:#FEF3F2;color:#B42318;border-color:#F9B0A6}
 .icon-btn{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:8px;background:#fff;cursor:pointer;color:var(--ink2);flex:none;transition:background .12s}
 .icon-btn:hover{background:var(--hover)}
@@ -674,7 +676,6 @@ a.ac-st:hover{background:var(--hover)}
 <div class="app">
   <header class="tb" id="tb"><div class="tb-in">
     <button class="tb-logo" type="button" data-go="home" title="Home"><span class="mark" id="mark">BT</span><span class="co"><b id="coName">Company</b><span id="coSub">Store apps</span></span></button>
-    <button class="tb-apps" type="button" data-go="home" id="appsBtn" title="Home" aria-label="Home"></button>
     <nav class="tb-nav" id="track" aria-label="Pages"></nav>
     <div class="tb-r">
       <button class="tb-live" type="button" id="modeChip" title="Where data is saved"><span class="dot" id="modeDot"></span><span id="modeTx">Connecting</span></button>
@@ -1138,7 +1139,6 @@ function shell() {
   const name = company();
   $('#coName').textContent = name; document.title = name + (RR_TABS.includes(tab) ? ' · Returns & replacement control' : ' · Store apps');
   $('#mark').textContent = name.split(/\s+/).filter(Boolean).slice(0,2).map(w => w[0]).join('').toUpperCase() || 'RC';
-  $('#appsBtn').innerHTML = ic('apps', 19); $('#appsBtn').classList.toggle('on', tab === 'home');
   $('#opBtn').innerHTML = ic(hpEl ? 'x' : 'menu', 22);
   const M = menus(), car = `<svg class="car" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC.car}</svg>`;
   $('#track').innerHTML = M.map(m => `<div class="tm ${m.t} ${m.on ? 'on' : ''} ${openMenu === m.k ? 'open' : ''}">
@@ -1305,7 +1305,7 @@ TABS.home = {
     if (ts.includes('cycle')) {
       const all = [...BR(), 'Warehouse'], mine = ME && (ME.role === 'gm' || allStores(ME)) ? all : all.filter(b => (ME?.outlets || []).includes(b));
       const stats = mine.slice(0, 4).map(b => { const d = CYC?.get(b), m = d?.countMeta;
-        return m ? st(num(m.n), `${esc(b)} · products`) : st(CYC ? '–' : '…', `${esc(b)} · ${CYC || !FS ? 'no count list' : 'loading'}`, '', 'mute'); }).join('');
+        return m ? st(num(m.n), `${esc(b)} · products`) : st(CYC || !FS ? '–' : '…', `${esc(b)} · ${CYC || !FS ? 'no count list' : 'loading'}`, '', 'mute'); }).join('');
       out.push(card('t-bl', 'scan', 'cyclecount.html', 'Cycle Count', 'ឆែកស្តុក', stats || st('–', 'No branch for this user', '', 'mute'),
         [['scan', 'scan', 'Scan'], ['report', 'chart', 'Report'], ['setup', 'gear', 'Setup']].filter(x => can('cc.' + x[0])).map(x => lk('cyclecount.html#' + x[0], x[1], x[2])).join('')));
     }
@@ -2907,7 +2907,7 @@ async function boot() {
   let tb = null; try { tb = FB_ON && JSON.parse(lsGet('rr_tb', '') || 'null'); } catch {}
   if (tb) { BOOTING = true; document.body.classList.add('booting');
     $('#track').innerHTML = tb.t; $('#outBtn').innerHTML = tb.o; $('#mark').textContent = tb.m; $('#coName').textContent = tb.c;
-    $('#appsBtn').innerHTML = ic('apps', 19); $('#opBtn').innerHTML = ic('menu', 22); }
+    $('#opBtn').innerHTML = ic('menu', 22); }
   else showAuth('loading');
   const h = location.hash.slice(1); if (TABS[h.split('/')[0]]) navTo(h); else go('home');
   let db = null;
