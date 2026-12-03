@@ -736,6 +736,18 @@ body.ccwait .tb-in{pointer-events:none}
   #scanMain .nextc .btn{flex:1 1 100%;min-height:46px}
   #scanMain .place button{font-size:14px;gap:5px}
 }
+@media(min-width:980px){
+  body[data-tab=scan] .main{height:100vh;overflow:hidden}
+  body[data-tab=scan] .tb,body[data-tab=scan] .top,body[data-tab=scan] #demoBar,body[data-tab=scan] #storeBar{flex:none}
+  body[data-tab=scan] #pSub{display:none}
+  body[data-tab=scan] .topin{padding-top:18px;padding-bottom:0}
+  body[data-tab=scan] main{flex:1;min-height:0;display:flex;flex-direction:column;padding-top:16px;padding-bottom:20px}
+  body[data-tab=scan] #v-scan{flex:1;min-height:0;display:flex;flex-direction:column}
+  body[data-tab=scan] #scanMain.sgrid{flex:1;min-height:0;width:100%;margin:0;grid-template-rows:minmax(0,1fr);align-items:stretch}
+  body[data-tab=scan] #scanMain .colA{position:static;top:auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 6px 2px 2px;margin:-2px -6px -2px -2px;scrollbar-width:thin}
+  body[data-tab=scan] #scanMain .feed{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  body[data-tab=scan] .feed .lh{top:0}
+}
 </style>
 </head>
 <body class="loc-D">
@@ -1805,7 +1817,7 @@ $('#lhLg').addEventListener('click', e => {
   const b = e.target.closest('button[data-f]'); if (!b) return;
   PV.f = PV.f === b.dataset.f ? '' : b.dataset.f; PV.n = 100;
   renderScan(); focusScan();
-  const h = $('#lhLg').closest('.feed'); if (h && h.getBoundingClientRect().top < 0) h.scrollIntoView({block: 'start'});
+  const h = $('#lhLg').closest('.feed'); if (h && h.scrollHeight > h.clientHeight) h.scrollTop = 0; else if (h && h.getBoundingClientRect().top < 0) h.scrollIntoView({block: 'start'});
 });
 function setPlace(pl) {
   S.settings.place = pl; save(); PV.n = 100; renderAll();
