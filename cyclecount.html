@@ -782,21 +782,32 @@ body.ccwait .tb-in{pointer-events:none}
   #scanMain .nextc .pic{width:72px;height:72px}
   #scanMain .nextc .btn{min-height:42px}
 }
-.pi.nxt{background:var(--loc2);box-shadow:inset 4px 0 0 var(--loc),inset 0 0 0 1.5px var(--loc3);grid-template-columns:52px minmax(0,1fr) auto;padding-top:12px;padding-bottom:12px}
-.pi.nxt .pic{width:52px;height:52px}
-.pi.nxt .nm{font-size:15px}
-.pi.nxt .nx{margin-left:0}
-.pi .nbc{font-weight:700;color:var(--ink);letter-spacing:.04em;font-size:13px;font-variant-numeric:tabular-nums}
-.pi .skp{min-height:34px;background:#fff}
-@media(min-width:980px){body[data-tab=scan] #pl .pi.nxt{position:sticky;top:var(--lhh,49px);z-index:2;box-shadow:inset 4px 0 0 var(--loc),inset 0 0 0 1.5px var(--loc3),0 4px 8px -4px rgba(16,24,40,.12)}}
+.pi.nxt{grid-template-columns:112px minmax(0,1fr) auto;gap:18px;padding:16px 18px;background:var(--loc2);box-shadow:inset 4px 0 0 var(--loc),inset 0 0 0 1.5px var(--loc3)}
+.pi.nxt .pic{width:112px;height:112px;border-radius:14px}
+.pi.nxt .nh{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin-bottom:4px}
+.pi.nxt .nh .nx{margin:0;font-size:12px;padding:1px 8px}
+.pi.nxt .nm{font-size:20px;line-height:1.3;letter-spacing:-.01em;font-weight:700}
+.pi.nxt .nbc{font-size:22px;font-weight:700;letter-spacing:.06em;font-variant-numeric:tabular-nums;margin-top:4px;color:var(--ink2)}
+.pi.nxt .sub{font-size:14px;margin-top:2px}
+.pi.nxt .skp{min-width:120px;min-height:52px;font-size:16px;background:#fff}
+@media(min-width:601px) and (max-width:1100px){
+  .pi.nxt{grid-template-columns:84px minmax(0,1fr) auto;gap:14px}
+  .pi.nxt .pic{width:84px;height:84px}
+  .pi.nxt .nm{font-size:18px}
+  .pi.nxt .nbc{font-size:19px}
+  .pi.nxt .skp{min-width:0;min-height:46px}
+}
 @media(max-width:600px){
-  .pi.nxt{grid-template-columns:46px minmax(0,1fr) auto;padding-top:9px;padding-bottom:9px}
-  .pi.nxt .pic{width:46px;height:46px}
-  .pi.nxt .nm{font-size:14px}
-  .pi .nbc{font-size:12px}
-  .pi .skp{min-height:36px;padding:3px 10px;flex-direction:column;gap:0;line-height:1.2}
-  .pi .skp .km{display:block;font-size:11px}
-  .pi .skp .sep{display:none}
+  .pi.nxt{grid-template-columns:58px minmax(0,1fr) auto;gap:2px 10px;padding:8px 10px}
+  .pi.nxt .pic{width:58px;height:58px;border-radius:9px}
+  .pi.nxt .nh{margin:0 0 1px}
+  .pi.nxt .nht{display:none}
+  .pi.nxt .nm{font-size:14px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .pi.nxt .nbc{font-size:15px;letter-spacing:.02em;margin-top:1px}
+  .pi.nxt .sub{font-size:11px;margin-top:0}
+  .pi.nxt .skp{min-width:0;min-height:40px;padding:4px 10px;font-size:13px;flex-direction:column;gap:0;line-height:1.2}
+  .pi.nxt .skp .km{display:block;font-size:11px}
+  .pi.nxt .skp .sep{display:none}
 }
 </style>
 </head>
@@ -1855,7 +1866,6 @@ const $$ = s => Array.prototype.slice.call(document.querySelectorAll(s));
 let PV = {v: 'todo', n: 100}, NEXT = null;
 $('#pl').addEventListener('mousedown', e => { if (e.target.closest('[data-skip]')) e.preventDefault() });
 $('#pl').addEventListener('click', e => { if (e.target.closest('[data-skip]')) skipNext() });
-if (window.ResizeObserver) { const lh = $('#lhLg').closest('.lh'); new ResizeObserver(() => lh.parentNode.style.setProperty('--lhh', lh.offsetHeight + 'px')).observe(lh) }
 $('#ncSkip').addEventListener('click', () => skipNext());
 function skipNext() {
   if (!NEXT) return;
@@ -1956,10 +1966,11 @@ function renderScan() {
   const emptyTxt = F ? FE[F] + ' Tap the chip again to see all.' : R_ && !tot ? (hasSys() ? 'No differences yet. Products whose total is different from system stock appear here when all 3 places are counted.' : 'Recount needs system stock. Add a Stock Qty. Pcs column to the count list.') : V.fin ? 'Nothing was counted at ' + PL_.en + '.' : 'No products on the count list.';
   const pic = it => '<div class="pic">' + (imgOf(it) ? '<img alt="' + esc(nm(it)) + '" loading="lazy" src="' + esc(imgOf(it)) + '">' : '') + '</div>';
   $('#pl').innerHTML = list.length ? list.slice(0, PV.n).map(it => {
-    const isTodo = tset.has(it), isNf = nfset.has(it), x = inf(it), isNx = it === nx;
-    const sub = (isNx ? '<b class="nbc">' + esc(it.bc) + '</b>' : esc(it.bc)) + (x.p > 1 ? ' · 1 ctn = ' + x.p + ' pcs' : '') + (isTodo && skipped(it) ? '<span class="rtag sk">Skipped</span>' : '') + (!R_ && pendRec(it) ? '<span class="rtag">Recount</span>' : !R_ && isRec(it) ? '<span class="rtag">Recounted</span>' : '') + (isTodo || isNf ? '' : '<span class="tm"><svg class="i"><use href="#i-clock"/></svg>' + hm(x.tm) + '</span>');
-    const right = isTodo ? (isNx && todo.length > 1 ? '<button type="button" tabindex="-1" class="btn sm skp" data-skip>Skip<span class="sep"> · </span><span class="km">រំលង</span></button>' : '') : isNf ? '<b>0 pcs</b><span class="dtg nf">Not found</span>' : '<b>' + x.here + ' pcs</b>' + (!x.fn ? '<span class="dtg wait">Waiting</span>' : x.d == null ? '<span class="dtg match">✓ Counted</span>' : x.d === 0 ? '<span class="dtg match">✓ Equal</span>' : x.d < 0 ? '<span class="dtg short">▼ ' + (-x.d) + ' Short</span>' : '<span class="dtg over">▲ +' + x.d + ' Over</span>');
-    return '<li class="pi ' + (isTodo ? (skipped(it) ? 'st-skip' : 'st-todo') : isNf ? 'st-todo' : 'st-' + x.k) + (isNx ? ' nxt' : '') + '">' + pic(it) + '<div><div class="nm">' + (isNx ? '<span class="nx">NEXT</span>' : '') + esc(nm(it)) + '</div><div class="sub">' + sub + '</div></div><div class="pr">' + right + '</div></li>';
+    const isTodo = tset.has(it), isNf = nfset.has(it), x = inf(it);
+    if (it === nx) return '<li class="pi nxt ' + (skipped(it) ? 'st-skip' : 'st-todo') + '">' + pic(it) + '<div class="nb"><div class="nh"><span class="nx">NEXT</span><span class="nht">Next to scan · <span class="km">ផលិតផលបន្ទាប់</span></span></div><div class="nm">' + esc(nm(it)) + '</div><div class="nbc">' + esc(it.bc) + '</div><div class="sub">' + (x.p > 1 ? '1 ctn = ' + x.p + ' pcs' : 'Counted by piece') + (skipped(it) ? '<span class="rtag sk">Skipped</span>' : '') + (!R_ && pendRec(it) ? '<span class="rtag">Recount</span>' : '') + '</div></div><div class="pr">' + (todo.length > 1 ? '<button type="button" tabindex="-1" class="btn skp" data-skip>Skip<span class="sep"> · </span><span class="km">រំលង</span></button>' : '') + '</div></li>';
+    const sub = esc(it.bc) + (x.p > 1 ? ' · 1 ctn = ' + x.p + ' pcs' : '') + (isTodo && skipped(it) ? '<span class="rtag sk">Skipped</span>' : '') + (!R_ && pendRec(it) ? '<span class="rtag">Recount</span>' : !R_ && isRec(it) ? '<span class="rtag">Recounted</span>' : '') + (isTodo || isNf ? '' : '<span class="tm"><svg class="i"><use href="#i-clock"/></svg>' + hm(x.tm) + '</span>');
+    const right = isTodo ? '' : isNf ? '<b>0 pcs</b><span class="dtg nf">Not found</span>' : '<b>' + x.here + ' pcs</b>' + (!x.fn ? '<span class="dtg wait">Waiting</span>' : x.d == null ? '<span class="dtg match">✓ Counted</span>' : x.d === 0 ? '<span class="dtg match">✓ Equal</span>' : x.d < 0 ? '<span class="dtg short">▼ ' + (-x.d) + ' Short</span>' : '<span class="dtg over">▲ +' + x.d + ' Over</span>');
+    return '<li class="pi ' + (isTodo ? (skipped(it) ? 'st-skip' : 'st-todo') : isNf ? 'st-todo' : 'st-' + x.k) + '">' + pic(it) + '<div><div class="nm">' + esc(nm(it)) + '</div><div class="sub">' + sub + '</div></div><div class="pr">' + right + '</div></li>';
   }).join('') : '<li class="pempty">' + emptyTxt + '</li>';
   $('#plMore').hidden = list.length <= PV.n;
   renderDemo();
