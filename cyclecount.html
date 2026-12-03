@@ -736,17 +736,51 @@ body.ccwait .tb-in{pointer-events:none}
   #scanMain .nextc .btn{flex:1 1 100%;min-height:46px}
   #scanMain .place button{font-size:14px;gap:5px}
 }
+#pgMeta{display:none}
 @media(min-width:980px){
   body[data-tab=scan] .main{height:100vh;overflow:hidden}
-  body[data-tab=scan] .tb,body[data-tab=scan] .top,body[data-tab=scan] #demoBar,body[data-tab=scan] #storeBar{flex:none}
-  body[data-tab=scan] #pSub{display:none}
-  body[data-tab=scan] .topin{padding-top:18px;padding-bottom:0}
-  body[data-tab=scan] main{flex:1;min-height:0;display:flex;flex-direction:column;padding-top:16px;padding-bottom:20px}
+  body[data-tab=scan] .tb,body[data-tab=scan] #demoBar,body[data-tab=scan] #storeBar{flex:none}
+  body[data-tab=scan] .top{display:none}
+  body[data-tab=scan] main{flex:1;min-height:0;display:flex;flex-direction:column;padding-top:16px;padding-bottom:16px}
   body[data-tab=scan] #v-scan{flex:1;min-height:0;display:flex;flex-direction:column}
-  body[data-tab=scan] #scanMain.sgrid{flex:1;min-height:0;width:100%;margin:0;grid-template-rows:minmax(0,1fr);align-items:stretch}
-  body[data-tab=scan] #scanMain .colA{position:static;top:auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 6px 2px 2px;margin:-2px -6px -2px -2px;scrollbar-width:thin}
-  body[data-tab=scan] #scanMain .feed{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
-  body[data-tab=scan] .feed .lh{top:0}
+  body[data-tab=scan] #scanMain.sgrid{flex:1;min-height:0;width:100%;margin:0;grid-template-rows:minmax(0,1fr);align-items:stretch;gap:16px}
+  body[data-tab=scan] #scanMain .colA{position:static;top:auto;min-height:0;gap:12px;overflow-y:auto;overscroll-behavior:contain;padding:2px 8px 2px 2px;margin:-2px -8px -2px -2px}
+  body[data-tab=scan] #scanMain .feed{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+  body[data-tab=scan] .feed .lh{top:0;padding:10px 16px}
+  /* counting tools: same controls, less height */
+  #scanMain .mode{padding:4px;gap:4px}
+  #scanMain .mode button{min-height:40px;font-size:15px;gap:7px}
+  #scanMain .mode button .i{width:18px;height:18px}
+  #scanMain .prog{padding:12px 16px}
+  #scanMain .ph b{font-size:24px}
+  #scanMain .ph b small{font-size:14px}
+  #scanMain .prog .track{margin-top:8px}
+  #scanMain .pf{margin-top:8px}
+  body[data-tab=scan] #pgMeta{display:inline;margin-left:auto;color:var(--ink2);font-weight:500}
+  #scanMain .scan-card{padding:14px 16px}
+  #scanMain .scan-card label{margin-bottom:8px}
+  #scanMain .place{margin-bottom:8px}
+  #scanMain .place button{min-height:38px}
+  #scanMain #scan{height:52px}
+  #scanMain .pst{margin-top:6px}
+  #scanMain .scan-card p{margin-top:6px}
+  #scanMain .nextc{padding:12px 16px}
+  #scanMain .nextc .pic{width:96px;height:96px}
+  /* thin scrollbars without arrow buttons; the left one shows only on hover */
+  #scanMain .colA::-webkit-scrollbar,#scanMain .feed::-webkit-scrollbar{width:10px}
+  #scanMain .colA::-webkit-scrollbar-button,#scanMain .feed::-webkit-scrollbar-button{display:none;height:0}
+  #scanMain .colA::-webkit-scrollbar-track,#scanMain .feed::-webkit-scrollbar-track{background:transparent}
+  #scanMain .colA::-webkit-scrollbar-thumb,#scanMain .feed::-webkit-scrollbar-thumb{background:transparent;border:3px solid transparent;border-radius:10px;background-clip:padding-box}
+  #scanMain .feed::-webkit-scrollbar-thumb{background-color:#d0d5dd}
+  #scanMain .colA:hover::-webkit-scrollbar-thumb{background-color:#d0d5dd}
+  #scanMain .colA::-webkit-scrollbar-thumb:hover,#scanMain .feed::-webkit-scrollbar-thumb:hover{background-color:#98a2b3}
+}
+@supports not selector(::-webkit-scrollbar){
+  @media(min-width:980px){#scanMain .colA,#scanMain .feed{scrollbar-width:thin;scrollbar-color:#d0d5dd transparent}}
+}
+@media(min-width:980px) and (max-width:1365px){
+  #scanMain .nextc .pic{width:72px;height:72px}
+  #scanMain .nextc .btn{min-height:42px}
 }
 </style>
 </head>
@@ -854,7 +888,7 @@ body.ccwait .tb-in{pointer-events:none}
             <div class="card prog">
               <div class="ph"><b id="pgN"></b><span id="pgPct"></span></div>
               <div class="track"><div id="progBar"></div></div>
-              <div class="pf"><span id="pgBalW">Balance <b id="pgBal"></b></span><span class="r" id="pgRec"></span><span id="pgAll" hidden></span></div>
+              <div class="pf"><span id="pgBalW">Balance <b id="pgBal"></b></span><span class="r" id="pgRec"></span><span id="pgAll" hidden></span><span id="pgMeta"></span></div>
             </div>
             <div class="card scan-card" id="scanCard">
               <label for="scan"><svg class="i"><use href="#i-scan"/></svg>Scan barcode <span class="km mut">· ស្កេនបាកូដ</span></label>
@@ -1797,6 +1831,7 @@ function renderHead() {
   $('#sCloud').textContent = CLOUD ? (navigator.onLine ? 'Cloud · online' : 'Offline · will sync') : 'This device only';
   $('#sBranch').textContent = S.settings.branch; $('#sDate').textContent = dmy(S.session.date); $('#sCounter').textContent = S.settings.counter || 'Not set';
   $('#pMeta').textContent = S.settings.branch + ' · ' + dmy(S.session.date) + (S.settings.counter ? ' · ' + S.settings.counter : '');
+  $('#pgMeta').textContent = dmy(S.session.date) + (S.settings.counter ? ' · ' + S.settings.counter : '');
   const c = counts();
   $('#demoBar').hidden = !(P.count && P.count.demo);
 }
