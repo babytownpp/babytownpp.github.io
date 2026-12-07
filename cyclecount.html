@@ -810,30 +810,61 @@ body.ccwait .tb-in{pointer-events:none}
   .pi.nxt .skp .sep{display:none}
 }
 header.top{display:none}
-.rday{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:0 0 14px}
-.rday>label{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
-.rday>label .i{width:18px;height:18px;color:var(--mut)}
-.rday .rd-sel{position:relative;min-width:0}
-.rday select{-webkit-appearance:none;appearance:none;height:40px;min-width:300px;max-width:100%;padding:0 40px 0 14px;border:1px solid #d0d5dd;border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05);font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;text-overflow:ellipsis}
-.rday select:hover{border-color:#98a2b3}
-.rday select:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-.rday select:disabled{opacity:.6;cursor:progress}
-.rday .rd-sel::after{content:'';position:absolute;right:16px;top:50%;width:7px;height:7px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:translateY(-70%) rotate(45deg);pointer-events:none}
-.rday.past select{border-color:var(--wn3);background:var(--wn2);color:var(--wn)}
-.rday .rd-n{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:13px;color:var(--mut)}
-.rday .past-tag{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:var(--wn2);border:1px solid var(--wn3);color:var(--wn);font-size:12.5px;font-weight:700}
-.rday .lnk{border:0;background:none;padding:0;font:inherit;font-size:13px;font-weight:600;color:var(--brand);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.rday{--r1:#e4e7ec;--hv:#f5f7fa;--i3:#667085;--i4:#98a2b3;display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:0 0 16px}
+.rd-pick{position:relative;flex:none}
+.rd-btn{display:flex;align-items:center;gap:10px;height:52px;min-width:320px;padding:0 12px 0 7px;border:1px solid var(--r1);border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05);font:inherit;text-align:left;color:var(--ink);cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.rd-btn:hover{border-color:#c4cad4}
+.rd-btn:focus-visible{outline:none;border-color:#7fa4ee;box-shadow:0 0 0 3px rgba(46,91,218,.16)}
+.rday.open .rd-btn{border-color:#7fa4ee;box-shadow:0 0 0 3px rgba(46,91,218,.12)}
+.rd-btn:disabled{cursor:progress}
+.rd-btn:disabled .rd-tx b{color:var(--mut)}
+.rd-ic{width:38px;height:38px;border-radius:9px;background:var(--brand2);color:var(--brand);display:grid;place-items:center;flex:none;transition:background .15s,color .15s}
+.rd-ic .i{width:19px;height:19px}
+.rday.past .rd-ic{background:var(--wn2);color:var(--wn)}
+.rd-tx{min-width:0;flex:1;line-height:1.2}
+.rd-tx small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--i3)}
+.rd-tx small .km{text-transform:none;letter-spacing:0;font-weight:500}
+.rd-tx b{display:flex;align-items:center;gap:7px;margin-top:2px;font-size:14.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd-sep{color:var(--i4);font-weight:400}
+.rd-btn .car{width:18px;height:18px;color:var(--i4);flex:none;transition:transform .15s}
+.rday.open .rd-btn .car{transform:rotate(180deg)}
+.rd-live{display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 8px;border-radius:999px;background:#ecfdf3;color:#067647;font-size:11.5px;font-weight:600;flex:none}
+.rd-live i{width:6px;height:6px;border-radius:50%;background:#17b26a;box-shadow:0 0 0 3px rgba(23,178,106,.18)}
+.rd-pop{position:absolute;top:calc(100% + 8px);left:0;width:420px;max-height:min(500px,70vh);overflow-y:auto;overscroll-behavior:contain;background:#fff;border:1px solid var(--r1);border-radius:14px;box-shadow:0 18px 40px -10px rgba(16,24,40,.24),0 4px 8px -4px rgba(16,24,40,.06);padding:6px;z-index:40}
+.rd-g{position:sticky;top:-6px;z-index:1;margin:6px -6px 0;padding:10px 18px 6px;background:#fff;border-top:1px solid var(--line2);font-size:12.5px;font-weight:600;color:var(--ink2)}
+.rd-o{position:relative;display:block;width:100%;padding:9px 40px 9px 12px;border:0;border-radius:9px;background:transparent;font:inherit;text-align:left;color:var(--ink);cursor:pointer}
+.rd-o+.rd-o{margin-top:2px}
+.rd-o:hover{background:var(--hv)}
+.rd-o:focus-visible{outline:none;background:var(--hv);box-shadow:inset 0 0 0 2px #7fa4ee}
+.rd-o.on{background:var(--brand2)}
+.rd-o1{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.3}
+.rd-o1 b{font-weight:600}
+.rd-t{margin-left:auto;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.rd-o2{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:3px;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.rd-o2 .rd-sh{color:#b42318;font-weight:600}
+.rd-o2 .rd-ov{color:var(--wn);font-weight:600}
+.rd-ck{position:absolute;right:12px;top:50%;width:18px;height:18px;margin-top:-9px;color:var(--brand);display:none}
+.rd-o.on .rd-ck{display:block}
+.rd-empty{margin:6px -6px 0;padding:12px 18px 8px;border-top:1px solid var(--line2);font-size:13px;color:var(--mut)}
+.rd-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;min-width:0;flex:1}
+.rd-tag{display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 10px;border-radius:999px;background:var(--wn2);border:1px solid var(--wn3);color:var(--wn);font-size:12.5px;font-weight:600;white-space:nowrap}
+.rd-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:#f79009}
+.rd-m{font-size:13px;color:var(--mut)}
+.rd-act{display:flex;align-items:center;gap:8px;margin-left:auto}
+.rd-act:empty{display:none}
+.rd-act .btn{min-height:40px;gap:7px;font-size:14px}
+.rd-act .btn .i{width:16px;height:16px}
 @media(max-width:600px){
-  .rday{gap:4px 8px;margin:0 0 8px}
-  .rday>label{font-size:12.5px}
-  .rday>label .km{display:none}
-  .rday .rd-sel{flex:1}
-  .rday select{min-width:0;width:100%;height:38px;font-size:13px;padding-left:10px}
-  .rday .rd-n{width:100%;font-size:12px}
+  .rday{gap:8px;margin:0 0 10px}
+  .rd-pick{flex:1 1 100%}
+  .rd-btn{width:100%;min-width:0;height:48px}
+  .rd-tx small .km{display:none}
+  .rd-pop{width:auto;right:0;max-height:60vh}
+  .rd-meta{flex:1 1 100%}
+  .rd-m{font-size:12px}
+  .rd-act{flex:1 1 100%;margin:0}
+  .rd-act .btn{flex:1;min-height:42px;font-size:13px;padding-left:8px;padding-right:8px}
 }
-.rday .rd-re{margin-left:4px;background:#fff;gap:6px}
-.rday .rd-re .i{width:16px;height:16px}
-.rday .rd-only{font-size:12.5px;color:var(--mut);font-style:italic}
 </style>
 </head>
 <body class="loc-D">
@@ -962,7 +993,7 @@ header.top{display:none}
       </section>
 
       <section id="v-report" hidden>
-        <div class="rday" id="rDay"><label for="rDaySel"><svg class="i"><use href="#i-cal"/></svg>Report day <span class="km mut">· ថ្ងៃរបាយការណ៍</span></label><div class="rd-sel"><select id="rDaySel"><option value="">Current count · live</option></select></div><div class="rd-n" id="rDayNote"></div></div>
+        <div class="rday" id="rDay"><div class="rd-pick"><button type="button" class="rd-btn" id="rDayBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="rDayPop"><span class="rd-ic"><svg class="i"><use href="#i-cal"/></svg></span><span class="rd-tx"><small>Report day <span class="km">· ថ្ងៃរបាយការណ៍</span></small><b id="rDayVal">Current count</b></span><svg class="i car"><use href="#i-car"/></svg></button><div class="rd-pop" id="rDayPop" role="listbox" aria-label="Report day" hidden></div></div><div class="rd-meta" id="rDayNote"></div><div class="rd-act" id="rDayAct"></div></div>
         <div class="rsrc" id="rSrc" hidden><button type="button" data-s="list">Count list · <span class="km">បញ្ជីរាប់</span></button><button type="button" data-s="free">Free count · <span class="km">រាប់សេរី</span></button></div>
         <div class="kpis" id="rTiles"></div>
         <div class="rpl" id="rPl"></div>
@@ -2468,7 +2499,7 @@ function dayPayload() {
   const inL = new Set(items().map(it => it.bc));
   const extra = fl.map(f => fProd(f.fbc)).filter(m => m && !inL.has(m.bc)).map(bake);
   const c = items().length ? counts() : null;
-  const sum = {date, started: S.session.started, act, at: Date.now(), by: uid(), file: P.count ? P.count.file || '' : '', n: items().length, counted: c ? c.counted : 0, short: c ? c.short : 0, over: c ? c.over : 0, free: fl.length};
+  const sum = {date, started: S.session.started, act, at: Date.now(), by: uid(), file: P.count ? P.count.file || '' : '', n: items().length, counted: c ? c.counted : 0, partial: c ? c.partial : 0, short: c ? c.short : 0, over: c ? c.over : 0, free: fl.length};
   const data = {v: 1, branch: S.settings.branch, date, started: S.session.started, act, counter: S.settings.counter || uid(),
     count: P.count ? {file: P.count.file || '', at: P.count.at || 0, hasSys: !!P.count.hasSys, items: items().map(bake)} : null,
     all: extra, counts: S.counts, free: S.free, fin: S.fin};
@@ -2532,37 +2563,81 @@ function withDay(fn) {
   S = DAY.S; P = DAY.P; rebuild();
   try { return fn() } finally { S = s0; P = p0; idxC = ic; idxA = ia; mOf = mo }
 }
-function renderDaySel() {
-  if (!CLOUD && dayBr !== S.settings.branch) { dayIdxLocal(); }
-  const sel = $('#rDaySel'), live = liveId(), all = Object.keys(DAYS).filter(id => DAYS[id] && DAYS[id].date && (DAYS[id].n || DAYS[id].free));
-  const k = {}, per = {};
-  all.slice().sort((a, b) => DAYS[a].started - DAYS[b].started).forEach(id => { const d = DAYS[id].date; per[d] = (per[d] || 0) + 1; k[id] = per[d] });
-  const ids = all.filter(id => id !== live).sort((a, b) => DAYS[b].date.localeCompare(DAYS[a].date) || DAYS[b].started - DAYS[a].started);
-  const lab = id => { const x = DAYS[id]; return wdOf(x.date) + ' ' + dmy(x.date) + (per[x.date] > 1 ? ' · count ' + k[id] : '') + ' · ' + (x.n ? x.n + ' products' + (x.short ? ', ' + x.short + ' short' : '') + (x.over ? ', ' + x.over + ' over' : '') : x.free + ' free count') };
-  sel.innerHTML = '<option value="">Current count · live</option>' + (ids.length ? '<optgroup label="Saved days">' + ids.map(id => '<option value="' + esc(id) + '">' + esc(lab(id)) + '</option>').join('') + '</optgroup>' : '');
-  if (DAY && !ids.includes(DAY.id) && DAY.id !== live) { const o = document.createElement('option'); o.value = DAY.id; o.textContent = dmy(DAY.data.date); sel.appendChild(o) }
-  sel.value = DAY ? DAY.id : '';
-  $('#rDay').classList.toggle('past', !!DAY);
-  const n = $('#rDayNote');
-  if (DAY) n.innerHTML = '<span class="past-tag">Saved day · read only</span> Last change ' + esc(dmy(ymd(DAY.data.act)) + ' ' + hm(DAY.data.act)) + (DAY.data.counter ? ' · ' + esc(DAY.data.counter) : '') + ' <button type="button" class="lnk" id="rDayLive">Back to current count</button>'
-    + (!canReopen() ? '' : DAY.data.date === today() ? '<button type="button" class="btn sm rd-re" id="rReopen"><svg class="i"><use href="#i-rec"/></svg>Reopen this count</button>' : '<span class="rd-only">A count can be reopened only on its own day.</span>');
-  else n.textContent = ids.length ? 'Pick a day to see and export its report.' : 'Each day you count is saved here automatically.';
+/* ---------- report day picker ---------- */
+let dayNum = {}, dayIds = [];
+const fmtDay = d => wdOf(d) + ' ' + dmy(d);
+const dayName = id => DAYS[id] ? fmtDay(DAYS[id].date) + ' · Count ' + (dayNum[id] || 1) : (DAY && DAY.id === id ? fmtDay(DAY.data.date) : '');
+function liveSum() { const c = items().length ? counts() : null; return {n: items().length, counted: c ? c.counted : 0, partial: c ? c.partial : 0, short: c ? c.short : 0, over: c ? c.over : 0, free: freeList().length} }
+function dayStats(x) {
+  if (!x.n) return '<span>' + (x.free || 0) + ' free count</span>';
+  return '<span>' + x.counted + ' of ' + x.n + ' counted</span>' + (x.partial ? '<span>' + x.partial + ' in progress</span>' : '') + (x.short ? '<span class="rd-sh">' + x.short + ' short</span>' : '') + (x.over ? '<span class="rd-ov">' + x.over + ' over</span>' : '');
 }
-$('#rDaySel').addEventListener('change', async e => {
-  const id = e.target.value, sel = e.target;
-  if (!id) { DAY = null; renderReport(); return }
-  sel.disabled = true; $('#rDayNote').textContent = 'Opening ' + sel.options[sel.selectedIndex].textContent + '…';
-  try { DAY = await dayLoad(id); RF = 'all'; RFF = 'all'; RS = 'list' } catch (er) { DAY = null; toast('Could not open that day. ' + (er && er.message ? er.message : ''), true) }
-  sel.disabled = false; renderReport();
-  const sc = document.querySelector('#v-report .scroll'); if (sc) sc.scrollTop = 0;
+function renderDaySel() {
+  if (!CLOUD && dayBr !== S.settings.branch) dayIdxLocal();
+  const live = liveId(), all = Object.keys(DAYS).filter(id => DAYS[id] && DAYS[id].date && (DAYS[id].n || DAYS[id].free));
+  const per = {}; dayNum = {};
+  all.slice().sort((a, b) => DAYS[a].started - DAYS[b].started).forEach(id => { const d = DAYS[id].date; per[d] = (per[d] || 0) + 1; dayNum[id] = per[d] });
+  dayIds = all.filter(id => id !== live).sort((a, b) => DAYS[b].date.localeCompare(DAYS[a].date) || DAYS[b].started - DAYS[a].started);
+  const past = !!DAY;
+  $('#rDay').classList.toggle('past', past);
+  if (!$('#rDayBtn').disabled) $('#rDayVal').innerHTML = past ? esc(fmtDay(DAY.data.date)) + '<span class="rd-sep">·</span>Count ' + (dayNum[DAY.id] || 1) : 'Current count<span class="rd-live"><i></i>Live</span>';
+  const meta = $('#rDayNote'), act = $('#rDayAct'), may = canReopen(), sameDay = past && DAY.data.date === today();
+  if (past) {
+    meta.innerHTML = '<span class="rd-tag">Saved · read only</span><span class="rd-m">Last change ' + esc(dmy(ymd(DAY.data.act)) + ' ' + hm(DAY.data.act)) + (DAY.data.counter ? ' · ' + esc(DAY.data.counter) : '') + '</span>' + (may && !sameDay ? '<span class="rd-m rd-only">Reopen is possible only on the day of the count</span>' : '');
+    act.innerHTML = '<button type="button" class="btn" id="rDayLive">Back to current count</button>' + (may && sameDay ? '<button type="button" class="btn pri" id="rReopen"><svg class="i"><use href="#i-rec"/></svg>Reopen this count</button>' : '');
+  } else {
+    meta.innerHTML = '<span class="rd-m">' + (dayIds.length ? 'Updates as you count. Pick a saved count to view or export it.' : 'Updates as you count. Each count is saved here by day.') + '</span>';
+    act.innerHTML = '';
+  }
+  if (!$('#rDayPop').hidden) dayPop();
+}
+function dayPop() {
+  const cur = DAY ? DAY.id : '', live = liveId(), ck = '<svg class="i rd-ck"><use href="#i-ok"/></svg>';
+  const opt = (id, on, l1, l2) => '<button type="button" role="option" class="rd-o' + (on ? ' on' : '') + '" data-day="' + esc(id) + '" aria-selected="' + on + '"><span class="rd-o1">' + l1 + '</span><span class="rd-o2">' + l2 + '</span>' + ck + '</button>';
+  let h = opt('', !cur, '<b>Current count</b><span class="rd-live"><i></i>Live</span>', live ? dayStats(liveSum()) : '<span>Updates as you count</span>');
+  let last = '';
+  dayIds.forEach(id => {
+    const x = DAYS[id];
+    if (x.date !== last) { last = x.date; h += '<div class="rd-g">' + esc(fmtDay(x.date)) + '</div>' }
+    const t0 = ymd(x.started) === x.date ? hm(x.started) : dmy(ymd(x.started)).slice(0, 5) + ' ' + hm(x.started);
+    h += opt(id, cur === id, '<b>Count ' + dayNum[id] + '</b><span class="rd-t">' + esc(t0) + ' – ' + esc(hm(x.act)) + '</span>', dayStats(x));
+  });
+  if (!dayIds.length) h += '<div class="rd-empty">No saved counts yet. Each count is saved here automatically, by day.</div>';
+  $('#rDayPop').innerHTML = h;
+}
+function dayPopShow(open) {
+  const pop = $('#rDayPop'), btn = $('#rDayBtn');
+  if (open === undefined) open = pop.hidden;
+  if (open) {
+    dayPop(); pop.hidden = false; btn.setAttribute('aria-expanded', 'true'); $('#rDay').classList.add('open');
+    const on = pop.querySelector('.rd-o.on') || pop.querySelector('.rd-o'); if (on) { on.focus({preventScroll: true}); on.scrollIntoView({block: 'nearest'}) }
+  } else { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); $('#rDay').classList.remove('open') }
+}
+async function pickDay(id) {
+  if (!id) { if (DAY) { DAY = null; renderReport() } return }
+  if (DAY && DAY.id === id) return;
+  const btn = $('#rDayBtn'), nm0 = dayName(id); btn.disabled = true; $('#rDayVal').textContent = 'Opening ' + nm0 + '…';
+  try { DAY = await dayLoad(id); RF = 'all'; RFF = 'all'; RS = 'list' } catch (er) { DAY = null; toast('Could not open ' + nm0 + '. ' + (er && er.message ? er.message : ''), true) }
+  btn.disabled = false; renderReport();
+}
+$('#rDayBtn').addEventListener('click', () => dayPopShow());
+$('#rDayBtn').addEventListener('keydown', e => { if (e.key === 'ArrowDown' && $('#rDayPop').hidden) { e.preventDefault(); dayPopShow(true) } });
+document.addEventListener('mousedown', e => { if (!$('#rDayPop').hidden && !e.target.closest('.rd-pick')) dayPopShow(false) });
+$('#rDayPop').addEventListener('click', e => { const o = e.target.closest('[data-day]'); if (o) { dayPopShow(false); $('#rDayBtn').focus({preventScroll: true}); pickDay(o.dataset.day) } });
+$('#rDayPop').addEventListener('keydown', e => {
+  const os = [...$('#rDayPop').querySelectorAll('.rd-o')], i = os.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); e.stopPropagation(); const n = os[Math.max(0, Math.min(os.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))]; if (n) n.focus() }
+  else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); (e.key === 'Home' ? os[0] : os[os.length - 1]).focus() }
+  else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); dayPopShow(false); $('#rDayBtn').focus() }
+  else if (e.key === 'Tab') dayPopShow(false);
 });
-$('#rDayNote').addEventListener('click', e => { if (e.target.closest('#rDayLive')) { DAY = null; renderReport() } });
+$('#rDayAct').addEventListener('click', e => { if (e.target.closest('#rDayLive')) pickDay(''); else if (e.target.closest('#rReopen')) reopenDay() });
 
 /* ---------- reopen a saved count (privilege cc.reopen, only on the day of the count) ---------- */
 const canReopen = () => !HAS || HAS('cc.reopen');
 async function reopenDay() {
   const d = DAY; if (!d || !canReopen()) return;
-  const data = d.data, label = $('#rDaySel').options[$('#rDaySel').selectedIndex].textContent.split(' · ').slice(0, 2).join(' · ');
+  const data = d.data, label = dayName(d.id);
   if (data.date !== today()) { toast('Only a count from today can be reopened.', true); return }
   const cur = hasWork() ? (items().length ? items().length + ' products' : freeList().length + ' free count products') : '';
   const v = await ask('Reopen ' + label + '?', (cur ? 'The current count (' + cur + ') is saved to Report first. ' : '') + 'Then ' + label + ' becomes the current count again, so you can keep counting and recounting it. · បើកការរាប់ឡើងវិញ', [{v: 1, label: 'Reopen count', cls: 'p'}, {v: null, label: 'Cancel'}]);
@@ -2590,7 +2665,6 @@ async function reopenDay() {
   await sset('pCount', P.count); save(); rebuild(); renderAll();
   toast(label + ' is open again');
 }
-$('#rDayNote').addEventListener('click', e => { if (e.target.closest('#rReopen')) reopenDay() });
 
 async function start() {
   const [st, pc, pa] = await Promise.all([sget('state'), sget('pCount'), sget('pAll')]);
