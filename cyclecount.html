@@ -3175,7 +3175,7 @@ function renderDaySel() {
     meta.innerHTML = '<span class="rd-tag">Saved count · read only</span>' + (may && sameDay ? '<span class="rd-m">You can reopen this count today.</span>' : '');
     act.innerHTML = '<button type="button" class="btn" id="rDayLive">Back to current count</button>' + (may && sameDay ? '<button type="button" class="btn pri" id="rReopen"><svg class="i"><use href="#i-rec"/></svg>Reopen this count</button>' : '');
   } else {
-    meta.innerHTML = '<span class="rd-live2"><i></i>Live · updates as you count</span><span class="rd-m">' + (dayIds.length ? 'Pick a day to see a saved count.' : 'Each count is saved here by day.') + '</span>';
+    meta.innerHTML = '';
     act.innerHTML = '';
   }
   if (!$('#rDayPop').hidden) dayPop();
