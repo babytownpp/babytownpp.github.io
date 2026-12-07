@@ -934,10 +934,10 @@ header.top{display:none}
 .wr-st.done{background:var(--ok2);color:var(--ok)}
 .wr-st.prog{background:var(--brand2);color:var(--brand)}
 .wr-st.warn{background:var(--wn2);color:var(--wn)}
-.wr-st.live{background:#ecfdf3;color:#067647}
-.wr-st.live i{width:6px;height:6px;border-radius:50%;background:#17b26a;animation:wrPulse 2s ease-in-out infinite}
+.wr-st.wr-lv{background:#ecfdf3;color:#067647}
+.wr-st.wr-lv i{width:6px;height:6px;border-radius:50%;background:#17b26a;animation:wrPulse 2s ease-in-out infinite}
 @keyframes wrPulse{50%{box-shadow:0 0 0 4px rgba(23,178,106,.18)}}
-@media(prefers-reduced-motion:reduce){.wr-st.live i{animation:none}}
+@media(prefers-reduced-motion:reduce){.wr-st.wr-lv i{animation:none}}
 .wr-st.saved{background:#fff;border:1px solid var(--ln);color:var(--mut)}
 .wr-fs{display:flex;flex-wrap:wrap;gap:10px 34px;margin:0;flex:1;min-width:0}
 .wr-f{min-width:0}
@@ -1125,7 +1125,7 @@ header.top{display:none}
   .btn.wr-ftg{display:inline-flex;height:42px;gap:6px;flex:none}
   .btn.wr-ftg .i{width:16px;height:16px}
   .btn.wr-ftg em{font-style:normal;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--brand);color:#fff;font-size:11px;font-weight:700;display:inline-grid;place-items:center}
-  .wr-fp:not(.open) .wr-fsec:not(.wr-fq){display:none}
+  .wr-fp:not(.open) .wr-fsec:not(.wr-fq):not(.wr-fday){display:none}
   .wr-fsec.wr-fst{border-top:0}
   .wr-sl{flex-direction:column}
   .wr-si{width:100%;border:0;min-height:40px}
@@ -1303,6 +1303,131 @@ header.top{display:none}
   .wr-vb{margin-left:0}
   .wr-vb i{margin-left:0}
 }
+/* ---------- layout v3: filter panel on the left from the top, KPI-first main column ---------- */
+.wr-lay{grid-template-columns:288px minmax(0,1fr);gap:24px}
+.wr-main{min-width:0;display:flex;flex-direction:column;gap:20px}
+.wr-main>.wr-an,.wr-main>.wr-grid{margin:0}
+/* report day inside the panel */
+.wr-fday .rday{display:block;margin:0}
+.wr-fday .rd-pick{flex:none}
+.wr-fday .rd-btn{width:100%;min-width:0;height:48px;padding:0 10px 0 6px}
+.wr-fday .rd-ic{width:36px;height:36px}
+.wr-fday .rd-tx b{margin:0;font-size:14px}
+.wr-fday .rd-meta,#rDayNote{display:flex;flex-direction:column;align-items:flex-start;gap:6px;flex:none;margin-top:10px}
+.wr-fday .rd-meta:empty{display:none}
+.wr-fday .rd-m{font-size:12.5px;line-height:1.4;color:var(--mut)}
+.wr-fday .rd-tag{height:24px;font-size:12px}
+.rd-live2{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#067647}
+.rd-live2 i{width:7px;height:7px;border-radius:50%;background:#17b26a;animation:wrPulse 2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.rd-live2 i{animation:none}}
+.wr-fp h4 .km{text-transform:none;letter-spacing:0;font-weight:500;color:var(--mut)}
+/* header */
+.wr-head{display:flex;align-items:flex-start;flex-wrap:wrap;gap:14px 20px}
+.wr-head .wr-doc{display:block;flex:1 1 440px;min-width:0;padding:0}
+.wr-head .wr-dh{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px}
+.wr-dh h1{margin:0 4px 0 0;font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-.015em;color:var(--ink)}
+.wr-dno{height:24px;display:inline-flex;align-items:center;padding:0 8px;border:1px solid var(--ln);border-radius:6px;background:#fff;font-size:12.5px;font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.wr-ml{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:10px}
+.wr-m{display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%;font-size:13px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wr-m .i{width:14px;height:14px;color:var(--mut);flex:none}
+.wr-m em{font-style:normal;color:var(--mut)}
+.wr-head .rd-right{margin-left:auto;flex:none}
+#rDayNote{flex:none}
+/* hero KPIs */
+.wr-hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.wr-h{position:relative;display:flex;flex-direction:column;min-width:0;padding:20px 22px 20px 24px;background:#fff;border:1px solid var(--ln);border-radius:16px;box-shadow:var(--sh);overflow:hidden;transition:box-shadow .2s,transform .2s}
+.wr-h::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--hc,#d0d5dd)}
+.wr-h:hover{box-shadow:0 8px 20px -8px rgba(16,24,40,.16),0 2px 4px rgba(16,24,40,.04)}
+.wr-h.good{--hc:#17b26a}.wr-h.warn{--hc:#f79009}.wr-h.bad{--hc:#f04438}.wr-h.muted{--hc:#eaecf0}
+.wr-hh{display:flex;align-items:center;gap:10px;min-width:0}
+.wr-hi{width:32px;height:32px;border-radius:9px;background:var(--line2);color:var(--ink2);display:grid;place-items:center;flex:none}
+.wr-hi .i{width:17px;height:17px}
+.wr-h.good .wr-hi{background:var(--ok2);color:var(--ok)}
+.wr-h.warn .wr-hi{background:#fffaeb;color:#c4560a}
+.wr-h.bad .wr-hi{background:#fef3f2;color:#d92d20}
+.wr-hl{font-size:14px;font-weight:600;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wr-hb{margin-left:auto;height:24px;display:inline-flex;align-items:center;padding:0 9px;border-radius:999px;background:var(--brand2);color:#1d4fd7;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.wr-h.good .wr-hb{background:var(--ok2);color:var(--ok)}
+.wr-hm{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px}
+.wr-hv{display:flex;align-items:baseline;gap:8px;min-width:0;font-size:46px;font-weight:700;line-height:1;letter-spacing:-.035em;color:var(--ink)}
+.wr-hv small{font-size:15px;font-weight:500;letter-spacing:0;color:var(--mut);white-space:nowrap}
+.wr-h.good .wr-hv{color:#067647}.wr-h.warn .wr-hv{color:#c4560a}.wr-h.bad .wr-hv{color:#d92d20}.wr-h.muted .wr-hv{color:#c0c6cf}
+.wr-ring{--rc:#2563eb;width:66px;height:66px;flex:none;border-radius:50%;background:conic-gradient(var(--rc) calc(var(--p) * 1%),#eaecf0 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));mask:radial-gradient(farthest-side,transparent calc(100% - 9px),#000 calc(100% - 8px))}
+.wr-h.good .wr-ring{--rc:#17b26a}.wr-h.warn .wr-ring{--rc:#f79009}.wr-h.bad .wr-ring{--rc:#f04438}
+.wr-hbar{display:block;height:8px;margin-top:18px;border-radius:999px;background:#dbe6fd;overflow:hidden}
+.wr-hbar i{display:block;height:100%;border-radius:999px;background:var(--brand);transition:width .5s ease}
+.wr-h.good .wr-hbar{background:#d1fadf}.wr-h.good .wr-hbar i{background:#17b26a}
+.wr-split{display:flex;gap:2px;height:8px;margin-top:18px;border-radius:999px;overflow:hidden;background:#eaecf0}
+.wr-split i{display:block;height:100%}
+.wr-split i.s{background:#d92d20}.wr-split i.o{background:#f79009}
+.wr-h.good .wr-split{background:#d1fadf}
+.wr-hs{margin-top:12px;font-size:13px;line-height:1.5;color:var(--mut)}
+.wr-hs b{font-weight:600;color:var(--ink)}
+.wr-hs .d{display:inline-block;width:8px;height:8px;margin-right:5px;border-radius:2px;vertical-align:0}
+.wr-hs .d.s{background:#d92d20}.wr-hs .d.o{background:#f79009}
+.wr-pc2{color:var(--mut);font-variant-numeric:tabular-nums}
+.wr-ring+.wr-hs,.wr-hm+.wr-hs{margin-top:14px}
+/* secondary numbers */
+.wr-subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));padding:0;overflow:hidden}
+.wr-sx{min-width:0;padding:14px 20px;border-left:1px solid var(--ln)}
+.wr-sx:first-child{border-left:0}
+.wr-sx span{display:block;font-size:12.5px;color:var(--mut)}
+.wr-sx b{display:block;margin-top:4px;font-size:18px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--ink)}
+.wr-sx small{display:block;margin-top:2px;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wr-sx.bad b{color:#d92d20}.wr-sx.warn b{color:#c4560a}
+/* analytics: two charts side by side */
+.wr-anb{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.wr-chv{grid-column:auto;order:0}
+@media(max-width:1380px){
+  .wr-lay{grid-template-columns:256px minmax(0,1fr);gap:20px}
+  .wr-anb{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+  .wr-chv{grid-column:auto;order:0}
+  .wr-hv{font-size:40px}
+  .wr-h{padding:18px 18px 18px 22px}
+  .wr-ring{width:56px;height:56px}
+}
+@media(max-width:1180px){
+  .wr-lay{grid-template-columns:minmax(0,1fr)}
+  .wr-fp{grid-template-columns:minmax(230px,1.2fr) minmax(220px,1.2fr) minmax(180px,1fr)}
+  .wr-fday{order:1}.wr-fq{order:2}.wr-fsort{order:3}#rSrcS{order:4}.wr-fst{order:5}.wr-fzn{order:6}
+  .wr-fsec.wr-fzn{grid-column:1/-1;border-top:1px solid var(--ln2)}
+  .wr-fday .rd-meta{flex-direction:row;flex-wrap:wrap;align-items:center}
+}
+@media(max-width:820px){
+  .wr-anb{grid-template-columns:minmax(0,1fr)}
+  .wr-hero{grid-template-columns:minmax(0,1fr)}
+  .wr-hm{margin-top:12px}
+}
+@media(max-width:600px){
+  .wr-main{gap:12px}
+  .wr-dh h1{font-size:19px;flex:1 1 100%}
+  .wr-ml{gap:4px 14px}
+  .wr-m{font-size:12.5px}
+  .wr-head .rd-right{width:100%}
+  .wr-fp:not(.open) .wr-fsec.wr-fday{display:block}
+  .wr-fday .rd-btn{height:46px}
+  .wr-hero{gap:10px}
+  .wr-h{padding:14px 14px 14px 18px;border-radius:14px}
+  .wr-hv{font-size:34px}
+  .wr-hv small{font-size:13px}
+  .wr-ring{width:48px;height:48px}
+  .wr-hbar,.wr-split{margin-top:12px}
+  .wr-subs{grid-template-columns:1fr 1fr}
+  .wr-sx{padding:10px 14px;border-left:1px solid var(--ln);border-top:1px solid var(--ln)}
+  .wr-sx:nth-child(odd){border-left:0}
+  .wr-sx:nth-child(-n+2){border-top:0}
+  .wr-sx b{font-size:16px}
+}
+
+/* panel above the main column, so its popovers cover the cards */
+.wr-fp{z-index:6}
+.wr-fday .rd-btn{height:auto;min-height:52px;padding-top:6px;padding-bottom:6px}
+.wr-fday .rd-tx b{display:block;white-space:normal;line-height:1.25}
+.rd-s2{display:flex;align-items:center;gap:6px;margin-top:1px;font-size:12.5px;font-weight:500;color:var(--mut)}
+.rd-s2.lv{color:#067647;font-weight:600}
+.rd-s2.lv i{width:6px;height:6px;border-radius:50%;background:#17b26a}
+.wr-head .wr-dh>*{flex:none}
+.wr-st i{flex:none}
 </style>
 </head>
 <body class="loc-D">
@@ -1435,27 +1560,33 @@ header.top{display:none}
       </section>
 
       <section id="v-report" hidden>
-        <div class="rday" id="rDay"><div class="rd-pick"><button type="button" class="rd-btn" id="rDayBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="rDayPop"><span class="rd-ic"><svg class="i"><use href="#i-cal"/></svg></span><span class="rd-tx"><small>Report day <span class="km">· ថ្ងៃរបាយការណ៍</span></small><b id="rDayVal">Current count</b></span><svg class="i car"><use href="#i-car"/></svg></button><div class="rd-pop" id="rDayPop" role="listbox" aria-label="Report day" hidden></div></div><div class="rd-meta" id="rDayNote"></div><div class="rd-right"><div class="rd-act" id="rDayAct"></div><div class="rd-exp"><button class="btn pri" id="exp"><svg class="i"><use href="#i-down"/></svg>Export Excel</button></div></div></div>
-        <div class="card wr-sum"><div class="wr-doc" id="rDoc"></div><div class="wr-kpis" id="rTiles"></div></div>
-        <section class="wr-an" aria-label="Analytics">
-          <div class="wr-anh"><h3>Analytics</h3><button type="button" class="wr-ant" id="rAnT" aria-expanded="true" aria-controls="rAnB"><svg class="i"><use href="#i-chart"/></svg>Hide charts</button></div>
-          <div class="wr-anb" id="rAnB">
-            <div class="card wr-ch"><div class="wr-chh"><h4>Count status</h4><span id="rChStS"></span></div><div class="wr-chb" id="rChSt"></div></div>
-            <div class="card wr-ch wr-chv"><div class="wr-chh"><h4>Largest variances</h4><span id="rChVarS"></span></div><div class="wr-chb" id="rChVar"></div></div>
-            <div class="card wr-ch"><div class="wr-chh"><h4>Zone progress</h4><span id="rChZnS"></span></div><div class="wr-chb" id="rChZn"></div></div>
-          </div>
-        </section>
         <div class="wr-lay">
-          <aside class="wr-fp" id="rFp" aria-label="Filters">
+          <aside class="wr-fp" id="rFp" aria-label="Report filters">
+            <div class="wr-fsec wr-fday"><h4>Report day <span class="km">· ថ្ងៃរបាយការណ៍</span></h4>
+              <div class="rday" id="rDay"><div class="rd-pick"><button type="button" class="rd-btn" id="rDayBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="rDayPop"><span class="rd-ic"><svg class="i"><use href="#i-cal"/></svg></span><span class="rd-tx"><b id="rDayVal">Current count</b></span><svg class="i car"><use href="#i-car"/></svg></button><div class="rd-pop" id="rDayPop" role="listbox" aria-label="Report day" hidden></div></div></div>
+              <div class="rd-meta" id="rDayNote"></div>
+            </div>
             <div class="wr-fsec wr-fq"><h4>Search<button type="button" class="wr-clr" id="rClr" title="Reset filters" aria-label="Reset filters"><svg class="i"><use href="#i-undo"/></svg></button></h4><div class="wr-qs" id="rQw"><svg class="i"><use href="#i-search"/></svg><input type="search" id="rQ" placeholder="Product or barcode" aria-label="Search product or barcode" autocomplete="off"><kbd title="Press / to search">/</kbd><button type="button" class="wr-qx" id="rQx" aria-label="Clear search"><svg class="i"><use href="#i-x"/></svg></button></div><button type="button" class="btn wr-ftg" id="rFtg" aria-expanded="false" aria-controls="rFp">Filters</button></div>
             <div class="wr-fsec" id="rSrcS" hidden><h4>Report</h4><div class="wr-seg" id="rSrc"><button type="button" data-s="list">Count list</button><button type="button" data-s="free">Free count</button></div></div>
-            <div class="wr-fsec wr-fzn"><h4>Zone</h4><div class="wr-sl" id="rZl" role="radiogroup" aria-label="Zone"></div></div>
-            <div class="wr-fsec"><h4>Sort by</h4><div class="wr-dd" id="rSortW"><button type="button" class="wr-ddb" id="rSortB" aria-haspopup="listbox" aria-expanded="false" aria-controls="rSortP"><svg class="i"><use href="#i-sort"/></svg><span id="rSortV">Count list order</span><svg class="i car"><use href="#i-car"/></svg></button><div class="wr-ddp" id="rSortP" role="listbox" aria-label="Sort by" hidden></div></div></div>
             <div class="wr-fsec wr-fst"><h4>Status</h4><div class="wr-sl" id="rf" role="radiogroup" aria-label="Status"></div></div>
+            <div class="wr-fsec wr-fzn"><h4>Zone</h4><div class="wr-sl" id="rZl" role="radiogroup" aria-label="Zone"></div></div>
+            <div class="wr-fsec wr-fsort"><h4>Sort by</h4><div class="wr-dd" id="rSortW"><button type="button" class="wr-ddb" id="rSortB" aria-haspopup="listbox" aria-expanded="false" aria-controls="rSortP"><svg class="i"><use href="#i-sort"/></svg><span id="rSortV">Count list order</span><svg class="i car"><use href="#i-car"/></svg></button><div class="wr-ddp" id="rSortP" role="listbox" aria-label="Sort by" hidden></div></div></div>
           </aside>
-          <div class="card wr-grid">
-            <div class="wr-gh"><h3>Products<span id="rCnt"></span></h3><div class="wr-chips" id="rChips"></div><div class="wr-den" id="rDen" role="group" aria-label="Row size"><button type="button" data-den="comfy" title="Large rows with pictures" aria-pressed="true"><svg class="i"><use href="#i-apps"/></svg><span>Comfortable</span></button><button type="button" data-den="compact" title="Small rows" aria-pressed="false"><svg class="i"><use href="#i-list"/></svg><span>Compact</span></button></div></div>
-            <div class="wr-tw"><table class="wr-t" id="rTbl"></table></div>
+          <div class="wr-main">
+            <header class="wr-head"><div class="wr-doc" id="rDoc"></div><div class="rd-right"><div class="rd-act" id="rDayAct"></div><div class="rd-exp"><button class="btn pri" id="exp"><svg class="i"><use href="#i-down"/></svg>Export Excel</button></div></div></header>
+            <div class="wr-hero" id="rHero"></div>
+            <div class="card wr-subs" id="rTiles"></div>
+            <section class="wr-an" aria-label="Analytics">
+              <div class="wr-anh"><h3>Analytics</h3><button type="button" class="wr-ant" id="rAnT" aria-expanded="true" aria-controls="rAnB"><svg class="i"><use href="#i-chart"/></svg>Hide charts</button></div>
+              <div class="wr-anb" id="rAnB">
+                <div class="card wr-ch wr-chv"><div class="wr-chh"><h4>Largest variances</h4><span id="rChVarS"></span></div><div class="wr-chb" id="rChVar"></div></div>
+                <div class="card wr-ch"><div class="wr-chh"><h4>Zone progress</h4><span id="rChZnS"></span></div><div class="wr-chb" id="rChZn"></div></div>
+              </div>
+            </section>
+            <div class="card wr-grid">
+              <div class="wr-gh"><h3>Products<span id="rCnt"></span></h3><div class="wr-chips" id="rChips"></div><div class="wr-den" id="rDen" role="group" aria-label="Row size"><button type="button" data-den="comfy" title="Large rows with pictures" aria-pressed="true"><svg class="i"><use href="#i-apps"/></svg><span>Comfortable</span></button><button type="button" data-den="compact" title="Small rows" aria-pressed="false"><svg class="i"><use href="#i-list"/></svg><span>Compact</span></button></div></div>
+              <div class="wr-tw"><table class="wr-t" id="rTbl"></table></div>
+            </div>
           </div>
         </div>
         <div class="wr-tip" id="wrTip" role="tooltip" hidden></div>
@@ -3038,13 +3169,13 @@ function renderDaySel() {
   dayIds = all.filter(id => id !== live).sort((a, b) => DAYS[b].date.localeCompare(DAYS[a].date) || DAYS[b].started - DAYS[a].started);
   const past = !!DAY;
   $('#rDay').classList.toggle('past', past);
-  if (!$('#rDayBtn').disabled) $('#rDayVal').innerHTML = past ? esc(fmtDay(DAY.data.date)) + '<span class="rd-sep">·</span>Count ' + (dayNum[DAY.id] || 1) : 'Current count<span class="rd-live"><i></i>Live</span>';
+  if (!$('#rDayBtn').disabled) $('#rDayVal').innerHTML = past ? esc(fmtDay(DAY.data.date)) + '<span class="rd-s2">Count ' + (dayNum[DAY.id] || 1) + ' · saved</span>' : 'Current count<span class="rd-s2 lv"><i></i>Live now</span>';
   const meta = $('#rDayNote'), act = $('#rDayAct'), may = canReopen(), sameDay = past && DAY.data.date === today();
   if (past) {
-    meta.innerHTML = '<span class="rd-tag">Saved · read only</span><span class="rd-m">Last change ' + esc(dmy(ymd(DAY.data.act)) + ' ' + hm(DAY.data.act)) + (DAY.data.counter ? ' · ' + esc(DAY.data.counter) : '') + '</span>' + (may && !sameDay ? '<span class="rd-m rd-only">Reopen is possible only on the day of the count</span>' : '');
+    meta.innerHTML = '<span class="rd-tag">Saved count · read only</span>' + (may && !sameDay ? '<span class="rd-m">Reopen is possible only on the day of the count.</span>' : may && sameDay ? '<span class="rd-m">You can reopen this count today.</span>' : '');
     act.innerHTML = '<button type="button" class="btn" id="rDayLive">Back to current count</button>' + (may && sameDay ? '<button type="button" class="btn pri" id="rReopen"><svg class="i"><use href="#i-rec"/></svg>Reopen this count</button>' : '');
   } else {
-    meta.innerHTML = '<span class="rd-m">' + (dayIds.length ? 'Updates as you count. Pick a saved count to view or export it.' : 'Updates as you count. Each count is saved here by day.') + '</span>';
+    meta.innerHTML = '<span class="rd-live2"><i></i>Live · updates as you count</span><span class="rd-m">' + (dayIds.length ? 'Pick a day to see a saved count.' : 'Each count is saved here by day.') + '</span>';
     act.innerHTML = '';
   }
   if (!$('#rDayPop').hidden) dayPop();
@@ -3096,7 +3227,7 @@ function dayPopShow(open) {
   const pop = $('#rDayPop'), btn = $('#rDayBtn');
   if (open === undefined) open = pop.hidden;
   if (open) {
-    calStart(); dayPop(); pop.hidden = false; btn.setAttribute('aria-expanded', 'true'); $('#rDay').classList.add('open');
+    calStart(); dayPop(); pop.hidden = false; btn.setAttribute('aria-expanded', 'true'); $('#rDay').classList.add('open'); pinPop(btn, pop);
     const f = pop.querySelector('.rd-o.on') || pop.querySelector('.rd-c.sel') || pop.querySelector('.rd-o'); if (f) f.focus({preventScroll: true});
   } else { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); $('#rDay').classList.remove('open') }
 }
@@ -3178,6 +3309,20 @@ async function reopenDay() {
   toast(label + ' is open again');
 }
 
+/* popovers inside the left panel float above the page, so the panel's own scrolling never cuts them off */
+function pinPop(btn, pop) {
+  if (innerWidth <= 1180) { pop.style.position = pop.style.top = pop.style.left = pop.style.maxHeight = pop.style.width = ''; return }
+  const r = btn.getBoundingClientRect();
+  pop.style.position = 'fixed'; pop.style.left = r.left + 'px'; pop.style.maxHeight = 'none';
+  if (pop.id === 'rSortP') pop.style.width = r.width + 'px';
+  const h = pop.scrollHeight, below = innerHeight - r.bottom - 16, above = r.top - 84;
+  if (below >= Math.min(h, 320) || below >= above) { pop.style.top = (r.bottom + 8) + 'px'; pop.style.maxHeight = Math.max(160, below - 8) + 'px' }
+  else { const mh = Math.min(h, above); pop.style.top = (r.top - 8 - mh) + 'px'; pop.style.maxHeight = mh + 'px' }
+}
+function repin() { [['#rDayBtn', '#rDayPop'], ['#rSortB', '#rSortP']].forEach(x => { const p = $(x[1]); if (p && !p.hidden) pinPop($(x[0]), p) }) }
+addEventListener('resize', repin);
+document.addEventListener('scroll', repin, true);
+
 /* ---------- Report page, WMS style: count document header, KPI strip, zones, filter panel on the left, product grid ---------- */
 let RQ = '', RZ = '', RSORT = '', RDEN = lsG('cc_den') === 'compact' ? 'compact' : 'comfy', RAN = lsG('cc_an') !== '0', VMAX = 1;
 const nf0 = n => Number(n || 0).toLocaleString('en-US');
@@ -3197,13 +3342,24 @@ function wrDoc(state, src) {
   const id = DAY ? DAY.id : liveId(), act = actOf(), date = id ? id.slice(0, 10) : today();
   const no = (id && dayNum[id]) || (Object.keys(DAYS).filter(x => DAYS[x] && DAYS[x].date === date && x !== id).length + 1);
   const docNo = 'CC-' + S.settings.branch + '-' + date.replace(/-/g, '') + '-' + String(no).padStart(2, '0');
-  const who = wrWho(), st0 = S.session.started, f = (l, v) => '<div class="wr-f"><dt>' + l + '</dt><dd>' + v + '</dd></div>';
-  $('#rDoc').innerHTML = '<div class="wr-dh"><div class="wr-dic"><svg class="i"><use href="#i-list"/></svg></div><div class="wr-dt"><small>Cycle count' + (src === 'free' ? ' · Free count' : '') + '</small><b>' + esc(docNo) + '</b></div><div class="wr-sts"><span class="wr-st ' + state[1] + '">' + state[0] + '</span>' + (!DAY ? '<span class="wr-st live"><i></i>Live</span>' : '<span class="wr-st saved">Saved</span>') + '</div></div>' +
-    '<dl class="wr-fs">' + f('Outlet', esc(S.settings.branch)) +
-    f('Count list', P.count ? esc(P.count.file || 'Count list') + ' <span class="wr-mut">· ' + nf0(items().length) + ' products</span>' : '<span class="wr-mut">None · Free count only</span>') +
-    f('Started', st0 ? esc(dmy(ymd(st0)) + ' ' + hm(st0)) : dash) + f('Last change', act ? esc(dmy(ymd(act)) + ' ' + hm(act)) : dash) +
-    f('Counted by', who.length ? esc(who.join(', ')) : dash) + '</dl>';
+  const who = wrWho(), st0 = S.session.started, m = (i, l, v) => '<span class="wr-m"><svg class="i"><use href="#i-' + i + '"/></svg><em>' + l + '</em>' + v + '</span>';
+  $('#rDoc').innerHTML = '<div class="wr-dh"><h1>' + (src === 'free' ? 'Free count report' : 'Cycle count report') + '</h1><span class="wr-dno">' + esc(docNo) + '</span><span class="wr-st ' + state[1] + '">' + state[0] + '</span>' + (!DAY ? '<span class="wr-st wr-lv"><i></i>Live</span>' : '<span class="wr-st saved">Saved</span>') + '</div>' +
+    '<div class="wr-ml">' + m('home', 'Outlet', esc(S.settings.branch)) +
+    m('file', 'List', P.count ? esc(P.count.file || 'Count list') + ' · ' + nf0(items().length) + ' products' : 'Free count only') +
+    m('clock', 'Started', st0 ? esc(dmy(ymd(st0)) + ' ' + hm(st0)) : '–') + m('rec', 'Last change', act ? esc(dmy(ymd(act)) + ' ' + hm(act)) : '–') +
+    m('user', 'Counted by', who.length ? esc(who.join(', ')) : '–') + '</div>';
 }
+/* hero KPIs: the three numbers a manager reads first */
+function heroCard(k) {
+  return '<div class="wr-h ' + (k.cls || '') + '"><div class="wr-hh"><span class="wr-hi"><svg class="i"><use href="#i-' + k.icon + '"/></svg></span><span class="wr-hl">' + k.label + '</span>' + (k.badge ? '<span class="wr-hb">' + k.badge + '</span>' : '') + '</div>' +
+    '<div class="wr-hm"><div class="wr-hv">' + k.value + (k.unit ? '<small>' + k.unit + '</small>' : '') + '</div>' + (k.ring != null ? '<span class="wr-ring" style="--p:' + Math.max(0, Math.min(100, k.ring)) + '" role="img" aria-label="' + esc(k.label + ' ' + k.ring + '%') + '"></span>' : '') + '</div>' +
+    (k.bar || '') + '<div class="wr-hs">' + k.sub + '</div></div>';
+}
+function setHero(cards, subs) {
+  $('#rHero').innerHTML = cards.map(heroCard).join('');
+  $('#rTiles').innerHTML = subs.map(x => '<div class="wr-sx ' + (x[3] || '') + '"><span>' + x[0] + '</span><b>' + x[1] + '</b>' + (x[2] ? '<small>' + x[2] + '</small>' : '') + '</div>').join('');
+}
+const splitBar = (a, b) => a + b ? '<span class="wr-split" role="img" aria-label="' + a + ' short, ' + b + ' over">' + (a ? '<i class="s" style="flex:' + a + '"></i>' : '') + (b ? '<i class="o" style="flex:' + b + '"></i>' : '') + '</span>' : '<span class="wr-split none"></span>';
 function kpiCell(icon, label, value, unit, sub, cls, bar) {
   return '<div class="wr-k ' + (cls || '') + '"><div class="wr-kh"><span class="wr-ki"><svg class="i"><use href="#i-' + icon + '"/></svg></span><span class="wr-kl">' + label + '</span></div><b class="wr-kv">' + value + (unit ? '<small>' + unit + '</small>' : '') + '</b>' + (bar != null ? '<span class="wr-bar"><i style="width:' + Math.max(0, Math.min(100, bar)) + '%"></i></span>' : '') + '<span class="wr-ks">' + sub + '</span></div>';
 }
@@ -3268,16 +3424,22 @@ function renderReport0() {
   items().forEach(it => { const d = diffOf(it); if (d != null) { withD++; sysPcs += it.sys; cntPcs += totalOf(it); net += d; if (d < 0) shortPcs += d; else overPcs += d } });
   const state = !hasL ? ['No count list', 'idle'] : c.counted + c.partial === 0 && !c.recAll ? ['Not started', 'idle'] : c.recount > 0 ? ['Recount pending', 'warn'] : c.counted < c.all ? ['In progress', 'prog'] : ['Completed', 'done'];
   wrDoc(state, 'list');
-  const prog = pct(c.counted, c.all), k = [kpiCell('list', 'Count progress', nf0(c.counted), '/ ' + nf0(c.all), (prog == null ? '–' : prog + '%') + ' counted' + (c.partial ? ' · ' + c.partial + ' in progress' : '') + (c.none ? ' · ' + c.none + ' not started' : ''), '', prog || 0)];
-  if (sys) {
-    const acc = pct(c.match, withD);
-    k.push(kpiCell('target', 'Inventory accuracy', acc == null ? '–' : acc, acc == null ? '' : '%', withD ? nf0(c.match) + ' of ' + nf0(withD) + ' items match system' : 'Shown when items are counted', acc == null ? '' : acc >= 98 ? 'good' : acc >= 90 ? 'warn' : 'bad'));
-    k.push(kpiCell('swap', 'Net variance', withD ? sgn(net) : '–', withD ? 'pcs' : '', withD ? 'System ' + nf0(sysPcs) + ' · Counted ' + nf0(cntPcs) : 'No counted items yet', net < 0 ? 'bad' : net > 0 ? 'warn' : withD ? 'good' : ''));
-    k.push(kpiCell('tdn', 'Short', nf0(c.short), 'items', c.short ? sgn(shortPcs) + ' pcs' : 'No shortage', c.short ? 'bad' : ''));
-    k.push(kpiCell('tup', 'Over', nf0(c.over), 'items', c.over ? sgn(overPcs) + ' pcs' : 'No overage', c.over ? 'warn' : ''));
-  } else k.push(kpiCell('clock', 'Not counted', nf0(c.all - c.counted), 'items', c.partial + ' in progress', c.all - c.counted ? 'warn' : 'good'));
-  k.push(kpiCell('rec', 'Recount', nf0(c.recDone), '/ ' + nf0(c.recAll), c.recAll ? (c.recount ? c.recount + ' waiting' : 'All recounted') : 'None needed', c.recount ? 'warn' : ''));
-  setKpis(k);
+  const prog = pct(c.counted, c.all), acc = sys ? pct(c.match, withD) : null, disc = c.short + c.over;
+  setHero([
+    {icon: 'list', label: 'Counted', value: nf0(c.counted), unit: '/ ' + nf0(c.all) + ' products', cls: prog === 100 ? 'good' : '', badge: prog == null ? '' : prog + '%',
+      bar: '<span class="wr-hbar"><i style="width:' + (prog || 0) + '%"></i></span>', sub: (c.partial ? '<b>' + nf0(c.partial) + '</b> in progress' : 'None in progress') + ' · <b>' + nf0(c.none) + '</b> not started'},
+    sys ? {icon: 'target', label: 'Inventory accuracy', value: acc == null ? '–' : acc, unit: acc == null ? '' : '%', ring: acc == null ? 0 : acc, cls: acc == null ? '' : acc >= 98 ? 'good' : acc >= 90 ? 'warn' : 'bad',
+      sub: withD ? '<b>' + nf0(c.match) + '</b> of ' + nf0(withD) + ' counted products match the system' : 'Shows once products are fully counted'}
+      : {icon: 'target', label: 'Inventory accuracy', value: '–', cls: 'muted', sub: 'Needs system stock in the count list'},
+    sys ? {icon: 'warn', label: 'Discrepancies', value: nf0(disc), unit: disc === 1 ? 'product' : 'products', cls: disc ? 'bad' : withD ? 'good' : '', bar: splitBar(c.short, c.over),
+      sub: disc ? '<span class="d s"></span><b>' + nf0(c.short) + '</b> short <span class="wr-pc2">' + sgn(shortPcs) + ' pcs</span> · <span class="d o"></span><b>' + nf0(c.over) + '</b> over <span class="wr-pc2">' + sgn(overPcs) + ' pcs</span>' : withD ? 'Every counted product matches' : 'Shows once products are fully counted'}
+      : {icon: 'clock', label: 'Not counted yet', value: nf0(c.all - c.counted), unit: 'products', cls: c.all - c.counted ? 'warn' : 'good', sub: nf0(c.partial) + ' in progress'}
+  ], [
+    ['Net variance', withD ? sgn(net) + ' pcs' : '–', withD ? 'System ' + nf0(sysPcs) + ' · Counted ' + nf0(cntPcs) : '', net < 0 ? 'bad' : net > 0 ? 'warn' : ''],
+    ['Pieces counted', nf0(items().reduce((t, it) => t + (r1Counted(it) ? totalOf(it) : 0), 0)), 'in ' + nf0(c.counted) + ' counted products'],
+    ['Recount', c.recAll ? nf0(c.recDone) + ' / ' + nf0(c.recAll) : 'None', c.recAll ? (c.recount ? nf0(c.recount) + ' waiting' : 'All done') : 'No differences to recheck', c.recount ? 'warn' : ''],
+    ['Zones closed', LK.filter(z => finOf('c', z)).length + ' / 3', LK.filter(z => !finOf('c', z)).map(z => PLACES[z].s).join(', ') ? 'Open: ' + LK.filter(z => !finOf('c', z)).map(z => PLACES[z].s).join(', ') : 'All zones finished']
+  ]);
   const zc = {}, zs = LK.map(z => {
     const n1 = items().filter(it => own(rec0(it)[0] && rec0(it)[0].loc[z])).length, nr = items().filter(it => isRec(it) && own(lastR(it.bc) && lastR(it.bc).loc[z])).length;
     zc[z] = items().filter(it => { const r1 = rec0(it)[0], rr = isRec(it) ? lastR(it.bc) : null; return own(r1 && r1.loc[z]) || own(rr && rr.loc[z]) }).length;
@@ -3324,15 +3486,18 @@ function renderFreeReport(fl, srcOn) {
   if (!sysAny && ['short', 'over', 'pct', 'sys'].indexOf(RSORT) >= 0) RSORT = '';
   wrDoc(R.length ? ['Free count', 'prog'] : ['Not started', 'idle'], 'free');
   const withD = R.filter(x => x.d != null), net = withD.reduce((s, x) => s + x.d, 0), sysPcs = withD.reduce((s, x) => s + x.sys, 0);
-  const k = [kpiCell('list', 'Products counted', nf0(R.length), 'items', nf0(pcs) + ' pcs in total'), kpiCell('warn', 'Not in files', nf0(unk), 'items', unk ? 'Barcode not in any product file' : 'All barcodes known', unk ? 'warn' : '')];
-  if (sysAny) {
-    const acc = pct(eq, withD.length);
-    k.push(kpiCell('target', 'Inventory accuracy', acc == null ? '–' : acc, acc == null ? '' : '%', withD.length ? nf0(eq) + ' of ' + nf0(withD.length) + ' items match system' : '–', acc == null ? '' : acc >= 98 ? 'good' : acc >= 90 ? 'warn' : 'bad'));
-    k.push(kpiCell('swap', 'Net variance', withD.length ? sgn(net) : '–', withD.length ? 'pcs' : '', withD.length ? 'System ' + nf0(sysPcs) + ' · Counted ' + nf0(sysPcs + net) : '–', net < 0 ? 'bad' : net > 0 ? 'warn' : withD.length ? 'good' : ''));
-    k.push(kpiCell('tdn', 'Short', nf0(short.length), 'items', short.length ? sgn(short.reduce((s, x) => s + x.d, 0)) + ' pcs' : 'No shortage', short.length ? 'bad' : ''));
-    k.push(kpiCell('tup', 'Over', nf0(over.length), 'items', over.length ? sgn(over.reduce((s, x) => s + x.d, 0)) + ' pcs' : 'No overage', over.length ? 'warn' : ''));
-  }
-  setKpis(k);
+  const acc = sysAny ? pct(eq, withD.length) : null, disc = short.length + over.length, sp = short.reduce((t, x) => t + x.d, 0), op = over.reduce((t, x) => t + x.d, 0);
+  setHero([
+    {icon: 'list', label: 'Products counted', value: nf0(R.length), unit: R.length === 1 ? 'product' : 'products', sub: '<b>' + nf0(pcs) + '</b> pieces in total'},
+    sysAny ? {icon: 'target', label: 'Inventory accuracy', value: acc == null ? '–' : acc, unit: acc == null ? '' : '%', ring: acc == null ? 0 : acc, cls: acc == null ? '' : acc >= 98 ? 'good' : acc >= 90 ? 'warn' : 'bad', sub: withD.length ? '<b>' + nf0(eq) + '</b> of ' + nf0(withD.length) + ' products match the system' : '–'}
+      : {icon: 'target', label: 'Inventory accuracy', value: '–', cls: 'muted', sub: 'Needs system stock in the product files'},
+    {icon: 'warn', label: 'Discrepancies', value: nf0(disc), unit: disc === 1 ? 'product' : 'products', cls: disc ? 'bad' : withD.length ? 'good' : '', bar: splitBar(short.length, over.length),
+      sub: disc ? '<span class="d s"></span><b>' + nf0(short.length) + '</b> short <span class="wr-pc2">' + sgn(sp) + ' pcs</span> · <span class="d o"></span><b>' + nf0(over.length) + '</b> over <span class="wr-pc2">' + sgn(op) + ' pcs</span>' : withD.length ? 'Every product matches' : 'No system stock to compare'}
+  ], [
+    ['Net variance', withD.length ? sgn(net) + ' pcs' : '–', withD.length ? 'System ' + nf0(sysPcs) + ' · Counted ' + nf0(sysPcs + net) : '', net < 0 ? 'bad' : net > 0 ? 'warn' : ''],
+    ['Not in files', nf0(unk), unk ? 'Barcode not in any product file' : 'All barcodes known', unk ? 'warn' : ''],
+    ['No system stock', nf0(R.length - withD.length - unk), 'Known products without a system quantity']
+  ]);
   const zc = {'': R.length}; LK.forEach(z => { zc[z] = R.filter(x => own(x.f.loc[z])).length });
   VMAX = Math.max(1, ...withD.map(x => Math.abs(x.d)));
   wrCharts(sysAny ? [['Equal', eq, '#079455', '#fff'], ['Over', over.length, '#f79009', '#101828'], ['Short', short.length, '#d92d20', '#fff'], ['Not in files', unk, '#475467', '#fff']] : [['In the files', R.length - unk, '#2563eb', '#fff'], ['Not in files', unk, '#475467', '#fff']],
@@ -3385,15 +3550,8 @@ const tipHide = () => { $('#wrTip').hidden = true };
 function wrCharts(parts, rest, total, rec, vrows, zones, sys) {
   TIPS.clear(); tipN = 0; tipHide();
   $('#rAnB').hidden = !RAN; $('#rAnT').setAttribute('aria-expanded', String(RAN)); $('#rAnT').lastChild.textContent = RAN ? 'Hide charts' : 'Show charts';
-  /* 1 · count status: one whole split into parts */
-  const segs = parts.filter(p => p[1] > 0).concat(rest[1] > 0 ? [[rest[0], rest[1], '#eaecf0', '#344054', 1]] : []);
-  const sh = n => total ? Math.round(n / total * 100) : 0;
-  $('#rChStS').textContent = nf0(total) + (total === 1 ? ' product' : ' products');
-  $('#rChSt').innerHTML = !total ? '<div class="wr-chn">Nothing to show yet</div>' :
-    '<div class="wr-sb" role="list">' + segs.map(p => '<span role="listitem" class="wr-sg' + (p[4] ? ' rest' : '') + '" tabindex="0" style="flex:' + p[1] + ' 1 0;background:' + p[2] + ';color:' + p[3] + '" aria-label="' + esc(p[0] + ': ' + p[1] + ', ' + sh(p[1]) + '%') + '" data-tip="' + tipKey([[nf0(p[1]) + (p[1] === 1 ? ' item' : ' items'), p[0], p[2]], [sh(p[1]) + '%', 'of ' + nf0(total) + ' products']]) + '"><em>' + sh(p[1]) + '%</em></span>').join('') + '</div>' +
-    '<ul class="wr-lg">' + parts.concat([[rest[0], rest[1], '#eaecf0']]).filter(p => p[1] > 0 || !p[4]).map(p => '<li class="' + (p[1] ? '' : 'z') + '"><i style="background:' + p[2] + '"></i><span>' + esc(p[0]) + '</span><b>' + nf0(p[1]) + '</b></li>').join('') + '</ul>' +
-    (rec ? '<div class="wr-rcm"><div class="wr-rch"><span><svg class="i"><use href="#i-rec"/></svg>Recount</span><b>' + nf0(rec.done) + ' of ' + nf0(rec.all) + ' done</b></div><span class="wr-mt rc" role="img" aria-label="Recount ' + rec.done + ' of ' + rec.all + ' done"><i style="width:' + (rec.all ? rec.done / rec.all * 100 : 0) + '%"></i></span><small>' + (rec.wait ? nf0(rec.wait) + ' waiting to be recounted' : 'All recounts done') + '</small></div>' : '');
-  requestAnimationFrame(() => document.querySelectorAll('#rChSt .wr-sg').forEach(g => { const e = g.firstChild; e.style.visibility = g.clientWidth >= e.scrollWidth + 14 ? '' : 'hidden' }));
+  /* 1 · count status lives in the hero cards now */
+  if (!$('#rChSt')) parts = [];
   /* 2 · largest variances: short to the left, over to the right of zero */
   const top = vrows.filter(r => r.d).sort((a, b) => Math.abs(b.d) - Math.abs(a.d) || a.name.localeCompare(b.name)).slice(0, 8);
   const L = Math.max(0, ...top.filter(r => r.d < 0).map(r => -r.d)), Rr = Math.max(0, ...top.filter(r => r.d > 0).map(r => r.d));
@@ -3437,7 +3595,7 @@ function sortPop() {
 }
 function sortShow(open) {
   const p = $('#rSortP'), b = $('#rSortB'); if (open === undefined) open = p.hidden;
-  if (open) { sortPop(); p.hidden = false; b.setAttribute('aria-expanded', 'true'); $('#rSortW').classList.add('open'); const f = p.querySelector('.wr-ddo.on') || p.querySelector('.wr-ddo:not(:disabled)'); if (f) f.focus({preventScroll: true}) }
+  if (open) { sortPop(); p.hidden = false; b.setAttribute('aria-expanded', 'true'); $('#rSortW').classList.add('open'); pinPop(b, p); const f = p.querySelector('.wr-ddo.on') || p.querySelector('.wr-ddo:not(:disabled)'); if (f) f.focus({preventScroll: true}) }
   else { p.hidden = true; b.setAttribute('aria-expanded', 'false'); $('#rSortW').classList.remove('open') }
 }
 $('#rSortB').addEventListener('click', () => sortShow());
