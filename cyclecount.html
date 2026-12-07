@@ -810,6 +810,27 @@ body.ccwait .tb-in{pointer-events:none}
   .pi.nxt .skp .sep{display:none}
 }
 header.top{display:none}
+.rday{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:0 0 14px}
+.rday>label{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
+.rday>label .i{width:18px;height:18px;color:var(--mut)}
+.rday .rd-sel{position:relative;min-width:0}
+.rday select{-webkit-appearance:none;appearance:none;height:40px;min-width:300px;max-width:100%;padding:0 40px 0 14px;border:1px solid #d0d5dd;border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05);font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;text-overflow:ellipsis}
+.rday select:hover{border-color:#98a2b3}
+.rday select:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.rday select:disabled{opacity:.6;cursor:progress}
+.rday .rd-sel::after{content:'';position:absolute;right:16px;top:50%;width:7px;height:7px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.rday.past select{border-color:var(--wn3);background:var(--wn2);color:var(--wn)}
+.rday .rd-n{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:13px;color:var(--mut)}
+.rday .past-tag{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:var(--wn2);border:1px solid var(--wn3);color:var(--wn);font-size:12.5px;font-weight:700}
+.rday .lnk{border:0;background:none;padding:0;font:inherit;font-size:13px;font-weight:600;color:var(--brand);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){
+  .rday{gap:4px 8px;margin:0 0 8px}
+  .rday>label{font-size:12.5px}
+  .rday>label .km{display:none}
+  .rday .rd-sel{flex:1}
+  .rday select{min-width:0;width:100%;height:38px;font-size:13px;padding-left:10px}
+  .rday .rd-n{width:100%;font-size:12px}
+}
 </style>
 </head>
 <body class="loc-D">
@@ -830,6 +851,7 @@ header.top{display:none}
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
 <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
 <symbol id="i-out" viewBox="0 0 24 24"><path d="M10 4H6.5A1.5 1.5 0 0 0 5 5.5v13A1.5 1.5 0 0 0 6.5 20H10M15 8l4 4-4 4M19 12H9.5"/></symbol>
 <symbol id="i-apps" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
@@ -937,6 +959,7 @@ header.top{display:none}
       </section>
 
       <section id="v-report" hidden>
+        <div class="rday" id="rDay"><label for="rDaySel"><svg class="i"><use href="#i-cal"/></svg>Report day <span class="km mut">· ថ្ងៃរបាយការណ៍</span></label><div class="rd-sel"><select id="rDaySel"><option value="">Current count · live</option></select></div><div class="rd-n" id="rDayNote"></div></div>
         <div class="rsrc" id="rSrc" hidden><button type="button" data-s="list">Count list · <span class="km">បញ្ជីរាប់</span></button><button type="button" data-s="free">Free count · <span class="km">រាប់សេរី</span></button></div>
         <div class="kpis" id="rTiles"></div>
         <div class="rpl" id="rPl"></div>
@@ -992,7 +1015,7 @@ header.top{display:none}
             <div class="card-b acct"><div><b>Signed in as <span id="acctId"></span></b><p>Counts are saved to the cloud and shared by every PDA and computer of this branch.</p></div><button class="btn dang" id="signOut2"><svg class="i"><use href="#i-out"/></svg>Log out</button></div>
           </div>
           <div class="card span2 danger">
-            <div class="card-b"><div><b>Start a new count</b><p>Clears all counts, recounts, free counts and wrong scans. Both files stay loaded. Export the report first.</p></div><button class="btn dang" id="newCount">Start new count</button></div>
+            <div class="card-b"><div><b>Start a new count</b><p>Clears all counts, recounts, free counts and wrong scans. Both files stay loaded. The report so far stays saved under its day in Report.</p></div><button class="btn dang" id="newCount">Start new count</button></div>
           </div>
         </div>
       </section>
@@ -1101,6 +1124,7 @@ let S = newState();
 let P = {count: null, all: null};
 let idxC = new Map(), idxA = new Map(), mOf = new Map();
 let tab = 'scan';
+let DAY = null, DAYS = {}, dayT = 0, dayOpened = 0, dayBr = null, STARTED_OK = false, startW = false;
 let saveChain = Promise.resolve();
 function save() { const snap = clone(S); saveChain = saveChain.then(() => sset('state', snap)) }
 
@@ -1723,6 +1747,7 @@ function applyMenus() {
 const TITLES = {scan: ['Scan', 'Scan each product and enter cartons and pieces · ស្កេនផលិតផល'], list: ['Products', 'Everything on the count list and where it stands · បញ្ជីផលិតផល'], report: ['Report', 'Results, differences and Excel export · របាយការណ៍'], setup: ['Setup', 'Product files, count session and scanner · ការកំណត់']};
 function showTab(t) {
   if (!canTab(t)) t = ['scan', 'report', 'setup'].find(canTab) || 'scan';
+  if (t !== 'report') DAY = null; else if (tab !== 'report') { DAY = null; dayOpen() }
   tab = t; document.body.dataset.tab = t; $('#pmenu').hidden = true; if (t === 'report') RS = modeFree() ? 'free' : 'list';
   ['scan', 'report', 'setup'].forEach(x => { $('#v-' + x).hidden = x !== t; $('#t-' + x).classList.toggle('on', x === t); const m = document.querySelector('[data-ccm="' + x + '"]'); if (m) m.classList.toggle('on', x === t) });
   $('#pTitle').textContent = TITLES[t][0]; $('#pSub').textContent = TITLES[t][1];
@@ -1786,6 +1811,7 @@ async function logOut() {
   $('#pmenu').hidden = true;
   const v = await ask('Sign out ' + uid() + '?', 'Counts are already saved. The next person signs in with their own User ID. · ចាកចេញ', [{v: 1, label: 'Sign out · ចាកចេញ', cls: 'x'}, {v: null, label: 'Cancel · បោះបង់'}]);
   if (!v) return;
+  if (dayT) { await daySave(true); if (fdb && fdb.waitForPendingWrites) await tmo(fdb.waitForPendingWrites(), 3000).catch(() => {}) }
   if (CLOUD && window.firebase) { try { await firebase.auth().signOut() } catch (e) {} }
   location.replace('index.html');
 }
@@ -1891,6 +1917,7 @@ function setPlace(pl) {
 }
 LK.forEach(k => $('#pl' + k).addEventListener('click', () => setPlace(PLACES[k].id)));
 function setFin(sc, k, v) {
+  dayDirty();
   S.fin = S.fin || {c: {}, r: {}}; S.fin[sc] = S.fin[sc] || {};
   if (v) S.fin[sc][k] = v; else delete S.fin[sc][k];
   if (CLOUD && fdb && user) bRef().set({['fin_' + sc + k]: v || null}, {merge: true}).catch(cloudErr);
@@ -1991,7 +2018,8 @@ function chipsHTML(defs, cur) { return defs.map(d => '<button class="chip" data-
 const ST = {none: ['To count', ''], partial: ['In progress', 'partial'], counted: ['Counted', 'counted'], recount: ['Recount', 'recount']};
 
 let RF = null, RS = 'list', RFF = 'all';
-function renderReport() {
+function renderReport() { renderDaySel(); return withDay(renderReport0) }
+function renderReport0() {
   const fl = freeList(), hasL = items().length > 0;
   if (!hasL && fl.length) RS = 'free';
   $('#rSrc').hidden = !(hasL && (fl.length || modeFree()));
@@ -2070,10 +2098,10 @@ function renderAll() { renderHead(); if (tab === 'scan') renderScan(); if (tab =
 function fillBranches(list) {
   const sel = $('#setBranch'), cur = S.settings.branch;
   sel.innerHTML = list.map(b => '<option>' + esc(b) + '</option>').join('');
-  if (list.length && !list.includes(cur)) { S.settings.branch = list[0]; S.counts = {}; S.free = {}; save(); if (fdb && user) attach() }
+  if (list.length && !list.includes(cur)) { if (dayT) daySave(); S.settings.branch = list[0]; S.counts = {}; S.free = {}; save(); if (fdb && user) attach() }
   sel.value = S.settings.branch;
 }
-$('#setBranch').addEventListener('change', e => { S.settings.branch = e.target.value; if (CLOUD && user) { S.counts = {}; S.free = {}; attach() } save(); renderAll() });
+$('#setBranch').addEventListener('change', e => { if (dayT) daySave(); S.settings.branch = e.target.value; if (CLOUD && user) { S.counts = {}; S.free = {}; attach() } save(); renderAll() });
 $('#setCounter').addEventListener('input', e => { S.settings.counter = e.target.value.trim(); save(); renderHead() });
 $('#setDate').addEventListener('change', e => { S.session.date = e.target.value || today(); if (CLOUD && user) bRef().set({date: S.session.date}, {merge: true}); save(); renderHead() });
 $('#setScanOnly').addEventListener('change', e => { S.settings.scanOnly = e.target.checked; save() });
@@ -2092,7 +2120,7 @@ async function upload(kind, f) {
       else if (Object.keys(S.counts).length) {
         const v = await ask('Keep the counts already entered?', 'Counts are matched to the new list by barcode.', [{v: 'keep', label: 'Keep counts', cls: 'p'}, {v: 'new', label: 'Start a new count'}, {v: null, label: 'Cancel upload'}]);
         if (!v) { setBusy(kind, ''); return }
-        if (v === 'new') { S = newState(S.settings); clearCloud = true }
+        if (v === 'new') { await daySave(true); S = newState(S.settings); clearCloud = true }
       }
       P.count = res;
     } else {
@@ -2101,7 +2129,7 @@ async function upload(kind, f) {
     }
     if (CLOUD) { setBusy(kind, 'Saving to the cloud…'); if (clearCloud) await cloudClearCounts(); await cloudPutList(kind, res) }
     await sset('pCount', P.count); await sset('pAll', P.all); save();
-    rebuild(); setBusy(kind, '');
+    rebuild(); setBusy(kind, ''); dayDirty();
     toast(res.items.length + ' products loaded' + (res.pics ? ' with ' + res.pics + ' pictures' : ''));
     renderAll();
   } catch (err) { setBusy(kind, ''); toast(err.message || 'Could not read the file', true) }
@@ -2117,6 +2145,7 @@ $('#upAll').addEventListener('change', e => { const f = e.target.files[0]; e.tar
 $('#rmCount').addEventListener('click', async () => {
   const v = await ask('Remove the count list?', 'All counts and scans are cleared too.', [{v: 1, label: 'Remove list and counts', cls: 'x'}, {v: null, label: 'Cancel'}]);
   if (!v) return;
+  await daySave(true);
   if (P.all && P.all.demo) P.all = null;
   P.count = null; S = newState(S.settings); $('#demoChips').innerHTML = '';
   if (CLOUD) { await cloudPutList('count', null); await cloudClearCounts() }
@@ -2126,6 +2155,7 @@ $('#rmAll').addEventListener('click', async () => { if (CLOUD) await cloudPutLis
 $('#newCount').addEventListener('click', async () => {
   const v = await ask('Start a new count?', 'All counts, recounts, free counts and wrong scans are cleared. Both files stay loaded.', [{v: 1, label: 'Clear counts and start', cls: 'x'}, {v: null, label: 'Cancel'}]);
   if (!v) return;
+  await daySave(true);
   S = newState(S.settings); if (CLOUD) await cloudClearCounts(); save(); renderAll(); toast('New count started');
 });
 $('#clearDemo').addEventListener('click', async () => { P.count = null; P.all = null; S = newState(S.settings); $('#demoChips').innerHTML = ''; await sset('pCount', null); await sset('pAll', null); save(); rebuild(); showTab('setup') });
@@ -2160,7 +2190,8 @@ function sheetFrom(aoa, widths, headRow, headFills) {
   for (let c = 0; c <= last; c++) styleRange(ws, headRow, c, c, {font: F({bold: true, color: {rgb: 'FFFFFF'}}), fill: {fgColor: {rgb: headFills[c] || '2B2F36'}}, border: ST_BORDER, alignment: {horizontal: 'center', vertical: 'center', wrapText: true}});
   return ws;
 }
-function exportXlsx() {
+function exportXlsx() { if (!DAY) daySave(); return withDay(exportXlsx0) }
+function exportXlsx0() {
   if (!window.XLSX) { toast('Excel library did not load. Check the internet.', true); return }
   const fl = freeList();
   if (!items().length && !fl.length) { toast('Nothing to export yet', true); return }
@@ -2263,11 +2294,13 @@ const did = bc => String(bc).replace(/\//g, '_');
 function bRef() { return fdb.collection('cyclecount').doc(S.settings.branch) }
 function cloudErr(e) { toast('Cloud: ' + (e && e.message ? e.message : e), true) }
 function cloudPut(bc) {
+  dayDirty();
   if (!CLOUD || !fdb || !user) return;
   const ref = bRef().collection('counts').doc(did(bc)), r = S.counts[bc];
   (r ? ref.set({bc, rounds: r.rounds, by: uid(), at: Date.now()}) : ref.delete()).catch(cloudErr);
 }
 function cloudPutFree(bc, k) {
+  dayDirty();
   if (!CLOUD || !fdb || !user) return;
   const ref = bRef().collection('counts').doc('free_' + did(bc)), f = S.free[bc];
   if (!f) { ref.delete().catch(cloudErr); return }
@@ -2281,7 +2314,7 @@ async function delColl(col) {
 }
 async function cloudClearCounts() {
   if (!CLOUD || !user) return;
-  try { await delColl(bRef().collection('counts')); const nf = {}; ['c', 'r'].forEach(sc => LK.forEach(k => { nf['fin_' + sc + k] = null })); await bRef().set(Object.assign({date: S.session.date, started: Date.now()}, nf), {merge: true}) } catch (e) { cloudErr(e) }
+  try { await delColl(bRef().collection('counts')); const nf = {}; ['c', 'r'].forEach(sc => LK.forEach(k => { nf['fin_' + sc + k] = null })); await bRef().set(Object.assign({date: S.session.date, started: S.session.started}, nf), {merge: true}) } catch (e) { cloudErr(e) }
 }
 async function cloudPutList(kind, res) {
   if (!CLOUD || !user) return;
@@ -2311,11 +2344,14 @@ async function syncList(kind, meta) {
 }
 function detach() { unsubs.forEach(f => { try { f() } catch (e) {} }); unsubs = [] }
 function attach() {
-  detach();
+  detach(); DAY = null; DAYS = {}; STARTED_OK = false; startW = false;
   const ref = bRef();
+  unsubs.push(ref.collection('days').doc('_index').onSnapshot(x => { DAYS = x.exists ? x.data() || {} : {}; if (tab === 'report') renderDaySel() }, cloudErr));
   unsubs.push(ref.onSnapshot(async snap => {
     const d = snap.exists ? snap.data() : {};
     if (d.date) S.session.date = d.date;
+    if (d.started) { S.session.started = d.started; STARTED_OK = true }
+    else if (!(snap.metadata && snap.metadata.fromCache) && !startW) { startW = true; bRef().set({started: S.session.started}, {merge: true}).catch(cloudErr) }
     if (S.session.date < today()) { S.session.date = today(); bRef().set({date: S.session.date}, {merge: true}).catch(cloudErr) }
     S.fin = {c: {}, r: {}}; ['c', 'r'].forEach(sc => LK.forEach(k => { const v = d['fin_' + sc + k]; if (v) S.fin[sc][k] = v }));
     try { await syncList('count', d.countMeta || null); await syncList('all', d.allMeta || null) } catch (e) { cloudErr(e) }
@@ -2404,6 +2440,119 @@ function makeDemo() {
   S.fin.c.U = {t: t - 60000, by: ''};
   t += 2 * 60000; S.log.push({t, type: 'wrong', bc: all[10].bc, name: all[10].name, known: true, by: ''});
 }
+/* ---------- day-by-day reports ----------
+   Each count is saved as a report for the day it happened (the latest state of that day).
+   The Report page can open any saved day, read only, and export it to Excel. */
+const tmo = (p, ms) => Promise.race([p, new Promise((_, rj) => setTimeout(() => rj(new Error('timeout')), ms))]);
+const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const wdOf = s => { const a = s.split('-'); return WD[new Date(+a[0], +a[1] - 1, +a[2]).getDay()] };
+function actOf() {
+  let a = 0;
+  const lt = l => { if (l && l.e) l.e.forEach(e => { if (e && e.t > a) a = e.t }) };
+  Object.keys(S.counts || {}).forEach(bc => { const r = S.counts[bc]; (r && r.rounds || []).forEach(x => { if (x && x.loc) LK.forEach(k => lt(x.loc[k])) }) });
+  Object.keys(S.free || {}).forEach(bc => { const f = S.free[bc]; if (f && f.loc) LK.forEach(k => lt(f.loc[k])) });
+  ['c', 'r'].forEach(sc => LK.forEach(k => { const f = finOf(sc, k); if (f && f.t > a) a = f.t }));
+  if (P.count && !P.count.demo && P.count.at > a) a = P.count.at;
+  return a;
+}
+const hasWork = () => Object.keys(S.counts || {}).length > 0 || freeList().length > 0;
+function liveId() { if (P.count && P.count.demo) return ''; const a = actOf(); return a && hasWork() ? ymd(a) + '_' + S.session.started : '' }
+const bake = it => ({bc: it.bc, bc2: it.bc2 || '', name: nm(it), group: grpOf(it), ppc: ppcOf(it), sys: it.sys == null ? null : it.sys});
+function dayPayload() {
+  if ((P.count && P.count.demo) || !hasWork()) return null;
+  const act = actOf(), date = ymd(act), id = date + '_' + S.session.started, fl = freeList();
+  const inL = new Set(items().map(it => it.bc));
+  const extra = fl.map(f => fProd(f.fbc)).filter(m => m && !inL.has(m.bc)).map(bake);
+  const c = items().length ? counts() : null;
+  const sum = {date, started: S.session.started, act, at: Date.now(), by: uid(), file: P.count ? P.count.file || '' : '', n: items().length, counted: c ? c.counted : 0, short: c ? c.short : 0, over: c ? c.over : 0, free: fl.length};
+  const data = {v: 1, branch: S.settings.branch, date, started: S.session.started, act, counter: S.settings.counter || uid(),
+    count: P.count ? {file: P.count.file || '', at: P.count.at || 0, hasSys: !!P.count.hasSys, items: items().map(bake)} : null,
+    all: extra, counts: S.counts, free: S.free, fin: S.fin};
+  return {id, sum, js: JSON.stringify(data)};
+}
+/* force: the device is sure its data is the newest (it is about to clear the count) */
+async function daySave(force) {
+  clearTimeout(dayT); dayT = 0;
+  if (CLOUD && (!fdb || !user || !STARTED_OK)) return;
+  const pl = dayPayload(); if (!pl) return;
+  const br = S.settings.branch;
+  try {
+    if (CLOUD) {
+      const col = fdb.collection('cyclecount').doc(br).collection('days'), ref = col.doc(pl.id);
+      if (!force) { try { const old = await tmo(ref.get(), 4000); if (old.exists && (old.data().act || 0) > pl.sum.act) return } catch (e) {} }
+      const parts = []; for (let i = 0; i < pl.js.length; i += 250000) parts.push(pl.js.slice(i, i + 250000));
+      for (let i = parts.length - 1; i > 0; i--) col.doc(pl.id + '~' + (i + 1)).set({j: parts[i]}).catch(cloudErr);
+      ref.set(Object.assign({j: parts[0], parts: parts.length}, pl.sum)).catch(cloudErr);
+      col.doc('_index').set({[pl.id]: pl.sum}, {merge: true}).catch(cloudErr);
+    } else {
+      const st = (await sget('days_' + br)) || {idx: {}, docs: {}};
+      if (!force && st.idx[pl.id] && st.idx[pl.id].act > pl.sum.act) return;
+      st.idx[pl.id] = pl.sum; st.docs[pl.id] = JSON.parse(pl.js); await sset('days_' + br, st);
+      if (br === S.settings.branch) { DAYS = st.idx; dayBr = br; if (tab === 'report') renderDaySel() }
+    }
+  } catch (e) { cloudErr(e) }
+}
+/* save at most every 30 seconds while counting, and right away when the app is closed or hidden */
+function dayDirty() { if (!dayT) dayT = setTimeout(() => daySave(), 30000) }
+addEventListener('pagehide', () => { if (dayT) daySave() });
+document.addEventListener('visibilitychange', () => { if (document.hidden && dayT) daySave() });
+function dayOpen() { if (Date.now() - dayOpened > 60000) { dayOpened = Date.now(); daySave() } }
+
+async function dayIdxLocal() {
+  const br = S.settings.branch; dayBr = br;
+  const st = await sget('days_' + br);
+  if (br === S.settings.branch) { DAYS = (st && st.idx) || {}; if (tab === 'report') renderDaySel() }
+}
+async function dayLoad(id) {
+  let data;
+  if (CLOUD) {
+    const col = bRef().collection('days'), m = await col.doc(id).get();
+    if (!m.exists) throw new Error('This day is not saved.');
+    const md = m.data(); let js = md.j || '';
+    for (let i = 2; i <= (md.parts || 1); i++) { const p = await col.doc(id + '~' + i).get(); js += p.exists ? p.data().j || '' : '' }
+    data = JSON.parse(js);
+  } else {
+    const st = (await sget('days_' + S.settings.branch)) || {docs: {}};
+    data = st.docs && st.docs[id]; if (!data) throw new Error('This day is not saved.');
+  }
+  const pic = bc => { const a = lookup(idxC, bc), b = lookup(idxA, bc); return (a && imgOf(a)) || (b && b.img) || '' };
+  const withPic = it => Object.assign({}, it, {img: pic(it.bc)});
+  const st = newState(Object.assign({}, S.settings, {branch: data.branch || S.settings.branch, counter: data.counter || ''}));
+  Object.assign(st, {counts: data.counts || {}, free: data.free || {}, fin: data.fin || {c: {}, r: {}}, session: {started: data.started, date: data.date}});
+  return {id, data, S: st, P: {count: data.count ? Object.assign({}, data.count, {items: data.count.items.map(withPic)}) : null, all: {items: (data.all || []).map(withPic)}}};
+}
+/* run a report function on the chosen day's data, then put the live data back */
+function withDay(fn) {
+  if (!DAY) return fn();
+  const s0 = S, p0 = P, ic = idxC, ia = idxA, mo = mOf;
+  S = DAY.S; P = DAY.P; rebuild();
+  try { return fn() } finally { S = s0; P = p0; idxC = ic; idxA = ia; mOf = mo }
+}
+function renderDaySel() {
+  if (!CLOUD && dayBr !== S.settings.branch) { dayIdxLocal(); }
+  const sel = $('#rDaySel'), live = liveId(), all = Object.keys(DAYS).filter(id => DAYS[id] && DAYS[id].date && (DAYS[id].n || DAYS[id].free));
+  const k = {}, per = {};
+  all.slice().sort((a, b) => DAYS[a].started - DAYS[b].started).forEach(id => { const d = DAYS[id].date; per[d] = (per[d] || 0) + 1; k[id] = per[d] });
+  const ids = all.filter(id => id !== live).sort((a, b) => DAYS[b].date.localeCompare(DAYS[a].date) || DAYS[b].started - DAYS[a].started);
+  const lab = id => { const x = DAYS[id]; return wdOf(x.date) + ' ' + dmy(x.date) + (per[x.date] > 1 ? ' · count ' + k[id] : '') + ' · ' + (x.n ? x.n + ' products' + (x.short ? ', ' + x.short + ' short' : '') + (x.over ? ', ' + x.over + ' over' : '') : x.free + ' free count') };
+  sel.innerHTML = '<option value="">Current count · live</option>' + (ids.length ? '<optgroup label="Saved days">' + ids.map(id => '<option value="' + esc(id) + '">' + esc(lab(id)) + '</option>').join('') + '</optgroup>' : '');
+  if (DAY && !ids.includes(DAY.id) && DAY.id !== live) { const o = document.createElement('option'); o.value = DAY.id; o.textContent = dmy(DAY.data.date); sel.appendChild(o) }
+  sel.value = DAY ? DAY.id : '';
+  $('#rDay').classList.toggle('past', !!DAY);
+  const n = $('#rDayNote');
+  if (DAY) n.innerHTML = '<span class="past-tag">Saved day · read only</span> Last change ' + esc(dmy(ymd(DAY.data.act)) + ' ' + hm(DAY.data.act)) + (DAY.data.counter ? ' · ' + esc(DAY.data.counter) : '') + ' <button type="button" class="lnk" id="rDayLive">Back to current count</button>';
+  else n.textContent = ids.length ? 'Pick a day to see and export its report.' : 'Each day you count is saved here automatically.';
+}
+$('#rDaySel').addEventListener('change', async e => {
+  const id = e.target.value, sel = e.target;
+  if (!id) { DAY = null; renderReport(); return }
+  sel.disabled = true; $('#rDayNote').textContent = 'Opening ' + sel.options[sel.selectedIndex].textContent + '…';
+  try { DAY = await dayLoad(id); RF = 'all'; RFF = 'all'; RS = 'list' } catch (er) { DAY = null; toast('Could not open that day. ' + (er && er.message ? er.message : ''), true) }
+  sel.disabled = false; renderReport();
+  const sc = document.querySelector('#v-report .scroll'); if (sc) sc.scrollTop = 0;
+});
+$('#rDayNote').addEventListener('click', e => { if (e.target.closest('#rDayLive')) { DAY = null; renderReport() } });
+
 async function start() {
   const [st, pc, pa] = await Promise.all([sget('state'), sget('pCount'), sget('pAll')]);
   const oldV = st ? st.v : 0;
