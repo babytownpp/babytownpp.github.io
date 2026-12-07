@@ -1124,7 +1124,7 @@ let S = newState();
 let P = {count: null, all: null};
 let idxC = new Map(), idxA = new Map(), mOf = new Map();
 let tab = 'scan';
-let DAY = null, DAYS = {}, dayT = 0, dayOpened = 0, dayBr = null, STARTED_OK = false, startW = false;
+let DAY = null, DAYS = {}, dayT = 0, dayOpened = 0, dayBr = null, STARTED_OK = false, startW = false, startPend = 0;
 let saveChain = Promise.resolve();
 function save() { const snap = clone(S); saveChain = saveChain.then(() => sset('state', snap)) }
 
@@ -2120,7 +2120,7 @@ async function upload(kind, f) {
       else if (Object.keys(S.counts).length) {
         const v = await ask('Keep the counts already entered?', 'Counts are matched to the new list by barcode.', [{v: 'keep', label: 'Keep counts', cls: 'p'}, {v: 'new', label: 'Start a new count'}, {v: null, label: 'Cancel upload'}]);
         if (!v) { setBusy(kind, ''); return }
-        if (v === 'new') { await daySave(true); S = newState(S.settings); clearCloud = true }
+        if (v === 'new') { await daySave(true); S = newState(S.settings); startPend = CLOUD ? S.session.started : 0; clearCloud = true }
       }
       P.count = res;
     } else {
@@ -2147,7 +2147,7 @@ $('#rmCount').addEventListener('click', async () => {
   if (!v) return;
   await daySave(true);
   if (P.all && P.all.demo) P.all = null;
-  P.count = null; S = newState(S.settings); $('#demoChips').innerHTML = '';
+  P.count = null; S = newState(S.settings); startPend = CLOUD ? S.session.started : 0; $('#demoChips').innerHTML = '';
   if (CLOUD) { await cloudPutList('count', null); await cloudClearCounts() }
   await sset('pCount', null); await sset('pAll', P.all); save(); rebuild(); renderAll();
 });
@@ -2156,7 +2156,7 @@ $('#newCount').addEventListener('click', async () => {
   const v = await ask('Start a new count?', 'All counts, recounts, free counts and wrong scans are cleared. Both files stay loaded.', [{v: 1, label: 'Clear counts and start', cls: 'x'}, {v: null, label: 'Cancel'}]);
   if (!v) return;
   await daySave(true);
-  S = newState(S.settings); if (CLOUD) await cloudClearCounts(); save(); renderAll(); toast('New count started');
+  S = newState(S.settings); startPend = CLOUD ? S.session.started : 0; if (CLOUD) await cloudClearCounts(); save(); renderAll(); toast('New count started');
 });
 $('#clearDemo').addEventListener('click', async () => { P.count = null; P.all = null; S = newState(S.settings); $('#demoChips').innerHTML = ''; await sset('pCount', null); await sset('pAll', null); save(); rebuild(); showTab('setup') });
 
@@ -2344,13 +2344,14 @@ async function syncList(kind, meta) {
 }
 function detach() { unsubs.forEach(f => { try { f() } catch (e) {} }); unsubs = [] }
 function attach() {
-  detach(); DAY = null; DAYS = {}; STARTED_OK = false; startW = false;
+  detach(); DAY = null; DAYS = {}; STARTED_OK = false; startW = false; startPend = 0;
   const ref = bRef();
   unsubs.push(ref.collection('days').doc('_index').onSnapshot(x => { DAYS = x.exists ? x.data() || {} : {}; if (tab === 'report') renderDaySel() }, cloudErr));
   unsubs.push(ref.onSnapshot(async snap => {
     const d = snap.exists ? snap.data() : {};
     if (d.date) S.session.date = d.date;
-    if (d.started) { S.session.started = d.started; STARTED_OK = true }
+    /* a new count started on this device wins over older values still arriving from the cloud */
+    if (d.started) { if (!startPend || d.started === startPend) { startPend = 0; S.session.started = d.started; STARTED_OK = true } }
     else if (!(snap.metadata && snap.metadata.fromCache) && !startW) { startW = true; bRef().set({started: S.session.started}, {merge: true}).catch(cloudErr) }
     if (S.session.date < today()) { S.session.date = today(); bRef().set({date: S.session.date}, {merge: true}).catch(cloudErr) }
     S.fin = {c: {}, r: {}}; ['c', 'r'].forEach(sc => LK.forEach(k => { const v = d['fin_' + sc + k]; if (v) S.fin[sc][k] = v }));
