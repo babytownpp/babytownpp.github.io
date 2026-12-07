@@ -3172,7 +3172,7 @@ function renderDaySel() {
   if (!$('#rDayBtn').disabled) $('#rDayVal').innerHTML = past ? esc(fmtDay(DAY.data.date)) + '<span class="rd-s2">Count ' + (dayNum[DAY.id] || 1) + ' · saved</span>' : 'Current count<span class="rd-s2 lv"><i></i>Live now</span>';
   const meta = $('#rDayNote'), act = $('#rDayAct'), may = canReopen(), sameDay = past && DAY.data.date === today();
   if (past) {
-    meta.innerHTML = '<span class="rd-tag">Saved count · read only</span>' + (may && !sameDay ? '<span class="rd-m">Reopen is possible only on the day of the count.</span>' : may && sameDay ? '<span class="rd-m">You can reopen this count today.</span>' : '');
+    meta.innerHTML = '<span class="rd-tag">Saved count · read only</span>' + (may && sameDay ? '<span class="rd-m">You can reopen this count today.</span>' : '');
     act.innerHTML = '<button type="button" class="btn" id="rDayLive">Back to current count</button>' + (may && sameDay ? '<button type="button" class="btn pri" id="rReopen"><svg class="i"><use href="#i-rec"/></svg>Reopen this count</button>' : '');
   } else {
     meta.innerHTML = '<span class="rd-live2"><i></i>Live · updates as you count</span><span class="rd-m">' + (dayIds.length ? 'Pick a day to see a saved count.' : 'Each count is saved here by day.') + '</span>';
@@ -3345,7 +3345,6 @@ function wrDoc(state, src) {
   const who = wrWho(), st0 = S.session.started, m = (i, l, v) => '<span class="wr-m"><svg class="i"><use href="#i-' + i + '"/></svg><em>' + l + '</em>' + v + '</span>';
   $('#rDoc').innerHTML = '<div class="wr-dh"><h1>' + (src === 'free' ? 'Free count report' : 'Cycle count report') + '</h1><span class="wr-dno">' + esc(docNo) + '</span><span class="wr-st ' + state[1] + '">' + state[0] + '</span>' + (!DAY ? '<span class="wr-st wr-lv"><i></i>Live</span>' : '<span class="wr-st saved">Saved</span>') + '</div>' +
     '<div class="wr-ml">' + m('home', 'Outlet', esc(S.settings.branch)) +
-    m('file', 'List', P.count ? esc(P.count.file || 'Count list') + ' · ' + nf0(items().length) + ' products' : 'Free count only') +
     m('clock', 'Started', st0 ? esc(dmy(ymd(st0)) + ' ' + hm(st0)) : '–') + m('rec', 'Last change', act ? esc(dmy(ymd(act)) + ' ' + hm(act)) : '–') +
     m('user', 'Counted by', who.length ? esc(who.join(', ')) : '–') + '</div>';
 }
