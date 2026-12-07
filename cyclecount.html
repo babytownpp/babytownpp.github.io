@@ -831,6 +831,9 @@ header.top{display:none}
   .rday select{min-width:0;width:100%;height:38px;font-size:13px;padding-left:10px}
   .rday .rd-n{width:100%;font-size:12px}
 }
+.rday .rd-re{margin-left:4px;background:#fff;gap:6px}
+.rday .rd-re .i{width:16px;height:16px}
+.rday .rd-only{font-size:12.5px;color:var(--mut);font-style:italic}
 </style>
 </head>
 <body class="loc-D">
@@ -2541,7 +2544,8 @@ function renderDaySel() {
   sel.value = DAY ? DAY.id : '';
   $('#rDay').classList.toggle('past', !!DAY);
   const n = $('#rDayNote');
-  if (DAY) n.innerHTML = '<span class="past-tag">Saved day · read only</span> Last change ' + esc(dmy(ymd(DAY.data.act)) + ' ' + hm(DAY.data.act)) + (DAY.data.counter ? ' · ' + esc(DAY.data.counter) : '') + ' <button type="button" class="lnk" id="rDayLive">Back to current count</button>';
+  if (DAY) n.innerHTML = '<span class="past-tag">Saved day · read only</span> Last change ' + esc(dmy(ymd(DAY.data.act)) + ' ' + hm(DAY.data.act)) + (DAY.data.counter ? ' · ' + esc(DAY.data.counter) : '') + ' <button type="button" class="lnk" id="rDayLive">Back to current count</button>'
+    + (!canReopen() ? '' : DAY.data.date === today() ? '<button type="button" class="btn sm rd-re" id="rReopen"><svg class="i"><use href="#i-rec"/></svg>Reopen this count</button>' : '<span class="rd-only">A count can be reopened only on its own day.</span>');
   else n.textContent = ids.length ? 'Pick a day to see and export its report.' : 'Each day you count is saved here automatically.';
 }
 $('#rDaySel').addEventListener('change', async e => {
@@ -2553,6 +2557,40 @@ $('#rDaySel').addEventListener('change', async e => {
   const sc = document.querySelector('#v-report .scroll'); if (sc) sc.scrollTop = 0;
 });
 $('#rDayNote').addEventListener('click', e => { if (e.target.closest('#rDayLive')) { DAY = null; renderReport() } });
+
+/* ---------- reopen a saved count (privilege cc.reopen, only on the day of the count) ---------- */
+const canReopen = () => !HAS || HAS('cc.reopen');
+async function reopenDay() {
+  const d = DAY; if (!d || !canReopen()) return;
+  const data = d.data, label = $('#rDaySel').options[$('#rDaySel').selectedIndex].textContent.split(' · ').slice(0, 2).join(' · ');
+  if (data.date !== today()) { toast('Only a count from today can be reopened.', true); return }
+  const cur = hasWork() ? (items().length ? items().length + ' products' : freeList().length + ' free count products') : '';
+  const v = await ask('Reopen ' + label + '?', (cur ? 'The current count (' + cur + ') is saved to Report first. ' : '') + 'Then ' + label + ' becomes the current count again, so you can keep counting and recounting it. · បើកការរាប់ឡើងវិញ', [{v: 1, label: 'Reopen count', cls: 'p'}, {v: null, label: 'Cancel'}]);
+  if (!v || DAY !== d) return;
+  const own = bc => { const a = lookup(idxC, bc); return (a && a.img) || '' };
+  const list = data.count ? {file: data.count.file || '', at: data.count.at || Date.now(), hasSys: !!data.count.hasSys, pics: 0, dup: 0, items: data.count.items.map(it => Object.assign({}, it, {img: own(it.bc)}))} : null;
+  $('#rDayNote').textContent = 'Reopening ' + label + '…';
+  await daySave(true);
+  S = newState(S.settings); S.session.started = data.started; S.session.date = today();
+  startPend = CLOUD ? data.started : 0;
+  P.count = list; DAY = null;
+  if (CLOUD && fdb && user) {
+    try {
+      await cloudClearCounts();
+      await cloudPutList('count', list);
+      const col = bRef().collection('counts'), docs = [];
+      Object.keys(data.counts || {}).forEach(bc => { const r = data.counts[bc]; if (r && r.rounds) docs.push([did(bc), {bc, rounds: r.rounds, by: uid(), at: Date.now()}]) });
+      Object.keys(data.free || {}).forEach(bc => { const f = data.free[bc]; if (f) docs.push(['free_' + did(bc), {free: true, fbc: bc, code: f.code || bc, name: f.name || '', ppc: f.ppc || null, first: f.first || 0, at: f.at || 0, by: uid(), loc: f.loc || {}}]) });
+      for (let i = 0; i < docs.length; i += 400) { const b = fdb.batch(); docs.slice(i, i + 400).forEach(x => b.set(col.doc(x[0]), x[1])); await b.commit() }
+      const fin = {}; ['c', 'r'].forEach(sc => LK.forEach(k => { fin['fin_' + sc + k] = (data.fin && data.fin[sc] && data.fin[sc][k]) || null }));
+      await bRef().set(fin, {merge: true});
+    } catch (e) { cloudErr(e) }
+  }
+  S.counts = data.counts || {}; S.free = data.free || {}; S.fin = data.fin || {c: {}, r: {}};
+  await sset('pCount', P.count); save(); rebuild(); renderAll();
+  toast(label + ' is open again');
+}
+$('#rDayNote').addEventListener('click', e => { if (e.target.closest('#rReopen')) reopenDay() });
 
 async function start() {
   const [st, pc, pa] = await Promise.all([sget('state'), sget('pCount'), sget('pAll')]);

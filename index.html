@@ -814,6 +814,7 @@ const PERMS = [
   ['cc.scan',      'Scan page', 'Count and recount products with the scanner'],
   ['cc.report',    'Report page', 'See the count report and export it to Excel'],
   ['cc.setup',     'Setup page', 'Upload product files, choose branch and date, start a new count'],
+  ['cc.reopen',    'Reopen a saved count', 'Open a count saved earlier today again to keep counting it. Only on the same day'],
 ];
 const RR_PAGES = ['rr.dash','rr.ng','rr.sup','rr.good'];
 const DEFAULT_ROLES = [
@@ -2609,6 +2610,7 @@ const PGROUPS = [
   ['Returns: good stock', 't-good', ['good.receive','good.send']],
   ['Returns: corrections and data', 't-bl', ['ng.delete','undo','export','backup']],
   ['Cycle Count: menus', 't-cn', ['cc.scan','cc.report','cc.setup']],
+  ['Cycle Count: saved counts', 't-cn', ['cc.reopen']],
   ['Settings', 't-disp', SET_KEYS],
   ['Administration', 't-ink', [...ADM_KEYS, 'pin.self']],
 ];
