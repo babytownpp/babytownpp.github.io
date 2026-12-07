@@ -830,22 +830,64 @@ header.top{display:none}
 .rday.open .rd-btn .car{transform:rotate(180deg)}
 .rd-live{display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 8px;border-radius:999px;background:#ecfdf3;color:#067647;font-size:11.5px;font-weight:600;flex:none}
 .rd-live i{width:6px;height:6px;border-radius:50%;background:#17b26a;box-shadow:0 0 0 3px rgba(23,178,106,.18)}
-.rd-pop{position:absolute;top:calc(100% + 8px);left:0;width:420px;max-height:min(500px,70vh);overflow-y:auto;overscroll-behavior:contain;background:#fff;border:1px solid var(--r1);border-radius:14px;box-shadow:0 18px 40px -10px rgba(16,24,40,.24),0 4px 8px -4px rgba(16,24,40,.06);padding:6px;z-index:40}
-.rd-g{position:sticky;top:-6px;z-index:1;margin:6px -6px 0;padding:10px 18px 6px;background:#fff;border-top:1px solid var(--line2);font-size:12.5px;font-weight:600;color:var(--ink2)}
-.rd-o{position:relative;display:block;width:100%;padding:9px 40px 9px 12px;border:0;border-radius:9px;background:transparent;font:inherit;text-align:left;color:var(--ink);cursor:pointer}
-.rd-o+.rd-o{margin-top:2px}
+.rd-pop{position:absolute;top:calc(100% + 8px);left:0;width:680px;max-width:calc(100vw - 48px);max-height:min(560px,calc(100vh - 140px));overflow-y:auto;overscroll-behavior:contain;background:#fff;border:1px solid var(--r1);border-radius:16px;box-shadow:0 24px 48px -12px rgba(16,24,40,.22),0 4px 8px -4px rgba(16,24,40,.06);z-index:40}
+.rd-hd{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px 8px 20px;border-bottom:1px solid var(--line)}
+.rd-hd>span{font-size:13px;font-weight:600;color:var(--ink2)}
+.rd-qb{display:inline-flex;align-items:center;gap:7px;height:34px;margin-left:auto;padding:0 12px;border:1px solid var(--r1);border-radius:9px;background:#fff;font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
+.rd-qb i{width:7px;height:7px;border-radius:50%;background:#17b26a}
+.rd-qb:hover{background:var(--hv)}
+.rd-cols{display:grid;grid-template-columns:312px minmax(0,1fr)}
+.rd-cal{padding:14px 16px 12px;border-right:1px solid var(--line)}
+.rd-mh{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.rd-mt{flex:1;text-align:center;line-height:1.25}
+.rd-mt b{display:block;font-size:15px;font-weight:600;color:var(--ink)}
+.rd-mt span{font-size:12px;color:var(--mut)}
+.rd-nav{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--r1);border-radius:9px;background:#fff;color:var(--ink2);cursor:pointer}
+.rd-nav .i{width:18px;height:18px;transform:rotate(90deg)}
+.rd-nav.nx .i{transform:rotate(-90deg)}
+.rd-nav:hover:not(:disabled){background:var(--hv)}
+.rd-nav:disabled{opacity:.35;cursor:default}
+.rd-wk,.rd-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.rd-wk span{padding:4px 0 6px;text-align:center;font-size:11.5px;font-weight:600;color:var(--i3)}
+.rd-grid>span{height:40px}
+.rd-c{position:relative;height:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;border:0;border-radius:9px;background:transparent;font:inherit;font-size:13.5px;font-variant-numeric:tabular-nums;color:#c0c6cf;cursor:default}
+.rd-c i{display:flex;gap:3px;height:5px}
+.rd-c i b{width:5px;height:5px;border-radius:50%;background:var(--brand)}
+.rd-c i b.lv{background:#17b26a}
+.rd-c.has{color:var(--ink);font-weight:600;cursor:pointer}
+.rd-c.has:hover{background:var(--hv)}
+.rd-c.td{box-shadow:inset 0 0 0 1.5px #c7d2e2}
+.rd-c.sel{background:var(--brand);color:#fff;box-shadow:none}
+.rd-c.sel:hover{background:#1d4fd7}
+.rd-c.sel i b,.rd-c.sel i b.lv{background:#fff}
+.rd-c:focus-visible{outline:2px solid #7fa4ee;outline-offset:1px}
+.rd-cf{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line2)}
+.rd-lg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}
+.rd-lg b{width:6px;height:6px;border-radius:50%;background:var(--brand)}
+.rd-lg b.lv{margin-left:8px;background:#17b26a}
+.rd-tdb{margin-left:auto;height:30px;padding:0 12px;border:1px solid var(--r1);border-radius:8px;background:#fff;font:inherit;font-size:12.5px;font-weight:600;color:var(--brand);cursor:pointer}
+.rd-tdb:hover{background:var(--brand2)}
+.rd-list{padding:10px 8px 10px;min-width:0}
+.rd-lh{display:flex;align-items:baseline;gap:8px;padding:6px 12px 10px}
+.rd-lh b{font-size:15px;font-weight:600;color:var(--ink)}
+.rd-lh span{font-size:12.5px;color:var(--mut)}
+.rd-none{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:100%;min-height:220px;padding:20px;text-align:center}
+.rd-none .i{width:26px;height:26px;color:#c0c6cf;margin-bottom:4px}
+.rd-none b{font-size:14px;font-weight:600;color:var(--ink2)}
+.rd-none span{font-size:12.5px;color:var(--mut);max-width:240px}
+.rd-o{position:relative;display:block;width:100%;padding:11px 42px 11px 14px;border:1px solid transparent;border-radius:10px;background:transparent;font:inherit;text-align:left;color:var(--ink);cursor:pointer}
+.rd-o+.rd-o{margin-top:4px}
 .rd-o:hover{background:var(--hv)}
-.rd-o:focus-visible{outline:none;background:var(--hv);box-shadow:inset 0 0 0 2px #7fa4ee}
-.rd-o.on{background:var(--brand2)}
+.rd-o:focus-visible{outline:none;background:var(--hv);border-color:#7fa4ee}
+.rd-o.on{background:var(--brand2);border-color:#d6e2fd}
 .rd-o1{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.3}
 .rd-o1 b{font-weight:600}
 .rd-t{margin-left:auto;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
-.rd-o2{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:3px;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.rd-o2{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:4px;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
 .rd-o2 .rd-sh{color:#b42318;font-weight:600}
 .rd-o2 .rd-ov{color:var(--wn);font-weight:600}
-.rd-ck{position:absolute;right:12px;top:50%;width:18px;height:18px;margin-top:-9px;color:var(--brand);display:none}
+.rd-ck{position:absolute;right:14px;top:50%;width:18px;height:18px;margin-top:-9px;color:var(--brand);display:none}
 .rd-o.on .rd-ck{display:block}
-.rd-empty{margin:6px -6px 0;padding:12px 18px 8px;border-top:1px solid var(--line2);font-size:13px;color:var(--mut)}
 .rd-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;min-width:0;flex:1}
 .rd-tag{display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 10px;border-radius:999px;background:var(--wn2);border:1px solid var(--wn3);color:var(--wn);font-size:12.5px;font-weight:600;white-space:nowrap}
 .rd-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:#f79009}
@@ -859,7 +901,13 @@ header.top{display:none}
   .rd-pick{flex:1 1 100%}
   .rd-btn{width:100%;min-width:0;height:48px}
   .rd-tx small .km{display:none}
-  .rd-pop{width:auto;right:0;max-height:60vh}
+  .rd-pop{width:auto;max-width:none;right:0;max-height:75vh}
+  .rd-hd{padding-left:14px}
+  .rd-cols{grid-template-columns:1fr}
+  .rd-cal{border-right:0;border-bottom:1px solid var(--line);padding:12px}
+  .rd-c,.rd-grid>span{height:38px}
+  .rd-cf{margin-top:6px;padding-top:8px}
+  .rd-none{min-height:120px}
   .rd-meta{flex:1 1 100%}
   .rd-m{font-size:12px}
   .rd-act{flex:1 1 100%;margin:0}
@@ -2591,27 +2639,68 @@ function renderDaySel() {
   }
   if (!$('#rDayPop').hidden) dayPop();
 }
+/* the picker is a month calendar: days with counts carry dots, the chosen day lists its counts beside it */
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+let calM = '', calD = '';
+const pad2 = n => String(n).padStart(2, '0');
+function dayMap() {
+  const live = liveId(), liveDate = live ? live.slice(0, 10) : '', by = {};
+  dayIds.forEach(id => { const d = DAYS[id].date; (by[d] = by[d] || []).push(id) });
+  if (liveDate) (by[liveDate] = by[liveDate] || []).unshift('');
+  return {by, live, liveDate};
+}
+function calStart() {
+  const {by} = dayMap(), dates = Object.keys(by).sort();
+  calD = DAY ? DAY.data.date : by[today()] ? today() : dates.length ? dates[dates.length - 1] : today();
+  calM = calD.slice(0, 7);
+}
 function dayPop() {
-  const cur = DAY ? DAY.id : '', live = liveId(), ck = '<svg class="i rd-ck"><use href="#i-ok"/></svg>';
+  const cur = DAY ? DAY.id : '', {by, live} = dayMap(), dates = Object.keys(by).sort(), ck = '<svg class="i rd-ck"><use href="#i-ok"/></svg>';
   const opt = (id, on, l1, l2) => '<button type="button" role="option" class="rd-o' + (on ? ' on' : '') + '" data-day="' + esc(id) + '" aria-selected="' + on + '"><span class="rd-o1">' + l1 + '</span><span class="rd-o2">' + l2 + '</span>' + ck + '</button>';
-  let h = opt('', !cur, '<b>Current count</b><span class="rd-live"><i></i>Live</span>', live ? dayStats(liveSum()) : '<span>Updates as you count</span>');
-  let last = '';
-  dayIds.forEach(id => {
-    const x = DAYS[id];
-    if (x.date !== last) { last = x.date; h += '<div class="rd-g">' + esc(fmtDay(x.date)) + '</div>' }
-    const t0 = ymd(x.started) === x.date ? hm(x.started) : dmy(ymd(x.started)).slice(0, 5) + ' ' + hm(x.started);
-    h += opt(id, cur === id, '<b>Count ' + dayNum[id] + '</b><span class="rd-t">' + esc(t0) + ' – ' + esc(hm(x.act)) + '</span>', dayStats(x));
-  });
-  if (!dayIds.length) h += '<div class="rd-empty">No saved counts yet. Each count is saved here automatically, by day.</div>';
-  $('#rDayPop').innerHTML = h;
+  const [y, m] = calM.split('-').map(Number), lead = (new Date(y, m - 1, 1).getDay() + 6) % 7, nd = new Date(y, m, 0).getDate(), td = today();
+  let cells = '', inMonth = 0;
+  for (let i = 0; i < lead; i++) cells += '<span></span>';
+  for (let d = 1; d <= nd; d++) {
+    const ds = calM + '-' + pad2(d), list = by[ds] || [], n = list.length; inMonth += n;
+    const dots = list.slice(0, 3).map(id => '<b class="' + (id ? '' : 'lv') + '"></b>').join('');
+    cells += '<button type="button" class="rd-c' + (n ? ' has' : '') + (ds === td ? ' td' : '') + (ds === calD ? ' sel' : '') + '" data-cal="' + ds + '"' + (n ? '' : ' disabled') + ' aria-label="' + esc(fmtDay(ds)) + (n ? ', ' + n + (n > 1 ? ' counts' : ' count') : ', no count') + '">' + d + '<i>' + dots + '</i></button>';
+  }
+  const first = dates.length ? dates[0].slice(0, 7) : calM;
+  let h = '<div class="rd-hd"><span>Pick a day, then a count</span>' + (DAY ? '<button type="button" class="rd-qb" data-day=""><i></i>Current count</button>' : '') + '</div>';
+  h += '<div class="rd-cols"><div class="rd-cal"><div class="rd-mh"><button type="button" class="rd-nav" data-mon="-1" aria-label="Previous month"' + (calM <= first ? ' disabled' : '') + '><svg class="i"><use href="#i-car"/></svg></button><div class="rd-mt"><b>' + MONTHS[m - 1] + ' ' + y + '</b><span>' + (inMonth ? inMonth + (inMonth > 1 ? ' counts' : ' count') : 'No counts') + '</span></div><button type="button" class="rd-nav nx" data-mon="1" aria-label="Next month"' + (calM >= td.slice(0, 7) ? ' disabled' : '') + '><svg class="i"><use href="#i-car"/></svg></button></div>';
+  h += '<div class="rd-wk"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div><div class="rd-grid">' + cells + '</div>';
+  h += '<div class="rd-cf"><span class="rd-lg"><b></b>Saved count<b class="lv"></b>Live</span>' + (calD !== td && by[td] ? '<button type="button" class="rd-tdb" data-cal="' + td + '">Today</button>' : '') + '</div></div>';
+  const list = calD && calD.slice(0, 7) === calM ? by[calD] || [] : [];
+  h += '<div class="rd-list">';
+  if (list.length) {
+    h += '<div class="rd-lh"><b>' + esc(fmtDay(calD)) + '</b><span>' + list.length + (list.length > 1 ? ' counts' : ' count') + '</span></div>';
+    h += list.map(id => {
+      if (!id) { const n = live && DAYS[live] ? dayNum[live] : 0; return opt('', !cur, '<b>' + (n ? 'Count ' + n : 'Current count') + '</b><span class="rd-live"><i></i>Live</span><span class="rd-t">now</span>', dayStats(liveSum())) }
+      const x = DAYS[id], t = x.started > x.act ? 'until ' + hm(x.act) : (ymd(x.started) === x.date ? hm(x.started) : dmy(ymd(x.started)).slice(0, 5) + ' ' + hm(x.started)) + ' – ' + hm(x.act);
+      return opt(id, cur === id, '<b>Count ' + dayNum[id] + '</b><span class="rd-t">' + esc(t) + '</span>', dayStats(x));
+    }).join('');
+  } else h += '<div class="rd-none"><svg class="i"><use href="#i-cal"/></svg><b>' + (inMonth ? 'Pick a day with dots' : 'No counts in ' + MONTHS[m - 1]) + '</b><span>' + (inMonth ? 'Days with a count are marked on the calendar.' : 'Use the arrows to go to another month.') + '</span></div>';
+  $('#rDayPop').innerHTML = h + '</div></div>';
 }
 function dayPopShow(open) {
   const pop = $('#rDayPop'), btn = $('#rDayBtn');
   if (open === undefined) open = pop.hidden;
   if (open) {
-    dayPop(); pop.hidden = false; btn.setAttribute('aria-expanded', 'true'); $('#rDay').classList.add('open');
-    const on = pop.querySelector('.rd-o.on') || pop.querySelector('.rd-o'); if (on) { on.focus({preventScroll: true}); on.scrollIntoView({block: 'nearest'}) }
+    calStart(); dayPop(); pop.hidden = false; btn.setAttribute('aria-expanded', 'true'); $('#rDay').classList.add('open');
+    const f = pop.querySelector('.rd-o.on') || pop.querySelector('.rd-c.sel') || pop.querySelector('.rd-o'); if (f) f.focus({preventScroll: true});
   } else { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); $('#rDay').classList.remove('open') }
+}
+function calGo(ds, focusSel) {
+  calD = ds; calM = ds.slice(0, 7); dayPop();
+  const f = focusSel ? $('#rDayPop .rd-c.sel') : $('#rDayPop .rd-list .rd-o'); if (f) f.focus({preventScroll: true});
+  const pop = $('#rDayPop'), l = pop.querySelector('.rd-list'); if (l && pop.scrollHeight > pop.clientHeight && l.getBoundingClientRect().bottom > pop.getBoundingClientRect().bottom) pop.scrollTo({top: l.offsetTop - 8, behavior: 'smooth'});
+}
+function calMonth(step) {
+  const [y, m] = calM.split('-').map(Number), d = new Date(y, m - 1 + step, 1);
+  calM = d.getFullYear() + '-' + pad2(d.getMonth() + 1);
+  const {by} = dayMap(), ds = Object.keys(by).filter(x => x.slice(0, 7) === calM).sort();
+  calD = ds.length ? ds[ds.length - 1] : ''; dayPop();
+  const f = $('#rDayPop .rd-nav[data-mon="' + step + '"]:not(:disabled)') || $('#rDayPop .rd-nav:not(:disabled)'); if (f) f.focus({preventScroll: true});
 }
 async function pickDay(id) {
   if (!id) { if (DAY) { DAY = null; renderReport() } return }
@@ -2623,13 +2712,26 @@ async function pickDay(id) {
 $('#rDayBtn').addEventListener('click', () => dayPopShow());
 $('#rDayBtn').addEventListener('keydown', e => { if (e.key === 'ArrowDown' && $('#rDayPop').hidden) { e.preventDefault(); dayPopShow(true) } });
 document.addEventListener('mousedown', e => { if (!$('#rDayPop').hidden && !e.target.closest('.rd-pick')) dayPopShow(false) });
-$('#rDayPop').addEventListener('click', e => { const o = e.target.closest('[data-day]'); if (o) { dayPopShow(false); $('#rDayBtn').focus({preventScroll: true}); pickDay(o.dataset.day) } });
+$('#rDayPop').addEventListener('click', e => {
+  const o = e.target.closest('[data-day]'), c = e.target.closest('[data-cal]'), mo = e.target.closest('[data-mon]');
+  if (o) { dayPopShow(false); $('#rDayBtn').focus({preventScroll: true}); pickDay(o.dataset.day) }
+  else if (c) calGo(c.dataset.cal, c.classList.contains('rd-c'));
+  else if (mo) calMonth(+mo.dataset.mon);
+});
 $('#rDayPop').addEventListener('keydown', e => {
-  const os = [...$('#rDayPop').querySelectorAll('.rd-o')], i = os.indexOf(document.activeElement);
-  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); e.stopPropagation(); const n = os[Math.max(0, Math.min(os.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))]; if (n) n.focus() }
-  else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); (e.key === 'Home' ? os[0] : os[os.length - 1]).focus() }
-  else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); dayPopShow(false); $('#rDayBtn').focus() }
-  else if (e.key === 'Tab') dayPopShow(false);
+  const a = document.activeElement;
+  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); dayPopShow(false); $('#rDayBtn').focus(); return }
+  if (a && a.classList.contains('rd-c') && /^Arrow/.test(e.key)) {
+    e.preventDefault(); e.stopPropagation();
+    const cs = [...$('#rDayPop').querySelectorAll('.rd-c')], i = cs.indexOf(a), st = {ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7}[e.key];
+    for (let j = i + st; j >= 0 && j < cs.length; j += st) if (!cs[j].disabled) { cs[j].focus(); return }
+    return;
+  }
+  if (a && a.classList.contains('rd-o') && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+    e.preventDefault(); e.stopPropagation();
+    const os = [...$('#rDayPop').querySelectorAll('.rd-list .rd-o')], i = os.indexOf(a), n = os[i + (e.key === 'ArrowDown' ? 1 : -1)];
+    if (n) n.focus(); else if (e.key === 'ArrowUp') { const s = $('#rDayPop .rd-c.sel'); if (s) s.focus() }
+  }
 });
 $('#rDayAct').addEventListener('click', e => { if (e.target.closest('#rDayLive')) pickDay(''); else if (e.target.closest('#rReopen')) reopenDay() });
 
