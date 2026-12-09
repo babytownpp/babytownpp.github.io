@@ -1428,6 +1428,19 @@ header.top{display:none}
 .rd-s2.lv i{width:6px;height:6px;border-radius:50%;background:#17b26a}
 .wr-head .wr-dh>*{flex:none}
 .wr-st i{flex:none}
+/* tap-to-zoom for every product picture */
+.pic.zp{cursor:zoom-in;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.pic.zp:active{transform:scale(.95)}
+.pic.np{background:#f4f6f9;border-color:#e4e7ec;color:#98a2b3}
+.pic.np>.i{width:44%;height:44%;stroke-width:1.5}
+.zbox .znop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:min(30vh,200px);border-radius:12px;background:#f4f6f9;color:#98a2b3}
+.zbox .znop .i{width:56px;height:56px;stroke-width:1.4}
+.zbox .znop b{font-size:13px;font-weight:600;color:#667085}
+.zbox .znop b .km{display:inline;font-size:inherit;color:inherit;margin:0}
+.zbox p#zCap{font-size:18px;font-weight:700;line-height:1.4;margin:12px 6px 0;color:var(--ink,#101828);overflow-wrap:anywhere}
+.zoom.np .zbox p#zCap{font-size:21px;margin-top:14px}
+.zbox .zmeta{margin:6px 6px 4px;font-size:16px;font-weight:600;color:#344054;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+@media (max-width:600px){.zbox p#zCap{font-size:17px}.zoom.np .zbox p#zCap{font-size:19px}.zbox .zmeta{font-size:15px}}
 </style>
 </head>
 <body class="loc-D">
@@ -1687,7 +1700,7 @@ header.top{display:none}
     <p class="lerr" id="lgErr"></p>
   </div>
 </div>
-<div class="ov zoom" id="zoom" hidden><div class="zbox"><img id="zImg" alt=""><p id="zCap"></p><span>Tap anywhere to close · <span class="km" style="display:inline">ចុចដើម្បីបិទ</span></span></div></div>
+<div class="ov zoom" id="zoom" hidden><div class="zbox"><img id="zImg" alt=""><div class="znop" id="zNo" hidden><svg class="i"><use href="#i-cube"/></svg><b>No picture · <span class="km">គ្មានរូបភាព</span></b></div><p id="zCap"></p><div class="zmeta" id="zMeta" hidden></div><span>Tap anywhere to close · <span class="km" style="display:inline">ចុចដើម្បីបិទ</span></span></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- libraries: the copies in lib/ first, the internet only if they are missing -->
@@ -2147,7 +2160,7 @@ function renderFree(k) {
   lg.innerHTML = chip('fh', 'l-free', 'Here', here.length) + (away.length || F === 'fn' ? chip('fn', 'l-todo', 'Not here', away.length) : '') + (unk.length || F === 'fu' ? chip('fu', 'l-short', 'Not in files', unk.length) : '');
   const list = F === 'fh' ? here : F === 'fn' ? away : F === 'fu' ? unk : all;
   const FE = {fh: 'Nothing counted at ' + PL_.en + ' yet.', fn: 'Every product is counted here too.', fu: 'Every product is in your files.'};
-  const pic = it => '<div class="pic">' + (imgOf(it) ? '<img alt="' + esc(nm(it)) + '" loading="lazy" src="' + esc(imgOf(it)) + '">' : '') + '</div>';
+  const pic = it => zpic(it);
   $('#pl').innerHTML = list.length ? list.slice(0, PV.n).map(f => {
     const it = fItem(f.fbc), p = ppcOf(it), h = own(f.loc[k]), tot = LK.reduce((s, x) => s + sumL(f.loc[x], p), 0);
     const oth = LK.some(x => x !== k && own(f.loc[x]));
@@ -2321,10 +2334,21 @@ document.addEventListener('keydown', e => {
   }
 });
 let zBack = null, lastQty = null;
+function zpic(it, cls) {
+  const p = ppcOf(it), im = imgOf(it);
+  return '<div class="pic zp' + (im ? '' : ' np') + (cls ? ' ' + cls : '') + '" data-n="' + esc(nm(it)) + '" data-b="' + esc(it.bc) + '" data-p="' + (p > 1 ? p : '') + '" title="Tap to see big">' + (im ? '<img alt="' + esc(nm(it)) + '" loading="lazy" src="' + esc(im) + '">' : '<svg class="i"><use href="#i-cube"/></svg>') + '</div>';
+}
 document.addEventListener('focusin', e => { if (e.target && /^[cp][12]$/.test(e.target.id)) lastQty = e.target });
-function openZoom(img) {
+function openZoom(el) {
   zBack = document.activeElement;
-  $('#zImg').src = img.src; $('#zCap').textContent = img.alt || '';
+  const box = el.closest('.pic') || el, im = box.querySelector('img'), d = box.dataset || {};
+  const zi = $('#zImg');
+  if (im) zi.src = im.src; else zi.removeAttribute('src');
+  zi.hidden = !im; $('#zNo').hidden = !!im;
+  $('#zCap').textContent = d.n || (im && im.alt) || '';
+  const meta = [d.b || '', +d.p > 1 ? '1 ctn = ' + d.p + ' pcs' : ''].filter(Boolean);
+  $('#zMeta').textContent = meta.join('  ·  '); $('#zMeta').hidden = !meta.length;
+  $('#zoom').classList.toggle('np', !im);
   $('#zoom').hidden = false;
 }
 function closeZoom() {
@@ -2336,8 +2360,8 @@ function closeZoom() {
 }
 document.addEventListener('click', e => {
   if (!$('#zoom').hidden) { closeZoom(); e.stopPropagation(); return }
-  const im = e.target.closest('.pic img');
-  if (im) { e.stopPropagation(); openZoom(im) }
+  const im = e.target.closest('.pic img, .pic.zp');
+  if (im) { e.preventDefault(); e.stopPropagation(); openZoom(im) }
 }, true);
 function focusScan() {
   if (!$('#zoom').hidden) return;
@@ -2615,7 +2639,7 @@ function renderScan() {
   const list = !F ? rest.concat(doneL) : F === 'todo' ? rest.filter(it => !skipped(it)) : F === 'skip' ? rest.filter(skipped) : F === 'nf' ? nfL : doneL.filter(it => F === 'done' ? inf(it).fn : inf(it).k === F);
   const FE = {todo: 'Nothing left to scan here.', skip: 'No skipped products.', wait: 'Nothing is waiting for other places.', short: 'No short products here.', over: 'No over products here.', match: 'No equal products here.', done: 'Nothing counted here yet.', nf: 'Every product was found here.'};
   const emptyTxt = F ? FE[F] + ' Tap the chip again to see all.' : R_ && !tot ? (hasSys() ? 'No differences yet. Products whose total is different from system stock appear here when all 3 places are counted.' : 'Recount needs system stock. Add a Stock Qty. Pcs column to the count list.') : V.fin ? 'Nothing was counted at ' + PL_.en + '.' : 'No products on the count list.';
-  const pic = it => '<div class="pic">' + (imgOf(it) ? '<img alt="' + esc(nm(it)) + '" loading="lazy" src="' + esc(imgOf(it)) + '">' : '') + '</div>';
+  const pic = it => zpic(it);
   $('#pl').innerHTML = list.length ? list.slice(0, PV.n).map(it => {
     const isTodo = tset.has(it), isNf = nfset.has(it), x = inf(it);
     if (it === nx) return '<li class="pi nxt ' + (skipped(it) ? 'st-skip' : 'st-todo') + '">' + pic(it) + '<div class="nb"><div class="nh"><span class="nx">NEXT</span><span class="nht">Next to scan · <span class="km">ផលិតផលបន្ទាប់</span></span></div><div class="nm">' + esc(nm(it)) + '</div><div class="nbc">' + esc(it.bc) + '</div><div class="sub">' + (x.p > 1 ? '1 ctn = ' + x.p + ' pcs' : 'Counted by piece') + (skipped(it) ? '<span class="rtag sk">Skipped</span>' : '') + (!R_ && pendRec(it) ? '<span class="rtag">Recount</span>' : '') + '</div></div><div class="pr">' + (todo.length > 1 ? '<button type="button" tabindex="-1" class="btn skp" data-skip>Skip<span class="sep"> · </span><span class="km">រំលង</span></button>' : '') + '</div></li>';
@@ -3393,7 +3417,7 @@ const wrPill = l => { const p = PI[l] || ['', 'idle']; return '<span class="wr-p
 const qHit = it => !RQ || (nm(it) + ' ' + it.bc + ' ' + (it.bc2 || '')).toLowerCase().includes(RQ);
 const wrLastT = ls => { let t = 0; ls.forEach(l => { if (own(l)) l.e.forEach(e => { if (e.t > t) t = e.t }) }); return t };
 function picTd(it, p, t, who) {
-  return '<td class="pn" data-l="Product"><div class="wr-pc"><div class="pic wr-pic">' + (imgOf(it) ? '<img alt="' + esc(nm(it)) + '" loading="lazy" src="' + esc(imgOf(it)) + '">' : '<svg class="i"><use href="#i-cube"/></svg>') + '</div><div class="wr-pn"><b title="' + esc(nm(it)) + '">' + esc(nm(it)) + '</b><span class="wr-bc">' + esc(it.bc) + (p > 1 ? '<i>1 ctn = ' + p + ' pcs</i>' : '') + '</span>' + (t ? '<span class="wr-ls">Last scan ' + esc((ymd(t) === today() ? '' : dmy(ymd(t)).slice(0, 5) + ' ') + hm(t)) + (who ? ' · ' + esc(who) : '') + '</span>' : '') + '</div></div></td>';
+  return '<td class="pn" data-l="Product"><div class="wr-pc">' + zpic(it, 'wr-pic') + '<div class="wr-pn"><b title="' + esc(nm(it)) + '">' + esc(nm(it)) + '</b><span class="wr-bc">' + esc(it.bc) + (p > 1 ? '<i>1 ctn = ' + p + ' pcs</i>' : '') + '</span>' + (t ? '<span class="wr-ls">Last scan ' + esc((ymd(t) === today() ? '' : dmy(ymd(t)).slice(0, 5) + ' ') + hm(t)) + (who ? ' · ' + esc(who) : '') + '</span>' : '') + '</div></div></td>';
 }
 function zoneTd(l1, lr, p, fin1, finr, z, showRec) {
   const one = (l, fin) => own(l) ? '<b>' + nf0(sumL(l, p)) + '</b><small>' + esc(p > 1 && sumC(l) ? entryTxt(sumC(l), sumP(l), p) + ' · ' : '') + hm(Math.max(...l.e.map(e => e.t))) + '</small>' : fin ? '<b class="wr-z0">0</b>' : dash;
