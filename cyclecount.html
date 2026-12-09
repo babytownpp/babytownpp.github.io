@@ -1441,6 +1441,13 @@ header.top{display:none}
 .zoom.np .zbox p#zCap{font-size:21px;margin-top:14px}
 .zbox .zmeta{margin:6px 6px 4px;font-size:16px;font-weight:600;color:#344054;font-variant-numeric:tabular-nums;letter-spacing:.02em}
 @media (max-width:600px){.zbox p#zCap{font-size:17px}.zoom.np .zbox p#zCap{font-size:19px}.zbox .zmeta{font-size:15px}}
+/* the pop-up always fits the screen: the picture shrinks, the name, barcode and pack size stay visible */
+.zoom{padding:10px}
+.zbox{display:flex;flex-direction:column;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);overflow-y:auto;padding:12px}
+.zbox>*{flex:none}
+.zbox img{flex:1 1 auto;min-height:96px;height:auto;max-height:68vh}
+.zbox .znop{flex:1 1 auto;min-height:96px}
+@media (max-width:600px){.zbox p#zCap{font-size:16px;margin-top:10px}.zoom.np .zbox p#zCap{font-size:18px}.zbox .zmeta{margin-top:4px}}
 </style>
 </head>
 <body class="loc-D">
