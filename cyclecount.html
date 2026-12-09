@@ -2501,8 +2501,10 @@ $('#outBtn').addEventListener('click', () => {
   $('#outW').classList.add('open');
   const d = document.createElement('div'); d.className = 'dd out-dd'; d.id = 'outDd'; d.setAttribute('role', 'listbox');
   d.innerHTML = BRS.map(o => '<button type="button" class="dd-i out-o' + (o === S.settings.branch ? ' on' : '') + '" role="option" data-out="' + esc(o) + '"><span class="out-av">' + esc(outCode(o)) + '</span><span class="out-t"><b>' + esc(o) + '</b><small>' + (o === 'Warehouse' ? 'Main warehouse' : 'Branch') + '</small></span>' + (o === S.settings.branch ? '<span class="ok"><svg class="i"><use href="#i-ok"/></svg></span>' : '') + '</button>').join('');
-  $('#outW').appendChild(d);
+  $('#outW').appendChild(d); fitDd(d);
 });
+function fitDd(d) { const vw = document.documentElement.clientWidth; d.style.minWidth = Math.min(300, vw - 16) + 'px'; d.style.maxWidth = (vw - 16) + 'px'; const r = d.getBoundingClientRect(); const cur = parseFloat(getComputedStyle(d).right) || 0; if (r.left < 8) d.style.right = (cur - (8 - r.left)) + 'px'; else if (r.right > vw - 8) d.style.right = (cur + (r.right - (vw - 8))) + 'px' }
+
 $('#setBranch').addEventListener('change', e => { lsS('bt_outlet', e.target.value); renderOut() });
 $('#xLive').addEventListener('click', () => toast(CLOUD ? (navigator.onLine ? 'Counts are shared live with every PDA and computer.' : 'No internet. Counts are kept here and sync when the internet is back.') : 'Counts are kept on this device only.'));
 $('#hamBtn').addEventListener('click', () => {

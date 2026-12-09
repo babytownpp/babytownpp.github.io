@@ -2727,8 +2727,9 @@ $('#outBtn').onclick = () => {
   dd.className = 'dd out-dd'; dd.id = 'outDd'; dd.setAttribute('role', 'listbox');
   dd.innerHTML = L.map(o => `<button type="button" class="dd-i out-o ${o === cur ? 'on' : ''}" role="option" aria-selected="${o === cur}" data-out="${esc(o)}">${outAv(o)}
     <span class="out-t"><b>${o === 'ALL' ? 'All outlets' : esc(o)}</b><small>${outSub(o)}</small></span>${o === cur ? `<span class="ok">${ic('check', 18)}</span>` : ''}</button>`).join('');
-  $('#outW').appendChild(dd); dd.querySelector('.on')?.focus();
+  $('#outW').appendChild(dd); fitDd(dd); dd.querySelector('.on')?.focus();
 };
+function fitDd(d) { const vw = document.documentElement.clientWidth; d.style.minWidth = Math.min(300, vw - 16) + 'px'; d.style.maxWidth = (vw - 16) + 'px'; const r = d.getBoundingClientRect(); const cur = parseFloat(getComputedStyle(d).right) || 0; if (r.left < 8) d.style.right = (cur - (8 - r.left)) + 'px'; else if (r.right > vw - 8) d.style.right = (cur + (r.right - (vw - 8))) + 'px' }
 document.addEventListener('click', e => { const b = e.target.closest('[data-out]'); if (!b) return;
   const o = b.dataset.out; closeOut(); if (o === curOut()) return;
   OUT = o; lsSet('bt_outlet', o); go(tab); toast(o === 'ALL' ? 'Showing all outlets' : `Showing ${esc(o)} only`); });
