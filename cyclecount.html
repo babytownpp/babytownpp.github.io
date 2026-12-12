@@ -407,6 +407,23 @@ details.demo .chips{margin-top:10px}
 .tg:checked::after{left:21px}
 .danger .card-b{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .danger p{margin:2px 0 0;font-size:13px;color:var(--mut)}
+/* storage used (General Manager only) */
+.sto-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sto-h b{font-size:24px;line-height:1.2;letter-spacing:-.01em}
+.sto-h span{font-size:15px;font-weight:600;color:var(--mut)}
+.track.sto{height:10px;margin-top:10px}
+.track.sto div{background:var(--ok)}
+.track.sto.wn div{background:var(--wn)}
+.track.sto.bad div{background:var(--bad)}
+.sto-n{margin:8px 0 0;font-size:13px;color:var(--mut)}
+.sto-n.err{color:var(--bad);font-weight:600}
+.sto-l{margin-top:14px;border-top:1px solid var(--line)}
+.sto-l h3{margin:12px 0 2px;font-size:13px;color:var(--ink2)}
+.sto-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0;border-bottom:1px solid var(--line2);font-size:13px}
+.sto-r b{font-weight:600;color:var(--ink2);overflow-wrap:anywhere}
+.sto-r span{color:var(--mut);text-align:right;white-space:nowrap}
+.sto-r .track{grid-column:1/-1;height:4px;margin-top:4px}
+.sto-r .track div{background:var(--d)}
 /* overlays */
 .ov{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-start;justify-content:center;background:rgba(16,24,40,.5);overflow-y:auto}
 .sbox{background:#fff;width:100%;max-width:560px;min-height:100%;display:flex;flex-direction:column}
@@ -1657,6 +1674,15 @@ header.top{display:none}
           <div class="card span2" id="acctCard" hidden>
             <div class="card-b acct"><div><b>Signed in as <span id="acctId"></span></b><p>Counts are saved to the cloud and shared by every PDA and computer of this branch.</p></div><button class="btn dang" id="signOut2"><svg class="i"><use href="#i-out"/></svg>Log out</button></div>
           </div>
+          <div class="card span2" id="stoCard" hidden>
+            <div class="card-h"><h2>Storage used <span class="km mut">· ទំហំផ្ទុក</span></h2><button class="btn" id="stoCheck">Check now</button></div>
+            <div class="card-b">
+              <div class="sto-h"><b id="stoUsed">–</b><span id="stoPct"></span></div>
+              <div class="track sto" id="stoTrack"><div id="stoBar"></div></div>
+              <p class="sto-n" id="stoNote"></p>
+              <div class="sto-l" id="stoList" hidden></div>
+            </div>
+          </div>
           <div class="card span2 danger">
             <div class="card-b"><div><b>Start a new count</b><p>Clears all counts, recounts, free counts and wrong scans. Both files stay loaded. The report so far stays saved under its day in Report.</p></div><button class="btn dang" id="newCount">Start new count</button></div>
           </div>
@@ -2748,7 +2774,53 @@ function renderSetup() {
   if (!busy.all) $('#fsAll').textContent = fileTxt(P.all, 'all');
   $('#rmCount').hidden = !P.count; $('#rmAll').hidden = !P.all;
   $('#dropCount').classList.toggle('has', !!P.count); $('#dropAll').classList.toggle('has', !!P.all);
+  const gm = CLOUD && !!fdb && !!ME && ME.role === 'gm';
+  $('#stoCard').hidden = !gm;
+  if (gm) { stoWatch(); renderStorage() }
 }
+
+/* ---------- storage used: how much of the free 1 GB the whole Firebase project uses ----------
+   Measured by the POS sync script (every Sunday 2:00, or Check now) and saved in pos/storage. */
+let STO, stoUnsub = null, stoAsk = false;
+const fmtB = b => b >= 1073741824 ? (b / 1073741824).toFixed(2) + ' GB' : b >= 1048576 ? (b / 1048576).toFixed(b < 10485760 ? 1 : 0) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+const fmtAt = t => { const d = new Date(t), p = n => String(n).padStart(2, '0'); return WD[d.getDay()] + ' ' + p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear() + ', ' + p(d.getHours()) + ':' + p(d.getMinutes()) };
+function stoWatch() {
+  if (stoUnsub) return;
+  stoUnsub = fdb.collection('pos').doc('storage').onSnapshot(d => { STO = d.exists ? d.data() : null; renderStorage() },
+    e => { STO = {error: e && e.code === 'permission-denied' ? 'This user cannot read pos/storage. Add the Firestore rules for pos (POS sync setup, step 2).' : (e && e.message) || 'Could not load'}; renderStorage() });
+}
+function renderStorage() {
+  const s = STO, lim = (s && s.limit) || 1073741824, has = !!s && s.bytes != null, run = !!s && !!s.running;
+  const pct = has ? s.bytes / lim * 100 : 0;
+  $('#stoUsed').textContent = has ? fmtB(s.bytes) + ' of 1 GB' : STO === undefined ? 'Loading…' : 'Not checked yet';
+  $('#stoPct').textContent = has ? '(' + (pct > 0 && pct < 1 ? '<1' : Math.round(pct)) + '%)' : '';
+  $('#stoBar').style.width = Math.min(100, has ? Math.max(pct, .5) : 0) + '%';
+  $('#stoTrack').className = 'track sto' + (pct >= 90 ? ' bad' : pct >= 70 ? ' wn' : '');
+  const n = $('#stoNote');
+  n.className = 'sto-n' + (s && s.error && !run ? ' err' : '');
+  n.textContent = run ? 'Checking every collection… this takes 1–3 minutes. The numbers update by themselves.'
+    : s && s.error ? s.error
+    : has ? 'Checked ' + fmtAt(s.at) + ' · ' + (s.docs || 0).toLocaleString() + ' documents · all apps in this Firebase project, indexes included (about). Free plan limit: 1 GB.'
+    : STO === undefined ? '' : 'Press Check now to measure. It takes 1–3 minutes and also runs every Sunday at 2:00.';
+  const b = $('#stoCheck'); b.disabled = run || stoAsk; b.textContent = run || stoAsk ? 'Checking…' : 'Check now';
+  let g = [];
+  try { g = has && s.g ? JSON.parse(s.g) : [] } catch (e) {}
+  const top = g.slice(0, 8), rest = g.slice(8), tot = has ? s.bytes || 1 : 1;
+  if (rest.length) top.push({k: 'Other (' + rest.length + ' collections)', d: rest.reduce((a, x) => a + x.d, 0), b: rest.reduce((a, x) => a + x.b, 0)});
+  $('#stoList').hidden = !top.length;
+  $('#stoList').innerHTML = top.length ? '<h3>Biggest collections</h3>' + top.map(x => '<div class="sto-r"><b>' + esc(x.k.split('/').join(' › ')) + '</b><span>' + fmtB(x.b) + ' · ' + x.d.toLocaleString() + ' docs</span><div class="track"><div style="width:' + Math.max(1, x.b / tot * 100).toFixed(1) + '%"></div></div></div>').join('') : '';
+}
+$('#stoCheck').addEventListener('click', async () => {
+  if (!POS_SYNC_URL) { toast('Add the POS sync web-app URL (POS_SYNC_URL) to this app first', true); return }
+  stoAsk = true; renderStorage();
+  try {
+    const idToken = await firebase.auth().currentUser.getIdToken();
+    const r = await (await fetch(POS_SYNC_URL, {method: 'POST', body: JSON.stringify({idToken, what: 'storage'})})).json();
+    if (!r.ok) throw new Error(r.error || 'Could not start the check');
+    toast(r.started ? 'Checking storage · about 1–3 minutes' : r.note || 'A check is already running');
+  } catch (e) { toast(e.message || 'Could not reach the POS sync script', true) }
+  stoAsk = false; renderStorage();
+});
 function renderAll() { renderHead(); if (tab === 'scan') renderScan(); if (tab === 'report') renderReport(); if (tab === 'setup') renderSetup() }
 
 function fillBranches(list) {
@@ -2943,6 +3015,8 @@ const FB_CONFIG = {
   messagingSenderId: "773828999625",
   appId: "1:773828999625:web:19892ab63b8fb0b27d5018"
 };
+/* Google Apps Script web-app URL of the POS sync (Deploy → Manage deployments, ends with /exec) */
+const POS_SYNC_URL = 'https://script.google.com/macros/s/AKfycbywFutCnqh_qkxBTWiN1EoMiGBHLFKfFcygEEmwFcW3hbRkoUreNiHSwgC7g-gyIjla/exec';
 const CLOUD = !!window.firebase && !/claude/.test(location.hostname);
 let fdb = null, user = null, unsubs = [];
 function uid() { return ME ? ME.name : (S.settings.counter || '') }
