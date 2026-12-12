@@ -424,6 +424,43 @@ details.demo .chips{margin-top:10px}
 .sto-r span{color:var(--mut);text-align:right;white-space:nowrap}
 .sto-r .track{grid-column:1/-1;height:4px;margin-top:4px}
 .sto-r .track div{background:var(--d)}
+/* count list from the POS */
+.pos-st{margin:0;font-size:13px;color:var(--ink2)}
+.pos-st.err{color:var(--bad);font-weight:600}
+.pos-ls{margin:4px 0 0;font-size:13px;color:var(--mut)}
+.pos3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.ptile{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fcfcfd;display:flex;flex-direction:column;gap:8px;min-width:0}
+.ptile h3{margin:0;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ptile .pnum{font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.ptile .meta{margin:0;font-size:13px;color:var(--mut);line-height:1.5}
+.ptile .meta b{color:var(--ink2);font-weight:600}
+.ptile .grow{flex:1}
+.ptile .btn{align-self:flex-start}
+.ptile > .btn{margin-top:auto}
+.badge.rec{background:var(--brand2);color:var(--brand)}
+.pcfg{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--ink2);border-top:1px solid var(--line2);padding-top:10px}
+.pcfg select{height:34px;border:1px solid #d0d5dd;border-radius:8px;padding:0 8px;background:#fff;font-size:13px}
+.pcfg label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.pplans{display:flex;flex-direction:column;border-top:1px solid var(--line2)}
+.pplan{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line2)}
+.pplan b{font-size:14px;overflow-wrap:anywhere}
+.pplan small{grid-column:1;font-size:12px;color:var(--mut)}
+.pplan .pb{grid-row:1/3;grid-column:2;display:flex;gap:6px}
+.pplan .btn{min-height:34px;padding:0 12px}
+.pbox{max-width:560px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 32px)}
+.pbox h3{margin:0}
+.psrch{display:flex;gap:8px}
+.psrch input{flex:1;min-width:0;height:40px;border:1px solid #d0d5dd;border-radius:10px;padding:0 12px;font-size:15px}
+.plist{overflow-y:auto;border:1px solid var(--line);border-radius:10px;min-height:120px;max-height:46vh}
+.pg{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line2);cursor:pointer;font-size:14px}
+.pg:last-child{border-bottom:0}
+.pg input{width:18px;height:18px;flex:none}
+.pg span{flex:1;min-width:0;overflow-wrap:anywhere}
+.pg em{font-style:normal;font-size:12px;color:var(--mut)}
+.pcount{margin:0;font-size:13px;color:var(--ink2);font-weight:600}
+.pact{display:flex;gap:8px;align-items:center}
+.pact span{flex:1}
+@media(max-width:1100px){.pos3{grid-template-columns:minmax(0,1fr)}}
 /* overlays */
 .ov{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-start;justify-content:center;background:rgba(16,24,40,.5);overflow-y:auto}
 .sbox{background:#fff;width:100%;max-width:560px;min-height:100%;display:flex;flex-direction:column}
@@ -1654,6 +1691,38 @@ header.top{display:none}
                   </div>
                 </div>
               </div>
+              <p class="hint" id="posTip" hidden>With the POS connected, an Excel file with only a BARCODE column is enough: name, picture, pack size and system stock are filled in from the POS.</p>
+            </div>
+          </div>
+          <div class="card span2" id="posCard" hidden>
+            <div class="card-h"><h2>Count list from POS <span class="km mut">· បញ្ជីពី POS</span></h2><button class="btn" id="posRefresh">Refresh stock</button></div>
+            <div class="card-b">
+              <p class="pos-st" id="posStat"></p>
+              <p class="pos-ls" id="posList"></p>
+              <div class="pos3" id="posGrid" hidden>
+                <div class="ptile">
+                  <h3>Today's list <span class="badge rec">Recommended</span></h3>
+                  <div class="pnum" id="posTodayN">–</div>
+                  <p class="meta" id="posTodayM"></p>
+                  <button class="btn pri" data-pact="today">Load today's list</button>
+                  <div class="pcfg">
+                    <label>Whole outlet every <select id="posWeeks"><option value="1">1 week</option><option value="2">2 weeks</option><option value="4">4 weeks</option><option value="6">6 weeks</option><option value="8">8 weeks</option><option value="12">12 weeks</option></select></label>
+                    <label><input type="checkbox" id="posSun"> Count on Sundays</label>
+                  </div>
+                </div>
+                <div class="ptile">
+                  <h3>Saved plans</h3>
+                  <p class="meta">For special counts you repeat, e.g. "Milk &amp; Formula". Load one with one tap.</p>
+                  <div class="pplans grow" id="posPlans"></div>
+                  <button class="btn" data-pact="new">+ New plan</button>
+                </div>
+                <div class="ptile">
+                  <h3>Whole outlet</h3>
+                  <div class="pnum" id="posAllN">–</div>
+                  <p class="meta" id="posAllM"></p>
+                  <button class="btn" data-pact="all">Load whole outlet</button>
+                </div>
+              </div>
             </div>
           </div>
           <div class="card">
@@ -1722,6 +1791,14 @@ header.top{display:none}
   </div>
 </div>
 
+<div class="ov dlg" id="planDlg" role="dialog" aria-modal="true" aria-labelledby="plT" hidden><div class="dbox pbox">
+  <h3 id="plT">New plan</h3>
+  <label class="fld">Plan name<input id="plName" maxlength="40" placeholder="e.g. Monday · Milk &amp; Formula"></label>
+  <div class="psrch"><input id="plQ" type="search" placeholder="Search groups" autocomplete="off"><button class="btn" id="plAll">Tick shown</button><button class="btn" id="plNone">Clear</button></div>
+  <div class="plist" id="plList"></div>
+  <p class="pcount" id="plCnt"></p>
+  <div class="pact"><button class="btn" id="plDel" hidden>Delete</button><span></span><button class="btn" id="plCancel">Cancel</button><button class="btn pri" id="plSave">Save plan</button></div>
+</div></div>
 <div class="ov dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dT" hidden><div class="dbox"><h3 id="dT"></h3><p id="dP"></p><div class="dbtn" id="dB"></div></div></div>
 <div class="login" id="login" hidden>
   <div class="lbox" id="lgBox">
@@ -1812,7 +1889,7 @@ function rebuild() {
   idxA = buildIndex(P.all ? P.all.items : []);
   mOf = new Map();
   const items = P.count ? P.count.items : [];
-  items.forEach(it => mOf.set(it.bc, lookup(idxA, it.bc)));
+  items.forEach(it => mOf.set(it.bc, mLook(it.bc)));
   idxC = buildIndex(items);
 }
 const mst = it => mOf.get(it.bc) || {};
@@ -2104,7 +2181,7 @@ function onScan(raw, manual) {
   if (!code) return;
   if (S.settings.scanOnly && manual) { showAlert('typed', code, null); return }
   if (modeFree()) { scanFree(code); return }
-  if (!items().length) { showAlert('nolist', code, lookup(idxA, code)); return }
+  if (!items().length) { showAlert('nolist', code, mLook(code)); return }
   const it = lookup(idxC, code);
   if (it) {
     if (modeRec() && needsRec(it)) { startRecount(it, 'UDB'); S.log[S.log.length - 1].auto = true; save(); cloudPut(it.bc) }
@@ -2112,7 +2189,7 @@ function onScan(raw, manual) {
     if (!modeRec() && isRec(it)) { showAlert('inrec', code, {name: nm(it), img: imgOf(it), ppc: ppcOf(it)}, it); return }
     beepFound(); openSheet(it, code); return;
   }
-  const m = lookup(idxA, code);
+  const m = mLook(code);
   S.log.push({t: Date.now(), type: 'wrong', bc: code, name: m ? m.name : '', known: !!m, by: S.settings.counter});
   save(); renderAll();
   showAlert(m ? 'wrong' : 'unknown', code, m);
@@ -2133,7 +2210,7 @@ function showAlert(kind, code, m, it) {
   $('#aKick').textContent = a.k; $('#aTitle').textContent = a.t; $('#aKm').textContent = a.km; $('#aHelp').textContent = a.h;
   $('#aProd').hidden = kind === 'typed';
   setPic($('#aPic'), m ? m.img : '', m ? m.name : '');
-  $('#aName').textContent = m ? (m.name || 'No name') : (kind === 'unknown' && !P.all ? 'Name unknown: upload All products in Setup' : 'Product not found in the files');
+  $('#aName').textContent = m ? (m.name || 'No name') : (kind === 'unknown' && !P.all && !posReady() ? 'Name unknown: upload All products in Setup' : 'Product not found in the files' + (posReady() ? ' or the POS' : ''));
   $('#aBc').textContent = code + (m && m.ppc ? ' · 1 ctn = ' + m.ppc + ' pcs' : '');
   altIt = a.alt ? {m: a.alt[0], it, code} : null;
   $('#aAlt').hidden = !a.alt; if (a.alt) $('#aAlt').textContent = a.alt[1];
@@ -2150,7 +2227,7 @@ $('#mFree').addEventListener('click', () => setMode('free'));
 
 /* ---------- free count: scan any product and count it, no count list needed ---------- */
 const modeFree = () => S.settings.mode === 'free';
-const fProd = code => lookup(idxC, code) || lookup(idxA, code) || null;
+const fProd = code => lookup(idxC, code) || mLook(code) || null;
 function fItem(bc) {
   const m = fProd(bc); if (m) return m;
   const f = S.free && S.free[bc];
@@ -2200,7 +2277,7 @@ function renderFree(k) {
     const sub = esc(it.bc) + (p > 1 ? ' · 1 ctn = ' + p + ' pcs' : '') + (it.unknown ? '<span class="rtag uk">Not in files</span>' : '') + '<span class="tm"><svg class="i"><use href="#i-clock"/></svg>' + hm(fT(f)) + '</span>';
     const right = h ? '<b>' + sumL(f.loc[k], p) + ' pcs</b><span class="dtg tot">' + (oth ? 'Total ' + tot : '✓ Counted') + '</span>' : '<b class="mut">–</b><span class="dtg nf">Total ' + tot + '</span>';
     return '<li class="pi ' + (h ? 'st-free' : 'st-todo') + '">' + pic(it) + '<div><div class="nm">' + esc(nm(it)) + '</div><div class="sub">' + sub + '</div></div><div class="pr">' + right + '</div></li>';
-  }).join('') : '<li class="pempty">' + (F ? FE[F] + ' Tap the chip again to see all.' : 'Nothing counted yet. Scan any product to count it. · <span class="km">ស្កេនផលិតផលណាមួយដើម្បីរាប់</span>' + (P.all ? '' : '<br>Tip: upload All products in Setup so names and pictures show.')) + '</li>';
+  }).join('') : '<li class="pempty">' + (F ? FE[F] + ' Tap the chip again to see all.' : 'Nothing counted yet. Scan any product to count it. · <span class="km">ស្កេនផលិតផលណាមួយដើម្បីរាប់</span>' + (P.all || posReady() ? '' : '<br>Tip: upload All products in Setup so names and pictures show.')) + '</li>';
   $('#plMore').hidden = list.length <= PV.n;
 }
 
@@ -2759,9 +2836,11 @@ function renderFreeReport_v1(fl) {
 }
 
 function fileTxt(f, kind) {
-  if (!f) return kind === 'count' ? 'No file yet. Products scanned must be on this list.' : 'No file. Wrong scans and Free count will show the barcode only.';
+  if (!f) return kind === 'count' ? 'No file yet. Products scanned must be on this list.' : posReady() ? 'Not needed: names and pictures come from the POS.' : 'No file. Wrong scans and Free count will show the barcode only.';
   if (f.demo) return 'Demo · ' + f.items.length + ' products';
-  return f.file + ' · ' + f.items.length + ' products · loaded ' + dmy(ymd(f.at)) + ' ' + hm(f.at);
+  if (f.src === 'pos') return f.file + ' · ' + f.items.length + ' products · stock ' + dmy(ymd(f.posAt || f.at)) + ' ' + hm(f.posAt || f.at);
+  const np = (f.items || []).filter(x => x.np).length;
+  return f.file + ' · ' + f.items.length + ' products · loaded ' + dmy(ymd(f.at)) + ' ' + hm(f.at) + (f.posSys ? ' · system stock from POS' : '') + (np ? ' · ' + np + ' not in POS' : '');
 }
 function renderSetup() {
   $('#setBranch').value = S.settings.branch;
@@ -2774,6 +2853,7 @@ function renderSetup() {
   if (!busy.all) $('#fsAll').textContent = fileTxt(P.all, 'all');
   $('#rmCount').hidden = !P.count; $('#rmAll').hidden = !P.all;
   $('#dropCount').classList.toggle('has', !!P.count); $('#dropAll').classList.toggle('has', !!P.all);
+  renderPos();
   const gm = CLOUD && !!fdb && !!ME && ME.role === 'gm';
   $('#stoCard').hidden = !gm;
   if (gm) { stoWatch(); renderStorage() }
@@ -2821,6 +2901,308 @@ $('#stoCheck').addEventListener('click', async () => {
   } catch (e) { toast(e.message || 'Could not reach the POS sync script', true) }
   stoAsk = false; renderStorage();
 });
+/* ---------- POS (HangPopok): products, stock per outlet and sales, kept in Firestore by the POS sync script ----------
+   pos/meta · pos/prod_0000… · pos/stock_<outlet> · pos/sales. Names and pictures of any barcode, system stock,
+   and count lists made from the POS: Today's list (ABC cycle count), saved plans, whole outlet. */
+const POSX = {meta: null, prods: null, idx: new Map(), byId: new Map(), groups: [], stock: {}, stockAt: {}, sales: null, err: ''};
+const POS_IMG = 'https://s3-ap-southeast-1.amazonaws.com/hangpopok.com/product/';
+let posUn = [], posProdAt = 0, posSalesAt = 0, posBr = {plans: [], cycle: null}, posBusy = '', posCache = null, posRT = 0, posEdit = null;
+const posReady = () => !!POSX.prods;
+const posStock = () => POSX.stock[S.settings.branch] || null;
+const posErr = e => e && e.code === 'permission-denied' ? 'This user cannot read the POS data. Add the Firestore rules for pos (POS sync setup, step 2).' : (e && e.message) || 'Could not load the POS data';
+/* a barcode in the POS → an item like the ones in the count list, with this outlet's system stock */
+function posLook(code) {
+  if (!POSX.prods) return null;
+  const it = lookup(POSX.idx, code);
+  if (!it) return null;
+  const st = posStock();
+  return Object.assign({}, it, {sys: st ? (st[it.pid] != null ? +st[it.pid] : 0) : null});
+}
+const mLook = code => lookup(idxA, code) || posLook(code);
+function posWatch() {
+  posUn.forEach(f => { try { f() } catch (e) {} }); posUn = [];
+  if (!CLOUD || !fdb || !user) return;
+  const col = fdb.collection('pos'), br = S.settings.branch;
+  posUn.push(col.doc('meta').onSnapshot(async d => {
+    POSX.meta = d.exists ? d.data() : null; POSX.err = '';
+    const m = POSX.meta || {};
+    try {
+      if (m.prodAt && m.prodAt !== posProdAt) await posLoadProducts(m);
+      if (m.salesAt && m.salesAt !== posSalesAt) await posLoadSales(m);
+    } catch (e) { POSX.err = posErr(e) }
+    posChanged(true);
+  }, e => { POSX.err = posErr(e); posChanged() }));
+  posUn.push(col.doc('stock_' + br).onSnapshot(d => {
+    if (d.exists) { const x = d.data(); try { POSX.stock[br] = JSON.parse(x.j || '{}') } catch (e) { POSX.stock[br] = {} } POSX.stockAt[br] = x.at || 0 }
+    else { delete POSX.stock[br]; POSX.stockAt[br] = 0 }
+    posCache = null; posChanged();
+  }, e => { POSX.err = posErr(e); posChanged() }));
+}
+async function posLoadProducts(m) {
+  const col = fdb.collection('pos'), n = m.prodChunks || 0, base = m.imgBase || POS_IMG;
+  const docs = await Promise.all(Array.from({length: n}, (_, i) => col.doc('prod_' + String(i).padStart(4, '0')).get()));
+  const its = [], byId = new Map();
+  docs.forEach(d => {
+    let a = [];
+    try { a = d.exists ? JSON.parse(d.data().j || '[]') : [] } catch (e) {}
+    a.forEach(p => {
+      if (!p || !p.c) return;
+      const it = {bc: String(p.c), bc2: p.b ? String(p.b) : '', name: p.n || '', group: p.g || '', ppc: p.k || null,
+        img: p.m ? (/^https?:/i.test(p.m) ? p.m : base + p.m) : '', pid: p.i, price: +p.p || 0, bp: p.bp || 0, off: !!p.off};
+      byId.set(p.i, it); its.push(it);
+    });
+  });
+  POSX.prods = its; POSX.byId = byId; POSX.idx = buildIndex(its);
+  POSX.groups = [...new Set(its.filter(x => !x.bp && !x.off).map(x => x.group || ''))].sort((a, b) => a.localeCompare(b));
+  posProdAt = m.prodAt; posCache = null;
+}
+async function posLoadSales(m) {
+  const d = await fdb.collection('pos').doc('sales').get();
+  if (d.exists) {
+    const x = d.data(); let j = {};
+    try { j = JSON.parse(x.j || '{}') } catch (e) {}
+    POSX.sales = {j, cols: x.cols || ['BT1-TPR', 'BT2-PS', 'Warehouse'], to: x.to || '', d30: x.d30 || 0, d90: x.d90 || 0};
+  }
+  posSalesAt = m.salesAt; posCache = null;
+}
+function posChanged(rb) { if (rb) rebuild(); clearTimeout(posRT); posRT = setTimeout(renderAll, 120) }
+
+/* Products worth counting at this outlet (stock, or sold in 90 days), in shelf order (group, name),
+   with ABC by 90-day sales value: A = first 80 % of the value, B = next 15 %, C = the rest and no sales. */
+function posActive() {
+  const br = S.settings.branch, st = posStock();
+  if (!POSX.prods || !st) return null;
+  const key = [br, POSX.stockAt[br], posProdAt, posSalesAt].join('|');
+  if (posCache && posCache.key === key) return posCache;
+  const sal = POSX.sales, bi = sal ? sal.cols.indexOf(br) : -1, B = sal ? sal.cols.length : 3;
+  const M = POSX.prods.filter(x => !x.bp && !x.off).sort((a, b) => (a.group || '\uffff').localeCompare(b.group || '\uffff') || a.name.localeCompare(b.name) || a.pid - b.pid);
+  const rows = [], seen = new Set();
+  M.forEach((it, r) => {
+    const k = keyOf(it.bc);
+    if (seen.has(k)) return;
+    seen.add(k);
+    const s = st[it.pid] != null ? +st[it.pid] : 0, sv = sal && bi >= 0 ? sal.j[it.pid] : null, q90 = sv ? Math.max(0, +sv[B + bi] || 0) : 0;
+    if (s !== 0 || q90 > 0) rows.push({it, r, s, q90, v: q90 * (it.price || 0), cls: 'C'});
+  });
+  const tot = rows.reduce((n, x) => n + x.v, 0);
+  rows.slice().sort((a, b) => b.v - a.v).reduce((cum, x) => { if (x.v > 0) x.cls = cum < tot * .8 ? 'A' : cum < tot * .95 ? 'B' : 'C'; return cum + x.v }, 0);
+  const grp = new Map();
+  rows.forEach(x => grp.set(x.it.group || '', (grp.get(x.it.group || '') || 0) + 1));
+  posCache = {key, N: M.length, rows, grp, hasSales: !!(sal && bi >= 0 && sal.d90)};
+  return posCache;
+}
+const posCyc = () => Object.assign({weeks: 4, sun: false}, posBr.cycle || {});
+/* count days since Monday 5 Jan 2026; without Sundays a week has 6 count days */
+function posDayIdx(ymdS, sun) {
+  const p = ymdS.split('-').map(Number), days = Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - Date.UTC(2026, 0, 5)) / 864e5);
+  const w = Math.floor(days / 7), dow = ((days % 7) + 7) % 7;
+  return sun ? {k: days, off: false} : {k: w * 6 + Math.min(dow, 5), off: dow === 6};
+}
+/* Today's list: the whole outlet once per cycle in shelf order (C), B items every 2 weeks, A items every week,
+   plus up to 20 products with negative stock. A product's day depends only on its place on the shelves,
+   so it stays the same from day to day. */
+function posToday() {
+  const a = posActive();
+  if (!a || !a.N) return null;
+  const c = posCyc(), D = c.sun ? 7 : 6, PC = Math.max(1, (+c.weeks || 4) * D), PA = Math.min(D, PC), PB = Math.min(2 * D, PC);
+  const di = posDayIdx(today(), c.sun), k = di.k, N = a.N;
+  const win = (r, p) => Math.floor(r * p / N) === ((k % p) + p) % p;
+  const pick = a.rows.filter(x => x.cls === 'A' ? win(x.r, PA) : x.cls === 'B' ? win(x.r, PB) : win(x.r, PC));
+  const inS = new Set(pick.map(x => x.it.pid));
+  const neg = a.rows.filter(x => x.s < 0 && !inS.has(x.it.pid)).sort((x, y) => x.s - y.s).slice(0, 20);
+  const n = {A: 0, B: 0, C: 0};
+  pick.forEach(x => n[x.cls]++);
+  const groups = [...new Set(pick.filter(x => x.cls === 'C').map(x => x.it.group || 'No group'))];
+  return {rows: pick.concat(neg), n, neg: neg.length, groups, day: (((k % PC) + PC) % PC) + 1, PC, off: di.off, hasSales: a.hasSales};
+}
+function posList(rows, label) {
+  const br = S.settings.branch, items = [], seen = new Set();
+  let dup = 0;
+  rows.forEach(x => {
+    const k = keyOf(x.it.bc);
+    if (seen.has(k)) { dup++; return }
+    seen.add(k);
+    items.push({bc: x.it.bc, bc2: x.it.bc2 || '', name: x.it.name, group: x.it.group || '', ppc: x.it.ppc || null, sys: x.s, img: x.it.img || '', pid: x.it.pid});
+  });
+  items.sort((a, b) => a.group.localeCompare(b.group) || a.name.localeCompare(b.name));
+  return {file: 'POS · ' + label, at: Date.now(), items, pics: items.filter(x => x.img).length, dup, hasSys: true, src: 'pos', posSys: br, posAt: POSX.stockAt[br] || 0};
+}
+/* Excel upload: fill in what the file does not have. The count list takes system stock from the POS. */
+function posFill(res, kind) {
+  if (!POSX.prods || !res || !res.items) return null;
+  const br = S.settings.branch, st = posStock(), useSys = kind === 'count' && !!st;
+  let hit = 0, miss = 0;
+  res.items.forEach(it => {
+    const p = lookup(POSX.idx, it.bc) || (it.bc2 ? lookup(POSX.idx, it.bc2) : null);
+    if (!p) { miss++; if (useSys) it.np = 1; return }
+    hit++;
+    if (!it.name) it.name = p.name;
+    if (!it.group) it.group = p.group;
+    if (!it.ppc && p.ppc) it.ppc = p.ppc;
+    if (!it.img && p.img) { it.img = p.img; res.pics = (res.pics || 0) + 1 }
+    if (useSys) { it.sys = st[p.pid] != null ? +st[p.pid] : 0; it.pid = p.pid }
+  });
+  if (useSys && hit) { res.hasSys = true; res.posSys = br; res.posAt = POSX.stockAt[br] || 0 }
+  return {hit, miss};
+}
+/* use a list made from the POS as the count list (same questions as an Excel upload) */
+async function posUse(res) {
+  let clearCloud = false;
+  if (P.count && P.count.demo) { S = newState(S.settings); if (P.all && P.all.demo) P.all = null; $('#demoChips').innerHTML = '' }
+  else if (Object.keys(S.counts).length) {
+    const v = await ask('Keep the counts already entered?', 'Counts are matched to the new list by barcode.', [{v: 'keep', label: 'Keep counts', cls: 'p'}, {v: 'new', label: 'Start a new count'}, {v: null, label: 'Cancel'}]);
+    if (!v) return false;
+    if (v === 'new') { await daySave(true); S = newState(S.settings); startPend = CLOUD ? S.session.started : 0; clearCloud = true }
+  }
+  P.count = res;
+  if (CLOUD) { if (clearCloud) await cloudClearCounts(); await cloudPutList('count', res) }
+  await sset('pCount', P.count); await sset('pAll', P.all); save();
+  rebuild(); dayDirty();
+  toast(res.items.length + ' products loaded from the POS' + (res.dup ? ' (' + res.dup + ' repeated barcodes skipped)' : ''));
+  renderAll();
+  return true;
+}
+async function posLoad(kind, plan) {
+  if (posBusy) return;
+  const a = posActive();
+  if (!a) return;
+  let rows, label;
+  if (kind === 'today') { const t = posToday(); rows = t ? t.rows : []; label = "Today's list " + dmy(today()) }
+  else if (kind === 'all') { rows = a.rows; label = 'Whole outlet' }
+  else { const g = new Set(plan.groups || []); rows = a.rows.filter(x => g.has(x.it.group || '')); label = plan.name }
+  if (!rows.length) { toast('No products to count in this list', true); return }
+  if (kind === 'all' && !(await ask('Load the whole outlet?', rows.length.toLocaleString() + ' products: every product with stock, or sold in the last 90 days.', [{v: 1, label: 'Load ' + rows.length.toLocaleString() + ' products', cls: 'p'}, {v: null, label: 'Cancel'}]))) return;
+  posBusy = 'load'; renderPos();
+  try { await posUse(posList(rows, label)) } catch (e) { toast(e.message || 'Could not load the list', true) }
+  posBusy = ''; renderPos();
+}
+/* Refresh stock: ask the POS now (only this outlet), then update the count list's system stock */
+async function posRefresh() {
+  const br = S.settings.branch;
+  if (!POS_SYNC_URL) throw new Error('Add the POS sync web-app URL (POS_SYNC_URL) to this app first');
+  const idToken = await firebase.auth().currentUser.getIdToken();
+  const r = await (await fetch(POS_SYNC_URL, {method: 'POST', body: JSON.stringify({idToken, branch: br, what: 'stock'})})).json();
+  if (!r.ok) throw new Error(r.error || 'Could not refresh the stock');
+  const d = await fdb.collection('pos').doc('stock_' + br).get({source: 'server'});
+  if (d.exists) { const x = d.data(); try { POSX.stock[br] = JSON.parse(x.j || '{}') } catch (e) {} POSX.stockAt[br] = x.at || 0 }
+  posCache = null;
+  let n = 0;
+  if (P.count && !P.count.demo && P.count.posSys === br) {
+    const st = POSX.stock[br] || {};
+    P.count.items.forEach(it => { if (it.pid == null) return; const v = st[it.pid] != null ? +st[it.pid] : 0; if (v !== it.sys) n++; it.sys = v });
+    P.count.posAt = POSX.stockAt[br] || Date.now(); P.count.at = Date.now();
+    if (CLOUD) await cloudPutList('count', P.count);
+    await sset('pCount', P.count); rebuild();
+  }
+  return {n, list: !!(P.count && P.count.posSys === br)};
+}
+$('#posRefresh').addEventListener('click', async () => {
+  if (posBusy) return;
+  posBusy = 'refresh'; renderPos();
+  try { const r = await posRefresh(); toast('Stock updated from the POS' + (r.list ? ' · ' + r.n + ' products changed on the count list' : '')) }
+  catch (e) { toast(e.message || 'Could not reach the POS sync script', true) }
+  posBusy = ''; renderAll();
+});
+$('#posGrid').addEventListener('click', e => {
+  const b = e.target.closest('[data-pact]');
+  if (!b || b.disabled) return;
+  const act = b.dataset.pact, plans = posBr.plans || [];
+  if (act === 'today' || act === 'all') posLoad(act);
+  else if (act === 'new') posOpenPlan(null);
+  else if (act === 'load' || act === 'edit') { const pl = plans.find(x => x.id === b.dataset.id); if (!pl) return; if (act === 'load') posLoad('plan', pl); else posOpenPlan(pl) }
+});
+async function posSaveBranch(field, value) {
+  if (!CLOUD || !user) return;
+  try { await bRef().set({[field]: value}, {merge: true}) } catch (e) { cloudErr(e) }
+}
+$('#posWeeks').addEventListener('change', e => { posBr.cycle = Object.assign(posCyc(), {weeks: +e.target.value}); posSaveBranch('posCycle', posBr.cycle); renderPos() });
+$('#posSun').addEventListener('change', e => { posBr.cycle = Object.assign(posCyc(), {sun: e.target.checked}); posSaveBranch('posCycle', posBr.cycle); renderPos() });
+
+/* plan editor: a name and the product groups it counts */
+function posOpenPlan(pl) {
+  posEdit = {id: pl ? pl.id : 'p' + Date.now().toString(36), isNew: !pl, sel: new Set(pl ? pl.groups || [] : [])};
+  $('#plT').textContent = pl ? 'Edit plan' : 'New plan';
+  $('#plName').value = pl ? pl.name : '';
+  $('#plQ').value = '';
+  $('#plDel').hidden = !pl;
+  posPlanList();
+  $('#planDlg').hidden = false; document.body.classList.add('modal');
+  setTimeout(() => $('#plName').focus(), 30);
+}
+function posClosePlan() { $('#planDlg').hidden = true; document.body.classList.remove('modal'); posEdit = null; focusScan() }
+function posPlanShown() {
+  const q = $('#plQ').value.trim().toLowerCase();
+  return POSX.groups.filter(g => !q || (g || 'no group').toLowerCase().includes(q));
+}
+function posPlanList() {
+  const a = posActive(), cnt = g => a ? a.grp.get(g) || 0 : 0;
+  $('#plList').innerHTML = posPlanShown().map(g => '<label class="pg"><input type="checkbox" value="' + esc(g) + '"' + (posEdit.sel.has(g) ? ' checked' : '') + '><span>' + esc(g || 'No group') + '</span><em>' + cnt(g) + '</em></label>').join('') || '<p class="pg">No group matches</p>';
+  posPlanCount();
+}
+function posPlanCount() {
+  const a = posActive(), n = a ? [...posEdit.sel].reduce((t, g) => t + (a.grp.get(g) || 0), 0) : 0;
+  $('#plCnt').textContent = posEdit.sel.size + ' groups ticked · ' + n.toLocaleString() + ' products at ' + S.settings.branch;
+}
+$('#plList').addEventListener('change', e => { const c = e.target; if (!c.matches('input[type=checkbox]')) return; if (c.checked) posEdit.sel.add(c.value); else posEdit.sel.delete(c.value); posPlanCount() });
+$('#plQ').addEventListener('input', posPlanList);
+$('#plAll').addEventListener('click', () => { posPlanShown().forEach(g => posEdit.sel.add(g)); posPlanList() });
+$('#plNone').addEventListener('click', () => { posEdit.sel.clear(); posPlanList() });
+$('#plCancel').addEventListener('click', posClosePlan);
+$('#plSave').addEventListener('click', async () => {
+  const name = $('#plName').value.trim();
+  if (!name) { toast('Give the plan a name', true); $('#plName').focus(); return }
+  if (!posEdit.sel.size) { toast('Tick at least one group', true); return }
+  const plans = (posBr.plans || []).filter(x => x.id !== posEdit.id), pl = {id: posEdit.id, name, groups: [...posEdit.sel].sort()};
+  const old = (posBr.plans || []).findIndex(x => x.id === posEdit.id);
+  if (old >= 0) plans.splice(old, 0, pl); else plans.push(pl);
+  posBr.plans = plans; posClosePlan(); renderPos();
+  await posSaveBranch('posPlans', plans);
+  toast('Plan saved');
+});
+$('#plDel').addEventListener('click', async () => {
+  const id = posEdit.id, name = $('#plName').value.trim() || 'this plan';
+  const v = await ask('Delete ' + name + '?', 'Counts already made are not changed.', [{v: 1, label: 'Delete plan', cls: 'x'}, {v: null, label: 'Cancel'}]);
+  if (!v) return;
+  posBr.plans = (posBr.plans || []).filter(x => x.id !== id); posClosePlan(); renderPos();
+  await posSaveBranch('posPlans', posBr.plans);
+});
+
+function renderPos() {
+  const card = $('#posCard');
+  const on = CLOUD && !!fdb && !!user;
+  card.hidden = !on;
+  $('#posTip').hidden = !posReady();
+  if (!on) return;
+  const br = S.settings.branch, st = posStock(), t = x => x ? dmy(ymd(x)) + ' ' + hm(x) : '–';
+  const msg = POSX.err ? POSX.err : !POSX.meta ? 'Waiting for the POS sync…' : !POSX.prods ? 'Loading POS products…' : !st ? br + ' is not connected to the POS yet.' : '';
+  const stat = $('#posStat');
+  stat.className = 'pos-st' + (POSX.err ? ' err' : '');
+  stat.textContent = msg || ('System stock ' + br + ' · ' + t(POSX.stockAt[br]) + ' · ' + POSX.prods.length.toLocaleString() + ' products' + (POSX.sales && POSX.sales.to ? ' · sales up to ' + dmy(POSX.sales.to) : ' · sales history loads tonight'));
+  const L = P.count && !P.count.demo && P.count.posSys === br ? P.count : null;
+  $('#posList').textContent = L ? 'The count list uses stock from ' + t(L.posAt) + ((POSX.stockAt[br] || 0) > (L.posAt || 0) + 60000 ? '. Newer stock is ready: press Refresh stock.' : '.') : '';
+  const rb = $('#posRefresh');
+  rb.disabled = !!posBusy || !st; rb.textContent = posBusy === 'refresh' ? 'Refreshing…' : 'Refresh stock';
+  $('#posGrid').hidden = !!msg;
+  $('#posGrid').querySelectorAll('[data-pact]').forEach(b => { b.disabled = !!posBusy });
+  if (msg) return;
+  const a = posActive(), td = posToday(), c = posCyc();
+  $('#posWeeks').value = String(c.weeks); $('#posSun').checked = !!c.sun;
+  if (td) {
+    $('#posTodayN').textContent = td.rows.length.toLocaleString() + ' products';
+    const gs = td.groups.slice(0, 3).join(', ') + (td.groups.length > 3 ? ' +' + (td.groups.length - 3) + ' more' : '');
+    $('#posTodayM').innerHTML = 'Day <b>' + td.day + '</b> of ' + td.PC + ' · A ' + td.n.A + ' · B ' + td.n.B + ' · C ' + td.n.C + (td.neg ? ' · <b>' + td.neg + ' negative stock</b>' : '') +
+      (gs ? '<br>Shelves today: ' + esc(gs) : '') + (td.off ? '<br>Sunday is not a count day: this is Saturday\'s list.' : '') +
+      (td.hasSales ? '' : '<br>Fast sellers are counted more often once sales history is loaded.');
+  }
+  $('#posAllN').textContent = a.rows.length.toLocaleString() + ' products';
+  $('#posAllM').textContent = 'Every product with stock, or sold in the last 90 days, at ' + br + '. For a full stock-take.';
+  const plans = posBr.plans || [];
+  $('#posPlans').innerHTML = plans.length ? plans.map(pl => {
+    const n = (pl.groups || []).reduce((s, g) => s + (a.grp.get(g) || 0), 0);
+    return '<div class="pplan"><b>' + esc(pl.name) + '</b><small>' + (pl.groups || []).length + ' groups · ' + n.toLocaleString() + ' products</small><div class="pb"><button class="btn pri" data-pact="load" data-id="' + esc(pl.id) + '"' + (posBusy ? ' disabled' : '') + '>Load</button><button class="btn" data-pact="edit" data-id="' + esc(pl.id) + '"' + (posBusy ? ' disabled' : '') + '>Edit</button></div></div>';
+  }).join('') : '<p class="meta">No plans yet.</p>';
+}
+
 function renderAll() { renderHead(); if (tab === 'scan') renderScan(); if (tab === 'report') renderReport(); if (tab === 'setup') renderSetup() }
 
 function fillBranches(list) {
@@ -2842,6 +3224,7 @@ async function upload(kind, f) {
   let clearCloud = false;
   try {
     const res = await readProducts(f, m => setBusy(kind, m));
+    const pf = posFill(res, kind);
     if (kind === 'count') {
       const demo = P.count && P.count.demo;
       if (demo) { S = newState(S.settings); if (P.all && P.all.demo) P.all = null; $('#demoChips').innerHTML = '' }
@@ -2858,7 +3241,7 @@ async function upload(kind, f) {
     if (CLOUD) { setBusy(kind, 'Saving to the cloud…'); if (clearCloud) await cloudClearCounts(); await cloudPutList(kind, res) }
     await sset('pCount', P.count); await sset('pAll', P.all); save();
     rebuild(); setBusy(kind, ''); dayDirty();
-    toast(res.items.length + ' products loaded' + (res.pics ? ' with ' + res.pics + ' pictures' : ''));
+    toast(res.items.length + ' products loaded' + (pf ? ' · ' + pf.hit + ' found in POS' + (pf.miss ? ', ' + pf.miss + ' not in POS' : '') : res.pics ? ' with ' + res.pics + ' pictures' : ''));
     renderAll();
   } catch (err) { setBusy(kind, ''); toast(err.message || 'Could not read the file', true) }
 }
@@ -3056,7 +3439,7 @@ async function cloudPutList(kind, res) {
     res.items.forEach(it => { const n = JSON.stringify(it).length; if (cur.length && size + n > 700000) { chunks.push(cur); cur = []; size = 0 } cur.push(it); size += n });
     if (cur.length) chunks.push(cur);
     for (let i = 0; i < chunks.length; i++) await col.doc(String(i).padStart(4, '0')).set({items: chunks[i]});
-    await bRef().set({[kind + 'Meta']: {file: res.file, at: res.at, n: res.items.length, pics: res.pics || 0, dup: res.dup || 0, hasSys: !!res.hasSys, chunks: chunks.length}}, {merge: true});
+    await bRef().set({[kind + 'Meta']: {file: res.file, at: res.at, n: res.items.length, pics: res.pics || 0, dup: res.dup || 0, hasSys: !!res.hasSys, chunks: chunks.length, src: res.src || null, posSys: res.posSys || null, posAt: res.posAt || 0}}, {merge: true});
   } catch (e) { cloudErr(e) }
 }
 async function syncList(kind, meta) {
@@ -3076,6 +3459,7 @@ function detach() { unsubs.forEach(f => { try { f() } catch (e) {} }); unsubs = 
 function attach() {
   detach(); DAY = null; DAYS = {}; STARTED_OK = false; startW = false; startPend = 0;
   const ref = bRef();
+  posWatch();
   unsubs.push(ref.collection('days').doc('_index').onSnapshot(x => { DAYS = x.exists ? x.data() || {} : {}; if (tab === 'report') renderDaySel() }, cloudErr));
   unsubs.push(ref.onSnapshot(async snap => {
     const d = snap.exists ? snap.data() : {};
@@ -3085,6 +3469,7 @@ function attach() {
     else if (!(snap.metadata && snap.metadata.fromCache) && !startW) { startW = true; bRef().set({started: S.session.started}, {merge: true}).catch(cloudErr) }
     if (S.session.date < today()) { S.session.date = today(); bRef().set({date: S.session.date}, {merge: true}).catch(cloudErr) }
     S.fin = {c: {}, r: {}}; ['c', 'r'].forEach(sc => LK.forEach(k => { const v = d['fin_' + sc + k]; if (v) S.fin[sc][k] = v }));
+    posBr = {plans: Array.isArray(d.posPlans) ? d.posPlans : [], cycle: d.posCycle || null};
     try { await syncList('count', d.countMeta || null); await syncList('all', d.allMeta || null) } catch (e) { cloudErr(e) }
     rebuild(); save(); renderAll();
   }, cloudErr));
@@ -3246,7 +3631,7 @@ async function dayLoad(id) {
     const st = (await sget('days_' + S.settings.branch)) || {docs: {}};
     data = st.docs && st.docs[id]; if (!data) throw new Error('This day is not saved.');
   }
-  const pic = bc => { const a = lookup(idxC, bc), b = lookup(idxA, bc); return (a && imgOf(a)) || (b && b.img) || '' };
+  const pic = bc => { const a = lookup(idxC, bc), b = mLook(bc); return (a && imgOf(a)) || (b && b.img) || '' };
   const withPic = it => Object.assign({}, it, {img: pic(it.bc)});
   const st = newState(Object.assign({}, S.settings, {branch: data.branch || S.settings.branch, counter: data.counter || ''}));
   Object.assign(st, {counts: data.counts || {}, free: data.free || {}, fin: data.fin || {c: {}, r: {}}, session: {started: data.started, date: data.date}});
