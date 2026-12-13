@@ -461,6 +461,46 @@ details.demo .chips{margin-top:10px}
 .pact{display:flex;gap:8px;align-items:center}
 .pact span{flex:1}
 @media(max-width:1100px){.pos3{grid-template-columns:minmax(0,1fr)}}
+.rtag.ta{background:#dcfae6;color:#067647}
+.rtag.tb{background:#d1e9ff;color:#175cd3}
+.rtag.tc{background:#eaecf0;color:#344054}
+.rtag.tn{background:#fee4e2;color:#b42318}
+.rbox{max-width:720px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 32px)}
+.rbox h3{margin:0}
+.rlg{margin:4px 0 0;font-size:12.5px;color:var(--mut);line-height:1.6}
+.rlg b{color:var(--ink2)}
+.rlist{overflow-y:auto;border:1px solid var(--line);border-radius:10px;min-height:160px;flex:1}
+.rv{display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid var(--line2);font-size:13px}
+.rv:last-child{border-bottom:0}
+.rv.off{opacity:.6}
+.rvl{display:flex;align-items:center;gap:10px;flex:1;min-width:0;cursor:pointer}
+.rvl input{width:18px;height:18px;flex:none}
+.rvp{width:40px;height:40px;border-radius:8px;background:var(--line2);flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--mut)}
+.rvp img{width:100%;height:100%;object-fit:cover}
+.rvt{min-width:0;display:flex;flex-direction:column;gap:2px}
+.rvt b{font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.rvt small{font-size:12px;color:var(--mut)}
+.rvt small .rtag{margin-left:4px}
+.rvt .neg{color:var(--bad);font-weight:700}
+.rvn{min-height:32px;padding:0 10px;font-size:12.5px;flex:none}
+.rmore{display:block;width:100%;border:0;background:#fff;padding:12px;font-weight:600;color:var(--brand);cursor:pointer}
+.rnote{margin:0;font-size:12.5px;color:var(--mut)}
+#rvF .chip{cursor:pointer}
+.dbox.rbox{max-width:720px}
+.rbox > *:not(.rlist),.pbox > *:not(.plist){flex:none}
+.dbox.pbox{max-width:560px}
+.psrch{flex-wrap:wrap}
+.psrch input{flex:1 1 240px}
+@media(max-width:600px){
+  .dbox.rbox{padding:16px;gap:10px}
+  #rvF{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px 2px}
+  #rvF .chip{flex:none}
+  .psrch input{flex:1 1 100%}
+  .psrch .btn{flex:1 1 120px}
+  .rv{padding:8px}
+  .rvn{padding:0 8px;font-size:12px}
+  .rnote{font-size:12px}
+}
 /* overlays */
 .ov{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-start;justify-content:center;background:rgba(16,24,40,.5);overflow-y:auto}
 .sbox{background:#fff;width:100%;max-width:560px;min-height:100%;display:flex;flex-direction:column}
@@ -1704,7 +1744,7 @@ header.top{display:none}
                   <h3>Today's list <span class="badge rec">Recommended</span></h3>
                   <div class="pnum" id="posTodayN">–</div>
                   <p class="meta" id="posTodayM"></p>
-                  <button class="btn pri" data-pact="today">Load today's list</button>
+                  <button class="btn pri" data-pact="today">Review today's list</button>
                   <div class="pcfg">
                     <label>Whole outlet every <select id="posWeeks"><option value="1">1 week</option><option value="2">2 weeks</option><option value="4">4 weeks</option><option value="6">6 weeks</option><option value="8">8 weeks</option><option value="12">12 weeks</option></select></label>
                     <label><input type="checkbox" id="posSun"> Count on Sundays</label>
@@ -1720,7 +1760,7 @@ header.top{display:none}
                   <h3>Whole outlet</h3>
                   <div class="pnum" id="posAllN">–</div>
                   <p class="meta" id="posAllM"></p>
-                  <button class="btn" data-pact="all">Load whole outlet</button>
+                  <button class="btn" data-pact="all">Review whole outlet</button>
                 </div>
               </div>
             </div>
@@ -1791,6 +1831,14 @@ header.top{display:none}
   </div>
 </div>
 
+<div class="ov dlg" id="posRev" role="dialog" aria-modal="true" aria-labelledby="rvT" hidden><div class="dbox rbox">
+  <div><h3 id="rvT"></h3><p class="rlg" id="rvLg"></p></div>
+  <div class="chips" id="rvF"></div>
+  <div class="psrch"><input id="rvQ" type="search" placeholder="Search name or barcode" autocomplete="off"><button class="btn" id="rvAll">Tick shown</button><button class="btn" id="rvNone">Untick shown</button></div>
+  <div class="rlist" id="rvList"></div>
+  <p class="rnote" id="rvNote"></p>
+  <div class="pact"><span></span><button class="btn" id="rvCancel">Cancel</button><button class="btn pri" id="rvGo">Load</button></div>
+</div></div>
 <div class="ov dlg" id="planDlg" role="dialog" aria-modal="true" aria-labelledby="plT" hidden><div class="dbox pbox">
   <h3 id="plT">New plan</h3>
   <label class="fld">Plan name<input id="plName" maxlength="40" placeholder="e.g. Monday · Milk &amp; Formula"></label>
@@ -2754,8 +2802,8 @@ function renderScan() {
   const pic = it => zpic(it);
   $('#pl').innerHTML = list.length ? list.slice(0, PV.n).map(it => {
     const isTodo = tset.has(it), isNf = nfset.has(it), x = inf(it);
-    if (it === nx) return '<li class="pi nxt ' + (skipped(it) ? 'st-skip' : 'st-todo') + '">' + pic(it) + '<div class="nb"><div class="nh"><span class="nx">NEXT</span><span class="nht">Next to scan · <span class="km">ផលិតផលបន្ទាប់</span></span></div><div class="nm">' + esc(nm(it)) + '</div><div class="nbc">' + esc(it.bc) + '</div><div class="sub">' + (x.p > 1 ? '1 ctn = ' + x.p + ' pcs' : 'Counted by piece') + (skipped(it) ? '<span class="rtag sk">Skipped</span>' : '') + (!R_ && pendRec(it) ? '<span class="rtag">Recount</span>' : '') + '</div></div><div class="pr">' + (todo.length > 1 ? '<button type="button" tabindex="-1" class="btn skp" data-skip>Skip<span class="sep"> · </span><span class="km">រំលង</span></button>' : '') + '</div></li>';
-    const sub = esc(it.bc) + (x.p > 1 ? ' · 1 ctn = ' + x.p + ' pcs' : '') + (isTodo && skipped(it) ? '<span class="rtag sk">Skipped</span>' : '') + (!R_ && pendRec(it) ? '<span class="rtag">Recount</span>' : !R_ && isRec(it) ? '<span class="rtag">Recounted</span>' : '') + (isTodo || isNf ? '' : '<span class="tm"><svg class="i"><use href="#i-clock"/></svg>' + hm(x.tm) + '</span>');
+    if (it === nx) return '<li class="pi nxt ' + (skipped(it) ? 'st-skip' : 'st-todo') + '">' + pic(it) + '<div class="nb"><div class="nh"><span class="nx">NEXT</span><span class="nht">Next to scan · <span class="km">ផលិតផលបន្ទាប់</span></span></div><div class="nm">' + esc(nm(it)) + '</div><div class="nbc">' + esc(it.bc) + '</div><div class="sub">' + (x.p > 1 ? '1 ctn = ' + x.p + ' pcs' : 'Counted by piece') + tagH(it) + (skipped(it) ? '<span class="rtag sk">Skipped</span>' : '') + (!R_ && pendRec(it) ? '<span class="rtag">Recount</span>' : '') + '</div></div><div class="pr">' + (todo.length > 1 ? '<button type="button" tabindex="-1" class="btn skp" data-skip>Skip<span class="sep"> · </span><span class="km">រំលង</span></button>' : '') + '</div></li>';
+    const sub = esc(it.bc) + (x.p > 1 ? ' · 1 ctn = ' + x.p + ' pcs' : '') + tagH(it) + (isTodo && skipped(it) ? '<span class="rtag sk">Skipped</span>' : '') + (!R_ && pendRec(it) ? '<span class="rtag">Recount</span>' : !R_ && isRec(it) ? '<span class="rtag">Recounted</span>' : '') + (isTodo || isNf ? '' : '<span class="tm"><svg class="i"><use href="#i-clock"/></svg>' + hm(x.tm) + '</span>');
     const right = isTodo ? '' : isNf ? '<b>0 pcs</b><span class="dtg nf">Not found</span>' : '<b>' + x.here + ' pcs</b>' + (!x.fn ? '<span class="dtg wait">Waiting</span>' : x.d == null ? '<span class="dtg match">✓ Counted</span>' : x.d === 0 ? '<span class="dtg match">✓ Equal</span>' : x.d < 0 ? '<span class="dtg short">▼ ' + (-x.d) + ' Short</span>' : '<span class="dtg over">▲ +' + x.d + ' Over</span>');
     return '<li class="pi ' + (isTodo ? (skipped(it) ? 'st-skip' : 'st-todo') : isNf ? 'st-todo' : 'st-' + x.k) + '">' + pic(it) + '<div><div class="nm">' + esc(nm(it)) + '</div><div class="sub">' + sub + '</div></div><div class="pr">' + right + '</div></li>';
   }).join('') : '<li class="pempty">' + emptyTxt + '</li>';
@@ -2906,7 +2954,12 @@ $('#stoCheck').addEventListener('click', async () => {
    and count lists made from the POS: Today's list (ABC cycle count), saved plans, whole outlet. */
 const POSX = {meta: null, prods: null, idx: new Map(), byId: new Map(), groups: [], stock: {}, stockAt: {}, sales: null, err: ''};
 const POS_IMG = 'https://s3-ap-southeast-1.amazonaws.com/hangpopok.com/product/';
-let posUn = [], posProdAt = 0, posSalesAt = 0, posBr = {plans: [], cycle: null}, posBusy = '', posCache = null, posRT = 0, posEdit = null;
+let posUn = [], posProdAt = 0, posSalesAt = 0, posBr = {plans: [], cycle: null, never: []}, posBusy = '', posCache = null, posRT = 0, posEdit = null, REV = null;
+/* why a product is on a POS list: A/B/C = fast/medium/slow seller (ABC by 90-day sales), N = negative stock */
+function tagH(it) {
+  const T = {A: ['A · fast seller', 'ta'], B: ['B · medium seller', 'tb'], C: ['C · slow seller', 'tc'], N: ['Negative stock', 'tn']}, t = it && T[it.tag];
+  return t ? '<span class="rtag ' + t[1] + '">' + t[0] + '</span>' : '';
+}
 const posReady = () => !!POSX.prods;
 const posStock = () => POSX.stock[S.settings.branch] || null;
 const posErr = e => e && e.code === 'permission-denied' ? 'This user cannot read the POS data. Add the Firestore rules for pos (POS sync setup, step 2).' : (e && e.message) || 'Could not load the POS data';
@@ -2972,14 +3025,14 @@ function posChanged(rb) { if (rb) rebuild(); clearTimeout(posRT); posRT = setTim
 function posActive() {
   const br = S.settings.branch, st = posStock();
   if (!POSX.prods || !st) return null;
-  const key = [br, POSX.stockAt[br], posProdAt, posSalesAt].join('|');
+  const never = new Set(posBr.never || []), key = [br, POSX.stockAt[br], posProdAt, posSalesAt, (posBr.never || []).join(',')].join('|');
   if (posCache && posCache.key === key) return posCache;
   const sal = POSX.sales, bi = sal ? sal.cols.indexOf(br) : -1, B = sal ? sal.cols.length : 3;
   const M = POSX.prods.filter(x => !x.bp && !x.off).sort((a, b) => (a.group || '\uffff').localeCompare(b.group || '\uffff') || a.name.localeCompare(b.name) || a.pid - b.pid);
   const rows = [], seen = new Set();
   M.forEach((it, r) => {
     const k = keyOf(it.bc);
-    if (seen.has(k)) return;
+    if (seen.has(k) || never.has(it.pid)) return;
     seen.add(k);
     const s = st[it.pid] != null ? +st[it.pid] : 0, sv = sal && bi >= 0 ? sal.j[it.pid] : null, q90 = sv ? Math.max(0, +sv[B + bi] || 0) : 0;
     if (s !== 0 || q90 > 0) rows.push({it, r, s, q90, v: q90 * (it.price || 0), cls: 'C'});
@@ -2988,6 +3041,7 @@ function posActive() {
   rows.slice().sort((a, b) => b.v - a.v).reduce((cum, x) => { if (x.v > 0) x.cls = cum < tot * .8 ? 'A' : cum < tot * .95 ? 'B' : 'C'; return cum + x.v }, 0);
   const grp = new Map();
   rows.forEach(x => grp.set(x.it.group || '', (grp.get(x.it.group || '') || 0) + 1));
+  rows.forEach(x => { x.tag = x.cls });
   posCache = {key, N: M.length, rows, grp, hasSales: !!(sal && bi >= 0 && sal.d90)};
   return posCache;
 }
@@ -2998,6 +3052,11 @@ function posDayIdx(ymdS, sun) {
   const w = Math.floor(days / 7), dow = ((days % 7) + 7) % 7;
   return sun ? {k: days, off: false} : {k: w * 6 + Math.min(dow, 5), off: dow === 6};
 }
+/* count-day number → date (the opposite of posDayIdx) */
+function posDateOfK(k, sun) {
+  const days = sun ? k : Math.floor(k / 6) * 7 + (((k % 6) + 6) % 6);
+  return new Date(Date.UTC(2026, 0, 5) + days * 864e5).toISOString().slice(0, 10);
+}
 /* Today's list: the whole outlet once per cycle in shelf order (C), B items every 2 weeks, A items every week,
    plus up to 20 products with negative stock. A product's day depends only on its place on the shelves,
    so it stays the same from day to day. */
@@ -3007,9 +3066,10 @@ function posToday() {
   const c = posCyc(), D = c.sun ? 7 : 6, PC = Math.max(1, (+c.weeks || 4) * D), PA = Math.min(D, PC), PB = Math.min(2 * D, PC);
   const di = posDayIdx(today(), c.sun), k = di.k, N = a.N;
   const win = (r, p) => Math.floor(r * p / N) === ((k % p) + p) % p;
-  const pick = a.rows.filter(x => x.cls === 'A' ? win(x.r, PA) : x.cls === 'B' ? win(x.r, PB) : win(x.r, PC));
+  const per = {A: PA, B: PB, C: PC}, nextOf = p => posDateOfK(k + p, c.sun);
+  const pick = a.rows.filter(x => x.cls === 'A' ? win(x.r, PA) : x.cls === 'B' ? win(x.r, PB) : win(x.r, PC)).map(x => Object.assign({}, x, {tag: x.cls, next: nextOf(per[x.cls])}));
   const inS = new Set(pick.map(x => x.it.pid));
-  const neg = a.rows.filter(x => x.s < 0 && !inS.has(x.it.pid)).sort((x, y) => x.s - y.s).slice(0, 20);
+  const neg = a.rows.filter(x => x.s < 0 && !inS.has(x.it.pid)).sort((x, y) => x.s - y.s).slice(0, 20).map(x => Object.assign({}, x, {tag: 'N', next: nextOf(1)}));
   const n = {A: 0, B: 0, C: 0};
   pick.forEach(x => n[x.cls]++);
   const groups = [...new Set(pick.filter(x => x.cls === 'C').map(x => x.it.group || 'No group'))];
@@ -3022,7 +3082,7 @@ function posList(rows, label) {
     const k = keyOf(x.it.bc);
     if (seen.has(k)) { dup++; return }
     seen.add(k);
-    items.push({bc: x.it.bc, bc2: x.it.bc2 || '', name: x.it.name, group: x.it.group || '', ppc: x.it.ppc || null, sys: x.s, img: x.it.img || '', pid: x.it.pid});
+    items.push({bc: x.it.bc, bc2: x.it.bc2 || '', name: x.it.name, group: x.it.group || '', ppc: x.it.ppc || null, sys: x.s, img: x.it.img || '', pid: x.it.pid, tag: x.tag || ''});
   });
   items.sort((a, b) => a.group.localeCompare(b.group) || a.name.localeCompare(b.name));
   return {file: 'POS · ' + label, at: Date.now(), items, pics: items.filter(x => x.img).length, dup, hasSys: true, src: 'pos', posSys: br, posAt: POSX.stockAt[br] || 0};
@@ -3070,12 +3130,76 @@ async function posLoad(kind, plan) {
   if (kind === 'today') { const t = posToday(); rows = t ? t.rows : []; label = "Today's list " + dmy(today()) }
   else if (kind === 'all') { rows = a.rows; label = 'Whole outlet' }
   else { const g = new Set(plan.groups || []); rows = a.rows.filter(x => g.has(x.it.group || '')); label = plan.name }
-  if (!rows.length) { toast('No products to count in this list', true); return }
-  if (kind === 'all' && !(await ask('Load the whole outlet?', rows.length.toLocaleString() + ' products: every product with stock, or sold in the last 90 days.', [{v: 1, label: 'Load ' + rows.length.toLocaleString() + ' products', cls: 'p'}, {v: null, label: 'Cancel'}]))) return;
-  posBusy = 'load'; renderPos();
-  try { await posUse(posList(rows, label)) } catch (e) { toast(e.message || 'Could not load the list', true) }
-  posBusy = ''; renderPos();
+  if (!rows.length && !(posBr.never || []).length) { toast('No products to count in this list', true); return }
+  posReview(kind, rows, label);
 }
+
+/* Review before loading: untick what you do not want to count today, or set it to Never count */
+function posReview(kind, rows, label) {
+  const st = posStock() || {}, never = new Set(posBr.never || []);
+  const nev = [...never].map(pid => POSX.byId.get(pid)).filter(Boolean).map(it => ({it, s: st[it.pid] != null ? +st[it.pid] : 0, tag: ''}));
+  REV = {kind, label, rows, nev, never, sel: new Set(rows.map(x => x.it.pid)), f: '', q: '', n: 150, dirty: false};
+  $('#rvQ').value = '';
+  $('#posRev').hidden = false; document.body.classList.add('modal');
+  revRender();
+  $('#rvList').scrollTop = 0;
+}
+function revClose() { $('#posRev').hidden = true; document.body.classList.remove('modal'); REV = null; focusScan() }
+const revAct = () => REV.rows.filter(x => !REV.never.has(x.it.pid));
+function revNever() { const m = new Map(); REV.rows.concat(REV.nev).forEach(x => { if (REV.never.has(x.it.pid) && !m.has(x.it.pid)) m.set(x.it.pid, x) }); return [...m.values()] }
+function revShown() {
+  const q = REV.q.toLowerCase(), src = REV.f === 'X' ? revNever() : revAct().filter(x => !REV.f || x.tag === REV.f);
+  return q ? src.filter(x => x.it.name.toLowerCase().includes(q) || x.it.bc.toLowerCase().includes(q)) : src;
+}
+function revFoot() {
+  const n = revAct().filter(x => REV.sel.has(x.it.pid)).length;
+  $('#rvGo').textContent = 'Load ' + n.toLocaleString() + ' products'; $('#rvGo').disabled = !n;
+}
+function revRender() {
+  const R = REV, act = revAct(), cnt = t => act.filter(x => x.tag === t).length, nv = revNever().length;
+  $('#rvT').textContent = R.label + ' · ' + act.length.toLocaleString() + ' products';
+  $('#rvLg').innerHTML = R.kind === 'today'
+    ? '<b>A</b> fast seller: every week · <b>B</b> medium: every 2 weeks · <b>C</b> slow: every ' + posCyc().weeks + ' weeks · <b>Negative stock</b>: every day until fixed'
+    : '<b>A</b> fast · <b>B</b> medium · <b>C</b> slow seller, by sales in the last 90 days.';
+  const chip = (f, l, n) => '<button type="button" class="chip" data-rf="' + f + '" aria-pressed="' + (R.f === f) + '">' + l + ' <em>' + n.toLocaleString() + '</em></button>';
+  $('#rvF').innerHTML = chip('', 'All', act.length) + chip('A', 'A fast', cnt('A')) + chip('B', 'B medium', cnt('B')) + chip('C', 'C slow', cnt('C')) + (cnt('N') ? chip('N', 'Negative', cnt('N')) : '') + chip('X', 'Never count', nv);
+  const shown = revShown();
+  $('#rvList').innerHTML = shown.length ? shown.slice(0, R.n).map(x => {
+    const it = x.it, off = R.never.has(it.pid);
+    const pic = '<span class="rvp">' + (it.img ? '<img loading="lazy" alt="" src="' + esc(it.img) + '">' : '<svg class="i"><use href="#i-cube"/></svg>') + '</span>';
+    const info = '<small>' + esc(it.bc) + ' · stock <span' + (x.s < 0 ? ' class="neg"' : '') + '>' + x.s + '</span>' + tagH(x) + (x.next && !off ? ' · next count ' + dmy(x.next).slice(0, 5) : '') + '</small>';
+    const txt = '<span class="rvt"><b>' + esc(it.name) + '</b>' + info + '</span>';
+    return off ? '<div class="rv off">' + pic + txt + '<button type="button" class="btn rvn" data-back="' + it.pid + '">Count again</button></div>'
+      : '<div class="rv"><label class="rvl"><input type="checkbox" data-pid="' + it.pid + '"' + (R.sel.has(it.pid) ? ' checked' : '') + '>' + pic + txt + '</label><button type="button" class="btn rvn" data-never="' + it.pid + '">Never count</button></div>';
+  }).join('') + (shown.length > R.n ? '<button type="button" class="rmore" data-more>Show ' + Math.min(300, shown.length - R.n) + ' more of ' + (shown.length - R.n).toLocaleString() + '</button>' : '')
+    : '<p class="rv">' + (R.f === 'X' ? 'No products are set to Never count.' : 'Nothing here.') + '</p>';
+  $('#rvNote').textContent = (R.kind === 'today' ? 'Unticked products come back on their next count day. ' : '') + '"Never count" removes a product from every POS list for ' + S.settings.branch + '.';
+  revFoot();
+}
+$('#rvF').addEventListener('click', e => { const b = e.target.closest('[data-rf]'); if (!b || !REV) return; REV.f = REV.f === b.dataset.rf ? '' : b.dataset.rf; REV.n = 150; revRender(); $('#rvList').scrollTop = 0 });
+$('#rvQ').addEventListener('input', e => { if (!REV) return; REV.q = e.target.value.trim(); REV.n = 150; revRender() });
+$('#rvList').addEventListener('change', e => { const c = e.target; if (!REV || !c.matches('input[data-pid]')) return; const pid = Number(c.dataset.pid); if (c.checked) REV.sel.add(pid); else REV.sel.delete(pid); revFoot() });
+$('#rvList').addEventListener('click', e => {
+  if (!REV) return;
+  const nv = e.target.closest('[data-never]'), bk = e.target.closest('[data-back]'), mo = e.target.closest('[data-more]');
+  if (nv) { const pid = Number(nv.dataset.never); REV.never.add(pid); REV.sel.delete(pid); REV.dirty = true; revRender() }
+  else if (bk) { const pid = Number(bk.dataset.back); REV.never.delete(pid); if (REV.rows.some(x => x.it.pid === pid)) REV.sel.add(pid); REV.dirty = true; revRender() }
+  else if (mo) { REV.n += 300; revRender() }
+});
+$('#rvAll').addEventListener('click', () => { if (!REV) return; revShown().forEach(x => { if (!REV.never.has(x.it.pid)) REV.sel.add(x.it.pid) }); revRender() });
+$('#rvNone').addEventListener('click', () => { if (!REV) return; revShown().forEach(x => REV.sel.delete(x.it.pid)); revRender() });
+$('#rvCancel').addEventListener('click', revClose);
+$('#rvGo').addEventListener('click', async () => {
+  if (!REV || posBusy) return;
+  const R = REV, rows = revAct().filter(x => R.sel.has(x.it.pid));
+  if (!rows.length) return;
+  if (R.dirty) { posBr.never = [...R.never]; posCache = null; posSaveBranch('posNever', posBr.never) }
+  revClose();
+  posBusy = 'load'; renderPos();
+  try { await posUse(posList(rows, R.label)) } catch (e) { toast(e.message || 'Could not load the list', true) }
+  posBusy = ''; renderAll();
+});
+
 /* Refresh stock: ask the POS now (only this outlet), then update the count list's system stock */
 async function posRefresh() {
   const br = S.settings.branch;
@@ -3179,7 +3303,8 @@ function renderPos() {
   stat.className = 'pos-st' + (POSX.err ? ' err' : '');
   stat.textContent = msg || ('System stock ' + br + ' · ' + t(POSX.stockAt[br]) + ' · ' + POSX.prods.length.toLocaleString() + ' products' + (POSX.sales && POSX.sales.to ? ' · sales up to ' + dmy(POSX.sales.to) : ' · sales history loads tonight'));
   const L = P.count && !P.count.demo && P.count.posSys === br ? P.count : null;
-  $('#posList').textContent = L ? 'The count list uses stock from ' + t(L.posAt) + ((POSX.stockAt[br] || 0) > (L.posAt || 0) + 60000 ? '. Newer stock is ready: press Refresh stock.' : '.') : '';
+  const nvN = (posBr.never || []).length;
+  $('#posList').textContent = (L ? 'The count list uses stock from ' + t(L.posAt) + ((POSX.stockAt[br] || 0) > (L.posAt || 0) + 60000 ? '. Newer stock is ready: press Refresh stock.' : '.') : '') + (nvN ? (L ? ' · ' : '') + (nvN === 1 ? '1 product is' : nvN + ' products are') + ' set to Never count.' : '');
   const rb = $('#posRefresh');
   rb.disabled = !!posBusy || !st; rb.textContent = posBusy === 'refresh' ? 'Refreshing…' : 'Refresh stock';
   $('#posGrid').hidden = !!msg;
@@ -3190,7 +3315,7 @@ function renderPos() {
   if (td) {
     $('#posTodayN').textContent = td.rows.length.toLocaleString() + ' products';
     const gs = td.groups.slice(0, 3).join(', ') + (td.groups.length > 3 ? ' +' + (td.groups.length - 3) + ' more' : '');
-    $('#posTodayM').innerHTML = 'Day <b>' + td.day + '</b> of ' + td.PC + ' · A ' + td.n.A + ' · B ' + td.n.B + ' · C ' + td.n.C + (td.neg ? ' · <b>' + td.neg + ' negative stock</b>' : '') +
+    $('#posTodayM').innerHTML = 'Day <b>' + td.day + '</b> of ' + td.PC + ' · A fast ' + td.n.A + ' · B medium ' + td.n.B + ' · C slow ' + td.n.C + (td.neg ? ' · <b>' + td.neg + ' negative stock</b>' : '') +
       (gs ? '<br>Shelves today: ' + esc(gs) : '') + (td.off ? '<br>Sunday is not a count day: this is Saturday\'s list.' : '') +
       (td.hasSales ? '' : '<br>Fast sellers are counted more often once sales history is loaded.');
   }
@@ -3469,7 +3594,7 @@ function attach() {
     else if (!(snap.metadata && snap.metadata.fromCache) && !startW) { startW = true; bRef().set({started: S.session.started}, {merge: true}).catch(cloudErr) }
     if (S.session.date < today()) { S.session.date = today(); bRef().set({date: S.session.date}, {merge: true}).catch(cloudErr) }
     S.fin = {c: {}, r: {}}; ['c', 'r'].forEach(sc => LK.forEach(k => { const v = d['fin_' + sc + k]; if (v) S.fin[sc][k] = v }));
-    posBr = {plans: Array.isArray(d.posPlans) ? d.posPlans : [], cycle: d.posCycle || null};
+    posBr = {plans: Array.isArray(d.posPlans) ? d.posPlans : [], cycle: d.posCycle || null, never: Array.isArray(d.posNever) ? d.posNever : []};
     try { await syncList('count', d.countMeta || null); await syncList('all', d.allMeta || null) } catch (e) { cloudErr(e) }
     rebuild(); save(); renderAll();
   }, cloudErr));
