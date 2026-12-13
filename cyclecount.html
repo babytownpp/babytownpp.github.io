@@ -746,20 +746,6 @@ body.rmode .app{display:none}
 .sx-acts .btn{min-height:46px;padding:0 20px;font-size:15px;gap:8px}
 .sx-lay{display:grid;grid-template-columns:268px minmax(0,1fr);gap:28px;align-items:start}
 /* sidebar */
-.sx-side{position:sticky;top:92px;z-index:4;display:flex;flex-direction:column;gap:4px;padding:8px;background:#fff;border:1px solid var(--ln);border-radius:16px;box-shadow:var(--sh)}
-.sx-side button{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:66px;padding:10px 12px;border:0;border-radius:12px;background:none;font:inherit;color:var(--ink2);text-align:left;cursor:pointer;transition:background .15s}
-.sx-side button:hover{background:#f5f7fa}
-.sx-side button:focus-visible{outline:2px solid #7fa4ee;outline-offset:-2px}
-.sx-side button[aria-selected=true]{background:var(--brand2);color:#1d4fd7}
-.sx-side button[aria-selected=true]::before{content:"";position:absolute;left:-8px;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--brand)}
-.sx-side .ni{width:38px;height:38px;border-radius:10px;background:var(--line2);color:var(--ink2);display:grid;place-items:center;flex:none}
-.sx-side .ni .i{width:19px;height:19px}
-.sx-side button[aria-selected=true] .ni{background:#fff;color:var(--brand);box-shadow:0 1px 2px rgba(16,24,40,.1)}
-.sx-side .nt{flex:1;min-width:0;line-height:1.35}
-.sx-side .nt b{display:block;font-size:15.5px;font-weight:600}
-.sx-side .nt small{display:block;margin-top:1px;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sx-side .sd{width:9px;height:9px;border-radius:50%;flex:none}
-.sx-side .sd.ok{background:#17b26a}.sx-side .sd.now{background:#f79009}
 /* panes and cards */
 .sx-main{min-width:0}
 .sx-pane{display:flex;flex-direction:column;gap:20px;min-width:0}
@@ -982,23 +968,13 @@ body.rmode .app{display:none}
 @media(max-width:1100px){
   .sx-head{margin-bottom:16px}
   .sx-lay{grid-template-columns:minmax(0,1fr);gap:20px}
-  .sx-side{top:68px;flex-direction:row;gap:4px;padding:6px;border-radius:14px;overflow-x:auto;scrollbar-width:none}
-  .sx-side::-webkit-scrollbar{display:none}
-  .sx-side button{flex:1 0 auto;width:auto;min-height:52px;justify-content:center;padding:6px 14px;gap:10px}
-  .sx-side button[aria-selected=true]::before{left:14px;right:14px;top:auto;bottom:-6px;width:auto;height:3px;border-radius:3px 3px 0 0}
-  .sx-side .ni{width:32px;height:32px}
-  .sx-side .nt{flex:none}
-  .sx-side .nt small{display:none}
-  .sx-side .sd{position:absolute;top:10px;right:10px;width:8px;height:8px}
   .ov-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:959px){
-  .sx-side{top:60px}
   #stoCard .sto-l{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:760px){
   .files.sx-files,.sx-fields{grid-template-columns:minmax(0,1fr)}
-  .sx-side .ni{display:none}
   .ov-gr{grid-template-columns:minmax(0,1fr) 84px 46px;gap:4px 12px;padding:10px 0}
   .ov-gr .ov-gb{grid-column:1/-1;grid-row:2}
   .ov-gh .ov-gb,.ov-gh span:nth-child(2){display:none}
@@ -1021,11 +997,6 @@ body.rmode .app{display:none}
   .sx-head h1{font-size:22px}
   .sx-head p .sep{margin:0 6px}
   .sx-acts{width:100%}.sx-acts .btn{flex:1;padding:0 12px}
-  .sx-side{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:4px;gap:4px;overflow:visible}
-  .sx-side button{min-height:46px;padding:4px 10px;flex:none}
-  .sx-side button[aria-selected=true]::before{display:none}
-  .sx-side .sd{top:8px;right:8px}
-  .sx-side .nt b{font-size:14px}
   .sx-pane{gap:12px}
   .sx-card,.sx-files .drop,.ov-kpi{border-radius:14px}
   .sx-ch{padding:16px}
@@ -2296,6 +2267,126 @@ header.top{display:none}
 
 #posCard.cl-card .pos-ls{margin:12px 0 0;padding:10px 12px;border:0;border-radius:10px}
 #posCard.cl-card .pos-st{margin:6px 0 0;font-size:14px}
+
+/* ---------- Setup in the HangPopok look: menu card on the left, green headings, buttons and table header; cards keep their own look ---------- */
+#v-setup{--hp:#0f7f68;--hpd:#0b6b57;--hp2:#e7f6f2;--hp3:#16a085;--hpb:#a6dfd1;--k-gr:#0f7f68;--k-bl:#1570ef;--k-or:#b45309;--k-rd:#c8283f;--k-sl:#667085;--ln:#e4e7ec;--ln2:#eef0f3}
+#v-setup .sx-lay{grid-template-columns:280px minmax(0,1fr);gap:16px;margin-top:4px}
+/* left: menu */
+.sx-aside{position:sticky;top:84px;z-index:4;padding:2px 14px 12px;background:#fff;border:1px solid var(--ln);border-radius:12px}
+.hp-sh{display:flex;align-items:center;min-height:26px;margin:14px 0 10px;padding-left:9px;border-left:3px solid var(--hp3);font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);line-height:1}
+.sx-side{display:flex;flex-direction:column;gap:2px}
+.sx-side button{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 10px;border:0;border-radius:8px;background:none;font:inherit;color:var(--ink2);text-align:left;cursor:pointer;transition:background .15s}
+.sx-side button:hover{background:#f6f7f9}
+.sx-side button:focus-visible{outline:2px solid var(--hp3);outline-offset:-2px}
+.sx-side button[aria-selected=true]{background:var(--hp2);color:#0b5e4d}
+.sx-side .ni{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid #c4cad3;background:#fff;box-sizing:border-box;transition:border .15s}
+.sx-side .ni .i{display:none}
+.sx-side button[aria-selected=true] .ni{border:5.5px solid var(--hp)}
+.sx-side .nt{flex:1;min-width:0;line-height:1.35}
+.sx-side .nt b{display:block;font-size:15px;font-weight:600}
+.sx-side .nt small{display:block;margin-top:1px;font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sx-side .sd{width:8px;height:8px;border-radius:50%;flex:none}
+.sx-side .sd.ok{background:#17b26a}.sx-side .sd.now{background:#f79009}
+/* right: one white page card */
+#v-setup .sx-head{align-items:center;margin:0 0 18px;gap:10px 20px}
+#v-setup .sx-head h1{padding-left:11px;border-left:3px solid var(--hp3);font-size:23px;line-height:1.15;letter-spacing:-.01em}
+#v-setup .sx-head p{margin:7px 0 0 14px;font-size:14px}
+#v-setup .sx-out{height:26px;padding:0 11px;border-radius:999px;background:var(--hp2);color:var(--hp);font-size:13px}
+#v-setup .sx-acts .btn{min-height:44px;padding:0 18px;font-size:15px}
+#v-setup .sx-pane{gap:16px}
+/* buttons, switches, fields */
+#v-setup .btn{border-radius:8px;box-shadow:none}
+#v-setup .btn:hover:not(:disabled){border-color:#b9c0ca}
+#v-setup .btn.pri,#v-setup .btn.pri.cl-go{background:var(--hp);border-color:var(--hp);color:#fff}
+#v-setup .btn.pri:hover:not(:disabled),#v-setup .btn.pri.cl-go:hover:not(:disabled){background:var(--hpd);border-color:var(--hpd)}
+#v-setup .btn.dang{background:#fff;border-color:#f4b9c1;color:var(--k-rd)}
+#v-setup .btn.dang:hover:not(:disabled){background:#fff1f3;border-color:#ec8b98}
+#v-setup .tg:checked{background:var(--hp)}
+#v-setup select:focus,#v-setup input:focus,#v-setup .fld input:focus,#v-setup .fld select:focus{border-color:var(--hp3);box-shadow:0 0 0 3px var(--hp2)}
+#v-setup .sx-fields .fld input,#v-setup .sx-fields .fld select{height:44px;border-radius:8px;font-size:15.5px}
+#v-setup .sx-fields .fld > span{font-weight:600}
+/* Dashboard: progress, group table with a green header */
+#v-setup .ov-seg{height:26px}
+#v-setup .ov-sh{padding:12px 18px;background:#fff}
+#v-setup .ov-sh b{font-size:13px;color:var(--ink2)}
+#v-setup .ov-sh b::before{content:"";display:inline-block;width:3px;height:13px;margin-right:8px;vertical-align:-1px;background:var(--hp3)}
+#v-setup .ov-srt{background:#fff;border:1px solid var(--ln);border-radius:8px}
+#v-setup .ov-srt button{border-radius:6px;color:var(--mut)}
+#v-setup .ov-srt button[aria-pressed=true]{background:var(--hp2);color:var(--hp);box-shadow:none}
+#v-setup .ov-pc .ov-gl{padding:0}
+#v-setup .ov-gr{padding:6px 18px;gap:16px;min-height:48px}
+#v-setup .ov-pc .ov-gh{display:grid;min-height:42px;padding-top:0;padding-bottom:0;background:var(--hp);color:#fff;font-size:12.5px;letter-spacing:.04em;border-bottom:0}
+#v-setup .ov-gr:not(.ov-gh):hover{background:#f3faf8}
+#v-setup .ov-gn .i,#v-setup .ov-gr.g-done .ov-gp{color:var(--hp)}
+#v-setup .ov-more{color:var(--hp)}
+#v-setup .ov-more:hover{background:var(--hp2)}
+#v-setup .ov-st.s-prog{background:#eff4ff;color:#1849a9}#v-setup .ov-st.s-done{background:var(--hp2);color:var(--hp)}
+#v-setup .ov-lh .ov-k{color:var(--ink2)}
+#v-setup .ov-lh .ov-k::before{content:"";display:inline-block;width:3px;height:12px;margin-right:8px;vertical-align:-1px;background:var(--hp3)}
+#v-setup .ov-la .btn{min-height:42px}
+#v-setup .ov-ah b{color:var(--hp)}
+#v-setup .ov-meter i{background:var(--hp)}
+#v-setup .ov-ar.a-ok i{background:var(--hp)}
+#v-setup .sx-dz .ov-di{border-radius:8px;background:#fff1f3;color:var(--k-rd)}
+#v-setup .ov-ei{border-radius:10px;background:var(--hp2);color:var(--hp)}
+/* Count list */
+#v-setup #stList .sx-seg button:hover{border-color:var(--hpb)}
+#v-setup #stList .sx-seg button[aria-pressed=true]{border-color:var(--hp3);box-shadow:0 0 0 1px var(--hp3),var(--sh);color:var(--ink)}
+#v-setup #stList .sx-seg button[aria-pressed=true] .i{color:var(--hp)}
+#v-setup .cl-ch h3::before{content:"";display:inline-block;width:3px;height:15px;margin-right:9px;vertical-align:-2px;background:var(--hp3)}
+#v-setup .cl-rf{border-radius:8px}
+#v-setup .cl-b.b{background:var(--hp2);color:var(--hp)}
+#v-setup .cl-b.g{background:#dcfae6;color:#067647}
+#v-setup .cl-lt h4{font-size:16.5px}
+#v-setup .cl-ln b{color:var(--ink)}
+#v-setup .cl-go{min-height:44px!important;border-radius:8px}
+#v-setup .btn.cl-go:not(.pri):hover{border-color:var(--hpb);color:var(--hp);background:#fff}
+#v-setup .cl-empty:hover{border-color:var(--hp3);background:#f3faf8}
+#v-setup .cl-plan.on{border-color:var(--hpb);background:#f3faf8}
+#v-setup .cl-pill select{background-color:var(--hp2)!important;color:var(--hp);border-radius:8px}
+#v-setup .cl-pill select:focus{box-shadow:0 0 0 3px var(--hpb)!important}
+#v-setup .cl-card .pos-ls{background:#f6f7f9;border-radius:8px}
+/* Excel import */
+#v-setup .sx-files .dic{border-radius:8px;background:var(--hp2);color:var(--hp)}
+#v-setup .drop.over{border-color:var(--hp3);background:var(--hp2)}
+#v-setup .badge.req,#v-setup .sx-c.req{background:var(--hp2);color:var(--hp)}
+/* Storage and account */
+#v-setup .track.sto div{background:var(--hp)}
+#v-setup #stoCard .sto-r .track div{background:var(--hp3)}
+#v-setup #stoCard .sto-l h3::before{content:"";display:inline-block;width:3px;height:12px;margin-right:8px;vertical-align:-1px;background:var(--hp3)}
+#v-setup .track.sto.wn div{background:var(--wn)}#v-setup .track.sto.bad div{background:var(--bad)}
+#v-setup .sto-b{background:var(--hp2);color:var(--hp)!important}
+#v-setup .sx-av{background:var(--hp2);color:var(--hp)}
+#v-setup #stoCard .sto-h b{color:var(--ink)}
+/* laptops */
+@media(max-width:1380px){#v-setup .sx-lay{grid-template-columns:250px minmax(0,1fr)}}
+/* tablets: the menu becomes one row of choices above the page card */
+@media(max-width:1100px){
+  #v-setup .sx-lay{grid-template-columns:minmax(0,1fr);gap:12px}
+  .sx-aside{top:68px;padding:5px}
+  .sx-aside .hp-sh{display:none}
+  .sx-side{flex-direction:row;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .sx-side::-webkit-scrollbar{display:none}
+  .sx-side button{flex:1 0 auto;width:auto;min-height:46px;justify-content:center;padding:6px 14px;gap:10px}
+  .sx-side .nt{flex:none}
+  .sx-side .nt small{display:none}
+  .sx-side .sd{position:static}
+}
+@media(max-width:959px){.sx-aside{top:60px}}
+/* PDA and phone */
+@media(max-width:600px){
+  .sx-aside{position:static;padding:4px}
+  .sx-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+  .sx-side button{min-height:44px;padding:4px 10px;justify-content:flex-start;gap:8px}
+  .sx-side .ni{width:16px;height:16px}.sx-side button[aria-selected=true] .ni{border-width:5px}
+  .sx-side .nt b{font-size:13.5px}
+  #v-setup .sx-head{margin-bottom:12px}
+  #v-setup .sx-head h1{font-size:19px}
+  #v-setup .sx-head p{margin-left:14px;font-size:13px}
+  #v-setup .sx-pane{gap:12px}
+  #v-setup .ov-gr{padding:8px 12px}
+  #v-setup .ov-pc .ov-gh{display:none}
+}
 </style>
 </head>
 <body class="loc-D">
@@ -2533,18 +2624,21 @@ header.top{display:none}
       </section>
 
       <section id="v-setup" hidden>
-        <header class="sx-head">
-          <div class="sx-ht"><h1><span id="sxTitle">Dashboard</span><span class="sx-out" id="sxOut"></span></h1><p id="sxSub"></p></div>
-          <div class="sx-acts"><button type="button" class="btn" data-go="report"><svg class="i"><use href="#i-chart"/></svg>Report</button><button type="button" class="btn pri" data-go="scan"><svg class="i"><use href="#i-scan"/></svg>Go to counting</button></div>
-        </header>
         <div class="sx-lay">
-          <nav class="sx-side" id="sxTabs" role="tablist" aria-label="Setup sections" aria-orientation="vertical">
+          <aside class="sx-aside">
+          <h3 class="hp-sh" id="sxMenuH">Setup</h3>
+          <nav class="sx-side" id="sxTabs" role="tablist" aria-labelledby="sxMenuH" aria-orientation="vertical">
             <button type="button" role="tab" id="sxT-ov" data-sx="ov" aria-controls="stStatus" aria-selected="true"><span class="ni"><svg class="i"><use href="#i-target"/></svg></span><span class="nt"><b>Dashboard</b><small id="sxN1"></small></span><i class="sd" id="sxD1"></i></button>
             <button type="button" role="tab" id="sxT-list" data-sx="list" aria-controls="stList" aria-selected="false" tabindex="-1"><span class="ni"><svg class="i"><use href="#i-list"/></svg></span><span class="nt"><b>Count list</b><small id="sxN2"></small></span><i class="sd" id="sxD2"></i></button>
             <button type="button" role="tab" id="sxT-sess" data-sx="sess" aria-controls="stSess" aria-selected="false" tabindex="-1"><span class="ni"><svg class="i"><use href="#i-cal"/></svg></span><span class="nt"><b>Session &amp; scanner</b><small id="sxN3"></small></span></button>
             <button type="button" role="tab" id="sxT-more" data-sx="more" aria-controls="stMore" aria-selected="false" tabindex="-1"><span class="ni"><svg class="i"><use href="#i-db"/></svg></span><span class="nt"><b id="sxN4t">Storage &amp; account</b><small id="sxN4"></small></span></button>
           </nav>
+          </aside>
           <div class="sx-main">
+            <header class="sx-head">
+              <div class="sx-ht"><h1><span id="sxTitle">Dashboard</span><span class="sx-out" id="sxOut"></span></h1><p id="sxSub"></p></div>
+              <div class="sx-acts"><button type="button" class="btn" data-go="report"><svg class="i"><use href="#i-chart"/></svg>Report</button><button type="button" class="btn pri" data-go="scan"><svg class="i"><use href="#i-scan"/></svg>Go to counting</button></div>
+            </header>
             <!-- Overview -->
             <section class="sx-pane" id="stStatus" role="tabpanel" aria-labelledby="sxT-ov">
               <div class="card sx-card ov-empty" id="ovEmpty" hidden>
@@ -3854,9 +3948,7 @@ function ovRender(c) {
   const d = (l, v) => '<div><dt>' + l + '</dt><dd>' + v + '</dd></div>';
   $('#ovMeta').innerHTML = d('Source', L.demo ? 'Demo list' : pos ? 'POS (HangPopok)' : 'Excel file') + d('Products', '<b>' + N.toLocaleString() + '</b>') +
     (L.hasSys || pos ? d('System stock', esc(t(L.posAt || L.at))) : d('Loaded', esc(t(L.at)))) + d('Started', esc(st0 ? t(st0) : '–')) + d('Counter', esc(S.settings.counter || '–'));
-  const newer = pos && L.posSys === br && (POSX.stockAt[br] || 0) > (L.posAt || 0) + 60000;
-  $('#ovWarn').hidden = !newer;
-  if (newer) $('#ovWarnT').innerHTML = '<b>Newer POS stock is ready</b> (' + esc(t(POSX.stockAt[br])) + '). Press Refresh stock.';
+  $('#ovWarn').hidden = true;
   const rb = $('#ovRefresh2'); rb.hidden = !(pos && L.posSys === br); rb.disabled = !!posBusy || !posStock(); rb.lastChild.textContent = posBusy === 'refresh' ? 'Refreshing…' : 'Refresh stock';
   /* stock accuracy: counted products with system stock whose count matches */
   const chk = c.match + c.diff, acc = chk ? Math.round(c.match / chk * 100) : null;
@@ -4556,10 +4648,8 @@ function renderPos() {
   else stat.innerHTML = 'System stock · ' + esc(dm(POSX.stockAt[br])) + ' · ' + POSX.prods.length.toLocaleString() + ' products' + (POSX.sales && POSX.sales.to ? ' · sales up to ' + esc(dmy(POSX.sales.to)) : ' · sales history loads tonight');
   const L = P.count && !P.count.demo && P.count.posSys === br ? P.count : null;
   const nvN = (posBr.never || []).length;
-  const newer = !!L && (POSX.stockAt[br] || 0) > (L.posAt || 0) + 60000;
-  $('#posList').textContent = (L ? 'The count list uses stock from ' + t(L.posAt) + (newer ? '. Newer stock is ready: press Refresh stock.' : '.') : '') + (nvN ? (L ? ' · ' : '') + (nvN === 1 ? '1 product is' : nvN + ' products are') + ' set to Never count.' : '');
-  $('#posList').classList.toggle('new', newer);
-  const bd = $('#posBadge'); bd.hidden = !!msg; bd.className = 'cl-b ' + (newer ? 'w' : 'g'); bd.textContent = newer ? 'Newer stock ready' : 'Latest data';
+  $('#posList').textContent = (L ? 'The count list uses stock from ' + t(L.posAt) + '.' : '') + (nvN ? (L ? ' · ' : '') + (nvN === 1 ? '1 product is' : nvN + ' products are') + ' set to Never count.' : '');
+  $('#posBadge').hidden = true;
   const rb = $('#posRefresh');
   rb.disabled = !!posBusy || !st; rb.textContent = posBusy === 'refresh' ? 'Refreshing…' : 'Refresh stock';
   $('#posGrid').hidden = !!msg; $('#posSide').hidden = !!msg;
@@ -4578,7 +4668,7 @@ function renderPos() {
   if (td) {
     const gs = td.groups.slice(0, 3).join(', ') + (td.groups.length > 3 ? ' +' + (td.groups.length - 3) + ' more' : '');
     h += block('cl-main', "Today's List", '<span class="cl-b b">Daily</span>' + (/^Today's list/.test(used) ? '<span class="cl-b g"><i></i>In use</span>' : ''),
-      '<p>Day <b>' + td.day + '</b> of ' + td.PC + ' in the counting cycle' + (gs ? ' · Shelves today: <b>' + esc(gs) + '</b>' : '') + '</p>' + (td.off ? '<p class="wn">Sunday is not a count day: this is Saturday\'s list.</p>' : '') + (td.hasSales ? '' : '<p>Fast sellers are counted more often once sales history is loaded.</p>'),
+      '<p>Day <b>' + td.day + '</b> of ' + td.PC + ' in the counting cycle' + (gs ? ' · Shelves today: <b>' + esc(gs) + '</b>' : '') + '</p>' + (td.hasSales ? '' : '<p>Fast sellers are counted more often once sales history is loaded.</p>'),
       td.rows.length, {A: td.n.A, B: td.n.B, C: td.n.C}, td.neg, '<button class="btn pri cl-go" data-pact="today" title="Opens in a new tab"' + dis + '>Review Today\'s List' + arr + '</button>');
   }
   const an = tally(a.rows);
