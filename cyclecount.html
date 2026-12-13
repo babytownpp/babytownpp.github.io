@@ -461,68 +461,158 @@ details.demo .chips{margin-top:10px}
 .pact{display:flex;gap:8px;align-items:center}
 .pact span{flex:1}
 @media(max-width:1100px){.pos3{grid-template-columns:minmax(0,1fr)}}
-.rtag.ta{background:#dcfae6;color:#067647}
-.rtag.tb{background:#d1e9ff;color:#175cd3}
-.rtag.tc{background:#eaecf0;color:#344054}
-.rtag.tn{background:#fee4e2;color:#b42318}
-.rbox{display:flex;flex-direction:column;gap:12px}
-.rbox h3{margin:0}
-.rhd{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 18px}
-.rlg{margin:0;font-size:13px;color:var(--mut);line-height:1.6}
-.rlg b{color:var(--ink2)}
-.rtool{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
-.rtool .chips{flex:1 1 auto}
-.rtool .psrch{flex:0 1 600px}
-.rlist{overflow-y:auto;border:1px solid var(--line);border-radius:10px;min-height:0;flex:1}
-.rv{display:grid;grid-template-columns:24px 64px minmax(0,3fr) minmax(0,1.6fr) 72px 150px 100px 124px;align-items:center;gap:14px;padding:8px 16px;border-bottom:1px solid var(--line2);font-size:14px;cursor:pointer}
-.rv:last-child{border-bottom:0}
-.rv:hover:not(.rh){background:#f9fafb}
-.rv.off{opacity:.6;cursor:default}
-.rv.rh{position:sticky;top:0;z-index:1;background:#f9fafb;cursor:default;padding-top:10px;padding-bottom:10px;font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.03em;text-transform:uppercase}
-.rh button{all:unset;cursor:pointer;white-space:nowrap}
-.rh button:hover{color:var(--ink)}
-.rh button[aria-sort=ascending]::after{content:' ▲'}
-.rh button[aria-sort=descending]::after{content:' ▼'}
-.rh .r{justify-self:end}
-.rv input{width:20px;height:20px;margin:0}
-.rvp{width:64px;height:64px;border-radius:10px;background:var(--line2);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--mut)}
-.rvp img{width:100%;height:100%;object-fit:contain;background:#fff}
-.rvnm{min-width:0;display:flex;flex-direction:column;gap:2px}
-.rvnm b{font-size:15px;font-weight:600;overflow-wrap:anywhere}
-.rvnm small{font-size:12.5px;color:var(--mut)}
-.rvg{font-size:13px;color:var(--ink2);overflow-wrap:anywhere}
-.rvs{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
-.rvs.neg,.rvm .neg{color:var(--bad);font-weight:700}
-.rv .rvd .rtag{margin-left:0}
-.rvx{font-size:13px;color:var(--ink2)}
-.rvm{display:none}
-.rvn{min-height:34px;padding:0 10px;font-size:12.5px}
-.rmore{display:block;width:100%;border:0;background:#fff;padding:12px;font-weight:600;color:var(--brand);cursor:pointer}
-.rft{align-items:center}
-.rft .rnote{flex:1;margin:0;font-size:12.5px;color:var(--mut)}
-#rvF .chip{cursor:pointer}
-.dbox.rbox{max-width:1500px;width:calc(100vw - 32px);height:calc(100vh - 32px);height:calc(100dvh - 32px);max-height:none;padding:20px 24px}
-.rbox > *:not(.rlist),.pbox > *:not(.plist){flex:none}
+.rtag.rt-a{background:#dcfae6;color:#067647}
+.rtag.rt-b{background:#d1e9ff;color:#175cd3}
+.rtag.rt-c{background:#eaecf0;color:#344054}
+.rtag.rt-n{background:#fee4e2;color:#b42318}
+.pbox > *:not(.plist){flex:none}
 .dbox.pbox{max-width:560px}
 .psrch{flex-wrap:wrap}
 .psrch input{flex:1 1 240px}
-@media(max-width:899px){
-  .rv{grid-template-columns:22px 48px minmax(0,1fr) auto;gap:10px;padding:8px 10px}
-  .rv.rh,.rvd{display:none}
-  .rvm{display:block;font-size:12px;color:var(--mut);margin-top:2px}
-  .rvm .rtag{margin-left:4px}
-  .rvp{width:48px;height:48px}
-  .rvnm b{font-size:14px}
-}
 @media(max-width:600px){
-  .dbox.rbox{padding:16px;gap:10px;width:calc(100vw - 16px);height:calc(100vh - 16px);height:calc(100dvh - 16px)}
-  .rft{flex-wrap:wrap}
-  .rft .rnote{flex:1 1 100%}
-  #rvF{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px 2px}
-  #rvF .chip{flex:none}
   .psrch input{flex:1 1 100%}
   .psrch .btn{flex:1 1 120px}
-  .rvn{padding:0 8px;font-size:12px}
+}
+/* ---------- count list review: a full page in its own browser tab (cyclecount.html#review=…) ---------- */
+body.rmode{background:#f2f4f7}
+body.rmode .app{display:none}
+#rpage{min-height:100vh;display:flex;flex-direction:column}
+.rp-top{position:sticky;top:0;z-index:5;flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 28px;background:#fff;border-bottom:1px solid var(--line)}
+.rp-brand{display:flex;align-items:center;gap:12px;min-width:0}
+.rp-logo{flex:none;width:38px;height:38px;border-radius:10px;background:var(--ink);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.rp-brand b{display:block;font-size:15px}
+.rp-brand small{display:block;font-size:12px;color:var(--mut)}
+.rp-tr{display:flex;align-items:center;gap:14px}
+.rp-out{padding:3px 14px;border:1px solid var(--line);border-radius:10px;line-height:1.25;background:var(--bg)}
+.rp-out small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.rp-out b{font-size:14px;white-space:nowrap}
+.rp-me{font-size:13px;color:var(--mut)}
+.rp-me b{color:var(--ink2);font-weight:600}
+.rp-main{flex:1;width:100%;max-width:1680px;margin:0 auto;padding:20px 28px 110px}
+.rp-state{max-width:560px;width:100%;margin:10vh auto 0;text-align:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:40px 32px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.rp-state > b{font-size:20px;line-height:1.3}
+.rp-state p b{color:var(--ink)}
+.rp-state p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.6}
+.rp-state.err > b{color:var(--bad)}
+.rp-state .ico{width:60px;height:60px;border-radius:50%;background:var(--ok2);color:var(--ok);display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.rp-state.err .ico{background:var(--bad2);color:var(--bad)}
+.rp-state .ico .i{width:30px;height:30px;stroke-width:2.2}
+.rp-state .acts{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;justify-content:center}
+.rp-state .acts .btn{min-height:46px;padding:0 22px}
+.rp-spin{width:38px;height:38px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--brand);animation:rpspin .8s linear infinite;margin-bottom:6px}
+@keyframes rpspin{to{transform:rotate(360deg)}}
+.rp-head{margin-bottom:14px}
+.rp-crumb{font-size:12.5px;color:var(--mut);margin-bottom:4px}
+.rp-crumb span{margin:0 4px}
+.rp-crumb b{color:var(--ink2);font-weight:600}
+.rp-head h1{margin:0;font-size:24px;line-height:1.25;letter-spacing:-.015em}
+.rp-sub{margin:5px 0 0;font-size:14px;color:var(--ink2);line-height:1.55}
+.rp-sub .wn{color:var(--wn);font-weight:600}
+.rp-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.rp-kpi{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px 10px 18px;position:relative;display:flex;flex-direction:column;gap:0;min-width:0}
+.rp-kpi::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--k,#98a2b3)}
+.rp-kpi:hover{border-color:#d0d5dd;background:#fcfcfd}
+.rp-kpi:focus-visible{outline:3px solid #b2ccff;outline-offset:1px}
+.rp-kpi[aria-pressed=true]{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand);background:#f5f8ff}
+.rp-kpi small{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-kpi b{font-size:24px;line-height:1.25;font-variant-numeric:tabular-nums}
+.rp-kpi span{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-card{background:#fff;border:1px solid var(--line);border-radius:14px}
+.rp-tool{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
+.rp-search{flex:1 1 320px;max-width:520px;display:flex;align-items:center;gap:8px;height:42px;padding:0 12px;border:1px solid #d0d5dd;border-radius:10px;background:#fff;cursor:text}
+.rp-search:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand2)}
+.rp-search .i{width:18px;height:18px;color:var(--mut)}
+.rp-search input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:14.5px;color:var(--ink)}
+#rpGroup{height:42px;min-width:200px;max-width:360px;border:1px solid #d0d5dd;border-radius:10px;padding:0 10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+.rp-shown{margin-left:auto;font-size:13px;color:var(--mut)}
+.rp-t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.rp-t th{position:sticky;top:64px;z-index:2;background:#f9fafb;border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.rp-t th.rp-n,.rp-t td.rp-n{text-align:right}
+.rp-t th button{all:unset;cursor:pointer}
+.rp-t th button:hover{color:var(--ink)}
+.rp-t th button:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:3px}
+.rp-t th[aria-sort=ascending] button::after{content:" \25B2"}
+.rp-t th[aria-sort=descending] button::after{content:" \25BC"}
+.rp-t td{padding:7px 12px;border-bottom:1px solid var(--line2);vertical-align:middle}
+.rp-t tbody tr{cursor:pointer}
+.rp-t tbody tr:hover td{background:#f9fafb}
+.rp-t tbody tr.uns td{background:#fcfcfd}
+.rp-t tbody tr.uns td:not(.rp-c0):not(.rp-ac){opacity:.45}
+.rp-t tbody tr.off{cursor:default}
+.rp-t tbody tr.off td:not(.rp-ac){opacity:.55}
+.rp-t input[type=checkbox]{width:19px;height:19px;margin:0;cursor:pointer;accent-color:var(--brand);vertical-align:middle}
+.rp-t .rp-c0{width:22px;padding-left:18px;padding-right:4px}
+.rp-t .rp-cp{width:52px;padding-right:4px}
+.rp-ph{width:52px;height:52px;border-radius:10px;background:var(--line2);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--mut)}
+.rp-ph img{width:100%;height:100%;object-fit:contain;background:#fff}
+.rp-ph .i{width:22px;height:22px}
+.rp-pn b{display:block;font-weight:600;font-size:14.5px;line-height:1.35;overflow-wrap:anywhere}
+.rp-pn small{display:block;font-size:12.5px;color:var(--mut);margin-top:1px;font-variant-numeric:tabular-nums}
+.rp-pn .rp-m,.rp-pn .rp-mn{display:none}
+.rp-t td.rp-g{color:var(--ink2);font-size:13px;width:22%}
+.rp-t td.rp-n{font-variant-numeric:tabular-nums;font-weight:700;font-size:15px;width:96px}
+.rp-t td.rp-neg,.rp-m .rp-neg{color:var(--bad)}
+.rp-t td.rp-zero{color:var(--mut);font-weight:500}
+.rp-t td.rp-why{width:150px}
+.rp-t td.rp-nx{width:110px;color:var(--ink2);font-size:13px;white-space:nowrap}
+.rp-t .rtag{margin-left:0;font-size:11.5px;padding:1px 7px}
+.rp-t .rp-ac{width:1%;text-align:right;padding-right:18px;white-space:nowrap}
+.rp-t .rp-ac .btn{min-height:34px;padding:0 12px;font-size:13px}
+.rp-t tbody tr:last-child td{border-bottom:0}
+.rp-more{display:block;width:100%;border:0;border-top:1px solid var(--line);border-radius:0 0 14px 14px;background:#fff;padding:14px;font:inherit;font-weight:600;color:var(--brand);cursor:pointer}
+.rp-more:hover{background:var(--brand2)}
+.rp-empty{margin:0;padding:56px 16px;text-align:center;color:var(--mut);font-size:14.5px}
+.rp-bar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;align-items:center;gap:10px 24px;flex-wrap:wrap;padding:12px 28px;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(16,24,40,.06)}
+.rp-sel{flex:1 1 340px;font-size:14px;color:var(--ink2);min-width:0}
+.rp-sel b{font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+.rp-sel small{display:block;font-size:12.5px;color:var(--mut);margin-top:1px}
+.rp-keep{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;font-size:13.5px;padding:8px 14px;border-radius:10px;background:var(--wn2);border:1px solid var(--wn3);color:var(--wn)}
+.rp-keep label{display:inline-flex;align-items:center;gap:6px;color:var(--ink);cursor:pointer;font-weight:500}
+.rp-keep input{width:17px;height:17px;margin:0;accent-color:var(--brand)}
+.rp-act{margin-left:auto;display:flex;gap:10px}
+.rp-act .btn{min-height:46px;padding:0 22px}
+#rpGo.new{background:var(--bad);border-color:var(--bad)}
+@media(max-width:1280px){.rp-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.rp-me{display:none}.rp-sel small{display:none}}
+@media(max-width:899px){
+  .rp-top{height:58px;padding:0 12px}
+  .rp-brand small{display:none}
+  .rp-main{padding:14px 12px 170px}
+  .rp-head h1{font-size:21px}
+  .rp-kpis{gap:8px;margin-bottom:12px}
+  .rp-kpi{padding:8px 8px 8px 13px}.rp-kpi b{font-size:20px}.rp-kpi span{display:none}.rp-kpi small{font-size:10.5px;letter-spacing:.02em}
+  .rp-tool{padding:10px}
+  .rp-search{flex:1 1 100%;max-width:none}
+  #rpGroup{flex:1 1 100%;max-width:none;min-width:0}
+  .rp-shown{width:100%;margin:0}
+  .rp-t th{top:58px}
+  .rp-t .rp-w1{display:none}
+  .rp-pn .rp-m{display:block;font-size:12.5px;color:var(--mut);margin-top:3px;line-height:1.6}
+  .rp-pn .rp-mn{display:inline-flex;min-height:32px;padding:0 10px;font-size:12.5px;margin-top:5px}
+  .rp-pn > small{display:none}
+  .rp-pn .rp-m b{display:inline;font-size:inherit;font-weight:700;color:var(--ink)}
+  .rp-pn .rp-m b.rp-neg{color:var(--bad)}
+  .rp-mb{display:block}
+  .rp-kpi small{white-space:normal;line-height:1.25}
+  .rp-lg{display:none}
+  .rp-t td.rp-pn{padding-right:12px}
+  .rp-pn .rp-m .rtag{margin-left:2px}
+  .rp-ph{width:46px;height:46px}
+  .rp-t .rp-cp{width:46px}
+  .rp-t td{padding:8px 6px}
+  .rp-t .rp-c0{padding-left:10px}
+  .rp-t .rp-ac{padding-right:10px}
+  .rp-bar{padding:8px 12px 10px;gap:6px}
+  .rp-sel{width:100%;font-size:13.5px}.rp-sel b{font-size:16px}.rp-sel small{display:none}
+  .rp-keep{width:100%;padding:5px 10px;gap:4px 12px;font-size:13px}
+  .rp-act{width:100%;margin:0}.rp-act .btn{flex:1;padding:0 12px}
+  .rp-state{margin-top:6vh;padding:32px 20px}
+}
+@media(max-width:560px){
+  .rp-cl{display:none}
+  #rpClose{padding:0 10px;min-height:40px}
+  .rp-out{padding:2px 10px}
+  .rp-t .rp-ac .btn{padding:0 8px;font-size:12px}
+  #rpCancel{flex:0 0 auto}
 }
 /* overlays */
 .ov{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-start;justify-content:center;background:rgba(16,24,40,.5);overflow-y:auto}
@@ -1583,6 +1673,7 @@ header.top{display:none}
 <symbol id="i-rec" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9M19.5 4.5V9H15"/></symbol>
 <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3.5V8h4.5M9.5 12.5l5 5M14.5 12.5l-5 5"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5M18 13.5v5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h5"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
 <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 <symbol id="i-tdn" viewBox="0 0 24 24"><path d="M3 7l6 6 4-4 8 8M21 11v6h-6"/></symbol>
@@ -1610,6 +1701,52 @@ header.top{display:none}
 <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></symbol>
 <symbol id="i-free" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M8 8.5v7M11 8.5v7M14 8.5v3M17.5 14.5v6M14.5 17.5h6"/></symbol>
 </svg>
+<div id="rpage" hidden>
+  <header class="rp-top">
+    <div class="rp-brand"><span class="rp-logo">BT</span><div><b>Cycle Count</b><small>Count list review · <span class="km">ពិនិត្យបញ្ជីរាប់</span></small></div></div>
+    <div class="rp-tr">
+      <div class="rp-me" id="rpMe"></div>
+      <div class="rp-out"><small>Outlet</small><b id="rpOut">–</b></div>
+      <button class="btn" id="rpClose" aria-label="Close this tab"><svg class="i"><use href="#i-x"/></svg><span class="rp-cl">Close tab</span></button>
+    </div>
+  </header>
+  <main class="rp-main">
+    <div class="rp-state" id="rpState"><span class="rp-spin" aria-hidden="true"></span><b>Loading…</b><p>Signing in and reading the POS data.</p></div>
+    <div id="rpBody" hidden>
+      <div class="rp-head">
+        <div class="rp-crumb">Cycle count <span>›</span> Count list from POS <span>›</span> <b id="rpKind"></b></div>
+        <h1 id="rpTitle"></h1>
+        <p class="rp-sub" id="rpSub"></p>
+      </div>
+      <div class="rp-kpis" id="rpKpis" role="group" aria-label="Show products by why they are on the list"></div>
+      <section class="rp-card">
+        <div class="rp-tool">
+          <label class="rp-search"><svg class="i"><use href="#i-search"/></svg><input id="rpQ" type="search" placeholder="Search product name or barcode" autocomplete="off" aria-label="Search product name or barcode"></label>
+          <select id="rpGroup" aria-label="Product group"></select>
+          <span class="rp-shown" id="rpShown"></span>
+        </div>
+        <div class="rp-tw">
+          <table class="rp-t">
+            <thead><tr id="rpHead"></tr></thead>
+            <tbody id="rpRows"></tbody>
+          </table>
+          <p class="rp-empty" id="rpEmpty" hidden></p>
+          <button type="button" class="rp-more" id="rpMore" hidden></button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="rp-bar" id="rpBar" hidden>
+    <div class="rp-sel"><div><b id="rpSelN">0</b> of <span id="rpTotN">0</span> <span class="rp-lg">products</span> ticked to count</div><small id="rpNote"></small></div>
+    <div class="rp-keep" id="rpKeep" hidden>
+      <span><b id="rpCntN">0</b> <span class="rp-lg">products</span> already counted:</span>
+      <label><input type="radio" name="rpKeep" value="keep" checked> Keep counts</label>
+      <label><input type="radio" name="rpKeep" value="new"> Start a new count</label>
+    </div>
+    <div class="rp-act"><button class="btn" id="rpCancel">Cancel</button><button class="btn pri" id="rpGo">Load products</button></div>
+  </footer>
+</div>
+
 <div class="app">
   <aside class="side">
     <div class="logo"><span class="mark"><svg class="i"><use href="#i-scan"/></svg></span><div><b>Cycle Count</b><span>Baby Town · <span class="km">ឆែកស្តុក</span></span></div></div>
@@ -1767,7 +1904,7 @@ header.top{display:none}
                   <h3>Today's list <span class="badge rec">Recommended</span></h3>
                   <div class="pnum" id="posTodayN">–</div>
                   <p class="meta" id="posTodayM"></p>
-                  <button class="btn pri" data-pact="today">Review today's list</button>
+                  <button class="btn pri" data-pact="today" title="Opens in a new tab">Review today's list<svg class="i"><use href="#i-ext"/></svg></button>
                   <div class="pcfg">
                     <label>Whole outlet every <select id="posWeeks"><option value="1">1 week</option><option value="2">2 weeks</option><option value="4">4 weeks</option><option value="6">6 weeks</option><option value="8">8 weeks</option><option value="12">12 weeks</option></select></label>
                     <label><input type="checkbox" id="posSun"> Count on Sundays</label>
@@ -1783,7 +1920,7 @@ header.top{display:none}
                   <h3>Whole outlet</h3>
                   <div class="pnum" id="posAllN">–</div>
                   <p class="meta" id="posAllM"></p>
-                  <button class="btn" data-pact="all">Review whole outlet</button>
+                  <button class="btn" data-pact="all" title="Opens in a new tab">Review whole outlet<svg class="i"><use href="#i-ext"/></svg></button>
                 </div>
               </div>
             </div>
@@ -1854,12 +1991,6 @@ header.top{display:none}
   </div>
 </div>
 
-<div class="ov dlg" id="posRev" role="dialog" aria-modal="true" aria-labelledby="rvT" hidden><div class="dbox rbox">
-  <div class="rhd"><h3 id="rvT"></h3><p class="rlg" id="rvLg"></p></div>
-  <div class="rtool"><div class="chips" id="rvF"></div><div class="psrch"><input id="rvQ" type="search" placeholder="Search name or barcode" autocomplete="off"><button class="btn" id="rvAll">Tick shown</button><button class="btn" id="rvNone">Untick shown</button></div></div>
-  <div class="rlist" id="rvList"></div>
-  <div class="pact rft"><p class="rnote" id="rvNote"></p><button class="btn" id="rvCancel">Cancel</button><button class="btn pri" id="rvGo">Load</button></div>
-</div></div>
 <div class="ov dlg" id="planDlg" role="dialog" aria-modal="true" aria-labelledby="plT" hidden><div class="dbox pbox">
   <h3 id="plT">New plan</h3>
   <label class="fld">Plan name<input id="plName" maxlength="40" placeholder="e.g. Monday · Milk &amp; Formula"></label>
@@ -2975,10 +3106,13 @@ $('#stoCheck').addEventListener('click', async () => {
    and count lists made from the POS: Today's list (ABC cycle count), saved plans, whole outlet. */
 const POSX = {meta: null, prods: null, idx: new Map(), byId: new Map(), groups: [], stock: {}, stockAt: {}, sales: null, err: ''};
 const POS_IMG = 'https://s3-ap-southeast-1.amazonaws.com/hangpopok.com/product/';
+const rpHash = () => { const h = location.hash.slice(1); if (!/^review=/.test(h)) return null; const q = new URLSearchParams(h); return {kind: ['today', 'all', 'plan'].includes(q.get('review')) ? q.get('review') : 'today', id: q.get('id') || '', br: q.get('br') || ''} };
+let RP = rpHash(), rpRdy = {br: false, cnt: false};   /* RP: this tab is the count list review page */
+const rpChan = (() => { try { return new BroadcastChannel('cc-review') } catch (e) { return null } })();
 let posUn = [], posProdAt = 0, posSalesAt = 0, posBr = {plans: [], cycle: null, never: []}, posBusy = '', posCache = null, posRT = 0, posEdit = null, REV = null;
 /* why a product is on a POS list: A/B/C = fast/medium/slow seller (ABC by 90-day sales), N = negative stock */
 function tagH(it) {
-  const T = {A: ['A · fast seller', 'ta'], B: ['B · medium seller', 'tb'], C: ['C · slow seller', 'tc'], N: ['Negative stock', 'tn']}, t = it && T[it.tag];
+  const T = {A: ['A · fast seller', 'rt-a'], B: ['B · medium seller', 'rt-b'], C: ['C · slow seller', 'rt-c'], N: ['Negative stock', 'rt-n']}, t = it && T[it.tag];
   return t ? '<span class="rtag ' + t[1] + '">' + t[0] + '</span>' : '';
 }
 const posReady = () => !!POSX.prods;
@@ -3127,11 +3261,11 @@ function posFill(res, kind) {
   return {hit, miss};
 }
 /* use a list made from the POS as the count list (same questions as an Excel upload) */
-async function posUse(res) {
+async function posUse(res, pick, quiet) {
   let clearCloud = false;
   if (P.count && P.count.demo) { S = newState(S.settings); if (P.all && P.all.demo) P.all = null; $('#demoChips').innerHTML = '' }
   else if (Object.keys(S.counts).length) {
-    const v = await ask('Keep the counts already entered?', 'Counts are matched to the new list by barcode.', [{v: 'keep', label: 'Keep counts', cls: 'p'}, {v: 'new', label: 'Start a new count'}, {v: null, label: 'Cancel'}]);
+    const v = pick || await ask('Keep the counts already entered?', 'Counts are matched to the new list by barcode.', [{v: 'keep', label: 'Keep counts', cls: 'p'}, {v: 'new', label: 'Start a new count'}, {v: null, label: 'Cancel'}]);
     if (!v) return false;
     if (v === 'new') { await daySave(true); S = newState(S.settings); startPend = CLOUD ? S.session.started : 0; clearCloud = true }
   }
@@ -3139,102 +3273,226 @@ async function posUse(res) {
   if (CLOUD) { if (clearCloud) await cloudClearCounts(); await cloudPutList('count', res) }
   await sset('pCount', P.count); await sset('pAll', P.all); save();
   rebuild(); dayDirty();
-  toast(res.items.length + ' products loaded from the POS' + (res.dup ? ' (' + res.dup + ' repeated barcodes skipped)' : ''));
+  if (!quiet) toast(res.items.length + ' products loaded from the POS' + (res.dup ? ' (' + res.dup + ' repeated barcodes skipped)' : ''));
   renderAll();
   return true;
 }
-async function posLoad(kind, plan) {
-  if (posBusy) return;
-  const a = posActive();
-  if (!a) return;
-  let rows, label;
-  if (kind === 'today') { const t = posToday(); rows = t ? t.rows : []; label = "Today's list " + dmy(today()) }
-  else if (kind === 'all') { rows = a.rows; label = 'Whole outlet' }
-  else { const g = new Set(plan.groups || []); rows = a.rows.filter(x => g.has(x.it.group || '')); label = plan.name }
-  if (!rows.length && !(posBr.never || []).length) { toast('No products to count in this list', true); return }
-  posReview(kind, rows, label);
+/* ---------- count list review: a full page in its own browser tab ----------
+   cyclecount.html#review=today|all|plan&id=…&br=<outlet>. The main app stays open. The review tab signs in like
+   another device, saves the list to the cloud, and the app (and every scanner) gets it by itself. */
+function posOpen(kind, id) {
+  const url = location.href.split('#')[0] + '#review=' + kind + (id ? '&id=' + encodeURIComponent(id) : '') + '&br=' + encodeURIComponent(S.settings.branch) + '&t=' + Date.now().toString(36);
+  const w = window.open(url, 'ccReview');
+  if (!w) toast('The browser blocked the new tab. Allow pop-ups for this site.', true); else try { w.focus() } catch (e) {}
 }
+if (rpChan && !RP) rpChan.onmessage = e => { const d = e.data || {}; if (d.t === 'loaded' && d.br === S.settings.branch) toast(d.n.toLocaleString() + ' products loaded · ' + d.label) };
 
-/* Review before loading: untick what you do not want to count today, or set it to Never count */
-function posReview(kind, rows, label) {
-  const st = posStock() || {}, never = new Set(posBr.never || []);
-  const nev = [...never].map(pid => POSX.byId.get(pid)).filter(Boolean).map(it => ({it, s: st[it.pid] != null ? +st[it.pid] : 0, tag: ''}));
-  REV = {kind, label, rows, nev, never, sel: new Set(rows.map(x => x.it.pid)), f: '', q: '', n: 150, dirty: false, sort: null};
-  $('#rvQ').value = '';
-  $('#posRev').hidden = false; document.body.classList.add('modal');
-  revRender();
-  $('#rvList').scrollTop = 0;
-}
-function revClose() { $('#posRev').hidden = true; document.body.classList.remove('modal'); REV = null; focusScan() }
+const RPK = {today: "Today's list", all: 'Whole outlet', plan: 'Saved plan'};
+let rpPhase = '', rpDone = null;   // '' reviewing · 'busy' loading the list · 'done' loaded
 const revAct = () => REV.rows.filter(x => !REV.never.has(x.it.pid));
 function revNever() { const m = new Map(); REV.rows.concat(REV.nev).forEach(x => { if (REV.never.has(x.it.pid) && !m.has(x.it.pid)) m.set(x.it.pid, x) }); return [...m.values()] }
+const rpNeg = x => REV.kind === 'today' ? x.tag === 'N' : x.s < 0;
 function revShown() {
-  const q = REV.q.toLowerCase(), src = REV.f === 'X' ? revNever() : revAct().filter(x => !REV.f || x.tag === REV.f);
-  const out = q ? src.filter(x => x.it.name.toLowerCase().includes(q) || x.it.bc.toLowerCase().includes(q)) : src.slice();
-  const so = REV.sort;
+  const R = REV, q = R.q.toLowerCase();
+  let out = R.f === 'X' ? revNever() : revAct().filter(x => !R.f || (R.f === 'N' ? rpNeg(x) : x.tag === R.f));
+  if (R.g != null) out = out.filter(x => (x.it.group || '') === R.g);
+  if (q) out = out.filter(x => x.it.name.toLowerCase().includes(q) || x.it.bc.toLowerCase().includes(q) || (x.it.bc2 || '').toLowerCase().includes(q));
+  const so = R.sort;
   if (so) {
     const v = x => so.k === 'name' ? x.it.name : so.k === 'group' ? x.it.group || '' : so.k === 's' ? x.s : so.k === 'tag' ? 'ABCN'.indexOf(x.tag || 'C') : x.next || '9';
-    out.sort((a, b) => { const p = v(a), r = v(b); return (typeof p === 'number' ? p - r : String(p).localeCompare(String(r))) * so.d });
+    out = out.slice().sort((a, b) => { const p = v(a), r = v(b); return (typeof p === 'number' ? p - r : String(p).localeCompare(String(r))) * so.d });
   }
   return out;
 }
-function revFoot() {
-  const n = revAct().filter(x => REV.sel.has(x.it.pid)).length;
-  $('#rvGo').textContent = 'Load ' + n.toLocaleString() + ' products'; $('#rvGo').disabled = !n;
+/* what is still missing before the list can be made (null = ready) */
+function rpWait() {
+  const br = RP.br || S.settings.branch;
+  if (!CLOUD) return {err: 'The review page needs the cloud version of the app.'};
+  if (!user || !ME) return {msg: 'Signing in…'};
+  if (S.settings.branch !== br) return {err: 'Your user cannot count at ' + br + '. Ask a General Manager.'};
+  if (ACC && !ACC.has('setup')) return {err: 'Making count lists needs the Setup privilege. Ask a General Manager.'};
+  if (POSX.err) return {err: POSX.err};
+  if (!POSX.meta) return {msg: 'Waiting for the POS sync…'};
+  if (!POSX.prods) return {msg: 'Loading POS products…'};
+  if (POSX.meta.salesAt && posSalesAt !== POSX.meta.salesAt) return {msg: 'Loading sales history…'};
+  if (POSX.stockAt[br] === undefined) return {msg: 'Loading system stock…'};
+  if (!posStock()) return {err: br + ' is not connected to the POS yet.'};
+  if (!rpRdy.br || !rpRdy.cnt) return {msg: 'Reading the count session…'};
+  return null;
 }
-function revRender() {
-  const R = REV, act = revAct(), cnt = t => act.filter(x => x.tag === t).length, nv = revNever().length;
-  $('#rvT').textContent = R.label + ' · ' + act.length.toLocaleString() + ' products';
-  $('#rvLg').innerHTML = R.kind === 'today'
-    ? '<b>A</b> fast seller: every week · <b>B</b> medium: every 2 weeks · <b>C</b> slow: every ' + posCyc().weeks + ' weeks · <b>Negative stock</b>: every day until fixed'
-    : '<b>A</b> fast · <b>B</b> medium · <b>C</b> slow seller, by sales in the last 90 days.';
-  const chip = (f, l, n) => '<button type="button" class="chip" data-rf="' + f + '" aria-pressed="' + (R.f === f) + '">' + l + ' <em>' + n.toLocaleString() + '</em></button>';
-  $('#rvF').innerHTML = chip('', 'All', act.length) + chip('A', 'A fast', cnt('A')) + chip('B', 'B medium', cnt('B')) + chip('C', 'C slow', cnt('C')) + (cnt('N') ? chip('N', 'Negative', cnt('N')) : '') + chip('X', 'Never count', nv);
-  const shown = revShown();
-  const hd = (k, l, c) => '<button type="button" data-sort="' + k + '"' + (c ? ' class="' + c + '"' : '') + (R.sort && R.sort.k === k ? ' aria-sort="' + (R.sort.d > 0 ? 'ascending' : 'descending') + '"' : '') + '>' + l + '</button>';
-  $('#rvList').innerHTML = shown.length ? '<div class="rv rh"><span></span><span>Photo</span>' + hd('name', 'Product') + hd('group', 'Group') + hd('s', 'Stock', 'r') + hd('tag', 'Why') + hd('next', 'Next count') + '<span></span></div>' + shown.slice(0, R.n).map(x => {
-    const it = x.it, off = R.never.has(it.pid), nx = x.next && !off ? dmy(x.next).slice(0, 5) : '';
-    const pic = '<span class="rvp">' + (it.img ? '<img loading="lazy" alt="" src="' + esc(it.img) + '">' : '<svg class="i"><use href="#i-cube"/></svg>') + '</span>';
-    const mob = '<span class="rvm">' + (it.group ? esc(it.group) + ' · ' : '') + 'stock <span' + (x.s < 0 ? ' class="neg"' : '') + '>' + x.s + '</span>' + tagH(x) + (nx ? ' · next count ' + nx : '') + '</span>';
-    return '<div class="rv' + (off ? ' off' : '') + '" data-row="' + it.pid + '">' +
-      (off ? '<span></span>' : '<input type="checkbox" data-pid="' + it.pid + '"' + (R.sel.has(it.pid) ? ' checked' : '') + ' aria-label="Count ' + esc(it.name) + '">') + pic +
-      '<span class="rvnm"><b>' + esc(it.name) + '</b><small>' + esc(it.bc) + '</small>' + mob + '</span>' +
-      '<span class="rvd rvg">' + esc(it.group || '–') + '</span><span class="rvd rvs' + (x.s < 0 ? ' neg' : '') + '">' + x.s + '</span><span class="rvd">' + (tagH(x) || '–') + '</span><span class="rvd rvx">' + (nx || '–') + '</span>' +
-      (off ? '<button type="button" class="btn rvn" data-back="' + it.pid + '">Count again</button>' : '<button type="button" class="btn rvn" data-never="' + it.pid + '">Never count</button>') + '</div>';
-  }).join('') + (shown.length > R.n ? '<button type="button" class="rmore" data-more>Show ' + Math.min(300, shown.length - R.n) + ' more of ' + (shown.length - R.n).toLocaleString() + '</button>' : '')
-    : '<p class="rv">' + (R.f === 'X' ? 'No products are set to Never count.' : 'Nothing here.') + '</p>';
-  $('#rvNote').textContent = (R.kind === 'today' ? 'Unticked products come back on their next count day. ' : '') + '"Never count" removes a product from every POS list for ' + S.settings.branch + '.';
-  revFoot();
+function rpBuild() {
+  const a = posActive();
+  if (!a) return {err: 'The POS data is not ready.'};
+  let rows, label, td = null, plan = null;
+  if (RP.kind === 'today') { td = posToday(); rows = td ? td.rows : []; label = "Today's list " + dmy(today()) }
+  else if (RP.kind === 'plan') {
+    plan = (posBr.plans || []).find(x => x.id === RP.id);
+    if (!plan) return {err: 'This plan was not found. It may have been deleted.'};
+    const g = new Set(plan.groups || []); rows = a.rows.filter(x => g.has(x.it.group || '')); label = plan.name;
+  } else { rows = a.rows; label = 'Whole outlet' }
+  const st = posStock() || {}, never = new Set(posBr.never || []);
+  const nev = [...never].map(pid => POSX.byId.get(pid)).filter(Boolean).map(it => ({it, s: st[it.pid] != null ? +st[it.pid] : 0, tag: ''}));
+  REV = {kind: RP.kind, label, rows, nev, never, td, plan, sel: new Set(rows.map(x => x.it.pid)), f: '', q: '', g: null, n: 200, sort: null, stockAt: POSX.stockAt[S.settings.branch]};
+  $('#rpQ').value = ''; rpPhase = ''; rpDone = null;
+  document.title = RPK[RP.kind] + ' · ' + S.settings.branch + ' · Cycle Count';
+  return null;
 }
-$('#rvF').addEventListener('click', e => { const b = e.target.closest('[data-rf]'); if (!b || !REV) return; REV.f = REV.f === b.dataset.rf ? '' : b.dataset.rf; REV.n = 150; revRender(); $('#rvList').scrollTop = 0 });
-$('#rvQ').addEventListener('input', e => { if (!REV) return; REV.q = e.target.value.trim(); REV.n = 150; revRender() });
-$('#rvList').addEventListener('change', e => { const c = e.target; if (!REV || !c.matches('input[data-pid]')) return; const pid = Number(c.dataset.pid); if (c.checked) REV.sel.add(pid); else REV.sel.delete(pid); revFoot() });
-$('#rvList').addEventListener('click', e => {
-  if (!REV) return;
-  const nv = e.target.closest('[data-never]'), bk = e.target.closest('[data-back]'), mo = e.target.closest('[data-more]'), so = e.target.closest('[data-sort]');
-  if (so) { const k = so.dataset.sort; REV.sort = REV.sort && REV.sort.k === k ? (REV.sort.d > 0 ? {k, d: -1} : null) : {k, d: 1}; revRender(); return }
-  if (!nv && !bk && !mo && !e.target.matches('input')) {
-    const row = e.target.closest('.rv[data-row]:not(.off)'), c = row && row.querySelector('input[data-pid]');
-    if (c) { c.checked = !c.checked; const pid = Number(c.dataset.pid); if (c.checked) REV.sel.add(pid); else REV.sel.delete(pid); revFoot() }
+function rpState(o) {
+  const el = $('#rpState');
+  el.className = 'rp-state' + (o.err ? ' err' : '');
+  el.innerHTML = (o.done ? '<span class="ico"><svg class="i"><use href="#i-ok"/></svg></span>' : o.err ? '<span class="ico"><svg class="i"><use href="#i-warn"/></svg></span>' : '<span class="rp-spin" aria-hidden="true"></span>') +
+    '<b>' + esc(o.err || o.msg || o.title) + '</b>' + (o.text ? '<p>' + o.text + '</p>' : '') +
+    (o.done ? '<div class="acts"><button class="btn pri" data-rp="close">Close this tab</button><button class="btn" data-rp="count">Open counting</button></div>' : o.err ? '<div class="acts"><button class="btn" data-rp="close">Close this tab</button></div>' : '');
+}
+function rpRender() {
+  if (!RP) return;
+  $('#rpOut').textContent = RP.br || S.settings.branch;
+  $('#rpMe').innerHTML = ME ? 'Signed in as <b>' + esc(ME.name) + '</b>' : '';
+  let w = rpPhase === 'done' ? null : rpWait();
+  if (!w && !REV) w = rpBuild();
+  const show = !w && rpPhase !== 'done';
+  $('#rpState').hidden = show; $('#rpBody').hidden = !show; $('#rpBar').hidden = !show;
+  if (rpPhase === 'done') {
+    const d = rpDone;
+    rpState({done: 1, title: d.n.toLocaleString() + ' products loaded', text: '<b>' + esc(d.label) + '</b> is now the count list for ' + esc(S.settings.branch) + '. ' + (d.keep === 'new' ? 'A new count was started. ' : d.keep === 'keep' ? 'Counts already entered were kept. ' : '') + 'The app and the scanners update by themselves.' + (d.dup ? ' ' + d.dup + ' repeated barcodes were skipped.' : '')});
     return;
   }
-  if (nv) { const pid = Number(nv.dataset.never); REV.never.add(pid); REV.sel.delete(pid); REV.dirty = true; revRender() }
-  else if (bk) { const pid = Number(bk.dataset.back); REV.never.delete(pid); if (REV.rows.some(x => x.it.pid === pid)) REV.sel.add(pid); REV.dirty = true; revRender() }
-  else if (mo) { REV.n += 300; revRender() }
-});
-$('#rvAll').addEventListener('click', () => { if (!REV) return; revShown().forEach(x => { if (!REV.never.has(x.it.pid)) REV.sel.add(x.it.pid) }); revRender() });
-$('#rvNone').addEventListener('click', () => { if (!REV) return; revShown().forEach(x => REV.sel.delete(x.it.pid)); revRender() });
-$('#rvCancel').addEventListener('click', revClose);
-$('#rvGo').addEventListener('click', async () => {
-  if (!REV || posBusy) return;
-  const R = REV, rows = revAct().filter(x => R.sel.has(x.it.pid));
+  if (w) { rpState(w.err ? {err: w.err, text: 'Nothing was changed.'} : {msg: w.msg, text: 'This tab reads the same data as the app. The app stays open in the other tab.'}); return }
+  const R = REV, br = S.settings.branch, t = x => x ? dmy(ymd(x)) + ' ' + hm(x) : '–';
+  if (R.stockAt !== POSX.stockAt[br]) {   /* newer system stock arrived: show it (the list itself stays the same) */
+    const st = posStock() || {};
+    R.rows.concat(R.nev).forEach(x => { x.s = st[x.it.pid] != null ? +st[x.it.pid] : 0 });
+    R.stockAt = POSX.stockAt[br];
+  }
+  const act = revAct(), cnt = f => act.filter(x => f === 'N' ? rpNeg(x) : x.tag === f).length, nv = revNever().length, today_ = R.kind === 'today', wk = posCyc().weeks;
+  $('#rpKind').textContent = RPK[R.kind];
+  $('#rpTitle').textContent = R.kind === 'plan' ? R.label : R.kind === 'today' ? "Today's list · " + dmy(today()) : 'Whole outlet · ' + br;
+  const sub = [];
+  if (today_ && R.td) {
+    const gs = R.td.groups.slice(0, 4).join(', ') + (R.td.groups.length > 4 ? ' +' + (R.td.groups.length - 4) + ' more' : '');
+    sub.push('Day <b>' + R.td.day + '</b> of ' + R.td.PC + ' in the ' + wk + '-week cycle' + (gs ? ' · Shelves today: ' + esc(gs) : '') + (R.td.off ? ' · <span class="wn">Sunday is not a count day: this is Saturday\'s list</span>' : ''));
+  } else if (R.kind === 'plan') sub.push((R.plan.groups || []).length + ' product groups: ' + esc((R.plan.groups || []).slice(0, 5).map(g => g || 'No group').join(', ')) + ((R.plan.groups || []).length > 5 ? ' +' + ((R.plan.groups || []).length - 5) + ' more' : ''));
+  else sub.push('Every product with stock, or sold in the last 90 days. For a full stock-take.');
+  sub.push('System stock ' + t(POSX.stockAt[br]) + (POSX.sales && POSX.sales.to ? ' · Sales up to ' + dmy(POSX.sales.to) : ' · No sales history yet: A/B/C come after the first night sync'));
+  $('#rpSub').innerHTML = sub.join('<br>');
+  const kp = (f, l, n, s, col) => '<button type="button" class="rp-kpi" data-f="' + f + '" aria-pressed="' + (R.f === f) + '" style="--k:' + col + '"><small>' + l + '</small><b>' + n.toLocaleString() + '</b><span>' + s + '</span></button>';
+  const nSel = act.filter(x => R.sel.has(x.it.pid)).length;
+  $('#rpKpis').innerHTML = kp('', 'On the list', act.length, nSel.toLocaleString() + ' ticked', '#2563eb') +
+    kp('A', 'A · Fast sellers', cnt('A'), today_ ? 'Counted every week' : 'Top 80% of sales', '#12b76a') +
+    kp('B', 'B · Medium', cnt('B'), today_ ? 'Every 2 weeks' : 'Next 15% of sales', '#2e90fa') +
+    kp('C', 'C · Slow', cnt('C'), today_ ? 'Every ' + wk + ' weeks' : 'The rest', '#98a2b3') +
+    kp('N', 'Negative stock', cnt('N'), today_ ? 'Checked every day' : 'Stock below 0', '#f04438') +
+    kp('X', 'Never count', nv, 'Left off every list', '#475467');
+  /* group filter: the groups on this list */
+  const gm = new Map();
+  (R.f === 'X' ? revNever() : act).forEach(x => gm.set(x.it.group || '', (gm.get(x.it.group || '') || 0) + 1));
+  if (R.g != null && !gm.has(R.g)) gm.set(R.g, 0);
+  const gl = [...gm.keys()].sort((a, b) => (a || '￿').localeCompare(b || '￿'));
+  $('#rpGroup').innerHTML = '<option value="*">All groups (' + gl.length + ')</option>' + gl.map(g => '<option value="g:' + esc(g) + '">' + esc(g || 'No group') + ' (' + gm.get(g) + ')</option>').join('');
+  $('#rpGroup').value = R.g == null ? '*' : 'g:' + R.g;
+  const shown = revShown(), live = shown.filter(x => !R.never.has(x.it.pid)), on = live.filter(x => R.sel.has(x.it.pid)).length;
+  $('#rpShown').textContent = 'Showing ' + Math.min(shown.length, R.n).toLocaleString() + ' of ' + shown.length.toLocaleString();
+  const hd = (k, l, c) => '<th' + (c ? ' class="' + c + '"' : '') + (R.sort && R.sort.k === k ? ' aria-sort="' + (R.sort.d > 0 ? 'ascending' : 'descending') + '"' : '') + '><button type="button" data-sort="' + k + '">' + l + '</button></th>';
+  $('#rpHead').innerHTML = '<th class="rp-c0">' + (live.length ? '<input type="checkbox" id="rpAllC" aria-label="Tick or untick all shown"' + (on && on === live.length ? ' checked' : '') + '>' : '') + '</th><th class="rp-cp">Photo</th>' +
+    hd('name', 'Product') + hd('group', 'Group', 'rp-w1') + hd('s', 'System stock', 'rp-n rp-w1') + hd('tag', 'Why', 'rp-w1') + (today_ ? hd('next', 'Next count', 'rp-w1') : '') + '<th class="rp-ac rp-w1"></th>';
+  const ac = $('#rpAllC'); if (ac) ac.indeterminate = on > 0 && on < live.length;
+  const nxD = s => { if (!s) return ''; const d = new Date(s + 'T00:00:00'); return d.toLocaleDateString('en-GB', {weekday: 'short'}) + ' ' + dmy(s).slice(0, 5) };
+  $('#rpRows').innerHTML = shown.slice(0, R.n).map(x => {
+    const it = x.it, off = R.never.has(it.pid), sel = R.sel.has(it.pid), nx = today_ && x.next && !off ? nxD(x.next) : '';
+    const sc = x.s < 0 ? ' rp-neg' : x.s === 0 ? ' rp-zero' : '';
+    return '<tr data-row="' + it.pid + '"' + (off ? ' class="off"' : sel ? '' : ' class="uns"') + '>' +
+      '<td class="rp-c0">' + (off ? '' : '<input type="checkbox" data-pid="' + it.pid + '"' + (sel ? ' checked' : '') + ' aria-label="Count ' + esc(it.name) + '">') + '</td>' +
+      '<td class="rp-cp"><span class="rp-ph">' + (it.img ? '<img loading="lazy" alt="" src="' + esc(it.img) + '">' : '<svg class="i"><use href="#i-cube"/></svg>') + '</span></td>' +
+      '<td class="rp-pn"><b>' + esc(it.name) + '</b><small>' + esc(it.bc) + '</small><span class="rp-m"><span class="rp-mb">' + esc(it.bc) + (it.group ? ' · ' + esc(it.group) : '') + '</span>stock <b class="' + (x.s < 0 ? 'rp-neg' : '') + '">' + x.s + '</b>' + (off ? '' : tagH(x)) + (nx ? ' · next ' + nx : '') + '</span>' + (off ? '<button type="button" class="btn rp-mn" data-back="' + it.pid + '">Count again</button>' : '<button type="button" class="btn rp-mn" data-never="' + it.pid + '">Never count</button>') + '</td>' +
+      '<td class="rp-g rp-w1">' + esc(it.group || '–') + '</td><td class="rp-n rp-w1' + sc + '">' + x.s.toLocaleString() + '</td><td class="rp-why rp-w1">' + (off ? '<span class="rtag rt-c">Never count</span>' : tagH(x) || '–') + '</td>' + (today_ ? '<td class="rp-nx rp-w1">' + (nx || '–') + '</td>' : '') +
+      '<td class="rp-ac rp-w1">' + (off ? '<button type="button" class="btn" data-back="' + it.pid + '">Count again</button>' : '<button type="button" class="btn" data-never="' + it.pid + '">Never count</button>') + '</td></tr>';
+  }).join('');
+  $('#rpEmpty').hidden = !!shown.length;
+  $('#rpEmpty').textContent = R.f === 'X' ? 'No products are set to Never count.' : R.q || R.g != null || R.f ? 'No products match. Clear the search or the filters.' : 'There is nothing to count in this list.';
+  const more = shown.length - R.n;
+  $('#rpMore').hidden = more <= 0; $('#rpMore').textContent = more > 0 ? 'Show ' + Math.min(300, more) + ' more · ' + more.toLocaleString() + ' not shown' : '';
+  $('#rpNote').textContent = (today_ ? 'Unticked products come back on their next count day. ' : '') + 'Never count is saved at once and leaves the product off every POS list for ' + br + '.';
+  rpFoot();
+}
+function rpFoot() {
+  const R = REV, act = revAct(), n = act.filter(x => R.sel.has(x.it.pid)).length, c = Object.keys(S.counts).length, busy = rpPhase === 'busy';
+  $('#rpSelN').textContent = n.toLocaleString(); $('#rpTotN').textContent = act.length.toLocaleString();
+  $('#rpKeep').hidden = !c; $('#rpCntN').textContent = c.toLocaleString();
+  const nw = !!c && (document.querySelector('input[name=rpKeep]:checked') || {}).value === 'new';
+  const g = $('#rpGo');
+  g.textContent = busy ? 'Loading…' : 'Load ' + n.toLocaleString() + ' products' + (nw ? ' · new count' : '');
+  g.classList.toggle('new', nw); g.disabled = !n || busy; $('#rpCancel').disabled = busy;
+  const k = $('#rpKpis [data-f=""] span'); if (k) k.textContent = n.toLocaleString() + ' ticked';
+  const ac = $('#rpAllC');
+  if (ac) { const live = revShown().filter(x => !R.never.has(x.it.pid)), on = live.filter(x => R.sel.has(x.it.pid)).length; ac.checked = !!on && on === live.length; ac.indeterminate = on > 0 && on < live.length }
+}
+/* after a filter change, bring the top of the table into view (only when it has scrolled away) */
+function rpTop() { const c = $('.rp-card'), y = c.getBoundingClientRect().top; if (y < 64) window.scrollBy(0, y - 72) }
+function rpTick(pid, on) {
+  if (on) REV.sel.add(pid); else REV.sel.delete(pid);
+  const tr = $('#rpRows').querySelector('tr[data-row="' + pid + '"]'); if (tr) { tr.classList.toggle('uns', !on); const c = tr.querySelector('input[data-pid]'); if (c) c.checked = on }
+  rpFoot();
+}
+async function rpNever(pid, on) {
+  if (on) { REV.never.add(pid); REV.sel.delete(pid) } else { REV.never.delete(pid); if (REV.rows.some(x => x.it.pid === pid)) REV.sel.add(pid) }
+  posBr.never = [...REV.never]; posCache = null; rpRender();
+  await posSaveBranch('posNever', posBr.never);
+}
+function rpCloseTab() {
+  window.close();
+  setTimeout(() => { history.replaceState(null, '', location.href.split('#')[0] + '#setup'); location.reload() }, 300);   /* the browser did not let this tab close: show the app here */
+}
+async function rpLoad() {
+  if (!REV || rpPhase) return;
+  const R = REV, st = posStock() || {};
+  const rows = revAct().filter(x => R.sel.has(x.it.pid)).map(x => Object.assign({}, x, {s: st[x.it.pid] != null ? +st[x.it.pid] : 0}));
   if (!rows.length) return;
-  if (R.dirty) { posBr.never = [...R.never]; posCache = null; posSaveBranch('posNever', posBr.never) }
-  revClose();
-  posBusy = 'load'; renderPos();
-  try { await posUse(posList(rows, R.label)) } catch (e) { toast(e.message || 'Could not load the list', true) }
-  posBusy = ''; renderAll();
-});
+  const keep = Object.keys(S.counts).length ? (document.querySelector('input[name=rpKeep]:checked') || {}).value || 'keep' : '';
+  rpPhase = 'busy'; rpFoot();
+  try {
+    const res = posList(rows, R.label);
+    if (!await posUse(res, keep || null, true)) { rpPhase = ''; rpRender(); return }
+    rpDone = {n: res.items.length, label: R.label, keep, dup: res.dup}; rpPhase = 'done';
+    if (rpChan) rpChan.postMessage({t: 'loaded', br: S.settings.branch, n: res.items.length, label: R.label});
+  } catch (e) { rpPhase = ''; toast(e.message || 'Could not load the list', true) }
+  rpRender();
+}
+if (RP) {
+  $('#rpKpis').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b || !REV) return; REV.f = REV.f === b.dataset.f ? '' : b.dataset.f; REV.n = 200; rpRender(); rpTop() });
+  $('#rpQ').addEventListener('input', e => { if (!REV) return; REV.q = e.target.value.trim(); REV.n = 200; rpRender(); rpTop() });
+  $('#rpGroup').addEventListener('change', e => { if (!REV) return; const v = e.target.value; REV.g = v === '*' ? null : v.slice(2); REV.n = 200; rpRender(); rpTop() });
+  $('#rpHead').addEventListener('click', e => {
+    const so = e.target.closest('[data-sort]'); if (!so || !REV) return;
+    const k = so.dataset.sort; REV.sort = REV.sort && REV.sort.k === k ? (REV.sort.d > 0 ? {k, d: -1} : null) : {k, d: 1}; rpRender();
+  });
+  $('#rpHead').addEventListener('change', e => { if (!REV || e.target.id !== 'rpAllC') return; const on = e.target.checked; revShown().forEach(x => { if (!REV.never.has(x.it.pid)) { if (on) REV.sel.add(x.it.pid); else REV.sel.delete(x.it.pid) } }); rpRender() });
+  $('#rpRows').addEventListener('change', e => { const c = e.target; if (!REV || !c.matches('input[data-pid]')) return; rpTick(Number(c.dataset.pid), c.checked) });
+  $('#rpRows').addEventListener('click', e => {
+    if (!REV || rpPhase) return;
+    const nv = e.target.closest('[data-never]'), bk = e.target.closest('[data-back]');
+    if (nv) { rpNever(Number(nv.dataset.never), true); return }
+    if (bk) { rpNever(Number(bk.dataset.back), false); return }
+    if (e.target.matches('input')) return;
+    const tr = e.target.closest('tr[data-row]:not(.off)'); if (!tr) return;
+    const pid = Number(tr.dataset.row); rpTick(pid, !REV.sel.has(pid));
+  });
+  $('#rpMore').addEventListener('click', () => { if (!REV) return; REV.n += 300; rpRender() });
+  $('#rpKeep').addEventListener('change', rpFoot);
+  $('#rpGo').addEventListener('click', rpLoad);
+  $('#rpCancel').addEventListener('click', rpCloseTab);
+  $('#rpClose').addEventListener('click', rpCloseTab);
+  $('#rpState').addEventListener('click', e => {
+    const b = e.target.closest('[data-rp]'); if (!b) return;
+    if (b.dataset.rp === 'close') rpCloseTab();
+    else { history.replaceState(null, '', location.href.split('#')[0] + '#scan'); location.reload() }
+  });
+  /* the app opened this tab again (a new review): start over with the new list; leaving the review shows the app */
+  window.addEventListener('hashchange', () => {
+    const h = rpHash();
+    if (!h || h.br !== RP.br) { location.reload(); return }
+    RP = h; REV = null; rpPhase = ''; rpDone = null; rpRender(); window.scrollTo(0, 0);
+  });
+}
 
 /* Refresh stock: ask the POS now (only this outlet), then update the count list's system stock */
 async function posRefresh() {
@@ -3267,9 +3525,9 @@ $('#posGrid').addEventListener('click', e => {
   const b = e.target.closest('[data-pact]');
   if (!b || b.disabled) return;
   const act = b.dataset.pact, plans = posBr.plans || [];
-  if (act === 'today' || act === 'all') posLoad(act);
+  if (act === 'today' || act === 'all') posOpen(act);
   else if (act === 'new') posOpenPlan(null);
-  else if (act === 'load' || act === 'edit') { const pl = plans.find(x => x.id === b.dataset.id); if (!pl) return; if (act === 'load') posLoad('plan', pl); else posOpenPlan(pl) }
+  else if (act === 'load' || act === 'edit') { const pl = plans.find(x => x.id === b.dataset.id); if (!pl) return; if (act === 'load') posOpen('plan', pl.id); else posOpenPlan(pl) }
 });
 async function posSaveBranch(field, value) {
   if (!CLOUD || !user) return;
@@ -3360,11 +3618,11 @@ function renderPos() {
   const plans = posBr.plans || [];
   $('#posPlans').innerHTML = plans.length ? plans.map(pl => {
     const n = (pl.groups || []).reduce((s, g) => s + (a.grp.get(g) || 0), 0);
-    return '<div class="pplan"><b>' + esc(pl.name) + '</b><small>' + (pl.groups || []).length + ' groups · ' + n.toLocaleString() + ' products</small><div class="pb"><button class="btn pri" data-pact="load" data-id="' + esc(pl.id) + '"' + (posBusy ? ' disabled' : '') + '>Load</button><button class="btn" data-pact="edit" data-id="' + esc(pl.id) + '"' + (posBusy ? ' disabled' : '') + '>Edit</button></div></div>';
+    return '<div class="pplan"><b>' + esc(pl.name) + '</b><small>' + (pl.groups || []).length + ' groups · ' + n.toLocaleString() + ' products</small><div class="pb"><button class="btn pri" data-pact="load" data-id="' + esc(pl.id) + '" title="Opens in a new tab"' + (posBusy ? ' disabled' : '') + '>Review<svg class="i"><use href="#i-ext"/></svg></button><button class="btn" data-pact="edit" data-id="' + esc(pl.id) + '"' + (posBusy ? ' disabled' : '') + '>Edit</button></div></div>';
   }).join('') : '<p class="meta">No plans yet.</p>';
 }
 
-function renderAll() { renderHead(); if (tab === 'scan') renderScan(); if (tab === 'report') renderReport(); if (tab === 'setup') renderSetup() }
+function renderAll() { if (RP) { rpRender(); return } renderHead(); if (tab === 'scan') renderScan(); if (tab === 'report') renderReport(); if (tab === 'setup') renderSetup() }
 
 function fillBranches(list) {
   const sel = $('#setBranch'), cur = S.settings.branch;
@@ -3618,7 +3876,7 @@ async function syncList(kind, meta) {
 }
 function detach() { unsubs.forEach(f => { try { f() } catch (e) {} }); unsubs = [] }
 function attach() {
-  detach(); DAY = null; DAYS = {}; STARTED_OK = false; startW = false; startPend = 0;
+  detach(); DAY = null; DAYS = {}; STARTED_OK = false; startW = false; startPend = 0; rpRdy = {br: false, cnt: false};
   const ref = bRef();
   posWatch();
   unsubs.push(ref.collection('days').doc('_index').onSnapshot(x => { DAYS = x.exists ? x.data() || {} : {}; if (tab === 'report') renderDaySel() }, cloudErr));
@@ -3630,7 +3888,7 @@ function attach() {
     else if (!(snap.metadata && snap.metadata.fromCache) && !startW) { startW = true; bRef().set({started: S.session.started}, {merge: true}).catch(cloudErr) }
     if (S.session.date < today()) { S.session.date = today(); bRef().set({date: S.session.date}, {merge: true}).catch(cloudErr) }
     S.fin = {c: {}, r: {}}; ['c', 'r'].forEach(sc => LK.forEach(k => { const v = d['fin_' + sc + k]; if (v) S.fin[sc][k] = v }));
-    posBr = {plans: Array.isArray(d.posPlans) ? d.posPlans : [], cycle: d.posCycle || null, never: Array.isArray(d.posNever) ? d.posNever : []};
+    posBr = {plans: Array.isArray(d.posPlans) ? d.posPlans : [], cycle: d.posCycle || null, never: Array.isArray(d.posNever) ? d.posNever : []}; rpRdy.br = true;
     try { await syncList('count', d.countMeta || null); await syncList('all', d.allMeta || null) } catch (e) { cloudErr(e) }
     rebuild(); save(); renderAll();
   }, cloudErr));
@@ -3638,7 +3896,7 @@ function attach() {
   unsubs.push(ref.collection('counts').onSnapshot(qs => {
     const isF = (id, x) => !!(x && (x.free || /^free_/.test(id)));
     const putF = x => { if (x && x.fbc) S.free[x.fbc] = {fbc: x.fbc, code: x.code || x.fbc, name: x.name || '', ppc: x.ppc || null, first: x.first || x.at || 0, at: x.at || 0, loc: Object.assign({U: null, D: null, B: null}, x.loc || {})} };
-    if (first) { first = false; const fresh = {}; S.free = {}; qs.docs.forEach(d => { const x = d.data(); if (isF(d.id, x)) putF(x); else fresh[x.bc || d.id] = {rounds: x.rounds || []} }); S.counts = fresh; save(); renderAll(); return }
+    if (first) { first = false; const fresh = {}; S.free = {}; qs.docs.forEach(d => { const x = d.data(); if (isF(d.id, x)) putF(x); else fresh[x.bc || d.id] = {rounds: x.rounds || []} }); S.counts = fresh; rpRdy.cnt = true; save(); renderAll(); return }
     qs.docChanges().forEach(c => { const d = c.doc.data(), bc = d.bc || c.doc.id; if (isF(c.doc.id, d)) { if (c.type === 'removed') { if (d.fbc) delete S.free[d.fbc] } else putF(d) } else if (c.type === 'removed') delete S.counts[bc]; else S.counts[bc] = {rounds: d.rounds || []} });
     save(); renderAll();
   }, cloudErr));
@@ -3669,7 +3927,7 @@ async function cloudStart() {
     const mine = me.role === 'gm' || (me.outlets || []).includes('ALL') ? brs : brs.filter(b => (me.outlets || []).includes(b));
     BRS = mine.length ? mine : brs.slice(0, 1); fillBranches(BRS);
     /* the outlet chosen at the top of the Returns app (or last time here) is the branch to count */
-    if (!outDone) { outDone = true; const o0 = lsG('bt_outlet'); if (o0 && BRS.includes(o0) && o0 !== S.settings.branch) { S.settings.branch = o0; S.counts = {}; S.free = {}; save(); $('#setBranch').value = o0; if (attached) attach() } }
+    if (!outDone) { outDone = true; const o0 = RP && RP.br ? RP.br : lsG('bt_outlet'); if (o0 && BRS.includes(o0) && o0 !== S.settings.branch) { S.settings.branch = o0; S.counts = {}; S.free = {}; save(); $('#setBranch').value = o0; if (attached) attach() } }
     HAS = has; ROLE = me.role === 'gm' ? 'General Manager' : (r ? r.name || '' : '');
     const nm = appCfg.company || 'Baby Town'; $('#bName').textContent = nm; $('#bMark').textContent = initials(nm) || 'BT';
     let anyRR = false; document.querySelectorAll('#tmRR [data-rr]').forEach(m => { m.hidden = !(has('app.returns') && has('rr.' + m.dataset.rr)); anyRR = anyRR || !m.hidden }); $('#tmRR').hidden = !anyRR;
@@ -4282,6 +4540,7 @@ async function start() {
   document.body.classList.toggle('mode-rec', modeRec());
   document.body.classList.toggle('mode-free', modeFree());
   document.querySelector('meta[name=theme-color]').content = modeRec() ? '#b54708' : modeFree() ? '#0e7490' : '#2563eb';
+  if (RP) { document.body.classList.add('rmode'); $('#rpage').hidden = false; if (RP.br) S.settings.branch = RP.br; rpRender() }
   const h0 = location.hash.slice(1); showTab(['scan', 'report', 'setup'].includes(h0) ? h0 : 'scan');   /* shortcuts from the Home page */
   if (CLOUD) { document.body.classList.add('ccwait'); setTimeout(() => { if (document.body.classList.contains('ccwait')) $('#login').hidden = false }, 3000); cloudStart() }
 }
