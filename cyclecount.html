@@ -3635,7 +3635,7 @@ $('#hamBtn').addEventListener('click', () => {
   const has = HAS || (() => true), it = (href, i, l) => '<a class="hp-i" href="' + href + '"><svg class="i"><use href="#i-' + i + '"/></svg><span>' + l + '</span></a>';
   const rr = [['dash', 'apps', 'Dashboard'], ['ng', 'alert', 'Not Good'], ['sup', 'truck', 'Supplier'], ['good', 'cube', 'Good']].filter(x => has('app.returns') && has('rr.' + x[0]));
   const pages = [it('index.html#home', 'home', 'Home')].concat(rr.map(x => it('index.html#' + x[0], x[1], x[2])),
-    ['scan', 'report', 'setup'].filter(canTab).map(k => '<button type="button" class="hp-i' + (tab === k ? ' on' : '') + '" data-ccm="' + k + '"><svg class="i"><use href="#i-' + (k === 'scan' ? 'scan' : k === 'report' ? 'chart' : 'set') + '"/></svg><span>Cycle Count: ' + TITLES[k][0] + '</span></button>'));
+    (canTab('setup') ? ['<button type="button" class="hp-i' + (tab === 'setup' && sxTab === 'ov' ? ' on' : '') + '" data-ccm="dash"><svg class="i"><use href="#i-target"/></svg><span>Cycle Count: Dashboard</span></button>'] : []).concat(['scan', 'report', 'setup'].filter(canTab).map(k => '<button type="button" class="hp-i' + (tab === k ? ' on' : '') + '" data-ccm="' + k + '"><svg class="i"><use href="#i-' + (k === 'scan' ? 'scan' : k === 'report' ? 'chart' : 'set') + '"/></svg><span>Cycle Count: ' + TITLES[k][0] + '</span></button>')));
   const secs = [['general', 'apps', 'Company', has('set.company') || has('set.branches')], ['users', 'user', 'Users', has('adm.users')], ['roles', 'shield', 'Privileges', has('adm.roles')],
     ['account', 'key', 'My account', true], ['data', 'db', 'Backup', has('backup') || has('adm.restore')],
     ['returns', 'swap', 'Returns settings', has('app.returns') && (has('set.limits') || has('export') || has('adm.import') || has('adm.wipe'))]].filter(x => x[3]);
@@ -4669,7 +4669,7 @@ function renderPos() {
     const gs = td.groups.slice(0, 3).join(', ') + (td.groups.length > 3 ? ' +' + (td.groups.length - 3) + ' more' : '');
     h += block('cl-main', "Today's List", '<span class="cl-b b">Daily</span>' + (/^Today's list/.test(used) ? '<span class="cl-b g"><i></i>In use</span>' : ''),
       '<p>Day <b>' + td.day + '</b> of ' + td.PC + ' in the counting cycle' + (gs ? ' · Shelves today: <b>' + esc(gs) + '</b>' : '') + '</p>' + (td.hasSales ? '' : '<p>Fast sellers are counted more often once sales history is loaded.</p>'),
-      td.rows.length, {A: td.n.A, B: td.n.B, C: td.n.C}, td.neg, '<button class="btn pri cl-go" data-pact="today" title="Opens in a new tab"' + dis + '>Review Today\'s List' + arr + '</button>');
+      td.rows.length, {A: td.n.A, B: td.n.B, C: td.n.C}, td.neg, '<button class="btn cl-go" data-pact="today" title="Opens in a new tab"' + dis + '>Review Today\'s List' + arr + '</button>');
   }
   const an = tally(a.rows);
   h += block('', 'Whole Outlet', '<span class="cl-b n">Stock-take</span>' + (used === 'Whole outlet' ? '<span class="cl-b g"><i></i>In use</span>' : ''),
@@ -5604,7 +5604,7 @@ async function start() {
   document.body.classList.toggle('mode-free', modeFree());
   document.querySelector('meta[name=theme-color]').content = modeRec() ? '#b54708' : modeFree() ? '#0e7490' : '#2563eb';
   if (RP) { document.body.classList.add('rmode'); $('#rpage').hidden = false; if (RP.br) S.settings.branch = RP.br; rpRender() }
-  const h0 = location.hash.slice(1); showTab(['scan', 'report', 'setup'].includes(h0) ? h0 : 'scan');   /* shortcuts from the Home page */
+  const h0 = location.hash.slice(1); if (h0 === 'dash' && canTab('setup')) { sxTab = 'ov'; showTab('setup') } else showTab(['scan', 'report', 'setup'].includes(h0) ? h0 : 'scan');   /* shortcuts from the Home page and the Returns app menu */
   if (CLOUD && !posDev) posDev = posFromDevice();   /* POS products from this device while signing in */
   if (CLOUD) { document.body.classList.add('ccwait'); setTimeout(() => { if (document.body.classList.contains('ccwait')) $('#login').hidden = false }, 3000); cloudStart() }
 }
