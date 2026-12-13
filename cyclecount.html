@@ -474,29 +474,24 @@ details.demo .chips{margin-top:10px}
   .psrch .btn{flex:1 1 120px}
 }
 /* ---------- count list review: a full page in its own browser tab (cyclecount.html#review=…) ---------- */
-body.rmode{background:#f4f6f9}
+/* same look as the HangPopok product list: filters on the left, table with a green header on the right */
+body.rmode{background:#f2f4f7}
 body.rmode .app{display:none}
-#rpage{--ln:#e4e7ec;--ln2:#f0f2f5;--hd:#f9fafb;--tbh:56px;--chh:0px;min-height:100vh;display:flex;flex-direction:column;font-size:14.5px}
+#rpage{--ln:#e4e7ec;--ln2:#eef0f3;--tl:#0f7f68;--tl2:#e7f6f2;--tl3:#16a085;--lk:#175cd3;--tbh:56px;height:100vh;display:flex;flex-direction:column;font-size:14.5px}
 /* app header */
-.rp-top{position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:20px;height:var(--tbh);padding:0 24px;background:#fff;border-bottom:1px solid var(--ln)}
+.rp-top{flex:none;position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:20px;height:var(--tbh);padding:0 20px;background:#fff;border-bottom:1px solid var(--ln);box-shadow:0 1px 3px rgba(16,24,40,.05)}
 .rp-brand{display:flex;align-items:center;gap:11px;min-width:0}
-.rp-logo{flex:none;width:34px;height:34px;border-radius:9px;background:var(--ink);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.rp-logo{flex:none;width:34px;height:34px;border-radius:9px;background:var(--tl);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
 .rp-brand b{display:block;font-size:14.5px;line-height:1.2}
 .rp-brand small{display:block;font-size:12px;color:var(--mut)}
-.rp-steps{display:flex;align-items:center;gap:6px;margin:0 0 0 auto;padding:0;list-style:none;font-size:13px;font-weight:600;color:var(--mut)}
-.rp-steps li{display:flex;align-items:center;gap:7px;white-space:nowrap}
-.rp-steps li + li::before{content:"";width:24px;height:1px;margin-right:2px;background:#d0d5dd}
-.rp-steps span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:700;background:var(--line2);color:var(--mut)}
-.rp-steps li.now{color:var(--ink)}.rp-steps li.now span{background:var(--brand);color:#fff}
-.rp-steps li.done{color:#067647}.rp-steps li.done span{background:#dcfae6;color:#067647}
 .rp-tr{display:flex;align-items:center;gap:12px;margin-left:auto}
-.rp-out{display:flex;align-items:center;gap:7px;height:34px;padding:0 12px;border:1px solid var(--ln);border-radius:9px;background:var(--bg)}
+.rp-out{display:flex;align-items:center;gap:7px;height:36px;padding:0 12px;border:1px solid var(--ln);border-radius:9px;background:#fff}
 .rp-out small{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
-.rp-out b{font-size:13.5px;white-space:nowrap}
+.rp-out b{font-size:14px;white-space:nowrap}
 .rp-me{font-size:13px;color:var(--mut);white-space:nowrap}
 .rp-me b{color:var(--ink2);font-weight:600}
 #rpClose{min-height:36px;padding:0 12px}
-.rp-main{flex:1;width:100%;max-width:1520px;margin:0 auto;padding:16px 24px 20px}
+.rp-main{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;padding:16px 20px}
 /* loading, error, done */
 .rp-state{max-width:560px;width:100%;margin:10vh auto 0;text-align:center;background:#fff;border:1px solid var(--ln);border-radius:16px;padding:40px 32px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:var(--sh)}
 .rp-state > b{font-size:20px;line-height:1.3}
@@ -508,208 +503,235 @@ body.rmode .app{display:none}
 .rp-state .ico .i{width:30px;height:30px;stroke-width:2.2}
 .rp-state .acts{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;justify-content:center}
 .rp-state .acts .btn{min-height:46px;padding:0 22px}
-.rp-spin{width:38px;height:38px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--brand);animation:rpspin .8s linear infinite;margin-bottom:6px}
+.rp-spin{width:38px;height:38px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--tl);animation:rpspin .8s linear infinite;margin-bottom:6px}
 @keyframes rpspin{to{transform:rotate(360deg)}}
-/* page header: title and facts, nothing more */
-.rp-head{margin-bottom:12px}
-.rp-ht{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
-.rp-ht h1{margin:0;font-size:21px;font-weight:700;line-height:1.3;letter-spacing:-.015em}
-.rp-chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;background:#f2f4f7;color:var(--ink2);font-size:12.5px;font-weight:600}
-.rp-chip i{width:7px;height:7px;border-radius:50%;background:#f79009}
-.rp-alert{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;background:var(--wn2);color:var(--wn);font-size:12.5px;font-weight:600}
-.rp-alert .i{width:14px;height:14px}
-.rp-meta{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:5px}
-.rp-mi{display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%;font-size:13.5px;color:var(--ink2)}
-.rp-mi .i{width:15px;height:15px;color:var(--mut)}
-.rp-mi em{font-style:normal;color:var(--mut);white-space:nowrap}
-.rp-mi b{font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:560px}
-/* how products are chosen */
-.rp-infop{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 22px;margin-bottom:12px;padding:12px 16px;border:1px solid #d6e2fd;border-radius:12px;background:#f8faff;font-size:13.5px;line-height:1.5;color:var(--ink2)}
-.rp-infop div b{display:block;color:var(--ink);font-weight:650}
-.rp-infop .rp-inote{grid-column:1/-1;padding-top:8px;border-top:1px solid #e0e8fb;color:var(--mut)}
-/* table card */
-.rp-card{background:#fff;border:1px solid var(--ln);border-radius:12px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
-.rp-chead{position:sticky;top:var(--tbh);z-index:5;background:#fff;border-radius:12px 12px 0 0}
-.rp-tabs-w{display:flex;align-items:center;gap:12px;padding:0 12px 0 4px;border-bottom:1px solid var(--ln)}
-.rp-tabs{display:flex;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
-.rp-tabs::-webkit-scrollbar{display:none}
-.rp-kpi{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 12px;margin-bottom:-1px;border-bottom:2px solid transparent;font-size:14px;font-weight:600;color:var(--mut);white-space:nowrap;cursor:pointer;transition:color .12s,border-color .12s}
-.rp-kpi:hover{color:var(--ink)}
-.rp-kpi[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--brand)}
-.rp-kpi:focus-visible{outline:2px solid #7fa4ee;outline-offset:-6px;border-radius:8px}
-.rp-kpi small{font-size:inherit}
-.rp-kpi b{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:22px;padding:0 7px;border-radius:999px;background:#f2f4f7;font-size:12.5px;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums}
-.rp-kpi[aria-pressed=true] b{background:var(--brand2);color:var(--brand)}
-.rp-kpi.z{color:#98a2b3}.rp-kpi.z .rp-dot{opacity:.45}
-.rp-dot{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:var(--k)}
-.rp-info{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:0;border-radius:8px;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--brand);cursor:pointer}
-.rp-info .i{width:16px;height:16px}
-.rp-info:hover,.rp-info[aria-expanded=true]{background:var(--brand2)}
-.rp-tool{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px}
-.rp-search{flex:1 1 260px;max-width:400px;display:flex;align-items:center;gap:8px;height:38px;padding:0 8px 0 11px;border:1px solid #d0d5dd;border-radius:9px;background:#fff;cursor:text;transition:border-color .15s,box-shadow .15s}
-.rp-search:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand2)}
+.rp-body{flex:1;min-height:0;display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px}
+/* left: search and filters */
+.rp-side{min-height:0;overflow-y:auto;padding:4px 16px 16px;background:#fff;border:1px solid var(--ln);border-radius:12px}
+.rp-ss{padding:14px 0 16px;border-bottom:1px solid var(--ln2)}
+.rp-ss:last-child{border-bottom:0}
+.rp-sh{display:flex;align-items:center;gap:8px;min-height:28px;margin:0 0 10px;padding-left:9px;border-left:3px solid var(--tl3);font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);line-height:1}
+.rp-reset{margin-left:auto;width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--ln);border-radius:50%;background:#fff;color:var(--tl);cursor:pointer}
+.rp-reset .i{width:15px;height:15px}
+.rp-reset:hover{background:var(--tl2);border-color:#a6dfd1}
+.rp-search{display:flex;align-items:center;gap:8px;height:40px;padding:0 8px 0 11px;border:1px solid #d0d5dd;border-radius:8px;background:#fff;cursor:text}
+.rp-search:focus-within{border-color:var(--tl3);box-shadow:0 0 0 3px var(--tl2)}
 .rp-search .i{width:17px;height:17px;color:var(--mut)}
-.rp-search input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:14px;color:var(--ink)}
-.rp-search kbd{display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border:1px solid var(--ln);border-radius:5px;background:var(--hd);font:inherit;font-size:11.5px;font-weight:600;color:var(--mut)}
+.rp-search input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:14.5px;color:var(--ink)}
+.rp-search kbd{display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border:1px solid var(--ln);border-radius:5px;background:#f9fafb;font:inherit;font-size:11.5px;font-weight:600;color:var(--mut)}
 .rp-search:focus-within kbd{display:none}
-.rp-sel{position:relative;display:flex;align-items:center}
-.rp-sel .i{position:absolute;left:11px;width:16px;height:16px;color:var(--mut);pointer-events:none}
-#rpGroup{-webkit-appearance:none;appearance:none;height:38px;min-width:200px;max-width:300px;padding:0 34px 0 34px;border:1px solid #d0d5dd;border-radius:9px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 9px center;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;text-overflow:ellipsis}
-#rpGroup:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand2)}
-.rp-seg{display:inline-flex;gap:2px;padding:3px;border-radius:9px;background:#f2f4f7}
-.rp-seg button{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:0;border-radius:7px;background:none;font:inherit;font-size:13.5px;font-weight:600;color:var(--mut);cursor:pointer;white-space:nowrap}
-.rp-seg button .i{width:16px;height:16px}
-.rp-seg button:hover{color:var(--ink)}
-.rp-seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.12)}
-.rp-seg button:focus-visible{outline:2px solid #7fa4ee}
-.rp-den button{padding:0 9px}
-.rp-shown{margin-left:auto;font-size:13px;color:var(--mut);white-space:nowrap}
-.rp-shown b{color:var(--ink2)}
-.rp-chips{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:0 12px 10px}
-.rp-fc{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 6px 0 11px;border:1px solid #d6e2fd;border-radius:999px;background:var(--brand2);font:inherit;font-size:13px;font-weight:600;color:#1d4fd7;cursor:pointer}
-.rp-fc .i{width:14px;height:14px}
-.rp-fc:hover{background:#dbe6fd}
-.rp-clr{border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--mut);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-/* table: one line of facts per product */
-.rp-t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
-.rp-t th{position:sticky;top:calc(var(--tbh) + var(--chh));z-index:3;height:38px;padding:0 12px;background:var(--hd);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.rp-opts{display:flex;flex-direction:column;gap:2px}
+.rp-opt{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;min-height:38px;padding:0 10px;border-radius:8px;font-size:14.5px;color:var(--ink2);cursor:pointer}
+.rp-opt:hover{background:#f6f7f9}
+.rp-opt:focus-visible{outline:2px solid var(--tl3);outline-offset:-2px}
+.rp-opt small{flex:1;min-width:0;font-size:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-opt b{min-width:26px;height:22px;padding:0 7px;border-radius:999px;background:#f2f4f7;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums}
+.rp-opt[aria-pressed=true]{background:var(--tl2);color:#0b5e4d;font-weight:600}
+.rp-opt[aria-pressed=true] b{background:#fff;color:var(--tl)}
+.rp-opt.z{color:#98a2b3}.rp-opt.z .rp-dot{opacity:.4}
+.rp-rd{flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid #c4cad3;background:#fff;box-sizing:border-box}
+.rp-opt[aria-pressed=true] .rp-rd{border:5px solid var(--tl)}
+.rp-dot{display:inline-block;flex:none;width:9px;height:9px;border-radius:50%;background:var(--k)}
+.rp-info{display:inline-flex;align-items:center;gap:6px;margin:8px 0 0 6px;padding:0;border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--lk);cursor:pointer}
+.rp-info .i{width:15px;height:15px}
+.rp-info:hover{text-decoration:underline}
+.rp-infop{display:flex;flex-direction:column;gap:8px;margin-top:10px;padding:12px;border-radius:8px;background:#f8faff;border:1px solid #dde7fb;font-size:13px;line-height:1.5;color:var(--ink2)}
+.rp-infop b{display:block;color:var(--ink)}
+.rp-infop .rp-inote{padding-top:8px;border-top:1px solid #e3eafa;color:var(--mut)}
+.rp-select{-webkit-appearance:none;appearance:none;width:100%;height:40px;padding:0 34px 0 12px;border:1px solid #d0d5dd;border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='%23667085'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") no-repeat right 10px center;font:inherit;font-size:14.5px;color:var(--ink);cursor:pointer;text-overflow:ellipsis}
+.rp-select:focus{outline:none;border-color:var(--tl3);box-shadow:0 0 0 3px var(--tl2)}
+.rp-meta{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;margin:0;font-size:13.5px}
+.rp-meta dt{color:var(--mut)}
+.rp-meta dd{margin:0;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.rp-alert{display:flex;gap:7px;margin:12px 0 0;padding:9px 10px;border-radius:8px;background:var(--wn2);color:var(--wn);font-size:13px;font-weight:600;line-height:1.4}
+.rp-alert .i{flex:none;width:15px;height:15px;margin-top:1px}
+/* right: the list */
+.rp-card{min-width:0;min-height:0;display:flex;flex-direction:column;padding:16px 18px 0;background:#fff;border:1px solid var(--ln);border-radius:12px}
+.rp-chd{flex:none;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;margin-bottom:14px}
+.rp-ht{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;min-width:0}
+.rp-ht h1{margin:0;padding-left:11px;border-left:3px solid var(--tl3);font-size:21px;font-weight:700;line-height:1.15;letter-spacing:-.01em}
+.rp-chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;background:#fff7e6;color:#b54708;font-size:12.5px;font-weight:600}
+.rp-chip i{width:7px;height:7px;border-radius:50%;background:#f79009}
+.rp-hact{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
+.rp-hact .btn{min-height:40px;padding:0 16px;font-size:14.5px}
+#rpGo{min-width:160px;background:var(--tl);border-color:var(--tl)}
+#rpGo:hover:not(:disabled){background:#0b6b57;border-color:#0b6b57}
+#rpGo.new{background:var(--bad);border-color:var(--bad)}
+.rp-keep{display:flex;align-items:center;gap:8px;height:40px;padding:0 3px 0 10px;border:1px solid var(--wn3);border-radius:8px;background:var(--wn2)}
+.rp-kt{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--wn);white-space:nowrap}
+.rp-kt .i{width:15px;height:15px}
+.rp-kopt{display:inline-flex;gap:2px;padding:2px;border-radius:7px;background:rgba(255,255,255,.65)}
+.rp-kopt label{position:relative;cursor:pointer}
+.rp-kopt input{position:absolute;opacity:0;pointer-events:none}
+.rp-kopt label > span{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 10px;border-radius:6px;font-size:13px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.rp-kopt input:checked + span{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.16)}
+.rp-kopt input[value=new]:checked + span{color:var(--bad)}
+.rp-kopt input:focus-visible + span{outline:2px solid #7fa4ee}
+/* table box: scrolls on its own, header stays on top */
+.rp-tw{flex:1;min-height:0;overflow:auto;border:1px solid var(--ln);border-radius:8px}
+.rp-t{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px}
+.rp-t th{position:sticky;top:0;z-index:3;height:42px;padding:0 12px;background:var(--tl);color:#fff;text-align:left;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.rp-t th + th{background-image:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,.28));background-size:1px 18px;background-position:left center;background-repeat:no-repeat}
 .rp-t th.rp-n,.rp-t td.rp-n{text-align:right}
-.rp-t th button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
-.rp-t th button:hover{color:var(--ink)}
-.rp-t th button::after{content:"\2195";font-size:11px;opacity:0;transition:opacity .12s}
-.rp-t th button:hover::after{opacity:.5}
-.rp-t th[aria-sort] button{color:var(--brand)}
+.rp-t th button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.rp-t th button::after{content:"\2195";font-size:11px;opacity:0}
+.rp-t th button:hover::after{opacity:.7}
 .rp-t th[aria-sort=ascending] button::after{content:"\25B2";opacity:1;font-size:8px}
 .rp-t th[aria-sort=descending] button::after{content:"\25BC";opacity:1;font-size:8px}
-.rp-t th button:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:3px}
-.rp-t td{padding:7px 12px;border-bottom:1px solid var(--ln2);vertical-align:middle}
+.rp-t th button:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:2px}
+.rp-t th input[type=checkbox]{accent-color:#fff}
+.rp-t td{padding:9px 12px;border-bottom:1px solid var(--ln2);vertical-align:middle;color:var(--ink)}
 .rp-t tbody tr[data-row]{cursor:pointer}
+.rp-t tbody tr[data-row]:hover{background:#f3faf8}
 .rp-t tbody tr.uns{background:#fcfcfd}
-.rp-t tbody tr[data-row]:hover{background:#f5f8ff}
 .rp-t tbody tr.uns td:not(.rp-c0):not(.rp-ac){opacity:.5}
 .rp-t tbody tr.off{cursor:default}
 .rp-t tbody tr.off td:not(.rp-ac){opacity:.6}
 .rp-t tbody tr.att td.rp-c0{box-shadow:inset 3px 0 0 #f04438}
-.rp-t input[type=checkbox]{display:block;width:18px;height:18px;margin:0;cursor:pointer;accent-color:var(--brand)}
+.rp-t input[type=checkbox]{display:block;width:18px;height:18px;margin:0;cursor:pointer;accent-color:var(--tl)}
 .rp-t .rp-c0{width:18px;padding:0 6px 0 16px}
-.rp-pw{display:flex;align-items:center;gap:12px;min-width:0}
-.rp-ph{flex:none;width:40px;height:40px;border-radius:8px;background:var(--line2);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--mut);border:1px solid var(--ln2)}
-.rp-ph img{width:100%;height:100%;object-fit:contain;background:#fff}
-.rp-ph .i{width:18px;height:18px}
-.rp-pn{min-width:0}
-.rp-pn b{display:block;font-weight:600;font-size:14px;line-height:1.35;color:var(--ink);overflow-wrap:anywhere}
-.rp-pn small{display:block;margin-top:1px;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.rp-t .rp-ci{width:56px;padding-right:4px}
+.rp-ph{width:56px;height:56px;border-radius:6px;background:#f9fafb;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#98a2b3;border:1px solid var(--ln2)}
+.rp-ph img{width:100%;height:100%;object-fit:cover;background:#fff}
+.rp-ph .i{width:22px;height:22px}
+.rp-t .rp-bc{width:130px;white-space:nowrap}
+.rp-t td.rp-bc{color:var(--lk);font-variant-numeric:tabular-nums}
+.rp-pn b{display:inline;font-weight:400;line-height:1.5;overflow-wrap:anywhere}
+.rp-pill{display:inline-flex;align-items:center;height:22px;margin-left:6px;padding:0 9px;border:1px solid #a6dfd1;border-radius:999px;background:var(--tl2);color:var(--tl);font-size:12.5px;font-weight:600;white-space:nowrap;vertical-align:1px}
+.rp-pn small{display:none;margin-top:2px;font-size:12.5px;color:var(--mut)}
 .rp-pn .rp-m{display:none}
-.rp-gm{display:none}
-.rp-t td.rp-g{font-size:13.5px;color:var(--ink2)}
-.rp-t.grp .rp-g{display:none}
+.rp-t .rp-g{width:16%}
+.rp-t td.rp-g{color:var(--ink2);font-size:14px}
 .rp-t .rp-why{width:150px}
-.rp-t .rtag{display:inline-flex;align-items:center;gap:7px;margin:0;padding:0;border-radius:0;background:none;font-size:13.5px;font-weight:500;color:var(--ink2);white-space:nowrap;vertical-align:baseline}
+.rp-t .rtag{display:inline-flex;align-items:center;gap:7px;margin:0;padding:0;border-radius:0;background:none;font-size:14px;font-weight:500;color:var(--ink2);white-space:nowrap;vertical-align:baseline}
 .rp-t .rtag::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--dc,#98a2b3)}
 .rp-t .rtag.rt-a{--dc:#12b76a;background:none;color:var(--ink2)}.rp-t .rtag.rt-b{--dc:#1570ef;background:none;color:var(--ink2)}.rp-t .rtag.rt-c{--dc:#98a2b3;background:none;color:var(--ink2)}.rp-t .rtag.rt-n{--dc:#f04438;background:none;color:#d92d20;font-weight:600}.rp-t .rtag.rt-x{--dc:#475467}
-.rp-t .rp-n{width:90px;white-space:nowrap}
-.rp-qty{font-size:14.5px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
-.rp-neg .rp-qty,b.rp-neg{color:#d92d20}
-.rp-zero .rp-qty{color:#98a2b3;font-weight:500}
-.rp-t .rp-nx{width:100px;white-space:nowrap}
-.rp-t td.rp-nx{font-size:13.5px;color:var(--ink2)}
-.rp-t .rp-ac{width:1%;padding:0 12px 0 4px;text-align:right;white-space:nowrap}
-.rp-xb{display:inline-flex;align-items:center;gap:6px;height:32px;min-width:32px;justify-content:center;padding:0 8px;border:1px solid transparent;border-radius:8px;background:none;font:inherit;font-size:13px;font-weight:600;color:#98a2b3;cursor:pointer;transition:background .12s,color .12s,border-color .12s}
-.rp-xb .i{width:17px;height:17px}
-.rp-xb span{display:none}
-tr[data-row]:hover .rp-xb:not(.back),.rp-xb:focus-visible{color:var(--ink2)}
-tr[data-row]:hover .rp-xb span,.rp-xb:focus-visible span,.rp-xb.back span{display:inline}
-.rp-xb:hover{background:var(--bad2) !important;border-color:#fecdca;color:var(--bad) !important}
-.rp-xb.back{color:var(--brand);border-color:#d6e2fd;background:#fff}
-.rp-xb.back:hover{background:var(--brand2) !important;border-color:#b2ccff;color:#1d4fd7 !important}
-.rp-t tr.rp-gh td{height:34px;padding-top:0;padding-bottom:0;background:#fafbfc;border-bottom:1px solid var(--ln2);cursor:pointer}
-.rp-t tr.rp-gh:hover td{background:#f4f6f9}
-.rp-ghn{font-size:13px;font-weight:700;color:var(--ink)}
-.rp-ghm{margin-left:10px;font-size:12.5px;color:var(--mut)}
-.rp-ghm em{font-style:normal}
+.rp-t .rp-n{width:100px;white-space:nowrap}
+.rp-qty{font-size:15px;font-variant-numeric:tabular-nums;text-decoration:underline;text-decoration-color:#c4cad3;text-underline-offset:4px}
+.rp-neg .rp-qty,b.rp-neg{color:#d92d20;font-weight:600;text-decoration-color:#fda29b}
+.rp-zero .rp-qty{color:#98a2b3}
+.rp-t .rp-nx{width:110px;white-space:nowrap}
+.rp-t td.rp-nx{color:var(--ink2);font-size:14px}
+.rp-t .rp-ac{width:1%;padding:0 14px 0 8px;white-space:nowrap}
+.rp-xb{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;min-width:32px;padding:0 10px;border:1px solid var(--ln);border-radius:7px;background:#fff;font:inherit;font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.rp-xb .i{width:16px;height:16px;color:var(--mut)}
+.rp-xb:hover{background:var(--bad2);border-color:#fecdca;color:var(--bad)}.rp-xb:hover .i{color:var(--bad)}
+.rp-xb.back{color:var(--lk);border-color:#c7d7fe}.rp-xb.back .i{color:var(--lk)}
+.rp-xb.back:hover{background:#eff4ff;border-color:#a4bcfd;color:#1849a9}
+.rp-gm{display:none}
 /* small rows */
-.rp-t.compact td{padding-top:3px;padding-bottom:3px}
-.rp-t.compact .rp-ph{width:28px;height:28px;border-radius:6px}
-.rp-t.compact .rp-pn b{display:inline;font-size:13.5px}
-.rp-t.compact .rp-pn small{display:inline;margin-left:8px}
-.rp-t.compact tr.rp-gh td{height:30px}
-.rp-more{display:block;width:100%;border:0;border-radius:0 0 12px 12px;background:#fff;padding:12px;font:inherit;font-weight:600;color:var(--brand);cursor:pointer}
-.rp-more:hover{background:var(--brand2)}
-.rp-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:48px 16px;text-align:center;color:var(--mut);font-size:14px}
+.rp-t.compact td{padding-top:4px;padding-bottom:4px}
+.rp-t.compact .rp-ph{width:32px;height:32px;border-radius:5px}
+.rp-t.compact .rp-ci{width:32px}
+.rp-t.compact .rp-xb{height:28px}
+.rp-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:56px 16px;text-align:center;color:var(--mut);font-size:14.5px}
 .rp-empty .i{width:26px;height:26px;color:#98a2b3}
 .rp-empty b{color:var(--ink2);font-size:15px}
 .rp-empty button{margin-top:4px}
-/* action bar: one slim line */
-.rp-bar{position:sticky;bottom:0;z-index:6;display:flex;align-items:center;gap:8px 18px;padding:9px max(24px,calc((100% - 1472px) / 2));background:#fff;border-top:1px solid var(--ln);box-shadow:0 -4px 14px rgba(16,24,40,.06)}
-.rp-sel2{flex:1;min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px}
+/* footer: row size, what is selected, total and pages */
+.rp-bar{flex:none;display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding:12px 0 14px}
+.rp-seg{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--ln);border-radius:9px;background:#fff}
+.rp-seg button{display:inline-flex;align-items:center;justify-content:center;width:34px;height:32px;border:0;border-radius:6px;background:none;color:var(--mut);cursor:pointer}
+.rp-seg button .i{width:17px;height:17px}
+.rp-seg button[aria-pressed=true]{background:var(--tl2);color:var(--tl)}
+.rp-seg button:focus-visible{outline:2px solid var(--tl3)}
+.rp-sel2{flex:1;min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px}
 .rp-selt{font-size:14px;color:var(--ink2);white-space:nowrap}
-.rp-selt b{font-size:18px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.rp-selt b{font-size:17px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .rp-selb{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut)}
 .rp-selb span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .rp-selb b{color:var(--ink2);font-weight:600}
-.rp-keep{display:flex;align-items:center;gap:10px;height:40px;padding:0 4px 0 11px;border:1px solid var(--wn3);border-radius:10px;background:var(--wn2)}
-.rp-kt{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--wn);white-space:nowrap}
-.rp-kt .i{width:15px;height:15px}
-.rp-kopt{display:inline-flex;gap:2px;padding:2px;border-radius:8px;background:rgba(255,255,255,.65)}
-.rp-kopt label{position:relative;cursor:pointer}
-.rp-kopt input{position:absolute;opacity:0;pointer-events:none}
-.rp-kopt span{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 11px;border-radius:6px;font-size:13px;font-weight:600;color:var(--ink2);white-space:nowrap}
-.rp-kopt input:checked + span{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.16)}
-.rp-kopt input[value=new]:checked + span{color:var(--bad)}
-.rp-kopt input:focus-visible + span{outline:2px solid #7fa4ee}
-.rp-act{display:flex;gap:8px}
-.rp-act .btn{min-height:40px;padding:0 18px;font-size:14.5px}
-#rpGo{min-width:170px}
-#rpGo.new{background:var(--bad);border-color:var(--bad)}
-@media(max-width:1380px){.rp-steps li:not(.now){display:none}.rp-steps li.now::before{display:none}}
-@media(max-width:1220px){.rp-selb{display:none}.rp-me{display:none}}
-@media(max-width:1100px){.rp-steps{display:none}.rp-info span{display:none}.rp-shown{display:none}}
+.rp-pgw{display:flex;align-items:center;gap:12px;margin-left:auto}
+.rp-shown{font-size:14px;color:var(--ink2);white-space:nowrap}
+.rp-shown b{color:var(--ink)}
+.rp-pager{display:flex;align-items:center;gap:6px}
+.rp-pager button{min-width:40px;height:40px;padding:0 10px;border:1px solid var(--ln);border-radius:8px;background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--ink2);cursor:pointer}
+.rp-pager button:hover:not(:disabled){border-color:#a6dfd1;color:var(--tl)}
+.rp-pager button[aria-current=page]{border-color:var(--tl3);color:var(--tl);background:var(--tl2)}
+.rp-pager button:disabled{color:#c4cad3;cursor:default}
+.rp-pager button .i{width:16px;height:16px;vertical-align:-3px}
+.rp-pager > span{padding:0 2px;color:var(--mut);font-size:14px;white-space:nowrap}
+.rp-pgc{display:none}
+.rp-pager input{width:70px;height:40px;padding:0 10px;border:1px solid var(--ln);border-radius:8px;font:inherit;font-size:14px;text-align:center}
+.rp-pager input:focus{outline:none;border-color:var(--tl3);box-shadow:0 0 0 3px var(--tl2)}
+@media(max-width:1500px){.rp-xb:not(.back) span{display:none}.rp-xb:not(.back){padding:0}}
+@media(max-width:1380px){#rpage .rp-lg,.rp-search kbd{display:none}.rp-body{grid-template-columns:250px minmax(0,1fr)}.rp-t .rp-bc{display:none}.rp-pn small{display:block}.rp-me{display:none}.rp-selb{display:none}}
+@media(max-width:1180px){
+  .rp-t .rp-g,.rp-t .rp-nx{display:none}.rp-gm{display:inline}
+  .rp-ph{width:44px;height:44px}.rp-t .rp-ci{width:44px}
+  .rp-chip,#rpCancel{display:none}
+}
+@media(max-width:1100px){.rp-body{grid-template-columns:220px minmax(0,1fr);gap:12px}.rp-main{padding:12px}.rp-card{padding:12px 12px 0}.rp-side{padding:0 12px 12px}}
+/* PDA and phones: one column, page scrolls, Load button sticks to the bottom */
 @media(max-width:899px){
-  #rpage{--tbh:52px}
-  .rp-top{padding:0 12px;gap:10px}
+  #rpage{--tbh:52px;height:auto;min-height:100vh}
+  .rp-top{padding:0 10px;gap:10px}
   .rp-brand small{display:none}
-  .rp-main{padding:12px 10px 12px}
+  .rp-main{padding:10px 10px 84px}
+  .rp-body{display:flex;flex-direction:column}
+  .rp-card{display:contents}
+  .rp-chd{order:-1;margin:0 2px 10px}
+  .rp-side{display:flex;flex-wrap:wrap;gap:8px;padding:10px;margin-bottom:10px;overflow:visible}
+  .rp-ss{padding:0;border:0;min-width:0}
+  .rp-ss:nth-child(1),.rp-ss:nth-child(2){flex:1 1 100%}
+  .rp-ss:nth-child(3){flex:1 1 0}.rp-ss:nth-child(4){flex:none}
+  .rp-sh,.rp-info,.rp-infop{display:none !important}
+  .rp-tw{background:#fff}
+  .rp-cls{flex-direction:row;overflow-x:auto;gap:6px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .rp-cls::-webkit-scrollbar{display:none}
+  .rp-cls .rp-opt{flex:none;min-height:36px;border:1px solid var(--ln);border-radius:999px;padding:0 6px 0 12px;font-size:13.5px}
+  .rp-cls .rp-opt[aria-pressed=true]{border-color:#a6dfd1}
+  .rp-show{flex-direction:row;gap:0;padding:2px;border:1px solid var(--ln);border-radius:9px}
+  .rp-show .rp-opt{justify-content:center;min-height:34px;padding:0 9px;border-radius:7px;font-size:13px}
+  .rp-show .rp-opt small{flex:none}
+  .rp-show .rp-rd{display:none}
+  .rp-lis{display:none}
   .rp-ht h1{font-size:18px}
-  .rp-meta{gap:2px 14px}.rp-mi{font-size:12.5px}.rp-mi b{max-width:220px}
-  .rp-chead{position:static}
-  .rp-t th{top:var(--tbh)}
-  .rp-kpi{padding:0 10px;font-size:13.5px}
-  .rp-tool{padding:8px}
-  .rp-search{flex:1 1 100%;max-width:none}.rp-search kbd{display:none}
-  .rp-sel{flex:1 1 140px;min-width:0}#rpGroup{width:100%;max-width:none;min-width:0}
-  .rp-den{display:none}
+  .rp-hact{position:fixed;left:0;right:0;bottom:0;z-index:9;margin:0;padding:8px 10px;gap:8px;background:#fff;border-top:1px solid var(--ln);box-shadow:0 -4px 14px rgba(16,24,40,.08)}
+  .rp-hact #rpGo{flex:1;min-height:46px}
+  .rp-hact #rpCancel{min-height:46px}
+  .rp-keep{width:100%;justify-content:space-between}
+  .rp-tw{overflow:visible;border-radius:8px}
+  .rp-t th{top:var(--tbh);padding:0 6px;height:38px;font-size:12px}
+  .rp-t th:first-child{border-radius:8px 0 0 0}.rp-t th:last-child{border-radius:0 8px 0 0}
   .rp-t .rp-w1{display:none}
-  .rp-t .rp-n.rp-w1{display:table-cell;width:1%;padding-right:2px}
-  .rp-t th{padding:0 6px}.rp-t th.rp-n button{font-size:0;gap:0}.rp-t th.rp-n button::before{content:"Qty";font-size:11.5px}.rp-t th:not([aria-sort]) button::after{display:none}
-  .rp-t .rp-ac{padding:0 4px 0 0}
-  .rp-tabs{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .rp-t .rp-n.rp-w1{display:table-cell;width:1%;padding-right:4px}
+  .rp-t th.rp-ac{font-size:0}.rp-t th.rp-n button{font-size:0;gap:0}.rp-t th.rp-n button::before{content:"Qty";font-size:12px}.rp-t th:not([aria-sort]) button::after{display:none}
   .rp-t .rp-c0{padding-left:10px}
-  .rp-t td{padding:7px 6px}
-  .rp-pw{gap:10px;align-items:flex-start}
-  .rp-pn b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .rp-t td{padding:8px 6px}
+  .rp-t .rp-ac{padding:0 4px 0 0}
+  .rp-t .rp-ci{display:none}
+  .rp-pw{display:flex;align-items:flex-start;gap:10px}
+  .rp-pw .rp-ph{display:flex;flex:none;width:44px;height:44px}
+  .rp-pn{min-width:0}
+  .rp-pn b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:500;font-size:14px}
+  .rp-pn small{display:block;font-size:12px}
+  .rp-pill{height:19px;margin:0 0 0 4px;padding:0 6px;font-size:11.5px}
   .rp-pn .rp-m{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin-top:2px;font-size:12.5px;color:var(--mut)}
   .rp-pn .rp-m:empty{display:none}
-  .rp-mx{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.rp-mx .i{width:13px;height:13px}
-  .rp-pn .rp-m b{display:inline;font-weight:700;color:var(--ink)}.rp-pn .rp-m b.rp-neg{color:#d92d20}
   .rp-t .rp-m .rtag{font-size:12.5px;gap:5px}.rp-t .rp-m .rtag::before{width:7px;height:7px}
-  .rp-t.compact .rp-pn small{display:block;margin:0}
-  .rp-gm{display:inline}
-  .rp-xb{width:40px;height:40px;padding:0}.rp-xb span{display:none !important}.rp-xb.back{width:auto;padding:0 10px}.rp-xb.back span{display:inline !important}
-  .rp-xb:not(.back){color:#98a2b3}
-  .rp-bar{flex-wrap:wrap;padding:8px 10px;gap:8px}
-  .rp-keep{order:-1;width:100%;justify-content:space-between}
-  .rp-sel2{flex:1 1 auto}
-  .rp-act .btn{padding:0 14px}#rpGo{min-width:0}
+  .rp-mx{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.rp-mx .i{width:13px;height:13px}
+  .rp-qty{font-size:14.5px}
+  .rp-xb{width:40px;height:40px;padding:0;border-color:transparent}.rp-xb span{display:none !important}.rp-xb.back{width:auto;padding:0 10px;border-color:#c7d7fe}.rp-xb.back span{display:inline !important}
+  .rp-t.compact .rp-pw .rp-ph{width:30px;height:30px}
+  .rp-den{display:none}
+  .rp-bar{padding:10px 2px 12px}
+  .rp-pgw{width:100%;justify-content:space-between;margin:0}
+  .rp-pager button{min-width:38px;height:38px}
+  .rp-pager input{display:none}
   .rp-state{margin-top:6vh;padding:32px 20px}
 }
+@media(min-width:900px){.rp-pw .rp-ph{display:none}.rp-pw{display:block}}
 @media(max-width:600px){
   .rp-cl{display:none}
   #rpClose{padding:0 10px}
   .rp-out{padding:0 9px}.rp-out small{display:none}
   #rpCancel{display:none}
-  .rp-sel{flex:1 1 0}#rpShow{flex:none}#rpShow button{padding:0 8px;font-size:13px}#rpGroup{padding-left:32px;padding-right:28px;background-position:right 6px center}
-  .rp-ph{width:36px;height:36px}
-  .rp-kopt span{padding:0 9px}
+  .rp-kopt label > span{padding:0 8px}
+  .rp-pager .rp-pn2{display:none}
+  .rp-pill,.rp-gm{display:none !important}
+  .rp-pw .rp-ph{width:40px;height:40px}
+  .rp-pgc{display:inline}
 }
 /* ---------- Setup: sidebar tabs, one section at a time, large readable text ---------- */
 #v-setup{--ln:#e4e7ec;--ln2:#eef0f3;--hd:#f8f9fb;font-size:15px}
@@ -2328,7 +2350,6 @@ header.top{display:none}
 <div id="rpage" hidden>
   <header class="rp-top">
     <div class="rp-brand"><span class="rp-logo">BT</span><div><b>Cycle Count</b><small>Count list review · <span class="km">ពិនិត្យបញ្ជីរាប់</span></small></div></div>
-    <ol class="rp-steps" id="rpSteps" aria-label="Steps"><li class="now"><span>1</span>Review list</li><li><span>2</span>Load to count list</li><li><span>3</span>Count on scanners</li></ol>
     <div class="rp-tr">
       <div class="rp-me" id="rpMe"></div>
       <div class="rp-out"><small>Outlet</small><b id="rpOut">–</b></div>
@@ -2337,26 +2358,43 @@ header.top{display:none}
   </header>
   <main class="rp-main">
     <div class="rp-state" id="rpState"><span class="rp-spin" aria-hidden="true"></span><b>Loading…</b><p>Signing in and reading the POS data.</p></div>
-    <div id="rpBody" hidden>
-      <div class="rp-head">
-        <div class="rp-ht"><h1 id="rpTitle"></h1><span class="rp-chip" id="rpChip"></span><span class="rp-alert" id="rpAlert" hidden></span></div>
-        <div class="rp-meta" id="rpSub"></div>
-      </div>
-      <div class="rp-infop" id="rpInfo" hidden></div>
+    <div class="rp-body" id="rpBody" hidden>
+      <aside class="rp-side" aria-label="Search and filters">
+        <section class="rp-ss">
+          <h3 class="rp-sh">Search<button type="button" class="rp-reset" id="rpReset" data-clr="all" title="Clear search and filters" aria-label="Clear search and filters"><svg class="i"><use href="#i-undo"/></svg></button></h3>
+          <label class="rp-search"><svg class="i"><use href="#i-search"/></svg><input id="rpQ" type="search" placeholder="By name or barcode" autocomplete="off" aria-label="Search product name or barcode"><kbd>/</kbd></label>
+        </section>
+        <section class="rp-ss">
+          <h3 class="rp-sh">Class</h3>
+          <div class="rp-opts rp-cls" id="rpKpis" role="group" aria-label="Show products by why they are on the list"></div>
+          <button type="button" class="rp-info" id="rpInfoB" aria-expanded="false" aria-controls="rpInfo"><svg class="i"><use href="#i-info"/></svg>How products are chosen</button>
+          <div class="rp-infop" id="rpInfo" hidden></div>
+        </section>
+        <section class="rp-ss">
+          <h3 class="rp-sh">Product groups</h3>
+          <select id="rpGroup" class="rp-select" aria-label="Product group"></select>
+        </section>
+        <section class="rp-ss">
+          <h3 class="rp-sh">Show</h3>
+          <div class="rp-opts rp-show" id="rpShow" role="group" aria-label="Show"><button type="button" class="rp-opt" data-sh="" aria-pressed="true"><i class="rp-rd"></i><small>All<span class="rp-lg"> products</span></small></button><button type="button" class="rp-opt" data-sh="sel" aria-pressed="false"><i class="rp-rd"></i><small>Selected<span class="rp-lg"> only</span></small></button><button type="button" class="rp-opt" data-sh="uns" aria-pressed="false"><i class="rp-rd"></i><small>Not selected<span class="rp-lg"> only</span></small></button></div>
+        </section>
+        <section class="rp-ss rp-lis">
+          <h3 class="rp-sh">List info</h3>
+          <dl class="rp-meta" id="rpSub"></dl>
+          <p class="rp-alert" id="rpAlert" hidden></p>
+        </section>
+      </aside>
       <section class="rp-card">
-        <div class="rp-chead" id="rpCHead">
-          <div class="rp-tabs-w">
-            <div class="rp-tabs" id="rpKpis" role="group" aria-label="Show products by why they are on the list"></div>
-            <button type="button" class="rp-info" id="rpInfoB" aria-expanded="false" aria-controls="rpInfo"><svg class="i"><use href="#i-info"/></svg><span>How products are chosen</span></button>
+        <div class="rp-chd">
+          <div class="rp-ht"><h1 id="rpTitle"></h1><span class="rp-chip" id="rpChip"></span></div>
+          <div class="rp-hact">
+            <div class="rp-keep" id="rpKeep" hidden>
+              <span class="rp-kt"><svg class="i"><use href="#i-warn"/></svg><span><b id="rpCntN">0</b> <span class="rp-lg">already </span>counted</span></span>
+              <div class="rp-kopt"><label><input type="radio" name="rpKeep" value="keep" checked><span>Keep<span class="rp-lg">&nbsp;counts</span></span></label><label><input type="radio" name="rpKeep" value="new"><span><span class="rp-lg">Start&nbsp;</span>new count</span></label></div>
+            </div>
+            <button class="btn" id="rpCancel">Cancel</button>
+            <button class="btn pri" id="rpGo">Load products</button>
           </div>
-          <div class="rp-tool">
-            <label class="rp-search"><svg class="i"><use href="#i-search"/></svg><input id="rpQ" type="search" placeholder="Search name or barcode" autocomplete="off" aria-label="Search product name or barcode"><kbd>/</kbd></label>
-            <label class="rp-sel"><svg class="i"><use href="#i-list"/></svg><select id="rpGroup" aria-label="Product group"></select></label>
-            <div class="rp-seg" id="rpShow" role="group" aria-label="Show"><button type="button" data-sh="" aria-pressed="true">All</button><button type="button" data-sh="sel" aria-pressed="false">Selected</button><button type="button" data-sh="uns" aria-pressed="false">Not selected</button></div>
-            <div class="rp-seg rp-den" id="rpDen" role="group" aria-label="Row size"><button type="button" data-den="" aria-pressed="true" title="Rows with pictures"><svg class="i"><use href="#i-apps"/></svg></button><button type="button" data-den="compact" aria-pressed="false" title="Small rows: more on screen"><svg class="i"><use href="#i-list"/></svg></button></div>
-            <span class="rp-shown" id="rpShown"></span>
-          </div>
-          <div class="rp-chips" id="rpChips" hidden></div>
         </div>
         <div class="rp-tw">
           <table class="rp-t" id="rpTbl">
@@ -2364,22 +2402,15 @@ header.top{display:none}
             <tbody id="rpRows"></tbody>
           </table>
           <div class="rp-empty" id="rpEmpty" hidden></div>
-          <button type="button" class="rp-more" id="rpMore" hidden></button>
         </div>
+        <footer class="rp-bar" id="rpBar" hidden>
+          <div class="rp-seg rp-den" id="rpDen" role="group" aria-label="Row size"><button type="button" data-den="" aria-pressed="true" title="Rows with pictures"><svg class="i"><use href="#i-apps"/></svg></button><button type="button" data-den="compact" aria-pressed="false" title="Small rows: more on screen"><svg class="i"><use href="#i-list"/></svg></button></div>
+          <div class="rp-sel2"><span class="rp-selt"><b id="rpSelN">0</b> of <span id="rpTotN">0</span> selected</span><span class="rp-selb" id="rpSelB"></span></div>
+          <div class="rp-pgw"><span class="rp-shown" id="rpShown"></span><nav class="rp-pager" id="rpPager" aria-label="Pages"></nav></div>
+        </footer>
       </section>
     </div>
   </main>
-  <footer class="rp-bar" id="rpBar" hidden>
-    <div class="rp-sel2">
-      <span class="rp-selt"><b id="rpSelN">0</b> of <span id="rpTotN">0</span> selected</span>
-      <span class="rp-selb" id="rpSelB"></span>
-    </div>
-    <div class="rp-keep" id="rpKeep" hidden>
-      <span class="rp-kt"><svg class="i"><use href="#i-warn"/></svg><b id="rpCntN">0</b>&nbsp;already counted</span>
-      <div class="rp-kopt"><label><input type="radio" name="rpKeep" value="keep" checked><span>Keep counts</span></label><label><input type="radio" name="rpKeep" value="new"><span>Start new count</span></label></div>
-    </div>
-    <div class="rp-act"><button class="btn" id="rpCancel">Cancel</button><button class="btn pri" id="rpGo">Load products</button></div>
-  </footer>
 </div>
 
 <div class="app">
@@ -4161,7 +4192,7 @@ function revShown() {
   if (q) out = out.filter(x => x.it.name.toLowerCase().includes(q) || x.it.bc.toLowerCase().includes(q) || (x.it.bc2 || '').toLowerCase().includes(q));
   const so = R.sort;
   if (so) {
-    const v = x => so.k === 'name' ? x.it.name : so.k === 'group' ? x.it.group || '' : so.k === 's' ? x.s : so.k === 'tag' ? 'ABCN'.indexOf(x.tag || 'C') : x.next || '9';
+    const v = x => so.k === 'name' ? x.it.name : so.k === 'bc' ? x.it.bc : so.k === 'group' ? x.it.group || '' : so.k === 's' ? x.s : so.k === 'tag' ? 'ABCN'.indexOf(x.tag || 'C') : x.next || '9';
     out = out.slice().sort((a, b) => { const p = v(a), r = v(b); return (typeof p === 'number' ? p - r : String(p).localeCompare(String(r))) * so.d });
   } else out = out.slice().sort((a, b) => (a.it.group || '\uffff').localeCompare(b.it.group || '\uffff') || a.it.name.localeCompare(b.it.name));   /* shelf order, as it will be counted */
   return out;
@@ -4205,6 +4236,7 @@ function rpState(o) {
     '<b>' + esc(o.err || o.msg || o.title) + '</b>' + (o.text ? '<p>' + o.text + '</p>' : '') +
     (o.done ? '<div class="acts"><button class="btn pri" data-rp="close">Close this tab</button><button class="btn" data-rp="count">Open counting</button></div>' : o.err ? '<div class="acts"><button class="btn" data-rp="close">Close this tab</button></div>' : '');
 }
+const RP_PS = 200;   /* products per page */
 function rpRender() {
   if (!RP) return;
   $('#rpOut').textContent = RP.br || S.settings.branch;
@@ -4213,7 +4245,6 @@ function rpRender() {
   if (!w && !REV) w = rpBuild();
   const show = !w && rpPhase !== 'done';
   $('#rpState').hidden = show; $('#rpBody').hidden = !show; $('#rpBar').hidden = !show;
-  document.querySelectorAll('#rpSteps li').forEach((li, i) => { li.className = rpPhase === 'done' ? (i < 2 ? 'done' : 'now') : (i === 0 ? 'now' : '') });
   if (rpPhase === 'done') {
     const d = rpDone;
     rpState({done: 1, title: d.n.toLocaleString() + ' products loaded', text: '<b>' + esc(d.label) + '</b> is now the count list for ' + esc(S.settings.branch) + '. ' + (d.keep === 'new' ? 'A new count was started. ' : d.keep === 'keep' ? 'Counts already entered were kept. ' : '') + 'The app and the scanners update by themselves.' + (d.dup ? ' ' + d.dup + ' repeated barcodes were skipped.' : '')});
@@ -4229,28 +4260,24 @@ function rpRender() {
   const today_ = R.kind === 'today', wk = posCyc().weeks;
   $('#rpTitle').textContent = R.kind === 'plan' ? R.label : R.kind === 'today' ? "Today's list · " + dmy(today()) : 'Whole outlet · ' + br;
   $('#rpChip').innerHTML = '<i></i>Not loaded yet';
-  /* header facts, one line */
-  const mi = (i, l, v, tt) => '<span class="rp-mi"' + (tt ? ' title="' + esc(tt) + '"' : '') + '><svg class="i"><use href="#i-' + i + '"/></svg><em>' + l + '</em>' + v + '</span>';
+  /* list info (left panel) */
   const meta = [];
   if (today_ && R.td) {
-    const gs = R.td.groups.join(', ');
-    meta.push(mi('cal', 'Cycle', '<b>Day ' + R.td.day + ' of ' + R.td.PC + '</b>'));
-    if (gs) meta.push(mi('shelf', 'Shelves', '<b>' + esc(gs) + '</b>', gs));
-  } else if (R.kind === 'plan') { const gs = (R.plan.groups || []).map(g => g || 'No group').join(', '); meta.push(mi('list', 'Groups', '<b>' + esc(gs) + '</b>', gs)) }
-  else meta.push(mi('home', 'Scope', '<b>Stock or sold in 90 days</b>'));
-  meta.push(mi('cube', 'Stock', '<b>' + t(POSX.stockAt[br]) + '</b>'));
-  meta.push(mi('chart', 'Sales to', '<b>' + (POSX.sales && POSX.sales.to ? dmy(POSX.sales.to) : 'none yet') + '</b>'));
-  $('#rpSub').innerHTML = meta.join('');
-  const al = [];
-  if (today_ && R.td && R.td.off) al.push("No counting on Sunday: this is Saturday's list");
-  if (!(POSX.sales && POSX.sales.to)) al.push('No sales history yet: A, B, C come after the first night sync');
-  $('#rpAlert').hidden = !al.length; $('#rpAlert').innerHTML = al.length ? '<svg class="i"><use href="#i-warn"/></svg>' + esc(al.join(' · ')) : '';
-  /* classification tabs: each one is a filter */
+    meta.push(['Cycle', 'Day ' + R.td.day + ' of ' + R.td.PC + ' · ' + wk + ' weeks']);
+    if (R.td.groups.length) meta.push(['Shelves', R.td.groups.join(', ')]);
+  } else if (R.kind === 'plan') meta.push(['Groups', (R.plan.groups || []).map(g => g || 'No group').join(', ')]);
+  else meta.push(['Scope', 'Stock or sold in 90 days']);
+  meta.push(['Stock', t(POSX.stockAt[br])]);
+  meta.push(['Sales to', POSX.sales && POSX.sales.to ? dmy(POSX.sales.to) : 'none yet']);
+  $('#rpSub').innerHTML = meta.map(m => '<dt>' + m[0] + '</dt><dd>' + esc(m[1]) + '</dd>').join('');
+  const noSales = !(POSX.sales && POSX.sales.to);
+  $('#rpAlert').hidden = !noSales; $('#rpAlert').innerHTML = noSales ? '<svg class="i"><use href="#i-warn"/></svg><span>No sales history yet: A, B and C come after the first night sync.</span>' : '';
+  /* class filter */
   const KP = rpKpiDefs(today_, wk);
-  $('#rpKpis').innerHTML = KP.map(k => '<button type="button" class="rp-kpi" data-f="' + k.f + '" aria-pressed="' + (R.f === k.f) + '" title="' + esc(k.s) + '" style="--k:' + k.col + '">' + (k.f ? '<i class="rp-dot"></i>' : '') + '<small>' + k.l + '</small><b>0</b></button>').join('');
+  $('#rpKpis').innerHTML = KP.map(k => '<button type="button" class="rp-opt rp-kpi" data-f="' + k.f + '" aria-pressed="' + (R.f === k.f) + '" title="' + esc(k.s) + '" style="--k:' + k.col + '"><i class="rp-dot"></i><small>' + k.l + '</small><b>0</b></button>').join('');
   $('#rpInfo').hidden = !R.info; $('#rpInfoB').setAttribute('aria-expanded', String(!!R.info));
   if (R.info) $('#rpInfo').innerHTML = (today_
-    ? [['A · Fast sellers', 'The products that make the first 80% of sales value in the last 90 days. Counted every week.'], ['B · Medium', 'The next 15% of sales value. Counted every 2 weeks.'], ['C · Slow', 'All other products, shelf by shelf, so the whole outlet is counted once every ' + wk + ' weeks.'], ['Negative stock', 'Up to 20 products whose system stock is below 0. Added every day until the stock is fixed.'], ['Never count', 'Products you took off. They stay off every POS list for ' + br + ' until you press Count again.']]
+    ? [['A · Fast sellers', 'The first 80% of sales value in the last 90 days. Counted every week.'], ['B · Medium', 'The next 15% of sales value. Counted every 2 weeks.'], ['C · Slow', 'All other products, shelf by shelf: the whole outlet once every ' + wk + ' weeks.'], ['Negative stock', 'Up to 20 products with system stock below 0. Added every day until fixed.'], ['Never count', 'Products you took off. They stay off every POS list for ' + br + ' until you press Count again.']]
     : [['A · B · C', 'Sales value in the last 90 days: A is the first 80%, B the next 15%, C the rest.'], ['Negative stock', 'System stock below 0: check these first.'], ['Never count', 'Products you took off. They stay off every POS list for ' + br + ' until you press Count again.']]).map(x => '<div><b>' + x[0] + '</b>' + x[1] + '</div>').join('') +
     '<div class="rp-inote">' + (today_ ? 'Products you untick come back on their next count day. ' : '') + 'Never count is saved at once.</div>';
   /* group filter: the groups on this list */
@@ -4262,63 +4289,56 @@ function rpRender() {
   $('#rpGroup').value = R.g == null ? '*' : 'g:' + R.g;
   document.querySelectorAll('#rpShow [data-sh]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sh === R.sh)));
   document.querySelectorAll('#rpDen [data-den]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.den === R.den)));
-  $('#rpTbl').className = 'rp-t' + (R.den === 'compact' ? ' compact' : '') + (R.sort ? '' : ' grp');
-  /* filters in use, each removable */
-  const fl = KP.find(k => k.f === R.f), ch = [];
-  if (R.f) ch.push(['f', fl ? fl.l : R.f]);
-  if (R.g != null) ch.push(['g', 'Group: ' + (R.g || 'No group')]);
-  if (R.q) ch.push(['q', 'Search: "' + R.q + '"']);
-  if (R.sh) ch.push(['sh', R.sh === 'sel' ? 'Selected only' : 'Not selected only']);
-  $('#rpChips').hidden = !ch.length;
-  $('#rpChips').innerHTML = ch.map(c => '<button type="button" class="rp-fc" data-clr="' + c[0] + '">' + esc(c[1]) + '<svg class="i"><use href="#i-x"/></svg></button>').join('') + (ch.length > 1 ? '<button type="button" class="rp-clr" data-clr="all">Clear all</button>' : '');
-  /* table */
+  $('#rpTbl').className = 'rp-t' + (R.den === 'compact' ? ' compact' : '');
+  /* pages: back to page 1 when the filters or the order change */
   const shown = revShown(), live = shown.filter(x => !R.never.has(x.it.pid)), on = live.filter(x => R.sel.has(x.it.pid)).length;
-  $('#rpShown').innerHTML = 'Showing <b>' + Math.min(shown.length, R.n).toLocaleString() + '</b> of ' + shown.length.toLocaleString();
+  const sig = [R.f, R.q, R.g, R.sh, R.sort ? R.sort.k + R.sort.d : ''].join('|');
+  if (sig !== R.sig) { R.sig = sig; R.pg = 0 }
+  const pages = Math.max(1, Math.ceil(shown.length / RP_PS));
+  R.pg = Math.min(R.pg || 0, pages - 1);
+  const page = shown.slice(R.pg * RP_PS, (R.pg + 1) * RP_PS);
+  $('#rpShown').innerHTML = 'Total <b>' + shown.length.toLocaleString() + '</b> items';
+  const pb = (p, l, c, dis) => '<button type="button" data-pg="' + p + '"' + (c ? ' class="' + c + '"' : '') + (p === R.pg && c === 'rp-pn2' ? ' aria-current="page"' : '') + (dis ? ' disabled' : '') + '>' + l + '</button>';
+  const nums = []; for (let p = 0; p < pages; p++) if (pages <= 7 || p === 0 || p === pages - 1 || Math.abs(p - R.pg) <= 1) nums.push(p); else if (nums[nums.length - 1] !== -1) nums.push(-1);
+  $('#rpPager').innerHTML = pages < 2 ? '' : pb(R.pg - 1, '<svg class="i" style="transform:rotate(90deg)"><use href="#i-car"/></svg><span class="sr">Previous page</span>', 'rp-pv', R.pg === 0) +
+    nums.map(p => p < 0 ? '<span class="rp-pn2">…</span>' : pb(p, p + 1, 'rp-pn2')).join('') + '<span class="rp-pgc">' + (R.pg + 1) + ' / ' + pages + '</span>' +
+    pb(R.pg + 1, '<svg class="i" style="transform:rotate(-90deg)"><use href="#i-car"/></svg><span class="sr">Next page</span>', 'rp-nx2', R.pg >= pages - 1) + '<input id="rpGoto" type="text" inputmode="numeric" placeholder="Goto" aria-label="Go to page">';
+  /* table */
   const hd = (k, l, c) => '<th class="' + c + '"' + (R.sort && R.sort.k === k ? ' aria-sort="' + (R.sort.d > 0 ? 'ascending' : 'descending') + '"' : '') + '><button type="button" data-sort="' + k + '">' + l + '</button></th>';
-  const cols = today_ ? 7 : 6;
-  $('#rpHead').innerHTML = '<th class="rp-c0">' + (live.length ? '<input type="checkbox" id="rpAllC" aria-label="Select or clear all shown"' + (on && on === live.length ? ' checked' : '') + '>' : '') + '</th>' +
-    hd('name', 'Product', 'rp-pc') + hd('group', 'Group', 'rp-g rp-w1') + hd('tag', 'Class', 'rp-why rp-w1') + hd('s', 'Stock', 'rp-n rp-w1') + (today_ ? hd('next', 'Next count', 'rp-nx rp-w1') : '') + '<th class="rp-ac"><span class="sr">Never count</span></th>';
+  $('#rpHead').innerHTML = '<th class="rp-c0">' + (live.length ? '<input type="checkbox" id="rpAllC" aria-label="Select or clear all ' + live.length + ' shown"' + (on && on === live.length ? ' checked' : '') + '>' : '') + '</th><th class="rp-ci">Image</th>' +
+    hd('bc', 'Barcode', 'rp-bc rp-w1') + hd('name', 'Name', 'rp-pc') + hd('group', 'Group', 'rp-g rp-w1') + hd('tag', 'Class', 'rp-why rp-w1') + hd('s', 'Stock qty.', 'rp-n rp-w1') + (today_ ? hd('next', 'Next count', 'rp-nx rp-w1') : '') + '<th class="rp-ac">Action</th>';
   const ac = $('#rpAllC'); if (ac) ac.indeterminate = on > 0 && on < live.length;
   const nxD = s => { if (!s) return ''; const d = new Date(s + 'T00:00:00'); return d.toLocaleDateString('en-GB', {weekday: 'short'}) + ' ' + dmy(s).slice(0, 5) };
-  const gst = new Map();
-  if (!R.sort) shown.forEach(x => { const g = x.it.group || ''; const o = gst.get(g) || {n: 0, live: 0, sel: 0}; o.n++; if (!R.never.has(x.it.pid)) { o.live++; if (R.sel.has(x.it.pid)) o.sel++ } gst.set(g, o) });
-  let lastG = null;
   const nIco = '<svg class="i"><use href="#i-ban"/></svg>', bIco = '<svg class="i"><use href="#i-undo"/></svg>';
-  $('#rpRows').innerHTML = shown.slice(0, R.n).map(x => {
-    const it = x.it, off = R.never.has(it.pid), sel = R.sel.has(it.pid), nx = today_ && x.next && !off ? nxD(x.next) : '', g = it.group || '';
-    let gh = '';
-    if (!R.sort && g !== lastG) {
-      lastG = g; const o = gst.get(g);
-      gh = '<tr class="rp-gh"><td class="rp-c0">' + (o.live ? '<input type="checkbox" data-gsel="' + esc(g) + '"' + (o.sel && o.sel === o.live ? ' checked' : '') + ' aria-label="Select or clear group ' + esc(g || 'No group') + '">' : '') + '</td><td colspan="' + (cols - 1) + '"><span class="rp-ghn">' + esc(g || 'No group') + '</span><span class="rp-ghm">' + o.n + (o.n === 1 ? ' product' : ' products') + (o.live ? ' · <em>' + o.sel + '</em> selected' : '') + '</span></td></tr>';
-    }
+  $('#rpRows').innerHTML = page.map(x => {
+    const it = x.it, off = R.never.has(it.pid), sel = R.sel.has(it.pid), nx = today_ && x.next && !off ? nxD(x.next) : '';
     const sc = x.s < 0 ? ' rp-neg' : x.s === 0 ? ' rp-zero' : '', tg = off ? '<span class="rtag rt-x">Never count</span>' : tagH(x);
+    const ph = '<span class="rp-ph">' + (it.img ? '<img loading="lazy" alt="" src="' + esc(it.img) + '">' : '<svg class="i"><use href="#i-cube"/></svg>') + '</span>';
     const btn = off ? '<button type="button" class="rp-xb back" data-back="' + it.pid + '" title="Put it back on the POS lists">' + bIco + '<span>Count again</span></button>'
       : '<button type="button" class="rp-xb" data-never="' + it.pid + '" title="Never count: leave it off every POS list" aria-label="Never count ' + esc(it.name) + '">' + nIco + '<span>Never count</span></button>';
-    return gh + '<tr data-row="' + it.pid + '" class="' + (off ? 'off' : sel ? '' : 'uns') + (x.s < 0 && !off ? ' att' : '') + '">' +
+    return '<tr data-row="' + it.pid + '" class="' + (off ? 'off' : sel ? '' : 'uns') + (x.s < 0 && !off ? ' att' : '') + '">' +
       '<td class="rp-c0">' + (off ? '' : '<input type="checkbox" data-pid="' + it.pid + '"' + (sel ? ' checked' : '') + ' aria-label="Count ' + esc(it.name) + '">') + '</td>' +
-      '<td class="rp-pc"><div class="rp-pw"><span class="rp-ph">' + (it.img ? '<img loading="lazy" alt="" src="' + esc(it.img) + '">' : '<svg class="i"><use href="#i-cube"/></svg>') + '</span><div class="rp-pn"><b>' + esc(it.name) + '</b><small>' + esc(it.bc) + (it.ppc ? ' · 1 ctn = ' + it.ppc + ' pcs' : '') + (R.sort && it.group ? '<span class="rp-gm"> · ' + esc(it.group) + '</span>' : '') + '</small>' +
+      '<td class="rp-ci">' + ph + '</td><td class="rp-bc rp-w1">' + esc(it.bc) + '</td>' +
+      '<td class="rp-pc"><div class="rp-pw">' + ph + '<div class="rp-pn"><b>' + esc(it.name) + '</b>' + (it.ppc ? '<span class="rp-pill">1 ctn = ' + it.ppc + ' pcs</span>' : '') +
+      '<small>' + esc(it.bc) + (it.group ? '<span class="rp-gm"> · ' + esc(it.group) + '</span>' : '') + '</small>' +
       '<span class="rp-m">' + tg + (nx ? '<span class="rp-mx" title="Next count"><svg class="i"><use href="#i-cal"/></svg>' + nx + '</span>' : '') + '</span></div></div></td>' +
       '<td class="rp-g rp-w1">' + esc(it.group || '–') + '</td><td class="rp-why rp-w1">' + (tg || '–') + '</td><td class="rp-n rp-w1' + sc + '"><span class="rp-qty">' + x.s.toLocaleString() + '</span></td>' + (today_ ? '<td class="rp-nx rp-w1">' + (nx || '–') + '</td>' : '') +
       '<td class="rp-ac">' + btn + '</td></tr>';
   }).join('');
   $('#rpEmpty').hidden = !!shown.length;
   $('#rpEmpty').innerHTML = '<svg class="i"><use href="#i-search"/></svg>' + (R.f === 'X' ? '<b>No products are set to Never count</b>' : R.q || R.g != null || R.f || R.sh ? '<b>No products match</b><span>Try another search, or clear the filters.</span><button type="button" class="btn" data-clr="all">Clear filters</button>' : '<b>There is nothing to count in this list</b>');
-  const more = shown.length - R.n;
-  $('#rpMore').hidden = more <= 0; $('#rpMore').textContent = more > 0 ? 'Show ' + Math.min(300, more) + ' more · ' + more.toLocaleString() + ' not shown' : '';
-  rpFoot(); rpStick();
+  rpFoot();
 }
 function rpKpiDefs(today_, wk) {
   return [
-    {f: '', l: 'On the list', s: 'All products in this review', col: '#2563eb'},
+    {f: '', l: 'On the list', s: 'All products in this review', col: '#16a085'},
     {f: 'A', l: 'A · Fast sellers', s: today_ ? 'Counted every week' : 'Top 80% of sales', col: '#12b76a'},
     {f: 'B', l: 'B · Medium', s: today_ ? 'Counted every 2 weeks' : 'Next 15% of sales', col: '#1570ef'},
     {f: 'C', l: 'C · Slow', s: today_ ? 'Counted every ' + wk + ' weeks' : 'The rest', col: '#98a2b3'},
     {f: 'N', l: 'Negative stock', s: today_ ? 'Checked every day' : 'Stock below 0', col: '#f04438'},
     {f: 'X', l: 'Never count', s: 'Left off every POS list', col: '#475467'}];
 }
-/* the table header sits under the bar with the tabs and search */
-function rpStick() { const h = $('#rpCHead'); if (h) $('#rpage').style.setProperty('--chh', (innerWidth >= 900 ? h.offsetHeight : 0) + 'px') }
-/* numbers that change when products are selected: tabs, totals, group and header boxes */
+/* numbers that change when products are selected: class counts, totals, header box */
 function rpFoot() {
   const R = REV, act = revAct(), n = act.filter(x => R.sel.has(x.it.pid)).length, c = Object.keys(S.counts).length, busy = rpPhase === 'busy';
   const cnt = f => { const r = f ? act.filter(x => f === 'N' ? rpNeg(x) : x.tag === f) : act; return [r.length, r.filter(x => R.sel.has(x.it.pid)).length] };
@@ -4333,17 +4353,11 @@ function rpFoot() {
   const g = $('#rpGo');
   g.textContent = busy ? 'Loading…' : 'Load ' + n.toLocaleString() + ' products' + (nw ? ' · new count' : '');
   g.classList.toggle('new', nw); g.disabled = !n || busy; $('#rpCancel').disabled = busy;
-  const live = revShown().filter(x => !R.never.has(x.it.pid));
   const ac = $('#rpAllC');
-  if (ac) { const on = live.filter(x => R.sel.has(x.it.pid)).length; ac.checked = !!on && on === live.length; ac.indeterminate = on > 0 && on < live.length }
-  document.querySelectorAll('#rpRows input[data-gsel]').forEach(cb => {
-    const gr = live.filter(x => (x.it.group || '') === cb.dataset.gsel), on = gr.filter(x => R.sel.has(x.it.pid)).length;
-    cb.checked = !!on && on === gr.length; cb.indeterminate = on > 0 && on < gr.length;
-    const em = cb.closest('tr').querySelector('.rp-ghm em'); if (em) em.textContent = on;
-  });
+  if (ac) { const live = revShown().filter(x => !R.never.has(x.it.pid)), on = live.filter(x => R.sel.has(x.it.pid)).length; ac.checked = !!on && on === live.length; ac.indeterminate = on > 0 && on < live.length }
 }
 /* after a filter change, bring the top of the table into view (only when it has scrolled away) */
-function rpTop() { const c = $('.rp-card'), y = c.getBoundingClientRect().top, tb = $('.rp-top').offsetHeight; if (y < tb) window.scrollBy(0, y - tb - 8) }
+function rpTop() { const tw = $('.rp-tw'); if (getComputedStyle(tw).overflowY === 'auto') { tw.scrollTop = 0; return } const c = $('.rp-card'), y = c.getBoundingClientRect().top, tb = $('.rp-top').offsetHeight; if (y < tb) window.scrollBy(0, y - tb - 8) }
 function rpTick(pid, on) {
   if (on) REV.sel.add(pid); else REV.sel.delete(pid);
   const tr = $('#rpRows').querySelector('tr[data-row="' + pid + '"]'); if (tr) { tr.classList.toggle('uns', !on); const c = tr.querySelector('input[data-pid]'); if (c) c.checked = on }
@@ -4397,12 +4411,15 @@ if (RP) {
     const tr = e.target.closest('tr[data-row]:not(.off)'); if (!tr) return;
     const pid = Number(tr.dataset.row); rpTick(pid, !REV.sel.has(pid));
   });
-  $('#rpMore').addEventListener('click', () => { if (!REV) return; REV.n += 300; rpRender() });
+  $('#rpPager').addEventListener('click', e => { const b = e.target.closest('[data-pg]'); if (!b || b.disabled || !REV) return; REV.pg = +b.dataset.pg; rpRender(); rpTop() });
+  $('#rpPager').addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.target.id !== 'rpGoto' || !REV) return;
+    const p = parseInt(e.target.value, 10); if (!(p > 0)) return;
+    REV.pg = Math.min(p, Math.ceil(revShown().length / RP_PS)) - 1; rpRender(); rpTop();
+  });
   $('#rpShow').addEventListener('click', e => { const b = e.target.closest('[data-sh]'); if (!b || !REV) return; REV.sh = b.dataset.sh; REV.n = 200; rpRender(); rpTop() });
   $('#rpDen').addEventListener('click', e => { const b = e.target.closest('[data-den]'); if (!b || !REV) return; REV.den = REV0.den = b.dataset.den; rpRender() });
   $('#rpInfoB').addEventListener('click', () => { if (!REV) return; REV.info = !REV.info; rpRender() });
-  if (window.ResizeObserver) new ResizeObserver(rpStick).observe($('#rpCHead'));
-  addEventListener('resize', rpStick);
   const rpClr = e => {
     const b = e.target.closest('[data-clr]'); if (!b || !REV) return;
     const k = b.dataset.clr;
@@ -4410,9 +4427,10 @@ if (RP) {
     if (k === 'g' || k === 'all') REV.g = null;
     if (k === 'q' || k === 'all') { REV.q = ''; $('#rpQ').value = '' }
     if (k === 'sh' || k === 'all') REV.sh = '';
+    if (k === 'all') REV.sort = null;
     REV.n = 200; rpRender(); rpTop();
   };
-  $('#rpChips').addEventListener('click', rpClr); $('#rpEmpty').addEventListener('click', rpClr);
+  $('#rpReset').addEventListener('click', rpClr); $('#rpEmpty').addEventListener('click', rpClr);
   /* "/" puts the cursor in the search box */
   document.addEventListener('keydown', e => { if (e.key === '/' && REV && !e.target.closest('input,select,textarea')) { e.preventDefault(); $('#rpQ').focus() } });
   $('#rpKeep').addEventListener('change', rpFoot);
