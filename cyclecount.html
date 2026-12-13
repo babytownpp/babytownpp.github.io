@@ -659,31 +659,69 @@ body.rmode .app{display:none}
 .sx-ph h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.015em}
 .sx-ph h2 .km{font-size:16px;font-weight:500;color:var(--mut)}
 .sx-ph p{margin:4px 0 0;font-size:15px;color:var(--mut)}
-/* overview: three steps */
-.sx-steps{list-style:none;margin:0;padding:4px 24px}
-.sx-step{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:22px 0}
-.sx-step + .sx-step{border-top:1px solid var(--ln2)}
-.sx-num{grid-row:1/3;align-self:start;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:700;background:var(--line2);color:var(--mut)}
-.sx-num .i{width:20px;height:20px;stroke-width:2.6}
-.sx-step.done .sx-num{background:#dcfae6;color:#067647}
-.sx-step.now .sx-num{background:var(--brand);color:#fff}
-.sx-sb{min-width:0}
-.sx-sl{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
-.sx-st{height:24px;display:inline-flex;align-items:center;padding:0 9px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:0;text-transform:none;background:var(--line2);color:var(--mut)}
-.sx-step.done .sx-st{background:var(--ok2);color:var(--ok)}
-.sx-step.now .sx-st{background:var(--brand2);color:#1d4fd7}
-.sx-sv{margin-top:6px;font-size:21px;font-weight:650;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
-.sx-sv small{font-size:15px;font-weight:500;color:var(--mut)}
-.sx-step.todo .sx-sv{color:var(--mut)}
-.sx-ss{margin-top:4px;font-size:14.5px;line-height:1.55;color:var(--mut)}
-.sx-ss b{color:var(--ink2);font-weight:600}
-.sx-ss .wn{color:var(--wn);font-weight:600}
-.sx-bar{display:block;height:10px;margin:12px 0 8px;border-radius:999px;background:#e4ecfd;overflow:hidden}
-.sx-bar i{display:block;height:100%;border-radius:999px;background:var(--brand);transition:width .5s}
-.sx-step.done .sx-bar{background:#d1fadf}.sx-step.done .sx-bar i{background:#17b26a}
-.sx-sa{grid-row:1/3;grid-column:3;display:flex;gap:8px}
-.sx-sa .btn{min-height:46px;padding:0 20px;font-size:15px}
-.sx-dz{display:flex;align-items:center;flex-wrap:wrap;gap:16px 24px;padding:20px 24px}
+/* overview dashboard */
+.ov-empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:48px 24px}
+.ov-ei{width:56px;height:56px;border-radius:14px;background:var(--brand2);color:var(--brand);display:grid;place-items:center;margin-bottom:14px}
+.ov-ei .i{width:26px;height:26px}
+.ov-empty h2{margin:0;font-size:21px;font-weight:700}
+.ov-empty p{max-width:520px;margin:8px 0 0;font-size:15px;line-height:1.6;color:var(--mut)}
+.ov-ea{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.ov-ea .btn{min-height:46px;padding:0 20px;font-size:15px}
+.ov-ch{display:flex;align-items:flex-start;flex-wrap:wrap;gap:16px 24px;padding:22px 24px 18px}
+.ov-ct{flex:1 1 420px;min-width:0}
+.ov-k{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.ov-ct h2{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:6px 0 0;font-size:24px;font-weight:700;line-height:1.25;letter-spacing:-.015em;overflow-wrap:anywhere}
+.ov-st{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:0;background:var(--line2);color:var(--ink2)}
+.ov-st .i{width:15px;height:15px;stroke-width:2.2}
+.ov-st.done{background:var(--ok2);color:#067647}.ov-st.prog{background:var(--brand2);color:#1d4fd7}
+.ov-meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:10px}
+.ov-m{display:inline-flex;align-items:center;gap:7px;font-size:14.5px;color:var(--ink2);white-space:nowrap}
+.ov-m .i{width:16px;height:16px;color:var(--mut)}
+.ov-m em{font-style:normal;color:var(--mut)}
+.ov-m b{font-weight:650;color:var(--ink)}
+.ov-acts{display:flex;gap:10px;flex-wrap:wrap}
+.ov-acts .btn{min-height:46px;padding:0 20px;font-size:15px;gap:8px}
+.ov-warn{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:0 24px 4px;padding:10px 12px 10px 14px;border:1px solid var(--wn3);border-radius:12px;background:var(--wn2);color:var(--wn);font-size:14.5px}
+.ov-warn > .i{width:18px;height:18px;flex:none}
+.ov-warn span{flex:1 1 300px}
+.ov-warn .btn{min-height:38px;padding:0 14px;font-size:14px;border-color:var(--wn3);color:var(--wn);background:#fff}
+.ov-prog{padding:18px 24px 22px}
+.ov-hero{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px}
+.ov-hero > b{font-size:48px;font-weight:700;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.ov-hero span{font-size:16px;color:var(--mut)}
+.ov-hero span b{color:var(--ink);font-weight:650}
+.ov-seg{display:flex;gap:2px;height:28px;margin-top:16px}
+.ov-seg span{min-width:4px;display:flex;align-items:center;padding:0 10px;border-radius:4px;font-size:13px;font-weight:700;color:#fff;overflow:hidden;white-space:nowrap}
+.ov-seg span.none{color:var(--ink2)}
+.ov-lg{display:flex;flex-wrap:wrap;gap:6px 20px;margin:12px 0 0;padding:0;list-style:none;font-size:14px;color:var(--ink2)}
+.ov-lg li{display:inline-flex;align-items:center;gap:8px}
+.ov-lg i{width:12px;height:12px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(16,24,40,.06)}
+.ov-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ov-kpi{display:flex;flex-direction:column;gap:2px;min-width:0;padding:18px 20px 20px;background:#fff;border:1px solid var(--ln);border-radius:16px;box-shadow:var(--sh);border-top:3px solid var(--kc,#d0d5dd)}
+.ov-kpi.good{--kc:#12b76a}.ov-kpi.prog{--kc:#1570ef}.ov-kpi.warn{--kc:#dc6803}.ov-kpi.idle{--kc:#d0d5dd}
+.ov-kh{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;color:var(--ink2)}
+.ov-ki{width:32px;height:32px;border-radius:9px;background:var(--line2);color:var(--ink2);display:grid;place-items:center;flex:none}
+.ov-ki .i{width:17px;height:17px}
+.ov-kpi.good .ov-ki{background:var(--ok2);color:#067647}.ov-kpi.prog .ov-ki{background:var(--brand2);color:#1d4fd7}.ov-kpi.warn .ov-ki{background:var(--wn2);color:var(--wn)}
+.ov-kpi > b{margin-top:12px;font-size:34px;font-weight:700;line-height:1.1;letter-spacing:-.02em;color:var(--ink)}
+.ov-kpi small{font-size:14px;color:var(--mut)}
+.ov-gs{font-size:14px;font-weight:600;color:var(--ink2);padding:6px 12px;border-radius:999px;background:var(--line2)}
+.ov-gl{padding:6px 24px 10px}
+.ov-gr{display:grid;grid-template-columns:minmax(160px,1.3fr) minmax(160px,2fr) 96px 56px;align-items:center;gap:16px;min-height:50px;padding:6px 0;border-bottom:1px solid var(--ln2);font-size:14.5px}
+.ov-gr:last-child{border-bottom:0}
+.ov-gh{min-height:40px;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.ov-gr .n{text-align:right;font-variant-numeric:tabular-nums}
+.ov-gn{display:flex;align-items:center;gap:8px;min-width:0;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.ov-gn .i{width:17px;height:17px;color:#067647;flex:none;stroke-width:2.4}
+.ov-bar{display:flex;gap:2px;height:10px;border-radius:999px;background:#eaecf0;overflow:hidden}
+.ov-bar i{display:block;height:100%}
+.ov-gp{font-weight:700;color:var(--ink)}
+.ov-gr.done .ov-gp{color:#067647}
+.ov-more{display:block;width:100%;padding:14px;border:0;border-top:1px solid var(--ln);background:#fff;font:inherit;font-size:14.5px;font-weight:600;color:var(--brand);cursor:pointer}
+.ov-more:hover{background:var(--brand2)}
+.sx-dz .ov-di{width:40px;height:40px;border-radius:11px;background:var(--bad2);color:var(--bad);display:grid;place-items:center;flex:none}
+.sx-dz .ov-di .i{width:19px;height:19px}
+.sx-dz{display:flex;align-items:center;flex-wrap:wrap;gap:16px 20px;padding:20px 24px}
 .sx-dzt{flex:1 1 360px;min-width:0}
 .sx-dzt h3{margin:0;font-size:17px;font-weight:650}
 .sx-dzt p{margin:4px 0 0;font-size:14.5px;line-height:1.5;color:var(--mut)}
@@ -695,48 +733,71 @@ body.rmode .app{display:none}
 .sx-seg button:hover{color:var(--ink)}
 .sx-seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(16,24,40,.14)}
 .sx-seg button:focus-visible{outline:2px solid #7fa4ee}
-/* count list: POS */
+/* count list: POS lists in one table */
 #posCard .pos-st{margin:4px 0 0;font-size:14.5px;color:var(--mut)}
 #posCard .pos-st b{color:var(--ink2);font-weight:600}
 #posCard .pos-st.err{color:var(--bad);font-weight:600}
 #posCard .pos-ls{margin:0;padding:12px 24px;font-size:14.5px;color:var(--ink2);background:var(--hd);border-bottom:1px solid var(--ln)}
 #posCard .pos-ls:empty{display:none}
 #posCard .pos-ls.new{background:var(--wn2);color:var(--wn);font-weight:600}
-.sx-pos{display:flex;flex-direction:column;gap:20px;padding:24px}
-.sx-today{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,320px);gap:20px 32px;align-items:center;padding:24px 26px;border:1.5px solid #b2ccff;border-radius:16px;background:linear-gradient(180deg,#f5f8ff,#fff 70%)}
-.sx-tl{min-width:0}
-.sx-ot{display:flex;align-items:center;gap:12px}
-.sx-ot h3{flex:1;min-width:0;margin:0;font-size:18px;font-weight:650}
-.sx-ot .badge{font-size:12.5px;padding:3px 9px}
-#posCard .pti{width:38px;height:38px;border-radius:10px;background:var(--line2);color:var(--ink2);display:grid;place-items:center;flex:none}
-#posCard .pti .i{width:19px;height:19px}
-.sx-today .pti{background:var(--brand2)!important;color:var(--brand)!important}
-#posCard .pnum{margin-top:12px;font-size:40px;font-weight:700;line-height:1.05;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
-#posCard .pnum small{margin-left:8px;font-size:16px;font-weight:500;letter-spacing:0;color:var(--mut)}
-#posCard .pmeta{display:flex;flex-direction:column;gap:8px;margin-top:12px;font-size:14.5px;line-height:1.5;color:var(--mut)}
-#posCard .pmeta b{color:var(--ink2);font-weight:600}
-#posCard .pmeta .wn{color:var(--wn);font-weight:600}
-#posCard .pmix{display:flex;flex-wrap:wrap;gap:6px}
-#posCard .pmix .rtag{margin:0;font-size:13px;padding:3px 10px;border-radius:7px}
-.sx-tr{display:flex;flex-direction:column;gap:16px;min-width:0}
-.sx-tr > .btn{min-height:54px;justify-content:center;gap:10px;font-size:16px}
-#posCard .btn .i{width:17px;height:17px}
-#posCard .pcfg{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px 16px;border:1px solid var(--ln2);border-radius:12px;background:#fff;font-size:14.5px;color:var(--ink2)}
-#posCard .pcfg label{display:flex;align-items:center;gap:10px;cursor:pointer}
-#posCard .pcfg select{height:40px;padding:0 10px;border:1px solid #d0d5dd;border-radius:9px;background:#fff;font:inherit;font-size:14.5px}
-#posCard .pcfg input{width:18px;height:18px;margin:0;accent-color:var(--brand)}
-.sx-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.sx-opt{display:flex;flex-direction:column;gap:12px;min-width:0;padding:22px 24px 24px;border:1px solid var(--ln);border-radius:16px;background:#fff}
-.sx-opt .meta{margin:0;font-size:14.5px;line-height:1.5;color:var(--mut)}
-.sx-opt .pnum{font-size:34px!important;margin-top:4px!important}
-.sx-opt > .btn{margin-top:auto;min-height:48px;justify-content:center;gap:8px;font-size:15px}
-#posCard .pplans{display:flex;flex-direction:column;gap:10px;border:0}
-#posCard .pplan{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding:12px 14px;border:1px solid var(--ln2);border-radius:12px;background:var(--hd)}
-#posCard .pplan b{font-size:15px;font-weight:600}
-#posCard .pplan small{grid-column:1;font-size:13.5px;color:var(--mut)}
-#posCard .pplan .pb{grid-row:1/3;grid-column:2;display:flex;gap:8px}
-#posCard .pplan .btn{min-height:40px;padding:0 14px;font-size:14px;gap:6px}
-#posCard .pplans .meta{padding:18px;border:1px dashed #d0d5dd;border-radius:12px;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ls-tw{overflow-x:auto}
+.ls-t{width:100%;border-collapse:separate;border-spacing:0;font-size:15px}
+.ls-t th{padding:12px 16px;background:var(--hd);border-bottom:1px solid var(--ln);text-align:left;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.ls-t th:first-child,.ls-t td:first-child{padding-left:24px}
+.ls-t th:last-child,.ls-t td:last-child{padding-right:24px}
+.ls-t th .rtag{margin:0 2px 0 0;font-size:11px;padding:1px 6px;letter-spacing:0}
+.ls-t td{padding:16px;border-bottom:1px solid var(--ln2);vertical-align:middle}
+.ls-t .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ls-t td.n{color:var(--ink2)}
+.ls-t td.neg{color:var(--bad);font-weight:600}
+.ls-t .a{width:1%;white-space:nowrap;text-align:right}
+.ls-t tbody tr:hover td{background:#fafbfc}
+.ls-t tr.on td{background:#f6fef9}
+.ls-t tr.on td:first-child{box-shadow:inset 4px 0 0 #12b76a}
+.ls-t tr.ls-main td{background:#f8faff}
+.ls-t tr.ls-main td:first-child{box-shadow:inset 4px 0 0 var(--brand)}
+.ls-t tr.ls-main.on td{background:#f6fef9}
+.ls-t tr.ls-main.on td:first-child{box-shadow:inset 4px 0 0 #12b76a}
+.ls-t th:first-child{width:44%}
+.ls-n{display:flex;align-items:flex-start;gap:14px;min-width:260px}
+.ls-ic{width:40px;height:40px;border-radius:11px;background:var(--line2);color:var(--ink2);display:grid;place-items:center;flex:none}
+.ls-ic .i{width:19px;height:19px}
+.ls-main .ls-ic{background:var(--brand2);color:var(--brand)}
+.ls-nt{min-width:0}
+.ls-nm{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+.ls-nm b{font-size:16px;font-weight:650;color:var(--ink)}
+.ls-nm .badge{font-size:12.5px;padding:2px 8px}
+.ls-nt small{display:block;margin-top:4px;font-size:14px;line-height:1.5;color:var(--mut)}
+.ls-nt small b{color:var(--ink2);font-weight:600}
+.ls-nt small.wn{color:var(--wn);font-weight:600}
+.ls-use{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:999px;background:var(--ok2);color:#067647;font-size:12.5px;font-weight:700}
+.ls-use i{width:7px;height:7px;border-radius:50%;background:#12b76a}
+.ls-tot{font-size:18px;font-weight:700;color:var(--ink)}
+.ls-mx{display:none}
+.ls-mx em{font-style:normal;color:var(--bad);font-weight:600}
+.ls-a{display:flex;gap:8px;justify-content:flex-end}
+.ls-a .btn{min-height:42px;padding:0 16px;font-size:14.5px;gap:8px}
+.ls-a .btn .i{width:16px;height:16px}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--ink2)}
+.btn.ghost:hover{background:var(--line2)}
+.ls-gh td{padding:0!important;background:#fff!important;box-shadow:none!important;border-bottom:1px solid var(--ln)}
+.ls-ghi{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;padding:18px 24px 12px;border-top:6px solid var(--hd)}
+.ls-ghi b{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2)}
+.ls-ghi span{flex:1;font-size:14px;color:var(--mut)}
+.ls-ghi .btn{min-height:40px;padding:0 14px;font-size:14.5px;gap:6px}
+.ls-ghi .btn .i{width:16px;height:16px}
+.ls-none td{padding:22px 24px!important;font-size:14.5px;color:var(--mut);text-align:center}
+.ls-t tbody:last-child tr:last-child td{border-bottom:0}
+.ls-cfg{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;padding:16px 24px;border-top:1px solid var(--ln);background:var(--hd);font-size:14.5px;color:var(--ink2)}
+.ls-cfg > b{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.ls-cfg label{display:inline-flex;align-items:center;gap:10px;cursor:pointer}
+.ls-cfg .ck input{width:18px;height:18px;margin:0;accent-color:var(--brand)}
+.ls-cn{flex:1 1 260px;text-align:right;color:var(--mut);font-size:13.5px}
+/* dropdowns in Setup: one style */
+#v-setup select{-webkit-appearance:none;appearance:none;padding-right:38px!important;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center;cursor:pointer}
+.ls-cfg select{height:42px;padding:0 12px;border:1px solid #d0d5dd;border-radius:10px;font:inherit;font-size:14.5px;color:var(--ink)}
+#v-setup select:focus,#v-setup input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px var(--brand2)}
 /* count list: Excel */
 #sxXlW .sx-card{padding-bottom:24px}
 .files.sx-files{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:24px 24px 0}
@@ -796,8 +857,9 @@ body.rmode .app{display:none}
 /* laptops */
 @media(max-width:1380px){
   .sx-lay{grid-template-columns:240px minmax(0,1fr);gap:24px}
-  .sx-today{grid-template-columns:minmax(0,1fr) 280px}
+  .ov-gr{grid-template-columns:minmax(140px,1.2fr) minmax(120px,1.6fr) 90px 50px}
 }
+@media(max-width:1280px){.ls-t th.w,.ls-t td.w{padding-left:10px;padding-right:10px}}
 /* tablets: the sidebar becomes a tab bar along the top */
 @media(max-width:1100px){
   .sx-head{margin-bottom:16px}
@@ -810,16 +872,33 @@ body.rmode .app{display:none}
   .sx-side .nt{flex:none}
   .sx-side .nt small{display:none}
   .sx-side .sd{position:absolute;top:10px;right:10px;width:8px;height:8px}
+  .ov-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:959px){
   .sx-side{top:60px}
-  .sx-today{grid-template-columns:minmax(0,1fr)}
   #stoCard .sto-l{grid-template-columns:minmax(0,1fr)}
+  /* lists table: A/B/C move under the name */
+  .ls-t th.w,.ls-t td.w{display:none}
+  .ls-mx{display:block;margin-top:6px;font-size:13.5px;font-weight:600;color:var(--ink2)}
+  .ls-n{min-width:0}
 }
-@media(max-width:900px){.sx-two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){
   .files.sx-files,.sx-fields{grid-template-columns:minmax(0,1fr)}
   .sx-side .ni{display:none}
+  .ov-gr{grid-template-columns:minmax(0,1fr) 84px 46px;gap:4px 12px;padding:10px 0}
+  .ov-gr .ov-gb{grid-column:1/-1;grid-row:2}
+  .ov-gh .ov-gb,.ov-gh span:nth-child(2){display:none}
+  /* lists table: one block per list */
+  .ls-t thead{display:none}
+  .ls-t,.ls-t tbody,.ls-t tr,.ls-t td{display:block;width:auto}
+  .ls-t tr:not(.ls-gh):not(.ls-none){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;border-bottom:1px solid var(--ln2)}
+  .ls-t td{border:0;padding:14px 16px}
+  .ls-t td:first-child{padding-left:16px}
+  .ls-t td.n{padding-top:16px;text-align:right}
+  .ls-t td.a{grid-column:1/-1;padding-top:0;width:auto}
+  .ls-a{justify-content:stretch}.ls-a .btn{flex:1;justify-content:center}.ls-a .btn.ghost{flex:0 0 auto;border-color:#d0d5dd}
+  .ls-ghi{padding:16px 16px 10px}
+  .ls-cn{text-align:left}
 }
 /* PDA and phone */
 @media(max-width:600px){
@@ -834,21 +913,23 @@ body.rmode .app{display:none}
   .sx-side .sd{top:8px;right:8px}
   .sx-side .nt b{font-size:14px}
   .sx-pane{gap:12px}
-  .sx-card,.sx-today,.sx-opt,.sx-files .drop{border-radius:14px}
+  .sx-card,.sx-files .drop,.ov-kpi{border-radius:14px}
   .sx-ch{padding:16px}
   .sx-ph h2{font-size:19px}
-  .sx-steps{padding:0 16px}
-  .sx-step{grid-template-columns:36px minmax(0,1fr);gap:4px 12px;padding:16px 0}
-  .sx-num{width:36px;height:36px;font-size:15px}
-  .sx-sv{font-size:18px}
-  .sx-sa{grid-row:auto;grid-column:2;margin-top:10px}
-  .sx-sa .btn{flex:1}
+  .ov-ch{padding:16px}
+  .ov-ct h2{font-size:20px}
+  .ov-acts{width:100%}.ov-acts .btn{flex:1;justify-content:center;padding:0 12px}
+  .ov-warn{margin:0 16px 4px}
+  .ov-prog{padding:14px 16px 18px}
+  .ov-hero > b{font-size:40px}
+  .ov-kpis{gap:10px}
+  .ov-kpi{padding:14px}
+  .ov-kpi > b{font-size:28px;margin-top:8px}
+  .ov-kh{font-size:13.5px}.ov-ki{width:28px;height:28px}
+  .ov-gl{padding:4px 16px 8px}
   .sx-dz{padding:16px}.sx-dz .btn{width:100%;justify-content:center}
   .sx-seg{display:flex;width:100%}.sx-seg button{flex:1;justify-content:center;padding:0 8px;font-size:14px}
-  .sx-pos{padding:14px;gap:14px}
-  .sx-today{padding:16px}
-  #posCard .pnum{font-size:32px}
-  .sx-opt{padding:16px}
+  .ls-cfg{padding:14px 16px}
   .files.sx-files{padding:14px 14px 0;gap:12px}
   .sx-files .drop{padding:14px}
   .sx-files .dic{display:none}
@@ -2127,11 +2208,34 @@ header.top{display:none}
           <div class="sx-main">
             <!-- Overview -->
             <section class="sx-pane" id="stStatus" role="tabpanel" aria-labelledby="sxT-ov">
-              <div class="card sx-card">
-                <div class="sx-ch"><div class="sx-cht"><h2>Today's count</h2><p>Three steps: check the session, choose a count list, then count on the scanner.</p></div></div>
-                <ol class="sx-steps" id="stSteps"></ol>
+              <div class="card sx-card ov-empty" id="ovEmpty" hidden>
+                <span class="ov-ei"><svg class="i"><use href="#i-list"/></svg></span>
+                <h2>No count list yet</h2>
+                <p>Choose Today's list from the POS, a saved plan, or upload an Excel file. Then count on the scanner.</p>
+                <div class="ov-ea"><button type="button" class="btn pri" data-sx-go="list">Choose a count list</button><button type="button" class="btn" data-go="scan">Go to counting</button></div>
+              </div>
+              <div class="sx-pane" id="ovBody" hidden>
+                <div class="card sx-card">
+                  <div class="ov-ch">
+                    <div class="ov-ct"><div class="ov-k">Current count list</div><h2 id="ovName"></h2><div class="ov-meta" id="ovMeta"></div></div>
+                    <div class="ov-acts"><button type="button" class="btn" data-sx-go="list">Change list</button><button type="button" class="btn pri" data-go="scan"><svg class="i"><use href="#i-scan"/></svg>Go to counting</button></div>
+                  </div>
+                  <div class="ov-warn" id="ovWarn" hidden><svg class="i"><use href="#i-warn"/></svg><span id="ovWarnT"></span><button type="button" class="btn" id="ovRefresh">Refresh stock</button></div>
+                  <div class="ov-prog">
+                    <div class="ov-hero"><b id="ovPct"></b><span id="ovPctS"></span></div>
+                    <div class="ov-seg" id="ovSeg" role="img"></div>
+                    <ul class="ov-lg" id="ovLg"></ul>
+                  </div>
+                </div>
+                <div class="ov-kpis" id="ovKpis"></div>
+                <div class="card sx-card">
+                  <div class="sx-ch row"><div class="sx-cht"><h3>Progress by product group</h3><p>Counted products in each group of the list, in shelf order.</p></div><span class="ov-gs" id="ovGs"></span></div>
+                  <div class="ov-gl" id="ovGl" role="table" aria-label="Progress by product group"></div>
+                  <button type="button" class="ov-more" id="ovMore" hidden></button>
+                </div>
               </div>
               <div class="card sx-card sx-dz">
+                <span class="ov-di"><svg class="i"><use href="#i-rec"/></svg></span>
                 <div class="sx-dzt"><h3>Start a new count</h3><p>Clears all counts, recounts, free counts and wrong scans. The count list stays loaded. The report so far stays saved under its day in Report.</p></div>
                 <button class="btn dang" id="newCount"><svg class="i"><use href="#i-rec"/></svg>Start new count</button>
               </div>
@@ -2145,36 +2249,19 @@ header.top{display:none}
               </div>
               <div id="sxPosW">
                 <div class="card sx-card" id="posCard" hidden>
-                  <div class="sx-ch row"><div class="sx-cht"><h3>Count list from the POS</h3><p class="pos-st" id="posStat"></p></div><button class="btn" id="posRefresh">Refresh stock</button></div>
+                  <div class="sx-ch row"><div class="sx-cht"><h3>Lists from the POS</h3><p class="pos-st" id="posStat"></p></div><button class="btn" id="posRefresh">Refresh stock</button></div>
                   <p class="pos-ls" id="posList"></p>
-                  <div class="sx-pos" id="posGrid" hidden>
-                    <div class="sx-today">
-                      <div class="sx-tl">
-                        <div class="sx-ot"><span class="pti"><svg class="i"><use href="#i-cal"/></svg></span><h3>Today's list</h3><span class="badge rec">Daily count</span></div>
-                        <div class="pnum" id="posTodayN">–</div>
-                        <div class="pmeta" id="posTodayM"></div>
-                      </div>
-                      <div class="sx-tr">
-                        <button class="btn pri" data-pact="today" title="Opens in a new tab">Review today's list<svg class="i"><use href="#i-ext"/></svg></button>
-                        <div class="pcfg">
-                          <label>Whole outlet every <select id="posWeeks"><option value="1">1 week</option><option value="2">2 weeks</option><option value="4">4 weeks</option><option value="6">6 weeks</option><option value="8">8 weeks</option><option value="12">12 weeks</option></select></label>
-                          <label><input type="checkbox" id="posSun"> Count on Sundays</label>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="sx-two">
-                      <div class="sx-opt">
-                        <div class="sx-ot"><span class="pti"><svg class="i"><use href="#i-list"/></svg></span><h3>Saved plans</h3><span class="badge" id="posPlanN"></span></div>
-                        <p class="meta">Product groups you count again and again, e.g. "Milk &amp; Formula".</p>
-                        <div class="pplans" id="posPlans"></div>
-                        <button class="btn" data-pact="new"><svg class="i"><use href="#i-plus"/></svg>New plan</button>
-                      </div>
-                      <div class="sx-opt">
-                        <div class="sx-ot"><span class="pti"><svg class="i"><use href="#i-home"/></svg></span><h3>Whole outlet</h3><span class="badge">Stock-take</span></div>
-                        <div class="pnum" id="posAllN">–</div>
-                        <div class="pmeta" id="posAllM"></div>
-                        <button class="btn" data-pact="all" title="Opens in a new tab">Review whole outlet<svg class="i"><use href="#i-ext"/></svg></button>
-                      </div>
+                  <div id="posGrid" hidden>
+                    <div class="ls-tw"><table class="ls-t">
+                      <thead><tr><th>List</th><th class="n">Products</th><th class="n w"><span class="rtag rt-a">A</span> Fast</th><th class="n w"><span class="rtag rt-b">B</span> Medium</th><th class="n w"><span class="rtag rt-c">C</span> Slow</th><th class="n w">Negative</th><th class="a"><span class="sr">Actions</span></th></tr></thead>
+                      <tbody id="posRows"></tbody>
+                      <tbody id="posPlans"></tbody>
+                    </table></div>
+                    <div class="ls-cfg">
+                      <b>Today's list cycle</b>
+                      <label>Whole outlet every <select id="posWeeks"><option value="1">1 week</option><option value="2">2 weeks</option><option value="4">4 weeks</option><option value="6">6 weeks</option><option value="8">8 weeks</option><option value="12">12 weeks</option></select></label>
+                      <label class="ck"><input type="checkbox" id="posSun"> Count on Sundays</label>
+                      <span class="ls-cn" id="posCycN"></span>
                     </div>
                   </div>
                 </div>
@@ -3373,38 +3460,67 @@ function sxSource(v) {
   return v;
 }
 function stRender() {
-  const br = S.settings.branch, L = P.count || null, c = counts(), tot = c.all, done = c.counted, st0 = S.session.started;
-  const t = x => x ? dmy(ymd(x)) + ' ' + hm(x) : '–', pct = tot ? Math.round(done / tot * 100) : 0;
-  const pos = !!L && L.src === 'pos', lname = L ? (pos ? String(L.file).replace(/^POS · /, '') : L.file) : '';
+  const br = S.settings.branch, L = P.count || null, c = counts(), tot = c.all, done = c.counted;
   const sep = '<span class="sep">·</span>';
   $('#sxSub').innerHTML = 'Outlet <b>' + esc(br) + '</b>' + sep + 'Count date <b>' + esc(dmy(S.session.date)) + '</b>' + sep + 'Counter <b>' + esc(S.settings.counter || '–') + '</b>';
-  const newer = pos && L.posSys === br && (POSX.stockAt[br] || 0) > (L.posAt || 0) + 60000;
-  const s3 = !L ? 'todo' : tot && done >= tot ? 'done' : 'now';
-  const b = (a, l, pri) => '<button type="button" class="btn' + (pri ? ' pri' : '') + '" ' + a + '>' + l + '</button>';
-  const step = (n, cls, label, state, val, sub, act) => '<li class="sx-step ' + cls + '"><span class="sx-num">' + (cls === 'done' ? '<svg class="i"><use href="#i-ok"/></svg>' : n) + '</span>' +
-    '<div class="sx-sb"><div class="sx-sl">' + label + '<span class="sx-st">' + state + '</span></div><div class="sx-sv">' + val + '</div><div class="sx-ss">' + sub + '</div></div><div class="sx-sa">' + act + '</div></li>';
-  $('#stSteps').innerHTML =
-    step(1, 'done', 'Step 1 · Session', 'Ready', esc(br) + ' <small>· ' + esc(dmy(S.session.date)) + '</small>', 'Counter <b>' + esc(S.settings.counter || 'not set') + '</b>', b('data-sx-go="sess"', 'Change')) +
-    step(2, L ? 'done' : 'now', 'Step 2 · Count list', L ? (L.demo ? 'Demo' : 'Loaded') : 'Choose a list', L ? esc(lname) : 'No list yet',
-      L ? '<b>' + L.items.length.toLocaleString() + '</b> products · ' + (pos ? 'from the POS, stock ' + t(L.posAt || L.at) : L.demo ? 'sample data' : 'Excel file, loaded ' + t(L.at)) + (newer ? '<br><span class="wn">Newer POS stock is ready: press Refresh stock in Count list.</span>' : '')
-        : 'Pick Today\'s list from the POS, a saved plan, or upload an Excel file.', b('data-sx-go="list"', L ? 'Change list' : 'Choose a list', !L)) +
-    step(3, s3, 'Step 3 · Count', !L ? 'Waiting' : s3 === 'done' ? 'All counted' : done || c.partial ? 'In progress' : 'Not started',
-      L ? done.toLocaleString() + ' <small>of ' + tot.toLocaleString() + ' counted · ' + pct + '%</small>' : 'Waiting for a count list',
-      L ? '<span class="sx-bar"><i style="width:' + pct + '%"></i></span>' + (c.partial ? '<b>' + c.partial + '</b> in progress · ' : '') + (c.recount ? '<b>' + c.recount + '</b> to recount · ' : '') + 'started ' + (st0 ? t(st0) : '–')
-        : 'Free count on the scanner works without a list.', canTab('scan') ? b('data-go="scan"', 'Go to counting', !!L) : '');
+  ovRender(c);
+  const fin = !!L && tot > 0 && done >= tot;
   $('#sxN1').textContent = L ? done + ' of ' + tot + ' counted' : 'No count list yet';
-  $('#sxD1').className = 'sd ' + (s3 === 'done' ? 'ok' : L ? 'now' : '');
-  $('#sxN2').textContent = L ? lname : 'Choose a list';
+  $('#sxD1').className = 'sd ' + (fin ? 'ok' : L ? 'now' : '');
+  $('#sxN2').textContent = L ? (L.src === 'pos' ? String(L.file).replace(/^POS · /, '') : L.file) : 'Choose a list';
   $('#sxD2').className = 'sd ' + (L ? 'ok' : 'now');
   $('#sxN3').textContent = br + ' · ' + dmy(S.session.date);
   const gm = !$('#stoCard').hidden;
   $('#sxN4t').textContent = $('#stMoreT').textContent = gm ? 'Storage & account' : 'Account';
   $('#stMoreP').textContent = gm ? 'Space used in the cloud, and who is signed in on this device.' : 'Who is signed in on this device.';
   $('#sxN4').textContent = gm && STO && STO.bytes != null ? fmtB(STO.bytes) + ' of 1 GB' : ME ? ME.name : '';
-  document.querySelectorAll('#v-setup .sx-acts [data-go]').forEach(x => { x.hidden = !canTab(x.dataset.go) });
+  document.querySelectorAll('#v-setup [data-go]').forEach(x => { x.hidden = !canTab(x.dataset.go) });
   sxSource(sxSrc);
   sxShow(sxTab);
 }
+/* Overview: the list in use, how far the count is, and which product groups are left */
+let ovAll = false;
+const OVC = {counted: ['Counted', '#12b76a'], prog: ['In progress', '#1570ef'], none: ['Not counted', '#eaecf0']};
+function ovRender(c) {
+  const br = S.settings.branch, L = P.count || null;
+  $('#ovEmpty').hidden = !!L; $('#ovBody').hidden = !L;
+  if (!L) return;
+  const its = items(), N = its.length, t = x => x ? dmy(ymd(x)) + ' ' + hm(x) : '–', st0 = S.session.started;
+  const tot = {counted: 0, prog: 0, none: 0}, grp = new Map();
+  its.forEach(it => {
+    const s0 = status(it), s = s0 === 'counted' ? 'counted' : s0 === 'none' ? 'none' : 'prog', g = it.group || 'No group';
+    tot[s]++;
+    const o = grp.get(g) || {n: 0, counted: 0, prog: 0, none: 0}; o.n++; o[s]++; grp.set(g, o);
+  });
+  const pos = L.src === 'pos', pct = N ? Math.round(tot.counted / N * 100) : 0;
+  const state = N && tot.counted >= N ? ['done', 'Completed', 'ok'] : tot.counted || tot.prog ? ['prog', 'In progress', 'clock'] : ['idle', 'Not started', 'info'];
+  $('#ovName').innerHTML = esc(pos ? String(L.file).replace(/^POS · /, '') : L.file) + '<span class="ov-st ' + state[0] + '"><svg class="i"><use href="#i-' + state[2] + '"/></svg>' + state[1] + '</span>';
+  const m = (i, l, v) => '<span class="ov-m"><svg class="i"><use href="#i-' + i + '"/></svg>' + (l ? '<em>' + l + '</em>' : '') + v + '</span>';
+  $('#ovMeta').innerHTML = m(pos ? 'db' : 'file', '', L.demo ? 'Demo list' : pos ? 'From the POS' : 'Excel file') + m('list', '', '<b>' + N.toLocaleString() + '</b> products') +
+    (L.hasSys || pos ? m('cube', 'System stock', esc(t(L.posAt || L.at))) : m('up', 'Loaded', esc(t(L.at)))) + m('clock', 'Started', esc(st0 ? t(st0) : '–'));
+  const newer = pos && L.posSys === br && (POSX.stockAt[br] || 0) > (L.posAt || 0) + 60000;
+  $('#ovWarn').hidden = !newer;
+  if (newer) { $('#ovWarnT').innerHTML = '<b>Newer POS stock is ready</b> (' + esc(t(POSX.stockAt[br])) + '). The list still uses stock from ' + esc(t(L.posAt)) + '.'; const rb = $('#ovRefresh'); rb.disabled = !!posBusy; rb.textContent = posBusy === 'refresh' ? 'Refreshing…' : 'Refresh stock' }
+  $('#ovPct').textContent = pct + '%';
+  $('#ovPctS').innerHTML = '<b>' + tot.counted.toLocaleString() + '</b> of ' + N.toLocaleString() + ' products counted';
+  const seg = ['counted', 'prog', 'none'].filter(k => tot[k]);
+  $('#ovSeg').setAttribute('aria-label', seg.map(k => OVC[k][0] + ' ' + tot[k] + ' (' + Math.round(tot[k] / (N || 1) * 100) + '%)').join(', '));
+  $('#ovSeg').innerHTML = seg.map(k => { const p = tot[k] / N * 100; return '<span class="' + k + '" style="flex:' + tot[k] + ' 1 0;background:' + OVC[k][1] + '" title="' + OVC[k][0] + ': ' + tot[k].toLocaleString() + ' (' + Math.round(p) + '%)">' + (p >= 9 ? Math.round(p) + '%' : '') + '</span>' }).join('');
+  $('#ovLg').innerHTML = ['counted', 'prog', 'none'].map(k => '<li><i style="background:' + OVC[k][1] + '"></i>' + OVC[k][0] + '</li>').join('');
+  const k = (cls, icon, label, v, sub) => '<div class="ov-kpi ' + cls + '"><div class="ov-kh"><span class="ov-ki"><svg class="i"><use href="#i-' + icon + '"/></svg></span>' + label + '</div><b>' + v.toLocaleString() + '</b><small>' + sub + '</small></div>';
+  $('#ovKpis').innerHTML = k('good', 'ok', 'Counted', tot.counted, pct + '% of the list') + k('prog', 'clock', 'In progress', tot.prog, 'Started, not finished') +
+    k('idle', 'list', 'Not counted', tot.none, 'Not scanned yet') + k(c.recount ? 'warn' : 'idle', 'rec', 'To recount', c.recount, c.recount ? 'Differences to check again' : 'No differences to recheck');
+  const gl = [...grp.entries()], show = ovAll ? gl : gl.slice(0, 8);
+  $('#ovGs').textContent = gl.filter(([, o]) => o.counted >= o.n).length + ' of ' + gl.length + ' groups done';
+  $('#ovGl').innerHTML = '<div class="ov-gr ov-gh" role="row"><span role="columnheader">Group</span><span role="columnheader">Progress</span><span role="columnheader" class="n">Counted</span><span role="columnheader" class="n">%</span></div>' + show.map(([g, o]) => {
+    const p = Math.round(o.counted / o.n * 100), bar = ['counted', 'prog'].filter(x => o[x]).map(x => '<i style="width:' + (o[x] / o.n * 100).toFixed(2) + '%;background:' + OVC[x][1] + '" title="' + OVC[x][0] + ': ' + o[x] + '"></i>').join('');
+    return '<div class="ov-gr' + (o.counted >= o.n ? ' done' : '') + '" role="row"><span role="cell" class="ov-gn">' + (o.counted >= o.n ? '<svg class="i"><use href="#i-ok"/></svg>' : '') + esc(g) + '</span><span role="cell" class="ov-gb"><span class="ov-bar" title="' + esc(g) + ': ' + o.counted + ' of ' + o.n + ' counted' + (o.prog ? ', ' + o.prog + ' in progress' : '') + '">' + bar + '</span></span><span role="cell" class="n">' + o.counted + ' / ' + o.n + '</span><span role="cell" class="n ov-gp">' + p + '%</span></div>';
+  }).join('');
+  $('#ovMore').hidden = gl.length <= 8;
+  $('#ovMore').textContent = ovAll ? 'Show fewer groups' : 'Show all ' + gl.length + ' groups';
+}
+$('#ovMore').addEventListener('click', () => { ovAll = !ovAll; renderAll() });
+$('#ovRefresh').addEventListener('click', () => $('#posRefresh').click());
 $('#sxTabs').addEventListener('click', e => { const t = e.target.closest('[data-sx]'); if (t) sxShow(t.dataset.sx) });
 $('#sxTabs').addEventListener('keydown', e => {
   const ks = Object.keys(SX), i = ks.indexOf(sxTab);
@@ -4005,24 +4121,32 @@ function renderPos() {
   if (msg) return;
   const a = posActive(), td = posToday(), c = posCyc();
   $('#posWeeks').value = String(c.weeks); $('#posSun').checked = !!c.sun;
-  const mix = (n, neg) => '<div class="pmix">' + (n.A ? '<span class="rtag rt-a">A fast ' + n.A + '</span>' : '') + (n.B ? '<span class="rtag rt-b">B medium ' + n.B + '</span>' : '') + (n.C ? '<span class="rtag rt-c">C slow ' + n.C + '</span>' : '') + (neg ? '<span class="rtag rt-n">' + neg + ' negative</span>' : '') + '</div>';
+  $('#posCycN').textContent = 'A weekly · B every 2 weeks · C every ' + c.weeks + (c.weeks === 1 ? ' week' : ' weeks') + (c.sun ? '' : ' · no Sundays');
+  /* which list is loaded now, to mark its row "In use" */
+  const used = L && L.src === 'pos' ? String(L.file).replace(/^POS · /, '') : '';
+  const tally = rows => { const n = {A: 0, B: 0, C: 0, neg: 0}; rows.forEach(x => { n[x.cls]++; if (x.s < 0) n.neg++ }); return n };
+  const nums = (n, neg) => '<td class="n w">' + n.A.toLocaleString() + '</td><td class="n w">' + n.B.toLocaleString() + '</td><td class="n w">' + n.C.toLocaleString() + '</td><td class="n w' + (neg ? ' neg' : '') + '">' + neg.toLocaleString() + '</td>';
+  const mob = (n, neg) => '<span class="ls-mx">A ' + n.A + ' · B ' + n.B + ' · C ' + n.C + (neg ? ' · <em>' + neg + ' negative</em>' : '') + '</span>';
+  const dis = posBusy ? ' disabled' : '', ext = '<svg class="i"><use href="#i-ext"/></svg>';
+  const inUse = on => on ? '<span class="ls-use"><i></i>In use</span>' : '';
+  const row = (cls, icon, name, badge, sub, total, n, neg, acts, on) => '<tr class="' + cls + (on ? ' on' : '') + '"><td><div class="ls-n"><span class="ls-ic"><svg class="i"><use href="#i-' + icon + '"/></svg></span><div class="ls-nt"><div class="ls-nm"><b>' + name + '</b>' + badge + inUse(on) + '</div>' + sub + mob(n, neg) + '</div></div></td>' +
+    '<td class="n"><b class="ls-tot">' + total.toLocaleString() + '</b></td>' + nums(n, neg) + '<td class="a"><div class="ls-a">' + acts + '</div></td></tr>';
+  let h = '';
   if (td) {
-    $('#posTodayN').innerHTML = td.rows.length.toLocaleString() + '<small>products</small>';
     const gs = td.groups.slice(0, 3).join(', ') + (td.groups.length > 3 ? ' +' + (td.groups.length - 3) + ' more' : '');
-    $('#posTodayM').innerHTML = mix(td.n, td.neg) + '<span>Day <b>' + td.day + '</b> of ' + td.PC + (gs ? ' · Shelves today: <b>' + esc(gs) + '</b>' : '') + '</span>' +
-      (td.off ? '<span class="wn">Sunday is not a count day: this is Saturday\'s list.</span>' : '') +
-      (td.hasSales ? '' : '<span>Fast sellers are counted more often once sales history is loaded.</span>');
+    const sub = '<small>Day <b>' + td.day + '</b> of ' + td.PC + (gs ? ' · Shelves today: ' + esc(gs) : '') + '</small>' + (td.off ? '<small class="wn">Sunday is not a count day: this is Saturday\'s list.</small>' : '') + (td.hasSales ? '' : '<small>Fast sellers are counted more often once sales history is loaded.</small>');
+    h += row('ls-main', 'cal', "Today's list", '<span class="badge rec">Daily</span>', sub, td.rows.length, {A: td.n.A, B: td.n.B, C: td.n.C}, td.neg, '<button class="btn pri" data-pact="today" title="Opens in a new tab"' + dis + '>Review' + ext + '</button>', /^Today's list/.test(used));
   }
-  const an = {A: 0, B: 0, C: 0}; let aneg = 0;
-  a.rows.forEach(x => { an[x.cls]++; if (x.s < 0) aneg++ });
-  $('#posAllN').innerHTML = a.rows.length.toLocaleString() + '<small>products</small>';
-  $('#posAllM').innerHTML = mix(an, aneg) + '<span>Every product with stock, or sold in the last 90 days, at ' + esc(br) + '. For a full stock-take.</span>';
+  const an = tally(a.rows);
+  h += row('', 'home', 'Whole outlet', '<span class="badge">Stock-take</span>', '<small>Every product with stock, or sold in the last 90 days.</small>', a.rows.length, an, an.neg, '<button class="btn" data-pact="all" title="Opens in a new tab"' + dis + '>Review' + ext + '</button>', used === 'Whole outlet');
+  $('#posRows').innerHTML = h;
   const plans = posBr.plans || [];
-  $('#posPlanN').textContent = plans.length ? plans.length + (plans.length === 1 ? ' plan' : ' plans') : 'None yet';
-  $('#posPlans').innerHTML = plans.length ? plans.map(pl => {
-    const n = (pl.groups || []).reduce((s, g) => s + (a.grp.get(g) || 0), 0);
-    return '<div class="pplan"><b>' + esc(pl.name) + '</b><small>' + (pl.groups || []).length + ' groups · ' + n.toLocaleString() + ' products</small><div class="pb"><button class="btn pri" data-pact="load" data-id="' + esc(pl.id) + '" title="Opens in a new tab"' + (posBusy ? ' disabled' : '') + '>Review<svg class="i"><use href="#i-ext"/></svg></button><button class="btn" data-pact="edit" data-id="' + esc(pl.id) + '"' + (posBusy ? ' disabled' : '') + '>Edit</button></div></div>';
-  }).join('') : '<p class="meta">No plans yet. Make one for groups you count together.</p>';
+  $('#posPlans').innerHTML = '<tr class="ls-gh"><td colspan="7"><div class="ls-ghi"><b>Saved plans</b><span>' + (plans.length ? plans.length + (plans.length === 1 ? ' plan' : ' plans') : 'Product groups you count again and again, e.g. "Milk & Formula"') + '</span><button class="btn" data-pact="new"' + dis + '><svg class="i"><use href="#i-plus"/></svg>New plan</button></div></td></tr>' +
+    (plans.length ? plans.map(pl => {
+      const g = new Set(pl.groups || []), rs = a.rows.filter(x => g.has(x.it.group || '')), n = tally(rs);
+      const gl = (pl.groups || []).map(x => x || 'No group'), sub = '<small>' + gl.length + (gl.length === 1 ? ' group: ' : ' groups: ') + esc(gl.slice(0, 3).join(', ')) + (gl.length > 3 ? ' +' + (gl.length - 3) + ' more' : '') + '</small>';
+      return row('', 'list', esc(pl.name), '', sub, rs.length, n, n.neg, '<button class="btn" data-pact="load" data-id="' + esc(pl.id) + '" title="Opens in a new tab"' + dis + '>Review' + ext + '</button><button class="btn ghost" data-pact="edit" data-id="' + esc(pl.id) + '"' + dis + '>Edit</button>', used === pl.name);
+    }).join('') : '<tr class="ls-none"><td colspan="7">No plans yet. Press <b>New plan</b> to save groups you count together.</td></tr>');
 }
 
 function renderAll() { if (RP) { rpRender(); return } renderHead(); if (tab === 'scan') renderScan(); if (tab === 'report') renderReport(); if (tab === 'setup') renderSetup() }
