@@ -673,7 +673,7 @@ body.rmode .app{display:none}
 .ov-ct h2{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:6px 0 0;font-size:24px;font-weight:700;line-height:1.25;letter-spacing:-.015em;overflow-wrap:anywhere}
 .ov-st{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:0;background:var(--line2);color:var(--ink2)}
 .ov-st .i{width:15px;height:15px;stroke-width:2.2}
-.ov-st.done{background:var(--ok2);color:#067647}.ov-st.prog{background:var(--brand2);color:#1d4fd7}
+.ov-st.s-done{background:var(--ok2);color:#067647}.ov-st.s-prog{background:var(--brand2);color:#1d4fd7}
 .ov-meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:10px}
 .ov-m{display:inline-flex;align-items:center;gap:7px;font-size:14.5px;color:var(--ink2);white-space:nowrap}
 .ov-m .i{width:16px;height:16px;color:var(--mut)}
@@ -692,17 +692,17 @@ body.rmode .app{display:none}
 .ov-hero span b{color:var(--ink);font-weight:650}
 .ov-seg{display:flex;gap:2px;height:28px;margin-top:16px}
 .ov-seg span{min-width:4px;display:flex;align-items:center;padding:0 10px;border-radius:4px;font-size:13px;font-weight:700;color:#fff;overflow:hidden;white-space:nowrap}
-.ov-seg span.none{color:var(--ink2)}
+.ov-seg span.g-none{color:var(--ink2)}
 .ov-lg{display:flex;flex-wrap:wrap;gap:6px 20px;margin:12px 0 0;padding:0;list-style:none;font-size:14px;color:var(--ink2)}
 .ov-lg li{display:inline-flex;align-items:center;gap:8px}
 .ov-lg i{width:12px;height:12px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(16,24,40,.06)}
 .ov-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .ov-kpi{display:flex;flex-direction:column;gap:2px;min-width:0;padding:18px 20px 20px;background:#fff;border:1px solid var(--ln);border-radius:16px;box-shadow:var(--sh);border-top:3px solid var(--kc,#d0d5dd)}
-.ov-kpi.good{--kc:#12b76a}.ov-kpi.prog{--kc:#1570ef}.ov-kpi.warn{--kc:#dc6803}.ov-kpi.idle{--kc:#d0d5dd}
+.ov-kpi.k-good{--kc:#12b76a}.ov-kpi.k-prog{--kc:#1570ef}.ov-kpi.k-warn{--kc:#dc6803}.ov-kpi.k-idle{--kc:#d0d5dd}
 .ov-kh{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;color:var(--ink2)}
 .ov-ki{width:32px;height:32px;border-radius:9px;background:var(--line2);color:var(--ink2);display:grid;place-items:center;flex:none}
 .ov-ki .i{width:17px;height:17px}
-.ov-kpi.good .ov-ki{background:var(--ok2);color:#067647}.ov-kpi.prog .ov-ki{background:var(--brand2);color:#1d4fd7}.ov-kpi.warn .ov-ki{background:var(--wn2);color:var(--wn)}
+.ov-kpi.k-good .ov-ki{background:var(--ok2);color:#067647}.ov-kpi.k-prog .ov-ki{background:var(--brand2);color:#1d4fd7}.ov-kpi.k-warn .ov-ki{background:var(--wn2);color:var(--wn)}
 .ov-kpi > b{margin-top:12px;font-size:34px;font-weight:700;line-height:1.1;letter-spacing:-.02em;color:var(--ink)}
 .ov-kpi small{font-size:14px;color:var(--mut)}
 .ov-gs{font-size:14px;font-weight:600;color:var(--ink2);padding:6px 12px;border-radius:999px;background:var(--line2)}
@@ -716,7 +716,7 @@ body.rmode .app{display:none}
 .ov-bar{display:flex;gap:2px;height:10px;border-radius:999px;background:#eaecf0;overflow:hidden}
 .ov-bar i{display:block;height:100%}
 .ov-gp{font-weight:700;color:var(--ink)}
-.ov-gr.done .ov-gp{color:#067647}
+.ov-gr.g-done .ov-gp{color:#067647}
 .ov-more{display:block;width:100%;padding:14px;border:0;border-top:1px solid var(--ln);background:#fff;font:inherit;font-size:14.5px;font-weight:600;color:var(--brand);cursor:pointer}
 .ov-more:hover{background:var(--brand2)}
 .sx-dz .ov-di{width:40px;height:40px;border-radius:11px;background:var(--bad2);color:var(--bad);display:grid;place-items:center;flex:none}
@@ -741,7 +741,7 @@ body.rmode .app{display:none}
 #posCard .pos-ls:empty{display:none}
 #posCard .pos-ls.new{background:var(--wn2);color:var(--wn);font-weight:600}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.ls-tw{overflow-x:auto}
+.ls-tw{position:relative;overflow-x:auto}
 .ls-t{width:100%;border-collapse:separate;border-spacing:0;font-size:15px}
 .ls-t th{padding:12px 16px;background:var(--hd);border-bottom:1px solid var(--ln);text-align:left;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
 .ls-t th:first-child,.ls-t td:first-child{padding-left:24px}
@@ -877,10 +877,6 @@ body.rmode .app{display:none}
 @media(max-width:959px){
   .sx-side{top:60px}
   #stoCard .sto-l{grid-template-columns:minmax(0,1fr)}
-  /* lists table: A/B/C move under the name */
-  .ls-t th.w,.ls-t td.w{display:none}
-  .ls-mx{display:block;margin-top:6px;font-size:13.5px;font-weight:600;color:var(--ink2)}
-  .ls-n{min-width:0}
 }
 @media(max-width:760px){
   .files.sx-files,.sx-fields{grid-template-columns:minmax(0,1fr)}
@@ -1981,6 +1977,91 @@ header.top{display:none}
 .zbox img{flex:1 1 auto;min-height:96px;height:auto;max-height:68vh}
 .zbox .znop{flex:1 1 auto;min-height:96px}
 @media (max-width:600px){.zbox p#zCap{font-size:16px;margin-top:10px}.zoom.np .zbox p#zCap{font-size:18px}.zbox .zmeta{margin-top:4px}}
+
+/* ---------- Dashboard ---------- */
+.ov-kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ov-kpi{position:relative;padding:18px 20px 18px;border-top:1px solid var(--ln);border-radius:16px;overflow:hidden}
+.ov-kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--kc,#d0d5dd)}
+.ov-kh{justify-content:space-between;font-size:14.5px;font-weight:600;color:var(--ink2)}
+.ov-ki{width:36px;height:36px;border-radius:10px}
+.ov-ki .i{width:18px;height:18px}
+.ov-kpi > b{margin-top:6px;font-size:36px;font-weight:700;line-height:1.1;letter-spacing:-.02em}
+.ov-kpi small{margin-top:2px;font-size:14px}
+.ov-kb{display:block;height:6px;margin-top:14px;border-radius:999px;background:#eef0f3;overflow:hidden}
+.ov-kb i{display:block;height:100%;border-radius:999px;background:var(--kc)}
+.ov-kpi.k-idle .ov-kb i{background:#98a2b3}
+.ov-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+.ov-side{display:flex;flex-direction:column;gap:20px;min-width:0}
+.ov-pc .sx-ch{align-items:center}
+.ov-big{font-size:44px;font-weight:700;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.ov-pc .sx-cht p b{color:var(--ink);font-weight:650}
+.ov-pc .ov-prog{padding:18px 24px 20px}
+.ov-pc .ov-seg{margin-top:0}
+.ov-sh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;border-top:1px solid var(--ln);background:var(--hd)}
+.ov-sh b{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.ov-sh .ov-gs{background:#fff;border:1px solid var(--ln)}
+.ov-pc .ov-gl{padding:0 24px 8px}
+.ov-pc .ov-gh{display:none}
+.ov-lh{padding:18px 20px 14px;border-bottom:1px solid var(--ln)}
+.ov-lh p{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--mut)}
+.ov-lh h3{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:6px 0 0;font-size:20px;font-weight:700;line-height:1.3;letter-spacing:-.01em;overflow-wrap:anywhere}
+.ov-dl{margin:0;padding:6px 20px}
+.ov-dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln2);font-size:14.5px}
+.ov-dl div:last-child{border-bottom:0}
+.ov-dl dt{color:var(--mut)}
+.ov-dl dd{margin:0;text-align:right;color:var(--ink);font-weight:500}
+.ov-dl dd b{font-weight:700}
+.ov-lc .ov-warn{margin:4px 20px 0}
+.ov-la{display:flex;gap:10px;padding:16px 20px 20px}
+.ov-la .btn{flex:1;min-height:46px;justify-content:center;gap:8px;font-size:15px}
+.ov-ab{padding:16px 20px 18px}
+.ov-ah{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.ov-ah b{font-size:40px;font-weight:700;line-height:1;letter-spacing:-.03em;color:#067647}
+.ov-ah span{font-size:14px;color:var(--mut)}
+.ov-meter{display:block;height:10px;margin:14px 0 10px;border-radius:999px;background:#fde3d4;overflow:hidden}
+.ov-meter i{display:block;height:100%;border-radius:999px;background:#12b76a}
+.ov-ar{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln2);font-size:14.5px}
+.ov-ar:last-child{border-bottom:0}
+.ov-ar i{width:10px;height:10px;border-radius:3px;flex:none}
+.ov-ar.a-ok i{background:#12b76a}.ov-ar.a-ov i{background:#1570ef}.ov-ar.a-sh i{background:#d92d20}
+.ov-ar span{flex:1;min-width:0;color:var(--ink2);font-weight:600}
+.ov-ar small{display:block;font-size:12.5px;font-weight:400;color:var(--mut)}
+.ov-ar b{font-size:16px;font-variant-numeric:tabular-nums}
+.ov-na{margin:0;font-size:14.5px;line-height:1.55;color:var(--mut)}
+.ov-side .sx-dz{flex-direction:column;align-items:stretch;gap:14px;padding:18px 20px 20px}
+.ov-side .sx-dz .ov-di{display:none}
+.ov-side .sx-dz .sx-dzt{flex:none}
+.ov-side .sx-dz .btn{width:100%;justify-content:center}
+#stStatus > .sx-dz{margin-top:0}
+@media(max-width:1380px){.ov-grid{grid-template-columns:minmax(0,1fr) 340px}.ov-kpi > b{font-size:32px}}
+@media(max-width:1200px){
+  .ov-grid{grid-template-columns:minmax(0,1fr)}
+  .ov-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .ov-side .sx-dz{grid-column:1/-1;flex-direction:row;align-items:center}
+  .ov-side .sx-dz .btn{width:auto}
+  .ov-side .sx-dz .sx-dzt{flex:1 1 300px}
+}
+@media(max-width:1100px){.ov-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.ov-side{grid-template-columns:minmax(0,1fr)}.ov-side .sx-dz{flex-direction:column;align-items:stretch}.ov-side .sx-dz .btn{width:100%}}
+@media(max-width:600px){
+  .ov-kpis{gap:10px}.ov-kpi{padding:14px 14px 14px 16px}.ov-kpi > b{font-size:28px}.ov-ki{width:30px;height:30px}
+  .ov-big{font-size:34px}
+  .ov-pc .ov-prog,.ov-pc .ov-gl{padding-left:16px;padding-right:16px}.ov-sh{padding:12px 16px}
+  .ov-lh,.ov-ab{padding-left:16px;padding-right:16px}.ov-dl{padding:4px 16px}.ov-la{padding:14px 16px 16px}
+  .ov-side{gap:12px}
+}
+
+.ov-ah.a-warn b{color:var(--wn)}.ov-ah.a-bad b{color:var(--bad)}
+.ov-ah.a-warn + .ov-meter i{background:#f79009}.ov-ah.a-bad + .ov-meter i{background:#f04438}
+.ov-meter{background:#eaecf0}
+.ov-la .btn[hidden]{display:none}
+
+@media(max-width:1280px){
+  /* lists table: A/B/C move under the name */
+  .ls-t th.w,.ls-t td.w{display:none}
+  .ls-mx{display:block;margin-top:6px;font-size:13.5px;font-weight:600;color:var(--ink2)}
+  .ls-n{min-width:0}
+}
 </style>
 </head>
 <body class="loc-D">
@@ -2098,7 +2179,7 @@ header.top{display:none}
         <div class="tmn tg-ng" id="tmRR"><button type="button" class="tm-b" data-tmo="rr" aria-haspopup="menu" aria-expanded="false"><svg class="i" style="width:17px;height:17px"><use href="#i-swap"/></svg><span>Returns</span><svg class="i car" style="width:15px;height:15px"><use href="#i-car"/></svg></button>
           <div class="dd" role="menu" hidden><a class="dd-i" role="menuitem" data-rr="dash" href="index.html#dash"><svg class="i" style="width:17px;height:17px"><use href="#i-apps"/></svg><span>Overview</span></a><a class="dd-i" role="menuitem" data-rr="ng" href="index.html#ng"><svg class="i" style="width:17px;height:17px"><use href="#i-alert"/></svg><span>Not Good</span></a><a class="dd-i" role="menuitem" data-rr="sup" href="index.html#sup"><svg class="i" style="width:17px;height:17px"><use href="#i-truck"/></svg><span>Supplier</span></a><a class="dd-i" role="menuitem" data-rr="good" href="index.html#good"><svg class="i" style="width:17px;height:17px"><use href="#i-cube"/></svg><span>Good</span></a></div></div>
         <div class="tmn tg-bl on" id="tmCC"><button type="button" class="tm-b" data-tmo="cc" aria-haspopup="menu" aria-expanded="false" aria-current="page"><svg class="i" style="width:17px;height:17px"><use href="#i-scan"/></svg><span>Cycle Count</span><svg class="i car" style="width:15px;height:15px"><use href="#i-car"/></svg></button>
-          <div class="dd" role="menu" hidden><button type="button" class="dd-i" role="menuitem" data-ccm="scan"><svg class="i" style="width:17px;height:17px"><use href="#i-scan"/></svg><span>Scan</span></button><button type="button" class="dd-i" role="menuitem" data-ccm="report"><svg class="i" style="width:17px;height:17px"><use href="#i-chart"/></svg><span>Report</span></button><button type="button" class="dd-i" role="menuitem" data-ccm="setup"><svg class="i" style="width:17px;height:17px"><use href="#i-set"/></svg><span>Setup</span></button></div></div>
+          <div class="dd" role="menu" hidden><button type="button" class="dd-i" role="menuitem" data-ccm="dash" id="ccDash"><svg class="i" style="width:17px;height:17px"><use href="#i-target"/></svg><span>Dashboard</span></button><button type="button" class="dd-i" role="menuitem" data-ccm="scan"><svg class="i" style="width:17px;height:17px"><use href="#i-scan"/></svg><span>Scan</span></button><button type="button" class="dd-i" role="menuitem" data-ccm="report"><svg class="i" style="width:17px;height:17px"><use href="#i-chart"/></svg><span>Report</span></button><button type="button" class="dd-i" role="menuitem" data-ccm="setup"><svg class="i" style="width:17px;height:17px"><use href="#i-set"/></svg><span>Setup</span></button></div></div>
       </nav>
       <div class="tb-r">
         <button type="button" class="tb-live" id="xLive" title="Where data is saved"><span class="tdot"></span><span id="xLiveTx">Live</span></button>
@@ -2195,12 +2276,12 @@ header.top{display:none}
 
       <section id="v-setup" hidden>
         <header class="sx-head">
-          <div class="sx-ht"><h1>Setup <span class="km">· ការកំណត់</span></h1><p id="sxSub"></p></div>
+          <div class="sx-ht"><h1 id="sxTitle">Dashboard</h1><p id="sxSub"></p></div>
           <div class="sx-acts"><button type="button" class="btn" data-go="report"><svg class="i"><use href="#i-chart"/></svg>Report</button><button type="button" class="btn pri" data-go="scan"><svg class="i"><use href="#i-scan"/></svg>Go to counting</button></div>
         </header>
         <div class="sx-lay">
           <nav class="sx-side" id="sxTabs" role="tablist" aria-label="Setup sections" aria-orientation="vertical">
-            <button type="button" role="tab" id="sxT-ov" data-sx="ov" aria-controls="stStatus" aria-selected="true"><span class="ni"><svg class="i"><use href="#i-target"/></svg></span><span class="nt"><b>Overview</b><small id="sxN1"></small></span><i class="sd" id="sxD1"></i></button>
+            <button type="button" role="tab" id="sxT-ov" data-sx="ov" aria-controls="stStatus" aria-selected="true"><span class="ni"><svg class="i"><use href="#i-target"/></svg></span><span class="nt"><b>Dashboard</b><small id="sxN1"></small></span><i class="sd" id="sxD1"></i></button>
             <button type="button" role="tab" id="sxT-list" data-sx="list" aria-controls="stList" aria-selected="false" tabindex="-1"><span class="ni"><svg class="i"><use href="#i-list"/></svg></span><span class="nt"><b>Count list</b><small id="sxN2"></small></span><i class="sd" id="sxD2"></i></button>
             <button type="button" role="tab" id="sxT-sess" data-sx="sess" aria-controls="stSess" aria-selected="false" tabindex="-1"><span class="ni"><svg class="i"><use href="#i-cal"/></svg></span><span class="nt"><b>Session &amp; scanner</b><small id="sxN3"></small></span></button>
             <button type="button" role="tab" id="sxT-more" data-sx="more" aria-controls="stMore" aria-selected="false" tabindex="-1"><span class="ni"><svg class="i"><use href="#i-db"/></svg></span><span class="nt"><b id="sxN4t">Storage &amp; account</b><small id="sxN4"></small></span></button>
@@ -2215,26 +2296,30 @@ header.top{display:none}
                 <div class="ov-ea"><button type="button" class="btn pri" data-sx-go="list">Choose a count list</button><button type="button" class="btn" data-go="scan">Go to counting</button></div>
               </div>
               <div class="sx-pane" id="ovBody" hidden>
-                <div class="card sx-card">
-                  <div class="ov-ch">
-                    <div class="ov-ct"><div class="ov-k">Current count list</div><h2 id="ovName"></h2><div class="ov-meta" id="ovMeta"></div></div>
-                    <div class="ov-acts"><button type="button" class="btn" data-sx-go="list">Change list</button><button type="button" class="btn pri" data-go="scan"><svg class="i"><use href="#i-scan"/></svg>Go to counting</button></div>
-                  </div>
-                  <div class="ov-warn" id="ovWarn" hidden><svg class="i"><use href="#i-warn"/></svg><span id="ovWarnT"></span><button type="button" class="btn" id="ovRefresh">Refresh stock</button></div>
-                  <div class="ov-prog">
-                    <div class="ov-hero"><b id="ovPct"></b><span id="ovPctS"></span></div>
-                    <div class="ov-seg" id="ovSeg" role="img"></div>
-                    <ul class="ov-lg" id="ovLg"></ul>
-                  </div>
-                </div>
                 <div class="ov-kpis" id="ovKpis"></div>
-                <div class="card sx-card">
-                  <div class="sx-ch row"><div class="sx-cht"><h3>Progress by product group</h3><p>Counted products in each group of the list, in shelf order.</p></div><span class="ov-gs" id="ovGs"></span></div>
-                  <div class="ov-gl" id="ovGl" role="table" aria-label="Progress by product group"></div>
-                  <button type="button" class="ov-more" id="ovMore" hidden></button>
+                <div class="ov-grid">
+                  <div class="card sx-card ov-pc">
+                    <div class="sx-ch row"><div class="sx-cht"><h3>Count progress</h3><p id="ovPctS"></p></div><b class="ov-big" id="ovPct"></b></div>
+                    <div class="ov-prog"><div class="ov-seg" id="ovSeg" role="img"></div><ul class="ov-lg" id="ovLg"></ul></div>
+                    <div class="ov-sh"><b>By product group</b><span class="ov-gs" id="ovGs"></span></div>
+                    <div class="ov-gl" id="ovGl" role="table" aria-label="Progress by product group"></div>
+                    <button type="button" class="ov-more" id="ovMore" hidden></button>
+                  </div>
+                  <div class="ov-side" id="ovSide">
+                    <div class="card sx-card ov-lc">
+                      <div class="ov-lh"><div class="ov-k">Current count list</div><h3 id="ovName"></h3></div>
+                      <dl class="ov-dl" id="ovMeta"></dl>
+                      <div class="ov-warn" id="ovWarn" hidden><svg class="i"><use href="#i-warn"/></svg><span id="ovWarnT"></span></div>
+                      <div class="ov-la"><button type="button" class="btn" data-sx-go="list"><svg class="i"><use href="#i-list"/></svg>Change list</button><button type="button" class="btn" id="ovRefresh2"><svg class="i"><use href="#i-rec"/></svg>Refresh stock</button></div>
+                    </div>
+                    <div class="card sx-card ov-acc">
+                      <div class="ov-lh"><div class="ov-k">Stock accuracy</div><p>Counted products whose count matches the system stock.</p></div>
+                      <div class="ov-ab" id="ovAcc"></div>
+                    </div>
+                  </div>
                 </div>
               </div>
-              <div class="card sx-card sx-dz">
+              <div class="card sx-card sx-dz" id="ovDz">
                 <span class="ov-di"><svg class="i"><use href="#i-rec"/></svg></span>
                 <div class="sx-dzt"><h3>Start a new count</h3><p>Clears all counts, recounts, free counts and wrong scans. The count list stays loaded. The report so far stays saved under its day in Report.</p></div>
                 <button class="btn dang" id="newCount"><svg class="i"><use href="#i-rec"/></svg>Start new count</button>
@@ -2244,7 +2329,6 @@ header.top{display:none}
             <!-- Count list -->
             <section class="sx-pane" id="stList" role="tabpanel" aria-labelledby="sxT-list" hidden>
               <div class="sx-ph">
-                <div class="sx-pht"><h2>Count list <span class="km">· បញ្ជីរាប់</span></h2><p>Choose the products to count. The POS makes the list for you; an Excel file works for any other list.</p></div>
                 <div class="sx-seg" id="sxSrc" role="group" aria-label="Where the list comes from"><button type="button" data-src="pos" aria-pressed="true"><svg class="i"><use href="#i-db"/></svg>From the POS</button><button type="button" data-src="xl" aria-pressed="false"><svg class="i"><use href="#i-file"/></svg>From an Excel file</button></div>
               </div>
               <div id="sxPosW">
@@ -2297,7 +2381,6 @@ header.top{display:none}
 
             <!-- Session and scanner -->
             <section class="sx-pane" id="stSess" role="tabpanel" aria-labelledby="sxT-sess" hidden>
-              <div class="sx-ph"><div class="sx-pht"><h2>Session &amp; scanner</h2><p>Who counts, where and on which day, and how the scanner behaves on this device.</p></div></div>
               <div class="card sx-card">
                 <div class="sx-ch"><div class="sx-cht"><h3>Count session</h3><p>Saved with every count and shown in the report.</p></div></div>
                 <div class="sx-fields">
@@ -2317,7 +2400,6 @@ header.top{display:none}
 
             <!-- Storage and account -->
             <section class="sx-pane" id="stMore" role="tabpanel" aria-labelledby="sxT-more" hidden>
-              <div class="sx-ph"><div class="sx-pht"><h2 id="stMoreT">Storage &amp; account</h2><p id="stMoreP">Space used in the cloud, and who is signed in on this device.</p></div></div>
               <div class="card sx-card" id="stoCard" hidden>
                 <div class="sx-ch row"><div class="sx-cht"><h3>Storage used <span class="km mut">· ទំហំផ្ទុក</span></h3><p>Free plan: 1 GB for every app of this Firebase project.</p></div><button class="btn" id="stoCheck">Check now</button></div>
                 <div class="sx-sto">
@@ -3073,6 +3155,7 @@ function applyMenus() {
     $('#t-' + t).hidden = !canTab(t); document.querySelector('[data-ccm="' + t + '"]').hidden = !canTab(t);
     document.querySelectorAll('#pmenu [data-tab="' + t + '"]').forEach(b => { b.hidden = !canTab(t) });
   });
+  $('#ccDash').hidden = !canTab('setup');
   $('#goSetup').hidden = !canTab('setup');
   $('#noListTx').textContent = canTab('setup') ? 'Upload the list of products to count, then start scanning. Or use Free count: every product you scan is counted.' : 'Ask a manager to upload the list of products to count. Or use Free count: every product you scan is counted.';
   $('#pbBack').hidden = !canTab('scan');
@@ -3089,7 +3172,8 @@ function showTab(t) {
   $('#pTitle').textContent = TITLES[t][0]; $('#pSub').textContent = TITLES[t][1];
   renderAll(); window.scrollTo(0, 0); focusScan();
 }
-$('#nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.tab) showTab(b.dataset.tab) });
+$('#nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.tab) { if (b.dataset.sx) sxTab = b.dataset.sx; showTab(b.dataset.tab) } });
+const PAGE = {ov: 'Dashboard', list: 'Count list', sess: 'Session & scanner', more: 'Storage & account'};
 $('#goSetup').addEventListener('click', () => showTab('setup'));
 $('#goFree').addEventListener('click', () => setMode('free'));
 
@@ -3171,7 +3255,7 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-tmo]');
   if (t) { const m = t.closest('.tmn'), open = !m.classList.contains('open'); closeDD(); closeOut(); closeHP(); if (open) { m.classList.add('open'); m.querySelector('.dd').hidden = false; t.setAttribute('aria-expanded', 'true') } return }
   const c = e.target.closest('[data-ccm]');
-  if (c) { closeDD(); closeHP(); showTab(c.dataset.ccm); return }
+  if (c) { closeDD(); closeHP(); if (c.dataset.ccm === 'dash') { sxTab = 'ov'; showTab('setup') } else showTab(c.dataset.ccm); return }
   if (!e.target.closest('.tmn')) closeDD();
   const o = e.target.closest('[data-out]');
   if (o) { closeOut(); const v = o.dataset.out; if (v === S.settings.branch) return; lsS('bt_outlet', v); $('#setBranch').value = v; $('#setBranch').dispatchEvent(new Event('change')); renderHead(); toast('Counting at ' + v); return }
@@ -3449,6 +3533,17 @@ function sxShow(t, focus) {
   document.querySelectorAll('#sxTabs [data-sx]').forEach(b => { const on = b.dataset.sx === t; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus() });
   Object.keys(SX).forEach(k => { $('#' + SX[k]).hidden = k !== t });
   const sel = $('#sxTabs [aria-selected=true]'); if (sel && sel.scrollIntoView && innerWidth <= 1100) sel.scrollIntoView({block: 'nearest', inline: 'nearest'});
+  sxHead();
+}
+function sxHead() {
+  const sep = '<span class="sep">·</span>', gm = !$('#stoCard').hidden;
+  const sub = {
+    ov: 'Outlet <b>' + esc(S.settings.branch) + '</b>' + sep + 'Count date <b>' + esc(dmy(S.session.date)) + '</b>' + sep + 'Counter <b>' + esc(S.settings.counter || '–') + '</b>',
+    list: 'Choose the products to count. The POS makes the list for you; an Excel file works for any other list.',
+    sess: 'Who counts, where and on which day, and how the scanner behaves on this device.',
+    more: gm ? 'Space used in the cloud, and who is signed in on this device.' : 'Who is signed in on this device.'};
+  $('#sxTitle').textContent = PAGE[sxTab] || 'Dashboard';
+  $('#sxSub').innerHTML = sub[sxTab] || '';
 }
 function sxSource(v) {
   const posOn = !$('#posCard').hidden;
@@ -3461,8 +3556,6 @@ function sxSource(v) {
 }
 function stRender() {
   const br = S.settings.branch, L = P.count || null, c = counts(), tot = c.all, done = c.counted;
-  const sep = '<span class="sep">·</span>';
-  $('#sxSub').innerHTML = 'Outlet <b>' + esc(br) + '</b>' + sep + 'Count date <b>' + esc(dmy(S.session.date)) + '</b>' + sep + 'Counter <b>' + esc(S.settings.counter || '–') + '</b>';
   ovRender(c);
   const fin = !!L && tot > 0 && done >= tot;
   $('#sxN1').textContent = L ? done + ' of ' + tot + ' counted' : 'No count list yet';
@@ -3471,8 +3564,7 @@ function stRender() {
   $('#sxD2').className = 'sd ' + (L ? 'ok' : 'now');
   $('#sxN3').textContent = br + ' · ' + dmy(S.session.date);
   const gm = !$('#stoCard').hidden;
-  $('#sxN4t').textContent = $('#stMoreT').textContent = gm ? 'Storage & account' : 'Account';
-  $('#stMoreP').textContent = gm ? 'Space used in the cloud, and who is signed in on this device.' : 'Who is signed in on this device.';
+  $('#sxN4t').textContent = PAGE.more = gm ? 'Storage & account' : 'Account';
   $('#sxN4').textContent = gm && STO && STO.bytes != null ? fmtB(STO.bytes) + ' of 1 GB' : ME ? ME.name : '';
   document.querySelectorAll('#v-setup [data-go]').forEach(x => { x.hidden = !canTab(x.dataset.go) });
   sxSource(sxSrc);
@@ -3484,7 +3576,7 @@ const OVC = {counted: ['Counted', '#12b76a'], prog: ['In progress', '#1570ef'], 
 function ovRender(c) {
   const br = S.settings.branch, L = P.count || null;
   $('#ovEmpty').hidden = !!L; $('#ovBody').hidden = !L;
-  if (!L) return;
+  if (!L) { $('#stStatus').appendChild($('#ovDz')); return }
   const its = items(), N = its.length, t = x => x ? dmy(ymd(x)) + ' ' + hm(x) : '–', st0 = S.session.started;
   const tot = {counted: 0, prog: 0, none: 0}, grp = new Map();
   its.forEach(it => {
@@ -3493,37 +3585,48 @@ function ovRender(c) {
     const o = grp.get(g) || {n: 0, counted: 0, prog: 0, none: 0}; o.n++; o[s]++; grp.set(g, o);
   });
   const pos = L.src === 'pos', pct = N ? Math.round(tot.counted / N * 100) : 0;
-  const state = N && tot.counted >= N ? ['done', 'Completed', 'ok'] : tot.counted || tot.prog ? ['prog', 'In progress', 'clock'] : ['idle', 'Not started', 'info'];
-  $('#ovName').innerHTML = esc(pos ? String(L.file).replace(/^POS · /, '') : L.file) + '<span class="ov-st ' + state[0] + '"><svg class="i"><use href="#i-' + state[2] + '"/></svg>' + state[1] + '</span>';
-  const m = (i, l, v) => '<span class="ov-m"><svg class="i"><use href="#i-' + i + '"/></svg>' + (l ? '<em>' + l + '</em>' : '') + v + '</span>';
-  $('#ovMeta').innerHTML = m(pos ? 'db' : 'file', '', L.demo ? 'Demo list' : pos ? 'From the POS' : 'Excel file') + m('list', '', '<b>' + N.toLocaleString() + '</b> products') +
-    (L.hasSys || pos ? m('cube', 'System stock', esc(t(L.posAt || L.at))) : m('up', 'Loaded', esc(t(L.at)))) + m('clock', 'Started', esc(st0 ? t(st0) : '–'));
+  const state = N && tot.counted >= N ? ['s-done', 'Completed', 'ok'] : tot.counted || tot.prog ? ['s-prog', 'In progress', 'clock'] : ['s-idle', 'Not started', 'info'];
+  $('#ovName').innerHTML = '<span>' + esc(pos ? String(L.file).replace(/^POS · /, '') : L.file) + '</span><span class="ov-st ' + state[0] + '"><svg class="i"><use href="#i-' + state[2] + '"/></svg>' + state[1] + '</span>';
+  const d = (l, v) => '<div><dt>' + l + '</dt><dd>' + v + '</dd></div>';
+  $('#ovMeta').innerHTML = d('Source', L.demo ? 'Demo list' : pos ? 'POS (HangPopok)' : 'Excel file') + d('Products', '<b>' + N.toLocaleString() + '</b>') +
+    (L.hasSys || pos ? d('System stock', esc(t(L.posAt || L.at))) : d('Loaded', esc(t(L.at)))) + d('Started', esc(st0 ? t(st0) : '–')) + d('Counter', esc(S.settings.counter || '–'));
   const newer = pos && L.posSys === br && (POSX.stockAt[br] || 0) > (L.posAt || 0) + 60000;
   $('#ovWarn').hidden = !newer;
-  if (newer) { $('#ovWarnT').innerHTML = '<b>Newer POS stock is ready</b> (' + esc(t(POSX.stockAt[br])) + '). The list still uses stock from ' + esc(t(L.posAt)) + '.'; const rb = $('#ovRefresh'); rb.disabled = !!posBusy; rb.textContent = posBusy === 'refresh' ? 'Refreshing…' : 'Refresh stock' }
+  if (newer) $('#ovWarnT').innerHTML = '<b>Newer POS stock is ready</b> (' + esc(t(POSX.stockAt[br])) + '). Press Refresh stock.';
+  const rb = $('#ovRefresh2'); rb.hidden = !(pos && L.posSys === br); rb.disabled = !!posBusy || !posStock(); rb.lastChild.textContent = posBusy === 'refresh' ? 'Refreshing…' : 'Refresh stock';
+  /* stock accuracy: counted products with system stock whose count matches */
+  const chk = c.match + c.diff, acc = chk ? Math.round(c.match / chk * 100) : null;
+  const ar = (cls, l, v, sub) => '<div class="ov-ar ' + cls + '"><i></i><span>' + l + '<small>' + sub + '</small></span><b>' + v.toLocaleString() + '</b></div>';
+  $('#ovAcc').innerHTML = acc == null
+    ? '<p class="ov-na">' + (L.hasSys || pos ? 'Shows when the first products are counted.' : 'Needs system stock in the count list (from the POS or a SYSTEM STOCK column).') + '</p>'
+    : '<div class="ov-ah ' + (acc >= 95 ? 'a-good' : acc >= 80 ? 'a-warn' : 'a-bad') + '"><b>' + acc + '%</b><span>' + c.match.toLocaleString() + ' of ' + chk.toLocaleString() + ' checked products match</span></div>' +
+      '<span class="ov-meter"><i style="width:' + Math.max(acc, 1) + '%"></i></span>' +
+      ar('a-ok', 'Matching', c.match, 'count = system stock') + ar('a-ov', 'Over', c.over, 'more than the system') + ar('a-sh', 'Short', c.short, 'less than the system');
+  $('#ovSide').appendChild($('#ovDz'));
   $('#ovPct').textContent = pct + '%';
-  $('#ovPctS').innerHTML = '<b>' + tot.counted.toLocaleString() + '</b> of ' + N.toLocaleString() + ' products counted';
+  $('#ovPctS').innerHTML = '<b>' + tot.counted.toLocaleString() + '</b> of ' + N.toLocaleString() + ' products counted' + (st0 ? ' · started ' + esc(t(st0)) : '');
   const seg = ['counted', 'prog', 'none'].filter(k => tot[k]);
   $('#ovSeg').setAttribute('aria-label', seg.map(k => OVC[k][0] + ' ' + tot[k] + ' (' + Math.round(tot[k] / (N || 1) * 100) + '%)').join(', '));
-  $('#ovSeg').innerHTML = seg.map(k => { const p = tot[k] / N * 100; return '<span class="' + k + '" style="flex:' + tot[k] + ' 1 0;background:' + OVC[k][1] + '" title="' + OVC[k][0] + ': ' + tot[k].toLocaleString() + ' (' + Math.round(p) + '%)">' + (p >= 9 ? Math.round(p) + '%' : '') + '</span>' }).join('');
+  $('#ovSeg').innerHTML = seg.map(k => { const p = tot[k] / N * 100; return '<span class="g-' + k + '" style="flex:' + tot[k] + ' 1 0;background:' + OVC[k][1] + '" title="' + OVC[k][0] + ': ' + tot[k].toLocaleString() + ' (' + Math.round(p) + '%)">' + (p >= 9 ? Math.round(p) + '%' : '') + '</span>' }).join('');
   $('#ovLg').innerHTML = ['counted', 'prog', 'none'].map(k => '<li><i style="background:' + OVC[k][1] + '"></i>' + OVC[k][0] + '</li>').join('');
-  const k = (cls, icon, label, v, sub) => '<div class="ov-kpi ' + cls + '"><div class="ov-kh"><span class="ov-ki"><svg class="i"><use href="#i-' + icon + '"/></svg></span>' + label + '</div><b>' + v.toLocaleString() + '</b><small>' + sub + '</small></div>';
-  $('#ovKpis').innerHTML = k('good', 'ok', 'Counted', tot.counted, pct + '% of the list') + k('prog', 'clock', 'In progress', tot.prog, 'Started, not finished') +
-    k('idle', 'list', 'Not counted', tot.none, 'Not scanned yet') + k(c.recount ? 'warn' : 'idle', 'rec', 'To recount', c.recount, c.recount ? 'Differences to check again' : 'No differences to recheck');
+  const sh = x => N ? Math.round(x / N * 100) : 0;
+  const k = (cls, icon, label, v, sub, bar) => '<div class="ov-kpi ' + cls + '"><div class="ov-kh"><span>' + label + '</span><span class="ov-ki"><svg class="i"><use href="#i-' + icon + '"/></svg></span></div><b>' + v.toLocaleString() + '</b><small>' + sub + '</small>' + (bar != null ? '<span class="ov-kb"><i style="width:' + bar + '%"></i></span>' : '') + '</div>';
+  $('#ovKpis').innerHTML = k('k-good', 'ok', 'Counted', tot.counted, pct + '% of ' + N.toLocaleString() + ' products', pct) + k('k-prog', 'clock', 'In progress', tot.prog, sh(tot.prog) + '% · started, not finished', sh(tot.prog)) +
+    k('k-idle', 'list', 'Not counted', tot.none, sh(tot.none) + '% · not scanned yet', sh(tot.none)) + k(c.recount ? 'k-warn' : 'k-idle', 'rec', 'To recount', c.recount, c.recount ? 'Differences to check again' : 'No differences to recheck', null);
   const gl = [...grp.entries()], show = ovAll ? gl : gl.slice(0, 8);
   $('#ovGs').textContent = gl.filter(([, o]) => o.counted >= o.n).length + ' of ' + gl.length + ' groups done';
   $('#ovGl').innerHTML = '<div class="ov-gr ov-gh" role="row"><span role="columnheader">Group</span><span role="columnheader">Progress</span><span role="columnheader" class="n">Counted</span><span role="columnheader" class="n">%</span></div>' + show.map(([g, o]) => {
     const p = Math.round(o.counted / o.n * 100), bar = ['counted', 'prog'].filter(x => o[x]).map(x => '<i style="width:' + (o[x] / o.n * 100).toFixed(2) + '%;background:' + OVC[x][1] + '" title="' + OVC[x][0] + ': ' + o[x] + '"></i>').join('');
-    return '<div class="ov-gr' + (o.counted >= o.n ? ' done' : '') + '" role="row"><span role="cell" class="ov-gn">' + (o.counted >= o.n ? '<svg class="i"><use href="#i-ok"/></svg>' : '') + esc(g) + '</span><span role="cell" class="ov-gb"><span class="ov-bar" title="' + esc(g) + ': ' + o.counted + ' of ' + o.n + ' counted' + (o.prog ? ', ' + o.prog + ' in progress' : '') + '">' + bar + '</span></span><span role="cell" class="n">' + o.counted + ' / ' + o.n + '</span><span role="cell" class="n ov-gp">' + p + '%</span></div>';
+    return '<div class="ov-gr' + (o.counted >= o.n ? ' g-done' : '') + '" role="row"><span role="cell" class="ov-gn">' + (o.counted >= o.n ? '<svg class="i"><use href="#i-ok"/></svg>' : '') + esc(g) + '</span><span role="cell" class="ov-gb"><span class="ov-bar" title="' + esc(g) + ': ' + o.counted + ' of ' + o.n + ' counted' + (o.prog ? ', ' + o.prog + ' in progress' : '') + '">' + bar + '</span></span><span role="cell" class="n">' + o.counted + ' / ' + o.n + '</span><span role="cell" class="n ov-gp">' + p + '%</span></div>';
   }).join('');
   $('#ovMore').hidden = gl.length <= 8;
   $('#ovMore').textContent = ovAll ? 'Show fewer groups' : 'Show all ' + gl.length + ' groups';
 }
 $('#ovMore').addEventListener('click', () => { ovAll = !ovAll; renderAll() });
-$('#ovRefresh').addEventListener('click', () => $('#posRefresh').click());
+$('#ovRefresh2').addEventListener('click', () => $('#posRefresh').click());
 $('#sxTabs').addEventListener('click', e => { const t = e.target.closest('[data-sx]'); if (t) sxShow(t.dataset.sx) });
 $('#sxTabs').addEventListener('keydown', e => {
-  const ks = Object.keys(SX), i = ks.indexOf(sxTab);
+  const ks = Object.keys(SX), cur = e.target.closest('[data-sx]'), i = ks.indexOf(cur ? cur.dataset.sx : sxTab);
   const n = {ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1}[e.key];
   if (n) { e.preventDefault(); sxShow(ks[(i + n + ks.length) % ks.length], true) }
   else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); sxShow(e.key === 'Home' ? ks[0] : ks[ks.length - 1], true) }
