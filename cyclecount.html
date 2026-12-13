@@ -465,41 +465,64 @@ details.demo .chips{margin-top:10px}
 .rtag.tb{background:#d1e9ff;color:#175cd3}
 .rtag.tc{background:#eaecf0;color:#344054}
 .rtag.tn{background:#fee4e2;color:#b42318}
-.rbox{max-width:720px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 32px)}
+.rbox{display:flex;flex-direction:column;gap:12px}
 .rbox h3{margin:0}
-.rlg{margin:4px 0 0;font-size:12.5px;color:var(--mut);line-height:1.6}
+.rhd{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 18px}
+.rlg{margin:0;font-size:13px;color:var(--mut);line-height:1.6}
 .rlg b{color:var(--ink2)}
-.rlist{overflow-y:auto;border:1px solid var(--line);border-radius:10px;min-height:160px;flex:1}
-.rv{display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid var(--line2);font-size:13px}
+.rtool{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.rtool .chips{flex:1 1 auto}
+.rtool .psrch{flex:0 1 600px}
+.rlist{overflow-y:auto;border:1px solid var(--line);border-radius:10px;min-height:0;flex:1}
+.rv{display:grid;grid-template-columns:24px 64px minmax(0,3fr) minmax(0,1.6fr) 72px 150px 100px 124px;align-items:center;gap:14px;padding:8px 16px;border-bottom:1px solid var(--line2);font-size:14px;cursor:pointer}
 .rv:last-child{border-bottom:0}
-.rv.off{opacity:.6}
-.rvl{display:flex;align-items:center;gap:10px;flex:1;min-width:0;cursor:pointer}
-.rvl input{width:18px;height:18px;flex:none}
-.rvp{width:40px;height:40px;border-radius:8px;background:var(--line2);flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--mut)}
-.rvp img{width:100%;height:100%;object-fit:cover}
-.rvt{min-width:0;display:flex;flex-direction:column;gap:2px}
-.rvt b{font-size:14px;font-weight:600;overflow-wrap:anywhere}
-.rvt small{font-size:12px;color:var(--mut)}
-.rvt small .rtag{margin-left:4px}
-.rvt .neg{color:var(--bad);font-weight:700}
-.rvn{min-height:32px;padding:0 10px;font-size:12.5px;flex:none}
+.rv:hover:not(.rh){background:#f9fafb}
+.rv.off{opacity:.6;cursor:default}
+.rv.rh{position:sticky;top:0;z-index:1;background:#f9fafb;cursor:default;padding-top:10px;padding-bottom:10px;font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.03em;text-transform:uppercase}
+.rh button{all:unset;cursor:pointer;white-space:nowrap}
+.rh button:hover{color:var(--ink)}
+.rh button[aria-sort=ascending]::after{content:' ▲'}
+.rh button[aria-sort=descending]::after{content:' ▼'}
+.rh .r{justify-self:end}
+.rv input{width:20px;height:20px;margin:0}
+.rvp{width:64px;height:64px;border-radius:10px;background:var(--line2);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--mut)}
+.rvp img{width:100%;height:100%;object-fit:contain;background:#fff}
+.rvnm{min-width:0;display:flex;flex-direction:column;gap:2px}
+.rvnm b{font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.rvnm small{font-size:12.5px;color:var(--mut)}
+.rvg{font-size:13px;color:var(--ink2);overflow-wrap:anywhere}
+.rvs{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.rvs.neg,.rvm .neg{color:var(--bad);font-weight:700}
+.rv .rvd .rtag{margin-left:0}
+.rvx{font-size:13px;color:var(--ink2)}
+.rvm{display:none}
+.rvn{min-height:34px;padding:0 10px;font-size:12.5px}
 .rmore{display:block;width:100%;border:0;background:#fff;padding:12px;font-weight:600;color:var(--brand);cursor:pointer}
-.rnote{margin:0;font-size:12.5px;color:var(--mut)}
+.rft{align-items:center}
+.rft .rnote{flex:1;margin:0;font-size:12.5px;color:var(--mut)}
 #rvF .chip{cursor:pointer}
-.dbox.rbox{max-width:720px}
+.dbox.rbox{max-width:1500px;width:calc(100vw - 32px);height:calc(100vh - 32px);height:calc(100dvh - 32px);max-height:none;padding:20px 24px}
 .rbox > *:not(.rlist),.pbox > *:not(.plist){flex:none}
 .dbox.pbox{max-width:560px}
 .psrch{flex-wrap:wrap}
 .psrch input{flex:1 1 240px}
+@media(max-width:899px){
+  .rv{grid-template-columns:22px 48px minmax(0,1fr) auto;gap:10px;padding:8px 10px}
+  .rv.rh,.rvd{display:none}
+  .rvm{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+  .rvm .rtag{margin-left:4px}
+  .rvp{width:48px;height:48px}
+  .rvnm b{font-size:14px}
+}
 @media(max-width:600px){
-  .dbox.rbox{padding:16px;gap:10px}
+  .dbox.rbox{padding:16px;gap:10px;width:calc(100vw - 16px);height:calc(100vh - 16px);height:calc(100dvh - 16px)}
+  .rft{flex-wrap:wrap}
+  .rft .rnote{flex:1 1 100%}
   #rvF{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px 2px}
   #rvF .chip{flex:none}
   .psrch input{flex:1 1 100%}
   .psrch .btn{flex:1 1 120px}
-  .rv{padding:8px}
   .rvn{padding:0 8px;font-size:12px}
-  .rnote{font-size:12px}
 }
 /* overlays */
 .ov{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-start;justify-content:center;background:rgba(16,24,40,.5);overflow-y:auto}
@@ -1832,12 +1855,10 @@ header.top{display:none}
 </div>
 
 <div class="ov dlg" id="posRev" role="dialog" aria-modal="true" aria-labelledby="rvT" hidden><div class="dbox rbox">
-  <div><h3 id="rvT"></h3><p class="rlg" id="rvLg"></p></div>
-  <div class="chips" id="rvF"></div>
-  <div class="psrch"><input id="rvQ" type="search" placeholder="Search name or barcode" autocomplete="off"><button class="btn" id="rvAll">Tick shown</button><button class="btn" id="rvNone">Untick shown</button></div>
+  <div class="rhd"><h3 id="rvT"></h3><p class="rlg" id="rvLg"></p></div>
+  <div class="rtool"><div class="chips" id="rvF"></div><div class="psrch"><input id="rvQ" type="search" placeholder="Search name or barcode" autocomplete="off"><button class="btn" id="rvAll">Tick shown</button><button class="btn" id="rvNone">Untick shown</button></div></div>
   <div class="rlist" id="rvList"></div>
-  <p class="rnote" id="rvNote"></p>
-  <div class="pact"><span></span><button class="btn" id="rvCancel">Cancel</button><button class="btn pri" id="rvGo">Load</button></div>
+  <div class="pact rft"><p class="rnote" id="rvNote"></p><button class="btn" id="rvCancel">Cancel</button><button class="btn pri" id="rvGo">Load</button></div>
 </div></div>
 <div class="ov dlg" id="planDlg" role="dialog" aria-modal="true" aria-labelledby="plT" hidden><div class="dbox pbox">
   <h3 id="plT">New plan</h3>
@@ -3138,7 +3159,7 @@ async function posLoad(kind, plan) {
 function posReview(kind, rows, label) {
   const st = posStock() || {}, never = new Set(posBr.never || []);
   const nev = [...never].map(pid => POSX.byId.get(pid)).filter(Boolean).map(it => ({it, s: st[it.pid] != null ? +st[it.pid] : 0, tag: ''}));
-  REV = {kind, label, rows, nev, never, sel: new Set(rows.map(x => x.it.pid)), f: '', q: '', n: 150, dirty: false};
+  REV = {kind, label, rows, nev, never, sel: new Set(rows.map(x => x.it.pid)), f: '', q: '', n: 150, dirty: false, sort: null};
   $('#rvQ').value = '';
   $('#posRev').hidden = false; document.body.classList.add('modal');
   revRender();
@@ -3149,7 +3170,13 @@ const revAct = () => REV.rows.filter(x => !REV.never.has(x.it.pid));
 function revNever() { const m = new Map(); REV.rows.concat(REV.nev).forEach(x => { if (REV.never.has(x.it.pid) && !m.has(x.it.pid)) m.set(x.it.pid, x) }); return [...m.values()] }
 function revShown() {
   const q = REV.q.toLowerCase(), src = REV.f === 'X' ? revNever() : revAct().filter(x => !REV.f || x.tag === REV.f);
-  return q ? src.filter(x => x.it.name.toLowerCase().includes(q) || x.it.bc.toLowerCase().includes(q)) : src;
+  const out = q ? src.filter(x => x.it.name.toLowerCase().includes(q) || x.it.bc.toLowerCase().includes(q)) : src.slice();
+  const so = REV.sort;
+  if (so) {
+    const v = x => so.k === 'name' ? x.it.name : so.k === 'group' ? x.it.group || '' : so.k === 's' ? x.s : so.k === 'tag' ? 'ABCN'.indexOf(x.tag || 'C') : x.next || '9';
+    out.sort((a, b) => { const p = v(a), r = v(b); return (typeof p === 'number' ? p - r : String(p).localeCompare(String(r))) * so.d });
+  }
+  return out;
 }
 function revFoot() {
   const n = revAct().filter(x => REV.sel.has(x.it.pid)).length;
@@ -3164,13 +3191,16 @@ function revRender() {
   const chip = (f, l, n) => '<button type="button" class="chip" data-rf="' + f + '" aria-pressed="' + (R.f === f) + '">' + l + ' <em>' + n.toLocaleString() + '</em></button>';
   $('#rvF').innerHTML = chip('', 'All', act.length) + chip('A', 'A fast', cnt('A')) + chip('B', 'B medium', cnt('B')) + chip('C', 'C slow', cnt('C')) + (cnt('N') ? chip('N', 'Negative', cnt('N')) : '') + chip('X', 'Never count', nv);
   const shown = revShown();
-  $('#rvList').innerHTML = shown.length ? shown.slice(0, R.n).map(x => {
-    const it = x.it, off = R.never.has(it.pid);
+  const hd = (k, l, c) => '<button type="button" data-sort="' + k + '"' + (c ? ' class="' + c + '"' : '') + (R.sort && R.sort.k === k ? ' aria-sort="' + (R.sort.d > 0 ? 'ascending' : 'descending') + '"' : '') + '>' + l + '</button>';
+  $('#rvList').innerHTML = shown.length ? '<div class="rv rh"><span></span><span>Photo</span>' + hd('name', 'Product') + hd('group', 'Group') + hd('s', 'Stock', 'r') + hd('tag', 'Why') + hd('next', 'Next count') + '<span></span></div>' + shown.slice(0, R.n).map(x => {
+    const it = x.it, off = R.never.has(it.pid), nx = x.next && !off ? dmy(x.next).slice(0, 5) : '';
     const pic = '<span class="rvp">' + (it.img ? '<img loading="lazy" alt="" src="' + esc(it.img) + '">' : '<svg class="i"><use href="#i-cube"/></svg>') + '</span>';
-    const info = '<small>' + esc(it.bc) + ' · stock <span' + (x.s < 0 ? ' class="neg"' : '') + '>' + x.s + '</span>' + tagH(x) + (x.next && !off ? ' · next count ' + dmy(x.next).slice(0, 5) : '') + '</small>';
-    const txt = '<span class="rvt"><b>' + esc(it.name) + '</b>' + info + '</span>';
-    return off ? '<div class="rv off">' + pic + txt + '<button type="button" class="btn rvn" data-back="' + it.pid + '">Count again</button></div>'
-      : '<div class="rv"><label class="rvl"><input type="checkbox" data-pid="' + it.pid + '"' + (R.sel.has(it.pid) ? ' checked' : '') + '>' + pic + txt + '</label><button type="button" class="btn rvn" data-never="' + it.pid + '">Never count</button></div>';
+    const mob = '<span class="rvm">' + (it.group ? esc(it.group) + ' · ' : '') + 'stock <span' + (x.s < 0 ? ' class="neg"' : '') + '>' + x.s + '</span>' + tagH(x) + (nx ? ' · next count ' + nx : '') + '</span>';
+    return '<div class="rv' + (off ? ' off' : '') + '" data-row="' + it.pid + '">' +
+      (off ? '<span></span>' : '<input type="checkbox" data-pid="' + it.pid + '"' + (R.sel.has(it.pid) ? ' checked' : '') + ' aria-label="Count ' + esc(it.name) + '">') + pic +
+      '<span class="rvnm"><b>' + esc(it.name) + '</b><small>' + esc(it.bc) + '</small>' + mob + '</span>' +
+      '<span class="rvd rvg">' + esc(it.group || '–') + '</span><span class="rvd rvs' + (x.s < 0 ? ' neg' : '') + '">' + x.s + '</span><span class="rvd">' + (tagH(x) || '–') + '</span><span class="rvd rvx">' + (nx || '–') + '</span>' +
+      (off ? '<button type="button" class="btn rvn" data-back="' + it.pid + '">Count again</button>' : '<button type="button" class="btn rvn" data-never="' + it.pid + '">Never count</button>') + '</div>';
   }).join('') + (shown.length > R.n ? '<button type="button" class="rmore" data-more>Show ' + Math.min(300, shown.length - R.n) + ' more of ' + (shown.length - R.n).toLocaleString() + '</button>' : '')
     : '<p class="rv">' + (R.f === 'X' ? 'No products are set to Never count.' : 'Nothing here.') + '</p>';
   $('#rvNote').textContent = (R.kind === 'today' ? 'Unticked products come back on their next count day. ' : '') + '"Never count" removes a product from every POS list for ' + S.settings.branch + '.';
@@ -3181,7 +3211,13 @@ $('#rvQ').addEventListener('input', e => { if (!REV) return; REV.q = e.target.va
 $('#rvList').addEventListener('change', e => { const c = e.target; if (!REV || !c.matches('input[data-pid]')) return; const pid = Number(c.dataset.pid); if (c.checked) REV.sel.add(pid); else REV.sel.delete(pid); revFoot() });
 $('#rvList').addEventListener('click', e => {
   if (!REV) return;
-  const nv = e.target.closest('[data-never]'), bk = e.target.closest('[data-back]'), mo = e.target.closest('[data-more]');
+  const nv = e.target.closest('[data-never]'), bk = e.target.closest('[data-back]'), mo = e.target.closest('[data-more]'), so = e.target.closest('[data-sort]');
+  if (so) { const k = so.dataset.sort; REV.sort = REV.sort && REV.sort.k === k ? (REV.sort.d > 0 ? {k, d: -1} : null) : {k, d: 1}; revRender(); return }
+  if (!nv && !bk && !mo && !e.target.matches('input')) {
+    const row = e.target.closest('.rv[data-row]:not(.off)'), c = row && row.querySelector('input[data-pid]');
+    if (c) { c.checked = !c.checked; const pid = Number(c.dataset.pid); if (c.checked) REV.sel.add(pid); else REV.sel.delete(pid); revFoot() }
+    return;
+  }
   if (nv) { const pid = Number(nv.dataset.never); REV.never.add(pid); REV.sel.delete(pid); REV.dirty = true; revRender() }
   else if (bk) { const pid = Number(bk.dataset.back); REV.never.delete(pid); if (REV.rows.some(x => x.it.pid === pid)) REV.sel.add(pid); REV.dirty = true; revRender() }
   else if (mo) { REV.n += 300; revRender() }
