@@ -2090,6 +2090,94 @@ header.top{display:none}
 .ov-grid > #ovDz .sx-dzt{flex:1 1 300px}
 .ov-grid > #ovDz .btn{width:auto}
 @media(max-width:600px){.ov-grid > #ovDz{padding:16px}.ov-grid > #ovDz .btn{width:100%;justify-content:center}.ov-grid > #ovDz .ov-di{display:none}}
+
+/* ---------- Count list: cards with stat tiles ---------- */
+.sx-head h1{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.sx-out{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:var(--brand2);color:#1d4fd7;font-size:13.5px;font-weight:700;letter-spacing:0}
+#stList > .sx-ph{display:block}
+#stList .sx-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;padding:0;background:none;border-radius:0}
+#stList .sx-seg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:auto;min-height:72px;padding:12px;border:1px solid var(--ln);border-radius:14px;background:#fff;font-size:15px;font-weight:600;color:var(--ink2);box-shadow:var(--sh);transition:border-color .15s,box-shadow .15s,background .15s}
+#stList .sx-seg button .i{width:22px;height:22px;color:var(--mut)}
+#stList .sx-seg button:hover{border-color:#b2ccff}
+#stList .sx-seg button[aria-pressed=true]{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand),var(--sh);color:var(--ink)}
+#stList .sx-seg button[aria-pressed=true] .i{color:var(--brand)}
+.cl-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:20px;align-items:start}
+.cl-side{display:flex;flex-direction:column;gap:20px;min-width:0}
+.cl-card{padding:20px 22px 22px;border-radius:16px;min-width:0}
+.cl-ch{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cl-ch h3{flex:1;min-width:0;margin:0;font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.cl-rf{min-height:36px!important;padding:0 14px!important;font-size:13.5px!important}
+.cl-card .pos-st{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.cl-card .pos-st.err{color:var(--bad);font-weight:600}
+.cl-card .pos-ls{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--hd);font-size:13.5px;color:var(--ink2)}
+.cl-card .pos-ls:empty{display:none}
+.cl-card .pos-ls.new{background:var(--wn2);color:var(--wn);font-weight:600}
+.cl-sub{margin:6px 0 14px;font-size:14px;color:var(--mut)}
+.cl-b{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap;background:var(--line2);color:var(--ink2)}
+.cl-b.g{background:#dcfae6;color:#067647}.cl-b.b{background:#dbeafe;color:#1d4fd7}.cl-b.w{background:var(--wn2);color:var(--wn)}.cl-b.n{background:#eef0f3;color:#475467}
+.cl-b i{width:7px;height:7px;border-radius:50%;background:#12b76a}
+.cl-list{margin-top:16px;padding-top:18px;border-top:1px solid var(--ln)}
+.cl-lh{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.cl-lt{min-width:0}
+.cl-lt h4{margin:0;font-size:17px;font-weight:700;color:var(--ink)}
+.cl-bd{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cl-bd:empty{display:none}
+.cl-lt p{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--mut)}
+.cl-lt p b{color:var(--ink2);font-weight:600}
+.cl-lt p.wn{color:var(--wn);font-weight:600}
+.cl-ln{flex:none;text-align:right}
+.cl-ln b{display:block;font-size:30px;font-weight:700;line-height:1.1;letter-spacing:-.02em;color:var(--ink)}
+.cl-ln span{font-size:13px;color:var(--mut)}
+.cl-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.cl-s{display:flex;flex-direction:column;gap:2px;min-width:0;padding:12px 14px;border-radius:12px;background:#f5f6f8}
+.cl-s b{font-size:22px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.cl-s span{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.cl-s.a b{color:#079455}.cl-s.b b{color:#1d4fd7}.cl-s.c b{color:#667085}.cl-s.n b{color:#d92d20}
+.cl-go{width:100%;min-height:48px!important;margin-top:14px;justify-content:center;gap:10px!important;font-size:15px!important}
+.cl-go .i{width:18px;height:18px;transition:transform .15s}
+.cl-go:hover .i{transform:translateX(3px)}
+.btn.pri.cl-go{background:#1e2a4a;border-color:#1e2a4a}
+.btn.pri.cl-go:hover{background:#26355c}
+.cl-plans{display:flex;flex-direction:column;gap:10px}
+.cl-empty{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;padding:22px 16px;border:1.5px dashed #d0d5dd;border-radius:12px;background:#fff;font:inherit;color:var(--mut);cursor:pointer;transition:border-color .15s,background .15s}
+.cl-empty:hover{border-color:var(--brand);background:#f8faff}
+.cl-empty .i{width:26px;height:26px;color:#98a2b3}
+.cl-empty b{font-size:14.5px;font-weight:600;color:var(--ink2)}
+.cl-empty span{font-size:13px}
+.cl-plan{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;padding:12px 14px;border:1px solid var(--ln);border-radius:12px;background:#fff}
+.cl-plan.on{border-color:#a6f4c5;background:#f6fef9}
+.cl-pt{flex:1 1 180px;min-width:0}
+.cl-pt b{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:15px;font-weight:650}
+.cl-pt small{display:block;margin-top:2px;font-size:13px;color:var(--mut)}
+.cl-pt small em{font-style:normal;color:var(--bad);font-weight:600}
+.cl-pg{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cl-pa{display:flex;gap:6px}
+.cl-pa .btn{min-height:38px;padding:0 12px;font-size:14px;gap:6px}
+.cl-pa .btn .i{width:15px;height:15px}
+.cl-new{width:100%;min-height:42px;justify-content:center;gap:8px;border-style:dashed}
+.cl-new .i{width:16px;height:16px}
+.cl-row{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--ln2)}
+.cl-ch + .cl-row{margin-top:12px}
+.cl-rt{flex:1;min-width:0}
+.cl-rt b{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;color:var(--ink)}
+.cl-rt b .i{width:17px;height:17px;color:var(--mut)}
+.cl-rt small{display:block;margin-top:2px;font-size:13px;color:var(--mut)}
+.cl-sun{cursor:pointer;padding-bottom:0}
+.cl-pill select{height:34px;padding:0 32px 0 12px!important;border:0;border-radius:999px;background-color:#dbeafe!important;color:#1d4fd7;font:inherit;font-size:13.5px;font-weight:700;background-position:right 9px center!important}
+.cl-pill select:focus{box-shadow:0 0 0 3px #b2ccff!important}
+@media(max-width:1200px){.cl-grid{grid-template-columns:minmax(0,1fr)}.cl-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+@media(max-width:760px){.cl-side{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+  #stList .sx-seg{gap:8px}#stList .sx-seg button{min-height:62px;font-size:14px}
+  .cl-card{padding:16px}
+  .cl-ln b{font-size:26px}
+  .cl-stats{gap:6px}.cl-s{padding:10px}.cl-s b{font-size:19px}.cl-s span{font-size:10.5px;letter-spacing:.03em}
+  .cl-grid,.cl-side{gap:12px}
+}
+@media(max-width:380px){.cl-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#posCard.cl-card .pos-ls{margin:12px 0 0;padding:10px 12px;border:0;border-radius:10px}
+#posCard.cl-card .pos-st{margin:6px 0 0;font-size:14px}
 </style>
 </head>
 <body class="loc-D">
@@ -2108,6 +2196,9 @@ header.top{display:none}
 <symbol id="i-rec" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9M19.5 4.5V9H15"/></symbol>
 <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3.5V8h4.5M9.5 12.5l5 5M14.5 12.5l-5 5"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+<symbol id="i-arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-fplus" viewBox="0 0 24 24"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M12 11v5M9.5 13.5h5"/></symbol>
+<symbol id="i-tbl" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5M18 13.5v5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h5"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
@@ -2304,7 +2395,7 @@ header.top{display:none}
 
       <section id="v-setup" hidden>
         <header class="sx-head">
-          <div class="sx-ht"><h1 id="sxTitle">Dashboard</h1><p id="sxSub"></p></div>
+          <div class="sx-ht"><h1><span id="sxTitle">Dashboard</span><span class="sx-out" id="sxOut"></span></h1><p id="sxSub"></p></div>
           <div class="sx-acts"><button type="button" class="btn" data-go="report"><svg class="i"><use href="#i-chart"/></svg>Report</button><button type="button" class="btn pri" data-go="scan"><svg class="i"><use href="#i-scan"/></svg>Go to counting</button></div>
         </header>
         <div class="sx-lay">
@@ -2357,30 +2448,34 @@ header.top{display:none}
             <!-- Count list -->
             <section class="sx-pane" id="stList" role="tabpanel" aria-labelledby="sxT-list" hidden>
               <div class="sx-ph">
-                <div class="sx-seg" id="sxSrc" role="group" aria-label="Where the list comes from"><button type="button" data-src="pos" aria-pressed="true"><svg class="i"><use href="#i-db"/></svg>From the POS</button><button type="button" data-src="xl" aria-pressed="false"><svg class="i"><use href="#i-file"/></svg>From an Excel file</button></div>
+                <div class="sx-seg" id="sxSrc" role="group" aria-label="Where the list comes from"><button type="button" data-src="pos" aria-pressed="true"><svg class="i"><use href="#i-db"/></svg><span>From POS</span></button><button type="button" data-src="xl" aria-pressed="false"><svg class="i"><use href="#i-tbl"/></svg><span>Excel Import</span></button></div>
               </div>
               <div id="sxPosW">
-                <div class="card sx-card" id="posCard" hidden>
-                  <div class="sx-ch row"><div class="sx-cht"><h3>Lists from the POS</h3><p class="pos-st" id="posStat"></p></div><button class="btn" id="posRefresh">Refresh stock</button></div>
-                  <p class="pos-ls" id="posList"></p>
-                  <div id="posGrid" hidden>
-                    <div class="ls-tw"><table class="ls-t">
-                      <thead><tr><th>List</th><th class="n">Products</th><th class="n w"><span class="rtag rt-a">A</span> Fast</th><th class="n w"><span class="rtag rt-b">B</span> Medium</th><th class="n w"><span class="rtag rt-c">C</span> Slow</th><th class="n w">Negative</th><th class="a"><span class="sr">Actions</span></th></tr></thead>
-                      <tbody id="posRows"></tbody>
-                      <tbody id="posPlans"></tbody>
-                    </table></div>
-                    <div class="ls-cfg">
-                      <b>Today's list cycle</b>
-                      <label>Whole outlet every <select id="posWeeks"><option value="1">1 week</option><option value="2">2 weeks</option><option value="4">4 weeks</option><option value="6">6 weeks</option><option value="8">8 weeks</option><option value="12">12 weeks</option></select></label>
-                      <label class="ck"><input type="checkbox" id="posSun"> Count on Sundays</label>
-                      <span class="ls-cn" id="posCycN"></span>
+                <div class="cl-grid">
+                  <div class="card cl-card" id="posCard" hidden>
+                    <div class="cl-ch"><h3>POS Stock Lists</h3><span class="cl-b g" id="posBadge" hidden></span><button class="btn cl-rf" id="posRefresh">Refresh stock</button></div>
+                    <p class="pos-st" id="posStat"></p>
+                    <p class="pos-ls" id="posList"></p>
+                    <div id="posGrid" hidden><div id="posLists"></div></div>
+                  </div>
+                  <div class="cl-side" id="posSide" hidden>
+                    <div class="card cl-card">
+                      <div class="cl-ch"><h3>Saved Counting Plans</h3><span class="cl-b n" id="posPlanN">0 Plans</span></div>
+                      <p class="cl-sub">Organize frequently counted product groups.</p>
+                      <div class="cl-plans" id="posPlans"></div>
+                    </div>
+                    <div class="card cl-card">
+                      <div class="cl-ch"><h3>Counting Cycle</h3></div>
+                      <div class="cl-row"><div class="cl-rt"><b>Whole outlet frequency</b><small id="posCycN"></small></div>
+                        <label class="cl-pill"><span class="sr">Whole outlet frequency</span><select id="posWeeks"><option value="1">Every 1 week</option><option value="2">Every 2 weeks</option><option value="4">Every 4 weeks</option><option value="6">Every 6 weeks</option><option value="8">Every 8 weeks</option><option value="12">Every 12 weeks</option></select></label></div>
+                      <label class="cl-row cl-sun"><div class="cl-rt"><b><svg class="i"><use href="#i-cal"/></svg>Count on Sundays</b><small>When off, Sunday shows Saturday's list.</small></div><span class="cl-b n" id="posSunS">Disabled</span><input type="checkbox" class="tg" id="posSun"></label>
                     </div>
                   </div>
                 </div>
               </div>
               <div id="sxXlW" hidden>
                 <div class="card sx-card">
-                  <div class="sx-ch row"><div class="sx-cht"><h3>Count list from an Excel file <span class="km mut">· ឯកសារ</span></h3><p>Drag a file onto a box, or press Upload. Only a BARCODE column is needed.</p></div><button class="btn" id="stTpl"><svg class="i"><use href="#i-down"/></svg>Excel template</button></div>
+                  <div class="sx-ch row"><div class="sx-cht"><h3>Excel Import <span class="km mut">· ឯកសារ</span></h3><p>Drag a file onto a box, or press Upload. Only a BARCODE column is needed.</p></div><button class="btn" id="stTpl"><svg class="i"><use href="#i-down"/></svg>Excel template</button></div>
                   <div class="files sx-files">
                     <div class="drop" id="dropCount" data-kind="count">
                       <div class="dic"><svg class="i"><use href="#i-file"/></svg></div>
@@ -3568,10 +3663,11 @@ function sxHead() {
   const sep = '<span class="sep">·</span>', gm = !$('#stoCard').hidden;
   const sub = {
     ov: 'Outlet <b>' + esc(S.settings.branch) + '</b>' + sep + 'Count date <b>' + esc(dmy(S.session.date)) + '</b>' + sep + 'Counter <b>' + esc(S.settings.counter || '–') + '</b>',
-    list: 'Choose the products to count. The POS makes the list for you; an Excel file works for any other list.',
+    list: 'Manage and prepare the lists of products to count.',
     sess: 'Who counts, where and on which day, and how the scanner behaves on this device.',
     more: gm ? 'Space used in the cloud, and who is signed in on this device.' : 'Who is signed in on this device.'};
   $('#sxTitle').textContent = PAGE[sxTab] || 'Dashboard';
+  $('#sxOut').textContent = S.settings.branch;
   $('#sxSub').innerHTML = sub[sxTab] || '';
 }
 function sxSource(v) {
@@ -3686,6 +3782,7 @@ $('#stTpl').addEventListener('click', () => {
 /* ---------- storage used: how much of the free 1 GB the whole Firebase project uses ----------
    Measured by the POS sync script (every Sunday 2:00, or Check now) and saved in pos/storage. */
 let STO, stoUnsub = null, stoAsk = false;
+const MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const fmtB = b => b >= 1073741824 ? (b / 1073741824).toFixed(2) + ' GB' : b >= 1048576 ? (b / 1048576).toFixed(b < 10485760 ? 1 : 0) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
 const fmtAt = t => { const d = new Date(t), p = n => String(n).padStart(2, '0'); return WD[d.getDay()] + ' ' + p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear() + ', ' + p(d.getHours()) + ':' + p(d.getMinutes()) };
 function stoWatch() {
@@ -4175,7 +4272,7 @@ $('#posRefresh').addEventListener('click', async () => {
   catch (e) { toast(e.message || 'Could not reach the POS sync script', true) }
   posBusy = ''; renderAll();
 });
-$('#posGrid').addEventListener('click', e => {
+$('#sxPosW').addEventListener('click', e => {
   const b = e.target.closest('[data-pact]');
   if (!b || b.disabled) return;
   const act = b.dataset.pact, plans = posBr.plans || [];
@@ -4244,51 +4341,53 @@ function renderPos() {
   const on = CLOUD && !!fdb && !!user;
   card.hidden = !on;
   $('#posTip').hidden = !posReady();
-  if (!on) return;
+  if (!on) { $('#posSide').hidden = true; return }
   const br = S.settings.branch, st = posStock(), t = x => x ? dmy(ymd(x)) + ' ' + hm(x) : '–';
+  const dm = x => { if (!x) return '–'; const d = new Date(x); return d.getDate() + ' ' + MON3[d.getMonth()] + ' ' + d.getFullYear() + ', ' + hm(x) };
   const msg = POSX.err ? POSX.err : !POSX.prods ? (POSX.meta ? 'Loading POS products… (first time on this device)' : 'Connecting to the POS data…') : !st ? (POSX.stockAt[br] === undefined ? 'Loading system stock…' : br + ' is not connected to the POS yet.') : '';
   const stat = $('#posStat');
   stat.className = 'pos-st' + (POSX.err ? ' err' : '');
   if (msg) stat.textContent = msg;
-  else stat.innerHTML = 'System stock ' + esc(br) + ' <b>' + t(POSX.stockAt[br]) + '</b> · ' + POSX.prods.length.toLocaleString() + ' products · ' + (POSX.sales && POSX.sales.to ? 'sales up to <b>' + dmy(POSX.sales.to) + '</b>' : 'sales history loads tonight');
+  else stat.innerHTML = 'System stock · ' + esc(dm(POSX.stockAt[br])) + ' · ' + POSX.prods.length.toLocaleString() + ' products' + (POSX.sales && POSX.sales.to ? ' · sales up to ' + esc(dmy(POSX.sales.to)) : ' · sales history loads tonight');
   const L = P.count && !P.count.demo && P.count.posSys === br ? P.count : null;
   const nvN = (posBr.never || []).length;
   const newer = !!L && (POSX.stockAt[br] || 0) > (L.posAt || 0) + 60000;
   $('#posList').textContent = (L ? 'The count list uses stock from ' + t(L.posAt) + (newer ? '. Newer stock is ready: press Refresh stock.' : '.') : '') + (nvN ? (L ? ' · ' : '') + (nvN === 1 ? '1 product is' : nvN + ' products are') + ' set to Never count.' : '');
   $('#posList').classList.toggle('new', newer);
+  const bd = $('#posBadge'); bd.hidden = !!msg; bd.className = 'cl-b ' + (newer ? 'w' : 'g'); bd.textContent = newer ? 'Newer stock ready' : 'Latest data';
   const rb = $('#posRefresh');
   rb.disabled = !!posBusy || !st; rb.textContent = posBusy === 'refresh' ? 'Refreshing…' : 'Refresh stock';
-  $('#posGrid').hidden = !!msg;
-  $('#posGrid').querySelectorAll('[data-pact]').forEach(b => { b.disabled = !!posBusy });
+  $('#posGrid').hidden = !!msg; $('#posSide').hidden = !!msg;
   if (msg) return;
   const a = posActive(), td = posToday(), c = posCyc();
   $('#posWeeks').value = String(c.weeks); $('#posSun').checked = !!c.sun;
-  $('#posCycN').textContent = 'A weekly · B every 2 weeks · C every ' + c.weeks + (c.weeks === 1 ? ' week' : ' weeks') + (c.sun ? '' : ' · no Sundays');
-  /* which list is loaded now, to mark its row "In use" */
+  $('#posSunS').textContent = c.sun ? 'Enabled' : 'Disabled'; $('#posSunS').className = 'cl-b ' + (c.sun ? 'g' : 'n');
+  $('#posCycN').textContent = 'Every product once in ' + c.weeks + (c.weeks === 1 ? ' week' : ' weeks') + ' · fast sellers weekly, medium every 2 weeks.';
+  /* which list is loaded now, to mark it "In use" */
   const used = L && L.src === 'pos' ? String(L.file).replace(/^POS · /, '') : '';
   const tally = rows => { const n = {A: 0, B: 0, C: 0, neg: 0}; rows.forEach(x => { n[x.cls]++; if (x.s < 0) n.neg++ }); return n };
-  const nums = (n, neg) => '<td class="n w">' + n.A.toLocaleString() + '</td><td class="n w">' + n.B.toLocaleString() + '</td><td class="n w">' + n.C.toLocaleString() + '</td><td class="n w' + (neg ? ' neg' : '') + '">' + neg.toLocaleString() + '</td>';
-  const mob = (n, neg) => '<span class="ls-mx">A ' + n.A + ' · B ' + n.B + ' · C ' + n.C + (neg ? ' · <em>' + neg + ' negative</em>' : '') + '</span>';
-  const dis = posBusy ? ' disabled' : '', ext = '<svg class="i"><use href="#i-ext"/></svg>';
-  const inUse = on => on ? '<span class="ls-use"><i></i>In use</span>' : '';
-  const row = (cls, icon, name, badge, sub, total, n, neg, acts, on) => '<tr class="' + cls + (on ? ' on' : '') + '"><td><div class="ls-n"><span class="ls-ic"><svg class="i"><use href="#i-' + icon + '"/></svg></span><div class="ls-nt"><div class="ls-nm"><b>' + name + '</b>' + badge + inUse(on) + '</div>' + sub + mob(n, neg) + '</div></div></td>' +
-    '<td class="n"><b class="ls-tot">' + total.toLocaleString() + '</b></td>' + nums(n, neg) + '<td class="a"><div class="ls-a">' + acts + '</div></td></tr>';
+  const dis = posBusy ? ' disabled' : '', arr = '<svg class="i"><use href="#i-arr"/></svg>';
+  const stats = (n, neg) => '<div class="cl-stats">' + [['a', n.A, 'Fast'], ['b', n.B, 'Medium'], ['c', n.C, 'Slow'], ['n', neg, 'Negative']].map(x => '<div class="cl-s ' + x[0] + '"><b>' + x[1].toLocaleString() + '</b><span>' + x[2] + '</span></div>').join('') + '</div>';
+  const block = (cls, name, badges, subs, total, n, neg, btn) => '<div class="cl-list ' + cls + '"><div class="cl-lh"><div class="cl-lt"><h4>' + name + '</h4><div class="cl-bd">' + badges + '</div>' + subs + '</div><div class="cl-ln"><b>' + total.toLocaleString() + '</b><span>Products</span></div></div>' + stats(n, neg) + btn + '</div>';
   let h = '';
   if (td) {
     const gs = td.groups.slice(0, 3).join(', ') + (td.groups.length > 3 ? ' +' + (td.groups.length - 3) + ' more' : '');
-    const sub = '<small>Day <b>' + td.day + '</b> of ' + td.PC + (gs ? ' · Shelves today: ' + esc(gs) : '') + '</small>' + (td.off ? '<small class="wn">Sunday is not a count day: this is Saturday\'s list.</small>' : '') + (td.hasSales ? '' : '<small>Fast sellers are counted more often once sales history is loaded.</small>');
-    h += row('ls-main', 'cal', "Today's list", '<span class="badge rec">Daily</span>', sub, td.rows.length, {A: td.n.A, B: td.n.B, C: td.n.C}, td.neg, '<button class="btn pri" data-pact="today" title="Opens in a new tab"' + dis + '>Review' + ext + '</button>', /^Today's list/.test(used));
+    h += block('cl-main', "Today's List", '<span class="cl-b b">Daily</span>' + (/^Today's list/.test(used) ? '<span class="cl-b g"><i></i>In use</span>' : ''),
+      '<p>Day <b>' + td.day + '</b> of ' + td.PC + ' in the counting cycle' + (gs ? ' · Shelves today: <b>' + esc(gs) + '</b>' : '') + '</p>' + (td.off ? '<p class="wn">Sunday is not a count day: this is Saturday\'s list.</p>' : '') + (td.hasSales ? '' : '<p>Fast sellers are counted more often once sales history is loaded.</p>'),
+      td.rows.length, {A: td.n.A, B: td.n.B, C: td.n.C}, td.neg, '<button class="btn pri cl-go" data-pact="today" title="Opens in a new tab"' + dis + '>Review Today\'s List' + arr + '</button>');
   }
   const an = tally(a.rows);
-  h += row('', 'home', 'Whole outlet', '<span class="badge">Stock-take</span>', '<small>Every product with stock, or sold in the last 90 days.</small>', a.rows.length, an, an.neg, '<button class="btn" data-pact="all" title="Opens in a new tab"' + dis + '>Review' + ext + '</button>', used === 'Whole outlet');
-  $('#posRows').innerHTML = h;
+  h += block('', 'Whole Outlet', '<span class="cl-b n">Stock-take</span>' + (used === 'Whole outlet' ? '<span class="cl-b g"><i></i>In use</span>' : ''),
+    '<p>Every product with stock, or sold in the last 90 days.</p>', a.rows.length, an, an.neg, '<button class="btn cl-go" data-pact="all" title="Opens in a new tab"' + dis + '>Review Whole Outlet' + arr + '</button>');
+  $('#posLists').innerHTML = h;
   const plans = posBr.plans || [];
-  $('#posPlans').innerHTML = '<tr class="ls-gh"><td colspan="7"><div class="ls-ghi"><b>Saved plans</b><span>' + (plans.length ? plans.length + (plans.length === 1 ? ' plan' : ' plans') : 'Product groups you count again and again, e.g. "Milk & Formula"') + '</span><button class="btn" data-pact="new"' + dis + '><svg class="i"><use href="#i-plus"/></svg>New plan</button></div></td></tr>' +
-    (plans.length ? plans.map(pl => {
-      const g = new Set(pl.groups || []), rs = a.rows.filter(x => g.has(x.it.group || '')), n = tally(rs);
-      const gl = (pl.groups || []).map(x => x || 'No group'), sub = '<small>' + gl.length + (gl.length === 1 ? ' group: ' : ' groups: ') + esc(gl.slice(0, 3).join(', ')) + (gl.length > 3 ? ' +' + (gl.length - 3) + ' more' : '') + '</small>';
-      return row('', 'list', esc(pl.name), '', sub, rs.length, n, n.neg, '<button class="btn" data-pact="load" data-id="' + esc(pl.id) + '" title="Opens in a new tab"' + dis + '>Review' + ext + '</button><button class="btn ghost" data-pact="edit" data-id="' + esc(pl.id) + '"' + dis + '>Edit</button>', used === pl.name);
-    }).join('') : '<tr class="ls-none"><td colspan="7">No plans yet. Press <b>New plan</b> to save groups you count together.</td></tr>');
+  $('#posPlanN').textContent = plans.length + (plans.length === 1 ? ' Plan' : ' Plans');
+  $('#posPlans').innerHTML = plans.length ? plans.map(pl => {
+      const g = new Set(pl.groups || []), rs = a.rows.filter(x => g.has(x.it.group || '')), n = tally(rs), gl = (pl.groups || []).map(x => x || 'No group');
+      return '<div class="cl-plan' + (used === pl.name ? ' on' : '') + '"><div class="cl-pt"><b>' + esc(pl.name) + (used === pl.name ? '<span class="cl-b g"><i></i>In use</span>' : '') + '</b><small>' + gl.length + (gl.length === 1 ? ' group · ' : ' groups · ') + rs.length.toLocaleString() + ' products' + (n.neg ? ' · <em>' + n.neg + ' negative</em>' : '') + '</small><small class="cl-pg">' + esc(gl.slice(0, 3).join(', ')) + (gl.length > 3 ? ' +' + (gl.length - 3) + ' more' : '') + '</small></div>' +
+        '<div class="cl-pa"><button class="btn" data-pact="load" data-id="' + esc(pl.id) + '" title="Opens in a new tab"' + dis + '>Review' + arr + '</button><button class="btn ghost" data-pact="edit" data-id="' + esc(pl.id) + '"' + dis + '>Edit</button></div></div>';
+    }).join('') + '<button class="btn cl-new" data-pact="new"' + dis + '><svg class="i"><use href="#i-plus"/></svg>New plan</button>'
+    : '<button type="button" class="cl-empty" data-pact="new"' + dis + '><svg class="i"><use href="#i-fplus"/></svg><b>No saved plans yet</b><span>Press here to make one for groups you count together.</span></button>';
 }
 
 function renderAll() { if (RP) { rpRender(); return } renderHead(); if (tab === 'scan') renderScan(); if (tab === 'report') renderReport(); if (tab === 'setup') renderSetup() }
