@@ -2062,6 +2062,34 @@ header.top{display:none}
   .ls-mx{display:block;margin-top:6px;font-size:13.5px;font-weight:600;color:var(--ink2)}
   .ls-n{min-width:0}
 }
+
+/* ---------- finishing: hover and motion ---------- */
+.ov-kpi,.sx-card,.ov-lc,.ov-acc{transition:box-shadow .2s,transform .2s,border-color .2s}
+.ov-kpi:hover{box-shadow:0 10px 24px -12px rgba(16,24,40,.22);transform:translateY(-1px)}
+.ov-gr:not(.ov-gh){transition:background .15s}
+.ov-gr:not(.ov-gh):hover{background:#fafbfc}
+.sx-pane:not([hidden]){animation:sxIn .2s ease-out}
+@keyframes sxIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.sx-pane:not([hidden]){animation:none}.ov-kpi:hover{transform:none}}
+.ov-srt{display:inline-flex;gap:2px;margin-left:auto;padding:3px;border-radius:10px;background:#e9ecf1}
+.ov-srt button{height:32px;padding:0 12px;border:0;border-radius:8px;background:none;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.ov-srt button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.12)}
+.ov-sh{flex-wrap:wrap}
+.ov-sh .ov-gs{margin-left:0}
+@media(max-width:600px){.ov-srt{width:100%}.ov-srt button{flex:1}}
+
+/* Dashboard grid: progress and new count on the left, list and accuracy on the right */
+@media(min-width:1201px){
+  .ov-grid{grid-template-areas:"prog side" "dz side";grid-template-rows:auto 1fr}
+  .ov-grid > .ov-pc{grid-area:prog}
+  .ov-grid > .ov-side{grid-area:side}
+  .ov-grid > #ovDz{grid-area:dz;align-self:start}
+}
+.ov-grid > #ovDz{display:flex;align-items:center;flex-wrap:wrap;gap:16px 20px;padding:20px 24px}
+.ov-grid > #ovDz .ov-di{display:grid}
+.ov-grid > #ovDz .sx-dzt{flex:1 1 300px}
+.ov-grid > #ovDz .btn{width:auto}
+@media(max-width:600px){.ov-grid > #ovDz{padding:16px}.ov-grid > #ovDz .btn{width:100%;justify-content:center}.ov-grid > #ovDz .ov-di{display:none}}
 </style>
 </head>
 <body class="loc-D">
@@ -2301,7 +2329,7 @@ header.top{display:none}
                   <div class="card sx-card ov-pc">
                     <div class="sx-ch row"><div class="sx-cht"><h3>Count progress</h3><p id="ovPctS"></p></div><b class="ov-big" id="ovPct"></b></div>
                     <div class="ov-prog"><div class="ov-seg" id="ovSeg" role="img"></div><ul class="ov-lg" id="ovLg"></ul></div>
-                    <div class="ov-sh"><b>By product group</b><span class="ov-gs" id="ovGs"></span></div>
+                    <div class="ov-sh"><b>By product group</b><span class="ov-gs" id="ovGs"></span><div class="ov-srt" id="ovSrt" role="group" aria-label="Sort groups"><button type="button" data-srt="shelf" aria-pressed="true">Shelf order</button><button type="button" data-srt="left" aria-pressed="false">Least counted first</button></div></div>
                     <div class="ov-gl" id="ovGl" role="table" aria-label="Progress by product group"></div>
                     <button type="button" class="ov-more" id="ovMore" hidden></button>
                   </div>
@@ -2557,7 +2585,7 @@ const mst = it => mOf.get(it.bc) || {};
 const nm = it => it.name || mst(it).name || 'No name';
 const imgOf = it => it.img || mst(it).img || '';
 const ppcOf = it => it.ppc || mst(it).ppc || 1;
-const grpOf = it => it.group || mst(it).group || '';
+const grpOf = it => grpName(it) || mst(it).group || '';
 const items = () => P.count ? P.count.items : [];
 const hasSys = () => !!(P.count && P.count.hasSys);
 
@@ -3174,6 +3202,7 @@ function showTab(t) {
 }
 $('#nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.tab) { if (b.dataset.sx) sxTab = b.dataset.sx; showTab(b.dataset.tab) } });
 const PAGE = {ov: 'Dashboard', list: 'Count list', sess: 'Session & scanner', more: 'Storage & account'};
+let sxLast = 'list';
 $('#goSetup').addEventListener('click', () => showTab('setup'));
 $('#goFree').addEventListener('click', () => setMode('free'));
 
@@ -3529,7 +3558,7 @@ const SX = {ov: 'stStatus', list: 'stList', sess: 'stSess', more: 'stMore'};
 let sxTab = 'ov', sxSrc = '';
 function sxShow(t, focus) {
   if (!SX[t]) t = 'ov';
-  sxTab = t;
+  sxTab = t; if (t !== 'ov') sxLast = t;
   document.querySelectorAll('#sxTabs [data-sx]').forEach(b => { const on = b.dataset.sx === t; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus() });
   Object.keys(SX).forEach(k => { $('#' + SX[k]).hidden = k !== t });
   const sel = $('#sxTabs [aria-selected=true]'); if (sel && sel.scrollIntoView && innerWidth <= 1100) sel.scrollIntoView({block: 'nearest', inline: 'nearest'});
@@ -3571,7 +3600,7 @@ function stRender() {
   sxShow(sxTab);
 }
 /* Overview: the list in use, how far the count is, and which product groups are left */
-let ovAll = false;
+let ovAll = false, ovSort = 'shelf';
 const OVC = {counted: ['Counted', '#12b76a'], prog: ['In progress', '#1570ef'], none: ['Not counted', '#eaecf0']};
 function ovRender(c) {
   const br = S.settings.branch, L = P.count || null;
@@ -3580,7 +3609,7 @@ function ovRender(c) {
   const its = items(), N = its.length, t = x => x ? dmy(ymd(x)) + ' ' + hm(x) : '–', st0 = S.session.started;
   const tot = {counted: 0, prog: 0, none: 0}, grp = new Map();
   its.forEach(it => {
-    const s0 = status(it), s = s0 === 'counted' ? 'counted' : s0 === 'none' ? 'none' : 'prog', g = it.group || 'No group';
+    const s0 = status(it), s = s0 === 'counted' ? 'counted' : s0 === 'none' ? 'none' : 'prog', g = grpName(it) || 'No group';
     tot[s]++;
     const o = grp.get(g) || {n: 0, counted: 0, prog: 0, none: 0}; o.n++; o[s]++; grp.set(g, o);
   });
@@ -3602,7 +3631,7 @@ function ovRender(c) {
     : '<div class="ov-ah ' + (acc >= 95 ? 'a-good' : acc >= 80 ? 'a-warn' : 'a-bad') + '"><b>' + acc + '%</b><span>' + c.match.toLocaleString() + ' of ' + chk.toLocaleString() + ' checked products match</span></div>' +
       '<span class="ov-meter"><i style="width:' + Math.max(acc, 1) + '%"></i></span>' +
       ar('a-ok', 'Matching', c.match, 'count = system stock') + ar('a-ov', 'Over', c.over, 'more than the system') + ar('a-sh', 'Short', c.short, 'less than the system');
-  $('#ovSide').appendChild($('#ovDz'));
+  $('#ovSide').parentNode.appendChild($('#ovDz'));
   $('#ovPct').textContent = pct + '%';
   $('#ovPctS').innerHTML = '<b>' + tot.counted.toLocaleString() + '</b> of ' + N.toLocaleString() + ' products counted' + (st0 ? ' · started ' + esc(t(st0)) : '');
   const seg = ['counted', 'prog', 'none'].filter(k => tot[k]);
@@ -3613,7 +3642,10 @@ function ovRender(c) {
   const k = (cls, icon, label, v, sub, bar) => '<div class="ov-kpi ' + cls + '"><div class="ov-kh"><span>' + label + '</span><span class="ov-ki"><svg class="i"><use href="#i-' + icon + '"/></svg></span></div><b>' + v.toLocaleString() + '</b><small>' + sub + '</small>' + (bar != null ? '<span class="ov-kb"><i style="width:' + bar + '%"></i></span>' : '') + '</div>';
   $('#ovKpis').innerHTML = k('k-good', 'ok', 'Counted', tot.counted, pct + '% of ' + N.toLocaleString() + ' products', pct) + k('k-prog', 'clock', 'In progress', tot.prog, sh(tot.prog) + '% · started, not finished', sh(tot.prog)) +
     k('k-idle', 'list', 'Not counted', tot.none, sh(tot.none) + '% · not scanned yet', sh(tot.none)) + k(c.recount ? 'k-warn' : 'k-idle', 'rec', 'To recount', c.recount, c.recount ? 'Differences to check again' : 'No differences to recheck', null);
-  const gl = [...grp.entries()], show = ovAll ? gl : gl.slice(0, 8);
+  const gl = [...grp.entries()];
+  if (ovSort === 'left') gl.sort((a, b) => a[1].counted / a[1].n - b[1].counted / b[1].n || (b[1].n - b[1].counted) - (a[1].n - a[1].counted));
+  document.querySelectorAll('#ovSrt [data-srt]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.srt === ovSort)));
+  const show = ovAll ? gl : gl.slice(0, 8);
   $('#ovGs').textContent = gl.filter(([, o]) => o.counted >= o.n).length + ' of ' + gl.length + ' groups done';
   $('#ovGl').innerHTML = '<div class="ov-gr ov-gh" role="row"><span role="columnheader">Group</span><span role="columnheader">Progress</span><span role="columnheader" class="n">Counted</span><span role="columnheader" class="n">%</span></div>' + show.map(([g, o]) => {
     const p = Math.round(o.counted / o.n * 100), bar = ['counted', 'prog'].filter(x => o[x]).map(x => '<i style="width:' + (o[x] / o.n * 100).toFixed(2) + '%;background:' + OVC[x][1] + '" title="' + OVC[x][0] + ': ' + o[x] + '"></i>').join('');
@@ -3623,10 +3655,11 @@ function ovRender(c) {
   $('#ovMore').textContent = ovAll ? 'Show fewer groups' : 'Show all ' + gl.length + ' groups';
 }
 $('#ovMore').addEventListener('click', () => { ovAll = !ovAll; renderAll() });
+$('#ovSrt').addEventListener('click', e => { const b = e.target.closest('[data-srt]'); if (b && b.dataset.srt !== ovSort) { ovSort = b.dataset.srt; renderAll() } });
 $('#ovRefresh2').addEventListener('click', () => $('#posRefresh').click());
 $('#sxTabs').addEventListener('click', e => { const t = e.target.closest('[data-sx]'); if (t) sxShow(t.dataset.sx) });
 $('#sxTabs').addEventListener('keydown', e => {
-  const ks = Object.keys(SX), cur = e.target.closest('[data-sx]'), i = ks.indexOf(cur ? cur.dataset.sx : sxTab);
+  const ks = Object.keys(SX).filter(k => $('#sxT-' + k).offsetParent !== null), cur = e.target.closest('[data-sx]'), i = ks.indexOf(cur ? cur.dataset.sx : sxTab);
   const n = {ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1}[e.key];
   if (n) { e.preventDefault(); sxShow(ks[(i + n + ks.length) % ks.length], true) }
   else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); sxShow(e.key === 'Home' ? ks[0] : ks[ks.length - 1], true) }
@@ -3721,6 +3754,12 @@ function posLook(code) {
   return Object.assign({}, it, {sys: st ? (st[it.pid] != null ? +st[it.pid] : 0) : null});
 }
 const mLook = code => lookup(idxA, code) || posLook(code);
+/* group of a list product: lists made before the sync saved group names hold the POS group code (digits); show the name */
+function grpName(it) {
+  const g = (it && it.group) || '';
+  if (/^\d+$/.test(g) && it.pid != null && POSX.byId) { const p = POSX.byId.get(it.pid); if (p && p.group && !/^\d+$/.test(p.group)) return p.group }
+  return g;
+}
 function posWatch() {
   posUn.forEach(f => { try { f() } catch (e) {} }); posUn = [];
   if (!CLOUD || !fdb || !user) return;
@@ -4119,20 +4158,20 @@ async function posRefresh() {
   const d = await fdb.collection('pos').doc('stock_' + br).get({source: 'server'});
   if (d.exists) { const x = d.data(); try { POSX.stock[br] = JSON.parse(x.j || '{}') } catch (e) {} POSX.stockAt[br] = x.at || 0 }
   posCache = null;
-  let n = 0;
+  let n = 0, gn = 0;
   if (P.count && !P.count.demo && P.count.posSys === br) {
     const st = POSX.stock[br] || {};
-    P.count.items.forEach(it => { if (it.pid == null) return; const v = st[it.pid] != null ? +st[it.pid] : 0; if (v !== it.sys) n++; it.sys = v });
+    P.count.items.forEach(it => { if (it.pid == null) return; const v = st[it.pid] != null ? +st[it.pid] : 0; if (v !== it.sys) n++; it.sys = v; const g = grpName(it); if (g !== (it.group || '')) { it.group = g; gn++ } });
     P.count.posAt = POSX.stockAt[br] || Date.now(); P.count.at = Date.now();
     if (CLOUD) await cloudPutList('count', P.count);
     await sset('pCount', P.count); rebuild();
   }
-  return {n, list: !!(P.count && P.count.posSys === br)};
+  return {n, gn, list: !!(P.count && P.count.posSys === br)};
 }
 $('#posRefresh').addEventListener('click', async () => {
   if (posBusy) return;
   posBusy = 'refresh'; renderPos();
-  try { const r = await posRefresh(); toast('Stock updated from the POS' + (r.list ? ' · ' + r.n + ' products changed on the count list' : '')) }
+  try { const r = await posRefresh(); toast('Stock updated from the POS' + (r.list ? ' · ' + r.n + ' products changed on the count list' : '') + (r.gn ? ' · group names added to ' + r.gn + ' products' : '')) }
   catch (e) { toast(e.message || 'Could not reach the POS sync script', true) }
   posBusy = ''; renderAll();
 });
