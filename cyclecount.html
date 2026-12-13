@@ -615,209 +615,249 @@ body.rmode .app{display:none}
   #rpCancel{flex:0 0 auto}
 }
 
-/* ---------- Setup: section rail + workflow (same look as the Report) ---------- */
-#v-setup{--hd:#f8f9fb;--ln:#e4e7ec;--ln2:#eef0f3;--ac:var(--brand)}
-.st-lay{display:grid;grid-template-columns:272px minmax(0,1fr);gap:20px;align-items:start}
-.st-rail{position:sticky;top:88px;display:flex;flex-direction:column;gap:16px;min-width:0;z-index:4}
-.st-rbox{background:#fff;border:1px solid var(--ln);border-radius:var(--r);box-shadow:var(--sh);padding:16px 14px 12px}
-.st-rbox h4{display:flex;align-items:center;gap:8px;margin:0 4px 10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
-.st-rbox h4::before{content:"";width:3px;height:14px;border-radius:2px;background:var(--ac);flex:none}
-.st-rbox h4 .km{text-transform:none;letter-spacing:0;font-weight:500;color:var(--mut)}
-.st-nav{display:flex;flex-direction:column;gap:2px}
-.st-nav button{display:flex;align-items:center;gap:11px;width:100%;min-height:54px;padding:7px 10px;border:0;border-radius:10px;background:none;font:inherit;color:var(--ink2);text-align:left;cursor:pointer;transition:background .15s}
-.st-nav button:hover{background:#f5f7fa}
-.st-nav button:focus-visible{outline:2px solid #7fa4ee;outline-offset:1px}
-.st-nav button[aria-current=true]{background:var(--brand2);color:#1d4fd7}
-.st-nav .ni{width:32px;height:32px;border-radius:9px;background:var(--line2);color:var(--ink2);display:grid;place-items:center;flex:none}
-.st-nav .ni .i{width:17px;height:17px}
-.st-nav button[aria-current=true] .ni{background:#fff;color:var(--brand);box-shadow:0 1px 2px rgba(16,24,40,.08)}
-.st-nav .nt{min-width:0;flex:1;line-height:1.3}
-.st-nav b{display:block;font-size:14px;font-weight:600}
-.st-nav small{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.st-nav .sd{width:8px;height:8px;border-radius:50%;flex:none;background:#d0d5dd}
-.st-nav .sd.ok{background:#17b26a}.st-nav .sd.now{background:#f79009}
-.st-help ol{margin:0;padding:0 4px 4px 22px;font-size:13px;line-height:1.55;color:var(--ink2)}
-.st-help li{margin:0 0 7px;padding-left:2px}
-.st-help li::marker{color:var(--brand);font-weight:700}
-.st-main{display:flex;flex-direction:column;gap:22px;min-width:0}
-.st-sec{scroll-margin-top:88px;min-width:0}
-.st-head{display:flex;align-items:flex-start;flex-wrap:wrap;gap:14px 20px}
-.st-doc{flex:1 1 420px;min-width:0}
-#stChips{display:inline-flex;gap:6px;flex-wrap:wrap}
-.st-acts{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
-.st-acts .btn{min-height:42px;gap:7px}
-.st-acts .btn .i{width:17px;height:17px}
-/* workflow */
-.st-flow{overflow:hidden}
-.st-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0;list-style:none}
-.st-step{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0;padding:20px 22px 20px;border-left:1px solid var(--ln)}
-.st-step:first-child{border-left:0}
-.st-step::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:transparent}
-.st-step.done::before{background:#17b26a}.st-step.now::before{background:var(--brand)}
-.st-sh2{display:flex;align-items:center;gap:10px}
-.st-num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:13px;font-weight:700;background:var(--line2);color:var(--mut)}
-.st-num .i{width:16px;height:16px;stroke-width:2.6}
-.st-step.done .st-num{background:#dcfae6;color:#067647}
-.st-step.now .st-num{background:var(--brand);color:#fff}
-.st-sl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
-.st-sst{margin-left:auto;font-size:12px;font-weight:600;white-space:nowrap;padding:2px 8px;border-radius:6px;background:var(--line2);color:var(--mut)}
-.st-step.done .st-sst{background:var(--ok2);color:var(--ok)}
-.st-step.now .st-sst{background:var(--brand2);color:var(--brand)}
-.st-sv{margin-top:6px;font-size:18px;font-weight:650;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
-.st-sv small{font-size:14px;font-weight:500;color:var(--mut)}
-.st-step.todo .st-sv{color:var(--mut)}
-.st-ss{font-size:13px;line-height:1.5;color:var(--mut)}
-.st-ss b{color:var(--ink2);font-weight:600}
-.st-ss .wn{color:var(--wn);font-weight:600}
-.st-step .wr-hbar{margin-top:6px}
-.st-sa{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
-.st-sa .btn{min-height:38px;padding:0 14px;font-size:13.5px}
-.st-flowf{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 22px;border-top:1px solid var(--ln);background:var(--hd)}
-.st-fi{width:34px;height:34px;border-radius:9px;background:#fef3f2;color:#d92d20;display:grid;place-items:center;flex:none}
-.st-fi .i{width:17px;height:17px}
-.st-ft{flex:1 1 320px;min-width:0}
-.st-ft b{font-size:14px}
-.st-ft p{margin:1px 0 0;font-size:13px;color:var(--mut)}
-.st-flowf .btn{min-height:40px}
-/* sections and cards */
-.st-sh{margin:2px 0 12px}
-.st-sh h2{display:flex;align-items:center;gap:10px;margin:0;font-size:19px;font-weight:700;letter-spacing:-.01em}
-.st-sh h2 .km{font-size:15px;font-weight:500;color:var(--mut)}
-.st-sh p{margin:4px 0 0 40px;font-size:13.5px;color:var(--mut)}
-.st-no{width:30px;height:30px;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none}
-.st-no .i{width:16px;height:16px}
-.st-card{padding:0;min-width:0}
-.st-card + .st-card{margin-top:16px}
-.st-ch{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid var(--ln)}
-.st-ic{width:40px;height:40px;border-radius:11px;background:var(--line2);color:var(--ink2);display:grid;place-items:center;flex:none}
-.st-ic .i{width:20px;height:20px}
-.st-ic.pos{background:var(--brand2);color:var(--brand)}
-.st-ic.xl{background:#ecfdf3;color:#067647}
-.st-cht{flex:1 1 200px;min-width:0}
-.st-cht h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;font-size:16px;font-weight:650;line-height:1.3}
-.st-cht p{margin:2px 0 0;font-size:13px;color:var(--mut);line-height:1.5}
-.st-ch > .btn{min-height:40px}
-.st-g2{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:stretch}
-.st-g2 .st-card + .st-card{margin-top:0}
-.st-g2.r{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
-.st-g2.r > #stoCard[hidden] + #acctCard{grid-column:1/-1}
-/* POS lists */
-#posCard .pos-st{margin:0;font-size:13px;color:var(--mut)}
+/* ---------- Setup: sidebar tabs, one section at a time, large readable text ---------- */
+#v-setup{--ln:#e4e7ec;--ln2:#eef0f3;--hd:#f8f9fb;font-size:15px}
+.sx-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:14px 24px;margin:6px 0 24px}
+.sx-ht{min-width:0}
+.sx-head h1{margin:0;font-size:28px;font-weight:700;line-height:1.2;letter-spacing:-.02em}
+.sx-head h1 .km{font-size:18px;font-weight:500;color:var(--mut)}
+.sx-head p{margin:6px 0 0;font-size:15px;color:var(--mut)}
+.sx-head p b{color:var(--ink);font-weight:600}
+.sx-head p .sep{margin:0 10px;color:#c0c6cf}
+.sx-acts{display:flex;gap:10px;flex-wrap:wrap}
+.sx-acts .btn{min-height:46px;padding:0 20px;font-size:15px;gap:8px}
+.sx-lay{display:grid;grid-template-columns:268px minmax(0,1fr);gap:28px;align-items:start}
+/* sidebar */
+.sx-side{position:sticky;top:92px;z-index:4;display:flex;flex-direction:column;gap:4px;padding:8px;background:#fff;border:1px solid var(--ln);border-radius:16px;box-shadow:var(--sh)}
+.sx-side button{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:66px;padding:10px 12px;border:0;border-radius:12px;background:none;font:inherit;color:var(--ink2);text-align:left;cursor:pointer;transition:background .15s}
+.sx-side button:hover{background:#f5f7fa}
+.sx-side button:focus-visible{outline:2px solid #7fa4ee;outline-offset:-2px}
+.sx-side button[aria-selected=true]{background:var(--brand2);color:#1d4fd7}
+.sx-side button[aria-selected=true]::before{content:"";position:absolute;left:-8px;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--brand)}
+.sx-side .ni{width:38px;height:38px;border-radius:10px;background:var(--line2);color:var(--ink2);display:grid;place-items:center;flex:none}
+.sx-side .ni .i{width:19px;height:19px}
+.sx-side button[aria-selected=true] .ni{background:#fff;color:var(--brand);box-shadow:0 1px 2px rgba(16,24,40,.1)}
+.sx-side .nt{flex:1;min-width:0;line-height:1.35}
+.sx-side .nt b{display:block;font-size:15.5px;font-weight:600}
+.sx-side .nt small{display:block;margin-top:1px;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sx-side .sd{width:9px;height:9px;border-radius:50%;flex:none}
+.sx-side .sd.ok{background:#17b26a}.sx-side .sd.now{background:#f79009}
+/* panes and cards */
+.sx-main{min-width:0}
+.sx-pane{display:flex;flex-direction:column;gap:20px;min-width:0}
+.sx-card{padding:0;border-radius:16px;overflow:hidden;min-width:0}
+.sx-ch{padding:20px 24px;border-bottom:1px solid var(--ln)}
+.sx-ch.row{display:flex;align-items:center;flex-wrap:wrap;gap:14px 20px}
+.sx-cht{flex:1 1 280px;min-width:0}
+.sx-ch h2{margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.sx-ch h3{margin:0;font-size:17.5px;font-weight:650;line-height:1.35}
+.sx-ch h3 .km{font-size:14px;font-weight:500}
+.sx-ch p{margin:4px 0 0;font-size:14.5px;line-height:1.5;color:var(--mut)}
+.sx-ch .btn{min-height:44px;gap:8px}
+.sx-ph{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:14px 24px}
+.sx-pht{flex:1 1 360px;min-width:0}
+.sx-ph h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.015em}
+.sx-ph h2 .km{font-size:16px;font-weight:500;color:var(--mut)}
+.sx-ph p{margin:4px 0 0;font-size:15px;color:var(--mut)}
+/* overview: three steps */
+.sx-steps{list-style:none;margin:0;padding:4px 24px}
+.sx-step{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:22px 0}
+.sx-step + .sx-step{border-top:1px solid var(--ln2)}
+.sx-num{grid-row:1/3;align-self:start;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:700;background:var(--line2);color:var(--mut)}
+.sx-num .i{width:20px;height:20px;stroke-width:2.6}
+.sx-step.done .sx-num{background:#dcfae6;color:#067647}
+.sx-step.now .sx-num{background:var(--brand);color:#fff}
+.sx-sb{min-width:0}
+.sx-sl{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.sx-st{height:24px;display:inline-flex;align-items:center;padding:0 9px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:0;text-transform:none;background:var(--line2);color:var(--mut)}
+.sx-step.done .sx-st{background:var(--ok2);color:var(--ok)}
+.sx-step.now .sx-st{background:var(--brand2);color:#1d4fd7}
+.sx-sv{margin-top:6px;font-size:21px;font-weight:650;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
+.sx-sv small{font-size:15px;font-weight:500;color:var(--mut)}
+.sx-step.todo .sx-sv{color:var(--mut)}
+.sx-ss{margin-top:4px;font-size:14.5px;line-height:1.55;color:var(--mut)}
+.sx-ss b{color:var(--ink2);font-weight:600}
+.sx-ss .wn{color:var(--wn);font-weight:600}
+.sx-bar{display:block;height:10px;margin:12px 0 8px;border-radius:999px;background:#e4ecfd;overflow:hidden}
+.sx-bar i{display:block;height:100%;border-radius:999px;background:var(--brand);transition:width .5s}
+.sx-step.done .sx-bar{background:#d1fadf}.sx-step.done .sx-bar i{background:#17b26a}
+.sx-sa{grid-row:1/3;grid-column:3;display:flex;gap:8px}
+.sx-sa .btn{min-height:46px;padding:0 20px;font-size:15px}
+.sx-dz{display:flex;align-items:center;flex-wrap:wrap;gap:16px 24px;padding:20px 24px}
+.sx-dzt{flex:1 1 360px;min-width:0}
+.sx-dzt h3{margin:0;font-size:17px;font-weight:650}
+.sx-dzt p{margin:4px 0 0;font-size:14.5px;line-height:1.5;color:var(--mut)}
+.sx-dz .btn{min-height:46px;padding:0 20px;gap:8px}
+/* count list: source switch */
+.sx-seg{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:#e9ecf1}
+.sx-seg button{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border:0;border-radius:9px;background:none;font:inherit;font-size:15px;font-weight:600;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.sx-seg button .i{width:18px;height:18px}
+.sx-seg button:hover{color:var(--ink)}
+.sx-seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(16,24,40,.14)}
+.sx-seg button:focus-visible{outline:2px solid #7fa4ee}
+/* count list: POS */
+#posCard .pos-st{margin:4px 0 0;font-size:14.5px;color:var(--mut)}
 #posCard .pos-st b{color:var(--ink2);font-weight:600}
 #posCard .pos-st.err{color:var(--bad);font-weight:600}
-.pos-ls{margin:0;padding:10px 20px;font-size:13px;color:var(--ink2);background:var(--hd);border-bottom:1px solid var(--ln)}
-.pos-ls:empty{display:none}
-.pos-ls.new{background:var(--wn2);color:var(--wn);font-weight:600}
-#posCard .pos3{margin:0;padding:18px 20px 20px;gap:16px}
-#posCard .ptile{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:16px 18px 18px;gap:10px;transition:box-shadow .2s,border-color .2s}
-#posCard .ptile:hover{border-color:#d0d5dd;box-shadow:0 8px 20px -10px rgba(16,24,40,.18)}
-#posCard .ptile.main{border-color:#b2ccff;box-shadow:inset 0 3px 0 var(--brand)}
-.pth{display:flex;align-items:center;gap:10px}
-.pth h3{margin:0;font-size:15.5px;font-weight:650;flex:1;min-width:0}
-.pti{width:30px;height:30px;border-radius:8px;background:var(--line2);color:var(--ink2);display:grid;place-items:center;flex:none}
-.pti .i{width:16px;height:16px}
-.ptile.main .pti{background:var(--brand2);color:var(--brand)}
-#posCard .ptile .pnum{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin-top:4px}
-#posCard .ptile .pnum small{font-size:14px;font-weight:500;color:var(--mut);letter-spacing:0;margin-left:6px}
-.pmeta{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut);line-height:1.5}
-.pmeta b{color:var(--ink2);font-weight:600}
-.pmix{display:flex;flex-wrap:wrap;gap:5px}
-.pmix .rtag{margin:0;font-size:12px;padding:2px 8px;border-radius:6px}
-.pmeta .wn{color:var(--wn);font-weight:600}
-#posCard .ptile > .btn{margin-top:auto;align-self:stretch;justify-content:center;min-height:44px;gap:8px}
-#posCard .ptile > .btn .i{width:16px;height:16px}
-#posCard .pcfg{border-top:1px solid var(--ln2);padding-top:12px;margin-top:2px}
-#posCard .pplans{border-top:0;gap:8px}
-#posCard .pplan{border:1px solid var(--ln2);border-radius:10px;padding:10px 12px;background:var(--hd)}
-#posCard .pplan .btn{min-height:34px;padding:0 12px;font-size:13px;gap:6px}
-#posCard .pplan .btn .i{width:14px;height:14px}
-#posCard .pplans .meta{margin:0;padding:14px;border:1px dashed #d0d5dd;border-radius:10px;text-align:center;font-size:13px;color:var(--mut)}
-/* Excel files */
-.st-card .files{padding:18px 20px 0;gap:16px}
-.st-card .drop{align-items:flex-start;padding:16px 18px;border-radius:14px}
-.st-card .drop .dic{width:42px;height:42px;border-radius:11px;background:#ecfdf3;color:#067647;display:grid;place-items:center;flex:none}
-.st-card .drop.has .dic{background:#dcfae6}
-.dbody{min-width:0;flex:1}
-.drop .dt b{font-size:15px}
-.drop .fs{margin:8px 0 12px;font-size:13px;color:var(--ink2);line-height:1.5;overflow-wrap:anywhere}
-.drop.has .fs{padding:8px 10px;border-radius:8px;background:var(--hd);border:1px solid var(--ln2)}
-.drop .fb{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.drop .fb .btn{min-height:40px}
-.drop .dh{font-size:12.5px;color:var(--mut)}
-.drop.has .dh{display:none}
-.st-cols{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:14px 20px 0;font-size:12.5px}
-.st-cl{font-weight:700;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin-right:4px}
-.st-c{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:6px;background:var(--line2);color:var(--ink2);font-weight:500}
-.st-c.req{background:var(--brand2);color:#1d4fd7;font-weight:700}
-.st-c em{font-style:normal;font-weight:500;opacity:.8}
-.st-cx{margin-left:auto;color:var(--mut)}
-.st-card .hint{margin:10px 20px 0;font-size:13px}
-.st-card > .hint:last-child,.st-card > .st-cols:last-child{margin-bottom:18px}
-.st-card > .st-cols:has(+ .hint[hidden]){margin-bottom:18px}
+#posCard .pos-ls{margin:0;padding:12px 24px;font-size:14.5px;color:var(--ink2);background:var(--hd);border-bottom:1px solid var(--ln)}
+#posCard .pos-ls:empty{display:none}
+#posCard .pos-ls.new{background:var(--wn2);color:var(--wn);font-weight:600}
+.sx-pos{display:flex;flex-direction:column;gap:20px;padding:24px}
+.sx-today{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,320px);gap:20px 32px;align-items:center;padding:24px 26px;border:1.5px solid #b2ccff;border-radius:16px;background:linear-gradient(180deg,#f5f8ff,#fff 70%)}
+.sx-tl{min-width:0}
+.sx-ot{display:flex;align-items:center;gap:12px}
+.sx-ot h3{flex:1;min-width:0;margin:0;font-size:18px;font-weight:650}
+.sx-ot .badge{font-size:12.5px;padding:3px 9px}
+#posCard .pti{width:38px;height:38px;border-radius:10px;background:var(--line2);color:var(--ink2);display:grid;place-items:center;flex:none}
+#posCard .pti .i{width:19px;height:19px}
+.sx-today .pti{background:var(--brand2)!important;color:var(--brand)!important}
+#posCard .pnum{margin-top:12px;font-size:40px;font-weight:700;line-height:1.05;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+#posCard .pnum small{margin-left:8px;font-size:16px;font-weight:500;letter-spacing:0;color:var(--mut)}
+#posCard .pmeta{display:flex;flex-direction:column;gap:8px;margin-top:12px;font-size:14.5px;line-height:1.5;color:var(--mut)}
+#posCard .pmeta b{color:var(--ink2);font-weight:600}
+#posCard .pmeta .wn{color:var(--wn);font-weight:600}
+#posCard .pmix{display:flex;flex-wrap:wrap;gap:6px}
+#posCard .pmix .rtag{margin:0;font-size:13px;padding:3px 10px;border-radius:7px}
+.sx-tr{display:flex;flex-direction:column;gap:16px;min-width:0}
+.sx-tr > .btn{min-height:54px;justify-content:center;gap:10px;font-size:16px}
+#posCard .btn .i{width:17px;height:17px}
+#posCard .pcfg{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px 16px;border:1px solid var(--ln2);border-radius:12px;background:#fff;font-size:14.5px;color:var(--ink2)}
+#posCard .pcfg label{display:flex;align-items:center;gap:10px;cursor:pointer}
+#posCard .pcfg select{height:40px;padding:0 10px;border:1px solid #d0d5dd;border-radius:9px;background:#fff;font:inherit;font-size:14.5px}
+#posCard .pcfg input{width:18px;height:18px;margin:0;accent-color:var(--brand)}
+.sx-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.sx-opt{display:flex;flex-direction:column;gap:12px;min-width:0;padding:22px 24px 24px;border:1px solid var(--ln);border-radius:16px;background:#fff}
+.sx-opt .meta{margin:0;font-size:14.5px;line-height:1.5;color:var(--mut)}
+.sx-opt .pnum{font-size:34px!important;margin-top:4px!important}
+.sx-opt > .btn{margin-top:auto;min-height:48px;justify-content:center;gap:8px;font-size:15px}
+#posCard .pplans{display:flex;flex-direction:column;gap:10px;border:0}
+#posCard .pplan{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding:12px 14px;border:1px solid var(--ln2);border-radius:12px;background:var(--hd)}
+#posCard .pplan b{font-size:15px;font-weight:600}
+#posCard .pplan small{grid-column:1;font-size:13.5px;color:var(--mut)}
+#posCard .pplan .pb{grid-row:1/3;grid-column:2;display:flex;gap:8px}
+#posCard .pplan .btn{min-height:40px;padding:0 14px;font-size:14px;gap:6px}
+#posCard .pplans .meta{padding:18px;border:1px dashed #d0d5dd;border-radius:12px;text-align:center}
+/* count list: Excel */
+#sxXlW .sx-card{padding-bottom:24px}
+.files.sx-files{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:24px 24px 0}
+.sx-files .drop{display:flex;align-items:flex-start;gap:16px;padding:22px;border-radius:16px}
+.sx-files .dic{width:48px;height:48px;border-radius:12px;background:#ecfdf3;color:#067647;display:grid;place-items:center;flex:none}
+.sx-files .dic .i{width:22px;height:22px}
+.sx-files .drop.has .dic{background:#dcfae6}
+.sx-files .dbody{flex:1;min-width:0}
+.sx-files .dt{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.sx-files .dt b{font-size:17px}
+.sx-files .dt .badge{font-size:12.5px;padding:2px 8px}
+.sx-files .sub{display:block;margin-top:2px;font-size:13.5px;color:var(--mut)}
+.sx-files .fs{margin:12px 0 16px;font-size:14.5px;line-height:1.5;color:var(--ink2);overflow-wrap:anywhere}
+.sx-files .drop.has .fs{padding:10px 12px;border:1px solid var(--ln2);border-radius:10px;background:var(--hd)}
+.sx-files .fb{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.sx-files .fb .btn{min-height:46px;padding:0 18px;font-size:15px}
+.sx-files .dh{font-size:14px;color:var(--mut)}
+.sx-files .drop.has .dh{display:none}
+.sx-cols{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:20px 24px 0;font-size:14px}
+.sx-cl{margin-right:4px;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.sx-c{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:8px;background:var(--line2);color:var(--ink2);font-weight:500}
+.sx-c.req{background:var(--brand2);color:#1d4fd7;font-weight:700}
+.sx-cx{margin-left:auto;color:var(--mut)}
+.sx-hint{margin:14px 24px 0;font-size:14.5px;line-height:1.55;color:var(--mut)}
 /* session and scanner */
-.st-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;padding:18px 20px 20px}
-.st-fields .fld small{font-size:12px;font-weight:400;color:var(--mut);line-height:1.4}
-.st-fields .fld input:disabled{background:var(--hd);color:var(--ink2)}
-.st-sws{padding:16px 20px 18px}
+.sx-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 24px;padding:24px}
+.sx-fields .fld{gap:8px}
+.sx-fields .fld > span{font-size:15px;color:var(--ink)}
+.sx-fields .fld input,.sx-fields .fld select{height:50px;padding:0 14px;font-size:16px}
+.sx-fields .fld input:disabled{background:var(--hd);color:var(--ink2);opacity:1}
+.sx-fields .fld small{font-size:13.5px;font-weight:400;line-height:1.45;color:var(--mut)}
+.sx-sws{padding:4px 24px}
+.sx-sws .sw{align-items:center;padding:20px 0;font-size:16px;border-bottom:1px solid var(--ln2)}
+.sx-sws .sw:last-child{border-bottom:0}
+.sx-sws .sw span{font-size:14.5px;line-height:1.5;margin-top:4px}
 /* storage and account */
-.st-sto{padding:18px 20px 20px}
-.sto-h{align-items:center}
-.sto-h b{font-size:28px}
-.sto-b{height:24px;display:inline-flex;align-items:center;padding:0 9px;border-radius:999px;font-size:12px;font-weight:700;background:var(--ok2);color:var(--ok);margin-left:4px}
-.sto-b.wn{background:var(--wn2);color:var(--wn)}.sto-b.bad{background:var(--bad2);color:var(--bad)}
-.st-sto .track.sto{height:12px;border-radius:999px;margin-top:14px}
-.st-sto .track.sto div{border-radius:999px}
-.sto-scale{display:flex;justify-content:space-between;margin-top:5px;font-size:11.5px;color:var(--mut);font-variant-numeric:tabular-nums}
-.st-sto .sto-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;margin-top:16px}
-.st-sto .sto-l h3{grid-column:1/-1;margin:14px 0 4px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
-.acct{display:flex;align-items:center;gap:14px;padding:18px 20px 6px;flex-wrap:nowrap;justify-content:flex-start}
-.st-av{width:46px;height:46px;border-radius:50%;background:#e4e9f2;color:#1b2b44;display:grid;place-items:center;font-weight:700;font-size:15px;flex:none}
-.acct b{font-size:15px}
-.st-acf{padding:12px 20px 20px}
-/* computer up to tablet */
-@media(max-width:1380px){.st-lay{grid-template-columns:248px minmax(0,1fr)}}
-@media(max-width:1280px){
-  #posCard .pos3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  #posCard .pos3 .ptile.main{grid-column:1/-1}
+.sx-sto{padding:24px}
+#stoCard .sto-h{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px}
+#stoCard .sto-h b{font-size:32px;font-weight:700;letter-spacing:-.02em}
+#stoCard .sto-h span{font-size:16px}
+.sto-b{height:28px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;font-size:13.5px!important;font-weight:700!important;background:var(--ok2);color:var(--ok)!important}
+.sto-b.wn{background:var(--wn2);color:var(--wn)!important}.sto-b.bad{background:var(--bad2);color:var(--bad)!important}
+#stoCard .track.sto{height:14px;margin-top:16px;border-radius:999px}
+#stoCard .track.sto div{border-radius:999px}
+.sto-scale{display:flex;justify-content:space-between;margin-top:6px;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+#stoCard .sto-n{margin-top:12px;font-size:14.5px}
+#stoCard .sto-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;margin-top:20px}
+#stoCard .sto-l h3{grid-column:1/-1;margin:16px 0 4px;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+#stoCard .sto-r{padding:10px 0;font-size:14.5px}
+#stoCard .sto-r .track{height:6px}
+#acctCard .acct{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:16px 20px;padding:22px 24px}
+.sx-av{width:54px;height:54px;border-radius:50%;background:#e4e9f2;color:#1b2b44;display:grid;place-items:center;flex:none;font-size:18px;font-weight:700}
+.sx-at{flex:1 1 280px;min-width:0}
+.sx-at b{font-size:17px}
+#acctCard .sx-at p{margin:4px 0 0;font-size:14.5px;line-height:1.5}
+#acctCard .btn{min-height:46px;padding:0 20px}
+/* laptops */
+@media(max-width:1380px){
+  .sx-lay{grid-template-columns:240px minmax(0,1fr);gap:24px}
+  .sx-today{grid-template-columns:minmax(0,1fr) 280px}
 }
-@media(max-width:1180px){
-  .st-lay{grid-template-columns:minmax(0,1fr);gap:14px}
-  .st-rail{top:68px;z-index:5;margin:0 -24px;padding:8px 24px;background:rgba(244,246,249,.94);border-bottom:1px solid var(--ln)}
-  @supports (backdrop-filter:blur(8px)){.st-rail{background:rgba(244,246,249,.8);backdrop-filter:blur(10px)}}
-  .st-rbox{padding:0;border:0;box-shadow:none;background:none}
-  .st-rbox h4,.st-help{display:none}
-  .st-nav{flex-direction:row;gap:6px;overflow-x:auto;scrollbar-width:none}
-  .st-nav::-webkit-scrollbar{display:none}
-  .st-nav button{flex:none;width:auto;min-height:40px;padding:4px 14px 4px 6px;border:1px solid var(--ln);border-radius:999px;background:#fff}
-  .st-nav .ni{width:28px;height:28px;border-radius:50%}
-  .st-nav small{display:none}
-  .st-nav button[aria-current=true]{border-color:#b2ccff}
-  .st-sec{scroll-margin-top:136px}
+/* tablets: the sidebar becomes a tab bar along the top */
+@media(max-width:1100px){
+  .sx-head{margin-bottom:16px}
+  .sx-lay{grid-template-columns:minmax(0,1fr);gap:20px}
+  .sx-side{top:68px;flex-direction:row;gap:4px;padding:6px;border-radius:14px;overflow-x:auto;scrollbar-width:none}
+  .sx-side::-webkit-scrollbar{display:none}
+  .sx-side button{flex:1 0 auto;width:auto;min-height:52px;justify-content:center;padding:6px 14px;gap:10px}
+  .sx-side button[aria-selected=true]::before{left:14px;right:14px;top:auto;bottom:-6px;width:auto;height:3px;border-radius:3px 3px 0 0}
+  .sx-side .ni{width:32px;height:32px}
+  .sx-side .nt{flex:none}
+  .sx-side .nt small{display:none}
+  .sx-side .sd{position:absolute;top:10px;right:10px;width:8px;height:8px}
 }
 @media(max-width:959px){
-  .st-rail{top:60px}
-  .st-sec{scroll-margin-top:126px}
-  .st-g2,.st-g2.r{grid-template-columns:minmax(0,1fr)}
-  .st-sto .sto-l{grid-template-columns:minmax(0,1fr)}
+  .sx-side{top:60px}
+  .sx-today{grid-template-columns:minmax(0,1fr)}
+  #stoCard .sto-l{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:820px){
-  #posCard .pos3{grid-template-columns:minmax(0,1fr)}
-  .st-card .files{grid-template-columns:minmax(0,1fr)}
-  .st-step{padding:16px}
+@media(max-width:900px){.sx-two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+  .files.sx-files,.sx-fields{grid-template-columns:minmax(0,1fr)}
+  .sx-side .ni{display:none}
 }
+/* PDA and phone */
 @media(max-width:600px){
-  .st-rail{position:static;margin:0;padding:0;background:none;border:0;backdrop-filter:none}
-  .st-sec{scroll-margin-top:12px}
-  .st-head .wr-dh h1{font-size:20px}
-  .st-acts{width:100%}.st-acts .btn{flex:1}
-  .st-steps{grid-template-columns:minmax(0,1fr)}
-  .st-step{padding:14px 16px;border-left:0;border-top:1px solid var(--ln)}
-  .st-step:first-child{border-top:0}
-  .st-ch{padding:14px 16px}
-  .st-sh p{margin-left:0}
-  #posCard .pos3,.st-card .files{padding-left:14px;padding-right:14px}
-  .st-fields,.st-sws,.st-sto{padding-left:16px;padding-right:16px}
-  .st-cx{margin-left:0;width:100%}
+  #v-setup{font-size:14.5px}
+  .sx-head{margin:4px 0 12px}
+  .sx-head h1{font-size:22px}
+  .sx-head p .sep{margin:0 6px}
+  .sx-acts{width:100%}.sx-acts .btn{flex:1;padding:0 12px}
+  .sx-side{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:4px;gap:4px;overflow:visible}
+  .sx-side button{min-height:46px;padding:4px 10px;flex:none}
+  .sx-side button[aria-selected=true]::before{display:none}
+  .sx-side .sd{top:8px;right:8px}
+  .sx-side .nt b{font-size:14px}
+  .sx-pane{gap:12px}
+  .sx-card,.sx-today,.sx-opt,.sx-files .drop{border-radius:14px}
+  .sx-ch{padding:16px}
+  .sx-ph h2{font-size:19px}
+  .sx-steps{padding:0 16px}
+  .sx-step{grid-template-columns:36px minmax(0,1fr);gap:4px 12px;padding:16px 0}
+  .sx-num{width:36px;height:36px;font-size:15px}
+  .sx-sv{font-size:18px}
+  .sx-sa{grid-row:auto;grid-column:2;margin-top:10px}
+  .sx-sa .btn{flex:1}
+  .sx-dz{padding:16px}.sx-dz .btn{width:100%;justify-content:center}
+  .sx-seg{display:flex;width:100%}.sx-seg button{flex:1;justify-content:center;padding:0 8px;font-size:14px}
+  .sx-pos{padding:14px;gap:14px}
+  .sx-today{padding:16px}
+  #posCard .pnum{font-size:32px}
+  .sx-opt{padding:16px}
+  .files.sx-files{padding:14px 14px 0;gap:12px}
+  .sx-files .drop{padding:14px}
+  .sx-files .dic{display:none}
+  .sx-cols{padding:14px 16px 0}.sx-cx{margin-left:0;width:100%}
+  .sx-hint{margin:12px 16px 0}
+  .sx-fields{padding:16px}.sx-sws{padding:0 16px}
+  .sx-sto{padding:16px}
+  #acctCard .acct{padding:16px}
+  #acctCard .btn{width:100%;justify-content:center}
 }
 /* overlays */
 .ov{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-start;justify-content:center;background:rgba(16,24,40,.5);overflow-y:auto}
@@ -2073,146 +2113,137 @@ header.top{display:none}
       </section>
 
       <section id="v-setup" hidden>
-        <div class="st-lay">
-          <aside class="st-rail" aria-label="Setup sections">
-            <div class="st-rbox">
-              <h4>Setup <span class="km">· ការកំណត់</span></h4>
-              <nav class="st-nav" id="stNav">
-                <button type="button" data-sec="stStatus" aria-current="true"><span class="ni"><svg class="i"><use href="#i-target"/></svg></span><span class="nt"><b>Count status</b><small id="stN1"></small></span><i class="sd" id="stD1"></i></button>
-                <button type="button" data-sec="stList"><span class="ni"><svg class="i"><use href="#i-list"/></svg></span><span class="nt"><b>Count list</b><small id="stN2"></small></span><i class="sd" id="stD2"></i></button>
-                <button type="button" data-sec="stSess"><span class="ni"><svg class="i"><use href="#i-cal"/></svg></span><span class="nt"><b>Session &amp; scanner</b><small id="stN3"></small></span></button>
-                <button type="button" data-sec="stMore"><span class="ni"><svg class="i"><use href="#i-db"/></svg></span><span class="nt"><b id="stN4t">Storage &amp; account</b><small id="stN4"></small></span></button>
-              </nav>
-            </div>
-            <div class="st-rbox st-help">
-              <h4>How to start a count</h4>
-              <ol>
-                <li><b>Check the session</b>: outlet, counter and date.</li>
-                <li><b>Choose the count list</b>: Today's list from the POS, a saved plan, or an Excel file.</li>
-                <li><b>Count</b> on the scanner in Scan.</li>
-                <li><b>Check the results</b> in Report.</li>
-              </ol>
-            </div>
-          </aside>
-          <div class="st-main">
-            <header class="st-head">
-              <div class="st-doc"><div class="wr-dh"><h1>Cycle count setup</h1><span id="stChips"></span></div><div class="wr-ml" id="stMeta"></div></div>
-              <div class="st-acts"><button type="button" class="btn" data-go="report"><svg class="i"><use href="#i-chart"/></svg>Open report</button><button type="button" class="btn pri" data-go="scan"><svg class="i"><use href="#i-scan"/></svg>Go to counting</button></div>
-            </header>
-
-            <section class="card st-sec st-flow" id="stStatus" aria-label="Count status">
-              <ol class="st-steps" id="stSteps"></ol>
-              <div class="st-flowf">
-                <span class="st-fi"><svg class="i"><use href="#i-rec"/></svg></span>
-                <div class="st-ft"><b>Start a new count</b><p>Clears all counts, recounts, free counts and wrong scans. The count list stays loaded. The report so far stays saved under its day in Report.</p></div>
+        <header class="sx-head">
+          <div class="sx-ht"><h1>Setup <span class="km">· ការកំណត់</span></h1><p id="sxSub"></p></div>
+          <div class="sx-acts"><button type="button" class="btn" data-go="report"><svg class="i"><use href="#i-chart"/></svg>Report</button><button type="button" class="btn pri" data-go="scan"><svg class="i"><use href="#i-scan"/></svg>Go to counting</button></div>
+        </header>
+        <div class="sx-lay">
+          <nav class="sx-side" id="sxTabs" role="tablist" aria-label="Setup sections" aria-orientation="vertical">
+            <button type="button" role="tab" id="sxT-ov" data-sx="ov" aria-controls="stStatus" aria-selected="true"><span class="ni"><svg class="i"><use href="#i-target"/></svg></span><span class="nt"><b>Overview</b><small id="sxN1"></small></span><i class="sd" id="sxD1"></i></button>
+            <button type="button" role="tab" id="sxT-list" data-sx="list" aria-controls="stList" aria-selected="false" tabindex="-1"><span class="ni"><svg class="i"><use href="#i-list"/></svg></span><span class="nt"><b>Count list</b><small id="sxN2"></small></span><i class="sd" id="sxD2"></i></button>
+            <button type="button" role="tab" id="sxT-sess" data-sx="sess" aria-controls="stSess" aria-selected="false" tabindex="-1"><span class="ni"><svg class="i"><use href="#i-cal"/></svg></span><span class="nt"><b>Session &amp; scanner</b><small id="sxN3"></small></span></button>
+            <button type="button" role="tab" id="sxT-more" data-sx="more" aria-controls="stMore" aria-selected="false" tabindex="-1"><span class="ni"><svg class="i"><use href="#i-db"/></svg></span><span class="nt"><b id="sxN4t">Storage &amp; account</b><small id="sxN4"></small></span></button>
+          </nav>
+          <div class="sx-main">
+            <!-- Overview -->
+            <section class="sx-pane" id="stStatus" role="tabpanel" aria-labelledby="sxT-ov">
+              <div class="card sx-card">
+                <div class="sx-ch"><div class="sx-cht"><h2>Today's count</h2><p>Three steps: check the session, choose a count list, then count on the scanner.</p></div></div>
+                <ol class="sx-steps" id="stSteps"></ol>
+              </div>
+              <div class="card sx-card sx-dz">
+                <div class="sx-dzt"><h3>Start a new count</h3><p>Clears all counts, recounts, free counts and wrong scans. The count list stays loaded. The report so far stays saved under its day in Report.</p></div>
                 <button class="btn dang" id="newCount"><svg class="i"><use href="#i-rec"/></svg>Start new count</button>
               </div>
             </section>
 
-            <section class="st-sec" id="stList" aria-labelledby="stListH">
-              <div class="st-sh"><h2 id="stListH"><span class="st-no"><svg class="i"><use href="#i-list"/></svg></span>Count list <span class="km">· បញ្ជីរាប់</span></h2><p>Choose what to count. A list from the POS is the quickest; an Excel file works for any other list.</p></div>
-              <div class="card st-card" id="posCard" hidden>
-                <div class="st-ch">
-                  <span class="st-ic pos"><svg class="i"><use href="#i-db"/></svg></span>
-                  <div class="st-cht"><h3>From the POS <span class="badge rec">Recommended</span></h3><p class="pos-st" id="posStat"></p></div>
-                  <button class="btn" id="posRefresh">Refresh stock</button>
-                </div>
-                <p class="pos-ls" id="posList"></p>
-                <div class="pos3" id="posGrid" hidden>
-                  <div class="ptile main">
-                    <div class="pth"><span class="pti"><svg class="i"><use href="#i-cal"/></svg></span><h3>Today's list</h3><span class="badge rec">Daily</span></div>
-                    <div class="pnum" id="posTodayN">–</div>
-                    <div class="pmeta" id="posTodayM"></div>
-                    <button class="btn pri" data-pact="today" title="Opens in a new tab">Review today's list<svg class="i"><use href="#i-ext"/></svg></button>
-                    <div class="pcfg">
-                      <label>Whole outlet every <select id="posWeeks"><option value="1">1 week</option><option value="2">2 weeks</option><option value="4">4 weeks</option><option value="6">6 weeks</option><option value="8">8 weeks</option><option value="12">12 weeks</option></select></label>
-                      <label><input type="checkbox" id="posSun"> Count on Sundays</label>
+            <!-- Count list -->
+            <section class="sx-pane" id="stList" role="tabpanel" aria-labelledby="sxT-list" hidden>
+              <div class="sx-ph">
+                <div class="sx-pht"><h2>Count list <span class="km">· បញ្ជីរាប់</span></h2><p>Choose the products to count. The POS makes the list for you; an Excel file works for any other list.</p></div>
+                <div class="sx-seg" id="sxSrc" role="group" aria-label="Where the list comes from"><button type="button" data-src="pos" aria-pressed="true"><svg class="i"><use href="#i-db"/></svg>From the POS</button><button type="button" data-src="xl" aria-pressed="false"><svg class="i"><use href="#i-file"/></svg>From an Excel file</button></div>
+              </div>
+              <div id="sxPosW">
+                <div class="card sx-card" id="posCard" hidden>
+                  <div class="sx-ch row"><div class="sx-cht"><h3>Count list from the POS</h3><p class="pos-st" id="posStat"></p></div><button class="btn" id="posRefresh">Refresh stock</button></div>
+                  <p class="pos-ls" id="posList"></p>
+                  <div class="sx-pos" id="posGrid" hidden>
+                    <div class="sx-today">
+                      <div class="sx-tl">
+                        <div class="sx-ot"><span class="pti"><svg class="i"><use href="#i-cal"/></svg></span><h3>Today's list</h3><span class="badge rec">Daily count</span></div>
+                        <div class="pnum" id="posTodayN">–</div>
+                        <div class="pmeta" id="posTodayM"></div>
+                      </div>
+                      <div class="sx-tr">
+                        <button class="btn pri" data-pact="today" title="Opens in a new tab">Review today's list<svg class="i"><use href="#i-ext"/></svg></button>
+                        <div class="pcfg">
+                          <label>Whole outlet every <select id="posWeeks"><option value="1">1 week</option><option value="2">2 weeks</option><option value="4">4 weeks</option><option value="6">6 weeks</option><option value="8">8 weeks</option><option value="12">12 weeks</option></select></label>
+                          <label><input type="checkbox" id="posSun"> Count on Sundays</label>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                  <div class="ptile">
-                    <div class="pth"><span class="pti"><svg class="i"><use href="#i-list"/></svg></span><h3>Saved plans</h3><span class="badge" id="posPlanN"></span></div>
-                    <p class="meta">Product groups you count again and again, e.g. "Milk &amp; Formula".</p>
-                    <div class="pplans grow" id="posPlans"></div>
-                    <button class="btn" data-pact="new"><svg class="i"><use href="#i-plus"/></svg>New plan</button>
-                  </div>
-                  <div class="ptile">
-                    <div class="pth"><span class="pti"><svg class="i"><use href="#i-home"/></svg></span><h3>Whole outlet</h3><span class="badge">Stock-take</span></div>
-                    <div class="pnum" id="posAllN">–</div>
-                    <div class="pmeta" id="posAllM"></div>
-                    <button class="btn" data-pact="all" title="Opens in a new tab">Review whole outlet<svg class="i"><use href="#i-ext"/></svg></button>
+                    <div class="sx-two">
+                      <div class="sx-opt">
+                        <div class="sx-ot"><span class="pti"><svg class="i"><use href="#i-list"/></svg></span><h3>Saved plans</h3><span class="badge" id="posPlanN"></span></div>
+                        <p class="meta">Product groups you count again and again, e.g. "Milk &amp; Formula".</p>
+                        <div class="pplans" id="posPlans"></div>
+                        <button class="btn" data-pact="new"><svg class="i"><use href="#i-plus"/></svg>New plan</button>
+                      </div>
+                      <div class="sx-opt">
+                        <div class="sx-ot"><span class="pti"><svg class="i"><use href="#i-home"/></svg></span><h3>Whole outlet</h3><span class="badge">Stock-take</span></div>
+                        <div class="pnum" id="posAllN">–</div>
+                        <div class="pmeta" id="posAllM"></div>
+                        <button class="btn" data-pact="all" title="Opens in a new tab">Review whole outlet<svg class="i"><use href="#i-ext"/></svg></button>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
-              <div class="card st-card">
-                <div class="st-ch">
-                  <span class="st-ic xl"><svg class="i"><use href="#i-file"/></svg></span>
-                  <div class="st-cht"><h3>From an Excel file <span class="km mut">· ឯកសារ</span></h3><p>For a list the POS cannot make, e.g. a supplier's products. Drag the file onto a box, or press Upload.</p></div>
-                  <button class="btn" id="stTpl"><svg class="i"><use href="#i-down"/></svg>Excel template</button>
-                </div>
-                <div class="files">
-                  <div class="drop" id="dropCount" data-kind="count">
-                    <div class="dic"><svg class="i"><use href="#i-file"/></svg></div>
-                    <div class="dbody">
-                      <div class="dt"><b>Count list</b><span class="badge req">Needed to count</span></div>
-                      <span class="sub km">បញ្ជីផលិតផលត្រូវរាប់</span>
-                      <p class="fs" id="fsCount"></p>
-                      <div class="fb"><label class="btn pri" for="upCount"><svg class="i"><use href="#i-up"/></svg>Upload</label><input type="file" id="upCount" accept=".xlsx,.xlsm,.xls,.csv" hidden><button class="btn" id="rmCount">Remove</button><span class="dh">or drop the file here</span></div>
+              <div id="sxXlW" hidden>
+                <div class="card sx-card">
+                  <div class="sx-ch row"><div class="sx-cht"><h3>Count list from an Excel file <span class="km mut">· ឯកសារ</span></h3><p>Drag a file onto a box, or press Upload. Only a BARCODE column is needed.</p></div><button class="btn" id="stTpl"><svg class="i"><use href="#i-down"/></svg>Excel template</button></div>
+                  <div class="files sx-files">
+                    <div class="drop" id="dropCount" data-kind="count">
+                      <div class="dic"><svg class="i"><use href="#i-file"/></svg></div>
+                      <div class="dbody">
+                        <div class="dt"><b>Count list</b><span class="badge req">Needed to count</span></div>
+                        <span class="sub km">បញ្ជីផលិតផលត្រូវរាប់</span>
+                        <p class="fs" id="fsCount"></p>
+                        <div class="fb"><label class="btn pri" for="upCount"><svg class="i"><use href="#i-up"/></svg>Upload</label><input type="file" id="upCount" accept=".xlsx,.xlsm,.xls,.csv" hidden><button class="btn" id="rmCount">Remove</button><span class="dh">or drop the file here</span></div>
+                      </div>
+                    </div>
+                    <div class="drop" id="dropAll" data-kind="all">
+                      <div class="dic"><svg class="i"><use href="#i-file"/></svg></div>
+                      <div class="dbody">
+                        <div class="dt"><b>All products</b><span class="badge">Optional</span></div>
+                        <span class="sub km">ផលិតផលទាំងអស់</span>
+                        <p class="fs" id="fsAll"></p>
+                        <div class="fb"><label class="btn" for="upAll"><svg class="i"><use href="#i-up"/></svg>Upload</label><input type="file" id="upAll" accept=".xlsx,.xlsm,.xls,.csv" hidden><button class="btn" id="rmAll">Remove</button><span class="dh">or drop the file here</span></div>
+                      </div>
                     </div>
                   </div>
-                  <div class="drop" id="dropAll" data-kind="all">
-                    <div class="dic"><svg class="i"><use href="#i-file"/></svg></div>
-                    <div class="dbody">
-                      <div class="dt"><b>All products</b><span class="badge">Optional</span></div>
-                      <span class="sub km">ផលិតផលទាំងអស់</span>
-                      <p class="fs" id="fsAll"></p>
-                      <div class="fb"><label class="btn" for="upAll"><svg class="i"><use href="#i-up"/></svg>Upload</label><input type="file" id="upAll" accept=".xlsx,.xlsm,.xls,.csv" hidden><button class="btn" id="rmAll">Remove</button><span class="dh">or drop the file here</span></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="st-cols"><span class="st-cl">Columns read</span><span class="st-c req">BARCODE <em>needed</em></span><span class="st-c">Product name</span><span class="st-c">Group</span><span class="st-c">Pcs/ctn</span><span class="st-c">System stock</span><span class="st-c">Picture</span><span class="st-cx">.xlsx · .xls · .csv</span></div>
-                <p class="hint" id="posTip" hidden>With the POS connected, a file with only a BARCODE column is enough: name, picture, pack size and system stock are filled in from the POS.</p>
-              </div>
-            </section>
-
-            <section class="st-sec" id="stSess" aria-labelledby="stSessH">
-              <div class="st-sh"><h2 id="stSessH"><span class="st-no"><svg class="i"><use href="#i-cal"/></svg></span>Session &amp; scanner</h2><p>Who counts, where and on which day, and how the scanner behaves.</p></div>
-              <div class="st-g2">
-                <div class="card st-card">
-                  <div class="st-ch"><span class="st-ic"><svg class="i"><use href="#i-cal"/></svg></span><div class="st-cht"><h3>Count session</h3><p>Saved with every count and shown in the report.</p></div></div>
-                  <div class="st-fields">
-                    <label class="fld"><span>Branch · <span class="km">សាខា</span></span><select id="setBranch"><option>BT1-TPR</option><option>BT2-PS</option><option>Warehouse</option></select><small>Same as the outlet at the top of the page.</small></label>
-                    <label class="fld"><span>Counter name · <span class="km">អ្នកឆែក</span></span><input id="setCounter" autocomplete="off" placeholder="Name of staff counting"><small id="setCounterH">Name of the staff counting.</small></label>
-                    <label class="fld"><span>Count date · <span class="km">ថ្ងៃទី</span></span><input id="setDate" type="date"><small>Moves to today when the app opens on a new day.</small></label>
-                  </div>
-                </div>
-                <div class="card st-card">
-                  <div class="st-ch"><span class="st-ic"><svg class="i"><use href="#i-scan"/></svg></span><div class="st-cht"><h3>Scanner</h3><p>Settings for this device.</p></div></div>
-                  <div class="st-sws">
-                    <label class="sw"><div>Scanner only<span>Block barcodes typed by hand, so every product must be scanned. Turn off to test on a computer.</span></div><input type="checkbox" class="tg" id="setScanOnly"></label>
-                    <label class="sw"><div>Beep and vibrate<span>Short beep when a product is found, long buzz for a wrong product.</span></div><input type="checkbox" class="tg" id="setSound"></label>
-                  </div>
+                  <div class="sx-cols"><span class="sx-cl">Columns read</span><span class="sx-c req">BARCODE · needed</span><span class="sx-c">Product name</span><span class="sx-c">Group</span><span class="sx-c">Pcs/ctn</span><span class="sx-c">System stock</span><span class="sx-c">Picture</span><span class="sx-cx">.xlsx · .xls · .csv</span></div>
+                  <p class="sx-hint" id="posTip" hidden>With the POS connected, a file with only a BARCODE column is enough: name, picture, pack size and system stock are filled in from the POS.</p>
                 </div>
               </div>
             </section>
 
-            <section class="st-sec" id="stMore" aria-labelledby="stMoreH">
-              <div class="st-sh"><h2 id="stMoreH"><span class="st-no"><svg class="i"><use href="#i-db"/></svg></span><span id="stMoreT">Storage &amp; account</span></h2></div>
-              <div class="st-g2 r">
-                <div class="card st-card" id="stoCard" hidden>
-                  <div class="st-ch"><span class="st-ic"><svg class="i"><use href="#i-db"/></svg></span><div class="st-cht"><h3>Storage used <span class="km mut">· ទំហំផ្ទុក</span></h3><p>Free plan: 1 GB for every app of this Firebase project.</p></div><button class="btn" id="stoCheck">Check now</button></div>
-                  <div class="st-sto">
-                    <div class="sto-h"><b id="stoUsed">–</b><span id="stoPct"></span><span class="sto-b" id="stoBadge" hidden></span></div>
-                    <div class="track sto" id="stoTrack"><div id="stoBar"></div></div>
-                    <div class="sto-scale"><span>0</span><span>500 MB</span><span>1 GB</span></div>
-                    <p class="sto-n" id="stoNote"></p>
-                    <div class="sto-l" id="stoList" hidden></div>
-                  </div>
+            <!-- Session and scanner -->
+            <section class="sx-pane" id="stSess" role="tabpanel" aria-labelledby="sxT-sess" hidden>
+              <div class="sx-ph"><div class="sx-pht"><h2>Session &amp; scanner</h2><p>Who counts, where and on which day, and how the scanner behaves on this device.</p></div></div>
+              <div class="card sx-card">
+                <div class="sx-ch"><div class="sx-cht"><h3>Count session</h3><p>Saved with every count and shown in the report.</p></div></div>
+                <div class="sx-fields">
+                  <label class="fld"><span>Branch · <span class="km">សាខា</span></span><select id="setBranch"><option>BT1-TPR</option><option>BT2-PS</option><option>Warehouse</option></select><small>Same as the outlet at the top of the page.</small></label>
+                  <label class="fld"><span>Counter name · <span class="km">អ្នកឆែក</span></span><input id="setCounter" autocomplete="off" placeholder="Name of staff counting"><small id="setCounterH">Name of the staff counting.</small></label>
+                  <label class="fld"><span>Count date · <span class="km">ថ្ងៃទី</span></span><input id="setDate" type="date"><small>Moves to today when the app opens on a new day.</small></label>
                 </div>
-                <div class="card st-card" id="acctCard" hidden>
-                  <div class="st-ch"><span class="st-ic"><svg class="i"><use href="#i-user"/></svg></span><div class="st-cht"><h3>Account</h3><p>Signed in on this device.</p></div></div>
-                  <div class="acct"><span class="st-av" id="acctAv"></span><div><b><span id="acctId"></span></b><p>Counts are saved to the cloud and shared by every PDA and computer of this branch.</p></div></div>
-                  <div class="st-acf"><button class="btn dang" id="signOut2"><svg class="i"><use href="#i-out"/></svg>Log out</button></div>
+              </div>
+              <div class="card sx-card">
+                <div class="sx-ch"><div class="sx-cht"><h3>Scanner</h3><p>Settings for this device only.</p></div></div>
+                <div class="sx-sws">
+                  <label class="sw"><div>Scanner only<span>Block barcodes typed by hand, so every product must be scanned. Turn off to test on a computer.</span></div><input type="checkbox" class="tg" id="setScanOnly"></label>
+                  <label class="sw"><div>Beep and vibrate<span>Short beep when a product is found, long buzz for a wrong product.</span></div><input type="checkbox" class="tg" id="setSound"></label>
                 </div>
+              </div>
+            </section>
+
+            <!-- Storage and account -->
+            <section class="sx-pane" id="stMore" role="tabpanel" aria-labelledby="sxT-more" hidden>
+              <div class="sx-ph"><div class="sx-pht"><h2 id="stMoreT">Storage &amp; account</h2><p id="stMoreP">Space used in the cloud, and who is signed in on this device.</p></div></div>
+              <div class="card sx-card" id="stoCard" hidden>
+                <div class="sx-ch row"><div class="sx-cht"><h3>Storage used <span class="km mut">· ទំហំផ្ទុក</span></h3><p>Free plan: 1 GB for every app of this Firebase project.</p></div><button class="btn" id="stoCheck">Check now</button></div>
+                <div class="sx-sto">
+                  <div class="sto-h"><b id="stoUsed">–</b><span id="stoPct"></span><span class="sto-b" id="stoBadge" hidden></span></div>
+                  <div class="track sto" id="stoTrack"><div id="stoBar"></div></div>
+                  <div class="sto-scale"><span>0</span><span>500 MB</span><span>1 GB</span></div>
+                  <p class="sto-n" id="stoNote"></p>
+                  <div class="sto-l" id="stoList" hidden></div>
+                </div>
+              </div>
+              <div class="card sx-card" id="acctCard" hidden>
+                <div class="sx-ch row"><div class="sx-cht"><h3>Account</h3><p>Signed in on this device.</p></div></div>
+                <div class="acct"><span class="sx-av" id="acctAv"></span><div class="sx-at"><b><span id="acctId"></span></b><p>Counts are saved to the cloud and shared by every PDA and computer of this branch.</p></div><button class="btn dang" id="signOut2"><svg class="i"><use href="#i-out"/></svg>Log out</button></div>
               </div>
             </section>
           </div>
@@ -3322,60 +3353,70 @@ function renderSetup() {
   if (gm) { stoWatch(); renderStorage() }
   stRender();
 }
-/* Setup overview: the three steps of a count, the page header and the section menu */
+/* Setup: one section at a time, chosen in the sidebar (a tab bar on tablets and PDAs) */
+const SX = {ov: 'stStatus', list: 'stList', sess: 'stSess', more: 'stMore'};
+let sxTab = 'ov', sxSrc = '';
+function sxShow(t, focus) {
+  if (!SX[t]) t = 'ov';
+  sxTab = t;
+  document.querySelectorAll('#sxTabs [data-sx]').forEach(b => { const on = b.dataset.sx === t; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus() });
+  Object.keys(SX).forEach(k => { $('#' + SX[k]).hidden = k !== t });
+  const sel = $('#sxTabs [aria-selected=true]'); if (sel && sel.scrollIntoView && innerWidth <= 1100) sel.scrollIntoView({block: 'nearest', inline: 'nearest'});
+}
+function sxSource(v) {
+  const posOn = !$('#posCard').hidden;
+  if (!posOn) v = 'xl';
+  else if (!v) v = P.count && !P.count.demo && P.count.src !== 'pos' ? 'xl' : 'pos';   /* until chosen: where the current list came from */
+  $('#sxSrc').hidden = !posOn;
+  $('#sxPosW').hidden = v !== 'pos'; $('#sxXlW').hidden = v !== 'xl';
+  $('#sxSrc').querySelectorAll('[data-src]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.src === v)));
+  return v;
+}
 function stRender() {
   const br = S.settings.branch, L = P.count || null, c = counts(), tot = c.all, done = c.counted, st0 = S.session.started;
   const t = x => x ? dmy(ymd(x)) + ' ' + hm(x) : '–', pct = tot ? Math.round(done / tot * 100) : 0;
-  const pos = L && L.src === 'pos', lname = L ? (pos ? String(L.file).replace(/^POS · /, '') : L.file) : '';
-  const online = !CLOUD || navigator.onLine;
-  $('#stChips').innerHTML = (CLOUD ? (online ? '<span class="wr-st wr-lv"><i></i>Live</span>' : '<span class="wr-st warn">Offline · will sync</span>') : '<span class="wr-st saved">This device only</span>') +
-    (L ? '<span class="wr-st ' + (L.demo ? 'warn' : 'prog') + '">' + (L.demo ? 'Demo list' : pos ? 'POS list' : 'Excel list') + '</span>' : '<span class="wr-st warn">No count list</span>');
-  const m = (i, l, v) => '<span class="wr-m"><svg class="i"><use href="#i-' + i + '"/></svg><em>' + l + '</em>' + v + '</span>';
-  $('#stMeta').innerHTML = m('home', 'Outlet', esc(br)) + m('cal', 'Count date', esc(dmy(S.session.date))) + m('user', 'Counter', esc(S.settings.counter || '–')) + m('clock', 'Started', st0 ? esc(t(st0)) : '–');
-  const step = (n, cls, label, state, val, sub, acts) => '<li class="st-step ' + cls + '"><div class="st-sh2"><span class="st-num">' + (cls === 'done' ? '<svg class="i"><use href="#i-ok"/></svg>' : n) + '</span><span class="st-sl">' + label + '</span><span class="st-sst">' + state + '</span></div>' +
-    '<div class="st-sv">' + val + '</div><div class="st-ss">' + sub + '</div>' + (acts ? '<div class="st-sa">' + acts + '</div>' : '') + '</li>';
-  const b = (a, l, pri) => '<button type="button" class="btn' + (pri ? ' pri' : '') + '" ' + a + '>' + l + '</button>';
+  const pos = !!L && L.src === 'pos', lname = L ? (pos ? String(L.file).replace(/^POS · /, '') : L.file) : '';
+  const sep = '<span class="sep">·</span>';
+  $('#sxSub').innerHTML = 'Outlet <b>' + esc(br) + '</b>' + sep + 'Count date <b>' + esc(dmy(S.session.date)) + '</b>' + sep + 'Counter <b>' + esc(S.settings.counter || '–') + '</b>';
   const newer = pos && L.posSys === br && (POSX.stockAt[br] || 0) > (L.posAt || 0) + 60000;
   const s3 = !L ? 'todo' : tot && done >= tot ? 'done' : 'now';
+  const b = (a, l, pri) => '<button type="button" class="btn' + (pri ? ' pri' : '') + '" ' + a + '>' + l + '</button>';
+  const step = (n, cls, label, state, val, sub, act) => '<li class="sx-step ' + cls + '"><span class="sx-num">' + (cls === 'done' ? '<svg class="i"><use href="#i-ok"/></svg>' : n) + '</span>' +
+    '<div class="sx-sb"><div class="sx-sl">' + label + '<span class="sx-st">' + state + '</span></div><div class="sx-sv">' + val + '</div><div class="sx-ss">' + sub + '</div></div><div class="sx-sa">' + act + '</div></li>';
   $('#stSteps').innerHTML =
-    step(1, 'done', 'Session', 'Ready', esc(br) + ' <small>· ' + esc(dmy(S.session.date)) + '</small>', 'Counter <b>' + esc(S.settings.counter || 'not set') + '</b>', b('data-sec="stSess"', 'Change')) +
-    step(2, L ? 'done' : 'now', 'Count list', L ? (L.demo ? 'Demo' : 'Loaded') : 'Choose', L ? esc(lname) : 'No list yet',
-      L ? '<b>' + L.items.length.toLocaleString() + '</b> products · ' + (pos ? 'from the POS, stock ' + t(L.posAt || L.at) : L.demo ? 'sample data' : 'Excel file, loaded ' + t(L.at)) + (newer ? '<br><span class="wn">Newer POS stock is ready: press Refresh stock.</span>' : '')
-        : 'Pick Today\'s list from the POS, a saved plan, or upload an Excel file.', b('data-sec="stList"', L ? 'Change list' : 'Choose a list', !L)) +
-    step(3, s3, 'Count', !L ? 'Waiting' : s3 === 'done' ? 'All counted' : done || c.partial ? 'In progress' : 'Not started',
-      L ? done.toLocaleString() + ' <small>of ' + tot.toLocaleString() + ' counted · ' + pct + '%</small>' : 'Waiting for a list',
-      (L ? '<span class="wr-hbar"><i style="width:' + pct + '%"></i></span>' + (c.partial ? '<b>' + c.partial + '</b> in progress · ' : '') + (c.recount ? '<b>' + c.recount + '</b> to recount · ' : '') + 'started ' + (st0 ? t(st0) : '–') : 'You can still use Free count on the scanner.'),
-      b('data-go="scan"', 'Go to counting', !!L));
-  $('#stN1').textContent = L ? done + ' of ' + tot + ' counted' : 'No count list yet';
-  $('#stD1').className = 'sd ' + (s3 === 'done' ? 'ok' : L ? 'now' : '');
-  $('#stN2').textContent = L ? lname : 'Choose a list';
-  $('#stD2').className = 'sd ' + (L ? 'ok' : 'now');
-  $('#stN3').textContent = br + ' · ' + dmy(S.session.date);
+    step(1, 'done', 'Step 1 · Session', 'Ready', esc(br) + ' <small>· ' + esc(dmy(S.session.date)) + '</small>', 'Counter <b>' + esc(S.settings.counter || 'not set') + '</b>', b('data-sx-go="sess"', 'Change')) +
+    step(2, L ? 'done' : 'now', 'Step 2 · Count list', L ? (L.demo ? 'Demo' : 'Loaded') : 'Choose a list', L ? esc(lname) : 'No list yet',
+      L ? '<b>' + L.items.length.toLocaleString() + '</b> products · ' + (pos ? 'from the POS, stock ' + t(L.posAt || L.at) : L.demo ? 'sample data' : 'Excel file, loaded ' + t(L.at)) + (newer ? '<br><span class="wn">Newer POS stock is ready: press Refresh stock in Count list.</span>' : '')
+        : 'Pick Today\'s list from the POS, a saved plan, or upload an Excel file.', b('data-sx-go="list"', L ? 'Change list' : 'Choose a list', !L)) +
+    step(3, s3, 'Step 3 · Count', !L ? 'Waiting' : s3 === 'done' ? 'All counted' : done || c.partial ? 'In progress' : 'Not started',
+      L ? done.toLocaleString() + ' <small>of ' + tot.toLocaleString() + ' counted · ' + pct + '%</small>' : 'Waiting for a count list',
+      L ? '<span class="sx-bar"><i style="width:' + pct + '%"></i></span>' + (c.partial ? '<b>' + c.partial + '</b> in progress · ' : '') + (c.recount ? '<b>' + c.recount + '</b> to recount · ' : '') + 'started ' + (st0 ? t(st0) : '–')
+        : 'Free count on the scanner works without a list.', canTab('scan') ? b('data-go="scan"', 'Go to counting', !!L) : '');
+  $('#sxN1').textContent = L ? done + ' of ' + tot + ' counted' : 'No count list yet';
+  $('#sxD1').className = 'sd ' + (s3 === 'done' ? 'ok' : L ? 'now' : '');
+  $('#sxN2').textContent = L ? lname : 'Choose a list';
+  $('#sxD2').className = 'sd ' + (L ? 'ok' : 'now');
+  $('#sxN3').textContent = br + ' · ' + dmy(S.session.date);
   const gm = !$('#stoCard').hidden;
-  $('#stN4t').textContent = $('#stMoreT').textContent = gm ? 'Storage & account' : 'Account';
-  $('#stN4').textContent = gm && STO && STO.bytes != null ? fmtB(STO.bytes) + ' of 1 GB' : ME ? ME.name : '';
-  document.querySelectorAll('#v-setup [data-go]').forEach(x => { x.hidden = !canTab(x.dataset.go) });
-  stSpy();
+  $('#sxN4t').textContent = $('#stMoreT').textContent = gm ? 'Storage & account' : 'Account';
+  $('#stMoreP').textContent = gm ? 'Space used in the cloud, and who is signed in on this device.' : 'Who is signed in on this device.';
+  $('#sxN4').textContent = gm && STO && STO.bytes != null ? fmtB(STO.bytes) + ' of 1 GB' : ME ? ME.name : '';
+  document.querySelectorAll('#v-setup .sx-acts [data-go]').forEach(x => { x.hidden = !canTab(x.dataset.go) });
+  sxSource(sxSrc);
+  sxShow(sxTab);
 }
-/* section menu: jump to a section, and show where you are */
-let stObs = null;
-function stSpy() {
-  if (stObs || !('IntersectionObserver' in window)) return;
-  const vis = new Map();
-  stObs = new IntersectionObserver(es => {
-    es.forEach(e => vis.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0));
-    const cur = ['stStatus', 'stList', 'stSess', 'stMore'].find(id => vis.get(id) > 0);
-    if (cur) document.querySelectorAll('#stNav [data-sec]').forEach(x => x.setAttribute('aria-current', String(x.dataset.sec === cur)));
-  }, {rootMargin: '-140px 0px -45% 0px', threshold: [0, .01, .5]});
-  ['stStatus', 'stList', 'stSess', 'stMore'].forEach(id => stObs.observe($('#' + id)));
-}
+$('#sxTabs').addEventListener('click', e => { const t = e.target.closest('[data-sx]'); if (t) sxShow(t.dataset.sx) });
+$('#sxTabs').addEventListener('keydown', e => {
+  const ks = Object.keys(SX), i = ks.indexOf(sxTab);
+  const n = {ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1}[e.key];
+  if (n) { e.preventDefault(); sxShow(ks[(i + n + ks.length) % ks.length], true) }
+  else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); sxShow(e.key === 'Home' ? ks[0] : ks[ks.length - 1], true) }
+});
+$('#sxSrc').addEventListener('click', e => { const x = e.target.closest('[data-src]'); if (x) { sxSrc = x.dataset.src; sxSource(sxSrc) } });
 $('#v-setup').addEventListener('click', e => {
-  const sec = e.target.closest('[data-sec]'), go = e.target.closest('[data-go]');
-  if (sec) {
-    const el = $('#' + sec.dataset.sec); if (!el) return;
-    el.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
-    if (sec.closest('#stNav')) document.querySelectorAll('#stNav [data-sec]').forEach(x => x.setAttribute('aria-current', String(x === sec)));
-  } else if (go) showTab(go.dataset.go);
+  const sx = e.target.closest('[data-sx-go]'), go = e.target.closest('[data-go]');
+  if (sx) { sxShow(sx.dataset.sxGo); window.scrollTo({top: 0}) }
+  else if (go) showTab(go.dataset.go);
 });
 /* an empty Excel file with the column titles the upload reads */
 $('#stTpl').addEventListener('click', () => {
@@ -3415,6 +3456,7 @@ function renderStorage() {
     : s && s.error ? s.error
     : has ? 'Checked ' + fmtAt(s.at) + ' · ' + (s.docs || 0).toLocaleString() + ' documents · all apps in this Firebase project, indexes included (about). Free plan limit: 1 GB.'
     : STO === undefined ? '' : 'Press Check now to measure. It takes 1–3 minutes and also runs every Sunday at 2:00.';
+  if (has) $('#sxN4').textContent = fmtB(s.bytes) + ' of 1 GB';   /* Setup menu line */
   const b = $('#stoCheck'); b.disabled = run || stoAsk; b.textContent = run || stoAsk ? 'Checking…' : 'Check now';
   let g = [];
   try { g = has && s.g ? JSON.parse(s.g) : [] } catch (e) {}
