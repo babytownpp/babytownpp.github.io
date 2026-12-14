@@ -1113,7 +1113,7 @@ function navTo(p) {
 }
 window.addEventListener('hashchange', () => { const h = location.hash.slice(1), t = h.split('/')[0]; if (TABS[t] && (t !== tab || h.includes('/'))) navTo(h); });
 
-const CC_SUB = [['dash', 'target', 'Dashboard'], ['scan', 'scan', 'Scan'], ['report', 'chart', 'Report'], ['setup', 'gear', 'Setup']];   /* Dashboard is part of Setup */
+const CC_SUB = [['scan', 'scan', 'Scan'], ['report', 'chart', 'Report'], ['setup', 'gear', 'Setup']];   /* the Dashboard is inside Setup */
 let openMenu = null;
 /* the Returns pages with their waiting counts (top menu, ☰ panel and phone tabs) */
 function rrItems() {
