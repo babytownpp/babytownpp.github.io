@@ -3061,9 +3061,9 @@ function adjOf(it, r) {
   if (!r || !r.ps || it.pid == null) return null;
   const tc = tcOf(r);
   if (!tc) return null;
-  const key = it.bc + '|' + (r.no || 1) + '|' + tc + '|' + r.ps.at + '|' + (MV ? MV.to : 0) + '|' + (it.sys == null ? '' : it.sys) + '|' + satOf(it);
+  const fr = !!r.fbc, key = it.bc + '|' + (fr ? 'F' : r.no || 1) + '|' + tc + '|' + r.ps.at + '|' + (MV ? MV.to : 0) + '|' + (it.sys == null ? '' : it.sys) + '|' + satOf(it);
   if (ADJ.has(key)) return ADJ.get(key);
-  const ps = r.ps, out = {r, tc, t1: t1Of(r), ps, sc: +ps.q, ok: Math.abs(tc - ps.at) <= 90000, sys0: it.sys, s0: satOf(it), mv: [], N: null};
+  const ps = r.ps, out = {r, fr, tc, t1: t1Of(r), ps, sc: +ps.q, ok: Math.abs(tc - ps.at) <= 90000, sys0: fr ? null : it.sys, s0: fr ? 0 : satOf(it), mv: [], N: null};
   if (MV && MV.br === S.settings.branch && MV.from <= ps.at && MV.at >= tc) {
     const mv = (MV.byP.get(String(it.pid)) || []).map(x => Object.assign({}, x, {mine: x.k === 'S' || x.k === 'A' ? true : null}));
     const known = x => x.k === 'S' || x.k === 'A';
@@ -3077,7 +3077,7 @@ function adjOf(it, r) {
     out.ok23 = mark(ps.at, MV.at, N - (ps.q + sum(ps.at, MV.at, known)));
     out.sc = q3(ps.q + sum(ps.at, tc, x => x.mine === true));
     out.ok = true; out.N = N; out.nAt = MV.at; out.mv = mv;
-    if (it.sys != null && out.s0 && MV.from <= out.s0 && out.s0 <= ps.at) {
+    if (!fr && it.sys != null && out.s0 && MV.from <= out.s0 && out.s0 <= ps.at) {
       out.ok1 = mark(out.s0, ps.at, ps.q - (it.sys + sum(out.s0, ps.at, known)));
       out.sold1 = q3(-sum(out.s0, tc, x => x.k === 'S'));
       out.p1 = true;
@@ -3091,17 +3091,22 @@ function adjOf(it, r) {
 const sysR = (it, r) => { const a = adjOf(it, r); return a ? a.sc : it.sys };   /* system stock to compare with a count */
 const sysOf = it => sysR(it, lastR(it.bc));
 /* what to type in HangPopok for one product */
-function adjPlan(it) {
-  const a = adjOf(it);
-  if (!a || status(it) !== 'counted' || !hasSys()) return null;
-  const D = q3(totalOf(it) - a.sc), tk = a.r.tk || {};
+/* the products the Adjust view works on: the count list, or Free count */
+function adjEntries() {
+  if (RS === 'free') return freeList().map(f => { const it = fItem(f.fbc); if (it.unknown || it.pid == null) return null; const p = ppcOf(it); return {it, r: f, tot: LK.reduce((s, l) => s + sumL(f.loc[l], p), 0), fr: true} }).filter(Boolean);
+  return hasSys() ? items().filter(it => it.pid != null && status(it) === 'counted').map(it => ({it, r: lastR(it.bc), tot: totalOf(it), fr: false})) : [];
+}
+function adjPlan(e) {
+  const it = e.it, a = adjOf(it, e.r);
+  if (!a) return null;
+  const D = q3(e.tot - a.sc), tk = a.r.tk || {};
   const after = a.mv.filter(x => x.t > a.tc && x.k !== 'S');
   const grp = new Map();      /* one row per document */
   after.forEach(x => { const k = x.k + '|' + x.d; if (!grp.has(k)) grp.set(k, Object.assign({}, x, {q: 0, n: 0})); const g = grp.get(k); g.q = q3(g.q + x.q); g.n++; if (x.mine === false) g.mine = false; else if (x.mine === null && g.mine !== false) g.mine = null });
   const docs = [...grp.values()].map(g => Object.assign(g, {tick: !!tk[g.d] && g.k !== 'A' && g.mine !== false}));
   const tickQ = docs.reduce((s, g) => s + (g.tick ? g.q : 0), 0);
   const adj = docs.filter(g => g.k === 'A').sort((x, y) => x.t - y.t)[0] || null;
-  const out = {a, D, docs, adj, set: a.N == null ? null : q3(a.N + D - tickQ)};
+  const out = {a, D, docs, adj, tot: e.tot, set: a.N == null ? null : q3(a.N + D - tickQ)};
   if (adj) {
     const before = docs.filter(g => g.tick && g.t < adj.t).reduce((s, g) => s + g.q, 0);
     out.exp = q3(adj.was + D - before);
@@ -3434,8 +3439,9 @@ const freeList = () => Object.keys(S.free || {}).map(x => S.free[x]).filter(f =>
 const fT = f => Math.max(0, ...LK.map(l => own(f.loc[l]) ? Math.max(...f.loc[l].e.map(e => e.t)) : 0));
 function freeRows(fl) {
   return fl.map(f => {
-    const it = fItem(f.fbc), p = ppcOf(it), tot = LK.reduce((s, l) => s + sumL(f.loc[l], p), 0), sys = !it.unknown && it.sys != null ? it.sys : null;
-    return {f, it, p, tot, sys, d: sys == null ? null : tot - sys, inList: !!lookup(idxC, f.fbc), first: f.first || f.at || 0};
+    const it = fItem(f.fbc), p = ppcOf(it), tot = LK.reduce((s, l) => s + sumL(f.loc[l], p), 0), a = !it.unknown && it.pid != null ? adjOf(it, f) : null;
+    const sys = a ? a.sc : !it.unknown && it.sys != null ? it.sys : null;
+    return {f, it, p, tot, sys, a, d: sys == null ? null : q3(tot - sys), inList: !!lookup(idxC, f.fbc), first: f.first || f.at || 0};
   }).sort((a, b) => a.first - b.first);
 }
 function freeOther(r, k, p) {
@@ -3540,7 +3546,7 @@ function saveSheet() {
   const t = Date.now(), by = S.settings.counter || '';
   const before = SH.created ? null : clone(fr ? S.free[bc] : S.counts[bc]);
   r.loc[k] = {e: [{c: b.c, p: b.p, t, by}], carried: false};
-  if (!fr && it.pid != null && (k === 'B' || !own(r.loc.B))) { const st = posStock(), at = POSX.stockAt[S.settings.branch]; if (st && at) r.ps = {q: st[it.pid] != null ? +st[it.pid] : 0, at} }
+  if (it.pid != null && !it.unknown && (k === 'B' || !own(r.loc.B))) { const st = posStock(), at = POSX.stockAt[S.settings.branch]; if (st && at) r.ps = {q: st[it.pid] != null ? +st[it.pid] : 0, at} }
   const here = b.c * p + b.p;
   if (fr) { r.at = t; if (!it.unknown) { r.name = nm(it); r.ppc = p } cloudPutFree(bc, k) } else cloudPut(bc);
   S.log.push({t, type: fr ? 'free' : 'count', bc, round: fr ? 0 : r.no, place: k, c: b.c, p: b.p, tot: here, by, before});
@@ -3549,7 +3555,7 @@ function saveSheet() {
   const key = fr ? '' : (r.no > 1 ? 'r' : 'c') + k + ':' + bc;
   if (key && S.skip && S.skip.indexOf(key) >= 0) S.skip = S.skip.filter(x => x !== key);
   SH = null; closeSheetUI(); save(); beepSaved(); renderAll();
-  if (!fr && k === 'B' && it.pid != null) posPing();
+  if (k === 'B' && it.pid != null && !it.unknown) posPing();
   toast('Saved · ' + (fr ? 'Free · ' : '') + PL_.en + ' · ' + here + ' pcs' + (p > 1 && here >= p ? ' (' + cp(here, p) + ')' : ''));
 }
 function closeSheetUI() { $('#sheet').hidden = true; document.body.classList.remove('modal'); focusScan() }
@@ -5088,6 +5094,7 @@ function cloudPutFree(bc, k) {
   const ref = bRef().collection('counts').doc('free_' + did(bc)), f = S.free[bc];
   if (!f) { ref.delete().catch(cloudErr); return }
   const d = {free: true, fbc: bc, code: f.code || bc, name: f.name || '', ppc: f.ppc || null, first: f.first || Date.now(), at: f.at || Date.now(), by: uid()};
+  d.ps = f.ps || null; d.tk = f.tk || null;
   d.loc = k ? {[k]: f.loc[k] || null} : f.loc;
   ref.set(d, {merge: true}).catch(cloudErr);
 }
@@ -5146,7 +5153,7 @@ function attach() {
   let first = true;
   unsubs.push(ref.collection('counts').onSnapshot(qs => {
     const isF = (id, x) => !!(x && (x.free || /^free_/.test(id)));
-    const putF = x => { if (x && x.fbc) S.free[x.fbc] = {fbc: x.fbc, code: x.code || x.fbc, name: x.name || '', ppc: x.ppc || null, first: x.first || x.at || 0, at: x.at || 0, loc: Object.assign({U: null, D: null, B: null}, x.loc || {})} };
+    const putF = x => { if (x && x.fbc) S.free[x.fbc] = Object.assign({fbc: x.fbc, code: x.code || x.fbc, name: x.name || '', ppc: x.ppc || null, first: x.first || x.at || 0, at: x.at || 0, loc: Object.assign({U: null, D: null, B: null}, x.loc || {})}, x.ps ? {ps: x.ps} : {}, x.tk ? {tk: x.tk} : {}) };
     if (first) { first = false; const fresh = {}; S.free = {}; qs.docs.forEach(d => { const x = d.data(); if (isF(d.id, x)) putF(x); else fresh[x.bc || d.id] = {rounds: x.rounds || []} }); S.counts = fresh; rpRdy.cnt = true; save(); renderAll(); return }
     qs.docChanges().forEach(c => { const d = c.doc.data(), bc = d.bc || c.doc.id; if (isF(c.doc.id, d)) { if (c.type === 'removed') { if (d.fbc) delete S.free[d.fbc] } else putF(d) } else if (c.type === 'removed') delete S.counts[bc]; else S.counts[bc] = {rounds: d.rounds || []} });
     save(); renderAll();
@@ -5680,12 +5687,12 @@ function renderFreeReport(fl, srcOn) {
   const rowsF = R.filter(x => (RFF === 'all' || (RFF === 'unk' ? x.it.unknown : x.d != null && (RFF === 'short' ? x.d < 0 : RFF === 'over' ? x.d > 0 : x.d === 0))) && (!RZ || own(x.f.loc[RZ])) && qHit(x.it));
   const rows = wrSortRows(rowsF, x => ({name: nm(x.it).toLowerCase(), d: x.d, pv: x.d != null && x.sys ? x.d / x.sys : null, sys: x.sys == null ? null : x.sys, cnt: x.tot, t: wrLastT(LK.map(z => x.f.loc[z]))}));
   wrChips(defs, RFF);
-  const head = '<thead><tr><th class="pn">Product</th>' + LK.map(z => '<th class="n wr-zh"><span><svg class="i"><use href="#i-' + ZI[z] + '"/></svg>' + PLACES[z].s + '</span></th>').join('') + '<th class="n">Total</th>' + (sysAny ? '<th class="n sep">System</th><th class="n">Variance</th>' : '') + '<th class="sep">Note</th></tr></thead>';
+  const head = '<thead><tr><th class="pn">Product</th>' + LK.map(z => '<th class="n wr-zh"><span><svg class="i"><use href="#i-' + ZI[z] + '"/></svg>' + PLACES[z].s + '</span></th>').join('') + '<th class="n">Total</th>' + (sysAny ? '<th class="n sep">System at count</th><th class="n">Variance</th>' : '') + '<th class="sep">Note</th></tr></thead>';
   const body = rows.map(x => {
     const t = wrLastT(LK.map(z => x.f.loc[z]));
     const note = x.it.unknown ? wrPill('Not in files') : hasL ? wrPill(x.inList ? 'On count list' : 'Not on count list') : '';
     return '<tr class="' + (x.d ? (x.d < 0 ? 'r-short' : 'r-over') : '') + '">' + picTd(x.it, x.p, t, '') + LK.map(z => zoneTd(x.f.loc[z], null, x.p, false, false, z, false)).join('') + '<td class="n wr-tt" data-l="Total"><b>' + nf0(x.tot) + '</b></td>' +
-      (sysAny ? '<td class="n sep" data-l="System">' + (x.sys == null ? dash : '<b class="wr-sys">' + nf0(x.sys) + '</b>') + '</td>' + varTd(x.d, x.sys) : '') + '<td class="sep wr-stc" data-l="Note"><div class="wr-pills">' + note + '</div></td></tr>';
+      (sysAny ? '<td class="n sep" data-l="System at count">' + (x.sys == null ? dash : '<b class="wr-sys">' + nf0(x.sys) + '</b>' + (x.a ? '<small class="wr-sat">at ' + hm(x.a.tc) + (x.a.ok ? '' : ' · ≈') + '</small>' : '')) + '</td>' + varTd(x.d, x.sys) : '') + '<td class="sep wr-stc" data-l="Note"><div class="wr-pills">' + note + '</div></td></tr>';
   }).join('');
   $('#rTbl').className = 'wr-t' + (RDEN === 'compact' ? ' compact' : '');
   $('#rTbl').innerHTML = head + '<tbody>' + (body || empty(6 + (sysAny ? 2 : 0), R.length ? null : ['Nothing counted in Free count yet', 'Free count results show here as products are scanned.'])) + '</tbody>';
@@ -5761,14 +5768,14 @@ $('#rZl').addEventListener('click', e => { const b = e.target.closest('[data-z]'
 /* ---------- Report: Adjust in POS (counting while the shop sells) ---------- */
 let RV = 'res', AF = 'todo', mvBusy = false, mvTried = false;
 const AOPEN = new Set();
-const adjAvail = () => !DAY && RS !== 'free' && !!P.count && P.count.posSys === S.settings.branch && hasSys();
+const adjAvail = () => !DAY && (RS === 'free' ? !!posStock() : !!P.count && P.count.posSys === S.settings.branch && hasSys());
 const agoTxt = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min ago' };
 function adjView() {
   const ok = adjAvail();
   if (!ok) RV = 'res';
   if (ok && !MV && !mvTried) { mvTried = true; sget('posMoves').then(m => { if (m && m.br === S.settings.branch && !MV) { mvSet(m); if (tab === 'report') renderReport() } }) }
   $('#rViewS').hidden = !ok; $('#mvBtn').hidden = !ok || RV === 'adj';
-  const todo = ok ? items().filter(it => { const pl = it.pid != null && adjPlan(it); return pl && (pl.st === 'todo' || pl.st === 'wrong') }).length : 0;
+  const todo = ok ? adjEntries().filter(e => { const pl = adjPlan(e); return pl && (pl.st === 'todo' || pl.st === 'wrong') }).length : 0;
   document.querySelectorAll('#rView [data-v]').forEach(b => { const on = b.dataset.v === RV; b.setAttribute('aria-checked', String(on)); b.setAttribute('aria-pressed', String(on)) });
   $('#rViewN').textContent = todo ? nf0(todo) : '';
   $('#mvBtn').disabled = mvBusy;
@@ -5780,15 +5787,15 @@ function adjView() {
 }
 async function mvLoad() {
   if (mvBusy) return;
-  const br = S.settings.branch, L = items().filter(it => it.pid != null && roundDone(lastR(it.bc)));
+  const br = S.settings.branch, L = adjEntries();
   if (!L.length) { toast('Count some products first', true); return }
   if (!CLOUD || !user || !POS_SYNC_URL) { toast('Needs the POS connection (online, signed in)', true); return }
   let from = Infinity;
-  L.forEach(it => { const r = lastR(it.bc); [satOf(it), r.ps ? r.ps.at : 0, t1Of(r)].forEach(t => { if (t && t < from) from = t }) });
+  L.forEach(e => { const r = e.r; [e.fr ? 0 : satOf(e.it), r.ps ? r.ps.at : 0, t1Of(r)].forEach(t => { if (t && t < from) from = t }) });
   mvBusy = true; renderReport();
   try {
     const idToken = await firebase.auth().currentUser.getIdToken();
-    const r = await (await fetch(POS_SYNC_URL, {method: 'POST', body: JSON.stringify({idToken, branch: br, what: 'moves', from: from - 120000, pids: [...new Set(L.map(it => it.pid))]})})).json();
+    const r = await (await fetch(POS_SYNC_URL, {method: 'POST', body: JSON.stringify({idToken, branch: br, what: 'moves', from: from - 120000, pids: [...new Set(L.map(e => e.it.pid))]})})).json();
     if (!r.ok) throw new Error(r.error || 'Could not load the POS sales');
     if (!r.moves) throw new Error('Update the POS sync script first (new Code.gs, then Deploy → New version)');
     const m = {br, from: r.from, to: r.to, at: r.at, stock: r.stock, moves: r.moves};
@@ -5808,12 +5815,13 @@ function mvLine(g, bc, canTick) {
 function adjTimeline(it, pl) {
   const a = pl.a, p = ppcOf(it), ev = [];
   if (a.p1) ev.push([a.s0, 'Stock loaded on the count list', '<b>' + nf0(a.sys0) + '</b>']);
+  if (!a.p1 || a.ps.at > a.s0) ev.push([a.ps.at, 'POS stock when counting', '<b>' + nf0(a.ps.q) + '</b>']);
   const sold = (x, y) => a.mv.filter(m => m.k === 'S' && m.t > x && m.t <= y);
   const soldEv = (list) => list.forEach(m => ev.push([m.t, 'Sold' + (m.auto ? ' (POS adjustment)' : ''), '<b class="neg">' + mvSign(m.q) + '</b> <small>' + esc(m.d) + '</small>']));
   if (a.p1) soldEv(sold(a.s0, a.tc)); else soldEv(sold(a.ps.at, a.tc));
   a.mv.filter(m => m.k !== 'S' && m.t <= a.tc && (!a.p1 ? m.t > a.ps.at : m.t > a.s0)).forEach(m => ev.push([m.t, MVK[m.k] + (m.mine === false ? ' (other outlet)' : ''), (m.k === 'A' ? 'to <b>' + nf0(m.set) + '</b>' : '<b>' + mvSign(m.q) + '</b>') + ' <small>' + esc(m.d) + '</small>', a.during.indexOf(m) >= 0 ? 'wn' : '']));
   LK.forEach(k => { const l = a.r.loc[k]; if (own(l)) l.e.forEach(e => ev.push([e.t, 'Counted ' + PLACES[k].en, '<b>' + nf0(e.c * p + e.p) + '</b>' + (e.by ? ' <small>' + esc(e.by) + '</small>' : '')])) });
-  ev.push([a.tc + 1, 'Count time', 'POS <b>' + nf0(a.sc) + '</b> · counted <b>' + nf0(totalOf(it)) + '</b> · difference <b class="' + (pl.D < 0 ? 'neg' : pl.D > 0 ? 'pos' : '') + '">' + sgn(pl.D) + '</b>', 'key']);
+  ev.push([a.tc + 1, 'Count time', 'POS <b>' + nf0(a.sc) + '</b> · counted <b>' + nf0(pl.tot) + '</b> · difference <b class="' + (pl.D < 0 ? 'neg' : pl.D > 0 ? 'pos' : '') + '">' + sgn(pl.D) + '</b>', 'key']);
   soldEv(sold(a.tc, a.nAt));
   pl.docs.forEach(g => ev.push([g.t, MVK[g.k] + (g.mine === false ? ' (other outlet)' : g.tick ? ' (before count)' : ''), (g.k === 'A' ? 'to <b>' + nf0(g.set) + '</b>' : '<b>' + mvSign(g.q) + '</b>') + ' <small>' + esc(g.d) + '</small>']));
   ev.push([a.nAt + 1, 'POS now', '<b>' + nf0(a.N) + '</b>' + (pl.adj ? '' : ' → set POS to <b>' + nf0(pl.set) + '</b>'), 'key']);
@@ -5824,10 +5832,11 @@ function renderAdj() {
   const box = $('#rAdj'), fresh = MV && Date.now() - MV.to < 5 * 60000;
   const head = '<div class="ad-h"><div><h3>Adjust stock in POS</h3><p>Type <b>Set POS to</b> into HangPopok as the new quantity. Refresh first: sales keep changing it.</p></div>' +
     '<div class="ad-r">' + (MV ? '<span class="ad-at' + (fresh ? '' : ' old') + '">Last refreshed ' + hm(MV.to) + ' · ' + agoTxt(MV.to) + '</span>' : '') + '<button type="button" class="btn ad-go" data-mv' + (mvBusy ? ' disabled' : '') + '><svg class="i"><use href="#i-rec"/></svg>' + (mvBusy ? 'Loading…' : 'Refresh stock &amp; sales') + '</button></div></div>';
-  const all = items().filter(it => it.pid != null && status(it) === 'counted').map(it => ({it, pl: adjPlan(it)})).filter(x => x.pl);
+  const ents = adjEntries(), all = ents.map(e => Object.assign({}, e, {pl: adjPlan(e)})).filter(x => x.pl);
   if (!MV || !all.some(x => x.pl.a.N != null)) {
-    box.innerHTML = head + '<div class="ad-empty"><span class="wr-ei"><svg class="i"><use href="#i-rec"/></svg></span><b>' + (all.length ? 'Load the POS stock and the sales since your count' : 'No counted products yet') + '</b><span>' +
-      (all.length ? nf0(all.length) + ' counted products. Press Refresh stock &amp; sales: the app reads the POS stock now and every sale, delivery and stock out since the count.' : 'Count products on the scanner first. Products counted before this update have no stock saved at count time.') + '</span></div>';
+    const old = ents.length - all.length, oldTx = old ? nf0(old) + (old === 1 ? ' counted product has' : ' counted products have') + ' no POS stock saved at count time (counted before this update, or without internet). Compare ' + (old === 1 ? 'it' : 'them') + ' in Count result.' : '';
+    box.innerHTML = head + '<div class="ad-empty"><span class="wr-ei"><svg class="i"><use href="#i-rec"/></svg></span><b>' + (all.length ? 'Load the POS stock and the sales since your count' : old ? 'No POS stock saved at count time' : 'No counted products yet') + '</b><span>' +
+      (all.length ? nf0(all.length) + ' counted products' + (RS === 'free' ? ' in Free count' : '') + '. Press Refresh stock &amp; sales: the app reads the POS stock now and every sale, delivery and stock out since the count.' + (old ? ' ' + oldTx : '') : old ? oldTx + ' Products you count from now on can be adjusted here.' : 'Count products on the scanner first' + (RS === 'free' ? ' in Free count' : '') + '.') + '</span></div>';
     return;
   }
   const n = {todo: 0, done: 0, none: 0, all: all.length};
@@ -5841,13 +5850,13 @@ function renderAdj() {
   const body = show.map(x => {
     const it = x.it, pl = x.pl, a = pl.a, p = ppcOf(it), open = AOPEN.has(it.bc);
     const pill = pl.st === 'wait' ? '<span class="wr-pill prog"><i></i>Counted after the last refresh</span>' : pl.st === 'done' ? wrPill('Done') : pl.st === 'wrong' ? '<span class="wr-pill bad"><i></i>Adjusted ' + nf0(pl.adj.set) + ', expected ' + nf0(pl.exp) + '</span>' : pl.st === 'none' ? '<span class="wr-pill good"><i></i>No difference</span>' : '<span class="wr-pill warn"><i></i>To adjust</span>';
-    const chk = (pl.check && pl.st !== 'done' ? '<span class="wr-pill ad-chk"><i></i>Check</span>' : '') + (pl.st !== 'done' && pendRec(it) ? wrPill('Recount') : '');
+    const chk = (pl.check && pl.st !== 'done' ? '<span class="wr-pill ad-chk"><i></i>Check</span>' : '') + (pl.st !== 'done' && !x.fr && pendRec(it) ? wrPill('Recount') : '');
     const set = pl.st === 'wait' ? '<b class="ad-no">Refresh</b>' : pl.st === 'done' ? '<b class="ad-ok">✓ ' + nf0(pl.adj.set) + '</b><small>' + hm(pl.adj.t) + ' · ' + esc(pl.adj.d) + '</small>' : pl.st === 'wrong' ? '<b class="ad-bad">' + nf0(pl.exp) + '</b><small>set ' + nf0(pl.adj.set) + ' at ' + hm(pl.adj.t) + '</small>' : '<b class="ad-set">' + nf0(pl.set) + '</b>';
     const docs = a.N == null ? '<span class="ad-no">Press Refresh stock &amp; sales</span>' : '<div class="ad-mv ad-sold"><span class="ad-mt"></span><span class="ad-ml"><b class="' + (a.sold2 ? 'neg' : '') + '">' + (a.sold2 ? '−' + nf0(a.sold2) : '0') + '</b> Sold</span></div>' + pl.docs.sort((g, h) => g.t - h.t).map(g => mvLine(g, it.bc, true)).join('');
     const warn = (a.during && a.during.length ? '<div class="ad-w">' + a.during.map(m => mvSign(m.q) + ' ' + MVK[m.k].toLowerCase() + ' at ' + hm(m.t) + ' (' + esc(m.d) + ')').join(', ') + ' while counting: check</div>' : '') +
       (a.ok23 === false ? '<div class="ad-w">The POS stock does not add up with its documents: check before typing</div>' : '');
     return '<tr class="ad-row' + (open ? ' open' : '') + '" data-bc="' + esc(it.bc) + '"><td class="pn" data-l="Product"><div class="wr-pc">' + zpic(it, 'wr-pic') + '<div class="wr-pn"><b title="' + esc(nm(it)) + '">' + esc(nm(it)) + '</b><span class="wr-bc">' + esc(it.bc) + (p > 1 ? '<i>1 ctn = ' + p + ' pcs</i>' : '') + '</span>' + (a.N == null ? '' : '<button type="button" class="ad-more" data-tl aria-expanded="' + open + '">' + (open ? 'Hide steps' : 'Show steps') + '</button>') + '</div></div></td>' +
-      '<td class="n" data-l="Counted"><b>' + nf0(totalOf(it)) + '</b><small>' + hm(a.tc) + '</small></td>' +
+      '<td class="n" data-l="Counted"><b>' + nf0(x.tot) + '</b><small>' + hm(a.tc) + '</small></td>' +
       '<td class="n" data-l="System at count"><b>' + nf0(a.sc) + '</b>' + (a.p1 ? '<small>' + nf0(a.sys0) + ' at ' + hm(a.s0) + (a.sold1 ? ' · sold ' + nf0(a.sold1) : '') + '</small>' : '') + '</td>' +
       '<td class="n ' + (pl.D < 0 ? 'neg' : pl.D > 0 ? 'pos' : 'zero') + '" data-l="Difference"><b>' + sgn(pl.D) + '</b></td>' +
       '<td class="ad-mvc" data-l="Since the count">' + docs + warn + '</td>' +
@@ -5855,7 +5864,7 @@ function renderAdj() {
       '<td class="n ad-sc" data-l="Set POS to"><div class="ad-sv">' + set + '</div><div class="wr-pills">' + pill + chk + '</div></td></tr>' +
       (open && a.N != null ? '<tr class="ad-tlr"><td colspan="7">' + adjTimeline(it, pl) + '</td></tr>' : '');
   }).join('');
-  const miss = items().filter(it => it.pid != null && status(it) === 'counted' && !adjOf(it)).length;
+  const miss = ents.filter(e => !adjOf(e.it, e.r)).length;
   box.innerHTML = head + (fresh ? '' : '<div class="ad-old"><svg class="i"><use href="#i-warn"/></svg>Refreshed ' + agoTxt(MV.to) + '. Press Refresh stock &amp; sales again just before you type in HangPopok.</div>') + filt +
     (miss ? '<p class="ad-miss">' + nf0(miss) + (miss === 1 ? ' counted product has' : ' counted products have') + ' no POS stock saved at count time (counted before this update, or without internet). Compare them in Count result.</p>' : '') +
     '<div class="wr-tw"><table class="wr-t ad-t">' + th + '<tbody>' + (body || empty(7, AF === 'todo' ? ['Nothing to adjust', 'Every counted product matches the POS, or is done.'] : null)) + '</tbody></table></div>';
@@ -5869,12 +5878,12 @@ $('#rAdj').addEventListener('click', e => {
 });
 $('#rAdj').addEventListener('change', e => {
   const c = e.target.closest('input[data-tk]'); if (!c) return;
-  const i = c.dataset.tk.lastIndexOf('|'), bc = c.dataset.tk.slice(0, i), d = c.dataset.tk.slice(i + 1), r = lastR(bc);
+  const i = c.dataset.tk.lastIndexOf('|'), bc = c.dataset.tk.slice(0, i), d = c.dataset.tk.slice(i + 1), fr = RS === 'free', r = fr ? S.free[bc] : lastR(bc);
   if (!r) return;
   r.tk = Object.assign({}, r.tk || {});
   if (c.checked) r.tk[d] = 1; else delete r.tk[d];
   if (!Object.keys(r.tk).length) delete r.tk;
-  ADJ.clear(); cloudPut(bc); save(); renderReport();
+  ADJ.clear(); if (fr) cloudPutFree(bc); else cloudPut(bc); save(); renderReport();
 });
 
 const SNEED = ['short', 'over', 'pct', 'sys'];
