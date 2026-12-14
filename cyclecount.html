@@ -4456,7 +4456,7 @@ async function posUse(res, pick, quiet) {
   if (P.count && P.count.demo) { S = newState(S.settings); if (P.all && P.all.demo) P.all = null; $('#demoChips').innerHTML = '' }
   else if (Object.keys(S.counts).length) {
     const id = liveId();
-    const v = pick || await ask('Keep the counts already entered?', 'Counts are matched to the new list by barcode.' + (id ? ' A new count keeps the old one in Report.' : ''), [{v: 'keep', label: 'Keep counts', cls: 'p'}, {v: 'new', label: id ? 'New count, keep old in Report' : 'Start a new count'}, {v: null, label: 'Cancel'}]);
+    const v = pick || await ask('Keep the counts already entered?', 'Counts are matched to the new list by barcode.' + (id ? ' A new count keeps the old one in Report.' : ''), [{v: 'new', label: id ? 'New count, keep old in Report' : 'Start a new count', cls: 'p'}, {v: 'keep', label: 'Keep counts'}, {v: null, label: 'Cancel'}]);
     if (!v) return false;
     if (v === 'new') { await daySave(true); S = newState(S.settings); startPend = CLOUD ? S.session.started : 0; clearCloud = true }
   }
@@ -4926,7 +4926,7 @@ async function upload(kind, f) {
       if (demo) { S = newState(S.settings); if (P.all && P.all.demo) P.all = null; $('#demoChips').innerHTML = '' }
       else if (Object.keys(S.counts).length) {
         const id = liveId();
-        const v = await ask('Keep the counts already entered?', 'Counts are matched to the new list by barcode.' + (id ? ' A new count keeps the old one in Report.' : ''), [{v: 'keep', label: 'Keep counts', cls: 'p'}, {v: 'new', label: id ? 'New count, keep old in Report' : 'Start a new count'}, {v: null, label: 'Cancel upload'}]);
+        const v = await ask('Keep the counts already entered?', 'Counts are matched to the new list by barcode.' + (id ? ' A new count keeps the old one in Report.' : ''), [{v: 'new', label: id ? 'New count, keep old in Report' : 'Start a new count', cls: 'p'}, {v: 'keep', label: 'Keep counts'}, {v: null, label: 'Cancel upload'}]);
         if (!v) { setBusy(kind, ''); return }
         if (v === 'new') { await daySave(true); S = newState(S.settings); startPend = CLOUD ? S.session.started : 0; clearCloud = true }
       }
