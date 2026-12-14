@@ -2838,7 +2838,7 @@ header.top{display:none}
                 </div>
                 <div class="card sx-card sx-dz" id="xlDz">
                   <span class="ov-di"><svg class="i"><use href="#i-rec"/></svg></span>
-                  <div class="sx-dzt"><h3>Start a new count</h3><p>Clears all counts, recounts, free counts and wrong scans. The count list stays loaded. The report so far stays saved under its day in Report.</p></div>
+                  <div class="sx-dzt"><h3>Start a new count</h3><p>Clears all counts, recounts, free counts and wrong scans. The count list stays loaded. You choose: keep the count so far in Report, or delete it if it was only a test.</p></div>
                   <button class="btn dang" id="newCount"><svg class="i"><use href="#i-rec"/></svg>Start new count</button>
                 </div>
               </div>
@@ -4452,15 +4452,18 @@ function posFill(res, kind) {
 }
 /* use a list made from the POS as the count list (same questions as an Excel upload) */
 async function posUse(res, pick, quiet) {
-  let clearCloud = false;
+  let clearCloud = false, delId = '';
   if (P.count && P.count.demo) { S = newState(S.settings); if (P.all && P.all.demo) P.all = null; $('#demoChips').innerHTML = '' }
   else if (Object.keys(S.counts).length) {
-    const v = pick || await ask('Keep the counts already entered?', 'Counts are matched to the new list by barcode.', [{v: 'keep', label: 'Keep counts', cls: 'p'}, {v: 'new', label: 'Start a new count'}, {v: null, label: 'Cancel'}]);
-    if (!v) return false;
-    if (v === 'new') { await daySave(true); S = newState(S.settings); startPend = CLOUD ? S.session.started : 0; clearCloud = true }
+    const id = liveId();
+    const v = pick || await ask('Keep the counts already entered?', 'Counts are matched to the new list by barcode.' + (id ? ' Or start a new count: keep the old count in Report, or delete it if it was only a test.' : ''), [{v: 'keep', label: 'Keep counts', cls: 'p'}, {v: 'new', label: id ? 'New count, keep old in Report' : 'Start a new count'}].concat(id ? [{v: 'del', label: 'New count, delete old (test)'}] : []).concat([{v: null, label: 'Cancel'}]));
+    if (!v || (v === 'del' && !await askDelLive())) return false;
+    if (v === 'new') await daySave(true);
+    if (v !== 'keep') { delId = v === 'del' ? id : ''; S = newState(S.settings); startPend = CLOUD ? S.session.started : 0; clearCloud = true }
   }
   P.count = res;
   if (CLOUD) { if (clearCloud) await cloudClearCounts(); await cloudPutList('count', res) }
+  if (delId) await delLiveAfter(delId);
   await sset('pCount', P.count); await sset('pAll', P.all); save();
   rebuild(); dayDirty();
   if (!quiet) toast(res.items.length + ' products loaded from the POS' + (res.dup ? ' (' + res.dup + ' repeated barcodes skipped)' : ''));
@@ -4916,7 +4919,7 @@ const busy = {count: false, all: false};
 function setBusy(kind, msg) { busy[kind] = !!msg; const el = kind === 'count' ? $('#fsCount') : $('#fsAll'); el.classList.toggle('busy', !!msg); if (msg) el.textContent = msg; else renderSetup() }
 async function upload(kind, f) {
   setBusy(kind, 'Reading ' + f.name + '…');
-  let clearCloud = false;
+  let clearCloud = false, delId = '';
   try {
     const res = await readProducts(f, m => setBusy(kind, m));
     const pf = posFill(res, kind);
@@ -4924,9 +4927,11 @@ async function upload(kind, f) {
       const demo = P.count && P.count.demo;
       if (demo) { S = newState(S.settings); if (P.all && P.all.demo) P.all = null; $('#demoChips').innerHTML = '' }
       else if (Object.keys(S.counts).length) {
-        const v = await ask('Keep the counts already entered?', 'Counts are matched to the new list by barcode.', [{v: 'keep', label: 'Keep counts', cls: 'p'}, {v: 'new', label: 'Start a new count'}, {v: null, label: 'Cancel upload'}]);
-        if (!v) { setBusy(kind, ''); return }
-        if (v === 'new') { await daySave(true); S = newState(S.settings); startPend = CLOUD ? S.session.started : 0; clearCloud = true }
+        const id = liveId();
+        const v = await ask('Keep the counts already entered?', 'Counts are matched to the new list by barcode.' + (id ? ' Or start a new count: keep the old count in Report, or delete it if it was only a test.' : ''), [{v: 'keep', label: 'Keep counts', cls: 'p'}, {v: 'new', label: id ? 'New count, keep old in Report' : 'Start a new count'}].concat(id ? [{v: 'del', label: 'New count, delete old (test)'}] : []).concat([{v: null, label: 'Cancel upload'}]));
+        if (!v || (v === 'del' && !await askDelLive())) { setBusy(kind, ''); return }
+        if (v === 'new') await daySave(true);
+        if (v !== 'keep') { delId = v === 'del' ? id : ''; S = newState(S.settings); startPend = CLOUD ? S.session.started : 0; clearCloud = true }
       }
       P.count = res;
     } else {
@@ -4934,6 +4939,7 @@ async function upload(kind, f) {
       P.all = res;
     }
     if (CLOUD) { setBusy(kind, 'Saving to the cloud…'); if (clearCloud) await cloudClearCounts(); await cloudPutList(kind, res) }
+    if (delId) await delLiveAfter(delId);
     await sset('pCount', P.count); await sset('pAll', P.all); save();
     rebuild(); setBusy(kind, ''); dayDirty();
     toast(res.items.length + ' products loaded' + (pf ? ' · ' + pf.hit + ' found in POS' + (pf.miss ? ', ' + pf.miss + ' not in POS' : '') : res.pics ? ' with ' + res.pics + ' pictures' : ''));
@@ -4949,13 +4955,17 @@ $('#upAll').addEventListener('change', e => { const f = e.target.files[0]; e.tar
   el.addEventListener('drop', e => { e.preventDefault(); el.classList.remove('over'); const f = e.dataTransfer && e.dataTransfer.files[0]; if (f) upload(el.dataset.kind, f) });
 });
 $('#rmCount').addEventListener('click', async () => {
-  const v = await ask('Remove the count list?', 'All counts and scans are cleared too.', [{v: 1, label: 'Remove list and counts', cls: 'x'}, {v: null, label: 'Cancel'}]);
-  if (!v) return;
-  await daySave(true);
+  const id = liveId();
+  const v = await ask('Remove the count list?', 'All counts and scans are cleared too.' + (id ? ' Keep this count in Report, or delete it if it was only a test.' : ''),
+    id ? [{v: 'keep', label: 'Remove, keep count in Report', cls: 'x'}, {v: 'del', label: 'Remove and delete count (test)'}, {v: null, label: 'Cancel'}] : [{v: 'keep', label: 'Remove list', cls: 'x'}, {v: null, label: 'Cancel'}]);
+  if (!v || (v === 'del' && !await askDelLive())) return;
+  if (v === 'keep') await daySave(true);
   if (P.all && P.all.demo) P.all = null;
   P.count = null; S = newState(S.settings); startPend = CLOUD ? S.session.started : 0; $('#demoChips').innerHTML = '';
   if (CLOUD) { await cloudPutList('count', null); await cloudClearCounts() }
+  if (v === 'del') await delLiveAfter(id);
   await sset('pCount', null); await sset('pAll', P.all); save(); rebuild(); renderAll();
+  if (v === 'del') toast('List removed · test count deleted');
 });
 $('#rmAll').addEventListener('click', async () => { if (CLOUD) await cloudPutList('all', null); P.all = null; await sset('pAll', null); rebuild(); renderAll() });
 $('#newCount').addEventListener('click', async () => {
@@ -4963,13 +4973,9 @@ $('#newCount').addEventListener('click', async () => {
   const v = await ask('Start a new count?', 'All counts, recounts, free counts and wrong scans are cleared. Both files stay loaded.' + (id ? ' Keep this count in Report, or delete it if it was only a test.' : ''),
     id ? [{v: 'keep', label: 'Keep in Report and start', cls: 'x'}, {v: 'del', label: 'Delete it (test) and start'}, {v: null, label: 'Cancel'}] : [{v: 'keep', label: 'Clear counts and start', cls: 'x'}, {v: null, label: 'Cancel'}]);
   if (!v) return;
-  if (v === 'del') {
-    const ok = await ask('Delete this count from Report?', liveLabel() + ' is removed from Report on every device. This can\'t be undone.', [{v: 1, label: 'Delete and start new', cls: 'x'}, {v: null, label: 'Cancel'}]);
-    if (!ok) return;
-    clearTimeout(dayT); dayT = 0;
-  } else await daySave(true);
+  if (v === 'del') { if (!await askDelLive()) return } else await daySave(true);
   S = newState(S.settings); startPend = CLOUD ? S.session.started : 0; if (CLOUD) await cloudClearCounts(); save();
-  if (v === 'del') { try { await dayDelete(id) } catch (e) { toast('Could not delete the test count: ' + (e.message || e), true) } }
+  if (v === 'del') await delLiveAfter(id);
   renderAll(); toast(v === 'del' ? 'Test count deleted · new count started' : 'New count started');
 });
 $('#clearDemo').addEventListener('click', async () => { P.count = null; P.all = null; S = newState(S.settings); $('#demoChips').innerHTML = ''; await sset('pCount', null); await sset('pAll', null); save(); rebuild(); showTab('setup') });
@@ -5333,6 +5339,14 @@ async function dayDelete(id) {
   if (tab === 'report') renderDaySel();
 }
 const canDelDay = () => !HAS || HAS('cc.setup');
+/* a test count about to be cleared: ask once more; yes = it is not saved again, and delLiveAfter removes it from Report once the counts are cleared */
+async function askDelLive() {
+  const ok = await ask('Delete this count from Report?', liveLabel() + ' is removed from Report on every device. This can\'t be undone.', [{v: 1, label: 'Delete it', cls: 'x'}, {v: null, label: 'Cancel'}]);
+  if (!ok) return false;
+  clearTimeout(dayT); dayT = 0;
+  return true;
+}
+async function delLiveAfter(id) { try { await dayDelete(id) } catch (e) { toast('Could not delete the test count: ' + (e.message || e), true) } }
 function liveLabel() {
   const id = liveId(), x = liveSum();
   return 'The count of ' + fmtDay(id ? id.slice(0, 10) : today()) + ' (' + (x.n ? x.counted + ' of ' + x.n + ' counted' + (x.partial ? ', ' + x.partial + ' in progress' : '') : x.free + ' free count') + ')';
