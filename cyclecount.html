@@ -1743,7 +1743,7 @@ header.top{display:none}
   .btn.wr-ftg{display:inline-flex;height:42px;gap:6px;flex:none}
   .btn.wr-ftg .i{width:16px;height:16px}
   .btn.wr-ftg em{font-style:normal;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--brand);color:#fff;font-size:11px;font-weight:700;display:inline-grid;place-items:center}
-  .wr-fp:not(.open) .wr-fsec:not(.wr-fq):not(.wr-fday){display:none}
+  .wr-fp:not(.open) .wr-fsec:not(.wr-fq):not(.wr-fday):not(.wr-fview){display:none}
   .wr-fsec.wr-fst{border-top:0}
   .wr-sl{flex-direction:column}
   .wr-si{width:100%;border:0;min-height:40px}
@@ -2387,6 +2387,92 @@ header.top{display:none}
   #v-setup .ov-gr{padding:8px 12px}
   #v-setup .ov-pc .ov-gh{display:none}
 }
+
+/* ---------- Report: Adjust in POS (stock at count time, sales since, quantity to set in HangPopok) ---------- */
+#v-report.rv-adj .wr-hero,#v-report.rv-adj #rTiles,#v-report.rv-adj .wr-an,#v-report.rv-adj .wr-grid,#v-report.rv-adj .wr-fst,#v-report.rv-adj .wr-fzn,#v-report.rv-adj .wr-fsort{display:none}
+.wr-si em:empty{display:none}
+.wr-sat{display:block;margin-top:2px;font-size:12px;font-weight:500;color:var(--mut);white-space:nowrap}
+.wr-sat.wn{color:var(--wn);font-weight:600}
+.wr-adj{padding:0;margin-bottom:20px}
+.ad-h{display:flex;align-items:flex-start;flex-wrap:wrap;gap:12px 20px;padding:18px 22px 12px}
+.ad-h h3{margin:0;padding-left:10px;border-left:3px solid #16a085;font-size:18px;font-weight:700;line-height:1.2}
+.ad-h p{margin:6px 0 0 13px;font-size:14px;color:var(--ink2)}
+.ad-r{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-left:auto}
+.ad-at{font-size:13.5px;color:var(--mut)}
+.ad-at.old{color:var(--wn);font-weight:600}
+#v-report .btn.ad-go{min-height:42px;background:#0f7f68;border-color:#0f7f68;color:#fff}
+#v-report .btn.ad-go:hover:not(:disabled){background:#0b6b57;border-color:#0b6b57}
+.ad-old{display:flex;align-items:center;gap:8px;margin:0 22px 12px;padding:10px 14px;border-radius:10px;background:var(--wn2);color:var(--wn);font-size:14px;font-weight:600}
+.ad-old .i{width:17px;height:17px;flex:none}
+.ad-f{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 14px}
+.ad-f button{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 6px 0 14px;border:1px solid var(--ln);border-radius:999px;background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--ink2);cursor:pointer}
+.ad-f button em{min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:#f2f4f7;display:inline-grid;place-items:center;font-style:normal;font-size:12.5px;color:var(--ink2)}
+.ad-f button[aria-pressed=true]{border-color:#a6dfd1;background:#e7f6f2;color:#0b5e4d}
+.ad-f button[aria-pressed=true] em{background:#fff;color:#0f7f68}
+.ad-t th{background:#0f7f68;color:#fff;font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.04em;border-bottom:0}
+.ad-t th.ad-sh{background:#0b6b57}
+.ad-t td{vertical-align:top}
+.ad-t td.n b{font-size:15.5px}
+.ad-t td.n small{display:block;margin-top:2px;font-size:12px;color:var(--mut);white-space:nowrap}
+.ad-t td.pn{min-width:210px}
+.ad-t th,.ad-t td{padding-left:11px;padding-right:11px}
+.ad-t td.ad-sc{min-width:120px}
+.ad-sv{margin-bottom:8px}
+.ad-sc .wr-pills{align-items:flex-end}
+.ad-sold{font-size:13.5px}
+.ad-t td.ad-sc{background:#f3faf8}
+.ad-t tbody tr:hover td.ad-sc{background:#e9f5f1}
+.ad-set{font-size:22px!important;color:#0f7f68}
+.ad-ok{font-size:17px!important;color:#067647}
+.ad-bad{font-size:20px!important;color:#d92d20}
+.ad-more{display:inline-block;margin-top:6px;padding:0;border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--brand);cursor:pointer}
+.ad-more:hover{text-decoration:underline}
+.ad-mvc{min-width:250px}
+.ad-mv{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;padding:3px 0;font-size:13.5px;line-height:1.4}
+.ad-mv + .ad-mv{border-top:1px dashed var(--ln2)}
+.ad-mv.off{color:var(--mut)}
+.ad-mt{flex:none;width:40px;font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums}
+.ad-ml{flex:1;min-width:0}
+.ad-ml small{color:var(--mut)}
+.ad-mv .neg{color:#d92d20}.ad-mv .pos{color:#067647}
+.ad-oth,.ad-may{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#f2f4f7;font-size:11.5px;font-weight:600;color:var(--mut)}
+.ad-may{background:#fffaeb;color:#b54708}
+.ad-tk{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.ad-tk input{width:17px;height:17px;margin:0;accent-color:#0f7f68}
+.ad-no{font-size:13.5px;color:var(--mut)}
+.ad-miss{margin:0 22px 12px;font-size:13.5px;color:var(--mut)}
+.ad-w{margin-top:6px;padding:6px 9px;border-radius:8px;background:var(--wn2);color:var(--wn);font-size:12.5px;font-weight:600;line-height:1.4}
+.wr-pill.ad-chk{background:#fffaeb;color:#b54708}
+.wr-pill.ad-chk i{background:#f79009}
+.ad-row.open td{border-bottom-color:transparent}
+.ad-tlr td{padding-top:0!important;background:#fafbfc!important}
+.ad-tl{list-style:none;margin:0;padding:6px 0 10px 18px;border-left:2px solid #cfe9e2;font-size:13.5px}
+.ad-tl li{position:relative;display:grid;grid-template-columns:52px minmax(180px,auto) 1fr;gap:12px;padding:4px 0}
+.ad-tl li::before{content:"";position:absolute;left:-24px;top:10px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #16a085}
+.ad-tl li.key{font-weight:600}
+.ad-tl li.key::before{background:#16a085}
+.ad-tl li.wn{color:var(--wn)}
+.ad-tl li > span:first-child{color:var(--mut);font-variant-numeric:tabular-nums}
+.ad-tl small{color:var(--mut);font-weight:400}
+.ad-tl .neg{color:#d92d20}.ad-tl .pos{color:#067647}
+.ad-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:44px 20px 52px;text-align:center;color:var(--mut);font-size:14px}
+.ad-empty b{color:var(--ink);font-size:16px}
+.ad-empty span:last-child{max-width:520px;line-height:1.5}
+@media(max-width:1180px){.ad-h{padding:14px 16px 10px}.ad-f{padding:0 16px 12px}.ad-old{margin:0 16px 12px}}
+@media(max-width:820px){
+  .ad-t td.ad-mvc{grid-column:1/-1}
+  .ad-t td.ad-sc{grid-column:1/-1;text-align:left!important}
+  .ad-sc .wr-pills{align-items:flex-start}
+  .ad-sv{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+  .ad-t td.ad-sc{background:none}
+  .ad-tlr{display:block}
+  .ad-tlr td{grid-column:1/-1;display:block}
+  .ad-tl li{grid-template-columns:44px 1fr;gap:2px 10px}
+  .ad-tl li > span:last-child{grid-column:2}
+  .ad-r{margin-left:0;width:100%}
+  .ad-at{width:100%}
+  #v-report .btn.ad-go{width:100%}
+}
 </style>
 </head>
 <body class="loc-D">
@@ -2597,6 +2683,7 @@ header.top{display:none}
               <div class="rday" id="rDay"><div class="rd-pick"><button type="button" class="rd-btn" id="rDayBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="rDayPop"><span class="rd-ic"><svg class="i"><use href="#i-cal"/></svg></span><span class="rd-tx"><b id="rDayVal">Current count</b></span><svg class="i car"><use href="#i-car"/></svg></button><div class="rd-pop" id="rDayPop" role="listbox" aria-label="Report day" hidden></div></div></div>
               <div class="rd-meta" id="rDayNote"></div>
             </div>
+            <div class="wr-fsec wr-fview" id="rViewS" hidden><h4>View</h4><div class="wr-sl" id="rView" role="radiogroup" aria-label="View"><button type="button" role="radio" class="wr-si" data-v="res" aria-checked="true" aria-pressed="true"><i></i><span>Count result</span></button><button type="button" role="radio" class="wr-si warn" data-v="adj" aria-checked="false" aria-pressed="false"><i></i><span>Adjust in POS</span><em id="rViewN"></em></button></div></div>
             <div class="wr-fsec wr-fq"><h4>Search<button type="button" class="wr-clr" id="rClr" title="Reset filters" aria-label="Reset filters"><svg class="i"><use href="#i-undo"/></svg></button></h4><div class="wr-qs" id="rQw"><svg class="i"><use href="#i-search"/></svg><input type="search" id="rQ" placeholder="Product or barcode" aria-label="Search product or barcode" autocomplete="off"><kbd title="Press / to search">/</kbd><button type="button" class="wr-qx" id="rQx" aria-label="Clear search"><svg class="i"><use href="#i-x"/></svg></button></div><button type="button" class="btn wr-ftg" id="rFtg" aria-expanded="false" aria-controls="rFp">Filters</button></div>
             <div class="wr-fsec" id="rSrcS" hidden><h4>Report</h4><div class="wr-seg" id="rSrc"><button type="button" data-s="list">Count list</button><button type="button" data-s="free">Free count</button></div></div>
             <div class="wr-fsec wr-fst"><h4>Status</h4><div class="wr-sl" id="rf" role="radiogroup" aria-label="Status"></div></div>
@@ -2604,7 +2691,8 @@ header.top{display:none}
             <div class="wr-fsec wr-fsort"><h4>Sort by</h4><div class="wr-dd" id="rSortW"><button type="button" class="wr-ddb" id="rSortB" aria-haspopup="listbox" aria-expanded="false" aria-controls="rSortP"><svg class="i"><use href="#i-sort"/></svg><span id="rSortV">Count list order</span><svg class="i car"><use href="#i-car"/></svg></button><div class="wr-ddp" id="rSortP" role="listbox" aria-label="Sort by" hidden></div></div></div>
           </aside>
           <div class="wr-main">
-            <header class="wr-head"><div class="wr-doc" id="rDoc"></div><div class="rd-right"><div class="rd-act" id="rDayAct"></div><div class="rd-exp"><button class="btn pri" id="exp"><svg class="i"><use href="#i-down"/></svg>Export Excel</button></div></div></header>
+            <header class="wr-head"><div class="wr-doc" id="rDoc"></div><div class="rd-right"><div class="rd-act" id="rDayAct"></div><div class="rd-exp"><button class="btn" id="mvBtn" hidden><svg class="i"><use href="#i-rec"/></svg><span>Refresh stock &amp; sales</span></button><button class="btn pri" id="exp"><svg class="i"><use href="#i-down"/></svg>Export Excel</button></div></div></header>
+            <section class="card wr-adj" id="rAdj" hidden aria-label="Adjust stock in POS"></section>
             <div class="wr-hero" id="rHero"></div>
             <div class="card wr-subs" id="rTiles"></div>
             <section class="wr-an" aria-label="Analytics">
@@ -2937,7 +3025,98 @@ function status(it) {
   return LK.some(k => own(r1 && r1.loc[k])) ? 'partial' : 'none';
 }
 function totalOf(it) { const r = lastR(it.bc), p = ppcOf(it); return r ? LK.reduce((s, k) => s + sumL(r.loc[k], p), 0) : 0 }
-const diffOf = it => (hasSys() && it.sys != null && status(it) === 'counted') ? totalOf(it) - it.sys : null;
+const diffOf = it => { if (!hasSys() || status(it) !== 'counted') return null; const s = sysOf(it); return s == null ? null : q3(totalOf(it) - s) };
+/* ---------- counting while the shop sells ----------
+   Each count keeps the POS stock read just before its Display shelf count (round.ps = {q, at}).
+   "Refresh stock & sales" in the Report loads MV: the POS stock now and every POS document since,
+   so the stock at the exact count time, the sales around it and the quantity to set in the POS can be shown. */
+let MV = null, posPingT = 0;
+const ADJ = new Map();
+const MVK = {S: 'Sold', R: 'Received', O: 'Stock out', I: 'Transfer in', X: 'Transfer out', A: 'Stock adjusted'};
+const q3 = x => Math.round(x * 1000) / 1000;
+const tcOf = r => r ? (own(r.loc.B) ? Math.max(...r.loc.B.e.map(e => e.t)) : roundT(r)) : 0;   /* count time: the Display shelf, else the last place counted */
+const t1Of = r => { const ts = r ? LK.filter(k => own(r.loc[k])).map(k => Math.min(...r.loc[k].e.map(e => e.t))) : []; return ts.length ? Math.min(...ts) : 0 };
+const satOf = it => it.sat || (P.count && P.count.posAt) || 0;    /* when the list stock (it.sys) was read */
+function mvSet(m) {
+  if (!m || !m.moves) { MV = null; ADJ.clear(); return }
+  const byP = new Map();
+  m.moves.forEach((x, i) => { x.i = i; const k = String(x.p); if (!byP.has(k)) byP.set(k, []); byP.get(k).push(x) });
+  MV = Object.assign({}, m, {byP}); ADJ.clear();
+}
+/* the documents (received, stock out, transfers) whose quantities make the stock add up: they are this outlet's */
+function mvPick(u, gap) {
+  if (Math.abs(gap) < 0.01) return [];
+  if (!u.length || u.length > 12) return null;
+  let best = null;
+  for (let m = 1; m < (1 << u.length); m++) {
+    let s = 0, n = 0;
+    for (let i = 0; i < u.length; i++) if (m & (1 << i)) { s += u[i].q; n++ }
+    if (Math.abs(s - gap) < 0.01 && (!best || n < best.n)) best = {m, n};
+  }
+  return best ? u.filter((x, i) => best.m & (1 << i)) : null;
+}
+/* everything about one counted product, for one round (default: its latest round) */
+function adjOf(it, r) {
+  r = r || lastR(it.bc);
+  if (!r || !r.ps || it.pid == null) return null;
+  const tc = tcOf(r);
+  if (!tc) return null;
+  const key = it.bc + '|' + (r.no || 1) + '|' + tc + '|' + r.ps.at + '|' + (MV ? MV.to : 0) + '|' + (it.sys == null ? '' : it.sys) + '|' + satOf(it);
+  if (ADJ.has(key)) return ADJ.get(key);
+  const ps = r.ps, out = {r, tc, t1: t1Of(r), ps, sc: +ps.q, ok: Math.abs(tc - ps.at) <= 90000, sys0: it.sys, s0: satOf(it), mv: [], N: null};
+  if (MV && MV.br === S.settings.branch && MV.from <= ps.at && MV.at >= tc) {
+    const mv = (MV.byP.get(String(it.pid)) || []).map(x => Object.assign({}, x, {mine: x.k === 'S' || x.k === 'A' ? true : null}));
+    const known = x => x.k === 'S' || x.k === 'A';
+    const sum = (a, b, f) => mv.reduce((s, x) => s + (x.t > a && x.t <= b && f(x) ? x.q : 0), 0);
+    const N = MV.stock[it.pid] != null ? +MV.stock[it.pid] : 0;
+    const mark = (a, b, gap) => {
+      const u = mv.filter(x => !known(x) && x.t > a && x.t <= b), pk = mvPick(u, gap);
+      u.forEach(x => { x.mine = pk ? pk.indexOf(x) >= 0 : null });
+      return !!pk;
+    };
+    out.ok23 = mark(ps.at, MV.at, N - (ps.q + sum(ps.at, MV.at, known)));
+    out.sc = q3(ps.q + sum(ps.at, tc, x => x.mine === true));
+    out.ok = true; out.N = N; out.nAt = MV.at; out.mv = mv;
+    if (it.sys != null && out.s0 && MV.from <= out.s0 && out.s0 <= ps.at) {
+      out.ok1 = mark(out.s0, ps.at, ps.q - (it.sys + sum(out.s0, ps.at, known)));
+      out.sold1 = q3(-sum(out.s0, tc, x => x.k === 'S'));
+      out.p1 = true;
+    }
+    out.sold2 = q3(-sum(tc, MV.at, x => x.k === 'S'));
+    out.during = mv.filter(x => !known(x) && x.mine !== false && x.t > out.t1 && x.t <= tc);
+  }
+  ADJ.set(key, out);
+  return out;
+}
+const sysR = (it, r) => { const a = adjOf(it, r); return a ? a.sc : it.sys };   /* system stock to compare with a count */
+const sysOf = it => sysR(it, lastR(it.bc));
+/* what to type in HangPopok for one product */
+function adjPlan(it) {
+  const a = adjOf(it);
+  if (!a || status(it) !== 'counted' || !hasSys()) return null;
+  const D = q3(totalOf(it) - a.sc), tk = a.r.tk || {};
+  const after = a.mv.filter(x => x.t > a.tc && x.k !== 'S');
+  const grp = new Map();      /* one row per document */
+  after.forEach(x => { const k = x.k + '|' + x.d; if (!grp.has(k)) grp.set(k, Object.assign({}, x, {q: 0, n: 0})); const g = grp.get(k); g.q = q3(g.q + x.q); g.n++; if (x.mine === false) g.mine = false; else if (x.mine === null && g.mine !== false) g.mine = null });
+  const docs = [...grp.values()].map(g => Object.assign(g, {tick: !!tk[g.d] && g.k !== 'A' && g.mine !== false}));
+  const tickQ = docs.reduce((s, g) => s + (g.tick ? g.q : 0), 0);
+  const adj = docs.filter(g => g.k === 'A').sort((x, y) => x.t - y.t)[0] || null;
+  const out = {a, D, docs, adj, set: a.N == null ? null : q3(a.N + D - tickQ)};
+  if (adj) {
+    const before = docs.filter(g => g.tick && g.t < adj.t).reduce((s, g) => s + g.q, 0);
+    out.exp = q3(adj.was + D - before);
+    out.st = Math.abs(out.exp - adj.set) < 0.01 ? 'done' : 'wrong';
+  } else out.st = a.N == null ? 'wait' : Math.abs(out.set - a.N) < 0.001 ? 'none' : 'todo';
+  out.check = docs.some(g => g.k !== 'A' && g.mine !== false) || (a.during && a.during.length > 0) || a.ok23 === false;
+  return out;
+}
+/* counting the Display shelf: ask the POS sync for fresh stock (at most once a minute) */
+function posPing() {
+  if (!CLOUD || !user || !POS_SYNC_URL || !posStock() || Date.now() - posPingT < 60000) return;
+  posPingT = Date.now();
+  firebase.auth().currentUser.getIdToken().then(idToken => fetch(POS_SYNC_URL, {method: 'POST', body: JSON.stringify({idToken, branch: S.settings.branch, what: 'stock'})})).catch(() => {});
+}
+
 const cp = (n, p) => p > 1 && n >= p ? Math.floor(n / p) + ' ctn' + (n % p ? ' ' + (n % p) + ' pcs' : '') : n + ' pcs';
 function locTxt(l, p) {
   if (!l || !l.e.length) return 'Not counted';
@@ -3361,6 +3540,7 @@ function saveSheet() {
   const t = Date.now(), by = S.settings.counter || '';
   const before = SH.created ? null : clone(fr ? S.free[bc] : S.counts[bc]);
   r.loc[k] = {e: [{c: b.c, p: b.p, t, by}], carried: false};
+  if (!fr && it.pid != null && (k === 'B' || !own(r.loc.B))) { const st = posStock(), at = POSX.stockAt[S.settings.branch]; if (st && at) r.ps = {q: st[it.pid] != null ? +st[it.pid] : 0, at} }
   const here = b.c * p + b.p;
   if (fr) { r.at = t; if (!it.unknown) { r.name = nm(it); r.ppc = p } cloudPutFree(bc, k) } else cloudPut(bc);
   S.log.push({t, type: fr ? 'free' : 'count', bc, round: fr ? 0 : r.no, place: k, c: b.c, p: b.p, tot: here, by, before});
@@ -3369,6 +3549,7 @@ function saveSheet() {
   const key = fr ? '' : (r.no > 1 ? 'r' : 'c') + k + ':' + bc;
   if (key && S.skip && S.skip.indexOf(key) >= 0) S.skip = S.skip.filter(x => x !== key);
   SH = null; closeSheetUI(); save(); beepSaved(); renderAll();
+  if (!fr && k === 'B' && it.pid != null) posPing();
   toast('Saved · ' + (fr ? 'Free · ' : '') + PL_.en + ' · ' + here + ' pcs' + (p > 1 && here >= p ? ' (' + cp(here, p) + ')' : ''));
 }
 function closeSheetUI() { $('#sheet').hidden = true; document.body.classList.remove('modal'); focusScan() }
@@ -3540,7 +3721,7 @@ const roundTot = (r, p) => r ? LK.reduce((s, k) => s + sumL(r.loc[k], p), 0) : 0
 const roundDone = r => !!r && LK.some(k => own(r.loc[k]));
 const r1Counted = it => roundFinal(rec0(it)[0], 'c');
 const modeRec = () => S.settings.mode === 'recount';
-const needsRec = it => hasSys() && it.sys != null && !isRec(it) && r1Counted(it) && roundTot(rec0(it)[0], ppcOf(it)) !== it.sys;
+const needsRec = it => { if (!hasSys() || isRec(it) || !r1Counted(it)) return false; const s = sysR(it, rec0(it)[0]); return s != null && Math.abs(roundTot(rec0(it)[0], ppcOf(it)) - s) > 0.001 };
 const pendRec = it => status(it) === 'recount' || needsRec(it);
 function setMode(m) {
   S.settings.mode = m; save(); PV.n = 100; PV.f = '';
@@ -3692,6 +3873,7 @@ $('#lhLg').addEventListener('click', e => {
 });
 function setPlace(pl) {
   S.settings.place = pl; save(); PV.n = 100; renderAll();
+  if (pl === PLACES.B.id) posPing();
   const P_ = PLACES[actK()]; toast('Counting at ' + P_.en + ' · ' + P_.km); focusScan();
 }
 LK.forEach(k => $('#pl' + k).addEventListener('click', () => setPlace(PLACES[k].id)));
@@ -3755,7 +3937,7 @@ function renderScan() {
     const p = ppcOf(it), r = V.rOf(it), l = r && r.loc[k];
     const fn = R_ ? status(it) === 'counted' : r1Counted(it);
     const fr = R_ ? r : (isRec(it) && status(it) === 'counted' ? lastR(it.bc) : rec0(it)[0]);
-    const t = roundTot(fr, p), d = fn && hasSys() && it.sys != null ? t - it.sys : null;
+    const sy = fn ? sysR(it, fr) : null, t = roundTot(fr, p), d = fn && hasSys() && sy != null ? q3(t - sy) : null;
     const x = {p, here: sumL(l, p), t, d, fn, k: !fn ? 'wait' : d == null ? 'match' : d < 0 ? 'short' : d > 0 ? 'over' : 'match', tm: own(l) ? Math.max(...l.e.map(e => e.t)) : 0};
     IN.set(it, x); return x;
   };
@@ -3797,7 +3979,7 @@ function chipsHTML(defs, cur) { return defs.map(d => '<button class="chip" data-
 const ST = {none: ['To count', ''], partial: ['In progress', 'partial'], counted: ['Counted', 'counted'], recount: ['Recount', 'recount']};
 
 let RF = null, RS = 'list', RFF = 'all';
-function renderReport() { renderDaySel(); return withDay(renderReport0) }
+function renderReport() { renderDaySel(); const r = withDay(renderReport0); adjView(); return r }
 function renderReport0_v1() {
   const fl = freeList(), hasL = items().length > 0;
   if (!hasL && fl.length) RS = 'free';
@@ -4555,8 +4737,14 @@ async function posRefresh() {
   let n = 0, gn = 0;
   if (P.count && !P.count.demo && P.count.posSys === br) {
     const st = POSX.stock[br] || {};
-    P.count.items.forEach(it => { if (it.pid == null) return; const v = st[it.pid] != null ? +st[it.pid] : 0; if (v !== it.sys) n++; it.sys = v; const g = grpName(it); if (g !== (it.group || '')) { it.group = g; gn++ } });
-    P.count.posAt = POSX.stockAt[br] || Date.now(); P.count.at = Date.now();
+    const old = P.count.posAt || 0, now = POSX.stockAt[br] || Date.now();
+    P.count.items.forEach(it => {
+      if (it.pid == null) return;
+      const g = grpName(it); if (g !== (it.group || '')) { it.group = g; gn++ }
+      if (roundDone(lastR(it.bc))) { if (!it.sat) it.sat = old; return }   /* already counted: keeps the stock it was counted against */
+      const v = st[it.pid] != null ? +st[it.pid] : 0; if (v !== it.sys) n++; it.sys = v; it.sat = now;
+    });
+    P.count.posAt = now; P.count.at = Date.now();
     if (CLOUD) await cloudPutList('count', P.count);
     await sset('pCount', P.count); rebuild();
   }
@@ -4813,8 +5001,8 @@ function listSheet(demo) {
     const who = [];
     rec0(it).forEach(rd => LK.forEach(l => { if (own(rd.loc[l])) rd.loc[l].e.forEach(e => { if (e.by && who.indexOf(e.by) < 0) who.push(e.by) }) }));
     const row = [i + 1, it.bc, it.bc2 || '', nm(it), grpOf(it), p, ...rv(r1, 'c', r1Counted(it)), ...(rr ? rv(rr, 'r', roundFinal(rr, 'r')) : rv(null, 'r', false)), cnt ? totalOf(it) : '', cnt ? cp(totalOf(it), p) : ''];
-    if (sys) row.push(it.sys == null ? '' : it.sys, d == null ? '' : d);
-    const stx = s === 'counted' ? (d ? (d > 0 ? 'Over' : 'Short') : sys && it.sys != null ? 'Equal' : 'Counted') : s === 'recount' ? 'Waiting for recount' + (roundDone(rr) ? ' – ' + missing(rr, 'r').map(k => PLACES[k].s).join(', ') : '') : s === 'partial' ? 'In progress – waiting: ' + missing(r1, 'c').map(k => PLACES[k].s).join(', ') : 'Not counted';
+    if (sys) { const sy = sysOf(it); row.push(sy == null ? '' : sy, d == null ? '' : d) }
+    const stx = s === 'counted' ? (d ? (d > 0 ? 'Over' : 'Short') : sys && sysOf(it) != null ? 'Equal' : 'Counted') : s === 'recount' ? 'Waiting for recount' + (roundDone(rr) ? ' – ' + missing(rr, 'r').map(k => PLACES[k].s).join(', ') : '') : s === 'partial' ? 'In progress – waiting: ' + missing(r1, 'c').map(k => PLACES[k].s).join(', ') : 'Not counted';
     row.push(s !== 'none' && r ? r.no : '', stx + (rr && s === 'counted' ? ' (recounted)' : needsRec(it) ? ' – needs recount' : ''), roundDone(r1) ? (who.join(', ') || S.settings.counter || '') : '');
     aoa.push(row);
   });
@@ -5055,7 +5243,7 @@ function actOf() {
 }
 const hasWork = () => Object.keys(S.counts || {}).length > 0 || freeList().length > 0;
 function liveId() { if (P.count && P.count.demo) return ''; const a = actOf(); return a && hasWork() ? ymd(a) + '_' + S.session.started : '' }
-const bake = it => ({bc: it.bc, bc2: it.bc2 || '', name: nm(it), group: grpOf(it), ppc: ppcOf(it), sys: it.sys == null ? null : it.sys});
+const bake = it => Object.assign({bc: it.bc, bc2: it.bc2 || '', name: nm(it), group: grpOf(it), ppc: ppcOf(it), sys: it.sys == null ? null : it.sys}, it.pid != null ? {pid: it.pid} : {}, it.sat ? {sat: it.sat} : {});
 function dayPayload() {
   if ((P.count && P.count.demo) || !hasWork()) return null;
   const act = actOf(), date = ymd(act), id = date + '_' + S.session.started, fl = freeList();
@@ -5362,7 +5550,7 @@ function wrChips(defs, cur) {
   if (RSORT) ch.push(['s', 'Sorted: ' + SORTS.find(x => x[0] === RSORT)[1]]);
   $('#rChips').innerHTML = ch.map(c => '<button type="button" class="wr-chip" data-x="' + c[0] + '" title="Remove">' + esc(c[1]) + '<svg class="i"><use href="#i-x"/></svg></button>').join('');
 }
-const PI = {Equal: ['ok', 'good'], Short: ['tdn', 'bad'], Over: ['tup', 'warn'], 'In progress': ['clock', 'prog'], 'To count': ['', 'idle'], Counted: ['ok', 'good'], Recount: ['rec', 'warn'], Recounted: ['ok', 'idle'], 'Not in files': ['warn', 'bad'], 'On count list': ['list', 'idle'], 'Not on count list': ['info', 'prog']};
+const PI = {Done: ['ok', 'good'], Equal: ['ok', 'good'], Short: ['tdn', 'bad'], Over: ['tup', 'warn'], 'In progress': ['clock', 'prog'], 'To count': ['', 'idle'], Counted: ['ok', 'good'], Recount: ['rec', 'warn'], Recounted: ['ok', 'idle'], 'Not in files': ['warn', 'bad'], 'On count list': ['list', 'idle'], 'Not on count list': ['info', 'prog']};
 const wrPill = l => { const p = PI[l] || ['', 'idle']; return '<span class="wr-pill ' + p[1] + '">' + (p[0] ? '<svg class="i"><use href="#i-' + p[0] + '"/></svg>' : '<i></i>') + esc(l) + '</span>' };
 const qHit = it => !RQ || (nm(it) + ' ' + it.bc + ' ' + (it.bc2 || '')).toLowerCase().includes(RQ);
 const wrLastT = ls => { let t = 0; ls.forEach(l => { if (own(l)) l.e.forEach(e => { if (e.t > t) t = e.t }) }); return t };
@@ -5372,6 +5560,15 @@ function picTd(it, p, t, who) {
 function zoneTd(l1, lr, p, fin1, finr, z, showRec) {
   const one = (l, fin) => own(l) ? '<b>' + nf0(sumL(l, p)) + '</b><small>' + esc(p > 1 && sumC(l) ? entryTxt(sumC(l), sumP(l), p) + ' · ' : '') + hm(Math.max(...l.e.map(e => e.t))) + '</small>' : fin ? '<b class="wr-z0">0</b>' : dash;
   return '<td class="n wr-zc" data-l="' + PLACES[z].en + '">' + one(l1, fin1) + (showRec ? '<span class="wr-rc">' + (own(lr) ? '<svg class="i"><use href="#i-rec"/></svg>' + nf0(sumL(lr, p)) + ' <small>' + hm(Math.max(...lr.e.map(e => e.t))) + '</small>' : finr ? '<svg class="i"><use href="#i-rec"/></svg>0' : '') + '</span>' : '') + '</td>';
+}
+/* System at count: the stock the count is compared with; below it the list stock and the sales up to the count */
+function sysTd(it) {
+  const sy = sysOf(it), a = adjOf(it);
+  if (sy == null) return '<td class="n sep" data-l="System at count">' + dash + '</td>';
+  let sub = '';
+  if (a && a.p1) sub = '<small class="wr-sat">' + nf0(a.sys0) + ' at ' + hm(a.s0) + (a.sold1 ? ' · sold ' + nf0(a.sold1) : '') + (a.r.tk && Object.keys(a.r.tk).length ? '' : '') + '</small>';
+  else if (a) sub = '<small class="wr-sat">at ' + hm(a.tc) + (a.ok ? '' : ' · ≈') + '</small>';
+  return '<td class="n sep" data-l="System at count"><b class="wr-sys">' + nf0(sy) + '</b>' + sub + (a && a.p1 && a.ok1 === false ? '<small class="wr-sat wn" title="The stock does not add up with the POS documents">check</small>' : '') + '</td>';
 }
 const varTd = (d, sys) => { const pv = d != null && sys ? Math.round(d / sys * 1000) / 10 : null; return '<td class="n wr-var ' + (d == null ? '' : d < 0 ? 'neg' : d > 0 ? 'pos' : 'zero') + '" data-l="Variance">' + (d == null ? dash : '<b>' + sgn(d) + '</b>' + (pv != null ? '<small>' + pctTxt(pv) + '</small>' : '') + (d ? '<span class="wr-vb"><i style="width:' + Math.max(4, Math.round(Math.abs(d) / VMAX * 100)) + '%"></i></span>' : '')) + '</td>' };
 function wrSortRows(rows, v) {
@@ -5394,7 +5591,7 @@ function renderReport0() {
   if (!RF || (!sys && ['short', 'over', 'equal'].indexOf(RF) >= 0)) RF = 'all';
   if (!sys && ['short', 'over', 'pct', 'sys'].indexOf(RSORT) >= 0) RSORT = '';
   let sysPcs = 0, cntPcs = 0, net = 0, shortPcs = 0, overPcs = 0, withD = 0;
-  items().forEach(it => { const d = diffOf(it); if (d != null) { withD++; sysPcs += it.sys; cntPcs += totalOf(it); net += d; if (d < 0) shortPcs += d; else overPcs += d } });
+  items().forEach(it => { const d = diffOf(it); if (d != null) { withD++; sysPcs += sysOf(it); cntPcs += totalOf(it); net += d; if (d < 0) shortPcs += d; else overPcs += d } });
   const state = !hasL ? ['No count list', 'idle'] : c.counted + c.partial === 0 && !c.recAll ? ['Not started', 'idle'] : c.recount > 0 ? ['Recount pending', 'warn'] : c.counted < c.all ? ['In progress', 'prog'] : ['Completed', 'done'];
   wrDoc(state, 'list');
   const prog = pct(c.counted, c.all), acc = sys ? pct(c.match, withD) : null, disc = c.short + c.over;
@@ -5423,7 +5620,7 @@ function renderReport0() {
   const noSys = c.counted - c.match - c.over - c.short;
   wrCharts(sys ? [['Equal', c.match, '#079455', '#fff'], ['In progress', c.partial, '#2563eb', '#fff'], ['Over', c.over, '#f79009', '#101828'], ['Short', c.short, '#d92d20', '#fff']].concat(noSys > 0 ? [['Counted, no system qty', noSys, '#475467', '#fff']] : []) : [['Counted', c.counted, '#079455', '#fff'], ['In progress', c.partial, '#2563eb', '#fff']],
     ['Not counted', c.none], c.all, c.recAll ? {done: c.recDone, all: c.recAll, wait: c.recount} : null,
-    vr.map(x => ({name: nm(x.it), bc: x.it.bc, sys: x.it.sys, cnt: totalOf(x.it), d: x.d})), zs, sys);
+    vr.map(x => ({name: nm(x.it), bc: x.it.bc, sys: sysOf(x.it), cnt: totalOf(x.it), d: x.d})), zs, sys);
   const showRec = c.recAll > 0;
   if (!showRec && (RF === 'recount' || RF === 'recd')) RF = 'all';
   const defs = [['all', 'All products', c.all]];
@@ -5435,10 +5632,10 @@ function renderReport0() {
   const flt = it => { const d = diffOf(it); switch (RF) { case 'all': return true; case 'short': return d != null && d < 0; case 'over': return d != null && d > 0; case 'equal': return d === 0; case 'recd': return isRec(it) && status(it) === 'counted'; case 'recount': return pendRec(it); default: return status(it) === RF } };
   const inZ = it => { if (!RZ) return true; const r1 = rec0(it)[0], rr = isRec(it) ? lastR(it.bc) : null; return own(r1 && r1.loc[RZ]) || own(rr && rr.loc[RZ]) };
   const all = items(), rowsF = all.filter(it => flt(it) && inZ(it) && qHit(it));
-  const V = new Map(), v = it => { if (!V.has(it)) { const p = ppcOf(it), r1 = rec0(it)[0], rr = isRec(it) ? lastR(it.bc) : null, d = diffOf(it); V.set(it, {name: nm(it).toLowerCase(), d, pv: d != null && it.sys ? d / it.sys : null, sys: it.sys == null ? null : it.sys, cnt: r1Counted(it) ? roundTot(r1, p) : null, t: wrLastT(LK.map(z => r1 && r1.loc[z]).concat(rr ? LK.map(z => rr.loc[z]) : []))}) } return V.get(it) };
+  const V = new Map(), v = it => { if (!V.has(it)) { const p = ppcOf(it), r1 = rec0(it)[0], rr = isRec(it) ? lastR(it.bc) : null, d = diffOf(it); const sy = sysOf(it); V.set(it, {name: nm(it).toLowerCase(), d, pv: d != null && sy ? d / sy : null, sys: sy == null ? null : sy, cnt: r1Counted(it) ? roundTot(r1, p) : null, t: wrLastT(LK.map(z => r1 && r1.loc[z]).concat(rr ? LK.map(z => rr.loc[z]) : []))}) } return V.get(it) };
   const rows = wrSortRows(rowsF, v);
   wrChips(defs, RF);
-  const head = '<thead><tr><th class="pn">Product</th>' + LK.map(z => '<th class="n wr-zh"><span><svg class="i"><use href="#i-' + ZI[z] + '"/></svg>' + PLACES[z].s + '</span></th>').join('') + '<th class="n">Total</th>' + (sys ? '<th class="n sep">System</th><th class="n">Variance</th>' : '') + '<th class="sep">Status</th></tr></thead>';
+  const head = '<thead><tr><th class="pn">Product</th>' + LK.map(z => '<th class="n wr-zh"><span><svg class="i"><use href="#i-' + ZI[z] + '"/></svg>' + PLACES[z].s + '</span></th>').join('') + '<th class="n">Total</th>' + (sys ? '<th class="n sep">System at count</th><th class="n">Variance</th>' : '') + '<th class="sep">Status</th></tr></thead>';
   const body = rows.map(it => {
     const s = status(it), p = ppcOf(it), d = diffOf(it), r1 = rec0(it)[0], rr = isRec(it) ? lastR(it.bc) : null, f1 = r1Counted(it), fr = rr && roundFinal(rr, 'r');
     const t = v(it).t, who = (() => { let w = '', tt = 0; LK.forEach(z => [r1 && r1.loc[z], rr && rr.loc[z]].forEach(l => { if (own(l)) l.e.forEach(e => { if (e.t >= tt) { tt = e.t; w = e.by || '' } }) })); return w })();
@@ -5446,7 +5643,7 @@ function renderReport0() {
     const tot = '<td class="n wr-tt" data-l="Total">' + (f1 ? '<b>' + nf0(roundTot(r1, p)) + '</b>' : roundDone(r1) ? wait(r1, 'c') : dash) + (rr ? '<span class="wr-rc">' + (fr ? '<svg class="i"><use href="#i-rec"/></svg>' + nf0(roundTot(rr, p)) : roundDone(rr) ? 'Recount ' + wait(rr, 'r').replace('Waiting · ', 'waiting · ') : 'Recount waiting') + '</span>' : needsRec(it) ? '<span class="wr-rc">Recount waiting</span>' : '') + '</td>';
     const pills = wrPill(d ? (d > 0 ? 'Over' : 'Short') : d === 0 ? 'Equal' : ST[s][0]) + (needsRec(it) ? wrPill('Recount') : rr && s === 'counted' ? wrPill('Recounted') : '');
     return '<tr class="' + (d ? (d < 0 ? 'r-short' : 'r-over') : '') + '">' + picTd(it, p, t, who) + LK.map(z => zoneTd(r1 && r1.loc[z], rr && rr.loc[z], p, finOf('c', z), rr && finOf('r', z), z, !!rr)).join('') + tot +
-      (sys ? '<td class="n sep" data-l="System">' + (it.sys == null ? dash : '<b class="wr-sys">' + nf0(it.sys) + '</b>') + '</td>' + varTd(d, it.sys) : '') + '<td class="sep wr-stc" data-l="Status"><div class="wr-pills">' + pills + '</div></td></tr>';
+      (sys ? sysTd(it) + varTd(d, sysOf(it)) : '') + '<td class="sep wr-stc" data-l="Status"><div class="wr-pills">' + pills + '</div></td></tr>';
   }).join('');
   $('#rTbl').className = 'wr-t' + (RDEN === 'compact' ? ' compact' : '');
   $('#rTbl').innerHTML = head + '<tbody>' + (body || empty(6 + (sys ? 2 : 0), all.length ? null : ['No count list yet', 'Upload a count list in Setup to start counting.'])) + '</tbody>';
@@ -5561,6 +5758,125 @@ function zoneList(zc) {
   $('#rZl').innerHTML = [['', 'All zones', 'apps']].concat(LK.map(z => [z, PLACES[z].en, ZI[z]])).map(z => '<button type="button" role="radio" class="wr-si wr-zi" data-z="' + z[0] + '" aria-checked="' + (RZ === z[0]) + '"><svg class="i"><use href="#i-' + z[2] + '"/></svg><span>' + esc(z[1]) + '</span><em>' + nf0(zc[z[0]] || 0) + '</em></button>').join('');
 }
 $('#rZl').addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (b) { RZ = b.dataset.z; renderReport() } });
+/* ---------- Report: Adjust in POS (counting while the shop sells) ---------- */
+let RV = 'res', AF = 'todo', mvBusy = false, mvTried = false;
+const AOPEN = new Set();
+const adjAvail = () => !DAY && RS !== 'free' && !!P.count && P.count.posSys === S.settings.branch && hasSys();
+const agoTxt = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min ago' };
+function adjView() {
+  const ok = adjAvail();
+  if (!ok) RV = 'res';
+  if (ok && !MV && !mvTried) { mvTried = true; sget('posMoves').then(m => { if (m && m.br === S.settings.branch && !MV) { mvSet(m); if (tab === 'report') renderReport() } }) }
+  $('#rViewS').hidden = !ok; $('#mvBtn').hidden = !ok || RV === 'adj';
+  const todo = ok ? items().filter(it => { const pl = it.pid != null && adjPlan(it); return pl && (pl.st === 'todo' || pl.st === 'wrong') }).length : 0;
+  document.querySelectorAll('#rView [data-v]').forEach(b => { const on = b.dataset.v === RV; b.setAttribute('aria-checked', String(on)); b.setAttribute('aria-pressed', String(on)) });
+  $('#rViewN').textContent = todo ? nf0(todo) : '';
+  $('#mvBtn').disabled = mvBusy;
+  $('#mvBtn').lastChild.textContent = mvBusy ? 'Loading…' : 'Refresh stock & sales';
+  $('#mvBtn').title = MV ? 'Last refreshed ' + hm(MV.to) : 'Load the POS stock now and the sales since the count';
+  $('#v-report').classList.toggle('rv-adj', RV === 'adj');
+  $('#rAdj').hidden = RV !== 'adj';
+  if (RV === 'adj') renderAdj();
+}
+async function mvLoad() {
+  if (mvBusy) return;
+  const br = S.settings.branch, L = items().filter(it => it.pid != null && roundDone(lastR(it.bc)));
+  if (!L.length) { toast('Count some products first', true); return }
+  if (!CLOUD || !user || !POS_SYNC_URL) { toast('Needs the POS connection (online, signed in)', true); return }
+  let from = Infinity;
+  L.forEach(it => { const r = lastR(it.bc); [satOf(it), r.ps ? r.ps.at : 0, t1Of(r)].forEach(t => { if (t && t < from) from = t }) });
+  mvBusy = true; renderReport();
+  try {
+    const idToken = await firebase.auth().currentUser.getIdToken();
+    const r = await (await fetch(POS_SYNC_URL, {method: 'POST', body: JSON.stringify({idToken, branch: br, what: 'moves', from: from - 120000, pids: [...new Set(L.map(it => it.pid))]})})).json();
+    if (!r.ok) throw new Error(r.error || 'Could not load the POS sales');
+    if (!r.moves) throw new Error('Update the POS sync script first (new Code.gs, then Deploy → New version)');
+    const m = {br, from: r.from, to: r.to, at: r.at, stock: r.stock, moves: r.moves};
+    mvSet(m); sset('posMoves', m);
+    toast('POS stock and sales loaded · ' + hm(r.at));
+  } catch (e) { toast(e.message || 'Could not reach the POS sync script', true) }
+  mvBusy = false; renderReport();
+}
+const mvSign = q => (q > 0 ? '+' : q < 0 ? '−' : '') + nf0(Math.abs(q3(q)));
+function mvLine(g, bc, canTick) {
+  const lab = g.k === 'A' ? 'Adjusted to <b>' + nf0(g.set) + '</b>' : '<b class="' + (g.q < 0 ? 'neg' : 'pos') + '">' + mvSign(g.q) + '</b> ' + MVK[g.k];
+  const who = g.mine === false ? '<span class="ad-oth">other outlet</span>' : g.mine === null && g.k !== 'A' ? '<span class="ad-may">maybe other outlet</span>' : '';
+  const tick = canTick && g.k !== 'A' && g.mine !== false ? '<label class="ad-tk"><input type="checkbox" data-tk="' + esc(bc) + '|' + esc(g.d) + '"' + (g.tick ? ' checked' : '') + '>Before count</label>' : '';
+  return '<div class="ad-mv' + (g.mine === false ? ' off' : '') + '"><span class="ad-mt">' + hm(g.t) + '</span><span class="ad-ml">' + lab + ' <small>' + esc(g.d) + (g.note ? ' · ' + esc(g.note) : '') + '</small>' + who + '</span>' + tick + '</div>';
+}
+/* every step of one product, in time order */
+function adjTimeline(it, pl) {
+  const a = pl.a, p = ppcOf(it), ev = [];
+  if (a.p1) ev.push([a.s0, 'Stock loaded on the count list', '<b>' + nf0(a.sys0) + '</b>']);
+  const sold = (x, y) => a.mv.filter(m => m.k === 'S' && m.t > x && m.t <= y);
+  const soldEv = (list) => list.forEach(m => ev.push([m.t, 'Sold' + (m.auto ? ' (POS adjustment)' : ''), '<b class="neg">' + mvSign(m.q) + '</b> <small>' + esc(m.d) + '</small>']));
+  if (a.p1) soldEv(sold(a.s0, a.tc)); else soldEv(sold(a.ps.at, a.tc));
+  a.mv.filter(m => m.k !== 'S' && m.t <= a.tc && (!a.p1 ? m.t > a.ps.at : m.t > a.s0)).forEach(m => ev.push([m.t, MVK[m.k] + (m.mine === false ? ' (other outlet)' : ''), (m.k === 'A' ? 'to <b>' + nf0(m.set) + '</b>' : '<b>' + mvSign(m.q) + '</b>') + ' <small>' + esc(m.d) + '</small>', a.during.indexOf(m) >= 0 ? 'wn' : '']));
+  LK.forEach(k => { const l = a.r.loc[k]; if (own(l)) l.e.forEach(e => ev.push([e.t, 'Counted ' + PLACES[k].en, '<b>' + nf0(e.c * p + e.p) + '</b>' + (e.by ? ' <small>' + esc(e.by) + '</small>' : '')])) });
+  ev.push([a.tc + 1, 'Count time', 'POS <b>' + nf0(a.sc) + '</b> · counted <b>' + nf0(totalOf(it)) + '</b> · difference <b class="' + (pl.D < 0 ? 'neg' : pl.D > 0 ? 'pos' : '') + '">' + sgn(pl.D) + '</b>', 'key']);
+  soldEv(sold(a.tc, a.nAt));
+  pl.docs.forEach(g => ev.push([g.t, MVK[g.k] + (g.mine === false ? ' (other outlet)' : g.tick ? ' (before count)' : ''), (g.k === 'A' ? 'to <b>' + nf0(g.set) + '</b>' : '<b>' + mvSign(g.q) + '</b>') + ' <small>' + esc(g.d) + '</small>']));
+  ev.push([a.nAt + 1, 'POS now', '<b>' + nf0(a.N) + '</b>' + (pl.adj ? '' : ' → set POS to <b>' + nf0(pl.set) + '</b>'), 'key']);
+  ev.sort((x, y) => x[0] - y[0]);
+  return '<ol class="ad-tl">' + ev.map(e => '<li class="' + (e[3] || '') + '"><span>' + hm(e[0]) + '</span><span>' + e[1] + '</span><span>' + e[2] + '</span></li>').join('') + '</ol>';
+}
+function renderAdj() {
+  const box = $('#rAdj'), fresh = MV && Date.now() - MV.to < 5 * 60000;
+  const head = '<div class="ad-h"><div><h3>Adjust stock in POS</h3><p>Type <b>Set POS to</b> into HangPopok as the new quantity. Refresh first: sales keep changing it.</p></div>' +
+    '<div class="ad-r">' + (MV ? '<span class="ad-at' + (fresh ? '' : ' old') + '">Last refreshed ' + hm(MV.to) + ' · ' + agoTxt(MV.to) + '</span>' : '') + '<button type="button" class="btn ad-go" data-mv' + (mvBusy ? ' disabled' : '') + '><svg class="i"><use href="#i-rec"/></svg>' + (mvBusy ? 'Loading…' : 'Refresh stock &amp; sales') + '</button></div></div>';
+  const all = items().filter(it => it.pid != null && status(it) === 'counted').map(it => ({it, pl: adjPlan(it)})).filter(x => x.pl);
+  if (!MV || !all.some(x => x.pl.a.N != null)) {
+    box.innerHTML = head + '<div class="ad-empty"><span class="wr-ei"><svg class="i"><use href="#i-rec"/></svg></span><b>' + (all.length ? 'Load the POS stock and the sales since your count' : 'No counted products yet') + '</b><span>' +
+      (all.length ? nf0(all.length) + ' counted products. Press Refresh stock &amp; sales: the app reads the POS stock now and every sale, delivery and stock out since the count.' : 'Count products on the scanner first. Products counted before this update have no stock saved at count time.') + '</span></div>';
+    return;
+  }
+  const n = {todo: 0, done: 0, none: 0, all: all.length};
+  all.forEach(x => { const s = x.pl.st; if (s === 'todo' || s === 'wrong' || s === 'wait') n.todo++; else if (s === 'done') n.done++; else n.none++ });
+  if (!n[AF] && AF !== 'all') AF = n.todo ? 'todo' : 'all';
+  const show = all.filter(x => (AF === 'all' || (AF === 'todo' ? ['todo', 'wrong', 'wait'].indexOf(x.pl.st) >= 0 : AF === 'done' ? x.pl.st === 'done' : x.pl.st === 'none')) && qHit(x.it))
+    .sort((x, y) => (y.pl.st === 'wrong') - (x.pl.st === 'wrong') || Math.abs(y.pl.D) - Math.abs(x.pl.D));
+  const F = [['todo', 'To adjust', n.todo], ['done', 'Done', n.done], ['none', 'No difference', n.none], ['all', 'All counted', n.all]];
+  const filt = '<div class="ad-f" role="group" aria-label="Show">' + F.map(f => '<button type="button" data-af="' + f[0] + '" aria-pressed="' + (AF === f[0]) + '">' + f[1] + '<em>' + nf0(f[2]) + '</em></button>').join('') + '</div>';
+  const th = '<thead><tr><th class="pn">Product</th><th class="n">Counted</th><th class="n">System at count</th><th class="n">Difference</th><th>Since the count</th><th class="n">POS now</th><th class="n ad-sh">Set POS to</th></tr></thead>';
+  const body = show.map(x => {
+    const it = x.it, pl = x.pl, a = pl.a, p = ppcOf(it), open = AOPEN.has(it.bc);
+    const pill = pl.st === 'wait' ? '<span class="wr-pill prog"><i></i>Counted after the last refresh</span>' : pl.st === 'done' ? wrPill('Done') : pl.st === 'wrong' ? '<span class="wr-pill bad"><i></i>Adjusted ' + nf0(pl.adj.set) + ', expected ' + nf0(pl.exp) + '</span>' : pl.st === 'none' ? '<span class="wr-pill good"><i></i>No difference</span>' : '<span class="wr-pill warn"><i></i>To adjust</span>';
+    const chk = (pl.check && pl.st !== 'done' ? '<span class="wr-pill ad-chk"><i></i>Check</span>' : '') + (pl.st !== 'done' && pendRec(it) ? wrPill('Recount') : '');
+    const set = pl.st === 'wait' ? '<b class="ad-no">Refresh</b>' : pl.st === 'done' ? '<b class="ad-ok">✓ ' + nf0(pl.adj.set) + '</b><small>' + hm(pl.adj.t) + ' · ' + esc(pl.adj.d) + '</small>' : pl.st === 'wrong' ? '<b class="ad-bad">' + nf0(pl.exp) + '</b><small>set ' + nf0(pl.adj.set) + ' at ' + hm(pl.adj.t) + '</small>' : '<b class="ad-set">' + nf0(pl.set) + '</b>';
+    const docs = a.N == null ? '<span class="ad-no">Press Refresh stock &amp; sales</span>' : '<div class="ad-mv ad-sold"><span class="ad-mt"></span><span class="ad-ml"><b class="' + (a.sold2 ? 'neg' : '') + '">' + (a.sold2 ? '−' + nf0(a.sold2) : '0') + '</b> Sold</span></div>' + pl.docs.sort((g, h) => g.t - h.t).map(g => mvLine(g, it.bc, true)).join('');
+    const warn = (a.during && a.during.length ? '<div class="ad-w">' + a.during.map(m => mvSign(m.q) + ' ' + MVK[m.k].toLowerCase() + ' at ' + hm(m.t) + ' (' + esc(m.d) + ')').join(', ') + ' while counting: check</div>' : '') +
+      (a.ok23 === false ? '<div class="ad-w">The POS stock does not add up with its documents: check before typing</div>' : '');
+    return '<tr class="ad-row' + (open ? ' open' : '') + '" data-bc="' + esc(it.bc) + '"><td class="pn" data-l="Product"><div class="wr-pc">' + zpic(it, 'wr-pic') + '<div class="wr-pn"><b title="' + esc(nm(it)) + '">' + esc(nm(it)) + '</b><span class="wr-bc">' + esc(it.bc) + (p > 1 ? '<i>1 ctn = ' + p + ' pcs</i>' : '') + '</span>' + (a.N == null ? '' : '<button type="button" class="ad-more" data-tl aria-expanded="' + open + '">' + (open ? 'Hide steps' : 'Show steps') + '</button>') + '</div></div></td>' +
+      '<td class="n" data-l="Counted"><b>' + nf0(totalOf(it)) + '</b><small>' + hm(a.tc) + '</small></td>' +
+      '<td class="n" data-l="System at count"><b>' + nf0(a.sc) + '</b>' + (a.p1 ? '<small>' + nf0(a.sys0) + ' at ' + hm(a.s0) + (a.sold1 ? ' · sold ' + nf0(a.sold1) : '') + '</small>' : '') + '</td>' +
+      '<td class="n ' + (pl.D < 0 ? 'neg' : pl.D > 0 ? 'pos' : 'zero') + '" data-l="Difference"><b>' + sgn(pl.D) + '</b></td>' +
+      '<td class="ad-mvc" data-l="Since the count">' + docs + warn + '</td>' +
+      '<td class="n" data-l="POS now">' + (a.N == null ? dash : '<b>' + nf0(a.N) + '</b><small>' + hm(a.nAt) + '</small>') + '</td>' +
+      '<td class="n ad-sc" data-l="Set POS to"><div class="ad-sv">' + set + '</div><div class="wr-pills">' + pill + chk + '</div></td></tr>' +
+      (open && a.N != null ? '<tr class="ad-tlr"><td colspan="7">' + adjTimeline(it, pl) + '</td></tr>' : '');
+  }).join('');
+  const miss = items().filter(it => it.pid != null && status(it) === 'counted' && !adjOf(it)).length;
+  box.innerHTML = head + (fresh ? '' : '<div class="ad-old"><svg class="i"><use href="#i-warn"/></svg>Refreshed ' + agoTxt(MV.to) + '. Press Refresh stock &amp; sales again just before you type in HangPopok.</div>') + filt +
+    (miss ? '<p class="ad-miss">' + nf0(miss) + (miss === 1 ? ' counted product has' : ' counted products have') + ' no POS stock saved at count time (counted before this update, or without internet). Compare them in Count result.</p>' : '') +
+    '<div class="wr-tw"><table class="wr-t ad-t">' + th + '<tbody>' + (body || empty(7, AF === 'todo' ? ['Nothing to adjust', 'Every counted product matches the POS, or is done.'] : null)) + '</tbody></table></div>';
+}
+$('#rView').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; RV = b.dataset.v; renderReport() });
+$('#mvBtn').addEventListener('click', mvLoad);
+$('#rAdj').addEventListener('click', e => {
+  if (e.target.closest('[data-mv]')) { mvLoad(); return }
+  const f = e.target.closest('[data-af]'); if (f) { AF = f.dataset.af; renderReport(); return }
+  const t = e.target.closest('[data-tl]'); if (t) { const bc = t.closest('tr').dataset.bc; if (AOPEN.has(bc)) AOPEN.delete(bc); else AOPEN.add(bc); renderReport() }
+});
+$('#rAdj').addEventListener('change', e => {
+  const c = e.target.closest('input[data-tk]'); if (!c) return;
+  const i = c.dataset.tk.lastIndexOf('|'), bc = c.dataset.tk.slice(0, i), d = c.dataset.tk.slice(i + 1), r = lastR(bc);
+  if (!r) return;
+  r.tk = Object.assign({}, r.tk || {});
+  if (c.checked) r.tk[d] = 1; else delete r.tk[d];
+  if (!Object.keys(r.tk).length) delete r.tk;
+  ADJ.clear(); cloudPut(bc); save(); renderReport();
+});
+
 const SNEED = ['short', 'over', 'pct', 'sys'];
 function sortPop() {
   const sys = RS === 'free' ? freeRows(freeList()).some(x => x.sys != null) : hasSys();
