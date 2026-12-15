@@ -663,7 +663,7 @@ const FB_CONFIG = {
 };
 
 /* ============================ the calculation ============================ */
-/* a scheme: {from, to, unit: '$' | 'ctn', tg: [target of each month], ben: [rewards], co: {month: {a: $, q: cartons}} = the company's own number, ok: {key: 1}, got: {key: {…}}}
+/* a scheme: {from, to, unit: '$' | 'ctn', tg: [target of each month], ben: [rewards], co: {month: {a: $, q: cartons, d: day it was typed}} = the company's own number, ok: {key: 1}, got: {key: {…}}}
    a reward: {id, n: name, t: 'pct' | 'fix' | 'ctn' | 'gift', v, b: base cartons, g: goods, q: how many, w: value of one,
      when: 'm' every month | 'e' at the end | 'i' on every invoice,
      need: 't' target reached | 'm' every month reached | 'a' always | 'x' another condition (ticked by hand, text in c) | 'y' target reached + another condition, lo: % of purchases when the target is missed} */
@@ -684,10 +684,14 @@ function worth(b, a, q) { return b.t === 'pct' ? a * (+b.v || 0) / 100 : b.t ===
 function calc(s, hp, td, rate) {
   const C = s.unit === 'ctn', P = months(s.from, s.to), has = v => v != null && v !== '';
   const M = P.map((p, i) => {
-    const c = (s.co || {})[i] || {}, h = (hp && hp[i]) || {}, q = has(c.q) ? +c.q : has(h.q) ? h.q : null, a = has(c.a) ? +c.a : has(h.a) ? h.a : null, v = C ? q : a, t = +((s.tg || [])[i]) || 0;
-    return {i, a: p.a, b: p.b, t, q: q || 0, usd: a || 0, v: v || 0, known: v != null, src: has(C ? c.q : c.a) ? 'c' : v != null ? 'h' : '', hit: t > 0 && (v || 0) >= t - EPS, st: td < p.a ? 'next' : td > p.b ? 'past' : 'now'};
+    const c = (s.co || {})[i] || {}, h = (hp && hp[i]) || {}, t = +((s.tg || [])[i]) || 0;
+    /* the company's number counts. But a number typed before the month was over is soon old: then HangPopok is used when it is higher, and the rest is "not counted yet" */
+    const day = c.d || (s.at ? ymd(s.at) : ''), early = !!day && day <= p.b, pick = (x, y) => has(x) ? (early && has(y) && y > +x + 0.005 ? y : +x) : has(y) ? y : null;
+    const q = pick(c.q, h.q), a = pick(c.a, h.a), v = C ? q : a, cv = C ? c.q : c.a, pend = has(cv) && v > +cv + 0.005 ? v - +cv : 0;
+    return {i, a: p.a, b: p.b, t, q: q || 0, usd: a || 0, v: v || 0, known: v != null, pend, src: has(cv) && !pend ? 'c' : v != null ? 'h' : '', hit: t > 0 && (v || 0) >= t - EPS, st: td < p.a ? 'next' : td > p.b ? 'past' : 'now'};
   });
   const o = {C, M, n: M.length, T: sumA(M, m => m.t), V: sumA(M, m => m.v), A: sumA(M, m => m.usd), Q: sumA(M, m => m.q), known: M.some(m => m.known)};
+  o.pend = sumA(M, m => m.pend); o.pm = M.filter(m => m.pend);
   o.left = Math.max(0, o.T - o.V); if (o.left < EPS) o.left = 0;
   o.hit = o.T > 0 && !o.left; o.every = M.length > 0 && M.every(m => m.hit); o.missed = M.filter(m => m.st === 'past' && m.known && !m.hit);
   o.st = td < s.from ? 'next' : td > s.to ? 'end' : 'run'; o.days = o.st === 'run' ? daysBetween(td, s.to) : o.st === 'next' ? daysBetween(td, s.from) : 0;
@@ -873,11 +877,14 @@ $('#lImp').addEventListener('click', () => $('#lFile').click());
 $('#lFile').addEventListener('change', async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return; const o = J(await f.text(), null);
   if (!o || o.app !== 'baby-town-schemes' || !Array.isArray(o.schemes)) return toast('This file has no schemes in it.', true);
-  const N = o.schemes.filter(s => s && s.id && s.n && s.from && s.to), add = N.filter(s => !SCH.has(s.id)), skip = N.length - add.length;
-  if (!add.length) return toast('These schemes are already in the app.', true);
-  const v = await ask('Add ' + pl(add.length, 'scheme') + '?', add.map(s => s.n).join(', ') + (skip ? '. ' + pl(skip, 'scheme') + ' already in the app ' + (skip === 1 ? 'is' : 'are') + ' not changed.' : ''), [{v: 1, label: 'Add', cls: 'pri'}, {v: 0, label: 'Cancel'}]); if (!v) return;
-  const now = Date.now(); add.forEach((s, i) => { s.at = now + i; s.by = uid(); SCH.set(s.id, s) }); dirty(); F.st = 'all'; render();
-  try { for (const s of add) await fdb.collection('schemes').doc(s.id).set(s); for (const p of (o.pics || []).filter(p => add.some(s => s.id === p.sid))) await fdb.collection('schemepics').doc(p.id || nid()).set({sid: p.sid, d: p.d, at: now, by: uid()}); toast(pl(add.length, 'scheme') + ' added') } catch (er) { dErr(er) }
+  const N = o.schemes.filter(s => s && s.id && s.n && s.from && s.to), add = N.filter(s => !SCH.has(s.id)), fill = can('sc.edit') ? N.filter(s => s.sup && SCH.has(s.id) && !SCH.get(s.id).sup) : [], skip = N.length - add.length - fill.length;
+  if (!add.length && !fill.length) return toast('These schemes are already in the app.', true);
+  const v = await ask(add.length ? 'Add ' + pl(add.length, 'scheme') + '?' : 'Set the company of ' + pl(fill.length, 'scheme') + '?', (add.length ? add.map(s => s.n).join(', ') + (fill.length ? '. And set the company of: ' : '') : '') + fill.map(s => SCH.get(s.id).n + ' → ' + s.sup).join('; ') + (skip ? '. ' + pl(skip, 'scheme') + ' already in the app ' + (skip === 1 ? 'is' : 'are') + ' not changed.' : ''), [{v: 1, label: add.length ? 'Add' : 'Set', cls: 'pri'}, {v: 0, label: 'Cancel'}]); if (!v) return;
+  const now = Date.now(); add.forEach((s, i) => { s.at = now + i; s.by = uid(); SCH.set(s.id, s) });
+  /* a scheme that has no company yet gets its name, company and product word from the file; nothing else changes */
+  fill.forEach(s => { const c = SCH.get(s.id); snapped.delete(c.id); saveS(c, {n: s.n, sup: s.sup, kw: s.kw || ''}) });
+  dirty(); F.st = 'all'; render();
+  try { for (const s of add) await fdb.collection('schemes').doc(s.id).set(s); for (const p of (o.pics || []).filter(p => add.some(s => s.id === p.sid))) await fdb.collection('schemepics').doc(p.id || nid()).set({sid: p.sid, d: p.d, at: now, by: uid()}); toast([add.length ? pl(add.length, 'scheme') + ' added' : '', fill.length ? pl(fill.length, 'scheme') + ' updated' : ''].filter(Boolean).join(', ')) } catch (er) { dErr(er) }
 });
 
 /* ============================ one scheme ============================ */
@@ -886,7 +893,8 @@ function stepH(s, o) {
   const H = [], nr = o.nr, km = t => '<span class="km">' + t + '</span>', bx = (c, i, t, k, sm) => '<div class="sb ' + c + '">' + ic(i) + '<div><b class="l">' + t + '</b>' + (k ? km(k) : '') + (sm ? '<small>' + sm + '</small>' : '') + '</div></div>';
   if (o.st === 'next') return bx('n', 'cal', 'Starts on ' + dmy(s.from) + '.', 'ចាប់ផ្តើមថ្ងៃ ' + dmy(s.from) + '។');
   if (!o.known && o.T) H.push(bx('y', 'alert', 'No purchases yet. Type what you bought in the table below.', 'មិនទាន់មានលេខទិញទេ។ សូមបញ្ចូលលេខទិញក្នុងតារាងខាងក្រោម។'));
-  if (o.st === 'end') { if (o.known) H.push(o.hit ? bx('g', 'ok', 'The target is reached.', 'ទិញដល់គោលដៅហើយ។') : bx('n', 'info', 'Ended ' + vt(o.C, o.left) + ' below the target.', 'ផុតកំណត់ ហើយនៅខ្វះ ' + vt(o.C, o.left) + '។')); return H.join('') }
+  if (o.st === 'end' && !o.pend) { if (o.known) H.push(o.hit ? bx('g', 'ok', 'The target is reached.', 'ទិញដល់គោលដៅហើយ។') : bx('n', 'info', 'Ended ' + vt(o.C, o.left) + ' below the target.', 'ផុតកំណត់ ហើយនៅខ្វះ ' + vt(o.C, o.left) + '។')); return H.join('') }
+  if (o.st === 'end') H.push(o.hit ? bx('g', 'ok', 'The target is reached, if the company counts everything.', 'ទិញដល់គោលដៅ ប្រសិនបើក្រុមហ៊ុនរាប់ទាំងអស់។') : bx('n', 'info', 'Ended ' + vt(o.C, o.left) + ' below the target.', 'ផុតកំណត់ ហើយនៅខ្វះ ' + vt(o.C, o.left) + '។'));
   o.steps.forEach(x => {
     const g = x.gift.map(giftTx).join(', '), more = vt(o.C, x.gap), gp = x.inc != null ? x.inc : x.gap, gn = x.gain + (x.plus || 0), $g = o.C ? gp * o.rate : gp, sm = [];
     if (x.plus > .004) sm.push('The total target is then reached too: ' + usx(x.plus) + ' more reward.');
@@ -896,9 +904,11 @@ function stepH(s, o) {
     if (nr && (o.C ? nr.ctn : nr.usd) > 0) sm.push('The extra purchase is about ' + pl(Math.round(gp / ((o.C ? nr.ctn : nr.usd) / 30.4)), 'day') + ' of your normal sales.');
     H.push(bx('', 'target', en, k, sm.join(' ')));
   });
+  if (o.pend) { const ms = o.pm.map(m => mLab(m)).join(' and '), lf = Math.max(0, o.T - o.V + o.pend);
+    H.push('<div class="sb y">' + ic('truck') + '<div style="flex:1"><b class="l">' + vt(o.C, o.pend) + ' is in HangPopok but not in the company’s number yet (' + ms + ').</b>' + km('មាន ' + vt(o.C, o.pend) + ' ក្នុង HangPopok ប៉ុន្តែមិនទាន់មានក្នុងលេខរបស់ក្រុមហ៊ុនទេ។ សូមផ្ញើបញ្ជីទំនិញនេះឱ្យក្រុមហ៊ុនពិនិត្យ។') + '<small>Send them the stock orders. ' + (o.T && lf > EPS ? 'If they do not count it, ' + vt(o.C, lf) + ' is left to buy, not ' + vt(o.C, o.left) + '.' : '') + '</small>' + (s.sup && o.h && o.h.L.length ? '<button type="button" class="btn sm" data-d="copyo" style="margin-top:10px">' + ic('copy', 15) + 'Copy stock orders</button>' : '') + '</div></div>') }
   const low = o.missed.map(m => mLab(m));
   if (low.length && o.steps.some(x => x.k === 'e')) H.push(bx('y', 'alert', 'Ask the company first: ' + low.join(' and ') + (low.length > 1 ? ' were' : ' was') + ' below the monthly target.', 'សូមសួរក្រុមហ៊ុនជាមុនសិន ព្រោះមានខែដែលទិញមិនដល់គោលដៅ។', 'Buy more only if they say the total of all months is what counts.'));
-  if (!o.steps.length && o.known) { const lost = o.L.some(x => x.need === 'm' && x.st === 'lost'); H.push(o.hit ? bx('g', 'ok', 'The target is reached. You can stop buying for this scheme.', 'ទិញដល់គោលដៅហើយ។') : lost ? bx('y', 'alert', low.join(' and ') + (low.length > 1 ? ' were' : ' was') + ' below the target, so the reward is lost. Do not buy more only for this scheme.', 'មានខែមិនដល់គោលដៅ ដូច្នេះមិនបានរង្វាន់ទេ។ កុំទិញបន្ថែមដើម្បីតែ Scheme នេះ។') : '') }
+  if (o.st === 'run' && !o.steps.length && o.known) { const lost = o.L.some(x => x.need === 'm' && x.st === 'lost'); H.push(o.hit ? bx('g', 'ok', 'The target is reached. You can stop buying for this scheme.', 'ទិញដល់គោលដៅហើយ។') : lost ? bx('y', 'alert', low.join(' and ') + (low.length > 1 ? ' were' : ' was') + ' below the target, so the reward is lost. Do not buy more only for this scheme.', 'មានខែមិនដល់គោលដៅ ដូច្នេះមិនបានរង្វាន់ទេ។ កុំទិញបន្ថែមដើម្បីតែ Scheme នេះ។') : '') }
   return H.join('');
 }
 const CST = {due: 'To collect', got: 'Received', check: 'Check', won: 'Reached', lost: 'Lost', inv: 'Off invoice', nodata: 'No purchases'};
@@ -920,6 +930,11 @@ function renderDet() {
       '<td class="n">' + (by ? num(m.i, C ? 'q' : 'a', cv, m.st === 'next' ? '' : hp && hv != null ? '' : 'type here', mLab(m) + (hp ? ' company number' : ' bought')) : cv == null ? '–' : vt(C, cv)) + '</td>' + (uq ? '<td class="n">' + (by ? num(m.i, 'a', c.a, h && h.a ? r2(h.a) : '$', mLab(m) + ' dollars') : c.a == null ? '–' : usx(c.a)) + '</td>' : '') +
       (hp ? '<td class="n">' + (df == null ? '–' : Math.abs(df) < .01 ? '<span style="color:var(--ok)">Same</span>' : '<b class="v ' + (Math.abs(df) > m.t * .01 ? 'red' : 'mut') + '">' + (df > 0 ? '+' : '−') + vt(C, Math.abs(df)) + '</b>') + '</td>' : '') +
       '<td class="n">' + (m.st === 'next' && !m.v ? '–' : !m.known ? '–' : m.hit ? '<span class="pill p-hit"><i></i>Reached</span>' : '<b class="v" style="color:' + (m.st === 'past' ? 'var(--bad)' : 'var(--ink)') + '">' + vt(C, gap) + '</b><small>' + (m.st === 'past' ? 'missed' : 'left') + '</small>') + '</td></tr>' };
+  /* total of all months, and months that differ only because one delivery is counted in another month */
+  const sumC = f => o.M.reduce((x, m) => { const v = f(m); return v == null ? x : (x || 0) + v }, null), cOf = m => { const c = (s.co || {})[m.i] || {}, v = C ? c.q : c.a; return v == null ? null : +v }, hOf = m => { const h = hp && o.h.M[m.i]; return h ? (C ? h.q : h.a) : null };
+  const tc = sumC(cOf), th = sumC(hOf), both = o.M.filter(m => cOf(m) != null && hOf(m) != null), td = both.length ? sumA(both, m => cOf(m) - hOf(m)) : null;
+  const trow = o.n > 1 ? '<tr class="sumr"><td>Total</td><td class="n">' + vt(C, o.T) + '</td>' + (hp ? '<td class="n">' + (th == null ? '–' : vt(C, th)) + '</td>' : '') + '<td class="n">' + (tc == null ? '–' : vt(C, tc)) + '</td>' + (uq ? '<td class="n">' + (o.A ? usx(o.A) : '–') + '</td>' : '') + (hp ? '<td class="n">' + (td == null ? '–' : Math.abs(td) < (C ? .05 : 2) ? 'Same' : (td > 0 ? '+' : '−') + vt(C, Math.abs(td))) + '</td>' : '') + '<td class="n">' + (!o.known ? '–' : o.left ? vt(C, o.left) : 'Done') + '</td></tr>' : '';
+  let shift = ''; both.forEach((m, i) => { const n = both[i + 1]; if (!n || shift) return; const x = cOf(m) - hOf(m), y = cOf(n) - hOf(n); if (Math.abs(x) > m.t * .01 && Math.abs(x + y) <= (C ? .05 : 2)) shift = mLab(m) + ' and ' + mLab(n) + ' differ by the same amount, so the company counts ' + vt(C, C ? Math.abs(x) : Math.round(Math.abs(x))) + ' in the other month. The total is the same.' });
   const anyM = (s.ben || []).some(x => x.when === 'm'), anyE = (s.ben || []).some(x => x.when !== 'm'), cell = (bn, m) => { const x = o.L.find(y => y.b === bn && (m ? y.m && y.m.i === m.i : !y.m)); return x ? cellH(x, o) : '<span class="mut">–</span>' };
   const fl = bn => sumA(o.L.filter(y => y.b === bn), y => y.full), nr = o.nr, per = nr ? (C ? nr.ctn : nr.usd) : 0, tm = o.n ? o.T / o.n : 0, rt = per > 0 ? tm / per : 0;
   const pics = PICS.get(s.id), qs = s.qs || [];
@@ -927,8 +942,8 @@ function renderDet() {
     '<div class="hero"><div><h4>Bought</h4><div class="bg">' + (o.known ? vt(C, o.V) : '–') + ' <em>of ' + vt(C, o.T) + '</em></div>' + barH(o) + '<div class="ft">' + (o.T && o.left ? '<span>Left to buy <b>' + vt(C, o.left) + '</b></span>' : '') + (o.st === 'run' && o.left ? '<span>Should be at <b>' + vt(C, C ? Math.round(o.exp * 10) / 10 : Math.round(o.exp)) + '</b> today</span>' : '') + (C && o.A ? '<span>Worth <b>' + usx(o.A) + '</b></span>' : '') + '</div></div>' +
     '<div class="rw"><div><h4>Reward now</h4><div class="bg">' + (o.known || o.now ? usx(o.now) : '–') + '</div></div>' + ic('arr', 22) + '<div><h4>Reward at target</h4><div class="bg" style="color:#5925dc">' + fullTx(o) + '</div></div></div></div>' +
     '<div class="stp">' + stepH(s, o) + '</div></div>' +
-    '<div class="dg"><div><div class="card gr"><div class="sec"><h3>Purchases by month</h3></div><div class="tw sc"><table class="t"><thead><tr><th>Month</th><th class="n">Target</th>' + (hp ? '<th class="n">HangPopok</th>' : '') + '<th class="n">' + (hp ? 'Company’s number' : 'Bought' + (C ? ' (ctn)' : ' ($)')) + '</th>' + (uq ? '<th class="n">Bought ($)</th>' : '') + (hp ? '<th class="n">Difference</th>' : '') + '<th class="n">Left</th></tr></thead><tbody>' + o.M.map(mrow).join('') + '</tbody></table></div>' +
-    (hp || by ? '<div class="hlp">' + (hp ? 'When you type the company’s number, the app uses it instead of HangPopok.' : s.sup && hpOn ? 'HangPopok has no stock order from this company name. Check the company in Edit.' : !s.sup ? 'Choose the company in Edit, so HangPopok can fill in the purchases.' : 'Type the number from the company’s app, or add up your invoices.') + (hp && C && o.h.np.length ? ' ' + pl(o.h.np.length, 'product') + ' without a carton size ' + (o.h.np.length === 1 ? 'is' : 'are') + ' not counted. Set it in the Order app.' : '') + '</div>' : '') + '</div>' +
+    '<div class="dg"><div><div class="card gr"><div class="sec"><h3>Purchases by month</h3></div><div class="tw sc"><table class="t"><thead><tr><th>Month</th><th class="n">Target</th>' + (hp ? '<th class="n">HangPopok</th>' : '') + '<th class="n">' + (hp ? 'Company’s number' : 'Bought' + (C ? ' (ctn)' : ' ($)')) + '</th>' + (uq ? '<th class="n">Bought ($)</th>' : '') + (hp ? '<th class="n">Difference</th>' : '') + '<th class="n">Left</th></tr></thead><tbody>' + o.M.map(mrow).join('') + trow + '</tbody></table></div>' +
+    (hp || by ? '<div class="hlp">' + (hp ? (shift ? '<b style="font-weight:600;color:var(--ink2)">' + esc(shift) + '</b><br>' : '') + 'The app uses the company’s number. While a month is running, it uses HangPopok when that is higher.' : s.sup && hpOn ? 'HangPopok has no stock order from this company name. Check the company in Edit.' : !s.sup ? 'Choose the company in Edit, so HangPopok can fill in the purchases.' : 'Type the number from the company’s app, or add up your invoices.') + (hp && C && o.h.np.length ? ' ' + pl(o.h.np.length, 'product') + ' without a carton size ' + (o.h.np.length === 1 ? 'is' : 'are') + ' not counted. Set it in the Order app.' : '') + '</div>' : '') + '</div>' +
     '<div class="card gr"><div class="sec"><h3>Rewards</h3></div><div class="tw sc"><table class="t rwt"><thead><tr><th>Reward</th>' + (anyM ? o.M.map(m => '<th class="c">' + mLab(m) + '</th>').join('') : '') + (anyE ? '<th class="c">' + (anyM ? 'At the end' : 'Now') + '</th>' : '') + '<th class="n">At target</th></tr></thead><tbody>' +
     (s.ben || []).map(bn => '<tr><td class="rn"><b>' + esc(bn.n || 'Reward') + '</b><small>' + esc(ruleTx(bn)) + '</small></td>' + (anyM ? o.M.map(m => '<td class="c">' + (bn.when === 'm' ? cell(bn, m) : '<span class="mut">–</span>') + '</td>').join('') : '') + (anyE ? '<td class="c">' + (bn.when !== 'm' ? cell(bn) : '<span class="mut">–</span>') + '</td>' : '') + '<td class="n"><b class="v">' + (fl(bn) > .004 ? usx(fl(bn)) : bn.t === 'gift' ? 'Goods' : '–') + '</b></td></tr>').join('') +
     '<tr class="sumr"><td>Total</td>' + (anyM ? o.M.map(m => '<td class="c">' + usx(sumA(o.L.filter(x => x.m && x.m.i === m.i && !x.cond), x => x.got ? +x.got.a || 0 : x.now)) + '</td>').join('') : '') + (anyE ? '<td class="c">' + usx(sumA(o.L.filter(x => !x.m && !x.cond), x => x.got ? +x.got.a || 0 : x.now)) + '</td>' : '') + '<td class="n">' + usx(o.full) + '</td></tr></tbody></table></div>' +
@@ -944,6 +959,7 @@ function renderDet() {
   if (!pics) loadPics(s.id);
 }
 let soN = 8;
+const cOf2 = (s, m, C) => { const c = (s.co || {})[m.i] || {}; return +(C ? c.q : c.a) || 0 };
 async function loadPics(id) { if (loadPics[id]) return; loadPics[id] = 1; try { const q = await fdb.collection('schemepics').where('sid', '==', id).get(); PICS.set(id, q.docs.map(d => Object.assign({id: d.id}, d.data())).sort((a, b) => a.at - b.at)) } catch (e) { PICS.set(id, []) } loadPics[id] = 0; later() }
 /* photos are made smaller, so one photo is about 150–300 KB */
 function shrink(f) { return new Promise((ok, no) => { const u = URL.createObjectURL(f), im = new Image(); im.onload = () => { URL.revokeObjectURL(u); let w = 1500, q = .72, d = ''; for (let i = 0; i < 6; i++) { const k = Math.min(1, w / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); d = c.toDataURL('image/jpeg', q); if (d.length < 600000) break; w *= .8; q -= .04 } d.length < 900000 ? ok(d) : no(new Error('This photo is too big.')) }; im.onerror = () => { URL.revokeObjectURL(u); no(new Error('This file is not a photo.')) }; im.src = u }) }
@@ -952,7 +968,7 @@ async function copyTx(t, m) { try { await navigator.clipboard.writeText(t) } cat
 const qList = s => JSON.parse(JSON.stringify(s.qs || []));
 $('#lDet').addEventListener('change', e => {
   const s = SCH.get(sid), t = e.target; if (!s) return;
-  if (t.dataset.m != null) { const v = t.value === '' ? null : Math.max(0, r2(+t.value)); if (t.value !== '' && !isFinite(v)) return; setTimeout(() => saveS(s, {co: {[t.dataset.m]: {[t.dataset.k]: v}}}), 0); return }
+  if (t.dataset.m != null) { const v = t.value === '' ? null : Math.max(0, r2(+t.value)); if (t.value !== '' && !isFinite(v)) return; const o2 = ((s.co || {})[t.dataset.m] || {})[t.dataset.k === 'a' ? 'q' : 'a']; setTimeout(() => saveS(s, {co: {[t.dataset.m]: {[t.dataset.k]: v, d: v === null && o2 == null ? null : today()}}}), 0); return }
   if (t.dataset.qd != null) { const Q = qList(s); if (t.checked) Q[+t.dataset.qd].d = 1; else delete Q[+t.dataset.qd].d; return void saveS(s, {qs: Q}) }
   if (t.dataset.qa != null) { const Q = qList(s), x = Q[+t.dataset.qa]; x.a = t.value.trim(); if (x.a) x.d = 1; else { delete x.a; delete x.d } setTimeout(() => saveS(s, {qs: Q}), 0) }
 });
@@ -971,6 +987,7 @@ $('#lDet').addEventListener('click', async e => {
     case 'more': soN = 999; render(); break;
     case 'pic': addPics(); break;
     case 'usual': saveS(s, {qs: usualQ(s)}); break;
+    case 'copyo': { const o = calcS(s), L = o.h.L.filter(v => o.pm.some(m => m.i === v.m)).slice().reverse(), C = o.C; copyTx(s.n + '\n' + o.pm.map(m => mLab(m)).join(', ') + '\n\n' + L.map(v => dmy(v.d) + ' · ' + v.c + ' · ' + (C ? n1(v.q) + ' ctn · ' : '') + usd(v.a)).join('\n') + '\n\nសរុប / Total: ' + (C ? n1(sumA(L, v => v.q)) + ' ctn · ' : '') + usd(sumA(L, v => v.a)) + '\nលេខក្រុមហ៊ុន / Your number: ' + vt(C, sumA(o.pm, m => cOf2(s, m, C))) + '\nសូមពិនិត្យ ព្រោះនៅខ្វះ / Please check, not counted yet: ' + vt(C, o.pend), 'Copied. Paste it in Telegram to the company.'); break }
     case 'copyq': copyTx(s.n + '\n\n' + (s.qs || []).filter(y => !y.d).map((y, i) => (i + 1) + '. ' + (y.k || y.q)).join('\n'), 'Copied. Paste it in Telegram to the company.'); break;
     case 'addq': box('<h3>Add a question</h3><form id="qF" style="margin-top:12px"><textarea class="in" name="q" rows="3" maxlength="300" required style="height:auto;padding:10px 12px"></textarea><div class="dact"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri">Add</button></div></form>'); $('#qF').q.focus(); $('#qF').addEventListener('submit', ev => { ev.preventDefault(); const t = ev.target.q.value.trim(); if (!t) return; closeBox(); saveS(s, {qs: qList(s).concat({q: t})}) }); break;
     case 'del': { const v = await ask('Delete ' + s.n + '?', 'The scheme, its received rewards and its photos are removed for everyone.', [{v: 1, label: 'Delete', cls: 'dang'}, {v: 0, label: 'Cancel'}]); if (!v) break; const P = PICS.get(s.id) || []; SCH.delete(s.id); dirty(); go('list'); toast(s.n + ' deleted'); fdb.collection('schemes').doc(s.id).delete().catch(dErr); P.forEach(p => fdb.collection('schemepics').doc(p.id).delete().catch(() => {})); break }
