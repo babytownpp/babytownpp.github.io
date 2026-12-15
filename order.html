@@ -164,6 +164,14 @@ h1 .km{font-size:15px;font-weight:500;color:var(--mut);letter-spacing:0;margin-l
 .t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
 table.t th{position:sticky;top:68px;z-index:3;background:var(--ac);color:#fff;padding:10px 10px;font-size:12.5px;font-weight:600;text-align:left;line-height:1.25;vertical-align:middle}
 table.t th.n,table.t td.n{text-align:right}
+.srt{display:flex;gap:8px}.srt .sel{flex:1}.srt .btn{flex:none;width:42px;min-height:42px;padding:0;font-size:17px}
+th.so{padding-top:0!important;padding-bottom:0!important}
+th.so button{position:relative;display:inline-flex;align-items:center;justify-content:flex-end;min-height:46px;margin:0 -8px 0 -4px;padding:4px 11px 4px 4px;white-space:nowrap;border:0;border-radius:7px;background:none;color:#fff;font:inherit;text-align:right;cursor:pointer}
+th.so button:hover{background:rgba(255,255,255,.14)}
+th.so button:focus-visible{outline-color:#fff;outline-offset:-2px}
+th.so i{position:absolute;right:1px;top:50%;margin-top:-5px;width:8px;font-style:normal;font-size:9px;line-height:1;opacity:.6;text-align:center}
+th.so.on button{background:rgba(255,255,255,.2)}
+th.so.on i{opacity:1}
 table.t td{padding:11px 10px;border-bottom:1px solid var(--ln2);vertical-align:middle;font-variant-numeric:tabular-nums;background:#fff}
 table.t tbody tr:last-child td{border-bottom:0}
 table.t tbody tr:hover td{background:#fafbfc}
@@ -288,7 +296,7 @@ body.hasbar .toast{bottom:92px}
 .ftg{display:none}
 #pr{display:none}
 @media(max-width:1500px){.kc b{font-size:32px}.lay{grid-template-columns:248px minmax(0,1fr);gap:18px}.fp{padding:4px 16px 8px}table.t th,table.t td{padding-left:8px;padding-right:8px}.pic{width:50px;height:50px}.pn{min-width:200px}}
-@media(max-width:1240px){
+@media(max-width:1340px){
   .lay{grid-template-columns:minmax(0,1fr);gap:14px}
   .fp{position:static;max-height:none;overflow:visible;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 16px}
   .fs{border-bottom:0;padding:12px 0}
@@ -432,7 +440,7 @@ body.hasbar .toast{bottom:92px}
         <div class="fs"><h4>Supplier</h4><div class="sel" id="sSupW"><select id="sSup" aria-label="Supplier"></select></div></div>
         <div class="fs st"><h4>Status</h4><div class="sl" id="sSt" role="radiogroup" aria-label="Status"></div></div>
         <div class="fs"><h4>Group</h4><div class="sel" id="sGrpW"><select id="sGrp" aria-label="Group"></select></div></div>
-        <div class="fs"><h4>Sort by</h4><div class="sel"><select id="sSort" aria-label="Sort by"><option value="urg">Most urgent first</option><option value="best">Best sellers first</option><option value="sup">Supplier</option><option value="name">Product name</option></select></div></div>
+        <div class="fs"><h4>Sort by</h4><div class="srt"><div class="sel"><select id="sSort" aria-label="Sort by"><option value="urg">Most urgent first</option><option value="best">Best sellers first</option><option value="sup">Supplier</option><option value="name">Product name</option><option value="stock">Stock</option><option value="s30">Sold 30 days</option><option value="s90">Sold 90 days</option><option value="avg">Average per day</option><option value="days">Days left</option><option value="rop">Reorder point</option><option value="sug">Suggest</option><option value="ord">Order</option></select></div><button type="button" class="btn" id="sDir" hidden>↑</button></div></div>
       </aside>
       <div>
         <header class="hd"><div><h1>Suggest order<span class="km">ណែនាំការកម្មង់</span></h1><div class="meta" id="sMeta"></div></div>
@@ -645,7 +653,12 @@ const qtyOf = r => QTY.has(r.pid) ? QTY.get(r.pid) : r.sug;
 function clearSel() { SEL.clear(); QTY.clear() }
 
 /* ============================ page: suggest order ============================ */
-const F = {q: '', sup: '', st: 'now', grp: '', sort: 'urg', n: 100};
+const F = {q: '', sup: '', st: 'now', grp: '', sort: 'urg', dir: 1, n: 100};
+/* columns to sort by: [key, name, first direction (1 = low to high), value; null = "–", always last] */
+const COLS = [['stock', 'Stock', 1, r => r.raw], ['s30', 'Sold 30 days', -1, r => r.q30], ['s90', 'Sold 90 days', -1, r => r.q90], ['avg', 'Average per day', -1, r => r.ads], ['days', 'Days left', 1, r => r.days],
+  ['rop', 'Reorder point', -1, r => r.rop > 0 ? r.rop : null], ['sug', 'Suggest', -1, r => r.sug > 0 ? r.sug : null], ['ord', 'Order', -1, r => SEL.has(r.pid) ? SEL.get(r.pid) : qtyOf(r)]];
+const colOf = k => COLS.find(c => c[0] === k);
+function sortBy(k) { const c = colOf(k); F.dir = F.sort === k ? -F.dir : c ? c[2] : 1; setF('sort', k) }
 const STS = [['all', 'All products', ''], ['now', 'Order now', 'ត្រូវកម្មង់'], ['near', 'Order soon', 'ជិតដល់'], ['ok', 'Enough', 'គ្រប់គ្រាន់'], ['dead', 'Dead stock', 'មិនលក់ 90 ថ្ងៃ'], ['way', 'On order', 'កំពុងមក'], ['npd', 'NPD', 'ផលិតផលថ្មី'], ['slow', 'Slow NPD', ''], ['end', 'NPD ended', ''], ['pro', 'To promote', ''], ['skip', 'Not ordered', ''], ['sel', 'Ticked', '']];
 const STL = {now: 'Order now', near: 'Order soon', ok: 'Enough', dead: 'Dead stock', way: 'On order', skip: 'Not ordered'};
 const norm = s => String(s || '').toLowerCase();
@@ -656,6 +669,8 @@ function baseRows() {   /* search, supplier and group, before the status */
 const inSt = (r, s) => s === 'all' ? r.st !== 'skip' : s === 'sel' ? SEL.has(r.pid) : s === 'npd' ? !!r.npd : s === 'slow' ? r.tag === 'Slow NPD' : s === 'end' ? !!r.ended : s === 'pro' ? r.promo : r.st === s;
 function sorted(L) {
   const v = r => r.ads * (r.it.price || r.cost || 1), nm = (a, b) => a.it.name.localeCompare(b.it.name);
+  const c = colOf(F.sort);
+  if (c) { const V = new Map(L.map(r => [r, c[3](r)])); return L.slice().sort((a, b) => { const x = V.get(a), y = V.get(b); return (x == null) - (y == null) || (x == null ? 0 : (x - y) * F.dir) || v(b) - v(a) || nm(a, b) }) }
   const o = {urg: (a, b) => (RANK[a.st] ?? 9) - (RANK[b.st] ?? 9) || (a.st === 'dead' ? b.s - a.s : Math.floor(a.days ?? 1e9) - Math.floor(b.days ?? 1e9)) || v(b) - v(a) || nm(a, b),
     best: (a, b) => v(b) - v(a) || nm(a, b), sup: (a, b) => (a.sup || '￿').localeCompare(b.sup || '￿') || nm(a, b), name: nm}[F.sort];
   return L.slice().sort(o);
@@ -692,7 +707,8 @@ function renderSuggest() {
   const names = [...seen.keys()].sort((a, b) => a.localeCompare(b)); if (F.sup && F.sup !== '-' && !seen.has(F.sup)) names.push(F.sup);
   sel($('#sSup'), F.sup, [['', 'All suppliers']].concat(names.map(n => [n, n + (need.get(n) ? ' (' + need.get(n) + ')' : '')]), none || F.sup === '-' ? [['-', 'No supplier (' + none + ')']] : []));
   sel($('#sGrp'), F.grp, [['', 'All groups']].concat([...new Set(all.map(r => r.it.group || 'No group'))].sort((a, b) => a.localeCompare(b)).map(g => [g, g])));
-  $('#sSort').value = F.sort;
+  $('#sSort').value = F.sort; const sc = colOf(F.sort), dirT = F.dir > 0 ? 'low to high' : 'high to low';
+  $('#sDir').hidden = !sc; $('#sDir').textContent = F.dir > 0 ? '↑' : '↓'; $('#sDir').title = 'Now ' + dirT + '. Press to turn around.'; $('#sDir').setAttribute('aria-label', $('#sDir').title);
   const act = F.q || F.sup || F.grp || F.st !== 'now' || F.sort !== 'urg'; $('#sClr').disabled = !act;
   const ch = (k, t) => '<button type="button" class="chip" data-x="' + k + '"><span>' + esc(t) + '</span>' + ic('x') + '</button>';
   $('#sChips').innerHTML = (F.sup ? ch('sup', F.sup === '-' ? 'No supplier' : F.sup) : '') + (F.grp ? ch('grp', F.grp) : '') + (F.q ? ch('q', '“' + F.q + '”') : '');
@@ -707,12 +723,14 @@ function renderSuggest() {
   const dec = (F.st === 'end' || F.st === 'pro') && can('od.rules'), tk = mk && !dec;   /* these two lists ask for a decision, not for a quantity */
   const can1 = show.filter(r => qtyOf(r) > 0 && !r.est), allOn = can1.length > 0 && can1.every(r => SEL.has(r.pid)), multi = O.length > 1, w = def();
   $('#sTbl').innerHTML = '<thead><tr>' + (tk ? '<th class="ck"><label title="Tick all ' + L.length + '"><input type="checkbox" id="sAll" aria-label="Tick all"' + (allOn ? ' checked' : '') + '></label></th>' : '') +
-    '<th>Product</th><th>Status</th><th class="n">Stock</th><th class="n">Sold<br>30 days</th><th class="n">Sold<br>90 days</th><th class="n" title="' + w.w + '% of the 30-day average + ' + (100 - w.w) + '% of the 90-day average">Average<br>per day</th><th class="n">Days<br>left</th><th class="n">Reorder<br>point</th><th class="n">Suggest</th>' + (dec ? '<th class="n">Decision</th>' : tk ? '<th class="n">Order</th>' : '') + '</tr></thead><tbody>' +
+    '<th>Product</th><th>Status</th>' + sh('stock', 'Stock') + sh('s30', 'Sold<br>30 days') + sh('s90', 'Sold<br>90 days') + sh('avg', 'Average<br>per day', w.w + '% of the 30-day average + ' + (100 - w.w) + '% of the 90-day average') + sh('days', 'Days<br>left') + sh('rop', 'Reorder<br>point') + sh('sug', 'Suggest') + (dec ? '<th class="n">Decision</th>' : tk ? sh('ord', 'Order') : '') + '</tr></thead><tbody>' +
     show.map(r => rowH(r, tk, multi, dec)).join('') + '</tbody>';
   const tw = $('#sTbl').parentNode; let m = tw.querySelector('.more'); if (m) m.remove();
   if (L.length > show.length) { m = document.createElement('button'); m.type = 'button'; m.className = 'more'; m.textContent = 'Show more (' + nf(L.length - show.length) + ' left)'; m.onclick = () => { F.n += 200; renderSuggest() }; tw.appendChild(m) }
   renderBar();
 }
+/* a column title that sorts: first press = the most useful direction, second press turns it around */
+function sh(k, t, tip) { const on = F.sort === k; return '<th class="n so' + (on ? ' on' : '') + '" aria-sort="' + (on ? (F.dir > 0 ? 'ascending' : 'descending') : 'none') + '"><button type="button" data-so="' + k + '" title="Sort by ' + colOf(k)[1] + (tip ? ' (' + tip + ')' : '') + '"><span>' + t + '</span><i>' + (on ? (F.dir > 0 ? '▲' : '▼') : '↕') + '</i></button></th>' }
 function picH(it, cls) { return it.img ? '<button type="button" class="pic ' + (cls || '') + '" data-zoom="' + it.pid + '" aria-label="Show picture"><img src="' + esc(it.img) + '" alt="" loading="lazy"></button>' : '<span class="pic no ' + (cls || '') + '">' + ic('cube') + '</span>' }
 const npdH = r => r.npd ? '<span class="npd" title="Launched ' + dmy(r.npd.d) + ' · ends ' + dmy(r.npd.end) + '">NPD · day ' + r.npd.day + '</span>' : r.ended ? '<span class="npd off">NPD ended ' + dmy(r.ended.end) + '</span>' : '';
 function rowH(r, mk, multi, dec) {
@@ -779,9 +797,11 @@ $('#sKp').addEventListener('click', e => { const b = e.target.closest('[data-st]
 $('#sSt').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b) setF('st', b.dataset.st) });
 $('#sSup').addEventListener('change', e => setF('sup', e.target.value));
 $('#sGrp').addEventListener('change', e => setF('grp', e.target.value));
-$('#sSort').addEventListener('change', e => setF('sort', e.target.value));
+$('#sSort').addEventListener('change', e => { const c = colOf(e.target.value); F.dir = c ? c[2] : 1; setF('sort', e.target.value) });
+$('#sDir').addEventListener('click', () => sortBy(F.sort));
+$('#sTbl').addEventListener('click', e => { const b = e.target.closest('[data-so]'); if (!b) return; const k = b.dataset.so; sortBy(k); const n = $('#sTbl [data-so="' + k + '"]'); if (n) n.focus({preventScroll: true}) });
 let qT = 0; $('#sQ').addEventListener('input', e => { clearTimeout(qT); qT = setTimeout(() => { if (e.target.value && !F.q) F.st = 'all'; setF('q', e.target.value) }, 160) });
-$('#sClr').addEventListener('click', () => { Object.assign(F, {q: '', sup: '', st: 'now', grp: '', sort: 'urg', n: 100}); $('#sQ').value = ''; renderSuggest() });
+$('#sClr').addEventListener('click', () => { Object.assign(F, {q: '', sup: '', st: 'now', grp: '', sort: 'urg', dir: 1, n: 100}); $('#sQ').value = ''; renderSuggest() });
 $('#sChips').addEventListener('click', e => { const b = e.target.closest('[data-x]'); if (!b) return; if (b.dataset.x === 'q') $('#sQ').value = ''; setF(b.dataset.x, '') });
 $('#sFtg').addEventListener('click', () => $('#sFp').classList.toggle('open'));
 $('#oFtg').addEventListener('click', () => $('#oFp').classList.toggle('open'));
@@ -1108,7 +1128,8 @@ const idb = () => idbP || (idbP = new Promise((ok, no) => { const r = indexedDB.
 const kGet = async k => { try { const d = await idb(); return await new Promise((ok, no) => { const q = d.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error) }) } catch (e) { return null } };
 const kSet = async (k, v) => { try { const d = await idb(); d.transaction('kv', 'readwrite').objectStore('kv').put(v, k) } catch (e) {} };
 const J = (s, d) => { try { return JSON.parse(s) } catch (e) { return d } };
-function setProds(L, t) { X.prods = L; X.byId = new Map(L.map(i => [i.pid, i])); prodAt = t; dirty() }
+function setProds(L, t) { const seen = new Set(); L = L.filter(i => !seen.has(i.pid) && seen.add(i.pid));   /* HangPopok can send the same product twice */
+  X.prods = L; X.byId = new Map(L.map(i => [i.pid, i])); prodAt = t; dirty() }
 async function loadProds(m) {
   const base = m.imgBase || POS_IMG, ds = await Promise.all(Array.from({length: m.prodChunks || 0}, (_, i) => fdb.collection('pos').doc('prod_' + String(i).padStart(4, '0')).get())), L = [], pk = {};
   ds.forEach(d => J(d.exists ? d.data().j : '[]', []).forEach(p => { if (!p || !p.c) return; if (p.bp && p.x > 1) pk[p.bp] = Math.max(pk[p.bp] || 0, p.x);
