@@ -5582,10 +5582,8 @@ function wrWho() {
 }
 function wrDoc(state, src) {
   const id = DAY ? DAY.id : liveId(), act = actOf(), date = id ? id.slice(0, 10) : today();
-  const no = (id && dayNum[id]) || (Object.keys(DAYS).filter(x => DAYS[x] && DAYS[x].date === date && x !== id).length + 1);
-  const docNo = 'CC-' + S.settings.branch + '-' + date.replace(/-/g, '') + '-' + String(no).padStart(2, '0');
   const who = wrWho(), st0 = S.session.started, m = (i, l, v) => '<span class="wr-m"><svg class="i"><use href="#i-' + i + '"/></svg><em>' + l + '</em>' + v + '</span>';
-  $('#rDoc').innerHTML = '<div class="wr-dh"><h1>' + (src === 'free' ? 'Free count report' : 'Cycle count report') + '</h1><span class="wr-dno">' + esc(docNo) + '</span><span class="wr-st ' + state[1] + '">' + state[0] + '</span>' + (!DAY ? '<span class="wr-st wr-lv"><i></i>Live</span>' : '<span class="wr-st saved">Saved</span>') + '</div>' +
+  $('#rDoc').innerHTML = '<div class="wr-dh"><h1>' + (src === 'free' ? 'Free count report' : 'Cycle count report') + '</h1>' + (!DAY ? '<span class="wr-st wr-lv"><i></i>Live</span>' : '<span class="wr-st saved">Saved</span>') + '</div>' +
     '<div class="wr-ml">' + m('home', 'Outlet', esc(S.settings.branch)) +
     m('clock', 'Started', st0 ? esc(dmy(ymd(st0)) + ' ' + hm(st0)) : '–') + m('rec', 'Last change', act ? esc(dmy(ymd(act)) + ' ' + hm(act)) : '–') +
     m('user', 'Counted by', who.length ? esc(who.join(', ')) : '–') + '</div>';
