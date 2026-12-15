@@ -175,7 +175,6 @@ table.t tr.s-near td:first-child{box-shadow:inset 4px 0 0 #fdb022}
 table.t tr.s-ok td:first-child{box-shadow:inset 4px 0 0 #17b26a}
 table.t tr.s-dead td:first-child{box-shadow:inset 4px 0 0 #b6bdc9}
 table.t tr.s-way td:first-child{box-shadow:inset 4px 0 0 #2e90fa}
-table.t tr.s-new td:first-child{box-shadow:inset 4px 0 0 #7a5af8}
 td.n b.v{white-space:nowrap}
 td b.v{display:block;font-size:15px;font-weight:600;line-height:1.3}
 td small{display:block;font-size:12px;color:var(--mut);line-height:1.35;white-space:nowrap}
@@ -214,7 +213,7 @@ button.nm:hover{color:var(--ac);text-decoration:underline;text-underline-offset:
 .emp b{display:block;font-size:16px;color:var(--ink2);margin-bottom:4px}
 .emp .i{width:30px;height:30px;color:#98a2b3;margin-bottom:8px}
 .npd{display:table;margin-top:5px;height:22px;line-height:20px;padding:0 9px;border:1px solid #d9d6fe;border-radius:999px;background:#f4f3ff;color:#5925dc;font-size:12px;font-weight:600;white-space:nowrap}
-.npd:first-child{margin-top:0}
+.est{display:inline-block;margin-bottom:2px;padding:0 7px;border-radius:6px;background:#f4f3ff;color:#5925dc;font-size:11.5px;font-weight:600;line-height:18px;white-space:nowrap;vertical-align:middle}
 .npd.off{border-color:var(--ln);background:var(--line2);color:#475467}
 .dec{white-space:nowrap}.dec .btn{margin-left:6px}
 .npi{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:14px;padding:10px 14px;border:1px solid #d9d6fe;border-radius:10px;background:#f4f3ff;font-size:14px;color:#475467}
@@ -326,7 +325,7 @@ body.hasbar .toast{bottom:92px}
   table.t thead{display:none}
   .sg tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 14px;border-bottom:1px solid var(--ln);gap:8px 10px;position:relative}
   .sg tbody tr td{display:block;padding:0!important;border:0;text-align:left!important;background:none!important;box-shadow:none!important}
-  .sg tbody tr.s-now{box-shadow:inset 5px 0 0 #f04438}.sg tbody tr.s-near{box-shadow:inset 5px 0 0 #fdb022}.sg tbody tr.s-ok{box-shadow:inset 5px 0 0 #17b26a}.sg tbody tr.s-dead{box-shadow:inset 5px 0 0 #b6bdc9}.sg tbody tr.s-way{box-shadow:inset 5px 0 0 #2e90fa}.sg tbody tr.s-new{box-shadow:inset 5px 0 0 #7a5af8}
+  .sg tbody tr.s-now{box-shadow:inset 5px 0 0 #f04438}.sg tbody tr.s-near{box-shadow:inset 5px 0 0 #fdb022}.sg tbody tr.s-ok{box-shadow:inset 5px 0 0 #17b26a}.sg tbody tr.s-dead{box-shadow:inset 5px 0 0 #b6bdc9}.sg tbody tr.s-way{box-shadow:inset 5px 0 0 #2e90fa}
   .sg td.stc{display:flex!important;flex-wrap:wrap;gap:6px}.sg td.stc .npd{margin:0}.sg td.qc.dec{grid-column:1/-1;justify-content:flex-start}.sg td.qc.dec .btn{flex:1}
   .sg tbody tr.tk{background:#f2fbf8}
   .sg td.pn{grid-column:1/-1;padding-right:40px!important}
@@ -530,7 +529,7 @@ function calcOne(q30, q90, n30, n90, stock, coming, r) {
   const st = q90 <= 0 ? (s > 0 ? 'dead' : 'none') : pos < rop - 1e-9 ? 'now' : s < rop - 1e-9 ? 'way' : need > 1e-9 ? 'near' : 'ok';
   return {q30, q90, a30, a90, ads, ss, rop, target, raw: stock, s, coming, pos, need, st};
 }
-const RANK = {now: 0, way: 1, new: 1.5, near: 2, ok: 3, dead: 4, none: 5};
+const RANK = {now: 0, way: 1, near: 2, ok: 3, dead: 4, none: 5};
 /* all chosen outlets together: each outlet is checked by itself, then the needs are added and rounded up to full packs once */
 function calcAll(parts, pack) {
   const o = {q30: 0, q90: 0, a30: 0, a90: 0, ads: 0, rop: 0, target: 0, s: 0, raw: 0, coming: 0, need: 0, st: 'none'};
@@ -541,8 +540,8 @@ function calcAll(parts, pack) {
   return o;
 }
 /* NPD = new product: from the day it was received from a supplier for the first time (day 1) to day 90, then it ends by itself.
-   wait: no suggested quantity in the first 14 days · slow: no sale after 30 days · from: products that end from this day on ask for a decision */
-const NPD = {days: 90, wait: 14, slow: 30, from: '2026-12-15'};
+   est: the first 14 days are only an estimate · min: in the first week the average is sold ÷ 7, so one good day does not count too much · slow: no sale after 30 days · from: products that end from this day on ask for a decision */
+const NPD = {days: 90, est: 14, min: 7, slow: 30, from: '2026-12-15'};
 const dayNo = s => { const p = String(s).split('-'); return Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5) };
 function npdCalc(launch, now) {
   if (!launch) return null;
@@ -623,17 +622,17 @@ function rows() {
     if (it.bp || it.off) return;
     const sv = S.j[it.pid], sup = supOf(it.pid), r = ruleOf(sup), c = com.get(it.pid) || {};
     /* new products: the average uses the days since launch until it is 30 and 90 days old */
-    const N = npdOf(it), on = !!(N && N.on), nd = on ? Math.max(1, dayNo(S.to) - dayNo(N.d) + 1) : 999, u30 = Math.min(n30, nd), u90 = Math.min(n90, nd);
+    const N = npdOf(it), on = !!(N && N.on), nd = on ? Math.max(NPD.min, dayNo(S.to) - dayNo(N.d) + 1) : 999, u30 = Math.min(n30, nd), u90 = Math.min(n90, nd);
     const parts = O.map((b, i) => calcOne(Math.max(0, sv && ix[i] >= 0 ? +sv[ix[i]] || 0 : 0), Math.max(0, sv && ix[i] >= 0 ? +sv[C + ix[i]] || 0 : 0), u30, u90, +X.stock[b][it.pid] || 0, c[b] || 0, r));
     const pack = packOf(it), a = calcAll(parts, pack);
     if (a.st === 'none') return;
     const b = buyOf(it.pid), x = skipOf(it);
     /* goods received in the last 30 days that have no sale yet are new, not dead stock */
-    const fresh = !on && a.st === 'dead' && b && b[2] > Date.now() - 30 * 864e5, wait = on && N.day <= NPD.wait, pr = PR[it.pid] || {};
+    const fresh = !on && a.st === 'dead' && b && b[2] > Date.now() - 30 * 864e5, est = on && N.day <= NPD.est, pr = PR[it.pid] || {};
     let st = x ? 'skip' : fresh ? 'ok' : a.st, tag = fresh ? 'New stock' : '';
-    if (wait) { parts.forEach(p => { p.need = 0 }); a.need = a.sug = a.rop = a.target = 0; if (a.s <= 0) { st = a.coming > 0 ? 'way' : 'now'; tag = a.coming > 0 ? '' : 'Out of stock' } else st = 'new' }
-    else if (on && a.q90 <= 0) { st = 'ok'; if (N.day > NPD.slow) tag = 'Slow NPD' }
-    out.push(Object.assign(a, {it, pid: it.pid, parts, pack, sup, r, cost: costOf(it.pid), fresh, st, tag, u30, u90, npd: on ? N : null, wait, ended: !x && N && N.day > NPD.days && N.end >= NPD.from && !pr.nd ? N : null, promo: !x && pr.nd === 'promo'}));
+    if (on && a.q90 <= 0) { st = 'ok'; if (N.day > NPD.slow) tag = 'Slow NPD' }
+    else if (est && a.s <= 0 && st === 'now') tag = 'Out of stock';
+    out.push(Object.assign(a, {it, pid: it.pid, parts, pack, sup, r, cost: costOf(it.pid), fresh, st, tag, u30, u90, npd: on ? N : null, est: est && a.sug > 0, ended: !x && N && N.day > NPD.days && N.end >= NPD.from && !pr.nd ? N : null, promo: !x && pr.nd === 'promo'}));
   });
   return (ROWS = out);
 }
@@ -648,7 +647,7 @@ function clearSel() { SEL.clear(); QTY.clear() }
 /* ============================ page: suggest order ============================ */
 const F = {q: '', sup: '', st: 'now', grp: '', sort: 'urg', n: 100};
 const STS = [['all', 'All products', ''], ['now', 'Order now', 'ត្រូវកម្មង់'], ['near', 'Order soon', 'ជិតដល់'], ['ok', 'Enough', 'គ្រប់គ្រាន់'], ['dead', 'Dead stock', 'មិនលក់ 90 ថ្ងៃ'], ['way', 'On order', 'កំពុងមក'], ['npd', 'NPD', 'ផលិតផលថ្មី'], ['slow', 'Slow NPD', ''], ['end', 'NPD ended', ''], ['pro', 'To promote', ''], ['skip', 'Not ordered', ''], ['sel', 'Ticked', '']];
-const STL = {now: 'Order now', near: 'Order soon', ok: 'Enough', dead: 'Dead stock', way: 'On order', skip: 'Not ordered', new: 'NPD'};
+const STL = {now: 'Order now', near: 'Order soon', ok: 'Enough', dead: 'Dead stock', way: 'On order', skip: 'Not ordered'};
 const norm = s => String(s || '').toLowerCase();
 function baseRows() {   /* search, supplier and group, before the status */
   const R = rows() || [], q = norm(F.q).trim().split(/\s+/).filter(Boolean);
@@ -706,7 +705,7 @@ function renderSuggest() {
     renderBar(); return;
   }
   const dec = (F.st === 'end' || F.st === 'pro') && can('od.rules'), tk = mk && !dec;   /* these two lists ask for a decision, not for a quantity */
-  const can1 = show.filter(r => qtyOf(r) > 0), allOn = can1.length > 0 && can1.every(r => SEL.has(r.pid)), multi = O.length > 1, w = def();
+  const can1 = show.filter(r => qtyOf(r) > 0 && !r.est), allOn = can1.length > 0 && can1.every(r => SEL.has(r.pid)), multi = O.length > 1, w = def();
   $('#sTbl').innerHTML = '<thead><tr>' + (tk ? '<th class="ck"><label title="Tick all ' + L.length + '"><input type="checkbox" id="sAll" aria-label="Tick all"' + (allOn ? ' checked' : '') + '></label></th>' : '') +
     '<th>Product</th><th>Status</th><th class="n">Stock</th><th class="n">Sold<br>30 days</th><th class="n">Sold<br>90 days</th><th class="n" title="' + w.w + '% of the 30-day average + ' + (100 - w.w) + '% of the 90-day average">Average<br>per day</th><th class="n">Days<br>left</th><th class="n">Reorder<br>point</th><th class="n">Suggest</th>' + (dec ? '<th class="n">Decision</th>' : tk ? '<th class="n">Order</th>' : '') + '</tr></thead><tbody>' +
     show.map(r => rowH(r, tk, multi, dec)).join('') + '</tbody>';
@@ -721,14 +720,14 @@ function rowH(r, mk, multi, dec) {
   const neg = r.parts.some(p => p.raw < 0);
   return '<tr data-p="' + r.pid + '" class="s-' + r.st + (on ? ' tk' : '') + '">' + (mk ? '<td class="ck"><label><input type="checkbox" data-ck aria-label="Tick ' + esc(it.name) + '"' + (on ? ' checked' : '') + '></label></td>' : '') +
     '<td class="pn"><div class="pc">' + picH(it) + '<div><button type="button" class="nm" data-open title="Show the calculation">' + esc(it.name) + '</button><span class="bc"><b>' + esc(it.bc) + '</b>' + (r.pack > 1 ? ' · 1 ctn = ' + r.pack + ' pcs' : '') + '</span><span class="sp' + (r.sup ? '' : ' none') + '">' + esc(r.sup || 'No supplier') + '</span></div></div></td>' +
-    '<td class="stc">' + (r.st === 'new' ? '' : '<span class="pill p-' + (r.tag === 'Slow NPD' ? 'near' : r.st) + '"><i></i>' + (r.tag || STL[r.st]) + '</span>') + npdH(r) + '</td>' +
+    '<td class="stc"><span class="pill p-' + (r.tag === 'Slow NPD' ? 'near' : r.st) + '"><i></i>' + (r.tag || STL[r.st]) + '</span>' + npdH(r) + '</td>' +
     '<td class="n" data-l="Stock"><b class="v' + (r.s <= 0 ? ' red' : '') + '">' + nf(r.s) + '</b>' + (multi ? '<small>' + r.parts.map((p, i) => short(OUTS[i]) + ' ' + nf(p.s)).join(' · ') + '</small>' : '') + (neg ? '<small class="am">POS is negative</small>' : '') + (r.coming > 0 ? '<small class="cm">+' + nf(r.coming) + ' coming</small>' : '') + '</td>' +
     '<td class="n" data-l="Sold 30 days"><b class="v">' + nf(r.q30) + '</b><small>' + n2(r.a30) + ' / day</small></td>' +
     '<td class="n" data-l="Sold 90 days"><b class="v">' + nf(r.q90) + '</b><small>' + n2(r.a90) + ' / day</small></td>' +
     '<td class="n" data-l="Average per day"><b class="v">' + n2(r.ads) + '</b></td>' +
     '<td class="n" data-l="Days left"><b class="v' + (r.st === 'now' ? ' red' : '') + '">' + dayTx(r.days) + '</b></td>' +
     '<td class="n" data-l="Reorder point"><b class="v">' + (r.rop > 0 ? nf(Math.ceil(r.rop - 1e-9)) : '–') + '</b></td>' +
-    '<td class="n sgt" data-l="Suggest">' + (r.sug > 0 ? '<b class="v">' + unit(r, r.sug) + '</b>' + (r.pack > 1 ? '<small>' + nf(r.sug) + ' pcs</small>' : '') + (lasts > 90 ? '<small class="am">lasts ' + dayTx(lasts) + ' days</small>' : '') : '<b class="v mut">–</b>' + (r.wait ? '<small>you decide</small>' : '')) + '</td>' +
+    '<td class="n sgt" data-l="Suggest">' + (r.sug > 0 ? (r.est ? '<span class="est" title="New product: fewer than 15 days of sales">estimate</span>' : '') + '<b class="v">' + unit(r, r.sug) + '</b>' + (r.pack > 1 ? '<small>' + nf(r.sug) + ' pcs</small>' : '') + (lasts > 90 ? '<small class="am">lasts ' + dayTx(lasts) + ' days</small>' : '') : '<b class="v mut">–</b>') + '</td>' +
     (dec ? '<td class="n qc dec"><button type="button" class="btn sm" data-nd="keep">' + (r.promo ? 'Done' : 'Keep') + '</button>' + (r.promo ? '' : '<button type="button" class="btn sm" data-nd="promo">Promote</button>') + '<button type="button" class="btn sm dang" data-nd="stop">Stop ordering</button></td>' : mk ? '<td class="n qc">' + qtH(r, q) + '</td>' : '') + '</tr>';
 }
 function qtH(r, q) {
@@ -768,7 +767,7 @@ $('#sTbl').addEventListener('click', e => {
   const s = e.target.closest('[data-stp]'); if (s) { const r = rowOf(pid), q = qtyOf(r), k = r.pack; setQty(pid, +s.dataset.stp > 0 ? (Math.floor(q / k + 1e-9) + 1) * k : (Math.ceil(q / k - 1e-9) - 1) * k) }
 });
 $('#sTbl').addEventListener('change', e => {
-  if (e.target.id === 'sAll') { const on = e.target.checked; sorted(baseRows().filter(r => inSt(r, F.st))).forEach(r => { if (!on) SEL.delete(r.pid); else if (qtyOf(r) > 0) SEL.set(r.pid, qtyOf(r)) }); renderSuggest(); return }
+  if (e.target.id === 'sAll') { const on = e.target.checked; let es = 0; sorted(baseRows().filter(r => inSt(r, F.st))).forEach(r => { if (!on) SEL.delete(r.pid); else if (r.est) { if (!SEL.has(r.pid)) es++ } else if (qtyOf(r) > 0) SEL.set(r.pid, qtyOf(r)) }); renderSuggest(); if (es) toast(pl(es, 'NPD estimate') + ' not ticked. Tick ' + (es === 1 ? 'it' : 'them') + ' one by one.'); return }
   const tr = e.target.closest('tr[data-p]'); if (!tr) return;
   if (e.target.matches('[data-ck]')) { tick(+tr.dataset.p, e.target.checked); tr.classList.toggle('tk', SEL.has(+tr.dataset.p)); renderBar() }
   if (e.target.matches('[data-q]')) { const r = rowOf(+tr.dataset.p); setQty(r.pid, (parseFloat(e.target.value) || 0) * r.pack) }
@@ -800,16 +799,16 @@ async function decide90(pid, v) {
 
 /* ---- one product: how the number is made, and its supplier / pack size ---- */
 function openProd(pid) {
-  const r = rowOf(pid); if (!r) return; const O = outs(), P = r.parts, d = r.r, n30 = r.u30, n90 = r.u90, N = r.npd || r.ended, pl0 = posLaunch(pid), ld = (PR[pid] || {}).ld || '', ed = can('od.rules'), m = P.length > 1;
+  const r = rowOf(pid); if (!r) return; const O = outs(), P = r.parts, d = r.r, n30 = r.u30, n90 = r.u90, N = r.npd || r.ended, wk = r.npd && r.npd.day <= NPD.min ? ', first week' : '', pl0 = posLaunch(pid), ld = (PR[pid] || {}).ld || '', ed = can('od.rules'), m = P.length > 1;
   const tr = (l, f, c) => '<tr class="' + (c || '') + '"><td>' + l + '</td>' + P.map(p => '<td>' + f(p) + '</td>').join('') + '</tr>';
   box('<div style="display:flex;gap:14px;align-items:center">' + picH(r.it) + '<div><h3 style="margin:0">' + esc(r.it.name) + '</h3><span class="bc">' + esc(r.it.bc) + '</span></div></div>' +
     (N ? '<div class="npi"><b>' + (r.npd ? 'NPD · day ' + N.day + ' of ' + NPD.days : 'NPD ended') + '</b><span>Launched ' + dmy(N.d) + ' · ' + (r.npd ? 'ends ' : 'ended ') + dmy(N.end) + '</span></div>' : '') +
     '<table class="calc"><thead><tr><th>Calculation</th>' + O.map(b => '<th>' + esc(b) + '</th>').join('') + '</tr></thead><tbody>' +
-    tr('Average 30 days <small>(sold ÷ ' + n30 + ')</small>', p => nf(p.q30) + ' ÷ ' + n30 + ' = ' + n2(p.a30)) + tr('Average 90 days <small>(sold ÷ ' + n90 + ')</small>', p => nf(p.q90) + ' ÷ ' + n90 + ' = ' + n2(p.a90)) +
-    tr('Average per day <small>(' + d.w + '% + ' + (100 - d.w) + '%)</small>', p => n2(p.ads), 'k') + (r.wait ? '' : tr('Safety stock <small>(' + d.sd + ' days)</small>', p => f2(p.ss)) +
-    tr('Reorder point <small>(lead time ' + d.lt + ' days + safety)</small>', p => f2(p.rop), 'k') + tr('Stock to reach <small>(' + d.lt + ' + ' + d.cy + ' days + safety)</small>', p => f2(p.target))) +
-    tr('Stock now', p => (p.raw < 0 ? '<small class="am">POS ' + nf(p.raw) + ' → </small>' : '') + '− ' + nf(p.s)) + (r.coming > 0 ? tr('Already ordered, coming', p => '− ' + n1(p.coming)) : '') + (r.wait ? '' : tr('Need', p => f2(p.need), 'k')) +
-    '<tr class="tot"><td>Suggest order</td><td colspan="' + P.length + '">' + (r.wait ? '<small>First ' + NPD.wait + ' days: you decide</small>' : r.sug ? (m || r.pack > 1 ? '<small>' + (m ? P.map(p => f2(p.need)).join(' + ') + ' = ' : '') + f2(r.need) + ' → </small>' : '') + (r.pack > 1 ? nf(r.sug / r.pack) + ' ctn × ' + r.pack + ' = ' : '') + nf(r.sug) + ' pcs' : '0') + '</td></tr></tbody></table>' +
+    tr('Average 30 days <small>(sold ÷ ' + n30 + wk + ')</small>', p => nf(p.q30) + ' ÷ ' + n30 + ' = ' + n2(p.a30)) + tr('Average 90 days <small>(sold ÷ ' + n90 + wk + ')</small>', p => nf(p.q90) + ' ÷ ' + n90 + ' = ' + n2(p.a90)) +
+    tr('Average per day <small>(' + d.w + '% + ' + (100 - d.w) + '%)</small>', p => n2(p.ads), 'k') + tr('Safety stock <small>(' + d.sd + ' days)</small>', p => f2(p.ss)) +
+    tr('Reorder point <small>(lead time ' + d.lt + ' days + safety)</small>', p => f2(p.rop), 'k') + tr('Stock to reach <small>(' + d.lt + ' + ' + d.cy + ' days + safety)</small>', p => f2(p.target)) +
+    tr('Stock now', p => (p.raw < 0 ? '<small class="am">POS ' + nf(p.raw) + ' → </small>' : '') + '− ' + nf(p.s)) + (r.coming > 0 ? tr('Already ordered, coming', p => '− ' + n1(p.coming)) : '') + tr('Need', p => f2(p.need), 'k') +
+    '<tr class="tot"><td>Suggest order' + (r.est ? ' <span class="est">estimate</span>' : '') + '</td><td colspan="' + P.length + '">' + (r.sug ? (m || r.pack > 1 ? '<small>' + (m ? P.map(p => f2(p.need)).join(' + ') + ' = ' : '') + f2(r.need) + ' → </small>' : '') + (r.pack > 1 ? nf(r.sug / r.pack) + ' ctn × ' + r.pack + ' = ' : '') + nf(r.sug) + ' pcs' : '0') + '</td></tr></tbody></table>' +
     (ed ? '<form id="pF"><div class="g2"><label class="fld">Supplier<input class="in" name="s" list="supDl" autocomplete="off" value="' + esc(r.sup) + '" placeholder="Choose or type a supplier"></label><label class="fld">Pieces per carton<input class="in" name="k" type="number" min="1" inputmode="numeric" value="' + r.pack + '"></label></div>' +
       '<div class="g2"><label class="fld">Launch date' + (pl0 ? ' <span style="font-weight:400;color:var(--mut)">first received ' + dmy(pl0) + '</span>' : '') + '<input class="in" name="ld" type="date" max="' + today() + '" value="' + (ld === 'no' ? '' : ld || pl0) + '"' + (ld === 'no' ? ' disabled' : '') + '></label></div>' +
       (N || ld === 'no' ? '<label class="tg"><input type="checkbox" name="no"' + (ld === 'no' ? ' checked' : '') + '>This is not a new product (no NPD)</label>' : '') +
@@ -974,7 +973,7 @@ $('#sXls').addEventListener('click', () => {
   const L = sorted(baseRows().filter(r => inSt(r, F.st))); if (!L.length) return toast('Nothing to export', true);
   const c = can('od.cost'), O = outs(), m = O.length > 1, N = '#,##0', D = '#,##0.00', S = X.sales;
   const cols = [['No.', 6, N], ['Barcode', 17], ['Product', 46], ['Supplier', 24], ['Group', 18], ['Status', 12], ['NPD day', 8, N], ['Launch date', 12]].concat(m ? O.map(b => ['Stock ' + b, 10, N]) : [['Stock', 10, N]], [['Coming', 9, N], ['Sold 30 days', 10, N], ['Sold 90 days', 10, N], ['Average 30 days', 10, D], ['Average 90 days', 10, D], ['Average per day', 10, D], ['Days left', 9, '#,##0.0'], ['Reorder point', 10, N], ['Pcs per carton', 9, N], ['Suggest (pcs)', 10, N], ['Suggest (cartons)', 10, D], ['Order (pcs)', 10, N]], c ? [['Last cost', 10, '$#,##0.00'], ['Amount', 12, '$#,##0.00']] : []);
-  const data = L.map((r, i) => { const q = SEL.size ? SEL.get(r.pid) || 0 : qtyOf(r); return [i + 1, r.it.bc, r.it.name, r.sup, r.it.group, r.tag || STL[r.st], r.npd ? r.npd.day : '', r.npd ? dmy(r.npd.d) : ''].concat(m ? r.parts.map(p => p.raw) : [r.raw], [Math.round(r.coming), r.q30, r.q90, r.a30, r.a90, r.ads, r.days == null ? '' : r.days, Math.ceil(r.rop - 1e-9), r.pack, r.sug, r.pack > 1 ? r.sug / r.pack : '', q], c ? [r.cost == null ? '' : r.cost, r.cost == null ? '' : r.cost * q] : []) });
+  const data = L.map((r, i) => { const q = SEL.size ? SEL.get(r.pid) || 0 : qtyOf(r); return [i + 1, r.it.bc, r.it.name, r.sup, r.it.group, (r.tag || STL[r.st]) + (r.est ? ' (estimate)' : ''), r.npd ? r.npd.day : '', r.npd ? dmy(r.npd.d) : ''].concat(m ? r.parts.map(p => p.raw) : [r.raw], [Math.round(r.coming), r.q30, r.q90, r.a30, r.a90, r.ads, r.days == null ? '' : r.days, Math.ceil(r.rop - 1e-9), r.pack, r.sug, r.pack > 1 ? r.sug / r.pack : '', q], c ? [r.cost == null ? '' : r.cost, r.cost == null ? '' : r.cost * q] : []) });
   const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, sheet('Suggest order · ' + (OUT === 'ALL' ? O.join(' + ') : OUT), STS.find(s => s[0] === F.st)[1] + (F.sup && F.sup !== '-' ? ' · ' + F.sup : '') + ' · stock ' + at(Math.min(...O.map(b => X.stockAt[b] || 0))) + ' · sales up to ' + dmy(S.to), cols, data), 'Suggest order');
   saveX(wb, 'SuggestOrder_' + fname(OUT === 'ALL' ? 'All' : OUT) + (F.sup && F.sup !== '-' ? '_' + fname(F.sup) : '') + '_' + today() + '.xlsx');
 });
