@@ -164,6 +164,16 @@ main{width:100%;max-width:1880px;margin:0 auto;padding:28px 24px 56px}
 
 /* ---------- form ---------- */
 .fg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;align-items:end}
+.so{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;padding:13px 16px;border:1px solid #F5C6C0;border-radius:12px;background:#FEF6F5}
+.so>span:first-child{font-size:14px;font-weight:600;color:var(--ink)}
+.so .kh{font-size:13px;font-weight:500;color:var(--mut,#687385);margin-left:8px}
+.so input{flex:0 1 260px;width:auto;font-size:17px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+.so input::placeholder{font-weight:400;letter-spacing:0;text-transform:none;color:#98A2B3}
+.so .so-n{font-size:13.5px;color:#067647;font-weight:600}
+.so.ok{border-color:#ABEFC6;background:#F2FCF6}
+.so.bad input{border-color:#D92D20;box-shadow:0 0 0 3px rgba(217,45,32,.14)}
+.so.bad .so-n{color:#B42318}
+@media(max-width:600px){.so input{flex:1 1 100%}}
 .fg .s2{grid-column:span 2}.fg .s3{grid-column:span 3}.fg .s6{grid-column:1/-1}
 @media(max-width:900px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.fg .s2,.fg .s3{grid-column:span 2}}
 label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:var(--ink2)}
@@ -989,6 +999,8 @@ function setMode(m) {
   if (m === 'online' || m === 'offline') lsSet('rr_mode', m);
 }
 
+/* stock out code of HangPopok: SR000867. "867" or "sr 867" is completed; anything else gives '' */
+const soCode = v => { const m = /^(?:SR)?(\d{1,7})$/.exec(String(v ?? '').toUpperCase().replace(/\s+/g, '')); return m && +m[1] ? 'SR' + m[1].padStart(6, '0') : ''; };
 function lookup(bc) {
   if (!bc) return null; let best = null;
   for (const r of [...S.ng.values(), ...S.good.values()]) if (r.barcode === bc && (!best || (r.createdAt||0) > (best.createdAt||0))) best = r;
@@ -1662,7 +1674,7 @@ TABS.ng = {
   html: () => `
   <div class="lay">
   <aside class="fp t-ng" id="ngFp" aria-label="Search and filters">
-    <div class="fp-s fp-q"><h4>Search<button type="button" class="fp-clr" id="ngClr" title="Clear search and filters" aria-label="Clear search and filters">${ic('undo',14)}</button></h4><div class="search">${ic('search')}<input type="search" id="ngQ" placeholder="Product, barcode, RTV or CN"></div><button type="button" class="btn fp-tg" id="ngFt2" aria-expanded="false">${ic('chart',15).replace('<svg','<svg style="transform:rotate(90deg)"')} Filters</button></div>
+    <div class="fp-s fp-q"><h4>Search<button type="button" class="fp-clr" id="ngClr" title="Clear search and filters" aria-label="Clear search and filters">${ic('undo',14)}</button></h4><div class="search">${ic('search')}<input type="search" id="ngQ" placeholder="Product, barcode, SR or RTV"></div><button type="button" class="btn fp-tg" id="ngFt2" aria-expanded="false">${ic('chart',15).replace('<svg','<svg style="transform:rotate(90deg)"')} Filters</button></div>
     <div class="fp-s"><h4>Date received</h4><div class="tbtn-w"><button type="button" class="tbtn" id="ngTime"></button><button type="button" class="tclr" id="ngTimeClr" title="Show all dates" aria-label="Clear time filter" hidden>${ic('x',14)}</button></div></div>
     <div class="fp-s"><h4>Status</h4><select id="ngSt"></select></div>
     <div class="fp-s"><h4>Supplier</h4><select id="ngSupF"></select></div>
@@ -1674,6 +1686,7 @@ TABS.ng = {
   <section class="panel edge t-ng"><div class="p-h"><h2 id="ngFt">Receive from branch<span class="kh">ទទួលពីសាខា</span></h2><span class="note">Scan a barcode and press Enter to fill the product.</span></div>
     <form id="ngForm" class="p-b fg" autocomplete="off">
       <input type="hidden" name="id">
+      <label class="so" id="ngSo"><span>Stock out code<span class="kh">លេខកូដដកស្តុក</span><span class="req">required</span></span><input name="so" maxlength="12" placeholder="e.g. SR000867" spellcheck="false" autocapitalize="characters"><span class="so-n" id="ngSoN" role="status"></span></label>
       <label class="f">Date<input type="date" name="date" required></label>
       <label class="f">Branch<select name="branch">${brOpts(curOut(), outBR())}</select></label>
       <label class="f s2">Barcode<input name="barcode" id="ngBc" inputmode="numeric"></label>
@@ -1693,7 +1706,13 @@ TABS.ng = {
   </div></div>`,
   init() {
     const f = $('#ngForm');
-    const reset = () => { f.reset(); f.date.value = today(); f.id.value = ''; f.by.value = operator(); $('#ngSave').textContent = 'Save line'; $('#ngCancel').hidden = true; };
+    /* the code of the stock out in HangPopok (Product Return, SR…): without it a line cannot be saved */
+    const soBar = msg => { const c = soCode(f.so.value), n = c ? [...S.ng.values()].filter(r => r.so === c).length : 0;
+      $('#ngSo').classList.toggle('ok', !!c); $('#ngSo').classList.toggle('bad', !!msg); $('#ngSoN').textContent = msg || (n ? `${plural(n, 'line')} saved with this code` : ''); };
+    const soFix = () => { const v = f.so.value.trim(), c = soCode(v); if (c) f.so.value = c; soBar(v && !c ? 'Not a stock out code. It looks like SR000867.' : ''); return c; };
+    const reset = () => { f.reset(); f.date.value = today(); f.id.value = ''; f.by.value = operator(); $('#ngSave').textContent = 'Save line'; $('#ngCancel').hidden = true; soBar(); };
+    f.so.addEventListener('input', () => soBar()); f.so.addEventListener('change', soFix);
+    f.so.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (soFix()) f.barcode.focus(); } });
     reset(); $('#ngCancel').onclick = reset;
     $('#ngBc').addEventListener('keydown', e => {
       if (e.key !== 'Enter') return; e.preventDefault();
@@ -1704,12 +1723,14 @@ TABS.ng = {
       e.preventDefault(); if (guard()) return;
       const d = Object.fromEntries(new FormData(f)); const old = d.id && S.ng.get(d.id);
       if (old ? !can('ng.edit') : !can('ng.add')) return toast(old ? 'Your privilege does not allow editing lines.' : 'Your privilege does not allow adding lines.', 1);
+      const so = soFix();
+      if (!so) { if (!d.so.trim()) soBar('Enter the stock out code first.'); f.so.focus(); return toast('Enter the stock out code from HangPopok first, for example SR000867.', 1); }
       const rec = old ? clone(old) : { id: uid(), status: 'WH', createdAt: Date.now() };
-      Object.assign(rec, { date: d.date, branch: d.branch, barcode: d.barcode.trim(), name: d.name.trim(), supplier: d.supplier.trim(),
+      Object.assign(rec, { so, date: d.date, branch: d.branch, barcode: d.barcode.trim(), name: d.name.trim(), supplier: d.supplier.trim(),
         reason: d.reason, expiry: d.expiry, qty: +d.qty, cost: +d.cost || 0, note: d.note.trim(), by: d.by.trim() });
       if (rec.by && !operator()) lsSet('ngBy', rec.by);
       put('ng', rec); toast(old ? 'Line updated' : `Saved ${rec.qty} × ${esc(rec.name)} from ${esc(rec.branch)}`);
-      const keep = { date: d.date, branch: d.branch }; reset(); f.date.value = keep.date; f.branch.value = keep.branch; f.barcode.focus();
+      const keep = { date: d.date, branch: d.branch }; reset(); if (!old) f.so.value = so; soBar(); f.date.value = keep.date; f.branch.value = keep.branch; f.barcode.focus();
     };
     const st = $('#ngSt'); st.innerHTML = `<option value="">All statuses</option>` + STATUSES.map(s => `<option value="${s[0]}">${s[1]}</option>`).join('');
     if (pendingFilter) { st.value = pendingFilter; pendingFilter = null; }
@@ -1718,8 +1739,8 @@ TABS.ng = {
     fpToggle('ngFt2', 'ngFp');
     $('#ngTime').onclick = e => openRange(e.currentTarget, ngRange, v => { ngRange = v; this.refresh(); });
     $('#ngTimeClr').onclick = () => { ngRange = { key: 'all' }; this.refresh(); };
-    const rowsOut = () => [['Date','Branch','Barcode','Product','Supplier','Reason','Expiry','Qty','Unit cost','Value','Status','RTV no','Return date','CN no','CN amount','Invoice deducted','Reject reason','Disposal date','Disposal no','Note','Received by'],
-      ...this.rows().map(r => [r.date,r.branch,r.barcode,r.name,r.supplier,r.reason,r.expiry,r.qty,r.cost,val(r),stText(r),r.rtvNo,r.rtvDate,r.cnNo,r.cnAmount,r.invNo,r.rejReason,r.dispDate,r.dispNo,r.note,r.by])];
+    const rowsOut = () => [['Date','Branch','Barcode','Product','Supplier','Reason','Expiry','Qty','Unit cost','Value','Status','Stock out code','RTV no','Return date','CN no','CN amount','Invoice deducted','Reject reason','Disposal date','Disposal no','Note','Received by'],
+      ...this.rows().map(r => [r.date,r.branch,r.barcode,r.name,r.supplier,r.reason,r.expiry,r.qty,r.cost,val(r),stText(r),r.so,r.rtvNo,r.rtvDate,r.cnNo,r.cnAmount,r.invNo,r.rejReason,r.dispDate,r.dispNo,r.note,r.by])];
     $('#ngCopy').onclick = () => copyTSV(rowsOut());
     $('#ngCsv').onclick = () => download(`not-good-lines-${today()}.csv`, toCSV(rowsOut()), 'text/csv');
     $('#ngList').addEventListener('click', e => {
@@ -1728,8 +1749,8 @@ TABS.ng = {
       const a = b.dataset.a;
       if (a === 'sel') { b.checked ? ngSel.add(r.id) : ngSel.delete(r.id); this.bulk(); return; }
       if (a === 'edit') {
-        for (const k of ['id','date','branch','barcode','name','supplier','reason','expiry','qty','cost','note','by']) if (f[k]) f[k].value = r[k] ?? '';
-        $('#ngSave').textContent = 'Update line'; $('#ngCancel').hidden = false; f.scrollIntoView({ behavior: 'smooth', block: 'center' }); f.name.focus();
+        for (const k of ['id','so','date','branch','barcode','name','supplier','reason','expiry','qty','cost','note','by']) if (f[k]) f[k].value = r[k] ?? '';
+        $('#ngSave').textContent = 'Update line'; $('#ngCancel').hidden = false; soBar(); f.scrollIntoView({ behavior: 'smooth', block: 'center' }); (r.so ? f.name : f.so).focus();
       }
       if (a === 'del') { if (guard()) return; if (!can('ng.delete')) return toast('Only users with Delete lines can delete.', 1); confirmBox('Delete this line?', `${esc(r.name)}, ${r.qty} pcs from ${esc(r.branch)}. This cannot be undone.`, 'Delete line', 't-ng', () => { ngSel.delete(r.id); remove('ng', r.id); toast('Line deleted'); }); }
       if (a === 'undo') undoNG(r);
@@ -1742,7 +1763,7 @@ TABS.ng = {
     const q = $('#ngQ').value.trim().toLowerCase(), br = '', st = $('#ngSt').value, sp = $('#ngSupF').value, rs = $('#ngRs').value;
     const [rf, rt] = rangeOf(ngRange);
     return NG().filter(r => (!rf || ((r.date || '') >= rf && (r.date || '') <= rt)) && (!br || r.branch === br) && (!st || stKey(r).includes(st)) && (!sp || r.supplier === sp) && (!rs || r.reason === rs) &&
-      (!q || [r.name,r.barcode,r.rtvNo,r.cnNo,r.invNo,r.note].join(' ').toLowerCase().includes(q)))
+      (!q || [r.name,r.barcode,r.so,r.rtvNo,r.cnNo,r.invNo,r.note].join(' ').toLowerCase().includes(q)))
       .sort((a,b) => (b.date||'').localeCompare(a.date||'') || (b.createdAt||0) - (a.createdAt||0));
   },
   refresh() {
@@ -1762,7 +1783,7 @@ TABS.ng = {
         <td>${r.status === 'WH' ? `<input type="checkbox" data-a="sel" data-id="${r.id}" ${ngSel.has(r.id)?'checked':''} aria-label="Select line">` : ''}</td>
         <td class="nowrap">${fmtD(r.date)}<div class="sub"><b class="br-tag">${esc(r.branch)}</b></div></td><td><div class="prod"><b>${esc(r.name)}</b><span class="sub">${esc(r.barcode || '')}</span>${reason(r)}</div></td><td>${esc(r.supplier)}</td>
         <td class="nowrap">${fmtD(r.expiry)}</td><td class="r"><b>${num(r.qty)}</b></td><td class="r">${money(val(r))}</td><td>${pill(r)}</td>
-        <td class="sub nowrap">${esc(r.rtvNo||'')}${r.cnNo ? `<br>${esc(r.cnNo)}` : ''}</td>
+        <td class="sub nowrap">${r.so ? `<b>${esc(r.so)}</b><br>` : ''}${esc(r.rtvNo||'')}${r.cnNo ? `<br>${esc(r.cnNo)}` : ''}</td>
         <td class="nowrap r">${r.status === 'WH'
           ? `<button class="btn sm ghost" data-a="edit" data-id="${r.id}" title="Edit">${ic('edit',14)}</button><button class="btn sm ghost" data-a="del" data-id="${r.id}" title="Delete">${ic('trash',14)}</button>`
           : `<button class="btn sm ghost" data-a="undo" data-id="${r.id}" title="Undo the last step" aria-label="Undo the last step">${ic('undo',14)}</button>`}</td></tr>`).join('')}</tbody>
@@ -1871,8 +1892,8 @@ TABS.sup = {
       put('suppliers', { ...(ex ? clone(ex) : { id: uid(), createdAt: Date.now() }), ...d }); e.target.reset(); toast(`Supplier ${esc(d.name)} saved`);
     };
     const fileDate = () => today();
-    $('#spCsv').onclick = () => download(`waiting-for-supplier-${fileDate()}.csv`, toCSV([['RTV no','Return date','Days at supplier','Supplier','Branch','Barcode','Product','Reason','Expiry','Qty','Unit cost','Value','Note'],
-      ...this.waitRows().map(r => [r.rtvNo,r.rtvDate,days(r.rtvDate),r.supplier,r.branch,r.barcode,r.name,r.reason,r.expiry,r.qty,r.cost,val(r),r.rtvNote])]), 'text/csv');
+    $('#spCsv').onclick = () => download(`waiting-for-supplier-${fileDate()}.csv`, toCSV([['Stock out code','RTV no','Return date','Days at supplier','Supplier','Branch','Barcode','Product','Reason','Expiry','Qty','Unit cost','Value','Note'],
+      ...this.waitRows().map(r => [r.so,r.rtvNo,r.rtvDate,days(r.rtvDate),r.supplier,r.branch,r.barcode,r.name,r.reason,r.expiry,r.qty,r.cost,val(r),r.rtvNote])]), 'text/csv');
     $('#rjCsv').onclick = () => download(`rejected-disposal-${fileDate()}.csv`, toCSV([['Supplier','RTV no','Branch','Barcode','Product','Rejected on','Reject reason','Qty','Unit cost','Loss','Status','Disposal date','Disposal no / approved by'],
       ...this.rjRows().map(r => [r.supplier,r.rtvNo,r.branch,r.barcode,r.name,r.settleDate,r.rejReason,r.qty,r.cost,val(r),r.dispDate ? 'Disposed' : 'Rejected',r.dispDate,r.dispNo])]), 'text/csv');
     $('#cnCsv').onclick = () => download(`credit-notes-${fileDate()}.csv`, toCSV([['Supplier','CN no','CN date','Amount','Product','Qty','RTV no','Status','Invoice no','Deducted date'],
@@ -1897,7 +1918,7 @@ TABS.sup = {
   rjRows() { const rf = $('#rjF').value;
     return NG().filter(r => r.status === 'REJ' && this.match(r) && (!rf || (rf === 'd') === !!r.dispDate)).sort((a,b) => (b.settleDate||'').localeCompare(a.settleDate||'')); },
   match(r) { const sp = $('#spF').value, q = $('#spQ').value.trim().toLowerCase();
-    return (!sp || r.supplier === sp) && (!q || [r.name,r.barcode,r.rtvNo,r.cnNo,r.invNo].join(' ').toLowerCase().includes(q)); },
+    return (!sp || r.supplier === sp) && (!q || [r.name,r.barcode,r.so,r.rtvNo,r.cnNo,r.invNo].join(' ').toLowerCase().includes(q)); },
   cnRows() { const f = $('#cnF').value;
     return NG().filter(r => r.cnNo && this.match(r) && (!f || (f === 'd') === (r.cnStatus === 'deducted'))).sort((a,b) => (b.cnDate||'').localeCompare(a.cnDate||'')); },
   refresh() {
@@ -2146,7 +2167,7 @@ function xDate(v) {
 const xNum = v => { if (v === '' || v == null) return null; const n = +String(v).replace(/[$,\s]/g, ''); return isNaN(n) ? null : n; };
 const xTxt = v => String(v ?? '').trim();
 const COLMAP = { date: 'date received', branch: 'branch', barcode: 'barcode', name: 'product name', supplier: 'supplier', reason: 'reason', expiry: 'expiry date',
-  qty: 'qty', cost: 'unit cost ($)', by: 'received by', rtvNo: 'rtv no', rtvDate: 'return date', settle: 'settlement', sdate: 'settle date', gq: 'good qty received',
+  qty: 'qty', cost: 'unit cost ($)', by: 'received by', so: 'stock out code', rtvNo: 'rtv no', rtvDate: 'return date', settle: 'settlement', sdate: 'settle date', gq: 'good qty received',
   nexp: 'new expiry date', cnNo: 'cn no', cnAmt: 'cn amount ($)', inv: 'deducted on invoice', ddate: 'deduct date', rej: 'reject reason', dpdate: 'disposal date',
   dpno: 'disposal no / approved by', note: 'note' };
 const sigOf = r => [r.date, r.branch, nh(r.barcode || r.name), +r.qty, r.rtvNo || ''].join('|');
@@ -2173,6 +2194,7 @@ function parseMaster(X, wb) {
     const id = uid() + i, r = { id, createdAt: Date.now() + i, date: xDate(g('date')), branch: xTxt(g('branch')), barcode: xTxt(g('barcode')), name,
       supplier: xTxt(g('supplier')), reason: /damag/i.test(g('reason')) ? 'Damaged' : 'Expired', expiry: xDate(g('expiry')), qty: xNum(g('qty')), cost: xNum(g('cost')) || 0,
       by: xTxt(g('by')), note, status: 'WH', importedRow: rn };
+    if (xTxt(g('so'))) r.so = soCode(g('so')) || xTxt(g('so'));
     const err = m => out.errors.push(`Row ${rn} (${esc(name)}): ${m}`);
     if (!r.date) return err('Date received is missing or not a date.');
     if (!r.branch) return err('Branch is empty.');
@@ -2247,7 +2269,7 @@ async function exportExcel() {
   if (!can('export')) return toast('Your privilege does not allow exporting.', 1);
   const X = await xlNeed(); if (!X) return;
   const B = BR(), lines = NGall().sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.createdAt || 0) - (b.createdAt || 0));
-  const head = ['No','Date received','Branch','Barcode','Product name','Supplier','Reason','Expiry date','Qty','Unit cost ($)','Value ($)','Received by','RTV no','Return date',
+  const head = ['No','Date received','Branch','Barcode','Product name','Supplier','Reason','Expiry date','Qty','Unit cost ($)','Value ($)','Received by','Stock out code','RTV no','Return date',
     'Settlement','Settle date','Good qty received','New expiry date','CN no','CN amount ($)','Deducted on invoice','Deduct date','Reject reason','Disposal date','Disposal no / approved by','Loss ($)',
     ...B.flatMap(b => [`Sent ${b} (qty)`, `Date sent ${b}`, `Transfer no ${b}`]), 'Good left in WH','Status','CN status','Days waiting','Note'];
   const dateCols = new Set(['Date received','Expiry date','Return date','Settle date','New expiry date','Deduct date','Disposal date', ...B.map(b => `Date sent ${b}`)].map(h => head.indexOf(h)));
@@ -2255,7 +2277,7 @@ async function exportExcel() {
   const data = lines.map((r, i) => {
     const g = r.goodId && S.good.get(r.goodId), main = stInfo(r)[0][0], last = b => (g?.dispatches || []).filter(d => d.branch === b).sort((x, y) => (x.date || '').localeCompare(y.date || '')).pop();
     const dw = main === 'WH' ? days(r.date) : main === 'SUP' ? days(r.rtvDate) : ['EXC','PART','CNP','REJ'].includes(main) ? days(r.settleDate) : '';
-    return [i + 1, r.date, r.branch, r.barcode, r.name, r.supplier, r.reason, r.expiry, r.qty, r.cost, val(r), r.by, r.rtvNo, r.rtvDate,
+    return [i + 1, r.date, r.branch, r.barcode, r.name, r.supplier, r.reason, r.expiry, r.qty, r.cost, val(r), r.by, r.so, r.rtvNo, r.rtvDate,
       SET[r.status] || '', r.settleDate, r.status === 'EXC' ? (g ? g.qty : 0) : '', g?.expiry, r.cnNo, r.cnNo ? r.cnAmount : '', r.invNo, r.invDate,
       r.rejReason, r.dispDate, r.dispNo, r.status === 'REJ' ? val(r) : '',
       ...B.flatMap(b => { const q = g ? goodSent(g, b) : 0, l = last(b); return [q || '', q ? l?.date : '', q ? l?.doc : '']; }),

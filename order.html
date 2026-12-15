@@ -560,6 +560,9 @@ const ruleOf = sup => { const d = def(), s = (sup && RULES.sup[sup]) || {}; retu
 const buyOf = pid => X.buy.p[pid] || null;
 const supOf = pid => { const p = PR[pid]; if (p && p.s) return p.s; const b = buyOf(pid); return b && b[0] >= 0 ? X.buy.s[b[0]] || '' : '' };
 const packOf = it => { const p = PR[it.pid]; return p && p.k ? p.k : it.k || 1 };
+/* promo items and the delivery service are sold in HangPopok but never ordered; a choice made by hand always wins */
+const AUTO_SKIP = /^\s*(promo(cs)?|delivery)\b/i;
+const skipOf = it => { const p = PR[it.pid]; return p && p.x != null ? !!p.x : AUTO_SKIP.test(it.name) };
 const costOf = pid => { const b = buyOf(pid); return b && b[1] > 0 ? b[1] : null };
 const outs = () => OUT === 'ALL' ? OUTS : [OUT];
 const short = b => b === 'Warehouse' ? 'WH' : b.split('-').pop();
@@ -602,7 +605,7 @@ function rows() {
     const parts = O.map((b, i) => calcOne(Math.max(0, sv && ix[i] >= 0 ? +sv[ix[i]] || 0 : 0), Math.max(0, sv && ix[i] >= 0 ? +sv[C + ix[i]] || 0 : 0), n30, n90, +X.stock[b][it.pid] || 0, c[b] || 0, r));
     const pack = packOf(it), a = calcAll(parts, pack);
     if (a.st === 'none') return;
-    const b = buyOf(it.pid), x = PR[it.pid] && PR[it.pid].x ? 1 : 0;
+    const b = buyOf(it.pid), x = skipOf(it);
     /* goods received in the last 30 days that have no sale yet are new, not dead stock */
     const fresh = a.st === 'dead' && b && b[2] > Date.now() - 30 * 864e5;
     out.push(Object.assign(a, {it, pid: it.pid, parts, pack, sup, r, cost: costOf(it.pid), fresh, st: x ? 'skip' : fresh ? 'ok' : a.st}));
@@ -759,7 +762,6 @@ $('#zoom').addEventListener('click', () => { $('#zoom').hidden = true });
 function openProd(pid) {
   const r = rowOf(pid); if (!r) return; const O = outs(), P = r.parts, d = r.r, S = X.sales, n30 = Math.min(30, S.d30 || 30), n90 = S.d90 || 90, ed = can('od.rules'), m = P.length > 1;
   const tr = (l, f, c) => '<tr class="' + (c || '') + '"><td>' + l + '</td>' + P.map(p => '<td>' + f(p) + '</td>').join('') + '</tr>';
-  const pr = PR[pid] || {};
   box('<div style="display:flex;gap:14px;align-items:center">' + picH(r.it) + '<div><h3 style="margin:0">' + esc(r.it.name) + '</h3><span class="bc">' + esc(r.it.bc) + '</span></div></div>' +
     '<table class="calc"><thead><tr><th>Calculation</th>' + O.map(b => '<th>' + esc(b) + '</th>').join('') + '</tr></thead><tbody>' +
     tr('Average 30 days <small>(sold ÷ ' + n30 + ')</small>', p => nf(p.q30) + ' ÷ ' + n30 + ' = ' + n2(p.a30)) + tr('Average 90 days <small>(sold ÷ ' + n90 + ')</small>', p => nf(p.q90) + ' ÷ ' + n90 + ' = ' + n2(p.a90)) +
@@ -768,12 +770,12 @@ function openProd(pid) {
     tr('Stock now', p => (p.raw < 0 ? '<small class="am">POS ' + nf(p.raw) + ' → </small>' : '') + '− ' + nf(p.s)) + (r.coming > 0 ? tr('Already ordered, coming', p => '− ' + n1(p.coming)) : '') + tr('Need', p => f2(p.need), 'k') +
     '<tr class="tot"><td>Suggest order</td><td colspan="' + P.length + '">' + (r.sug ? (m || r.pack > 1 ? '<small>' + (m ? P.map(p => f2(p.need)).join(' + ') + ' = ' : '') + f2(r.need) + ' → </small>' : '') + (r.pack > 1 ? nf(r.sug / r.pack) + ' ctn × ' + r.pack + ' = ' : '') + nf(r.sug) + ' pcs' : '0') + '</td></tr></tbody></table>' +
     (ed ? '<form id="pF"><div class="g2"><label class="fld">Supplier<input class="in" name="s" list="supDl" autocomplete="off" value="' + esc(r.sup) + '" placeholder="Choose or type a supplier"></label><label class="fld">Pieces per carton<input class="in" name="k" type="number" min="1" inputmode="numeric" value="' + r.pack + '"></label></div>' +
-      '<label class="tg"><input type="checkbox" name="x"' + (pr.x ? ' checked' : '') + '>Do not suggest this product any more</label><div class="dact"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri">Save</button></div></form>' : '<div class="dact"><button type="button" class="btn" data-close>Close</button></div>'), 'w');
+      '<label class="tg"><input type="checkbox" name="x"' + (skipOf(r.it) ? ' checked' : '') + '>Do not suggest this product any more</label><div class="dact"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri">Save</button></div></form>' : '<div class="dact"><button type="button" class="btn" data-close>Close</button></div>'), 'w');
   fillDl();
   if (ed) $('#pF').addEventListener('submit', async e => {
     e.preventDefault(); const f = e.target, s = f.s.value.trim(), k = Math.max(1, Math.round(+f.k.value || 1)), b = buyOf(pid), posSup = b && b[0] >= 0 ? X.buy.s[b[0]] || '' : '', v = {};
-    v.s = s && s !== posSup ? s : DEL(); v.k = k !== (r.it.k || 1) ? k : DEL(); v.x = f.x.checked ? 1 : DEL();
-    const loc = {}; if (s && s !== posSup) loc.s = s; if (k !== (r.it.k || 1)) loc.k = k; if (f.x.checked) loc.x = 1;
+    v.s = s && s !== posSup ? s : DEL(); v.k = k !== (r.it.k || 1) ? k : DEL(); const au = AUTO_SKIP.test(r.it.name), on = f.x.checked; v.x = on === au ? DEL() : on ? 1 : 0;
+    const loc = {}; if (s && s !== posSup) loc.s = s; if (k !== (r.it.k || 1)) loc.k = k; if (on !== au) loc.x = on ? 1 : 0;
     QTY.delete(pid); SEL.delete(pid); if (Object.keys(loc).length) PR[pid] = loc; else delete PR[pid];
     closeBox(); dirty(); renderSuggest();
     try { await fdb.collection('order').doc('products').set({p: {[pid]: v}}, {merge: true}); toast('Saved') } catch (er) { dErr(er) }
@@ -947,7 +949,7 @@ function renderRules() {
   const d = def();
   if (!$('#rDef').contains(document.activeElement)) $('#rDef').innerHTML = RD.map(x => '<label>' + x[1] + ' <span class="km" style="font-weight:500;color:var(--mut)">' + x[2] + '</span><small>' + x[3] + '</small><span class="u"><input class="ni" type="number" inputmode="numeric" min="' + x[5] + '" max="' + x[6] + '" data-def="' + x[0] + '" value="' + d[x[0]] + '">' + x[4] + '</span></label>').join('');
   if ($('#rTbl').contains(document.activeElement)) return;
-  const cnt = new Map(), now = new Map(); (allRows() || []).forEach(r => { cnt.set(r.sup, (cnt.get(r.sup) || 0) + 1); if (r.st === 'now') now.set(r.sup, (now.get(r.sup) || 0) + 1) });
+  const cnt = new Map(), now = new Map(); (allRows() || []).forEach(r => { if (r.st === 'skip') return; cnt.set(r.sup, (cnt.get(r.sup) || 0) + 1); if (r.st === 'now') now.set(r.sup, (now.get(r.sup) || 0) + 1) });
   const L = supNames().filter(n => !rq || norm(n).includes(norm(rq))).sort((a, b) => (cnt.get(b) ? 1 : 0) - (cnt.get(a) ? 1 : 0) || a.localeCompare(b)), none = cnt.get('') || 0;
   const inp = (n, k) => { const v = (RULES.sup[n] || {})[k]; return '<input class="ni" type="number" inputmode="numeric" min="' + (k === 'cy' ? 1 : 0) + '" max="120" data-sn="' + esc(n) + '" data-k="' + k + '" value="' + (v == null ? '' : v) + '" placeholder="' + d[k] + '" aria-label="' + esc(n + ' ' + k) + '">' };
   $('#rTbl').innerHTML = '<thead><tr><th>Supplier</th><th class="n">Products</th><th class="n">Lead time<br>(days)</th><th class="n">Order every<br>(days)</th><th class="n">Safety stock<br>(days)</th><th></th></tr></thead><tbody>' +
