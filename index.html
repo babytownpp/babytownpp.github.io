@@ -21,6 +21,7 @@
 .t-sup {--c:#B54708;--bg:#FFF7EA;--bd:#FCDDA8}
 .t-bl  {--c:#175CD3;--bg:#EFF5FF;--bd:#C2D8FA}
 .t-od  {--c:#0F7F68;--bg:#E7F6F2;--bd:#A6DFD1}
+.t-sc  {--c:#6941C6;--bg:#F4F0FF;--bd:#D6BBFB}
 .t-tl  {--c:#0B7480;--bg:#EDFAFB;--bd:#B0E3E7}
 .t-good{--c:#067647;--bg:#ECFBF2;--bd:#A9E9C3}
 .t-cn  {--c:#5925DC;--bg:#F5F2FF;--bd:#D8CEFB}
@@ -720,6 +721,8 @@ const sum = (a, f) => a.reduce((s, r) => s + (+f(r) || 0), 0);
 const plural = (n, w) => `${num(n)} ${w}${n === 1 ? '' : 's'}`;
 
 const IC = {
+  gift:'<rect x="3.5" y="8" width="17" height="4.5" rx="1"/><path d="M5 12.500V20.500h14v-8M12 8v12.500M12 8C9.500 8 7 7.400 7 5.400 7 4 8 3.200 9.200 3.200 11 3.200 12 5.500 12 8zM12 8c2.500 0 5-.6 5-2.600 0-1.400-1-2.200-2.200-2.200C13 3.200 12 5.500 12 8z"/>',
+  book:'<path d="M12 6.500C10.500 5 8 4.500 3.500 4.500v13.500c4.500 0 7 .5 8.500 2 1.500-1.500 4-2 8.500-2V4.500C16 4.500 13.500 5 12 6.500zM12 6.500V20"/>',
   target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 11.9v.2"/>',
   grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
   gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
@@ -798,6 +801,7 @@ const PERMS = [
   ['app.returns',  'Open Returns & replacement', 'Show the Returns & replacement app on the Home page'],
   ['app.cycle',    'Open Cycle Count', 'Show the Cycle Count app on the Home page'],
   ['app.order',    'Open Order', 'Show the Order app on the Home page'],
+  ['app.scheme',   'Open Scheme', 'Show the Scheme app on the Home page'],
   ['rr.dash',      'Overview page', 'Flow, status and items that need attention'],
   ['rr.ng',        'Not Good page', 'Not Good stock lines from the branches'],
   ['rr.sup',       'Supplier page', 'Returns at suppliers, credit notes and rejected product'],
@@ -833,6 +837,11 @@ const PERMS = [
   ['od.rules',     'Order rules page', 'Change lead time, order cycle, safety days, suppliers and carton sizes'],
   ['od.make',      'Create and change orders', 'Tick products, create orders, mark them as ordered or received'],
   ['od.cost',      'See cost prices', 'Last cost and amounts in the Order app'],
+  ['sc.list',      'Schemes page', 'See every scheme with its target, purchases and rewards'],
+  ['sc.rewards',   'Rewards page', 'See what each company still has to give and what was received'],
+  ['sc.edit',      'Create and change schemes', 'Add, edit and delete schemes'],
+  ['sc.buy',       'Enter purchases, answers and photos', 'Type the company’s number, answer questions, add agreement photos'],
+  ['sc.get',       'Mark rewards as received', 'Write down the date, amount and credit note of a reward'],
 ];
 const RR_PAGES = ['rr.dash','rr.ng','rr.sup','rr.good'];
 const DEFAULT_ROLES = [
@@ -1135,6 +1144,8 @@ window.addEventListener('hashchange', () => { const h = location.hash.slice(1), 
 const CC_SUB = [['scan', 'scan', 'Scan'], ['report', 'chart', 'Report'], ['setup', 'gear', 'Setup']];   /* the Dashboard is inside Setup */
 const OD_SUB = [['suggest', 'target', 'Suggest order'], ['orders', 'receipt', 'Orders'], ['rules', 'gear', 'Order rules']];   /* order.html */
 const odItems = () => OD_SUB.filter(x => can('app.order') && can('od.' + x[0]));
+const SC_SUB = [['list', 'gift', 'Schemes'], ['rewards', 'receipt', 'Rewards'], ['guide', 'book', 'How it works']];   /* scheme.html */
+const scItems = () => SC_SUB.filter(x => can('app.scheme') && (x[0] === 'guide' ? can('sc.list') || can('sc.rewards') : can('sc.' + x[0])));
 let openMenu = null;
 /* the Returns pages with their waiting counts (top menu, ☰ panel and phone tabs) */
 function rrItems() {
@@ -1150,6 +1161,7 @@ function menus() {
     { k: 'rr', l: 'Returns', i: 'swap', t: 't-ng', on: RR_TABS.includes(tab), ok: rr.length > 0, sub: rr },
     { k: 'cc', l: 'Cycle Count', i: 'scan', t: 't-bl', on: false, ok: cc.length > 0, sub: cc.map(([k, i, l]) => ['@cyclecount.html#' + k, i, l]) },
     { k: 'od', l: 'Order', i: 'target', t: 't-od', on: false, ok: odItems().length > 0, sub: odItems().map(([k, i, l]) => ['@order.html#' + k, i, l]) },
+    { k: 'sc', l: 'Scheme', i: 'gift', t: 't-sc', on: false, ok: scItems().length > 0, sub: scItems().map(([k, i, l]) => ['@scheme.html#' + k, i, l]) },
   ].filter(m => m.ok && !!ME);
 }
 const ddItem = ([p, i, l, n]) => p[0] === '@' ? `<a class="dd-i" role="menuitem" href="${p.slice(1)}">${ic(i, 17)}<span>${esc(l)}</span></a>`
@@ -1285,9 +1297,10 @@ function homeTiles() {
   if (can('app.returns') && firstRR()) t.push('returns');
   if (can('app.cycle') && CC_MENUS.some(can)) t.push('cycle');
   if (odItems().length) t.push('order');
+  if (scItems().length) t.push('scheme');
   return t;
 }
-function openTile(k) { if (k === 'returns') go(firstRR()); else if (k === 'cycle') location.href = 'cyclecount.html'; else if (k === 'order') location.href = 'order.html'; }
+function openTile(k) { if (k === 'returns') go(firstRR()); else if (k === 'cycle') location.href = 'cyclecount.html'; else if (k === 'order') location.href = 'order.html'; else if (k === 'scheme') location.href = 'scheme.html'; }
 /* Cycle Count: the count list of each branch (one small read per branch, at most once a minute) */
 let CYC = null, cycAt = 0;
 function loadCycle(force) {
@@ -1300,6 +1313,12 @@ function loadOrders() {
   if (!FS || Date.now() - odrAt < 60000) return; odrAt = Date.now();
   FS.collection('orders').where('st', 'in', ['draft', 'ordered']).get().then(qs => { ODR = qs.docs.map(d => d.data()); if (tab === 'home') TABS.home.refresh(); }).catch(() => {});
 }
+/* Scheme: the schemes of the companies (at most once a minute) */
+let SCM = null, scmAt = 0;
+function loadSchemes() {
+  if (!FS || Date.now() - scmAt < 60000) return; scmAt = Date.now();
+  FS.collection('schemes').get().then(qs => { SCM = qs.docs.map(d => d.data()); if (tab === 'home') TABS.home.refresh(); }).catch(() => {});
+}
 const hello = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; };
 TABS.home = {
   html: () => `
@@ -1311,6 +1330,7 @@ TABS.home = {
     const ts = homeTiles();
     if (ts.includes('cycle')) loadCycle();
     if (ts.includes('order') && can('od.orders')) loadOrders();
+    if (ts.includes('scheme') && can('sc.list')) loadSchemes();
     const lastBk = +cfg().lastBackupAt || 0, bkDays = Math.floor((Date.now() - lastBk) / 864e5);
     $('#bkRemind').innerHTML = can('backup') && (S.ng.size || S.good.size || (CYC && CYC.size)) && bkDays >= 7 ? `<div class="info t-sup" style="margin:0 0 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
       <span style="flex:1;min-width:240px">${lastBk ? `The last backup was <b>${plural(bkDays, 'day')} ago</b>.` : '<b>No backup has been downloaded yet.</b>'} Download one every week and keep it on Google Drive.</span>
@@ -1346,6 +1366,13 @@ TABS.home = {
       out.push(card('t-od', 'target', 'order.html', 'Order', 'ការកម្មង់ទំនិញ',
         (see ? st(n(dr), 'Draft orders', 'order.html#orders/draft', dr ? '' : 'mute') + st(n(od.length), 'Ordered, not received', 'order.html#orders/ordered', od.length ? '' : 'mute') + st(n(late), 'Late', 'order.html#orders/late', late ? '' : 'mute') : st(ic('target', 22), 'See what to order', 'order.html#suggest')),
         odItems().map(x => lk('order.html#' + x[0], x[1], x[2])).join('')));
+    }
+    if (ts.includes('scheme')) {
+      const see = can('sc.list'), td = today(), L = (SCM || []).filter(s => allStores(ME) || !(s.br || []).length || s.br.some(b => (ME?.outlets || []).includes(b))), run = L.filter(s => s.from <= td && s.to >= td), n = x => SCM || !FS ? num(x) : '…';
+      const soon = run.filter(s => Math.round((Date.parse(s.to) - Date.parse(td)) / 864e5) <= 21).length, q = sum(L.filter(s => s.to >= td), s => (s.qs || []).filter(x => !x.d).length);
+      out.push(card('t-sc', 'gift', 'scheme.html', 'Scheme', 'កម្មវិធី Scheme របស់ក្រុមហ៊ុន',
+        (see ? st(n(run.length), 'Running', 'scheme.html#list/run', run.length ? '' : 'mute') + st(n(soon), 'End in 21 days', 'scheme.html#list/run', soon ? '' : 'mute') + st(n(q), 'Questions to ask', 'scheme.html#list/run', q ? '' : 'mute') : st(ic('gift', 22), 'See the rewards', 'scheme.html#rewards')),
+        scItems().map(x => lk('scheme.html#' + x[0], x[1], x[2])).join('')));
     }
     $('#appTiles').innerHTML = out.join('') || `<div class="home-none">${ic('lock', 28)}<p style="margin:8px 0 0"><b style="color:var(--ink)">No apps yet</b><br>Your privilege does not open any app. Ask a General Manager.</p></div>`;
   }
@@ -2479,6 +2506,7 @@ TABS.settings = {
           <li><b>Returns &amp; replacement:</b> ${plural(n('ng'), 'Not Good line')}, ${plural(n('good'), 'good stock line')}, ${plural(n('suppliers'), 'supplier')}</li>
           <li><b>Cycle Count:</b> ${cc.length ? cc.map(b => `${esc(b.id)} (${plural((b.sub?.counts || []).length, 'count')})`).join(', ') : 'not in this backup'}</li>
           <li><b>Order:</b> ${o.order ? plural((o.order.orders || []).length, 'order') + ' and the order rules' : 'not in this backup'}</li>
+          <li><b>Scheme:</b> ${o.scheme ? plural((o.scheme.schemes || []).length, 'scheme') + ', ' + plural((o.scheme.pics || []).length, 'photo') : 'not in this backup'}</li>
           <li><b>Users and settings:</b> ${plural(n('users'), 'user')}, ${plural(n('roles'), 'privilege')}</li></ul>
           <p class="sub" style="margin:10px 0 0">Records with the same ID are replaced by the backup copy. Nothing else is deleted.</p>`,
         onOk: async () => { await restoreBackup(o); toast('Backup restored'); go('settings'); } });
@@ -2515,6 +2543,11 @@ async function orderBackup() {
   const q = await FS.collection('orders').get(), r = await FS.collection('order').get();
   return { orders: q.docs.map(d => ({ id: d.id, data: d.data() })), rules: r.docs.map(d => ({ id: d.id, data: d.data() })) };
 }
+/* Scheme: the schemes and the photos of the agreements */
+async function schemeBackup() {
+  const q = await FS.collection('schemes').get(), r = await FS.collection('schemepics').get();
+  return { schemes: q.docs.map(d => ({ id: d.id, data: d.data() })), pics: r.docs.map(d => ({ id: d.id, data: d.data() })) };
+}
 let bkBusy = false;
 async function downloadBackup() {
   if (!can('backup')) return toast('Your privilege does not allow downloading backups.', 1);
@@ -2522,7 +2555,8 @@ async function downloadBackup() {
   try {
     const o = { app: 'baby-town-apps', version: 2, exportedAt: new Date().toISOString() }; for (const k in S) o[k] = [...S[k].values()];
     if (FS) { toast('Preparing the backup…'); try { o.cyclecount = await cycleBackup(); } catch { toast('Could not read the Cycle Count data. The backup has the other data only.', 1); }
-      try { o.order = await orderBackup(); } catch { toast('Could not read the Order data. The backup has the other data only.', 1); } }
+      try { o.order = await orderBackup(); } catch { toast('Could not read the Order data. The backup has the other data only.', 1); }
+      try { o.scheme = await schemeBackup(); } catch { toast('Could not read the Scheme data. The backup has the other data only.', 1); } }
     download(`backup-${company().replace(/\W+/g,'-').toLowerCase()}-${today()}.json`, JSON.stringify(o), 'application/json');
     if (!readOnly) put('settings', { ...clone(cfg()), id: 'app', lastBackupAt: Date.now() });
   } finally { bkBusy = false; }
@@ -2532,6 +2566,7 @@ function bkSummary() {
   return `<span><b>Returns &amp; replacement:</b> ${plural(S.ng.size,'Not Good line')}, ${plural(S.good.size,'good stock line')}, ${plural(S.suppliers.size,'supplier')}</span>
     <span><b>Cycle Count:</b> ${!FS ? 'kept on each device in this mode, not in the backup' : CYC ? (cc.length ? cc.map(([id, d]) => `${esc(id)} ${plural(d.countMeta.n, 'product')}`).join(', ') + ', with all counts' : 'no count list yet') : 'checking…'}</span>
     <span><b>Order:</b> saved orders, order rules and suppliers of products</span>
+    <span><b>Scheme:</b> schemes, received rewards and agreement photos</span>
     <span><b>Users and settings:</b> ${plural(S.users.size,'user')}, ${plural(roles().length,'privilege')}, company and branches</span>
     ${cfg().lastBackupAt ? `<span>Last backup downloaded ${fmtD(new Date(cfg().lastBackupAt).toISOString().slice(0,10))}</span>` : ''}`;
 }
@@ -2559,6 +2594,10 @@ async function restoreBackup(o) {
       for (let i = 0; i < L.length; i += 400) { const bt = FS.batch(); L.slice(i, i + 400).forEach(([c, d]) => bt.set(FS.collection(c).doc(d.id), d.data)); await bt.commit(); }
     } catch (e) { writeErr(e); }
     odrAt = 0; ODR = null;
+  }
+  if (FS && o.scheme) {   /* Scheme: one by one, because photos are big */
+    try { for (const [c, L] of [['schemes', o.scheme.schemes], ['schemepics', o.scheme.pics]]) for (const d of (L || [])) if (d && d.id && d.data) await FS.collection(c).doc(d.id).set(d.data); } catch (e) { writeErr(e); }
+    scmAt = 0; SCM = null;
   }
 }
 
@@ -2665,7 +2704,7 @@ function changeMyPin() {
 const gmCount = () => [...S.users.values()].filter(u => u.role === 'gm' && u.status !== 'inactive').length;
 const initials = n => String(n || '?').split(/\s+/).filter(Boolean).slice(0,2).map(w => w[0]).join('').toUpperCase();
 const PGROUPS = [
-  ['Apps on the Home page', 't-ink', ['app.returns','app.cycle','app.order']],
+  ['Apps on the Home page', 't-ink', ['app.returns','app.cycle','app.order','app.scheme']],
   ['Returns: pages', 't-tl', RR_PAGES],
   ['Returns: Not Good stock', 't-ng', ['ng.add','ng.edit','ng.return']],
   ['Returns: supplier settlement', 't-sup', ['sup.settle','cn.deduct','disp.mark']],
@@ -2675,6 +2714,8 @@ const PGROUPS = [
   ['Cycle Count: saved counts', 't-cn', ['cc.reopen']],
   ['Order: menus', 't-od', ['od.suggest','od.orders','od.rules']],
   ['Order: orders and prices', 't-od', ['od.make','od.cost']],
+  ['Scheme: menus', 't-sc', ['sc.list','sc.rewards']],
+  ['Scheme: changes', 't-sc', ['sc.edit','sc.buy','sc.get']],
   ['Settings', 't-disp', SET_KEYS],
   ['Administration', 't-ink', [...ADM_KEYS, 'pin.self']],
 ];

@@ -1242,7 +1242,7 @@ main{padding:8px 8px 16px}
 
 /* ---------- top bar shared with the Returns app ---------- */
 .tb{display:none;--r1:#e4e7ec;--r3:#eef0f3;--hv:#f5f7fa;--i3:#667085;--i4:#98a2b3;--nv:#1b2b44}
-.tg-ink{--tc:#1b2b44;--tbg:#f1f3f6}.tg-ng{--tc:#b42318;--tbg:#fef3f2}.tg-sup{--tc:#b54708;--tbg:#fff7ea}.tg-good{--tc:#067647;--tbg:#ecfbf2}.tg-bl{--tc:#175cd3;--tbg:#eff5ff}.tg-tl{--tc:#0f7f68;--tbg:#e7f6f2}
+.tg-ink{--tc:#1b2b44;--tbg:#f1f3f6}.tg-ng{--tc:#b42318;--tbg:#fef3f2}.tg-sup{--tc:#b54708;--tbg:#fff7ea}.tg-good{--tc:#067647;--tbg:#ecfbf2}.tg-bl{--tc:#175cd3;--tbg:#eff5ff}.tg-tl{--tc:#0f7f68;--tbg:#e7f6f2}.tg-sc{--tc:#6941c6;--tbg:#f4f0ff}
 .tb-in{display:flex;align-items:center;gap:4px;height:68px;padding:0 24px;max-width:1880px;margin:0 auto}
 .tb-logo{display:flex;align-items:center;gap:10px;margin-right:18px;text-decoration:none;color:var(--ink);flex:none}
 .tb-logo:hover .tmark{filter:brightness(1.25)}
@@ -2523,6 +2523,8 @@ header.top{display:none}
 <symbol id="i-tdn" viewBox="0 0 24 24"><path d="M3 7l6 6 4-4 8 8M21 11v6h-6"/></symbol>
 <symbol id="i-tup" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M21 13V7h-6"/></symbol>
 <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M13 6h8M13 11h6M13 16h4"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4.5" rx="1"/><path d="M5 12.500V20.500h14v-8M12 8v12.500M12 8C9.500 8 7 7.400 7 5.400 7 4 8 3.200 9.200 3.200 11 3.200 12 5.500 12 8zM12 8c2.500 0 5-.6 5-2.600 0-1.400-1-2.200-2.200-2.200C13 3.200 12 5.500 12 8z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.500C10.500 5 8 4.500 3.500 4.500v13.500c4.500 0 7 .5 8.500 2 1.500-1.500 4-2 8.500-2V4.500C16 4.500 13.500 5 12 6.500zM12 6.500V20"/></symbol>
 <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 11.9v.2"/></symbol>
 <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
@@ -2638,6 +2640,8 @@ header.top{display:none}
           <div class="dd" role="menu" hidden><button type="button" class="dd-i" role="menuitem" data-ccm="scan"><svg class="i" style="width:17px;height:17px"><use href="#i-scan"/></svg><span>Scan</span></button><button type="button" class="dd-i" role="menuitem" data-ccm="report"><svg class="i" style="width:17px;height:17px"><use href="#i-chart"/></svg><span>Report</span></button><button type="button" class="dd-i" role="menuitem" data-ccm="setup"><svg class="i" style="width:17px;height:17px"><use href="#i-set"/></svg><span>Setup</span></button></div></div>
         <div class="tmn tg-tl" id="tmOD" hidden><button type="button" class="tm-b" data-tmo="od" aria-haspopup="menu" aria-expanded="false"><svg class="i" style="width:17px;height:17px"><use href="#i-target"/></svg><span>Order</span><svg class="i car" style="width:15px;height:15px"><use href="#i-car"/></svg></button>
           <div class="dd" role="menu" hidden><a class="dd-i" role="menuitem" data-od="suggest" href="order.html#suggest"><svg class="i" style="width:17px;height:17px"><use href="#i-target"/></svg><span>Suggest order</span></a><a class="dd-i" role="menuitem" data-od="orders" href="order.html#orders"><svg class="i" style="width:17px;height:17px"><use href="#i-receipt"/></svg><span>Orders</span></a><a class="dd-i" role="menuitem" data-od="rules" href="order.html#rules"><svg class="i" style="width:17px;height:17px"><use href="#i-set"/></svg><span>Order rules</span></a></div></div>
+        <div class="tmn tg-sc" id="tmSC" hidden><button type="button" class="tm-b" data-tmo="sc" aria-haspopup="menu" aria-expanded="false"><svg class="i" style="width:17px;height:17px"><use href="#i-gift"/></svg><span>Scheme</span><svg class="i car" style="width:15px;height:15px"><use href="#i-car"/></svg></button>
+          <div class="dd" role="menu" hidden><a class="dd-i" role="menuitem" data-sc="list" href="scheme.html#list"><svg class="i" style="width:17px;height:17px"><use href="#i-gift"/></svg><span>Schemes</span></a><a class="dd-i" role="menuitem" data-sc="rewards" href="scheme.html#rewards"><svg class="i" style="width:17px;height:17px"><use href="#i-receipt"/></svg><span>Rewards</span></a><a class="dd-i" role="menuitem" data-sc="guide" href="scheme.html#guide"><svg class="i" style="width:17px;height:17px"><use href="#i-book"/></svg><span>How it works</span></a></div></div>
       </nav>
       <div class="tb-r">
         <button type="button" class="tb-live" id="xLive" title="Where data is saved"><span class="tdot"></span><span id="xLiveTx">Live</span></button>
@@ -3849,7 +3853,8 @@ $('#hamBtn').addEventListener('click', () => {
   const rr = [['dash', 'apps', 'Dashboard'], ['ng', 'alert', 'Not Good'], ['sup', 'truck', 'Supplier'], ['good', 'cube', 'Good']].filter(x => has('app.returns') && has('rr.' + x[0]));
   const pages = [it('index.html#home', 'home', 'Home')].concat(rr.map(x => it('index.html#' + x[0], x[1], x[2])),
     (['scan', 'report', 'setup'].filter(canTab).map(k => '<button type="button" class="hp-i' + (tab === k ? ' on' : '') + '" data-ccm="' + k + '"><svg class="i"><use href="#i-' + (k === 'scan' ? 'scan' : k === 'report' ? 'chart' : 'set') + '"/></svg><span>Cycle Count: ' + TITLES[k][0] + '</span></button>')),
-    !HAS ? [] : [['suggest', 'target', 'Suggest order'], ['orders', 'receipt', 'Orders'], ['rules', 'set', 'Order rules']].filter(x => has('app.order') && has('od.' + x[0])).map(x => it('order.html#' + x[0], x[1], x[2])));
+    !HAS ? [] : [['suggest', 'target', 'Suggest order'], ['orders', 'receipt', 'Orders'], ['rules', 'set', 'Order rules']].filter(x => has('app.order') && has('od.' + x[0])).map(x => it('order.html#' + x[0], x[1], x[2])),
+    !HAS ? [] : [['list', 'gift', 'Schemes'], ['rewards', 'receipt', 'Rewards'], ['guide', 'book', 'How it works']].filter(x => has('app.scheme') && (x[0] === 'guide' ? has('sc.list') || has('sc.rewards') : has('sc.' + x[0]))).map(x => it('scheme.html#' + x[0], x[1], x[2])));
   const secs = [['general', 'apps', 'Company', has('set.company') || has('set.branches')], ['users', 'user', 'Users', has('adm.users')], ['roles', 'shield', 'Privileges', has('adm.roles')],
     ['account', 'key', 'My account', true], ['data', 'db', 'Backup', has('backup') || has('adm.restore')],
     ['returns', 'swap', 'Returns settings', has('app.returns') && (has('set.limits') || has('export') || has('adm.import') || has('adm.wipe'))]].filter(x => x[3]);
@@ -5226,6 +5231,7 @@ async function cloudStart() {
     const nm = appCfg.company || 'Baby Town'; $('#bName').textContent = nm; $('#bMark').textContent = initials(nm) || 'BT';
     let anyRR = false; document.querySelectorAll('#tmRR [data-rr]').forEach(m => { m.hidden = !(has('app.returns') && has('rr.' + m.dataset.rr)); anyRR = anyRR || !m.hidden }); $('#tmRR').hidden = !anyRR;
     let anyOD = false; document.querySelectorAll('#tmOD [data-od]').forEach(m => { m.hidden = !(has('app.order') && has('od.' + m.dataset.od)); anyOD = anyOD || !m.hidden }); $('#tmOD').hidden = !anyOD;
+    let anySC = false; document.querySelectorAll('#tmSC [data-sc]').forEach(m => { const k = m.dataset.sc; m.hidden = !(has('app.scheme') && (k === 'guide' ? has('sc.list') || has('sc.rewards') : has('sc.' + k))); anySC = anySC || !m.hidden }); $('#tmSC').hidden = !anySC;
     $('#login').hidden = true; document.body.classList.remove('ccwait'); S.settings.counter = me.name; save();
     applyMenus();
     if (!attached) { attached = true; attach() }
