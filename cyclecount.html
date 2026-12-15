@@ -2419,8 +2419,8 @@ header.top{display:none}
 .ad-at.old{color:var(--wn);font-weight:600}
 #v-report .btn.ad-go{min-height:42px;background:#0f7f68;border-color:#0f7f68;color:#fff}
 #v-report .btn.ad-go:hover:not(:disabled){background:#0b6b57;border-color:#0b6b57}
-.ad-old{display:flex;align-items:center;gap:8px;margin:0 22px 12px;padding:10px 14px;border-radius:10px;background:var(--wn2);color:var(--wn);font-size:14px;font-weight:600}
-.ad-old .i{width:17px;height:17px;flex:none}
+#v-report .btn.ad-hp{min-height:42px;color:#0f7f68;border-color:#9fd3c4}
+#v-report .btn.ad-hp:hover:not(:disabled){background:#e7f5f1;border-color:#0f7f68}
 .ad-f{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 14px}
 .ad-f button{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 6px 0 14px;border:1px solid var(--ln);border-radius:999px;background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--ink2);cursor:pointer}
 .ad-f button em{min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:#f2f4f7;display:inline-grid;place-items:center;font-style:normal;font-size:12.5px;color:var(--ink2)}
@@ -2475,7 +2475,7 @@ header.top{display:none}
 .ad-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:44px 20px 52px;text-align:center;color:var(--mut);font-size:14px}
 .ad-empty b{color:var(--ink);font-size:16px}
 .ad-empty span:last-child{max-width:520px;line-height:1.5}
-@media(max-width:1180px){.ad-h{padding:14px 16px 10px}.ad-f{padding:0 16px 12px}.ad-old{margin:0 16px 12px}}
+@media(max-width:1180px){.ad-h{padding:14px 16px 10px}.ad-f{padding:0 16px 12px}}
 @media(max-width:820px){
   .ad-t td.ad-mvc{grid-column:1/-1}
   .ad-t td.ad-sc{grid-column:1/-1;text-align:left!important}
@@ -2488,7 +2488,7 @@ header.top{display:none}
   .ad-tl li > span:last-child{grid-column:2}
   .ad-r{margin-left:0;width:100%}
   .ad-at{width:100%}
-  #v-report .btn.ad-go{width:100%}
+  #v-report .btn.ad-go,#v-report .btn.ad-hp{width:100%}
 }
 </style>
 </head>
@@ -3132,6 +3132,7 @@ function adjPlan(e) {
     const before = docs.filter(g => g.tick && g.t < adj.t).reduce((s, g) => s + g.q, 0);
     out.exp = q3(adj.was + D - before);
     out.st = Math.abs(out.exp - adj.set) < 0.01 ? 'done' : 'wrong';
+    if (out.st === 'wrong' && a.N != null) out.fix = q3(a.N + out.exp - adj.set);
   } else out.st = a.N == null ? 'wait' : Math.abs(out.set - a.N) < 0.001 ? 'none' : 'todo';
   out.check = docs.some(g => g.k !== 'A' && g.mine !== false) || (a.during && a.during.length > 0) || a.ok23 === false;
   return out;
@@ -5854,6 +5855,41 @@ function adjView() {
   $('#rAdj').hidden = RV !== 'adj';
   if (RV === 'adj') renderAdj();
 }
+/* Excel file for HangPopok's stocktake import: CODE, NAME, ACTUAL_QTY (= Set POS to).
+   It refreshes the POS stock and sales first, so the quantities include every sale up to now. */
+let hpBusy = false;
+async function hpExport() {
+  if (hpBusy || mvBusy) return;
+  hpBusy = true; renderAdj();
+  const t0 = MV ? MV.to : 0;
+  try {
+    await mvLoad();
+    if (!MV || MV.to === t0) return;            /* the refresh did not work: mvLoad said why */
+    const all = adjEntries().map(e => Object.assign({}, e, {pl: adjPlan(e)})).filter(x => x.pl && (x.pl.st === 'todo' || x.pl.st === 'wrong'));
+    if (!all.length) { toast('Nothing to adjust: every counted product matches the POS, or is done'); return }
+    const rec = x => !x.fr && pendRec(x.it), chk = x => !!x.pl.check;
+    const nRec = all.filter(rec).length, nChk = all.filter(chk).length, ready = all.filter(x => !rec(x) && !chk(x));
+    let rows = all;
+    if (nRec || nChk) {
+      const why = [nRec ? nf0(nRec) + (nRec === 1 ? ' waits' : ' wait') + ' for recount' : '', nChk ? nf0(nChk) + (nChk === 1 ? ' needs' : ' need') + ' a check' : ''].filter(Boolean).join(' and ');
+      const v = await ask('Export for HangPopok', nf0(all.length) + (all.length === 1 ? ' product' : ' products') + ' to adjust: ' + why + '. ' + (all.length - ready.length === 1 ? 'Its' : 'Their') + ' Set POS to may still change.',
+        [{v: 'all', label: 'Export all ' + nf0(all.length), cls: 'p'}].concat(ready.length ? [{v: 'ready', label: 'Export only the ' + nf0(ready.length) + ' ready'}] : []).concat([{v: null, label: 'Cancel'}]));
+      if (!v) return;
+      if (v === 'ready') rows = ready;
+    }
+    const aoa = [['CODE', 'NAME', 'ACTUAL_QTY']].concat(rows.map(x => {
+      const p = POSX.byId.get(x.it.pid), pl = x.pl;
+      return [String(p ? p.bc : x.it.bc), p && p.name ? p.name : nm(x.it), q3(pl.st === 'wrong' && pl.fix != null ? pl.fix : pl.set)];
+    }));
+    const ws = XLSX.utils.aoa_to_sheet(aoa);
+    ws['!cols'] = [{wch: 16}, {wch: 46}, {wch: 12}];
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'import-stocktake');
+    const d = new Date(MV.to), z = n => String(n).padStart(2, '0');
+    saveFile('HangPopok stocktake ' + S.settings.branch.replace(/[^\w-]+/g, '') + (RS === 'free' ? ' Free count' : '') + ' ' + d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + ' ' + z(d.getHours()) + z(d.getMinutes()) + '.xlsx',
+      XLSX.write(wb, {type: 'array', bookType: 'xlsx'}));
+    toast('HangPopok file ready · ' + nf0(rows.length) + (rows.length === 1 ? ' product' : ' products') + ' · POS stock at ' + hm(MV.at));
+  } finally { hpBusy = false; renderAdj() }
+}
 async function mvLoad() {
   if (mvBusy) return;
   const br = S.settings.branch, L = adjEntries();
@@ -5899,8 +5935,8 @@ function adjTimeline(it, pl) {
 }
 function renderAdj() {
   const box = $('#rAdj'), fresh = MV && Date.now() - MV.to < 5 * 60000;
-  const head = '<div class="ad-h"><div><h3>Adjust stock in POS</h3><p>Type <b>Set POS to</b> into HangPopok as the new quantity. Refresh first: sales keep changing it.</p></div>' +
-    '<div class="ad-r">' + (MV ? '<span class="ad-at' + (fresh ? '' : ' old') + '">Last refreshed ' + hm(MV.to) + ' · ' + agoTxt(MV.to) + '</span>' : '') + '<button type="button" class="btn ad-go" data-mv' + (mvBusy ? ' disabled' : '') + '><svg class="i"><use href="#i-rec"/></svg>' + (mvBusy ? 'Loading…' : 'Refresh stock &amp; sales') + '</button></div></div>';
+  const head = '<div class="ad-h"><div><h3>Adjust stock in POS</h3><p>Type <b>Set POS to</b> into HangPopok as the new quantity, or import the file from <b>Export for HangPopok</b>. Do it right after a refresh: sales keep changing it.</p></div>' +
+    '<div class="ad-r">' + (MV ? '<span class="ad-at' + (fresh ? '' : ' old') + '">Last refreshed ' + hm(MV.to) + ' · ' + agoTxt(MV.to) + '</span>' : '') + '<button type="button" class="btn ad-hp" data-hp' + (mvBusy || hpBusy ? ' disabled' : '') + ' title="Excel file for the HangPopok stocktake import (CODE, NAME, ACTUAL_QTY). It refreshes stock and sales first."><svg class="i"><use href="#i-down"/></svg>' + (hpBusy ? 'Preparing…' : 'Export for HangPopok') + '</button><button type="button" class="btn ad-go" data-mv' + (mvBusy ? ' disabled' : '') + '><svg class="i"><use href="#i-rec"/></svg>' + (mvBusy ? 'Loading…' : 'Refresh stock &amp; sales') + '</button></div></div>';
   const ents = adjEntries(), all = ents.map(e => Object.assign({}, e, {pl: adjPlan(e)})).filter(x => x.pl);
   if (!MV || !all.some(x => x.pl.a.N != null)) {
     const old = ents.length - all.length, oldTx = old ? nf0(old) + (old === 1 ? ' counted product has' : ' counted products have') + ' no POS stock saved at count time (counted before this update, or without internet). Compare ' + (old === 1 ? 'it' : 'them') + ' in Count result.' : '';
@@ -5920,7 +5956,7 @@ function renderAdj() {
     const it = x.it, pl = x.pl, a = pl.a, p = ppcOf(it), open = AOPEN.has(it.bc);
     const pill = pl.st === 'wait' ? '<span class="wr-pill prog"><i></i>Counted after the last refresh</span>' : pl.st === 'done' ? wrPill('Done') : pl.st === 'wrong' ? '<span class="wr-pill bad"><i></i>Adjusted ' + nf0(pl.adj.set) + ', expected ' + nf0(pl.exp) + '</span>' : pl.st === 'none' ? '<span class="wr-pill good"><i></i>No difference</span>' : '<span class="wr-pill warn"><i></i>To adjust</span>';
     const chk = (pl.check && pl.st !== 'done' ? '<span class="wr-pill ad-chk"><i></i>Check</span>' : '') + (pl.st !== 'done' && !x.fr && pendRec(it) ? wrPill('Recount') : '');
-    const set = pl.st === 'wait' ? '<b class="ad-no">Refresh</b>' : pl.st === 'done' ? '<b class="ad-ok">✓ ' + nf0(pl.adj.set) + '</b><small>' + hm(pl.adj.t) + ' · ' + esc(pl.adj.d) + '</small>' : pl.st === 'wrong' ? '<b class="ad-bad">' + nf0(pl.exp) + '</b><small>set ' + nf0(pl.adj.set) + ' at ' + hm(pl.adj.t) + '</small>' : '<b class="ad-set">' + nf0(pl.set) + '</b>';
+    const set = pl.st === 'wait' ? '<b class="ad-no">Refresh</b>' : pl.st === 'done' ? '<b class="ad-ok">✓ ' + nf0(pl.adj.set) + '</b><small>' + hm(pl.adj.t) + ' · ' + esc(pl.adj.d) + '</small>' : pl.st === 'wrong' ? '<b class="ad-bad">' + nf0(pl.fix != null ? pl.fix : pl.exp) + '</b><small>type this now · set ' + nf0(pl.adj.set) + ' at ' + hm(pl.adj.t) + '</small>' : '<b class="ad-set">' + nf0(pl.set) + '</b>';
     const docs = a.N == null ? '<span class="ad-no">Press Refresh stock &amp; sales</span>' : '<div class="ad-mv ad-sold"><span class="ad-mt"></span><span class="ad-ml"><b class="' + (a.sold2 ? 'neg' : '') + '">' + (a.sold2 ? '−' + nf0(a.sold2) : '0') + '</b> Sold</span></div>' + pl.docs.sort((g, h) => g.t - h.t).map(g => mvLine(g, it.bc, true)).join('');
     const warn = (a.during && a.during.length ? '<div class="ad-w">' + a.during.map(m => mvSign(m.q) + ' ' + MVK[m.k].toLowerCase() + ' at ' + hm(m.t) + ' (' + esc(m.d) + ')').join(', ') + ' while counting: check</div>' : '') +
       (a.ok23 === false ? '<div class="ad-w">The POS stock does not add up with its documents: check before typing</div>' : '');
@@ -5934,7 +5970,7 @@ function renderAdj() {
       (open && a.N != null ? '<tr class="ad-tlr"><td colspan="7">' + adjTimeline(it, pl) + '</td></tr>' : '');
   }).join('');
   const miss = ents.filter(e => !adjOf(e.it, e.r)).length;
-  box.innerHTML = head + (fresh ? '' : '<div class="ad-old"><svg class="i"><use href="#i-warn"/></svg>Refreshed ' + agoTxt(MV.to) + '. Press Refresh stock &amp; sales again just before you type in HangPopok.</div>') + filt +
+  box.innerHTML = head + filt +
     (miss ? '<p class="ad-miss">' + nf0(miss) + (miss === 1 ? ' counted product has' : ' counted products have') + ' no POS stock saved at count time (counted before this update, or without internet). Compare them in Count result.</p>' : '') +
     '<div class="wr-tw"><table class="wr-t ad-t">' + th + '<tbody>' + (body || empty(7, AF === 'todo' ? ['Nothing to adjust', 'Every counted product matches the POS, or is done.'] : null)) + '</tbody></table></div>';
 }
@@ -5942,6 +5978,7 @@ $('#rView').addEventListener('click', e => { const b = e.target.closest('[data-v
 $('#mvBtn').addEventListener('click', mvLoad);
 $('#rAdj').addEventListener('click', e => {
   if (e.target.closest('[data-mv]')) { mvLoad(); return }
+  if (e.target.closest('[data-hp]')) { hpExport(); return }
   const f = e.target.closest('[data-af]'); if (f) { AF = f.dataset.af; renderReport(); return }
   const t = e.target.closest('[data-tl]'); if (t) { const bc = t.closest('tr').dataset.bc; if (AOPEN.has(bc)) AOPEN.delete(bc); else AOPEN.add(bc); renderReport() }
 });
