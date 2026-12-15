@@ -1242,7 +1242,7 @@ main{padding:8px 8px 16px}
 
 /* ---------- top bar shared with the Returns app ---------- */
 .tb{display:none;--r1:#e4e7ec;--r3:#eef0f3;--hv:#f5f7fa;--i3:#667085;--i4:#98a2b3;--nv:#1b2b44}
-.tg-ink{--tc:#1b2b44;--tbg:#f1f3f6}.tg-ng{--tc:#b42318;--tbg:#fef3f2}.tg-sup{--tc:#b54708;--tbg:#fff7ea}.tg-good{--tc:#067647;--tbg:#ecfbf2}.tg-bl{--tc:#175cd3;--tbg:#eff5ff}
+.tg-ink{--tc:#1b2b44;--tbg:#f1f3f6}.tg-ng{--tc:#b42318;--tbg:#fef3f2}.tg-sup{--tc:#b54708;--tbg:#fff7ea}.tg-good{--tc:#067647;--tbg:#ecfbf2}.tg-bl{--tc:#175cd3;--tbg:#eff5ff}.tg-tl{--tc:#0f7f68;--tbg:#e7f6f2}
 .tb-in{display:flex;align-items:center;gap:4px;height:68px;padding:0 24px;max-width:1880px;margin:0 auto}
 .tb-logo{display:flex;align-items:center;gap:10px;margin-right:18px;text-decoration:none;color:var(--ink);flex:none}
 .tb-logo:hover .tmark{filter:brightness(1.25)}
@@ -2636,6 +2636,8 @@ header.top{display:none}
           <div class="dd" role="menu" hidden><a class="dd-i" role="menuitem" data-rr="dash" href="index.html#dash"><svg class="i" style="width:17px;height:17px"><use href="#i-apps"/></svg><span>Overview</span></a><a class="dd-i" role="menuitem" data-rr="ng" href="index.html#ng"><svg class="i" style="width:17px;height:17px"><use href="#i-alert"/></svg><span>Not Good</span></a><a class="dd-i" role="menuitem" data-rr="sup" href="index.html#sup"><svg class="i" style="width:17px;height:17px"><use href="#i-truck"/></svg><span>Supplier</span></a><a class="dd-i" role="menuitem" data-rr="good" href="index.html#good"><svg class="i" style="width:17px;height:17px"><use href="#i-cube"/></svg><span>Good</span></a></div></div>
         <div class="tmn tg-bl on" id="tmCC"><button type="button" class="tm-b" data-tmo="cc" aria-haspopup="menu" aria-expanded="false" aria-current="page"><svg class="i" style="width:17px;height:17px"><use href="#i-scan"/></svg><span>Cycle Count</span><svg class="i car" style="width:15px;height:15px"><use href="#i-car"/></svg></button>
           <div class="dd" role="menu" hidden><button type="button" class="dd-i" role="menuitem" data-ccm="scan"><svg class="i" style="width:17px;height:17px"><use href="#i-scan"/></svg><span>Scan</span></button><button type="button" class="dd-i" role="menuitem" data-ccm="report"><svg class="i" style="width:17px;height:17px"><use href="#i-chart"/></svg><span>Report</span></button><button type="button" class="dd-i" role="menuitem" data-ccm="setup"><svg class="i" style="width:17px;height:17px"><use href="#i-set"/></svg><span>Setup</span></button></div></div>
+        <div class="tmn tg-tl" id="tmOD" hidden><button type="button" class="tm-b" data-tmo="od" aria-haspopup="menu" aria-expanded="false"><svg class="i" style="width:17px;height:17px"><use href="#i-target"/></svg><span>Order</span><svg class="i car" style="width:15px;height:15px"><use href="#i-car"/></svg></button>
+          <div class="dd" role="menu" hidden><a class="dd-i" role="menuitem" data-od="suggest" href="order.html#suggest"><svg class="i" style="width:17px;height:17px"><use href="#i-target"/></svg><span>Suggest order</span></a><a class="dd-i" role="menuitem" data-od="orders" href="order.html#orders"><svg class="i" style="width:17px;height:17px"><use href="#i-receipt"/></svg><span>Orders</span></a><a class="dd-i" role="menuitem" data-od="rules" href="order.html#rules"><svg class="i" style="width:17px;height:17px"><use href="#i-set"/></svg><span>Order rules</span></a></div></div>
       </nav>
       <div class="tb-r">
         <button type="button" class="tb-live" id="xLive" title="Where data is saved"><span class="tdot"></span><span id="xLiveTx">Live</span></button>
@@ -3846,7 +3848,8 @@ $('#hamBtn').addEventListener('click', () => {
   const has = HAS || (() => true), it = (href, i, l) => '<a class="hp-i" href="' + href + '"><svg class="i"><use href="#i-' + i + '"/></svg><span>' + l + '</span></a>';
   const rr = [['dash', 'apps', 'Dashboard'], ['ng', 'alert', 'Not Good'], ['sup', 'truck', 'Supplier'], ['good', 'cube', 'Good']].filter(x => has('app.returns') && has('rr.' + x[0]));
   const pages = [it('index.html#home', 'home', 'Home')].concat(rr.map(x => it('index.html#' + x[0], x[1], x[2])),
-    (['scan', 'report', 'setup'].filter(canTab).map(k => '<button type="button" class="hp-i' + (tab === k ? ' on' : '') + '" data-ccm="' + k + '"><svg class="i"><use href="#i-' + (k === 'scan' ? 'scan' : k === 'report' ? 'chart' : 'set') + '"/></svg><span>Cycle Count: ' + TITLES[k][0] + '</span></button>')));
+    (['scan', 'report', 'setup'].filter(canTab).map(k => '<button type="button" class="hp-i' + (tab === k ? ' on' : '') + '" data-ccm="' + k + '"><svg class="i"><use href="#i-' + (k === 'scan' ? 'scan' : k === 'report' ? 'chart' : 'set') + '"/></svg><span>Cycle Count: ' + TITLES[k][0] + '</span></button>')),
+    !HAS ? [] : [['suggest', 'target', 'Suggest order'], ['orders', 'receipt', 'Orders'], ['rules', 'set', 'Order rules']].filter(x => has('app.order') && has('od.' + x[0])).map(x => it('order.html#' + x[0], x[1], x[2])));
   const secs = [['general', 'apps', 'Company', has('set.company') || has('set.branches')], ['users', 'user', 'Users', has('adm.users')], ['roles', 'shield', 'Privileges', has('adm.roles')],
     ['account', 'key', 'My account', true], ['data', 'db', 'Backup', has('backup') || has('adm.restore')],
     ['returns', 'swap', 'Returns settings', has('app.returns') && (has('set.limits') || has('export') || has('adm.import') || has('adm.wipe'))]].filter(x => x[3]);
@@ -5222,6 +5225,7 @@ async function cloudStart() {
     HAS = has; ROLE = me.role === 'gm' ? 'General Manager' : (r ? r.name || '' : '');
     const nm = appCfg.company || 'Baby Town'; $('#bName').textContent = nm; $('#bMark').textContent = initials(nm) || 'BT';
     let anyRR = false; document.querySelectorAll('#tmRR [data-rr]').forEach(m => { m.hidden = !(has('app.returns') && has('rr.' + m.dataset.rr)); anyRR = anyRR || !m.hidden }); $('#tmRR').hidden = !anyRR;
+    let anyOD = false; document.querySelectorAll('#tmOD [data-od]').forEach(m => { m.hidden = !(has('app.order') && has('od.' + m.dataset.od)); anyOD = anyOD || !m.hidden }); $('#tmOD').hidden = !anyOD;
     $('#login').hidden = true; document.body.classList.remove('ccwait'); S.settings.counter = me.name; save();
     applyMenus();
     if (!attached) { attached = true; attach() }

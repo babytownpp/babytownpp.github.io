@@ -20,6 +20,7 @@
 .t-ng  {--c:#B42318;--bg:#FEF3F2;--bd:#FCD3CD}
 .t-sup {--c:#B54708;--bg:#FFF7EA;--bd:#FCDDA8}
 .t-bl  {--c:#175CD3;--bg:#EFF5FF;--bd:#C2D8FA}
+.t-od  {--c:#0F7F68;--bg:#E7F6F2;--bd:#A6DFD1}
 .t-tl  {--c:#0B7480;--bg:#EDFAFB;--bd:#B0E3E7}
 .t-good{--c:#067647;--bg:#ECFBF2;--bd:#A9E9C3}
 .t-cn  {--c:#5925DC;--bg:#F5F2FF;--bd:#D8CEFB}
@@ -786,6 +787,7 @@ const operator = () => ME?.name || '';
 const PERMS = [
   ['app.returns',  'Open Returns & replacement', 'Show the Returns & replacement app on the Home page'],
   ['app.cycle',    'Open Cycle Count', 'Show the Cycle Count app on the Home page'],
+  ['app.order',    'Open Order', 'Show the Order app on the Home page'],
   ['rr.dash',      'Overview page', 'Flow, status and items that need attention'],
   ['rr.ng',        'Not Good page', 'Not Good stock lines from the branches'],
   ['rr.sup',       'Supplier page', 'Returns at suppliers, credit notes and rejected product'],
@@ -816,6 +818,11 @@ const PERMS = [
   ['cc.report',    'Report page', 'See the count report and export it to Excel'],
   ['cc.setup',     'Setup page', 'Upload product files, choose branch and date, start a new count'],
   ['cc.reopen',    'Reopen a saved count', 'Open a count saved earlier today again to keep counting it. Only on the same day'],
+  ['od.suggest',   'Suggest order page', 'See average sales, reorder point and what to order'],
+  ['od.orders',    'Orders page', 'See the saved orders'],
+  ['od.rules',     'Order rules page', 'Change lead time, order cycle, safety days, suppliers and carton sizes'],
+  ['od.make',      'Create and change orders', 'Tick products, create orders, mark them as ordered or received'],
+  ['od.cost',      'See cost prices', 'Last cost and amounts in the Order app'],
 ];
 const RR_PAGES = ['rr.dash','rr.ng','rr.sup','rr.good'];
 const DEFAULT_ROLES = [
@@ -1114,6 +1121,8 @@ function navTo(p) {
 window.addEventListener('hashchange', () => { const h = location.hash.slice(1), t = h.split('/')[0]; if (TABS[t] && (t !== tab || h.includes('/'))) navTo(h); });
 
 const CC_SUB = [['scan', 'scan', 'Scan'], ['report', 'chart', 'Report'], ['setup', 'gear', 'Setup']];   /* the Dashboard is inside Setup */
+const OD_SUB = [['suggest', 'target', 'Suggest order'], ['orders', 'receipt', 'Orders'], ['rules', 'gear', 'Order rules']];   /* order.html */
+const odItems = () => OD_SUB.filter(x => can('app.order') && can('od.' + x[0]));
 let openMenu = null;
 /* the Returns pages with their waiting counts (top menu, ☰ panel and phone tabs) */
 function rrItems() {
@@ -1122,12 +1131,13 @@ function rrItems() {
   return [['dash', 'grid', 'Overview', null], ['ng', 'alert', 'Not Good', wh], ['sup', 'truck', 'Supplier', sp], ['good', 'box', 'Good', gl]]
     .filter(x => ME && can('app.returns') && allowed(x[0]));
 }
-/* two top menus, one per app, each opens its pages */
+/* the top menus, one per app, each opens its pages */
 function menus() {
   const rr = rrItems(), cc = CC_SUB.filter(x => can('app.cycle') && can('cc.' + (x[0] === 'dash' ? 'setup' : x[0])));
   return [
     { k: 'rr', l: 'Returns', i: 'swap', t: 't-ng', on: RR_TABS.includes(tab), ok: rr.length > 0, sub: rr },
     { k: 'cc', l: 'Cycle Count', i: 'scan', t: 't-bl', on: false, ok: cc.length > 0, sub: cc.map(([k, i, l]) => ['@cyclecount.html#' + k, i, l]) },
+    { k: 'od', l: 'Order', i: 'target', t: 't-od', on: false, ok: odItems().length > 0, sub: odItems().map(([k, i, l]) => ['@order.html#' + k, i, l]) },
   ].filter(m => m.ok && !!ME);
 }
 const ddItem = ([p, i, l, n]) => p[0] === '@' ? `<a class="dd-i" role="menuitem" href="${p.slice(1)}">${ic(i, 17)}<span>${esc(l)}</span></a>`
@@ -1262,14 +1272,21 @@ function homeTiles() {
   const t = [];
   if (can('app.returns') && firstRR()) t.push('returns');
   if (can('app.cycle') && CC_MENUS.some(can)) t.push('cycle');
+  if (odItems().length) t.push('order');
   return t;
 }
-function openTile(k) { if (k === 'returns') go(firstRR()); else if (k === 'cycle') location.href = 'cyclecount.html'; }
+function openTile(k) { if (k === 'returns') go(firstRR()); else if (k === 'cycle') location.href = 'cyclecount.html'; else if (k === 'order') location.href = 'order.html'; }
 /* Cycle Count: the count list of each branch (one small read per branch, at most once a minute) */
 let CYC = null, cycAt = 0;
 function loadCycle(force) {
   if (!FS || (!force && Date.now() - cycAt < 60000)) return; cycAt = Date.now();
   FS.collection('cyclecount').get().then(qs => { CYC = new Map(qs.docs.map(d => [d.id, d.data()])); if (tab === 'home') TABS.home.refresh(); if ($('#bkSum')) $('#bkSum').innerHTML = bkSummary(); }).catch(() => {});
+}
+/* Order: the orders that are not finished yet (at most once a minute) */
+let ODR = null, odrAt = 0;
+function loadOrders() {
+  if (!FS || Date.now() - odrAt < 60000) return; odrAt = Date.now();
+  FS.collection('orders').where('st', 'in', ['draft', 'ordered']).get().then(qs => { ODR = qs.docs.map(d => d.data()); if (tab === 'home') TABS.home.refresh(); }).catch(() => {});
 }
 const hello = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; };
 TABS.home = {
@@ -1281,6 +1298,7 @@ TABS.home = {
   refresh() {
     const ts = homeTiles();
     if (ts.includes('cycle')) loadCycle();
+    if (ts.includes('order') && can('od.orders')) loadOrders();
     const lastBk = +cfg().lastBackupAt || 0, bkDays = Math.floor((Date.now() - lastBk) / 864e5);
     $('#bkRemind').innerHTML = can('backup') && (S.ng.size || S.good.size || (CYC && CYC.size)) && bkDays >= 7 ? `<div class="info t-sup" style="margin:0 0 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
       <span style="flex:1;min-width:240px">${lastBk ? `The last backup was <b>${plural(bkDays, 'day')} ago</b>.` : '<b>No backup has been downloaded yet.</b>'} Download one every week and keep it on Google Drive.</span>
@@ -1310,6 +1328,12 @@ TABS.home = {
         return m ? st(num(m.n), `${esc(b)} · products`) : st(CYC || !FS ? '–' : '…', `${esc(b)} · ${CYC || !FS ? 'no count list' : 'loading'}`, '', 'mute'); }).join('');
       out.push(card('t-bl', 'scan', 'cyclecount.html', 'Cycle Count', 'ឆែកស្តុក', stats || st('–', 'No branch for this user', '', 'mute'),
         [['scan', 'scan', 'Scan'], ['report', 'chart', 'Report'], ['setup', 'gear', 'Setup']].filter(x => can('cc.' + x[0])).map(x => lk('cyclecount.html#' + x[0], x[1], x[2])).join('')));
+    }
+    if (ts.includes('order')) {
+      const see = can('od.orders'), L = (ODR || []).filter(o => allStores(ME) || (o.br || []).some(b => (ME?.outlets || []).includes(b))), od = L.filter(o => o.st === 'ordered'), late = od.filter(o => o.exp && o.exp < today()).length, n = x => ODR || !FS ? num(x) : '…', dr = L.length - od.length;
+      out.push(card('t-od', 'target', 'order.html', 'Order', 'ការកម្មង់ទំនិញ',
+        (see ? st(n(dr), 'Draft orders', 'order.html#orders/draft', dr ? '' : 'mute') + st(n(od.length), 'Ordered, not received', 'order.html#orders/ordered', od.length ? '' : 'mute') + st(n(late), 'Late', 'order.html#orders/late', late ? '' : 'mute') : st(ic('target', 22), 'See what to order', 'order.html#suggest')),
+        odItems().map(x => lk('order.html#' + x[0], x[1], x[2])).join('')));
     }
     $('#appTiles').innerHTML = out.join('') || `<div class="home-none">${ic('lock', 28)}<p style="margin:8px 0 0"><b style="color:var(--ink)">No apps yet</b><br>Your privilege does not open any app. Ask a General Manager.</p></div>`;
   }
@@ -2432,6 +2456,7 @@ TABS.settings = {
         body: `<p style="margin:0 0 8px">This puts back:</p><ul style="margin:0;padding-left:18px">
           <li><b>Returns &amp; replacement:</b> ${plural(n('ng'), 'Not Good line')}, ${plural(n('good'), 'good stock line')}, ${plural(n('suppliers'), 'supplier')}</li>
           <li><b>Cycle Count:</b> ${cc.length ? cc.map(b => `${esc(b.id)} (${plural((b.sub?.counts || []).length, 'count')})`).join(', ') : 'not in this backup'}</li>
+          <li><b>Order:</b> ${o.order ? plural((o.order.orders || []).length, 'order') + ' and the order rules' : 'not in this backup'}</li>
           <li><b>Users and settings:</b> ${plural(n('users'), 'user')}, ${plural(n('roles'), 'privilege')}</li></ul>
           <p class="sub" style="margin:10px 0 0">Records with the same ID are replaced by the backup copy. Nothing else is deleted.</p>`,
         onOk: async () => { await restoreBackup(o); toast('Backup restored'); go('settings'); } });
@@ -2463,13 +2488,19 @@ async function cycleBackup() {
   }
   return out;
 }
+/* Order: saved orders, and the order rules with each product's supplier and carton size */
+async function orderBackup() {
+  const q = await FS.collection('orders').get(), r = await FS.collection('order').get();
+  return { orders: q.docs.map(d => ({ id: d.id, data: d.data() })), rules: r.docs.map(d => ({ id: d.id, data: d.data() })) };
+}
 let bkBusy = false;
 async function downloadBackup() {
   if (!can('backup')) return toast('Your privilege does not allow downloading backups.', 1);
   if (bkBusy) return; bkBusy = true;
   try {
     const o = { app: 'baby-town-apps', version: 2, exportedAt: new Date().toISOString() }; for (const k in S) o[k] = [...S[k].values()];
-    if (FS) { toast('Preparing the backup…'); try { o.cyclecount = await cycleBackup(); } catch { toast('Could not read the Cycle Count data. The backup has the other data only.', 1); } }
+    if (FS) { toast('Preparing the backup…'); try { o.cyclecount = await cycleBackup(); } catch { toast('Could not read the Cycle Count data. The backup has the other data only.', 1); }
+      try { o.order = await orderBackup(); } catch { toast('Could not read the Order data. The backup has the other data only.', 1); } }
     download(`backup-${company().replace(/\W+/g,'-').toLowerCase()}-${today()}.json`, JSON.stringify(o), 'application/json');
     if (!readOnly) put('settings', { ...clone(cfg()), id: 'app', lastBackupAt: Date.now() });
   } finally { bkBusy = false; }
@@ -2478,6 +2509,7 @@ function bkSummary() {
   const cc = CYC ? [...CYC.entries()].filter(([, d]) => d && d.countMeta) : [];
   return `<span><b>Returns &amp; replacement:</b> ${plural(S.ng.size,'Not Good line')}, ${plural(S.good.size,'good stock line')}, ${plural(S.suppliers.size,'supplier')}</span>
     <span><b>Cycle Count:</b> ${!FS ? 'kept on each device in this mode, not in the backup' : CYC ? (cc.length ? cc.map(([id, d]) => `${esc(id)} ${plural(d.countMeta.n, 'product')}`).join(', ') + ', with all counts' : 'no count list yet') : 'checking…'}</span>
+    <span><b>Order:</b> saved orders, order rules and suppliers of products</span>
     <span><b>Users and settings:</b> ${plural(S.users.size,'user')}, ${plural(roles().length,'privilege')}, company and branches</span>
     ${cfg().lastBackupAt ? `<span>Last backup downloaded ${fmtD(new Date(cfg().lastBackupAt).toISOString().slice(0,10))}</span>` : ''}`;
 }
@@ -2498,6 +2530,13 @@ async function restoreBackup(o) {
       } catch (e) { writeErr(e); }
     }
     cycAt = 0; CYC = null;
+  }
+  if (FS && o.order) {   /* Order: saved orders and order rules */
+    try {
+      const L = [...(o.order.orders || []).map(d => ['orders', d]), ...(o.order.rules || []).map(d => ['order', d])].filter(x => x[1] && x[1].id && x[1].data);
+      for (let i = 0; i < L.length; i += 400) { const bt = FS.batch(); L.slice(i, i + 400).forEach(([c, d]) => bt.set(FS.collection(c).doc(d.id), d.data)); await bt.commit(); }
+    } catch (e) { writeErr(e); }
+    odrAt = 0; ODR = null;
   }
 }
 
@@ -2604,7 +2643,7 @@ function changeMyPin() {
 const gmCount = () => [...S.users.values()].filter(u => u.role === 'gm' && u.status !== 'inactive').length;
 const initials = n => String(n || '?').split(/\s+/).filter(Boolean).slice(0,2).map(w => w[0]).join('').toUpperCase();
 const PGROUPS = [
-  ['Apps on the Home page', 't-ink', ['app.returns','app.cycle']],
+  ['Apps on the Home page', 't-ink', ['app.returns','app.cycle','app.order']],
   ['Returns: pages', 't-tl', RR_PAGES],
   ['Returns: Not Good stock', 't-ng', ['ng.add','ng.edit','ng.return']],
   ['Returns: supplier settlement', 't-sup', ['sup.settle','cn.deduct','disp.mark']],
@@ -2612,6 +2651,8 @@ const PGROUPS = [
   ['Returns: corrections and data', 't-bl', ['ng.delete','undo','export','backup']],
   ['Cycle Count: menus', 't-cn', ['cc.scan','cc.report','cc.setup']],
   ['Cycle Count: saved counts', 't-cn', ['cc.reopen']],
+  ['Order: menus', 't-od', ['od.suggest','od.orders','od.rules']],
+  ['Order: orders and prices', 't-od', ['od.make','od.cost']],
   ['Settings', 't-disp', SET_KEYS],
   ['Administration', 't-ink', [...ADM_KEYS, 'pin.self']],
 ];
@@ -2745,7 +2786,8 @@ $('#opBtn').onclick = () => {
   const M = menus(), it = (attr, i, l, on, n) => `<button type="button" class="hp-i ${on ? 'on' : ''}" ${attr}>${ic(i, 18)}<span>${esc(l)}</span>${n ? `<span class="n">${num(n)}</span>` : ''}</button>`;
   const pages = [it('data-go="home"', 'home', 'Home', tab === 'home'),
     ...rrItems().map(([k, i, l, n]) => it(`data-nav="${k}"`, i, l, tab === k, n)),
-    ...(M.find(m => m.k === 'cc')?.sub || []).map(([p, i, l]) => `<a class="hp-i" href="${p.slice(1)}">${ic(i, 18)}<span>Cycle Count: ${esc(l)}</span></a>`)];
+    ...(M.find(m => m.k === 'cc')?.sub || []).map(([p, i, l]) => `<a class="hp-i" href="${p.slice(1)}">${ic(i, 18)}<span>Cycle Count: ${esc(l)}</span></a>`),
+    ...(M.find(m => m.k === 'od')?.sub || []).map(([p, i, l]) => `<a class="hp-i" href="${p.slice(1)}">${ic(i, 18)}<span>${esc(l)}</span></a>`)];
   const secs = SECS.filter(x => x[3]()).map(([k, l, i]) => it(`data-nav="settings/${k}"`, i, SEC_LABEL[k] || l, tab === 'settings' && setSec === k));
   const role = roleOf(ME)?.name || '';
   hpEl = document.createElement('div'); hpEl.className = 'hp'; hpEl.setAttribute('role', 'menu');
