@@ -1723,7 +1723,8 @@ header.top{display:none}
   .rd-right .rd-act,.rd-right .rd-exp{flex:1 1 100%;display:flex;gap:8px}
   .rd-right .rd-act:empty{display:none}
   .rd-right .btn{flex:1;min-height:42px;font-size:13px;padding-left:8px;padding-right:8px}
-  .rd-right .rd-act{flex-wrap:wrap}
+  .rd-right .rd-act,.rd-right .rd-exp{flex-wrap:wrap}
+  .rd-right .rd-exp .btn{flex:1 1 40%;white-space:nowrap}
   .rd-right .rd-act .btn{flex:1 1 40%;white-space:nowrap}
   .rd-right .rd-act #rReopen{flex-basis:100%}
   .wr-sum{margin-bottom:12px}
@@ -2411,7 +2412,8 @@ header.top{display:none}
 .wr-sat{display:block;margin-top:2px;font-size:12px;font-weight:500;color:var(--mut);white-space:nowrap}
 .wr-sat.wn{color:var(--wn);font-weight:600}
 .wr-adj{padding:0;margin-bottom:20px}
-.ad-h{display:flex;align-items:flex-start;flex-wrap:wrap;gap:12px 20px;padding:18px 22px 12px}
+.ad-h{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;padding:16px 22px 12px}
+.ad-h > div:first-child{flex:1 1 300px;min-width:0}
 .ad-h h3{margin:0;padding-left:10px;border-left:3px solid #16a085;font-size:18px;font-weight:700;line-height:1.2}
 .ad-h p{margin:6px 0 0 13px;font-size:14px;color:var(--ink2)}
 .ad-r{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-left:auto}
@@ -2419,8 +2421,8 @@ header.top{display:none}
 .ad-at.old{color:var(--wn);font-weight:600}
 #v-report .btn.ad-go{min-height:42px;background:#0f7f68;border-color:#0f7f68;color:#fff}
 #v-report .btn.ad-go:hover:not(:disabled){background:#0b6b57;border-color:#0b6b57}
-#v-report .btn.ad-hp{min-height:42px;color:#0f7f68;border-color:#9fd3c4}
-#v-report .btn.ad-hp:hover:not(:disabled){background:#e7f5f1;border-color:#0f7f68}
+#v-report .btn.rd-hp{color:#0f7f68;border-color:#9fd3c4}
+#v-report .btn.rd-hp:hover:not(:disabled){background:#e7f5f1;border-color:#0f7f68}
 .ad-f{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 14px}
 .ad-f button{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 6px 0 14px;border:1px solid var(--ln);border-radius:999px;background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--ink2);cursor:pointer}
 .ad-f button em{min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:#f2f4f7;display:inline-grid;place-items:center;font-style:normal;font-size:12.5px;color:var(--ink2)}
@@ -2488,7 +2490,7 @@ header.top{display:none}
   .ad-tl li > span:last-child{grid-column:2}
   .ad-r{margin-left:0;width:100%}
   .ad-at{width:100%}
-  #v-report .btn.ad-go,#v-report .btn.ad-hp{width:100%}
+  #v-report .btn.ad-go{width:100%}
 }
 </style>
 </head>
@@ -2709,7 +2711,7 @@ header.top{display:none}
             <div class="wr-fsec wr-fsort"><h4>Sort by</h4><div class="wr-dd" id="rSortW"><button type="button" class="wr-ddb" id="rSortB" aria-haspopup="listbox" aria-expanded="false" aria-controls="rSortP"><svg class="i"><use href="#i-sort"/></svg><span id="rSortV">Count list order</span><svg class="i car"><use href="#i-car"/></svg></button><div class="wr-ddp" id="rSortP" role="listbox" aria-label="Sort by" hidden></div></div></div>
           </aside>
           <div class="wr-main">
-            <header class="wr-head"><div class="wr-doc" id="rDoc"></div><div class="rd-right"><div class="rd-act" id="rDayAct"></div><div class="rd-exp"><button class="btn" id="mvBtn" hidden><svg class="i"><use href="#i-rec"/></svg><span>Refresh stock &amp; sales</span></button><button class="btn pri" id="exp"><svg class="i"><use href="#i-down"/></svg>Export Excel</button></div></div></header>
+            <header class="wr-head"><div class="wr-doc" id="rDoc"></div><div class="rd-right"><div class="rd-act" id="rDayAct"></div><div class="rd-exp"><button class="btn" id="mvBtn" hidden><svg class="i"><use href="#i-rec"/></svg><span>Refresh stock &amp; sales</span></button><button class="btn rd-hp" id="hpBtn" hidden title="Excel file for the HangPopok stocktake import (CODE, NAME, ACTUAL_QTY). It refreshes stock and sales first."><svg class="i"><use href="#i-down"/></svg><span>Export for HangPopok</span></button><button class="btn pri" id="exp"><svg class="i"><use href="#i-down"/></svg>Export Excel</button></div></div></header>
             <section class="card wr-adj" id="rAdj" hidden aria-label="Adjust stock in POS"></section>
             <div class="wr-hero" id="rHero"></div>
             <div class="card wr-subs" id="rTiles"></div>
@@ -5851,6 +5853,7 @@ function adjView() {
   $('#mvBtn').disabled = mvBusy;
   $('#mvBtn').lastChild.textContent = mvBusy ? 'Loading…' : 'Refresh stock & sales';
   $('#mvBtn').title = MV ? 'Last refreshed ' + hm(MV.to) : 'Load the POS stock now and the sales since the count';
+  const hb = $('#hpBtn'); hb.hidden = !ok; hb.disabled = mvBusy || hpBusy; hb.lastChild.textContent = hpBusy ? 'Preparing…' : 'Export for HangPopok';
   $('#v-report').classList.toggle('rv-adj', RV === 'adj');
   $('#rAdj').hidden = RV !== 'adj';
   if (RV === 'adj') renderAdj();
@@ -5860,7 +5863,7 @@ function adjView() {
 let hpBusy = false;
 async function hpExport() {
   if (hpBusy || mvBusy) return;
-  hpBusy = true; renderAdj();
+  hpBusy = true; adjView();
   const t0 = MV ? MV.to : 0;
   try {
     await mvLoad();
@@ -5888,7 +5891,7 @@ async function hpExport() {
     saveFile('HangPopok stocktake ' + S.settings.branch.replace(/[^\w-]+/g, '') + (RS === 'free' ? ' Free count' : '') + ' ' + d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + ' ' + z(d.getHours()) + z(d.getMinutes()) + '.xlsx',
       XLSX.write(wb, {type: 'array', bookType: 'xlsx'}));
     toast('HangPopok file ready · ' + nf0(rows.length) + (rows.length === 1 ? ' product' : ' products') + ' · POS stock at ' + hm(MV.at));
-  } finally { hpBusy = false; renderAdj() }
+  } finally { hpBusy = false; adjView() }
 }
 async function mvLoad() {
   if (mvBusy) return;
@@ -5935,8 +5938,8 @@ function adjTimeline(it, pl) {
 }
 function renderAdj() {
   const box = $('#rAdj'), fresh = MV && Date.now() - MV.to < 5 * 60000;
-  const head = '<div class="ad-h"><div><h3>Adjust stock in POS</h3><p>Type <b>Set POS to</b> into HangPopok as the new quantity, or import the file from <b>Export for HangPopok</b>. Do it right after a refresh: sales keep changing it.</p></div>' +
-    '<div class="ad-r">' + (MV ? '<span class="ad-at' + (fresh ? '' : ' old') + '">Last refreshed ' + hm(MV.to) + ' · ' + agoTxt(MV.to) + '</span>' : '') + '<button type="button" class="btn ad-hp" data-hp' + (mvBusy || hpBusy ? ' disabled' : '') + ' title="Excel file for the HangPopok stocktake import (CODE, NAME, ACTUAL_QTY). It refreshes stock and sales first."><svg class="i"><use href="#i-down"/></svg>' + (hpBusy ? 'Preparing…' : 'Export for HangPopok') + '</button><button type="button" class="btn ad-go" data-mv' + (mvBusy ? ' disabled' : '') + '><svg class="i"><use href="#i-rec"/></svg>' + (mvBusy ? 'Loading…' : 'Refresh stock &amp; sales') + '</button></div></div>';
+  const head = '<div class="ad-h"><div><h3>Adjust stock in POS</h3><p>Type <b>Set POS to</b> in HangPopok, or import the file.</p></div>' +
+    '<div class="ad-r">' + (MV ? '<span class="ad-at' + (fresh ? '' : ' old') + '">Last refreshed ' + hm(MV.to) + ' · ' + agoTxt(MV.to) + '</span>' : '') + '<button type="button" class="btn ad-go" data-mv' + (mvBusy ? ' disabled' : '') + '><svg class="i"><use href="#i-rec"/></svg>' + (mvBusy ? 'Loading…' : 'Refresh stock &amp; sales') + '</button></div></div>';
   const ents = adjEntries(), all = ents.map(e => Object.assign({}, e, {pl: adjPlan(e)})).filter(x => x.pl);
   if (!MV || !all.some(x => x.pl.a.N != null)) {
     const old = ents.length - all.length, oldTx = old ? nf0(old) + (old === 1 ? ' counted product has' : ' counted products have') + ' no POS stock saved at count time (counted before this update, or without internet). Compare ' + (old === 1 ? 'it' : 'them') + ' in Count result.' : '';
@@ -5976,9 +5979,9 @@ function renderAdj() {
 }
 $('#rView').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; RV = b.dataset.v; renderReport() });
 $('#mvBtn').addEventListener('click', mvLoad);
+$('#hpBtn').addEventListener('click', hpExport);
 $('#rAdj').addEventListener('click', e => {
   if (e.target.closest('[data-mv]')) { mvLoad(); return }
-  if (e.target.closest('[data-hp]')) { hpExport(); return }
   const f = e.target.closest('[data-af]'); if (f) { AF = f.dataset.af; renderReport(); return }
   const t = e.target.closest('[data-tl]'); if (t) { const bc = t.closest('tr').dataset.bc; if (AOPEN.has(bc)) AOPEN.delete(bc); else AOPEN.add(bc); renderReport() }
 });
