@@ -132,7 +132,7 @@ h1 .km{font-size:15px;font-weight:500;color:var(--mut);letter-spacing:0;margin-l
 .si:hover{background:#f5f7fa}
 .si[aria-checked=true]{background:var(--ac2);color:var(--ink);font-weight:600}
 .si[aria-checked=true] em{color:var(--ac)}
-.c-now i,i.c-now{background:#f04438}.c-near i,i.c-near{background:#fdb022}.c-ok i,i.c-ok{background:#17b26a}.c-dead i,i.c-dead{background:#b6bdc9}.c-way i,i.c-way{background:#2e90fa}
+.c-now i,i.c-now{background:#f04438}.c-near i,i.c-near{background:#fdb022}.c-ok i,i.c-ok{background:#17b26a}.c-dead i,i.c-dead{background:#b6bdc9}.c-way i,i.c-way{background:#2e90fa}.c-npd i,.c-end i,.c-pro i{background:#7a5af8}.c-slow i{background:#fdb022}
 /* head */
 .hd{display:flex;align-items:flex-start;flex-wrap:wrap;gap:12px 20px;margin-bottom:18px}
 .hd .r{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
@@ -175,6 +175,7 @@ table.t tr.s-near td:first-child{box-shadow:inset 4px 0 0 #fdb022}
 table.t tr.s-ok td:first-child{box-shadow:inset 4px 0 0 #17b26a}
 table.t tr.s-dead td:first-child{box-shadow:inset 4px 0 0 #b6bdc9}
 table.t tr.s-way td:first-child{box-shadow:inset 4px 0 0 #2e90fa}
+table.t tr.s-new td:first-child{box-shadow:inset 4px 0 0 #7a5af8}
 td.n b.v{white-space:nowrap}
 td b.v{display:block;font-size:15px;font-weight:600;line-height:1.3}
 td small{display:block;font-size:12px;color:var(--mut);line-height:1.35;white-space:nowrap}
@@ -212,6 +213,12 @@ button.nm:hover{color:var(--ac);text-decoration:underline;text-underline-offset:
 .emp{padding:52px 20px;text-align:center;color:var(--mut);font-size:14px}
 .emp b{display:block;font-size:16px;color:var(--ink2);margin-bottom:4px}
 .emp .i{width:30px;height:30px;color:#98a2b3;margin-bottom:8px}
+.npd{display:table;margin-top:5px;height:22px;line-height:20px;padding:0 9px;border:1px solid #d9d6fe;border-radius:999px;background:#f4f3ff;color:#5925dc;font-size:12px;font-weight:600;white-space:nowrap}
+.npd:first-child{margin-top:0}
+.npd.off{border-color:var(--ln);background:var(--line2);color:#475467}
+.dec{white-space:nowrap}.dec .btn{margin-left:6px}
+.npi{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:14px;padding:10px 14px;border:1px solid #d9d6fe;border-radius:10px;background:#f4f3ff;font-size:14px;color:#475467}
+.npi b{color:#5925dc}
 /* ticked products */
 .bar{position:fixed;left:12px;right:12px;bottom:18px;margin:0 auto;width:max-content;z-index:11;display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;background:var(--ink);color:#fff;border-radius:14px;padding:10px 12px 10px 20px;box-shadow:0 18px 40px -10px rgba(16,24,40,.45);max-width:calc(100vw - 24px)}
 .bar .s{font-size:14px;color:#cdd3dd}
@@ -319,7 +326,8 @@ body.hasbar .toast{bottom:92px}
   table.t thead{display:none}
   .sg tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 14px;border-bottom:1px solid var(--ln);gap:8px 10px;position:relative}
   .sg tbody tr td{display:block;padding:0!important;border:0;text-align:left!important;background:none!important;box-shadow:none!important}
-  .sg tbody tr.s-now{box-shadow:inset 5px 0 0 #f04438}.sg tbody tr.s-near{box-shadow:inset 5px 0 0 #fdb022}.sg tbody tr.s-ok{box-shadow:inset 5px 0 0 #17b26a}.sg tbody tr.s-dead{box-shadow:inset 5px 0 0 #b6bdc9}.sg tbody tr.s-way{box-shadow:inset 5px 0 0 #2e90fa}
+  .sg tbody tr.s-now{box-shadow:inset 5px 0 0 #f04438}.sg tbody tr.s-near{box-shadow:inset 5px 0 0 #fdb022}.sg tbody tr.s-ok{box-shadow:inset 5px 0 0 #17b26a}.sg tbody tr.s-dead{box-shadow:inset 5px 0 0 #b6bdc9}.sg tbody tr.s-way{box-shadow:inset 5px 0 0 #2e90fa}.sg tbody tr.s-new{box-shadow:inset 5px 0 0 #7a5af8}
+  .sg td.stc{display:flex!important;flex-wrap:wrap;gap:6px}.sg td.stc .npd{margin:0}.sg td.qc.dec{grid-column:1/-1;justify-content:flex-start}.sg td.qc.dec .btn{flex:1}
   .sg tbody tr.tk{background:#f2fbf8}
   .sg td.pn{grid-column:1/-1;padding-right:40px!important}
   .sg td.ck{position:absolute;right:12px;top:14px;width:auto}
@@ -522,15 +530,24 @@ function calcOne(q30, q90, n30, n90, stock, coming, r) {
   const st = q90 <= 0 ? (s > 0 ? 'dead' : 'none') : pos < rop - 1e-9 ? 'now' : s < rop - 1e-9 ? 'way' : need > 1e-9 ? 'near' : 'ok';
   return {q30, q90, a30, a90, ads, ss, rop, target, raw: stock, s, coming, pos, need, st};
 }
-const RANK = {now: 0, way: 1, near: 2, ok: 3, dead: 4, none: 5};
+const RANK = {now: 0, way: 1, new: 1.5, near: 2, ok: 3, dead: 4, none: 5};
 /* all chosen outlets together: each outlet is checked by itself, then the needs are added and rounded up to full packs once */
 function calcAll(parts, pack) {
-  const o = {q30: 0, q90: 0, ads: 0, rop: 0, target: 0, s: 0, raw: 0, coming: 0, need: 0, st: 'none'};
-  parts.forEach(p => { ['q30', 'q90', 'ads', 'rop', 'target', 's', 'raw', 'coming', 'need'].forEach(k => { o[k] += p[k] }); if (RANK[p.st] < RANK[o.st]) o.st = p.st });
+  const o = {q30: 0, q90: 0, a30: 0, a90: 0, ads: 0, rop: 0, target: 0, s: 0, raw: 0, coming: 0, need: 0, st: 'none'};
+  parts.forEach(p => { ['q30', 'q90', 'a30', 'a90', 'ads', 'rop', 'target', 's', 'raw', 'coming', 'need'].forEach(k => { o[k] += p[k] }); if (RANK[p.st] < RANK[o.st]) o.st = p.st });
   const k = pack > 1 ? pack : 1;
   o.sug = o.need > 1e-9 ? Math.ceil(o.need / k - 1e-9) * k : 0;
   o.days = o.ads > 0 ? o.s / o.ads : null;
   return o;
+}
+/* NPD = new product: from the day it was received from a supplier for the first time (day 1) to day 90, then it ends by itself.
+   wait: no suggested quantity in the first 14 days · slow: no sale after 30 days · from: products that end from this day on ask for a decision */
+const NPD = {days: 90, wait: 14, slow: 30, from: '2026-12-15'};
+const dayNo = s => { const p = String(s).split('-'); return Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5) };
+function npdCalc(launch, now) {
+  if (!launch) return null;
+  const day = dayNo(now) - dayNo(launch) + 1;
+  return {d: launch, day, on: day >= 1 && day <= NPD.days, end: addD(launch, NPD.days - 1)};
 }
 /* share a total over the outlets by their need (or by their sales when nobody needs any); whole pieces, the sum stays the same */
 function splitQty(total, parts) {
@@ -563,6 +580,9 @@ const packOf = it => { const p = PR[it.pid]; return p && p.k ? p.k : it.k || 1 }
 /* promo items and the delivery service are sold in HangPopok but never ordered; a choice made by hand always wins */
 const AUTO_SKIP = /^\s*(promo(cs)?|delivery)\b/i;
 const skipOf = it => { const p = PR[it.pid]; return p && p.x != null ? !!p.x : AUTO_SKIP.test(it.name) };
+/* launch date: the first received date of HangPopok, or the date typed by hand (PR.ld; 'no' = not a new product) */
+const posLaunch = pid => { const b = buyOf(pid); return b && b[4] > 0 ? ymd(b[4]) : '' };
+const npdOf = it => { const p = PR[it.pid] || {}; return p.ld === 'no' || skipOf(it) ? null : npdCalc(p.ld || posLaunch(it.pid), today()) };
 const costOf = pid => { const b = buyOf(pid); return b && b[1] > 0 ? b[1] : null };
 const outs = () => OUT === 'ALL' ? OUTS : [OUT];
 const short = b => b === 'Warehouse' ? 'WH' : b.split('-').pop();
@@ -602,13 +622,18 @@ function rows() {
   X.prods.forEach(it => {
     if (it.bp || it.off) return;
     const sv = S.j[it.pid], sup = supOf(it.pid), r = ruleOf(sup), c = com.get(it.pid) || {};
-    const parts = O.map((b, i) => calcOne(Math.max(0, sv && ix[i] >= 0 ? +sv[ix[i]] || 0 : 0), Math.max(0, sv && ix[i] >= 0 ? +sv[C + ix[i]] || 0 : 0), n30, n90, +X.stock[b][it.pid] || 0, c[b] || 0, r));
+    /* new products: the average uses the days since launch until it is 30 and 90 days old */
+    const N = npdOf(it), on = !!(N && N.on), nd = on ? Math.max(1, dayNo(S.to) - dayNo(N.d) + 1) : 999, u30 = Math.min(n30, nd), u90 = Math.min(n90, nd);
+    const parts = O.map((b, i) => calcOne(Math.max(0, sv && ix[i] >= 0 ? +sv[ix[i]] || 0 : 0), Math.max(0, sv && ix[i] >= 0 ? +sv[C + ix[i]] || 0 : 0), u30, u90, +X.stock[b][it.pid] || 0, c[b] || 0, r));
     const pack = packOf(it), a = calcAll(parts, pack);
     if (a.st === 'none') return;
     const b = buyOf(it.pid), x = skipOf(it);
     /* goods received in the last 30 days that have no sale yet are new, not dead stock */
-    const fresh = a.st === 'dead' && b && b[2] > Date.now() - 30 * 864e5;
-    out.push(Object.assign(a, {it, pid: it.pid, parts, pack, sup, r, cost: costOf(it.pid), fresh, st: x ? 'skip' : fresh ? 'ok' : a.st}));
+    const fresh = !on && a.st === 'dead' && b && b[2] > Date.now() - 30 * 864e5, wait = on && N.day <= NPD.wait, pr = PR[it.pid] || {};
+    let st = x ? 'skip' : fresh ? 'ok' : a.st, tag = fresh ? 'New stock' : '';
+    if (wait) { parts.forEach(p => { p.need = 0 }); a.need = a.sug = a.rop = a.target = 0; if (a.s <= 0) { st = a.coming > 0 ? 'way' : 'now'; tag = a.coming > 0 ? '' : 'Out of stock' } else st = 'new' }
+    else if (on && a.q90 <= 0) { st = 'ok'; if (N.day > NPD.slow) tag = 'Slow NPD' }
+    out.push(Object.assign(a, {it, pid: it.pid, parts, pack, sup, r, cost: costOf(it.pid), fresh, st, tag, u30, u90, npd: on ? N : null, wait, ended: !x && N && N.day > NPD.days && N.end >= NPD.from && !pr.nd ? N : null, promo: !x && pr.nd === 'promo'}));
   });
   return (ROWS = out);
 }
@@ -622,14 +647,14 @@ function clearSel() { SEL.clear(); QTY.clear() }
 
 /* ============================ page: suggest order ============================ */
 const F = {q: '', sup: '', st: 'now', grp: '', sort: 'urg', n: 100};
-const STS = [['all', 'All products', ''], ['now', 'Order now', 'ត្រូវកម្មង់'], ['near', 'Order soon', 'ជិតដល់'], ['ok', 'Enough', 'គ្រប់គ្រាន់'], ['dead', 'Dead stock', 'មិនលក់ 90 ថ្ងៃ'], ['way', 'On order', 'កំពុងមក'], ['skip', 'Not ordered', ''], ['sel', 'Ticked', '']];
-const STL = {now: 'Order now', near: 'Order soon', ok: 'Enough', dead: 'Dead stock', way: 'On order', skip: 'Not ordered'};
+const STS = [['all', 'All products', ''], ['now', 'Order now', 'ត្រូវកម្មង់'], ['near', 'Order soon', 'ជិតដល់'], ['ok', 'Enough', 'គ្រប់គ្រាន់'], ['dead', 'Dead stock', 'មិនលក់ 90 ថ្ងៃ'], ['way', 'On order', 'កំពុងមក'], ['npd', 'NPD', 'ផលិតផលថ្មី'], ['slow', 'Slow NPD', ''], ['end', 'NPD ended', ''], ['pro', 'To promote', ''], ['skip', 'Not ordered', ''], ['sel', 'Ticked', '']];
+const STL = {now: 'Order now', near: 'Order soon', ok: 'Enough', dead: 'Dead stock', way: 'On order', skip: 'Not ordered', new: 'NPD'};
 const norm = s => String(s || '').toLowerCase();
 function baseRows() {   /* search, supplier and group, before the status */
   const R = rows() || [], q = norm(F.q).trim().split(/\s+/).filter(Boolean);
   return R.filter(r => (!F.sup || (F.sup === '-' ? !r.sup : r.sup === F.sup)) && (!F.grp || (r.it.group || 'No group') === F.grp) && (!q.length || q.every(w => norm(r.it.name + ' ' + r.it.bc + ' ' + r.it.bc2 + ' ' + r.sup).includes(w))));
 }
-const inSt = (r, s) => s === 'all' ? r.st !== 'skip' : s === 'sel' ? SEL.has(r.pid) : r.st === s;
+const inSt = (r, s) => s === 'all' ? r.st !== 'skip' : s === 'sel' ? SEL.has(r.pid) : s === 'npd' ? !!r.npd : s === 'slow' ? r.tag === 'Slow NPD' : s === 'end' ? !!r.ended : s === 'pro' ? r.promo : r.st === s;
 function sorted(L) {
   const v = r => r.ads * (r.it.price || r.cost || 1), nm = (a, b) => a.it.name.localeCompare(b.it.name);
   const o = {urg: (a, b) => (RANK[a.st] ?? 9) - (RANK[b.st] ?? 9) || (a.st === 'dead' ? b.s - a.s : Math.floor(a.days ?? 1e9) - Math.floor(b.days ?? 1e9)) || v(b) - v(a) || nm(a, b),
@@ -645,6 +670,9 @@ function renderSuggest() {
   const nt = [];
   if (X.sales && X.sales.d90 < 90) nt.push('Only ' + X.sales.d90 + ' days of sales are saved so far. The 90-day average uses these days.');
   if (R && !X.buyAt && can('od.rules')) nt.push('Suppliers are not loaded from HangPopok yet. Run setupOrders once in the POS sync script, or choose suppliers by hand.');
+  if (R && X.buyAt && X.buy.v !== 2 && can('od.rules')) nt.push('NPD starts after you replace Orders.gs in Apps Script and run setupOrders.');
+  const ended = R ? R.filter(r => r.ended).length : 0;
+  if (ended && can('od.rules') && F.st !== 'end') nt.push(pl(ended, 'product') + (ended === 1 ? ' is' : ' are') + ' no longer NPD. <a href="#suggest/end" style="color:inherit;font-weight:700">Keep, promote or stop?</a>');
   const late = oRows().filter(isLate).length;
   if (late && ACC.has('orders')) nt.push(pl(late, 'order') + (late === 1 ? ' is' : ' are') + ' past the delivery date and still counted as coming. <a href="#orders/late" style="color:inherit;font-weight:700">Check</a>');
   $('#sNote').hidden = !nt.length; $('#sNote').innerHTML = nt.length ? ic('warn') + '<span>' + nt.join('<br>') + '</span>' : '';
@@ -658,7 +686,7 @@ function renderSuggest() {
     near: 'Runs low before the next order', ok: 'Nothing to order', dead: nf(val('dead', r => r.s)) + ' pcs' + (cost && X.buyAt ? ' · ' + (noC('dead') ? 'about ' : '') + usd0(val('dead', r => r.s * (r.cost || 0))) : '')};
   $('#sKp').innerHTML = ['now', 'near', 'ok', 'dead'].map(k => { const s = STS.find(x => x[0] === k); return '<button type="button" class="kc k-' + k + '" data-st="' + k + '" aria-pressed="' + (F.st === k) + '"><span class="t">' + s[1] + '<span class="km">' + s[2] + '</span></span><b>' + (R ? nf(cnt[k]) : '…') + '</b><small>' + (R ? sub[k] : '&nbsp;') + '</small></button>' }).join('');
   /* filters */
-  $('#sSt').innerHTML = STS.filter(s => !['way', 'skip', 'sel'].includes(s[0]) || cnt[s[0]] || F.st === s[0]).map(s => '<button type="button" role="radio" class="si c-' + s[0] + '" data-st="' + s[0] + '" aria-checked="' + (F.st === s[0]) + '"><i></i><span>' + s[1] + '</span><em>' + nf(cnt[s[0]]) + '</em></button>').join('');
+  $('#sSt').innerHTML = STS.filter(s => !['way', 'skip', 'sel', 'npd', 'slow', 'end', 'pro'].includes(s[0]) || cnt[s[0]] || F.st === s[0]).map(s => '<button type="button" role="radio" class="si c-' + s[0] + '" data-st="' + s[0] + '" aria-checked="' + (F.st === s[0]) + '"><i></i><span>' + s[1] + '</span><em>' + nf(cnt[s[0]]) + '</em></button>').join('');
   const all = R || [], need = new Map(), seen = new Map(); let none = 0;
   all.forEach(r => { if (r.st === 'skip') return; if (!r.sup) { none++; return } seen.set(r.sup, 1); if (r.st === 'now') need.set(r.sup, (need.get(r.sup) || 0) + 1) });
   const sel = (el, v, opts) => { const h = opts.map(o => '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>').join(''); if (el._h !== h) { el.innerHTML = h; el._h = h } el.value = v; el.parentNode.classList.toggle('on', !!v) };
@@ -677,29 +705,31 @@ function renderSuggest() {
     $('#sTbl').innerHTML = '<tbody><tr style="display:table-row"><td class="emp" style="text-align:center!important">' + (wait ? ic('clock') + '<b>Loading stock and sales…</b>' : X.err ? ic('warn') + '<b>Could not load the POS data</b>' + esc(X.err) : ic('ok') + '<b>' + (F.st === 'now' ? 'Nothing to order now' : 'No products here') + '</b>' + (F.q || F.sup || F.grp ? 'Try another search, supplier or group.' : '')) + '</td></tr></tbody>';
     renderBar(); return;
   }
-  const allOn = show.every(r => SEL.has(r.pid)), multi = O.length > 1, w = def();
-  $('#sTbl').innerHTML = '<thead><tr>' + (mk ? '<th class="ck"><label title="Tick all ' + L.length + '"><input type="checkbox" id="sAll" aria-label="Tick all"' + (allOn ? ' checked' : '') + '></label></th>' : '') +
-    '<th>Product</th><th>Status</th><th class="n">Stock</th><th class="n">Sold<br>30 days</th><th class="n">Sold<br>90 days</th><th class="n" title="' + w.w + '% of the 30-day average + ' + (100 - w.w) + '% of the 90-day average">Average<br>per day</th><th class="n">Days<br>left</th><th class="n">Reorder<br>point</th><th class="n">Suggest</th>' + (mk ? '<th class="n">Order</th>' : '') + '</tr></thead><tbody>' +
-    show.map(r => rowH(r, mk, multi)).join('') + '</tbody>';
+  const dec = (F.st === 'end' || F.st === 'pro') && can('od.rules'), tk = mk && !dec;   /* these two lists ask for a decision, not for a quantity */
+  const can1 = show.filter(r => qtyOf(r) > 0), allOn = can1.length > 0 && can1.every(r => SEL.has(r.pid)), multi = O.length > 1, w = def();
+  $('#sTbl').innerHTML = '<thead><tr>' + (tk ? '<th class="ck"><label title="Tick all ' + L.length + '"><input type="checkbox" id="sAll" aria-label="Tick all"' + (allOn ? ' checked' : '') + '></label></th>' : '') +
+    '<th>Product</th><th>Status</th><th class="n">Stock</th><th class="n">Sold<br>30 days</th><th class="n">Sold<br>90 days</th><th class="n" title="' + w.w + '% of the 30-day average + ' + (100 - w.w) + '% of the 90-day average">Average<br>per day</th><th class="n">Days<br>left</th><th class="n">Reorder<br>point</th><th class="n">Suggest</th>' + (dec ? '<th class="n">Decision</th>' : tk ? '<th class="n">Order</th>' : '') + '</tr></thead><tbody>' +
+    show.map(r => rowH(r, tk, multi, dec)).join('') + '</tbody>';
   const tw = $('#sTbl').parentNode; let m = tw.querySelector('.more'); if (m) m.remove();
   if (L.length > show.length) { m = document.createElement('button'); m.type = 'button'; m.className = 'more'; m.textContent = 'Show more (' + nf(L.length - show.length) + ' left)'; m.onclick = () => { F.n += 200; renderSuggest() }; tw.appendChild(m) }
   renderBar();
 }
 function picH(it, cls) { return it.img ? '<button type="button" class="pic ' + (cls || '') + '" data-zoom="' + it.pid + '" aria-label="Show picture"><img src="' + esc(it.img) + '" alt="" loading="lazy"></button>' : '<span class="pic no ' + (cls || '') + '">' + ic('cube') + '</span>' }
-function rowH(r, mk, multi) {
+const npdH = r => r.npd ? '<span class="npd" title="Launched ' + dmy(r.npd.d) + ' · ends ' + dmy(r.npd.end) + '">NPD · day ' + r.npd.day + '</span>' : r.ended ? '<span class="npd off">NPD ended ' + dmy(r.ended.end) + '</span>' : '';
+function rowH(r, mk, multi, dec) {
   const it = r.it, q = qtyOf(r), on = SEL.has(r.pid), lasts = r.sug > 0 && r.ads > 0 ? (r.s + r.coming + r.sug) / r.ads : 0;
-  const neg = r.parts.some(p => p.raw < 0), S = X.sales;
+  const neg = r.parts.some(p => p.raw < 0);
   return '<tr data-p="' + r.pid + '" class="s-' + r.st + (on ? ' tk' : '') + '">' + (mk ? '<td class="ck"><label><input type="checkbox" data-ck aria-label="Tick ' + esc(it.name) + '"' + (on ? ' checked' : '') + '></label></td>' : '') +
     '<td class="pn"><div class="pc">' + picH(it) + '<div><button type="button" class="nm" data-open title="Show the calculation">' + esc(it.name) + '</button><span class="bc"><b>' + esc(it.bc) + '</b>' + (r.pack > 1 ? ' · 1 ctn = ' + r.pack + ' pcs' : '') + '</span><span class="sp' + (r.sup ? '' : ' none') + '">' + esc(r.sup || 'No supplier') + '</span></div></div></td>' +
-    '<td class="stc"><span class="pill p-' + r.st + '"><i></i>' + (r.fresh ? 'New stock' : STL[r.st]) + '</span></td>' +
+    '<td class="stc">' + (r.st === 'new' ? '' : '<span class="pill p-' + (r.tag === 'Slow NPD' ? 'near' : r.st) + '"><i></i>' + (r.tag || STL[r.st]) + '</span>') + npdH(r) + '</td>' +
     '<td class="n" data-l="Stock"><b class="v' + (r.s <= 0 ? ' red' : '') + '">' + nf(r.s) + '</b>' + (multi ? '<small>' + r.parts.map((p, i) => short(OUTS[i]) + ' ' + nf(p.s)).join(' · ') + '</small>' : '') + (neg ? '<small class="am">POS is negative</small>' : '') + (r.coming > 0 ? '<small class="cm">+' + nf(r.coming) + ' coming</small>' : '') + '</td>' +
-    '<td class="n" data-l="Sold 30 days"><b class="v">' + nf(r.q30) + '</b><small>' + n2(r.q30 / Math.min(30, S.d30 || 30)) + ' / day</small></td>' +
-    '<td class="n" data-l="Sold 90 days"><b class="v">' + nf(r.q90) + '</b><small>' + n2(r.q90 / (S.d90 || 90)) + ' / day</small></td>' +
+    '<td class="n" data-l="Sold 30 days"><b class="v">' + nf(r.q30) + '</b><small>' + n2(r.a30) + ' / day</small></td>' +
+    '<td class="n" data-l="Sold 90 days"><b class="v">' + nf(r.q90) + '</b><small>' + n2(r.a90) + ' / day</small></td>' +
     '<td class="n" data-l="Average per day"><b class="v">' + n2(r.ads) + '</b></td>' +
     '<td class="n" data-l="Days left"><b class="v' + (r.st === 'now' ? ' red' : '') + '">' + dayTx(r.days) + '</b></td>' +
     '<td class="n" data-l="Reorder point"><b class="v">' + (r.rop > 0 ? nf(Math.ceil(r.rop - 1e-9)) : '–') + '</b></td>' +
-    '<td class="n sgt" data-l="Suggest">' + (r.sug > 0 ? '<b class="v">' + unit(r, r.sug) + '</b>' + (r.pack > 1 ? '<small>' + nf(r.sug) + ' pcs</small>' : '') + (lasts > 90 ? '<small class="am">lasts ' + dayTx(lasts) + ' days</small>' : '') : '<b class="v mut">–</b>') + '</td>' +
-    (mk ? '<td class="n qc">' + qtH(r, q) + '</td>' : '') + '</tr>';
+    '<td class="n sgt" data-l="Suggest">' + (r.sug > 0 ? '<b class="v">' + unit(r, r.sug) + '</b>' + (r.pack > 1 ? '<small>' + nf(r.sug) + ' pcs</small>' : '') + (lasts > 90 ? '<small class="am">lasts ' + dayTx(lasts) + ' days</small>' : '') : '<b class="v mut">–</b>' + (r.wait ? '<small>you decide</small>' : '')) + '</td>' +
+    (dec ? '<td class="n qc dec"><button type="button" class="btn sm" data-nd="keep">' + (r.promo ? 'Done' : 'Keep') + '</button>' + (r.promo ? '' : '<button type="button" class="btn sm" data-nd="promo">Promote</button>') + '<button type="button" class="btn sm dang" data-nd="stop">Stop ordering</button></td>' : mk ? '<td class="n qc">' + qtH(r, q) + '</td>' : '') + '</tr>';
 }
 function qtH(r, q) {
   const v = r.pack > 1 ? q / r.pack : q;
@@ -734,6 +764,7 @@ $('#bar').addEventListener('click', e => { const b = e.target.closest('[data-b]'
 $('#sTbl').addEventListener('click', e => {
   const tr = e.target.closest('tr[data-p]'); if (!tr) return; const pid = +tr.dataset.p;
   if (e.target.closest('[data-open]')) return openProd(pid);
+  const nd = e.target.closest('[data-nd]'); if (nd) return decide90(pid, nd.dataset.nd);
   const s = e.target.closest('[data-stp]'); if (s) { const r = rowOf(pid), q = qtyOf(r), k = r.pack; setQty(pid, +s.dataset.stp > 0 ? (Math.floor(q / k + 1e-9) + 1) * k : (Math.ceil(q / k - 1e-9) - 1) * k) }
 });
 $('#sTbl').addEventListener('change', e => {
@@ -758,24 +789,39 @@ $('#oFtg').addEventListener('click', () => $('#oFp').classList.toggle('open'));
 document.addEventListener('click', e => { const z = e.target.closest('[data-zoom]'); if (z) { const it = X.byId.get(+z.dataset.zoom); if (it && it.img) { $('#zImg').src = it.img; $('#zCap').textContent = it.name; $('#zoom').hidden = false } } });
 $('#zoom').addEventListener('click', () => { $('#zoom').hidden = true });
 
+/* ---- an NPD that ended after 90 days: keep it, promote it or stop ordering it ---- */
+async function decide90(pid, v) {
+  const r = rowOf(pid); if (!r) return;
+  if (v === 'stop' && !await ask('Stop ordering this product?', r.it.name + ' is no longer suggested. You find it under Status → Not ordered.', [{v: 1, label: 'Stop ordering', cls: 'dang'}, {v: 0, label: 'Cancel'}])) return;
+  const ch = {nd: v}; if (v === 'stop') ch.x = 1;
+  PR[pid] = Object.assign({}, PR[pid], ch); SEL.delete(pid); dirty(); renderSuggest();
+  try { await fdb.collection('order').doc('products').set({p: {[pid]: ch}}, {merge: true}); toast(v === 'keep' ? 'Kept as a normal product' : v === 'promo' ? 'Added to To promote' : 'Not ordered any more') } catch (e) { dErr(e) }
+}
+
 /* ---- one product: how the number is made, and its supplier / pack size ---- */
 function openProd(pid) {
-  const r = rowOf(pid); if (!r) return; const O = outs(), P = r.parts, d = r.r, S = X.sales, n30 = Math.min(30, S.d30 || 30), n90 = S.d90 || 90, ed = can('od.rules'), m = P.length > 1;
+  const r = rowOf(pid); if (!r) return; const O = outs(), P = r.parts, d = r.r, n30 = r.u30, n90 = r.u90, N = r.npd || r.ended, pl0 = posLaunch(pid), ld = (PR[pid] || {}).ld || '', ed = can('od.rules'), m = P.length > 1;
   const tr = (l, f, c) => '<tr class="' + (c || '') + '"><td>' + l + '</td>' + P.map(p => '<td>' + f(p) + '</td>').join('') + '</tr>';
   box('<div style="display:flex;gap:14px;align-items:center">' + picH(r.it) + '<div><h3 style="margin:0">' + esc(r.it.name) + '</h3><span class="bc">' + esc(r.it.bc) + '</span></div></div>' +
+    (N ? '<div class="npi"><b>' + (r.npd ? 'NPD · day ' + N.day + ' of ' + NPD.days : 'NPD ended') + '</b><span>Launched ' + dmy(N.d) + ' · ' + (r.npd ? 'ends ' : 'ended ') + dmy(N.end) + '</span></div>' : '') +
     '<table class="calc"><thead><tr><th>Calculation</th>' + O.map(b => '<th>' + esc(b) + '</th>').join('') + '</tr></thead><tbody>' +
     tr('Average 30 days <small>(sold ÷ ' + n30 + ')</small>', p => nf(p.q30) + ' ÷ ' + n30 + ' = ' + n2(p.a30)) + tr('Average 90 days <small>(sold ÷ ' + n90 + ')</small>', p => nf(p.q90) + ' ÷ ' + n90 + ' = ' + n2(p.a90)) +
-    tr('Average per day <small>(' + d.w + '% + ' + (100 - d.w) + '%)</small>', p => n2(p.ads), 'k') + tr('Safety stock <small>(' + d.sd + ' days)</small>', p => f2(p.ss)) +
-    tr('Reorder point <small>(lead time ' + d.lt + ' days + safety)</small>', p => f2(p.rop), 'k') + tr('Stock to reach <small>(' + d.lt + ' + ' + d.cy + ' days + safety)</small>', p => f2(p.target)) +
-    tr('Stock now', p => (p.raw < 0 ? '<small class="am">POS ' + nf(p.raw) + ' → </small>' : '') + '− ' + nf(p.s)) + (r.coming > 0 ? tr('Already ordered, coming', p => '− ' + n1(p.coming)) : '') + tr('Need', p => f2(p.need), 'k') +
-    '<tr class="tot"><td>Suggest order</td><td colspan="' + P.length + '">' + (r.sug ? (m || r.pack > 1 ? '<small>' + (m ? P.map(p => f2(p.need)).join(' + ') + ' = ' : '') + f2(r.need) + ' → </small>' : '') + (r.pack > 1 ? nf(r.sug / r.pack) + ' ctn × ' + r.pack + ' = ' : '') + nf(r.sug) + ' pcs' : '0') + '</td></tr></tbody></table>' +
+    tr('Average per day <small>(' + d.w + '% + ' + (100 - d.w) + '%)</small>', p => n2(p.ads), 'k') + (r.wait ? '' : tr('Safety stock <small>(' + d.sd + ' days)</small>', p => f2(p.ss)) +
+    tr('Reorder point <small>(lead time ' + d.lt + ' days + safety)</small>', p => f2(p.rop), 'k') + tr('Stock to reach <small>(' + d.lt + ' + ' + d.cy + ' days + safety)</small>', p => f2(p.target))) +
+    tr('Stock now', p => (p.raw < 0 ? '<small class="am">POS ' + nf(p.raw) + ' → </small>' : '') + '− ' + nf(p.s)) + (r.coming > 0 ? tr('Already ordered, coming', p => '− ' + n1(p.coming)) : '') + (r.wait ? '' : tr('Need', p => f2(p.need), 'k')) +
+    '<tr class="tot"><td>Suggest order</td><td colspan="' + P.length + '">' + (r.wait ? '<small>First ' + NPD.wait + ' days: you decide</small>' : r.sug ? (m || r.pack > 1 ? '<small>' + (m ? P.map(p => f2(p.need)).join(' + ') + ' = ' : '') + f2(r.need) + ' → </small>' : '') + (r.pack > 1 ? nf(r.sug / r.pack) + ' ctn × ' + r.pack + ' = ' : '') + nf(r.sug) + ' pcs' : '0') + '</td></tr></tbody></table>' +
     (ed ? '<form id="pF"><div class="g2"><label class="fld">Supplier<input class="in" name="s" list="supDl" autocomplete="off" value="' + esc(r.sup) + '" placeholder="Choose or type a supplier"></label><label class="fld">Pieces per carton<input class="in" name="k" type="number" min="1" inputmode="numeric" value="' + r.pack + '"></label></div>' +
+      '<div class="g2"><label class="fld">Launch date' + (pl0 ? ' <span style="font-weight:400;color:var(--mut)">first received ' + dmy(pl0) + '</span>' : '') + '<input class="in" name="ld" type="date" max="' + today() + '" value="' + (ld === 'no' ? '' : ld || pl0) + '"' + (ld === 'no' ? ' disabled' : '') + '></label></div>' +
+      (N || ld === 'no' ? '<label class="tg"><input type="checkbox" name="no"' + (ld === 'no' ? ' checked' : '') + '>This is not a new product (no NPD)</label>' : '') +
       '<label class="tg"><input type="checkbox" name="x"' + (skipOf(r.it) ? ' checked' : '') + '>Do not suggest this product any more</label><div class="dact"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri">Save</button></div></form>' : '<div class="dact"><button type="button" class="btn" data-close>Close</button></div>'), 'w');
   fillDl();
+  if (ed && $('#pF').no) $('#pF').no.addEventListener('change', e => { const f = $('#pF'); f.ld.disabled = e.target.checked; if (!e.target.checked && !f.ld.value) f.ld.value = pl0 });
   if (ed) $('#pF').addEventListener('submit', async e => {
     e.preventDefault(); const f = e.target, s = f.s.value.trim(), k = Math.max(1, Math.round(+f.k.value || 1)), b = buyOf(pid), posSup = b && b[0] >= 0 ? X.buy.s[b[0]] || '' : '', v = {};
     v.s = s && s !== posSup ? s : DEL(); v.k = k !== (r.it.k || 1) ? k : DEL(); const au = AUTO_SKIP.test(r.it.name), on = f.x.checked; v.x = on === au ? DEL() : on ? 1 : 0;
     const loc = {}; if (s && s !== posSup) loc.s = s; if (k !== (r.it.k || 1)) loc.k = k; if (on !== au) loc.x = on ? 1 : 0;
+    const o0 = PR[pid] || {}, nl = f.no && f.no.checked ? 'no' : f.ld.value && f.ld.value !== pl0 ? f.ld.value : ''; if (nl) loc.ld = nl; v.ld = nl || DEL();
+    if (nl === (o0.ld || '') && o0.nd && !(o0.nd === 'stop' && !on)) loc.nd = o0.nd; else if (o0.nd) v.nd = DEL();   /* a new launch date, or ordering again: the old decision is over */
     QTY.delete(pid); SEL.delete(pid); if (Object.keys(loc).length) PR[pid] = loc; else delete PR[pid];
     closeBox(); dirty(); renderSuggest();
     try { await fdb.collection('order').doc('products').set({p: {[pid]: v}}, {merge: true}); toast('Saved') } catch (er) { dErr(er) }
@@ -926,9 +972,9 @@ const fname = s => String(s || '').replace(/[^\wក-៿.-]+/g, '_').replace(/^_+
 $('#sXls').addEventListener('click', () => {
   if (!window.XLSX) return toast('The Excel library did not load. Check the internet.', true);
   const L = sorted(baseRows().filter(r => inSt(r, F.st))); if (!L.length) return toast('Nothing to export', true);
-  const c = can('od.cost'), O = outs(), m = O.length > 1, N = '#,##0', D = '#,##0.00', S = X.sales, n30 = Math.min(30, S.d30 || 30), n90 = S.d90 || 90;
-  const cols = [['No.', 6, N], ['Barcode', 17], ['Product', 46], ['Supplier', 24], ['Group', 18], ['Status', 12]].concat(m ? O.map(b => ['Stock ' + b, 10, N]) : [['Stock', 10, N]], [['Coming', 9, N], ['Sold 30 days', 10, N], ['Sold 90 days', 10, N], ['Average 30 days', 10, D], ['Average 90 days', 10, D], ['Average per day', 10, D], ['Days left', 9, '#,##0.0'], ['Reorder point', 10, N], ['Pcs per carton', 9, N], ['Suggest (pcs)', 10, N], ['Suggest (cartons)', 10, D], ['Order (pcs)', 10, N]], c ? [['Last cost', 10, '$#,##0.00'], ['Amount', 12, '$#,##0.00']] : []);
-  const data = L.map((r, i) => { const q = SEL.size ? SEL.get(r.pid) || 0 : qtyOf(r); return [i + 1, r.it.bc, r.it.name, r.sup, r.it.group, r.fresh ? 'New stock' : STL[r.st]].concat(m ? r.parts.map(p => p.raw) : [r.raw], [Math.round(r.coming), r.q30, r.q90, r.q30 / n30, r.q90 / n90, r.ads, r.days == null ? '' : r.days, Math.ceil(r.rop - 1e-9), r.pack, r.sug, r.pack > 1 ? r.sug / r.pack : '', q], c ? [r.cost == null ? '' : r.cost, r.cost == null ? '' : r.cost * q] : []) });
+  const c = can('od.cost'), O = outs(), m = O.length > 1, N = '#,##0', D = '#,##0.00', S = X.sales;
+  const cols = [['No.', 6, N], ['Barcode', 17], ['Product', 46], ['Supplier', 24], ['Group', 18], ['Status', 12], ['NPD day', 8, N], ['Launch date', 12]].concat(m ? O.map(b => ['Stock ' + b, 10, N]) : [['Stock', 10, N]], [['Coming', 9, N], ['Sold 30 days', 10, N], ['Sold 90 days', 10, N], ['Average 30 days', 10, D], ['Average 90 days', 10, D], ['Average per day', 10, D], ['Days left', 9, '#,##0.0'], ['Reorder point', 10, N], ['Pcs per carton', 9, N], ['Suggest (pcs)', 10, N], ['Suggest (cartons)', 10, D], ['Order (pcs)', 10, N]], c ? [['Last cost', 10, '$#,##0.00'], ['Amount', 12, '$#,##0.00']] : []);
+  const data = L.map((r, i) => { const q = SEL.size ? SEL.get(r.pid) || 0 : qtyOf(r); return [i + 1, r.it.bc, r.it.name, r.sup, r.it.group, r.tag || STL[r.st], r.npd ? r.npd.day : '', r.npd ? dmy(r.npd.d) : ''].concat(m ? r.parts.map(p => p.raw) : [r.raw], [Math.round(r.coming), r.q30, r.q90, r.a30, r.a90, r.ads, r.days == null ? '' : r.days, Math.ceil(r.rop - 1e-9), r.pack, r.sug, r.pack > 1 ? r.sug / r.pack : '', q], c ? [r.cost == null ? '' : r.cost, r.cost == null ? '' : r.cost * q] : []) });
   const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, sheet('Suggest order · ' + (OUT === 'ALL' ? O.join(' + ') : OUT), STS.find(s => s[0] === F.st)[1] + (F.sup && F.sup !== '-' ? ' · ' + F.sup : '') + ' · stock ' + at(Math.min(...O.map(b => X.stockAt[b] || 0))) + ' · sales up to ' + dmy(S.to), cols, data), 'Suggest order');
   saveX(wb, 'SuggestOrder_' + fname(OUT === 'ALL' ? 'All' : OUT) + (F.sup && F.sup !== '-' ? '_' + fname(F.sup) : '') + '_' + today() + '.xlsx');
 });
@@ -1042,6 +1088,7 @@ function go(h) { if (location.hash.slice(1) === h) route(); else location.hash =
 function route() {
   const [t, sub] = location.hash.slice(1).split('/'); let x = ACC.has(t) ? t : [...ACC][0] || 'suggest';
   if (t === 'orders' && sub && OST.some(s => s[0] === sub)) { OF.st = sub; oid = '' } else oid = x === 'orders' && sub ? sub : '';
+  if (t === 'suggest' && STS.some(s => s[0] === sub)) { Object.assign(F, {q: '', sup: '', grp: '', st: sub, n: 100}); $('#sQ').value = ''; history.replaceState(null, '', '#suggest') }
   tab = x; ddOpen = ''; PAGES.forEach(p => { $('#v-' + p[0]).hidden = p[0] !== tab }); document.title = PAGES.find(p => p[0] === tab)[2] + ' · ' + $('#bName').textContent;
   renderTop(); render(); window.scrollTo(0, 0);
 }
@@ -1071,7 +1118,7 @@ async function loadProds(m) {
   setProds(L, m.prodAt); kSet('prods', {at: m.prodAt, L});
 }
 async function loadSales(m) { const d = await fdb.collection('pos').doc('sales').get(); if (d.exists) { const x = d.data(); X.sales = {j: J(x.j, {}), cols: x.cols || ['BT1-TPR', 'BT2-PS', 'Warehouse'], to: x.to || '', d30: x.d30 || 0, d90: x.d90 || 0}; kSet('sales', {at: m.salesAt, S: X.sales}) } salesAt = m.salesAt; dirty() }
-async function loadBuy(m) { const d = await fdb.collection('pos').doc('buy').get(); if (d.exists) { const j = J(d.data().j, null); if (j) X.buy = {s: j.s || [], p: j.p || {}}; X.buyAt = d.data().at || 1; kSet('buy', {at: m.buyAt, B: X.buy, t: X.buyAt}) } buyAt = m.buyAt; dirty(); autoDone() }
+async function loadBuy(m) { const d = await fdb.collection('pos').doc('buy').get(); if (d.exists) { const j = J(d.data().j, null); if (j) X.buy = {v: j.v || 1, s: j.s || [], p: j.p || {}}; X.buyAt = d.data().at || 1; kSet('buy', {at: m.buyAt, B: X.buy, t: X.buyAt}) } buyAt = m.buyAt; dirty(); autoDone() }
 const pErr = e => { X.err = e && e.code === 'permission-denied' ? 'This user cannot read the POS data.' : (e && e.message) || 'Unknown error'; later() };
 async function start() {
   const [p, s, b] = await Promise.all([kGet('prods'), kGet('sales'), kGet('buy')]);
