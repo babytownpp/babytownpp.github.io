@@ -526,6 +526,16 @@ tr.so td:first-child::before{content:'›';display:inline-block;width:14px;color
 table.t tr.sod>td{padding:4px 18px 12px 32px!important;background:var(--hd)!important}
 .sod table{width:100%;border-collapse:collapse;font-size:13.5px}.sod table td{padding:6px 8px!important;background:none!important;border-bottom:1px solid var(--ln)!important;box-shadow:none!important}.sod table tr:last-child td{border-bottom:0!important}.sod table td.n{white-space:nowrap}.sod .off td{color:#98a2b3}
 @media(max-width:760px){.sc .sod table td:first-child{white-space:normal;min-width:170px}}
+
+.plg small{display:block;font-size:12px;font-weight:400;color:var(--mut);line-height:1.4;margin-top:1px}
+.plr small{font-size:12px;font-weight:400}
+.smp{list-style:none;margin:0;padding:4px 18px}
+.smp li{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--ln2);font-size:14.5px;font-weight:600;line-height:1.4}
+.smp li:last-child{border-bottom:0}
+.smp .km{display:block;font-weight:400;font-size:13px;color:var(--ink2);line-height:1.6}.smp small{display:block;font-weight:400;font-size:12.5px;color:var(--mut);margin-top:2px}
+.smp li>b{white-space:nowrap;font-size:16px;color:#5925dc;font-variant-numeric:tabular-nums}.smp li.z{font-weight:500;color:var(--mut)}.smp li.z>b{color:var(--mut)}
+.smt{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 18px;border-top:1px solid var(--ln);background:var(--hd);border-radius:0 0 13px 13px;font-size:14.5px;font-weight:600}.smt b{font-size:18px}
+.smp li>div{flex:1 1 0;min-width:0;overflow-wrap:anywhere}.smp li>b{flex:none}.smp small,.smp .km{white-space:normal}
 </style>
 </head>
 <body>
@@ -774,7 +784,10 @@ const nid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
    px = single products ticked (1) or unticked (0) by hand, they always win */
 const kwOf = s => String(s.kw || '').split(',').map(norm).filter(Boolean);
 const kwHit = (K, name) => !K.length || K.some(k => norm(name).includes(k));
-const gOf = it => it && it.group || 'No group';
+const GONE = 'Not in the HangPopok product list';
+/* a product, also one that is only in stock orders: its name then comes from the stock order */
+const itOf = pid => { const it = X.byId.get(pid); if (it) return it; const n = X.recv && X.recv.n && X.recv.n[pid], k = n && /1\s*[x×]\s*(\d+)/i.exec(n[0]); return n ? {pid, name: n[0], bc: n[1], group: n[2], k: k ? +k[1] : 1, gone: 1} : {pid, name: 'Product ' + pid, group: '', k: 1, gone: 2} };
+const gOf = it => it && it.group || (it && it.gone ? GONE : 'No group');
 const byRule = (s, K, it) => kwHit(K, it ? it.name : '') && (!(s.gr || []).length || s.gr.includes(gOf(it)));
 const inS = (s, K, pid, it) => { const x = (s.px || {})[pid]; return x != null ? !!x : byRule(s, K, it) };
 const pkey = s => s.sup + '|' + (s.kw || '') + '|' + (s.gr || []).join(',') + '|' + JSON.stringify(s.px || {});
@@ -784,12 +797,13 @@ const supIx = sup => { const n = norm(sup); return X.recv && n ? X.recv.s.map((x
 function prodsOf(s) {
   const n = norm(s.sup), M = new Map(); if (!n || !X.prods) return []; const ix = supIx(s.sup), K = kwOf(s);
   X.prods.forEach(it => { if (!it.bp && !it.off && norm(supOf(it.pid)) === n) M.set(it.pid, {pid: it.pid, it, amt: 0}) });
-  if (ix.length) X.recv.v.forEach(v => { if (!ix.includes(v[1])) return; const d = ymd(v[0]), now = d >= s.from && d <= s.to; v[3].forEach(l => { let r = M.get(l[0]); if (!r) M.set(l[0], r = {pid: l[0], it: X.byId.get(l[0]) || {pid: l[0], name: 'Product ' + l[0], group: ''}, amt: 0}); if (now) r.amt += l[2] }) });
-  return [...M.values()].map(r => Object.assign(r, {g: gOf(r.it), on: inS(s, K, r.pid, r.it)})).sort((a, b) => a.g.localeCompare(b.g) || b.amt - a.amt || a.it.name.localeCompare(b.it.name));
+  if (ix.length) X.recv.v.forEach(v => { if (!ix.includes(v[1])) return; const d = ymd(v[0]), now = d >= s.from && d <= s.to; v[3].forEach(l => { let r = M.get(l[0]); if (!r) M.set(l[0], r = {pid: l[0], it: itOf(l[0]), amt: 0}); if (now) r.amt += l[2] }) });
+  /* a product that is not in the list any more is only shown when it was bought in this period, or ticked */
+  return [...M.values()].filter(r => !r.it.gone || r.amt > .004 || (s.px || {})[r.pid]).map(r => Object.assign(r, {g: gOf(r.it), on: inS(s, K, r.pid, r.it)})).sort((a, b) => (a.g === GONE) - (b.g === GONE) || a.g.localeCompare(b.g) || b.amt - a.amt || a.it.name.localeCompare(b.it.name));
 }
 const supOf = pid => { const p = PR[pid]; if (p && p.s) return p.s; const b = X.buy.p[pid]; return b && b[0] >= 0 ? X.buy.s[b[0]] || '' : '' };
 const costOf = pid => { const b = X.buy.p[pid]; return b && b[1] > 0 ? b[1] : 0 };
-const packOf = pid => { const p = PR[pid], it = X.byId.get(pid); return p && p.k ? p.k : it && it.k || 1 };
+const packOf = pid => { const p = PR[pid], it = X.byId ? itOf(pid) : null; return p && p.k ? p.k : it && it.k || 1 };
 function supNames() { const s = new Set(); X.buy.s.forEach(n => n && s.add(n)); if (X.recv) X.recv.s.forEach(n => n && s.add(n)); Object.keys(PR).forEach(k => PR[k] && PR[k].s && s.add(PR[k].s)); SCH.forEach(x => x.sup && s.add(x.sup)); return [...s].sort((a, b) => a.localeCompare(b)) }
 
 /* purchases of a scheme in HangPopok: the stock orders of its supplier → {M: [{a: $, q: cartons}], L: [stock orders], np: products without a carton size} */
@@ -802,7 +816,7 @@ function hpOf(s) {
     R.v.forEach(v => {
       if (!ix.includes(v[1])) return; const d = ymd(v[0]); if (d < s.from || d > s.to) return; const m = P.findIndex(p => d >= p.a && d <= p.b); if (m < 0) return;
       const o = {d, t: v[0], c: v[2], m, a: 0, q: 0, n: 0, oa: 0, on: 0, x: []};   /* a, q, n = counted; oa, on = other products */
-      v[3].forEach(l => { const it = X.byId.get(l[0]), pk = packOf(l[0]), yes = inS(s, K, l[0], it); o.x.push([it ? it.name : 'Product ' + l[0], l[1], pk, l[2], yes]); if (!yes) { o.oa += l[2]; o.on++; return } o.a += l[2]; o.n++; if (pk > 1) o.q += l[1] / pk; else np.add(l[0]) });
+      v[3].forEach(l => { const it = itOf(l[0]), pk = packOf(l[0]), yes = inS(s, K, l[0], it); o.x.push([it.name, l[1], pk, l[2], yes]); if (!yes) { o.oa += l[2]; o.on++; return } o.a += l[2]; o.n++; if (pk > 1) o.q += l[1] / pk; else np.add(l[0]) });
       if (o.x.length) L.push(o);
     });
     out = {L: L.sort((a, b) => b.t - a.t), np: [...np], M: P.map((p, i) => p.a > td ? null : p.a < R.from && (s.hp || {})[i] ? s.hp[i] : p.b < R.from ? null : {a: r2(sumA(L.filter(o => o.m === i), o => o.a)), q: r2(sumA(L.filter(o => o.m === i), o => o.q)), o: r2(sumA(L.filter(o => o.m === i), o => o.oa))})};
@@ -978,7 +992,7 @@ function renderDet() {
     '<tr class="sumr"><td>Total</td>' + (anyM ? o.M.map(m => '<td class="c">' + usx(sumA(o.L.filter(x => x.m && x.m.i === m.i && !x.cond), x => x.got ? +x.got.a || 0 : x.now)) + '</td>').join('') : '') + (anyE ? '<td class="c">' + usx(sumA(o.L.filter(x => !x.m && !x.cond), x => x.got ? +x.got.a || 0 : x.now)) + '</td>' : '') + '<td class="n">' + usx(o.full) + '</td></tr></tbody></table></div>' +
     (o.extra > .004 ? '<div class="hlp">' + usx(o.extra) + ' more needs another condition. Press it in the list when you did it.</div>' : '') + '</div>' +
     (hp && o.h.L.length ? '<div class="card gr"><div class="sec"><h3>Stock orders in HangPopok</h3><div class="r"><span class="mut" style="font-size:13.5px">' + pl(o.h.L.length, 'stock order') + '</span></div></div><div class="tw sc"><table class="t"><thead><tr><th>Date</th><th>Code</th><th class="n">Products</th><th class="n">Cartons</th><th class="n">Counted</th>' + (o.h.L.some(v => v.on) ? '<th class="n">Other</th>' : '') + '</tr></thead><tbody>' + o.h.L.slice(0, soN).map(v => soH(v, o.h.L.some(y => y.on))).join('') + '</tbody></table></div>' + (o.h.L.length > soN ? '<button type="button" class="more" data-d="more">Show all ' + o.h.L.length + '</button>' : '') + '</div>' : '') +
-    '</div><div>' +
+    '</div><div>' + simpleH(s, o) +
     (per > 0 && tm > 0 ? '<div class="card"><div class="sec"><h3>Is the target realistic?</h3></div><div class="cb"><dl class="kv"><dt>You normally sell</dt><dd>' + vt(C, C ? per : Math.round(per)) + ' a month</dd><dt>The target is</dt><dd>' + vt(C, C ? tm : Math.round(tm)) + ' a month</dd></dl><div class="sb ' + (rt <= 1.02 ? 'g' : 'y') + '" style="margin-top:12px">' + ic(rt <= 1.02 ? 'ok' : 'alert') + '<div style="font-size:14px;line-height:1.5">' + (rt <= 1.02 ? 'Your normal sales cover the target.' : 'The target is ' + Math.round((rt - 1) * 100) + '% more than you sell. The rest stays in stock.') + '</div></div><small class="mut" style="display:block;margin-top:9px;font-size:12.5px">Average of 30 and 90 days' + (C ? '' : ', at cost') + '.</small></div></div>' : '') +
     (s.sup && X.prods ? prodCard(s, ed) : '') +
     '<div class="card"><div class="sec"><h3>Ask the company</h3><div class="r">' + (qs.some(x => !x.d) ? '<button type="button" class="btn sm" data-d="copyq">' + ic('copy', 15) + 'Copy</button>' : '') + (by ? '<button type="button" class="btn sm" data-d="addq">' + ic('plus', 15) + 'Add</button>' : '') + '</div></div>' +
@@ -995,6 +1009,21 @@ function soH(v, oth) {
   const op = SO.has(v.c);
   return '<tr class="so' + (v.n ? '' : ' off') + '" data-so="' + esc(v.c) + '" tabindex="0" aria-expanded="' + op + '"><td>' + dmy(v.d) + '</td><td><b class="v">' + esc(v.c) + '</b></td><td class="n">' + v.n + (v.on ? ' <span class="mut">of ' + (v.n + v.on) + '</span>' : '') + '</td><td class="n">' + (v.q ? n1(v.q) : '–') + '</td><td class="n"><b class="v">' + (v.n ? usd(v.a) : '–') + '</b></td>' + (oth ? '<td class="n mut">' + (v.on ? usd(v.oa) : '–') + '</td>' : '') + '</tr>' +
     (op ? '<tr class="sod"><td colspan="' + (oth ? 6 : 5) + '"><table>' + v.x.slice().sort((a, b) => b[4] - a[4] || b[3] - a[3]).map(x => '<tr class="' + (x[4] ? '' : 'off') + '"><td>' + esc(x[0]) + '</td><td class="n">' + (x[2] > 1 && Math.abs(x[1] / x[2] - Math.round(x[1] / x[2])) < .001 ? nf(x[1] / x[2]) + ' ctn' : nf(x[1]) + ' pcs') + '</td><td class="n">' + usd(x[3]) + '</td><td class="n">' + (x[4] ? '' : 'not in scheme') + '</td></tr>').join('') + '</table></td></tr>' : '');
+}
+/* the scheme in simple words: buy this much → get this, with the parts of each reward */
+function simpleH(s, o) {
+  const C = o.C, B = s.ben || [], cond = b => b.need === 'x' || b.need === 'y', R = [], nm = b => esc(b.n || 'Reward'), same = o.M.every(m => m.t === (o.M[0] || {}).t), t1 = o.M[0] ? o.M[0].t : 0;
+  const val = (b, i) => { const x = o.L.find(y => y.b === b && (i == null ? !y.m : y.m && y.m.i === i)); return x ? x.full : 0 }, part = (L, i) => L.map(b => nm(b) + ' ' + (b.t === 'gift' ? esc(giftTx(b)) : usx(val(b, i)))).join(' + ');
+  const row = (en, km, v, sm) => { R.push('<li><div>' + en + '<span class="km">' + km.replace(/\bgoods\b/g, 'ទំនិញ') + '</span>' + (sm ? '<small>' + sm + '</small>' : '') + '</div><b>' + v + '</b></li>') }, tot = (L, i) => { const v = sumA(L, b => val(b, i)), g = L.filter(b => b.t === 'gift' && !(+b.w > 0)); return (v > .004 ? usx(v) : '') + (g.length ? (v > .004 ? ' + ' : '') + 'goods' : '') || '–' };
+  const mo = B.filter(b => b.when === 'm' && !cond(b)), en = B.filter(b => b.when === 'e' && !cond(b) && b.need !== 'm'), ev = B.filter(b => b.need === 'm' && b.when === 'e'), iv = B.filter(b => b.when === 'i'), T = vt(C, o.T), n = o.n;
+  if (mo.length) same ? row('Buy ' + vt(C, t1) + ' in a month', 'ទិញ ' + vt(C, t1) + ' ក្នុងមួយខែ បាន ' + tot(mo, 0), tot(mo, 0), mo.length > 1 ? part(mo, 0) : nm(mo[0])) : o.M.forEach(m => row('Buy ' + vt(C, m.t) + ' in ' + mLab(m), 'ទិញ ' + vt(C, m.t) + ' ក្នុង ' + mLab(m), tot(mo, m.i), part(mo, m.i)));
+  if (en.length) row('Buy ' + T + ' in all ' + pl(n, 'month'), 'ទិញសរុប ' + T + ' ក្នុង ' + n + ' ខែ' + (mo.length ? ' បានបន្ថែម ' : ' បាន ') + tot(en), (mo.length ? '+ ' : '') + tot(en), part(en));
+  if (ev.length) row('Every month reaches its target', 'ទិញដល់គោលដៅគ្រប់ខែ', tot(ev), part(ev));
+  B.filter(b => cond(b) && b.when !== 'i').forEach(b => row('Only if: ' + esc(b.c || 'another condition'), 'លុះត្រាតែបំពេញលក្ខខណ្ឌនេះ', '+ ' + (b.t === 'gift' ? esc(giftTx(b)) : usx(val(b, b.when === 'm' ? 0 : null))), nm(b)));
+  iv.forEach(b => row('Off every invoice', 'កាត់ចេញពីវិក្កយបត្រ', esc(amtTx(b).replace(' of purchases', '')), nm(b)));
+  if (!R.length || !o.T) return '';
+  const lo = B.filter(b => +b.lo && !cond(b) && b.when !== 'i'), miss = mo.some(b => (b.need || 't') === 't' && !+b.lo);
+  return '<div class="card"><div class="sec"><h3>In simple words<span class="km" style="font-weight:500;font-size:13px;color:var(--mut);margin-left:8px">និយាយងាយៗ</span></h3></div><ul class="smp">' + R.join('') + (miss ? '<li class="z"><div>A month below ' + (same ? vt(C, t1) : 'its target') + '<span class="km">ខែណាទិញមិនដល់ មិនបានរង្វាន់ខែនោះទេ</span></div><b>$0</b></li>' : '') + (lo.length ? '<li class="z"><div>Target missed<span class="km">មិនដល់គោលដៅ</span></div><b>' + lo.map(b => +b.lo + '%').join(' + ') + '</b></li>' : '') + '</ul><div class="smt"><span>All targets reached</span><b>' + fullTx(o) + '</b></div></div>';
 }
 function prodCard(s, ed) {
   const L = prodsOf(s), n = L.filter(r => r.on).length, f = (s.gr || []).map(g => esc(g)).concat(kwOf(s).map(k => '“' + esc(k) + '”'));
@@ -1099,7 +1128,7 @@ function fPl() {
   $('#fGw').hidden = G.size < 1; const put = (el, h) => { if (el._h !== h) { const y = el.scrollTop; el.innerHTML = h; el._h = h; el.scrollTop = y } };
   put($('#fG'), [...G].map(x => '<button type="button" data-gr="' + esc(x[0]) + '" aria-pressed="' + (FM.gr || []).includes(x[0]) + '">' + esc(x[0]) + ' <span style="font-weight:500;color:var(--mut)">' + x[1][0] + '</span></button>').join(''));
   $('#fPn').textContent = L.length ? L.filter(r => r.on).length + ' of ' + pl(L.length, 'product') + ' count' : ''; document.querySelector('.plh').hidden = !L.length;
-  let g = ''; put($('#fPl'), L.length ? L.map(r => (r.g !== g ? '<div class="plg">' + esc(g = r.g) + '</div>' : '') + '<label class="plr' + (r.on ? ' on' : '') + '"><input type="checkbox" data-px="' + r.pid + '"' + (r.on ? ' checked' : '') + '>' + (r.it.img ? '<img src="' + esc(r.it.img) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' : '<span class="ni0"></span>') + '<span>' + esc(r.it.name) + '</span><em>' + (r.amt > .004 ? usx(r.amt) : '') + '</em></label>').join('') : '<p class="mut" style="margin:0;padding:16px;font-size:14px">' + (!String(FM.sup || '').trim() ? 'Choose the company first.' : !X.prods ? 'Loading the products…' : 'No products found for this company name. Choose it from the list.') + '</p>');
+  let g = ''; put($('#fPl'), L.length ? L.map(r => (r.g !== g ? '<div class="plg">' + esc(g = r.g) + (g === GONE ? '<small>In this company’s stock orders, but HangPopok does not have them in its product list. Tick them if they belong to this scheme.</small>' : '') + '</div>' : '') + '<label class="plr' + (r.on ? ' on' : '') + '"><input type="checkbox" data-px="' + r.pid + '"' + (r.on ? ' checked' : '') + '>' + (r.it.img ? '<img src="' + esc(r.it.img) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' : '<span class="ni0"></span>') + '<span>' + esc(r.it.name) + (r.it.gone === 1 && r.g !== GONE ? ' <small class="mut">(not in the product list)</small>' : '') + '</span><em>' + (r.amt > .004 ? usx(r.amt) : '') + '</em></label>').join('') : '<p class="mut" style="margin:0;padding:16px;font-size:14px">' + (!String(FM.sup || '').trim() ? 'Choose the company first.' : !X.prods ? 'Loading the products…' : 'No products found for this company name. Choose it from the list.') + '</p>');
 }
 function fT() {
   const P = months(FM.from, FM.to), C = FM.unit === 'ctn'; FM.tg = P.map((_, i) => FM.tg[i] != null ? FM.tg[i] : FM.tg.length ? FM.tg[FM.tg.length - 1] : '');
@@ -1125,7 +1154,7 @@ $('#lForm').addEventListener('input', e => {
 $('#lForm').addEventListener('change', e => {
   const t = e.target; if (!FM) return;
   if (t.name === 'sup' && norm(t.value) !== norm(FM._o)) { FM._o = t.value; FM.gr = []; FM.px = {}; fP(); return fPl() }   /* another company: other groups and products */
-  if (t.dataset.px != null) { const pid = +t.dataset.px, it = X.byId.get(pid); FM.px = Object.assign({}, FM.px); if (byRule(FM, kwOf(FM), it) === t.checked) delete FM.px[pid]; else FM.px[pid] = t.checked ? 1 : 0; fP(); return fPl() }
+  if (t.dataset.px != null) { const pid = +t.dataset.px, it = itOf(pid); FM.px = Object.assign({}, FM.px); if (byRule(FM, kwOf(FM), it) === t.checked) delete FM.px[pid]; else FM.px[pid] = t.checked ? 1 : 0; fP(); return fPl() }
   if (t.name === 'from' || t.name === 'to') { if (!t.value) { t.value = FM[t.name]; return } FM[t.name] = t.value; fT(); return fP() }
   if (t.dataset.b != null && t.tagName === 'SELECT') { const b = FM.ben[+t.dataset.b]; b[t.dataset.k] = t.value; if (t.dataset.k === 'when' && b.when === 'm' && b.need === 'm') b.need = 't'; fB(); return fP() }
 });
@@ -1332,7 +1361,7 @@ async function loadSales(m) { const d = await fdb.collection('pos').doc('sales')
 async function loadBuy(m) { const d = await fdb.collection('pos').doc('buy').get(); if (d.exists) { const j = J(d.data().j, null); if (j) X.buy = {v: j.v || 1, s: j.s || [], p: j.p || {}}; X.buyAt = d.data().at || 1; kSet('buy', {at: m.buyAt, B: X.buy, t: X.buyAt}) } buyAt = m.buyAt; dirty() }
 const pErr = e => { X.err = e && e.code === 'permission-denied' ? 'This user cannot read the POS data.' : (e && e.message) || 'Unknown error'; later() };
 
-async function loadRecv(m) { const d = await fdb.collection('pos').doc('recv').get(); if (d.exists) { const x = d.data(), j = J(x.j, null); if (j) { X.recv = {s: j.s || [], v: j.v || [], from: x.from || '2000-01-01'}; kSet('recv', {at: m.recvAt, R: X.recv}) } } recvAt = m.recvAt; dirty() }
+async function loadRecv(m) { const d = await fdb.collection('pos').doc('recv').get(); if (d.exists) { const x = d.data(), j = J(x.j, null); if (j) { X.recv = {s: j.s || [], v: j.v || [], n: j.n || {}, from: x.from || '2000-01-01'}; kSet('recv', {at: m.recvAt, R: X.recv}) } } recvAt = m.recvAt; dirty() }
 async function start() {
   un.push(fdb.collection('schemes').onSnapshot(q => { SCH = new Map(q.docs.map(d => [d.id, Object.assign(d.data(), {id: d.id})])); schOk = true; dirty(); snap(); later() }, e => { schOk = true; dErr(e); later() }));
   const [p, s, b, r] = await Promise.all([kGet('prods'), kGet('sales'), kGet('buy'), kGet('recv')]);
