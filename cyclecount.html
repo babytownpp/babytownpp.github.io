@@ -2718,7 +2718,7 @@ header.top{display:none}
             <div class="wr-fsec wr-fsort"><h4>Sort by</h4><div class="wr-dd" id="rSortW"><button type="button" class="wr-ddb" id="rSortB" aria-haspopup="listbox" aria-expanded="false" aria-controls="rSortP"><svg class="i"><use href="#i-sort"/></svg><span id="rSortV">Count list order</span><svg class="i car"><use href="#i-car"/></svg></button><div class="wr-ddp" id="rSortP" role="listbox" aria-label="Sort by" hidden></div></div></div>
           </aside>
           <div class="wr-main">
-            <header class="wr-head"><div class="wr-doc" id="rDoc"></div><div class="rd-right"><div class="rd-act" id="rDayAct"></div><div class="rd-exp"><button class="btn" id="mvBtn" hidden><svg class="i"><use href="#i-rec"/></svg><span>Refresh stock &amp; sales</span></button><button class="btn rd-hp" id="hpBtn" hidden title="Excel file for the HangPopok stocktake import (CODE, NAME, ACTUAL_QTY). It refreshes stock and sales first."><svg class="i"><use href="#i-down"/></svg><span>Export for HangPopok</span></button><button class="btn pri" id="exp"><svg class="i"><use href="#i-down"/></svg>Export Excel</button></div></div></header>
+            <header class="wr-head"><div class="wr-doc" id="rDoc"></div><div class="rd-right"><div class="rd-act" id="rDayAct"></div><div class="rd-exp"><button class="btn" id="mvBtn" hidden><svg class="i"><use href="#i-rec"/></svg><span>Refresh stock</span></button><button class="btn rd-hp" id="hpBtn" hidden title="Excel file for the HangPopok stocktake import (CODE, NAME, ACTUAL_QTY). It refreshes stock and sales first."><svg class="i"><use href="#i-down"/></svg><span>Export for HangPopok</span></button><button class="btn pri" id="exp"><svg class="i"><use href="#i-down"/></svg>Export Excel</button></div></div></header>
             <section class="card wr-adj" id="rAdj" hidden aria-label="Adjust stock in POS"></section>
             <div class="wr-hero" id="rHero"></div>
             <div class="card wr-subs" id="rTiles"></div>
@@ -5859,9 +5859,11 @@ function adjView() {
   const todo = ok ? adjEntries().filter(e => { const pl = adjPlan(e); return pl && (pl.st === 'todo' || pl.st === 'wrong') }).length : 0;
   document.querySelectorAll('#rView [data-v]').forEach(b => { const on = b.dataset.v === RV; b.setAttribute('aria-checked', String(on)); b.setAttribute('aria-pressed', String(on)) });
   $('#rViewN').textContent = todo ? nf0(todo) : '';
-  $('#mvBtn').disabled = mvBusy;
-  $('#mvBtn').lastChild.textContent = mvBusy ? 'Loading…' : 'Refresh stock & sales';
-  $('#mvBtn').title = MV ? 'Last refreshed ' + hm(MV.to) : 'Load the POS stock now and the sales since the count';
+  /* Count result: Refresh stock = the count list's system stock from the POS now (products already counted keep the stock they were counted against) */
+  const stAt = RS === 'free' ? POSX.stockAt[S.settings.branch] : P.count && P.count.posAt;
+  $('#mvBtn').disabled = !!posBusy;
+  $('#mvBtn').lastChild.textContent = posBusy === 'refresh' ? 'Refreshing…' : 'Refresh stock';
+  $('#mvBtn').title = (stAt ? 'System stock from ' + dmy(ymd(stAt)) + ' ' + hm(stAt) + '. ' : '') + 'Load the POS stock now. Products already counted keep the stock they were counted against.';
   const hb = $('#hpBtn'); hb.hidden = !ok; hb.disabled = mvBusy || hpBusy; hb.lastChild.textContent = hpBusy ? 'Preparing…' : 'Export for HangPopok';
   $('#v-report').classList.toggle('rv-adj', RV === 'adj');
   $('#rAdj').hidden = RV !== 'adj';
@@ -5987,7 +5989,7 @@ function renderAdj() {
     '<div class="wr-tw"><table class="wr-t ad-t">' + th + '<tbody>' + (body || empty(7, AF === 'todo' ? ['Nothing to adjust', 'Every counted product matches the POS, or is done.'] : null)) + '</tbody></table></div>';
 }
 $('#rView').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; RV = b.dataset.v; renderReport() });
-$('#mvBtn').addEventListener('click', mvLoad);
+$('#mvBtn').addEventListener('click', () => { if (posBusy) return; $('#posRefresh').click(); adjView() });
 $('#hpBtn').addEventListener('click', hpExport);
 $('#rAdj').addEventListener('click', e => {
   if (e.target.closest('[data-mv]')) { mvLoad(); return }
