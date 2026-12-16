@@ -3088,12 +3088,17 @@ function mvPick(u, gap) {
 /* everything about one counted product, for one round (default: its latest round) */
 function adjOf(it, r) {
   r = r || lastR(it.bc);
-  if (!r || !r.ps || it.pid == null) return null;
+  if (!r || it.pid == null) return null;
   const tc = tcOf(r);
   if (!tc) return null;
-  const fr = !!r.fbc, key = it.bc + '|' + (fr ? 'F' : r.no || 1) + '|' + tc + '|' + r.ps.at + '|' + (MV ? MV.to : 0) + '|' + (it.sys == null ? '' : it.sys) + '|' + satOf(it);
+  const fr = !!r.fbc;
+  /* no POS stock saved at the count (counted on a scanner with an older page, or offline):
+     start from the count list's stock and when it was read, then add the sales and documents up to the count */
+  const ps = r.ps || (!fr && it.sys != null && satOf(it) && satOf(it) <= tc ? {q: +it.sys, at: satOf(it), list: true} : null);
+  if (!ps) return null;
+  const key = it.bc + '|' + (fr ? 'F' : r.no || 1) + '|' + tc + '|' + ps.at + '|' + (MV ? MV.to : 0) + '|' + (it.sys == null ? '' : it.sys) + '|' + satOf(it);
   if (ADJ.has(key)) return ADJ.get(key);
-  const ps = r.ps, out = {r, fr, tc, t1: t1Of(r), ps, sc: +ps.q, ok: Math.abs(tc - ps.at) <= 90000, sys0: fr ? null : it.sys, s0: fr ? 0 : satOf(it), mv: [], N: null};
+  const out = {r, fr, tc, t1: t1Of(r), ps, sc: +ps.q, ok: Math.abs(tc - ps.at) <= 90000, sys0: fr ? null : it.sys, s0: fr ? 0 : satOf(it), mv: [], N: null};
   if (MV && MV.br === S.settings.branch && MV.from <= ps.at && MV.at >= tc) {
     const mv = (MV.byP.get(String(it.pid)) || []).map(x => Object.assign({}, x, {mine: x.k === 'S' || x.k === 'A' ? true : null}));
     const known = x => x.k === 'S' || x.k === 'A';
@@ -5914,7 +5919,15 @@ async function mvLoad() {
   mvBusy = true; renderReport();
   try {
     const idToken = await firebase.auth().currentUser.getIdToken();
-    const r = await (await fetch(POS_SYNC_URL, {method: 'POST', body: JSON.stringify({idToken, branch: br, what: 'moves', from: from - 120000, pids: [...new Set(L.map(e => e.it.pid))]})})).json();
+    toast('Reading the POS stock and every sale since ' + dmy(ymd(from)) + ' ' + hm(from) + '. This can take a minute.');
+    const ac = typeof AbortController === 'function' ? new AbortController() : null, tmr = ac ? setTimeout(() => ac.abort(), 180000) : 0;
+    let res;
+    try { res = await fetch(POS_SYNC_URL, {method: 'POST', body: JSON.stringify({idToken, branch: br, what: 'moves', from: from - 120000, pids: [...new Set(L.map(e => e.it.pid))]}), signal: ac ? ac.signal : undefined}) }
+    catch (e) { throw new Error(e && e.name === 'AbortError' ? 'HangPopok took more than 3 minutes to answer. Try again in a few minutes.' : 'Could not reach the POS sync script. Check the internet and try again.') }
+    finally { clearTimeout(tmr) }
+    const txt = await res.text();
+    let r;
+    try { r = JSON.parse(txt) } catch (e) { throw new Error('The POS sync script did not finish (' + (/timed? ?out|maximum execution|exceeded/i.test(txt) ? 'it ran too long' : 'it answered ' + res.status) + '). Try again in a few minutes.') }
     if (!r.ok) throw new Error(r.error || 'Could not load the POS sales');
     if (!r.moves) throw new Error('Update the POS sync script first (new Code.gs, then Deploy → New version)');
     const m = {br, from: r.from, to: r.to, at: r.at, stock: r.stock, moves: r.moves};
@@ -5934,7 +5947,7 @@ function mvLine(g, bc, canTick) {
 function adjTimeline(it, pl) {
   const a = pl.a, p = ppcOf(it), ev = [];
   if (a.p1) ev.push([a.s0, 'Stock loaded on the count list', '<b>' + nf0(a.sys0) + '</b>']);
-  if (!a.p1 || a.ps.at > a.s0) ev.push([a.ps.at, 'POS stock when counting', '<b>' + nf0(a.ps.q) + '</b>']);
+  if (!a.p1 || a.ps.at > a.s0) ev.push([a.ps.at, a.ps.list ? 'Stock loaded on the count list' : 'POS stock when counting', '<b>' + nf0(a.ps.q) + '</b>']);
   const sold = (x, y) => a.mv.filter(m => m.k === 'S' && m.t > x && m.t <= y);
   const soldEv = (list) => list.forEach(m => ev.push([m.t, 'Sold' + (m.auto ? ' (POS adjustment)' : ''), '<b class="neg">' + mvSign(m.q) + '</b> <small>' + esc(m.d) + '</small>']));
   if (a.p1) soldEv(sold(a.s0, a.tc)); else soldEv(sold(a.ps.at, a.tc));
