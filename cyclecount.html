@@ -3071,7 +3071,7 @@ function mvSet(m) {
   if (!m || !m.moves) { MV = null; ADJ.clear(); return }
   const byP = new Map();
   m.moves.forEach((x, i) => { x.i = i; const k = String(x.p); if (!byP.has(k)) byP.set(k, []); byP.get(k).push(x) });
-  MV = Object.assign({}, m, {byP}); ADJ.clear();
+  MV = Object.assign({}, m, {byP, pidSet: m.pids ? new Set(m.pids.map(String)) : null}); ADJ.clear();
 }
 /* the documents (received, stock out, transfers) whose quantities make the stock add up: they are this outlet's */
 function mvPick(u, gap) {
@@ -3085,11 +3085,22 @@ function mvPick(u, gap) {
   }
   return best ? u.filter((x, i) => best.m & (1 << i)) : null;
 }
+/* a product never scanned, counted as 0 because every place was finished: no count record of its own,
+   its count time is when the Display shelf was finished */
+const ZR = new Map();
+function zeroR(it) {
+  const fB = finOf('c', 'B');
+  if (!fB || !fB.t || status(it) !== 'counted') return null;
+  const t1 = Math.min(...LK.map(k => (finOf('c', k) || {}).t || fB.t)), k = fB.t + '|' + t1;
+  let z = ZR.get(it.bc);
+  if (!z || z.k !== k) { z = {no: 1, zero: true, k, at: fB.t, t1, loc: {}}; ZR.set(it.bc, z) }
+  return z;
+}
 /* everything about one counted product, for one round (default: its latest round) */
 function adjOf(it, r) {
-  r = r || lastR(it.bc);
+  r = r || lastR(it.bc) || zeroR(it);
   if (!r || it.pid == null) return null;
-  const tc = tcOf(r);
+  const tc = r.zero ? r.at : tcOf(r);
   if (!tc) return null;
   const fr = !!r.fbc;
   /* no POS stock saved at the count (counted on a scanner with an older page, or offline):
@@ -3098,8 +3109,8 @@ function adjOf(it, r) {
   if (!ps) return null;
   const key = it.bc + '|' + (fr ? 'F' : r.no || 1) + '|' + tc + '|' + ps.at + '|' + (MV ? MV.to : 0) + '|' + (it.sys == null ? '' : it.sys) + '|' + satOf(it);
   if (ADJ.has(key)) return ADJ.get(key);
-  const out = {r, fr, tc, t1: t1Of(r), ps, sc: +ps.q, ok: Math.abs(tc - ps.at) <= 90000, sys0: fr ? null : it.sys, s0: fr ? 0 : satOf(it), mv: [], N: null};
-  if (MV && MV.br === S.settings.branch && MV.from <= ps.at && MV.at >= tc) {
+  const out = {r, fr, tc, t1: r.zero ? r.t1 : t1Of(r), ps, sc: +ps.q, ok: Math.abs(tc - ps.at) <= 90000, sys0: fr ? null : it.sys, s0: fr ? 0 : satOf(it), mv: [], N: null};
+  if (MV && MV.br === S.settings.branch && MV.from <= ps.at && MV.at >= tc && (MV.pidSet ? MV.pidSet.has(String(it.pid)) : MV.stock[it.pid] != null)) {
     const mv = (MV.byP.get(String(it.pid)) || []).map(x => Object.assign({}, x, {mine: x.k === 'S' || x.k === 'A' ? true : null}));
     const known = x => x.k === 'S' || x.k === 'A';
     const sum = (a, b, f) => mv.reduce((s, x) => s + (x.t > a && x.t <= b && f(x) ? x.q : 0), 0);
@@ -3127,8 +3138,8 @@ const sysR = (it, r) => { const a = adjOf(it, r); return a ? a.sc : it.sys };   
 const sysOf = it => sysR(it, lastR(it.bc));
 /* what to type in HangPopok for one product */
 /* the products the Adjust view works on: the count list, or Free count */
-function adjEntries() {
-  if (RS === 'free') return freeList().map(f => { const it = fItem(f.fbc); if (it.unknown || it.pid == null) return null; const p = ppcOf(it); return {it, r: f, tot: LK.reduce((s, l) => s + sumL(f.loc[l], p), 0), fr: true} }).filter(Boolean);
+function adjEntries(src) {
+  if ((src || RS) === 'free') return freeList().map(f => { const it = fItem(f.fbc); if (it.unknown || it.pid == null) return null; const p = ppcOf(it); return {it, r: f, tot: LK.reduce((s, l) => s + sumL(f.loc[l], p), 0), fr: true} }).filter(Boolean);
   return hasSys() ? items().filter(it => it.pid != null && status(it) === 'counted').map(it => ({it, r: lastR(it.bc), tot: totalOf(it), fr: false})) : [];
 }
 function adjPlan(e) {
@@ -5911,18 +5922,20 @@ async function hpExport() {
 }
 async function mvLoad() {
   if (mvBusy) return;
-  const br = S.settings.branch, L = adjEntries();
+  const br = S.settings.branch, L = adjEntries('list').concat(adjEntries('free'));   /* one refresh serves both reports */
   if (!L.length) { toast('Count some products first', true); return }
   if (!CLOUD || !user || !POS_SYNC_URL) { toast('Needs the POS connection (online, signed in)', true); return }
   let from = Infinity;
-  L.forEach(e => { const r = e.r; [e.fr ? 0 : satOf(e.it), r.ps ? r.ps.at : 0, t1Of(r)].forEach(t => { if (t && t < from) from = t }) });
+  L.forEach(e => { const r = e.r || (!e.fr && zeroR(e.it)); if (!r) return; [e.fr ? 0 : satOf(e.it), r.ps ? r.ps.at : 0, r.zero ? r.t1 : t1Of(r)].forEach(t => { if (t && t < from) from = t }) });
+  if (!isFinite(from)) { toast('Count some products first', true); return }
+  const pids = [...new Set(L.map(e => e.it.pid))];
   mvBusy = true; renderReport();
   try {
     const idToken = await firebase.auth().currentUser.getIdToken();
     toast('Reading the POS stock and every sale since ' + dmy(ymd(from)) + ' ' + hm(from) + '. This can take a minute.');
     const ac = typeof AbortController === 'function' ? new AbortController() : null, tmr = ac ? setTimeout(() => ac.abort(), 180000) : 0;
     let res;
-    try { res = await fetch(POS_SYNC_URL, {method: 'POST', body: JSON.stringify({idToken, branch: br, what: 'moves', from: from - 120000, pids: [...new Set(L.map(e => e.it.pid))]}), signal: ac ? ac.signal : undefined}) }
+    try { res = await fetch(POS_SYNC_URL, {method: 'POST', body: JSON.stringify({idToken, branch: br, what: 'moves', from: from - 120000, pids}), signal: ac ? ac.signal : undefined}) }
     catch (e) { throw new Error(e && e.name === 'AbortError' ? 'HangPopok took more than 3 minutes to answer. Try again in a few minutes.' : 'Could not reach the POS sync script. Check the internet and try again.') }
     finally { clearTimeout(tmr) }
     const txt = await res.text();
@@ -5930,7 +5943,7 @@ async function mvLoad() {
     try { r = JSON.parse(txt) } catch (e) { throw new Error('The POS sync script did not finish (' + (/timed? ?out|maximum execution|exceeded/i.test(txt) ? 'it ran too long' : 'it answered ' + res.status) + '). Try again in a few minutes.') }
     if (!r.ok) throw new Error(r.error || 'Could not load the POS sales');
     if (!r.moves) throw new Error('Update the POS sync script first (new Code.gs, then Deploy → New version)');
-    const m = {br, from: r.from, to: r.to, at: r.at, stock: r.stock, moves: r.moves};
+    const m = {br, from: r.from, to: r.to, at: r.at, stock: r.stock, moves: r.moves, pids};
     mvSet(m); sset('posMoves', m);
     toast('POS stock and sales loaded · ' + hm(r.at));
   } catch (e) { toast(e.message || 'Could not reach the POS sync script', true) }
@@ -5952,6 +5965,7 @@ function adjTimeline(it, pl) {
   const soldEv = (list) => list.forEach(m => ev.push([m.t, 'Sold' + (m.auto ? ' (POS adjustment)' : ''), '<b class="neg">' + mvSign(m.q) + '</b> <small>' + esc(m.d) + '</small>']));
   if (a.p1) soldEv(sold(a.s0, a.tc)); else soldEv(sold(a.ps.at, a.tc));
   a.mv.filter(m => m.k !== 'S' && m.t <= a.tc && (!a.p1 ? m.t > a.ps.at : m.t > a.s0)).forEach(m => ev.push([m.t, MVK[m.k] + (m.mine === false ? ' (other outlet)' : ''), (m.k === 'A' ? 'to <b>' + nf0(m.set) + '</b>' : '<b>' + mvSign(m.q) + '</b>') + ' <small>' + esc(m.d) + '</small>', a.during.indexOf(m) >= 0 ? 'wn' : '']));
+  if (a.r.zero) ev.push([a.tc, 'Display shelf finished: not found', 'counted <b>0</b>']);
   LK.forEach(k => { const l = a.r.loc[k]; if (own(l)) l.e.forEach(e => ev.push([e.t, 'Counted ' + PLACES[k].en, '<b>' + nf0(e.c * p + e.p) + '</b>' + (e.by ? ' <small>' + esc(e.by) + '</small>' : '')])) });
   ev.push([a.tc + 1, 'Count time', 'POS <b>' + nf0(a.sc) + '</b> · counted <b>' + nf0(pl.tot) + '</b> · difference <b class="' + (pl.D < 0 ? 'neg' : pl.D > 0 ? 'pos' : '') + '">' + sgn(pl.D) + '</b>', 'key']);
   soldEv(sold(a.tc, a.nAt));
@@ -5984,7 +5998,7 @@ function renderAdj() {
     const pill = pl.st === 'wait' ? '<span class="wr-pill prog"><i></i>Counted after the last refresh</span>' : pl.st === 'done' ? wrPill('Done') : pl.st === 'wrong' ? '<span class="wr-pill bad"><i></i>Adjusted ' + nf0(pl.adj.set) + ', expected ' + nf0(pl.exp) + '</span>' : pl.st === 'none' ? '<span class="wr-pill good"><i></i>No difference</span>' : '<span class="wr-pill warn"><i></i>To adjust</span>';
     const chk = (pl.check && pl.st !== 'done' ? '<span class="wr-pill ad-chk"><i></i>Check</span>' : '') + (pl.st !== 'done' && !x.fr && pendRec(it) ? wrPill('Recount') : '');
     const set = pl.st === 'wait' ? '<b class="ad-no">Refresh</b>' : pl.st === 'done' ? '<b class="ad-ok">✓ ' + nf0(pl.adj.set) + '</b><small>' + hm(pl.adj.t) + ' · ' + esc(pl.adj.d) + '</small>' : pl.st === 'wrong' ? '<b class="ad-bad">' + nf0(pl.fix != null ? pl.fix : pl.exp) + '</b><small>type this now · set ' + nf0(pl.adj.set) + ' at ' + hm(pl.adj.t) + '</small>' : '<b class="ad-set">' + nf0(pl.set) + '</b>';
-    const docs = a.N == null ? '<span class="ad-no">Press Refresh stock &amp; sales</span>' : '<div class="ad-mv ad-sold"><span class="ad-mt"></span><span class="ad-ml"><b class="' + (a.sold2 ? 'neg' : '') + '">' + (a.sold2 ? '−' + nf0(a.sold2) : '0') + '</b> Sold</span></div>' + pl.docs.sort((g, h) => g.t - h.t).map(g => mvLine(g, it.bc, true)).join('');
+    const docs = a.N == null ? '<span class="ad-no">Press Refresh stock &amp; sales</span>' : '<div class="ad-mv ad-sold"><span class="ad-mt"></span><span class="ad-ml"><b class="' + (a.sold2 ? 'neg' : '') + '">' + (a.sold2 ? '−' + nf0(a.sold2) : '0') + '</b> Sold</span></div>' + pl.docs.sort((g, h) => g.t - h.t).map(g => mvLine(g, it.bc, !a.r.zero)).join('');
     const warn = (a.during && a.during.length ? '<div class="ad-w">' + a.during.map(m => mvSign(m.q) + ' ' + MVK[m.k].toLowerCase() + ' at ' + hm(m.t) + ' (' + esc(m.d) + ')').join(', ') + ' while counting: check</div>' : '') +
       (a.ok23 === false ? '<div class="ad-w">The POS stock does not add up with its documents: check before typing</div>' : '');
     return '<tr class="ad-row' + (open ? ' open' : '') + '" data-bc="' + esc(it.bc) + '"><td class="pn" data-l="Product"><div class="wr-pc">' + zpic(it, 'wr-pic') + '<div class="wr-pn"><b title="' + esc(nm(it)) + '">' + esc(nm(it)) + '</b><span class="wr-bc">' + esc(it.bc) + (p > 1 ? '<i>1 ctn = ' + p + ' pcs</i>' : '') + '</span>' + (a.N == null ? '' : '<button type="button" class="ad-more" data-tl aria-expanded="' + open + '">' + (open ? 'Hide steps' : 'Show steps') + '</button>') + '</div></div></td>' +
