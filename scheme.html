@@ -788,7 +788,9 @@ const GONE = 'Not in the HangPopok product list';
 /* a product, also one that is only in stock orders: its name then comes from the stock order */
 const itOf = pid => { const it = X.byId.get(pid); if (it) return it; const n = X.recv && X.recv.n && X.recv.n[pid], k = n && /1\s*[x×]\s*(\d+)/i.exec(n[0]); return n ? {pid, name: n[0], bc: n[1], group: n[2], k: k ? +k[1] : 1, gone: 1} : {pid, name: 'Product ' + pid, group: '', k: 1, gone: 2} };
 const gOf = it => it && it.group || (it && it.gone ? GONE : 'No group');
-const byRule = (s, K, it) => kwHit(K, it ? it.name : '') && (!(s.gr || []).length || s.gr.includes(gOf(it)));
+/* promos and delivery are only buttons in the POS ("Promo - Similac - Nov 26 - …"), not goods from the company: they count only when ticked by hand */
+const isPromo = it => !!it && /^\s*(promo|delivery)/i.test(it.name || '');
+const byRule = (s, K, it) => !isPromo(it) && kwHit(K, it ? it.name : '') && (!(s.gr || []).length || s.gr.includes(gOf(it)));
 const inS = (s, K, pid, it) => { const x = (s.px || {})[pid]; return x != null ? !!x : byRule(s, K, it) };
 const pkey = s => s.sup + '|' + (s.kw || '') + '|' + (s.gr || []).join(',') + '|' + JSON.stringify(s.px || {});
 const chose = s => !!(s.pc || s.kw || (s.gr || []).length || Object.keys(s.px || {}).length);
@@ -799,7 +801,7 @@ function prodsOf(s) {
   X.prods.forEach(it => { if (!it.bp && !it.off && norm(supOf(it.pid)) === n) M.set(it.pid, {pid: it.pid, it, amt: 0}) });
   if (ix.length) X.recv.v.forEach(v => { if (!ix.includes(v[1])) return; const d = ymd(v[0]), now = d >= s.from && d <= s.to; v[3].forEach(l => { let r = M.get(l[0]); if (!r) M.set(l[0], r = {pid: l[0], it: itOf(l[0]), amt: 0}); if (now) r.amt += l[2] }) });
   /* a product that is not in the list any more is only shown when it was bought in this period, or ticked */
-  return [...M.values()].filter(r => !r.it.gone || r.amt > .004 || (s.px || {})[r.pid]).map(r => Object.assign(r, {g: gOf(r.it), on: inS(s, K, r.pid, r.it)})).sort((a, b) => (a.g === GONE) - (b.g === GONE) || a.g.localeCompare(b.g) || b.amt - a.amt || a.it.name.localeCompare(b.it.name));
+  return [...M.values()].filter(r => !(r.it.gone || isPromo(r.it)) || r.amt > .004 || (s.px || {})[r.pid]).map(r => Object.assign(r, {g: gOf(r.it), on: inS(s, K, r.pid, r.it)})).sort((a, b) => (a.g === GONE) - (b.g === GONE) || a.g.localeCompare(b.g) || b.amt - a.amt || a.it.name.localeCompare(b.it.name));
 }
 const supOf = pid => { const p = PR[pid]; if (p && p.s) return p.s; const b = X.buy.p[pid]; return b && b[0] >= 0 ? X.buy.s[b[0]] || '' : '' };
 const costOf = pid => { const b = X.buy.p[pid]; return b && b[1] > 0 ? b[1] : 0 };
