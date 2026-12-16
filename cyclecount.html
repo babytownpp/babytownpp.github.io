@@ -3150,15 +3150,17 @@ function adjPlan(e) {
   const grp = new Map();      /* one row per document */
   after.forEach(x => { const k = x.k + '|' + x.d; if (!grp.has(k)) grp.set(k, Object.assign({}, x, {q: 0, n: 0})); const g = grp.get(k); g.q = q3(g.q + x.q); g.n++; if (x.mine === false) g.mine = false; else if (x.mine === null && g.mine !== false) g.mine = null });
   const docs = [...grp.values()].map(g => Object.assign(g, {tick: !!tk[g.d] && g.k !== 'A' && g.mine !== false}));
-  const tickQ = docs.reduce((s, g) => s + (g.tick ? g.q : 0), 0);
-  const adj = docs.filter(g => g.k === 'A').sort((x, y) => x.t - y.t)[0] || null;
-  const out = {a, D, docs, adj, tot: e.tot, set: a.N == null ? null : q3(a.N + D - tickQ)};
-  if (adj) {
-    const before = docs.filter(g => g.tick && g.t < adj.t).reduce((s, g) => s + g.q, 0);
-    out.exp = q3(adj.was + D - before);
+  /* what should be in the POS at time t: what was counted, plus everything that physically moved since the count
+     (sales, and this outlet's documents not ticked "Before count"). It does not use the POS stock read at the count
+     or now, which HangPopok's BT1 stock list sometimes leaves out (shown as 0). */
+  const should = t => q3(e.tot + a.mv.reduce((s, x) => s + (x.t > a.tc && x.t <= t && x.k !== 'A' && x.mine === true && !(x.k !== 'S' && tk[x.d]) ? x.q : 0), 0));
+  const adjs = docs.filter(g => g.k === 'A').sort((x, y) => x.t - y.t), adj = adjs[adjs.length - 1] || null;   /* the latest adjustment */
+  const out = {a, D, docs, adj, tot: e.tot, set: a.N == null ? null : should(a.nAt)};
+  if (adj && a.N != null) {
+    out.exp = should(adj.t);
     out.st = Math.abs(out.exp - adj.set) < 0.01 ? 'done' : 'wrong';
-    if (out.st === 'wrong' && a.N != null) out.fix = q3(a.N + out.exp - adj.set);
-  } else out.st = a.N == null ? 'wait' : Math.abs(out.set - a.N) < 0.001 ? 'none' : 'todo';
+    if (out.st === 'wrong') out.fix = out.set;
+  } else out.st = a.N == null ? 'wait' : Math.abs(out.set - a.N) < 0.001 && a.ok23 !== false ? 'none' : 'todo';
   out.check = docs.some(g => g.k !== 'A' && g.mine !== false) || (a.during && a.during.length > 0) || a.ok23 === false;
   return out;
 }
@@ -5951,7 +5953,7 @@ async function mvLoad() {
 }
 const mvSign = q => (q > 0 ? '+' : q < 0 ? '−' : '') + nf0(Math.abs(q3(q)));
 function mvLine(g, bc, canTick) {
-  const lab = g.k === 'A' ? 'Adjusted to <b>' + nf0(g.set) + '</b>' : '<b class="' + (g.q < 0 ? 'neg' : 'pos') + '">' + mvSign(g.q) + '</b> ' + MVK[g.k];
+  const lab = g.k === 'A' ? 'Adjusted to <b>' + nf0(g.set) + '</b>' + (g.was != null ? ' <small>(HangPopok had ' + nf0(g.was) + ')</small>' : '') : '<b class="' + (g.q < 0 ? 'neg' : 'pos') + '">' + mvSign(g.q) + '</b> ' + MVK[g.k];
   const who = g.mine === false ? '<span class="ad-oth">other outlet</span>' : g.mine === null && g.k !== 'A' ? '<span class="ad-may">maybe other outlet</span>' : '';
   const tick = canTick && g.k !== 'A' && g.mine !== false ? '<label class="ad-tk"><input type="checkbox" data-tk="' + esc(bc) + '|' + esc(g.d) + '"' + (g.tick ? ' checked' : '') + '>Before count</label>' : '';
   return '<div class="ad-mv' + (g.mine === false ? ' off' : '') + '"><span class="ad-mt">' + hm(g.t) + '</span><span class="ad-ml">' + lab + ' <small>' + esc(g.d) + (g.note ? ' · ' + esc(g.note) : '') + '</small>' + who + '</span>' + tick + '</div>';
