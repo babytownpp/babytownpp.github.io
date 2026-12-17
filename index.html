@@ -11,8 +11,8 @@
   --paper:#F3F5F8; --surface:#FFFFFF; --rule:#E4E7EC; --rule2:#D0D5DD; --rule3:#EEF0F3; --hover:#F5F7FA; --soft:#F9FAFB;
   --ink:#1F2627; --ink2:#344054; --ink3:#667085; --ink4:#98A2B3; --navy:#3A4142; --brand:#95CACB;--brand-tx:#2F3A3B;--brand-on:#1E3334; --data:#95CACB;--data-tx:#2F3A3B;--data-on:#1E3334;
   --r:16px; --rs:8px; --sbOff:0px;
-  --sh1:0 1px 2px rgba(16,24,40,.05);
-  --sh2:0 1px 3px rgba(16,24,40,.07),0 1px 2px rgba(16,24,40,.04);
+  --sh1:0 1px 2px rgba(16,24,40,.06),0 2px 6px -2px rgba(16,24,40,.07);
+  --sh2:0 1px 3px rgba(16,24,40,.08),0 2px 6px -2px rgba(16,24,40,.08);
   --sh3:0 14px 28px -12px rgba(16,24,40,.18),0 4px 8px -4px rgba(16,24,40,.06);
   --font:'Nunito','Kantumruy Pro','Khmer UI','Khmer OS System','Noto Sans Khmer',system-ui,sans-serif;
 }
@@ -739,10 +739,10 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:4px;z-index:3
 .wr-hi{border-radius:50%;background:#fff}
 .wr-hbar{height:10px}
 /* warm cream edges for cards and bars */
-.tb{border-bottom-color:#EFE8DA!important}
-.card,.side,.mode,.panel,.fp,.wr-fp,.auth-card{border-color:#EFE8DA}
-.app-c{border-color:#EFE8DA;box-shadow:0 1px 2px rgba(60,50,30,.04),0 6px 16px -10px rgba(60,50,30,.12)}
-.ac-links{background:#FCFAF5}
+.tb{border-bottom-color:#DCE2E2!important}
+.card,.side,.mode,.panel,.fp,.wr-fp,.auth-card{border-color:#DCE2E2}
+.app-c{border-color:#DCE2E2;box-shadow:0 1px 2px rgba(60,50,30,.04),0 6px 16px -10px rgba(60,50,30,.12)}
+.ac-links{background:#F7F9F9}
 /* sign-in page */
 .auth-logo{height:72px;margin:0 0 18px}
 /* light table headers with dark text (Home/Returns lists) */
@@ -751,7 +751,10 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:4px;z-index:3
 #v-setup .ov-pc .ov-gh{background:#E2F1F1;color:#2F3A3B}
 /* checkboxes: dark tick, readable */
 input[type=checkbox],input[type=radio]{accent-color:#3F4445}
-:root{--paper:#FBF8F1;--rule:#ECE6DA;--rule3:#F4EFE5;--hover:#F6F2E9;--soft:#FCFAF5;--ink:#2A2E2F;--ink2:#45494A;--ink3:#6E7172;--ink4:#A09D97;--navy:#3A4142;--brand:#95CACB;--brand-tx:#2F3A3B;--brand-on:#1E3334;--data:#7DBDBE;--data-tx:#2F3A3B;--data-on:#1E3334}
+:root{--paper:#EDF0F0;--rule:#DCE2E2;--rule3:#E9EDED;--hover:#F3F6F6;--soft:#F7F9F9;--ink:#2A2E2F;--ink2:#45494A;--ink3:#6E7172;--ink4:#A09D97;--navy:#3A4142;--brand:#95CACB;--brand-tx:#2F3A3B;--brand-on:#1E3334;--data:#7DBDBE;--data-tx:#2F3A3B;--data-on:#1E3334}
+
+/* page background: cool light grey so the white cards stand out (was cream) */
+.tb{background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.05)}
 </style>
 <link rel="icon" type="image/png" href="img/bunny.png">
 </head>
