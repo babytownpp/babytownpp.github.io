@@ -2728,7 +2728,7 @@ function showAuth(mode) {
     };
     return;
   }
-  el.innerHTML = `<div class="auth-card">${mark}<p>Returns &amp; replacement control. Sign in to continue.</p>
+  el.innerHTML = `<div class="auth-card">${mark}<p>Sign in to continue</p>
     <form id="loginF" autocomplete="off">
       <label class="f">User<select name="u" required>${users.map(u => `<option value="${u.id}" ${u.id === lsGet('rc_last','') ? 'selected' : ''}>${esc(u.name)} (${esc(u.uid)})</option>`).join('')}</select></label>
       <label class="f">PIN<input name="pin" type="password" inputmode="numeric" class="pinbox" required autofocus></label>
@@ -2979,7 +2979,7 @@ function loginScreen(note) {
   endBoot();
   note = note || ssGet('fb_note'); ssSet('fb_note', null);
   const el = $('#auth'); el.hidden = false;
-  el.innerHTML = `<div class="auth-card">${markHtml()}<p>Returns &amp; replacement control. Sign in to continue.</p>
+  el.innerHTML = `<div class="auth-card">${markHtml()}<p>Sign in to continue</p>
     ${note ? `<div class="info t-ng">${note}</div>` : ''}
     <form id="fbLogin" autocomplete="on">
       <label class="f">User ID<input name="id" autocomplete="username" autocapitalize="none" spellcheck="false" required value="${esc(lsGet('rc_lastId', ''))}"></label>
