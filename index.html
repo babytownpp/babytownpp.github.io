@@ -912,7 +912,8 @@ const PERMS = [
   ['sc.rewards',   'Rewards page', 'See what each company still has to give and what was received'],
   ['sc.edit',      'Create and change schemes', 'Add, edit and delete schemes'],
   ['sc.buy',       'Enter purchases, answers and photos', 'Type the company’s number, answer questions, add agreement photos'],
-  ['sc.get',       'Mark rewards as received', 'Write down the date, amount and credit note of a reward'],
+  ['sc.get',       'Claim and record rewards', 'Agree the pay date with the company, record what was received and attach the photos'],
+  ['sc.ok',        'Confirm money', 'For Accounting: check that the money is in the account or off the invoice, then complete the reward or send it back. Goods are confirmed by the General Manager'],
 ];
 const RR_PAGES = ['rr.dash','rr.ng','rr.sup','rr.good'];
 const DEFAULT_ROLES = [
@@ -1216,7 +1217,7 @@ const CC_SUB = [['scan', 'scan', 'Scan'], ['report', 'chart', 'Report'], ['setup
 const OD_SUB = [['suggest', 'target', 'Suggest order'], ['orders', 'receipt', 'Orders'], ['rules', 'gear', 'Order rules']];   /* order.html */
 const odItems = () => OD_SUB.filter(x => can('app.order') && can('od.' + x[0]));
 const SC_SUB = [['list', 'gift', 'Schemes'], ['rewards', 'receipt', 'Rewards'], ['guide', 'book', 'How it works']];   /* scheme.html */
-const scItems = () => SC_SUB.filter(x => can('app.scheme') && (x[0] === 'guide' ? can('sc.list') || can('sc.rewards') : can('sc.' + x[0])));
+const scItems = () => SC_SUB.filter(x => can('app.scheme') && (x[0] === 'guide' ? can('sc.list') || can('sc.rewards') || can('sc.ok') : x[0] === 'rewards' ? can('sc.rewards') || can('sc.ok') : can('sc.' + x[0])));
 let openMenu = null;
 /* the Returns pages with their waiting counts (top menu, ☰ panel and phone tabs) */
 function rrItems() {
@@ -1384,6 +1385,19 @@ function loadOrders() {
   if (!FS || Date.now() - odrAt < 60000) return; odrAt = Date.now();
   FS.collection('orders').where('st', 'in', ['draft', 'ordered']).get().then(qs => { ODR = qs.docs.map(d => d.data()); if (tab === 'home') TABS.home.refresh(); }).catch(() => {});
 }
+/* Scheme rewards: how many wait for this user to confirm, were sent back, or are paid late (same rules as scheme.html) */
+function scRewards(L) {
+  const o = { mine: 0, back: 0, late: 0 }, gm = ME?.role === 'gm', td = today();
+  L.forEach(s => {
+    Object.values(s.got || {}).forEach(g => {
+      if (!g || g.st === 'ok' || g.st === 'no') return; if (g.st === 'back') { o.back++; return; }
+      if (!(g.ph || []).length || (g.h === 'Credit note' && !(g.iv && (g.pi || []).length))) return;   /* a photo or the invoice is still missing */
+      if (gm ? g.h === 'Goods' : can('sc.ok') && g.h !== 'Goods' && (g.ui ? g.ui !== ME?.id : g.by !== ME?.name)) o.mine++;
+    });
+    Object.entries(s.cl || {}).forEach(([k, c]) => { if (c && c.d && c.d < td && !(s.got || {})[k]) o.late++; });
+  });
+  return o;
+}
 /* Scheme: the schemes of the companies (at most once a minute) */
 let SCM = null, scmAt = 0;
 function loadSchemes() {
@@ -1401,7 +1415,7 @@ TABS.home = {
     const ts = homeTiles();
     if (ts.includes('cycle')) loadCycle();
     if (ts.includes('order') && can('od.orders')) loadOrders();
-    if (ts.includes('scheme') && can('sc.list')) loadSchemes();
+    if (ts.includes('scheme')) loadSchemes();
     const lastBk = +cfg().lastBackupAt || 0, bkDays = Math.floor((Date.now() - lastBk) / 864e5);
     $('#bkRemind').innerHTML = can('backup') && (S.ng.size || S.good.size || (CYC && CYC.size)) && bkDays >= 7 ? `<div class="info t-sup" style="margin:0 0 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
       <span style="flex:1;min-width:240px">${lastBk ? `The last backup was <b>${plural(bkDays, 'day')} ago</b>.` : '<b>No backup has been downloaded yet.</b>'} Download one every week and keep it on Google Drive.</span>
@@ -1441,8 +1455,10 @@ TABS.home = {
     if (ts.includes('scheme')) {
       const see = can('sc.list'), td = today(), L = (SCM || []).filter(s => allStores(ME) || !(s.br || []).length || s.br.some(b => (ME?.outlets || []).includes(b))), run = L.filter(s => s.from <= td && s.to >= td), n = x => SCM || !FS ? num(x) : '…';
       const soon = run.filter(s => Math.round((Date.parse(s.to) - Date.parse(td)) / 864e5) <= 21).length, q = sum(L.filter(s => s.to >= td), s => (s.qs || []).filter(x => !x.d).length);
-      out.push(card('t-sc', 'gift', 'scheme.html', 'Scheme', 'កម្មវិធី Scheme របស់ក្រុមហ៊ុន',
-        (see ? st(n(run.length), 'Running', 'scheme.html#list/run', run.length ? '' : 'mute') + st(n(soon), 'End in 21 days', 'scheme.html#list/run', soon ? '' : 'mute') + st(n(q), 'Questions to ask', 'scheme.html#list/run', q ? '' : 'mute') : st(ic('gift', 22), 'See the rewards', 'scheme.html#rewards')),
+      const r = scRewards(L), rw = can('sc.rewards') || can('sc.ok'), stR = (v, t, k) => st(n(v), t, 'scheme.html#rewards/' + k, v ? '' : 'mute');
+      const S1 = [...(can('sc.ok') ? [stR(r.mine, 'Waiting for you', 'mine')] : []), ...(see ? [st(n(run.length), 'Running', 'scheme.html#list/run', run.length ? '' : 'mute'), st(n(soon), 'End in 21 days', 'scheme.html#list/run', soon ? '' : 'mute')] : []), ...(can('sc.rewards') && (r.late || !see || !can('sc.ok')) ? [stR(r.late, 'Late payments', 'claim')] : []), ...(rw && !see ? [stR(r.back, 'Sent back', 'back')] : []), ...(see ? [st(n(q), 'Questions to ask', 'scheme.html#list/run', q ? '' : 'mute')] : [])].slice(0, 4);
+      out.push(card('t-sc', 'gift', !see && rw ? 'scheme.html#rewards' : 'scheme.html', 'Scheme', 'កម្មវិធី Scheme របស់ក្រុមហ៊ុន',
+        S1.join(''),
         scItems().map(x => lk('scheme.html#' + x[0], x[1], x[2])).join('')));
     }
     $('#appTiles').innerHTML = out.join('') || `<div class="home-none">${ic('lock', 28)}<p style="margin:8px 0 0"><b style="color:var(--ink)">No apps yet</b><br>Your privilege does not open any app. Ask a General Manager.</p></div>`;
@@ -2786,7 +2802,7 @@ const PGROUPS = [
   ['Order: menus', 't-od', ['od.suggest','od.orders','od.rules']],
   ['Order: orders and prices', 't-od', ['od.make','od.cost']],
   ['Scheme: menus', 't-sc', ['sc.list','sc.rewards']],
-  ['Scheme: changes', 't-sc', ['sc.edit','sc.buy','sc.get']],
+  ['Scheme: changes', 't-sc', ['sc.edit','sc.buy','sc.get','sc.ok']],
   ['Settings', 't-disp', SET_KEYS],
   ['Administration', 't-ink', [...ADM_KEYS, 'pin.self']],
 ];
