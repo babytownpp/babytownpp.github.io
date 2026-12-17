@@ -666,6 +666,10 @@ td small.okc{color:var(--ok);font-weight:700}
 
 /* page background: cool light grey so the white cards stand out (was cream) */
 .tb{background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.05)}
+.tst{display:grid;gap:8px;padding-top:4px;grid-column:1/-1;max-width:520px}
+.tst>b{font-size:13px;color:var(--ink2)}
+.tsr,.tsh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px;gap:10px;align-items:center}
+.tsh{font-size:12.5px;font-weight:600;color:var(--ink2);margin-bottom:-2px}
 </style>
 <link rel="icon" type="image/png" href="img/bunny.png">
 </head>
@@ -836,42 +840,52 @@ function months(from, to) {
   return out;
 }
 const EPS = 1e-6, sumA = (L, f) => L.reduce((x, y) => x + f(y), 0);
-function worth(b, a, q) { return b.t === 'pct' ? a * (+b.v || 0) / 100 : b.t === 'ctn' ? Math.max(0, q - (+b.b || 0)) * (+b.v || 0) : b.t === 'gift' ? (+b.q || 0) * (+b.w || 0) : +b.v || 0 }
+/* finished early: the company closed the scheme on this day (fin), e.g. when the target is reached and a new contract starts. Purchases after it are not counted */
+const finOf = s => s.fin && s.fin >= s.from && s.fin < s.to ? s.fin : '';
+/* steps (t: 'tier'): the highest step reached gives the reward. by = what is counted: q cartons, a dollars, p % of the target; k = what a step gives: gift (v = how many), pct (v = % of purchases), fix (v = $); s = [{f: from, v}] */
+const stepsOf = b => (b.s || []).filter(x => x.f !== '' && x.f != null && +x.v > 0).sort((x, y) => x.f - y.f);
+function tierOf(b, a, q, t, C) { const m = b.by === 'a' ? a : b.by === 'p' ? (t > 0 ? (C ? q : a) / t * 100 : 0) : q; let on = null, nx = null; stepsOf(b).forEach(x => { if (m >= +x.f - EPS) on = x; else if (!nx) nx = x }); return {m, on, nx} }
+const tierVal = (b, x, a) => !x ? 0 : b.k === 'pct' ? a * (+x.v || 0) / 100 : b.k === 'gift' ? (+x.v || 0) * (+b.w || 0) : +x.v || 0;
+function worth(b, a, q, t, C) { if (b.t === 'tier') return b.when === 'i' ? 0 : tierVal(b, tierOf(b, a, q, t, C).on, a); return b.t === 'pct' ? a * (+b.v || 0) / 100 : b.t === 'ctn' ? Math.max(0, q - (+b.b || 0)) * (+b.v || 0) : b.t === 'gift' ? (+b.q || 0) * (+b.w || 0) : +b.v || 0 }
+const isGoods = b => b.t === 'gift' || (b.t === 'tier' && b.k === 'gift');
 /* hp = what HangPopok received per month: [{a: $, q: cartons}] or null; td = today */
 /* the steps of a reward after it is reached: claim → wait → got. back = sent back, no = closed without payment */
 const rst = (g, c) => g ? g.st === 'ok' ? 'got' : g.st === 'back' ? 'back' : g.st === 'no' ? 'no' : 'wait' : c ? 'claim' : '';
 /* what is still missing on a record: the photo, or the invoice that uses the credit note */
 const missOf = g => !(g.ph || []).length ? 'photo' : g.h === 'Credit note' && !(g.iv && (g.pi || []).length) ? 'inv' : '';
 function calc(s, hp, td, rate) {
-  const C = s.unit === 'ctn', P = months(s.from, s.to), has = v => v != null && v !== '';
+  const C = s.unit === 'ctn', P = months(s.from, s.to), has = v => v != null && v !== '', fin = finOf(s), end = fin || s.to;
   const M = P.map((p, i) => {
-    const c = (s.co || {})[i] || {}, h = (hp && hp[i]) || {}, t = +((s.tg || [])[i]) || 0;
+    /* finished early: a month that starts after the last counted day is closed */
+    const cut = !!fin && p.a > fin, pb = fin && p.b > fin ? fin : p.b, c = cut ? {} : (s.co || {})[i] || {}, h = cut ? {a: 0, q: 0} : (hp && hp[i]) || {}, t = +((s.tg || [])[i]) || 0;
     /* the company's number counts. But a number typed before the month was over is soon old: then HangPopok is used when it is higher, and the rest is "not counted yet" */
     const day = c.d || (s.at ? ymd(s.at) : ''), early = !!day && day <= p.b, pick = (x, y) => has(x) ? (early && has(y) && y > +x + 0.005 ? y : +x) : has(y) ? y : null;
     const q = pick(c.q, h.q), a = pick(c.a, h.a), v = C ? q : a, cv = C ? c.q : c.a, pend = has(cv) && v > +cv + 0.005 ? v - +cv : 0;
-    return {i, a: p.a, b: p.b, t, q: q || 0, usd: a || 0, v: v || 0, known: v != null, pend, src: has(cv) && !pend ? 'c' : v != null ? 'h' : '', hit: t > 0 && (v || 0) >= t - EPS, st: td < p.a ? 'next' : td > p.b ? 'past' : 'now'};
+    return {i, a: p.a, b: p.b, t, q: q || 0, usd: a || 0, v: v || 0, known: v != null, pend, src: has(cv) && !pend ? 'c' : v != null ? 'h' : '', hit: t > 0 && (v || 0) >= t - EPS, cut, st: cut ? 'past' : td < p.a ? 'next' : td > pb ? 'past' : 'now'};
   });
   const o = {C, M, n: M.length, T: sumA(M, m => m.t), V: sumA(M, m => m.v), A: sumA(M, m => m.usd), Q: sumA(M, m => m.q), known: M.some(m => m.known)};
   o.pend = sumA(M, m => m.pend); o.pm = M.filter(m => m.pend);
   o.left = Math.max(0, o.T - o.V); if (o.left < EPS) o.left = 0;
-  o.hit = o.T > 0 && !o.left; o.every = M.length > 0 && M.every(m => m.hit); o.missed = M.filter(m => m.st === 'past' && m.known && !m.hit);
-  o.st = td < s.from ? 'next' : td > s.to ? 'end' : 'run'; o.days = o.st === 'run' ? daysBetween(td, s.to) : o.st === 'next' ? daysBetween(td, s.from) : 0;
+  const MO = M.filter(m => !m.cut);
+  o.hit = o.T > 0 && !o.left; o.every = MO.length > 0 && MO.every(m => m.hit); o.missed = MO.filter(m => m.st === 'past' && m.known && !m.hit);
+  o.st = td < s.from ? 'next' : td > end ? 'end' : 'run'; o.days = o.st === 'run' ? daysBetween(td, end) : o.st === 'next' ? daysBetween(td, s.from) : 0; o.fin = fin; o.end = end;
   o.cur = M.find(m => m.st === 'now') || null;
   /* dollars of one carton, to value a % on a carton target */
   o.rate = C ? (o.Q > 0 && o.A > 0 ? o.A / o.Q : rate || 0) : 0;
   const usdOf = t => C ? t * o.rate : t, TU = usdOf(o.T);
   o.TU = TU; o.L = [];
   (s.ben || []).forEach(b => {
-    const slots = b.when === 'm' ? M.map(m => ({key: b.id + '_' + m.i, m, a: m.usd, q: m.q, t: m.t, hit: m.hit, done: m.st === 'past', next: m.st === 'next', known: m.known}))
+    const slots = b.when === 'm' ? MO.map(m => ({key: b.id + '_' + m.i, m, a: m.usd, q: m.q, t: m.t, hit: m.hit, done: m.st === 'past', next: m.st === 'next', known: m.known}))
       : [{key: b.id + '_' + (b.when === 'i' ? 'i' : 'e'), m: null, a: o.A, q: o.Q, t: o.T, hit: o.hit, done: o.st === 'end', next: o.st === 'next', known: o.known}];
     slots.forEach(x => {
       const need = b.when === 'i' ? 'a' : b.need || 't', tick = !!(s.ok || {})[x.key];
       const ok = need === 't' ? x.hit : need === 'm' ? o.every : need === 'x' ? tick : need === 'y' ? tick && x.hit : true, lo = need === 't' || need === 'm' ? +b.lo || 0 : 0;
       const A1 = Math.max(x.a, usdOf(x.t)), Q1 = C ? Math.max(x.q, x.t) : x.q;
-      x.b = b; x.need = need; x.tick = tick; x.cond = (need === 'x' || need === 'y') && !tick;   /* waits for a tick */ x.ok = ok; x.full = worth(b, usdOf(x.t), C ? x.t : x.q);
-      x.now = ok ? (need === 'a' && !x.known && b.t !== 'fix' && b.t !== 'gift' ? 0 : worth(b, x.a, x.q)) : x.a * lo / 100;
+      x.b = b; x.need = need; x.tick = tick; x.cond = (need === 'x' || need === 'y') && !tick;   /* waits for a tick */ x.ok = ok; x.full = worth(b, usdOf(x.t), C ? x.t : x.q, x.t, C);
+      x.now = ok ? (need === 'a' && !x.known && b.t !== 'fix' && b.t !== 'gift' ? 0 : worth(b, x.a, x.q, x.t, C)) : x.a * lo / 100;
+      if (b.t === 'tier') x.tr = tierOf(b, x.a, x.q, x.t, C);
       if (need === 'a' && x.next) x.now = 0;
-      x.best = x.done ? x.now : need === 'm' && o.missed.length ? A1 * lo / 100 : (need === 'x' || need === 'y') && !tick ? 0 : worth(b, A1, Q1);
+      x.best = x.done ? x.now : need === 'm' && o.missed.length ? A1 * lo / 100 : (need === 'x' || need === 'y') && !tick ? 0 : worth(b, A1, Q1, x.t, C);
       const mark = y => { y.got = (s.got || {})[y.key] || null; y.cl = (s.cl || {})[y.key] || null; y.st = rst(y.got, y.cl); y.miss = y.st === 'wait' ? missOf(y.got) : ''; y.late = y.st === 'claim' && !!y.cl.d && y.cl.d < td; y.amt = y.got ? y.st === 'no' ? 0 : +y.got.a || 0 : y.cl && y.cl.a != null ? +y.cl.a : y.now; return y }; x.mark = mark; mark(x);
       x.st = x.st || (b.when === 'i' ? 'inv' : x.done ? (need === 'x' && !tick ? 'check' : !x.known && need !== 'a' && need !== 'x' ? 'nodata' : need === 'y' && !tick && x.hit ? 'check' : ok || x.now > 0.004 ? 'due' : 'lost') : x.next ? 'next' : ok && x.known ? 'won' : need === 'm' && o.missed.length && !lo ? 'lost' : 'run');
       if (x.st === 'due') x.amt = x.now;
@@ -879,7 +893,7 @@ function calc(s, hp, td, rate) {
     });
   });
   /* paid in parts: what is still open becomes a line of its own */
-  o.R = []; o.L.forEach(x => { let p = x; for (let k = 2; k < 9 && x.b.t !== 'gift' && p.got && (p.st === 'wait' || p.st === 'got') && p.got.h !== 'Goods' && (+p.got.e || 0) - (+p.got.a || 0) >= 1; k++) { const v = Math.round((p.got.e - p.got.a) * 100) / 100, y = Object.assign({}, x, {key: x.key + '~' + k, rest: k, now: v, best: v, full: v, cond: false, tick: false}); x.mark(y); y.st = y.st || 'due'; o.R.push(y); p = y } });
+  o.R = []; o.L.forEach(x => { let p = x; for (let k = 2; k < 9 && !isGoods(x.b) && p.got && (p.st === 'wait' || p.st === 'got') && p.got.h !== 'Goods' && (+p.got.e || 0) - (+p.got.a || 0) >= 1; k++) { const v = Math.round((p.got.e - p.got.a) * 100) / 100, y = Object.assign({}, x, {key: x.key + '~' + k, rest: k, now: v, best: v, full: v, cond: false, tick: false}); x.mark(y); y.st = y.st || 'due'; o.R.push(y); p = y } });
   const ALL = o.L.concat(o.R), stp = k => ALL.filter(x => x.st === k);
   const cnt = o.L.filter(x => !x.cond);
   o.now = sumA(cnt, x => x.now); o.best = sumA(cnt, x => x.best); o.full = sumA(cnt, x => x.full); o.extra = sumA(o.L.filter(x => x.cond), x => x.full);
@@ -891,7 +905,7 @@ function calc(s, hp, td, rate) {
   if (o.st === 'run') {
     const gate = x => (x.need === 't' || (x.need === 'y' && x.tick)) && !x.ok, c = o.cur, gm = o.L.filter(x => x.m && c && x.m.i === c.i && gate(x)), ge = o.L.filter(x => !x.m && gate(x)), ev = o.L.filter(x => x.need === 'm' && !x.ok && !o.missed.length);
     const add = (k, gap, by, L) => { if (gap > EPS && L.length) o.steps.push({k, gap, by, from: sumA(L, x => x.now), to: sumA(L, x => x.best), gift: L.filter(x => x.b.t === 'gift' && !(x.best > 0)).map(x => x.b), gain: sumA(L, x => x.best - x.now), days: daysBetween(td, by)}) };
-    if (c) add('m', Math.max(0, c.t - c.v), c.b, gm.concat(ev)); add('e', o.left, s.to, ge);
+    if (c) add('m', Math.max(0, c.t - c.v), c.b, gm.concat(ev)); add('e', o.left, end, ge);
     /* the month is part of the total: show only what comes on top */
     if (o.steps.length === 2) { const [m, e] = o.steps; e.inc = e.gap - m.gap; if (e.inc < EPS) { m.plus = e.gain; m.gift = m.gift.concat(e.gift); o.steps.pop() } }
   }
@@ -941,7 +955,7 @@ const supIx = sup => { const n = norm(sup); return X.recv && n ? X.recv.s.map((x
 function prodsOf(s) {
   const n = norm(s.sup), M = new Map(); if (!n || !X.prods) return []; const ix = supIx(s.sup), K = kwOf(s);
   X.prods.forEach(it => { if (!it.bp && !it.off && norm(supOf(it.pid)) === n) M.set(it.pid, {pid: it.pid, it, amt: 0}) });
-  if (ix.length) X.recv.v.forEach(v => { if (!ix.includes(v[1])) return; const d = ymd(v[0]), now = d >= s.from && d <= s.to; v[3].forEach(l => { let r = M.get(l[0]); if (!r) M.set(l[0], r = {pid: l[0], it: itOf(l[0]), amt: 0}); if (now) r.amt += l[2] }) });
+  if (ix.length) X.recv.v.forEach(v => { if (!ix.includes(v[1])) return; const d = ymd(v[0]), now = d >= s.from && d <= (finOf(s) || s.to); v[3].forEach(l => { let r = M.get(l[0]); if (!r) M.set(l[0], r = {pid: l[0], it: itOf(l[0]), amt: 0}); if (now) r.amt += l[2] }) });
   /* a product that is not in the list any more is only shown when it was bought in this period, or ticked */
   return [...M.values()].filter(r => !(r.it.gone || isPromo(r.it)) || r.amt > .004 || (s.px || {})[r.pid]).map(r => Object.assign(r, {g: gOf(r.it), on: inS(s, K, r.pid, r.it)})).sort((a, b) => (a.g === GONE) - (b.g === GONE) || a.g.localeCompare(b.g) || b.amt - a.amt || a.it.name.localeCompare(b.it.name));
 }
@@ -952,19 +966,19 @@ function supNames() { const s = new Set(); X.buy.s.forEach(n => n && s.add(n)); 
 
 /* purchases of a scheme in HangPopok: the stock orders of its supplier → {M: [{a: $, q: cartons}], L: [stock orders], np: products without a carton size} */
 function hpOf(s) {
-  const k = s.id + '|' + pkey(s) + '|' + s.from + '|' + s.to; if (HPC.has(k)) return HPC.get(k);
-  let out = null; const R = X.recv, ix = supIx(s.sup), P = months(s.from, s.to), td = today();
+  const k = s.id + '|' + pkey(s) + '|' + s.from + '|' + s.to + '|' + (s.fin || ''); if (HPC.has(k)) return HPC.get(k);
+  let out = null; const R = X.recv, ix = supIx(s.sup), P = months(s.from, s.to), td = today(), fin = finOf(s), end = fin || s.to;
   const K = kwOf(s);
   if (R && ix.length && X.prods) {
     const L = [], np = new Set();
     R.v.forEach(v => {
-      if (!ix.includes(v[1])) return; const d = ymd(v[0]); if (d < s.from || d > s.to) return; const m = P.findIndex(p => d >= p.a && d <= p.b); if (m < 0) return;
+      if (!ix.includes(v[1])) return; const d = ymd(v[0]); if (d < s.from || d > end) return; const m = P.findIndex(p => d >= p.a && d <= p.b); if (m < 0) return;
       const o = {d, t: v[0], c: v[2], m, a: 0, q: 0, n: 0, oa: 0, on: 0, x: []};   /* a, q, n = counted; oa, on = other products */
       v[3].forEach(l => { const it = itOf(l[0]), pk = packOf(l[0]), yes = inS(s, K, l[0], it); o.x.push([it.name, l[1], pk, l[2], yes]); if (!yes) { o.oa += l[2]; o.on++; return } o.a += l[2]; o.n++; if (pk > 1) o.q += l[1] / pk; else np.add(l[0]) });
       if (o.x.length) L.push(o);
     });
-    out = {L: L.sort((a, b) => b.t - a.t), np: [...np], M: P.map((p, i) => p.a > td ? null : p.a < R.from && (s.hp || {})[i] ? s.hp[i] : p.b < R.from ? null : {a: r2(sumA(L.filter(o => o.m === i), o => o.a)), q: r2(sumA(L.filter(o => o.m === i), o => o.q)), o: r2(sumA(L.filter(o => o.m === i), o => o.oa))})};
-  } else if (s.hp && Object.keys(s.hp).length) out = {L: [], np: [], M: P.map((p, i) => s.hp[i] || null)};
+    out = {L: L.sort((a, b) => b.t - a.t), np: [...np], M: P.map((p, i) => fin && p.a > fin ? {a: 0, q: 0, o: 0} : p.a > td ? null : p.a < R.from && (s.hp || {})[i] ? s.hp[i] : p.b < R.from ? null : {a: r2(sumA(L.filter(o => o.m === i), o => o.a)), q: r2(sumA(L.filter(o => o.m === i), o => o.q)), o: r2(sumA(L.filter(o => o.m === i), o => o.oa))})};
+  } else if (s.hp && Object.keys(s.hp).length) out = {L: [], np: [], M: P.map((p, i) => fin && p.a > fin ? {a: 0, q: 0} : s.hp[i] || null)};
   HPC.set(k, out); return out;
 }
 /* normal sales of the products of a scheme, at cost: 60% the last 30 days + 40% the last 90 days → per month (30.4 days) */
@@ -999,12 +1013,17 @@ function snap() {
 const TAG = {slow: ['Behind', 'នៅយឺត'], ok: ['On track', 'ទាន់ពេល'], hit: ['Reached', 'ដល់គោលដៅ'], next: ['Not started', 'មិនទាន់ចាប់ផ្តើម'], miss: ['Missed', 'មិនដល់គោលដៅ'], nodata: ['No purchases yet', 'មិនទាន់មានលេខទិញ']};
 const tagH = o => '<span class="pill p-' + o.tag + '"><i></i>' + (o.tag === 'nodata' && o.st === 'end' ? 'No purchases' : TAG[o.tag][0]) + '</span>';
 const giftTx = b => (b.q ? n1(+b.q) + ' ' : '') + (b.g || 'free goods');
-const amtTx = b => b.t === 'pct' ? (+b.v || 0) + '% of purchases' : b.t === 'ctn' ? usx(+b.v || 0) + ' per carton' + (+b.b ? ' above ' + n1(+b.b) : '') : b.t === 'gift' ? giftTx(b) : usx(+b.v || 0);
+const tierF = b => v => b.by === 'a' ? usx(+v) : b.by === 'p' ? n1(+v) + '% of target' : n1(+v) + ' ctn';
+const tierV = (b, x) => b.k === 'pct' ? n1(+x.v) + '%' : b.k === 'gift' ? n1(+x.v) + ' ' + (b.g || 'free goods') : usx(+x.v);
+const tierTx = b => 'Steps: ' + (stepsOf(b).map(x => tierF(b)(x.f) + ' → ' + tierV(b, x)).join(', ') || 'none yet') + (b.k === 'pct' ? ' (of purchases)' : '');
+/* goods of a reward: free goods, or the goods of the step reached */
+const goodsTx = (b, x) => b.t !== 'tier' ? giftTx(b) : x && x.tr && x.tr.on ? tierV(b, x.tr.on) : 'goods by step';
+const amtTx = b => b.t === 'tier' ? tierTx(b) : b.t === 'pct' ? (+b.v || 0) + '% of purchases' : b.t === 'ctn' ? usx(+b.v || 0) + ' per carton' + (+b.b ? ' above ' + n1(+b.b) : '') : b.t === 'gift' ? giftTx(b) : usx(+b.v || 0);
 const whenTx = b => b.when === 'm' ? 'every month' : b.when === 'i' ? 'taken off every invoice' : 'once, at the end';
 const needTx = b => b.when === 'i' ? '' : b.need === 'm' ? 'if every month reaches its target' : b.need === 'a' ? 'no target needed' : b.need === 'x' ? 'only if: ' + (b.c || 'another condition') : b.need === 'y' ? (b.when === 'm' ? 'if that month' : 'if the total target') + (b.when === 'm' ? ' reaches its target' : ' is reached') + ', and only if: ' + (b.c || 'another condition') : b.when === 'm' ? 'if that month reaches its target' : 'if the total target is reached';
 const ruleTx = b => [amtTx(b), whenTx(b), needTx(b)].filter(Boolean).join(' · ') + (+b.lo && (b.need === 't' || b.need === 'm' || !b.need) && b.when !== 'i' ? ' · target missed: ' + +b.lo + '% of purchases' : '');
 const dY = s => dm(s) + ' ' + s.slice(0, 4), perTx = s => s.from.slice(0, 4) === s.to.slice(0, 4) ? dm(s.from) + ' – ' + dY(s.to) : dY(s.from) + ' – ' + dY(s.to);
-const dayTx = o => o.st === 'run' ? (o.days === 0 ? 'Last day' : pl(o.days, 'day') + ' left') : o.st === 'next' ? 'Starts in ' + pl(o.days, 'day') : 'Ended';
+const dayTx = o => o.st === 'run' ? (o.days === 0 ? 'Last day' : pl(o.days, 'day') + ' left') : o.st === 'next' ? 'Starts in ' + pl(o.days, 'day') : o.fin ? 'Finished early ' + dm(o.fin) : 'Ended';
 const supH = s => s.sup ? esc(s.sup) : '<span style="color:var(--wn)">Company not chosen</span>';
 
 /* the usual questions for a company, chosen by what is in the scheme */
@@ -1032,7 +1051,7 @@ function listRows() {
   const R = {run: 0, next: 1, end: 2}, T = {slow: 0, nodata: 1, ok: 2, hit: 3, miss: 4, next: 5};
   return {A, L: A.filter(x => inSt(x.o, F.st)).sort((a, b) => R[a.o.st] - R[b.o.st] || (a.o.st === 'end' ? b.s.to.localeCompare(a.s.to) : T[a.o.tag] - T[b.o.tag] || a.s.to.localeCompare(b.s.to)) || String(a.s.n).localeCompare(b.s.n))};
 }
-const fullTx = o => { const g = o.L.filter(x => x.b.t === 'gift' && !(x.full > 0) && (!x.m || x.m.i === 0)).length; return (o.full > 0.004 ? usx(o.full) : g ? '' : '–') + (g ? (o.full > 0.004 ? ' + goods' : 'Goods') : '') };
+const fullTx = o => { const g = o.L.filter(x => isGoods(x.b) && !(x.full > 0) && (!x.m || x.m.i === 0)).length; return (o.full > 0.004 ? usx(o.full) : g ? '' : '–') + (g ? (o.full > 0.004 ? ' + goods' : 'Goods') : '') };
 /* "the company agrees with our number" is kept with the number: when the number changes, it is asked again. Equal numbers need no question */
 function agOf(s, m, o) { const tol = o.C ? .05 : 1, a = (s.ag || {})[m.i], c = (s.co || {})[m.i] || {}, h = o.h && o.h.M[m.i], cv = o.C ? c.q : c.a, hv = h ? (o.C ? h.q : h.a) : null; return a && Math.abs(a.v - m.v) <= tol ? a : cv != null && hv != null && Math.abs(cv - hv) <= tol ? {same: 1} : null }
 const cmpL = (s, o) => o.M.filter(m => { if (m.st !== 'past' || !m.known || daysBetween(m.b, today()) > 60 || agOf(s, m, o)) return false; let L = o.L.filter(x => x.m && x.m.i === m.i); if (!L.length) L = o.L.filter(x => !x.m && x.b.when !== 'i'); return !L.length || L.some(x => !x.got && !x.cl) });
@@ -1100,6 +1119,7 @@ let sid = '';
 function stepH(s, o) {
   const H = [], nr = o.nr, km = t => '<span class="km">' + t + '</span>', bx = (c, i, t, k, sm) => '<div class="sb ' + c + '">' + ic(i) + '<div><b class="l">' + t + '</b>' + (k ? km(k) : '') + (sm ? '<small>' + sm + '</small>' : '') + '</div></div>';
   if (o.st === 'next') return bx('n', 'cal', 'Starts on ' + dmy(s.from) + '.', 'ចាប់ផ្តើមថ្ងៃ ' + dmy(s.from) + '។');
+  if (o.fin && o.st === 'end') H.push(bx('n', 'ok', 'Finished early on ' + dmy(o.fin) + '. Purchases after this day are not counted here.', 'បញ្ចប់មុនកំណត់ថ្ងៃ ' + dmy(o.fin) + '។ ការទិញក្រោយថ្ងៃនេះ មិនរាប់ក្នុង Scheme នេះទេ។', 'They count in the next scheme. Press Start next scheme if it is not in the app yet.'));
   if (!o.known && o.T) H.push(bx('y', 'alert', 'No purchases yet. Type what you bought in the table below.', 'មិនទាន់មានលេខទិញទេ។ សូមបញ្ចូលលេខទិញក្នុងតារាងខាងក្រោម។'));
   if (o.st === 'end' && !o.pend) { if (o.known) H.push(o.hit ? bx('g', 'ok', 'The target is reached.', 'ទិញដល់គោលដៅហើយ។') : bx('n', 'info', 'Ended ' + vt(o.C, o.left) + ' below the target.', 'ផុតកំណត់ ហើយនៅខ្វះ ' + vt(o.C, o.left) + '។')); return H.join('') }
   if (o.st === 'end') H.push(o.hit ? bx('g', 'ok', 'The target is reached, if the company counts everything.', 'ទិញដល់គោលដៅ ប្រសិនបើក្រុមហ៊ុនរាប់ទាំងអស់។') : bx('n', 'info', 'Ended ' + vt(o.C, o.left) + ' below the target.', 'ផុតកំណត់ ហើយនៅខ្វះ ' + vt(o.C, o.left) + '។'));
@@ -1114,15 +1134,22 @@ function stepH(s, o) {
   });
   if (o.pend) { const ms = o.pm.map(m => mLab(m)).join(' and '), lf = Math.max(0, o.T - o.V + o.pend);
     H.push('<div class="sb y">' + ic('truck') + '<div style="flex:1"><b class="l">' + vt(o.C, o.pend) + ' is in HangPopok but not in the company’s number yet (' + ms + ').</b>' + km('មាន ' + vt(o.C, o.pend) + ' ក្នុង HangPopok ប៉ុន្តែមិនទាន់មានក្នុងលេខរបស់ក្រុមហ៊ុនទេ។ សូមផ្ញើបញ្ជីទំនិញនេះឱ្យក្រុមហ៊ុនពិនិត្យ។') + '<small>Send them the stock orders. ' + (o.T && lf > EPS ? 'If they do not count it, ' + vt(o.C, lf) + ' is left to buy, not ' + vt(o.C, o.left) + '.' : '') + '</small>' + (s.sup && o.h && o.h.L.length ? '<button type="button" class="btn sm" data-d="copyo" style="margin-top:10px">' + ic('copy', 15) + 'Copy stock orders</button>' : '') + '</div></div>') }
+  /* steps: how much more to the next step */
+  let tOpen = false;
+  if (o.st === 'run') o.L.filter(x => x.b.t === 'tier' && x.b.when !== 'i' && x.tr && x.tr.nx && !x.done && !x.next && (!x.m || x.m.st === 'now')).forEach(x => {
+    const b = x.b, r = x.tr, by = x.m ? x.m.b : o.end, gap = b.by === 'p' ? x.t * r.nx.f / 100 - (o.C ? x.q : x.a) : +r.nx.f - r.m, gt = b.by === 'a' ? usx(gap) : b.by === 'p' ? vt(o.C, gap) : n1(Math.ceil(gap * 10) / 10) + ' ctn';
+    if (gap > EPS) tOpen = true;
+    if (gap > EPS) H.push(bx('', 'stairs', esc(b.n || 'Steps') + ': buy ' + gt + ' more by ' + dmy(by) + ' to reach the next step, ' + esc(tierV(b, r.nx)) + (b.k === 'pct' ? ' of purchases' : '') + '.', 'ជំហានបន្ទាប់៖ ទិញបន្ថែម ' + gt + ' មុនថ្ងៃ ' + dmy(by) + ' ដើម្បីបាន ' + esc(tierV(b, r.nx)) + '។', r.on ? 'Now: ' + esc(tierV(b, r.on)) + '.' : 'No step reached yet.'));
+  });
   const low = o.missed.map(m => mLab(m));
   if (low.length && o.steps.some(x => x.k === 'e')) H.push(bx('y', 'alert', 'Ask the company first: ' + low.join(' and ') + (low.length > 1 ? ' were' : ' was') + ' below the monthly target.', 'សូមសួរក្រុមហ៊ុនជាមុនសិន ព្រោះមានខែដែលទិញមិនដល់គោលដៅ។', 'Buy more only if they say the total of all months is what counts.'));
-  if (o.st === 'run' && !o.steps.length && o.known) { const lost = o.L.some(x => x.need === 'm' && x.st === 'lost'); H.push(o.hit ? bx('g', 'ok', 'The target is reached. You can stop buying for this scheme.', 'ទិញដល់គោលដៅហើយ។') : lost ? bx('y', 'alert', low.join(' and ') + (low.length > 1 ? ' were' : ' was') + ' below the target, so the reward is lost. Do not buy more only for this scheme.', 'មានខែមិនដល់គោលដៅ ដូច្នេះមិនបានរង្វាន់ទេ។ កុំទិញបន្ថែមដើម្បីតែ Scheme នេះ។') : '') }
+  if (o.st === 'run' && !o.steps.length && o.known) { const lost = o.L.some(x => x.need === 'm' && x.st === 'lost'); H.push(o.hit ? bx('g', 'ok', tOpen ? 'The target is reached. Buy more only if the next step above is worth it.' : 'The target is reached. You can stop buying for this scheme.', 'ទិញដល់គោលដៅហើយ។') : lost ? bx('y', 'alert', low.join(' and ') + (low.length > 1 ? ' were' : ' was') + ' below the target, so the reward is lost. Do not buy more only for this scheme.', 'មានខែមិនដល់គោលដៅ ដូច្នេះមិនបានរង្វាន់ទេ។ កុំទិញបន្ថែមដើម្បីតែ Scheme នេះ។') : '') }
   return H.join('');
 }
 const CST = {due: 'To collect', claim: 'Claimed', wait: 'Waiting to confirm', back: 'Sent back', got: 'Completed', no: 'Closed', check: 'Check', won: 'Reached', lost: 'Lost', inv: 'Off invoice', nodata: 'No purchases'};
 const stTx = x => x.st === 'run' ? 'Not reached yet' : x.st === 'next' ? 'Not started' : x.late ? 'Late' : x.miss ? MISS[x.miss] : CST[x.st];
 function cellH(x, o) {
-  const b = x.b, gift = isGift(b), g = giftTx(b), rec = ['claim', 'wait', 'back', 'got'].includes(x.st), amt = v => gift ? esc(g) : usx(v);
+  const b = x.b, gift = isGift(b), g = goodsTx(b, x), rec = ['claim', 'wait', 'back', 'got'].includes(x.st), amt = v => gift ? esc(g) : usx(v);
   const t = rec ? gotTx(x) : x.st === 'no' || x.st === 'lost' || x.st === 'next' || x.st === 'nodata' ? amt(x.full) : x.st === 'check' ? amt(x.full) : x.st === 'run' && gift ? esc(g) : amt(x.now);
   const sm = x.st === 'run' ? (x.cond ? 'if: ' + esc((b.c || 'condition').slice(0, 22)) : gift ? 'at target' : 'of ' + usx(x.best > x.now + .004 ? x.best : x.full)) : x.st === 'next' ? 'not started' : x.st === 'claim' ? (x.late ? 'Late · ' : 'Pays ') + dm(x.cl.d) : x.st === 'wait' && !x.miss ? 'Waiting' : stTx(x) + (x.rest && x.st === 'due' ? ' (rest)' : '');
   const act = rec || x.st === 'no' ? ACC.has('rewards') || can('sc.get') : can('sc.get') && (x.st === 'due' || x.st === 'check' || ((b.need === 'x' || b.need === 'y') && ['run', 'won', 'next'].includes(x.st)));
@@ -1148,16 +1175,16 @@ function renderDet() {
   const anyM = (s.ben || []).some(x => x.when === 'm'), anyE = (s.ben || []).some(x => x.when !== 'm'), cell = (bn, m) => { const L = slots(o).filter(y => y.b === bn && (m ? y.m && y.m.i === m.i : !y.m)); return L.length ? L.map(x => cellH(x, o)).join('<br>') : '<span class="mut">–</span>' }, xv = x => x.cond && !x.got && !x.cl ? 0 : x.got || x.cl ? x.amt : x.now;
   const fl = bn => sumA(o.L.filter(y => y.b === bn), y => y.full), nr = o.nr, per = nr ? (C ? nr.ctn : nr.usd) : 0, tm = o.n ? o.T / o.n : 0, rt = per > 0 ? tm / per : 0;
   const pics = PICS.get(s.id), qs = s.qs || [];
-  $('#lDet').innerHTML = '<div style="margin-bottom:14px"><a class="btn sm" href="#list">‹ All schemes</a></div><div class="card gr"><div class="dh"><div><h2>' + esc(s.n) + tagH(o) + '</h2><div class="meta"><span>' + supH(s) + '</span><span><b>' + perTx(s) + '</b> · ' + pl(o.n, 'month') + '</span><span><b' + (o.st === 'run' && o.days <= SOON ? ' style="color:var(--wn)"' : '') + '>' + dayTx(o) + '</b></span>' + ((s.br || []).length ? '<span>' + s.br.map(esc).join(' + ') + '</span>' : '') + '</div></div><div class="r">' + (ed ? b('del', 'trash', 'Delete', 'dang') + b('again', 'copy', 'Use again') + b('edit', 'edit', 'Edit', 'pri') : '') + '</div></div>' +
+  $('#lDet').innerHTML = '<div style="margin-bottom:14px"><a class="btn sm" href="#list">‹ All schemes</a></div><div class="card gr"><div class="dh"><div><h2>' + esc(s.n) + tagH(o) + '</h2><div class="meta"><span>' + supH(s) + '</span><span><b>' + perTx(s) + '</b> · ' + pl(o.n, 'month') + '</span><span><b' + (o.st === 'run' && o.days <= SOON ? ' style="color:var(--wn)"' : '') + '>' + dayTx(o) + '</b></span>' + ((s.br || []).length ? '<span>' + s.br.map(esc).join(' + ') + '</span>' : '') + '</div></div><div class="r">' + (ed ? b('del', 'trash', 'Delete', 'dang') + (o.fin ? b('unfin', 'undo', 'Undo finish') : o.st === 'run' ? b('fin', 'ok', 'Finish early') : '') + b('again', 'copy', o.fin ? 'Start next scheme' : 'Use again') + b('edit', 'edit', 'Edit', 'pri') : '') + '</div></div>' +
     (!chose(s) && s.sup && ed ? '<div style="padding:16px 22px;border-bottom:1px solid var(--ln)"><div class="sb y">' + ic('alert') + '<div style="flex:1"><b class="l">Every product of this company counts now. Is that right?</b><span class="km">ឥឡូវនេះ រាប់ទំនិញទាំងអស់របស់ក្រុមហ៊ុន។ តើត្រឹមត្រូវទេ?</span><a class="btn sm pri" style="margin-top:10px" href="#edit/' + s.id + '/products">Choose products</a></div></div></div>' : '') +
     '<div class="hero"><div><h4>Bought</h4><div class="bg">' + (o.known ? vt(C, o.V) : '–') + ' <em>of ' + vt(C, o.T) + '</em></div>' + barH(o) + '<div class="ft">' + (o.T && o.left ? '<span>Left to buy <b>' + vt(C, o.left) + '</b></span>' : '') + (o.st === 'run' && o.left ? '<span>Should be at <b>' + vt(C, C ? Math.round(o.exp * 10) / 10 : Math.round(o.exp)) + '</b> today</span>' : '') + (C && o.A ? '<span>Worth <b>' + usx(o.A) + '</b></span>' : '') + '</div></div>' +
     '<div class="rw"><div><h4>Reward now</h4><div class="bg">' + (o.known || o.now ? usx(o.now) : '–') + '</div></div>' + ic('arr', 22) + '<div><h4>Reward at target</h4><div class="bg" style="color:#1D2939">' + fullTx(o) + '</div></div></div></div>' +
     '<div class="stp">' + stepH(s, o) + '</div></div>' +
-    '<div class="dg"><div><div class="card gr"><div class="sec"><h3>Purchases by month</h3></div><div class="tw sc"><table class="t"><thead><tr><th>Month</th><th class="n">Target</th>' + (hp ? '<th class="n">HangPopok</th>' : '') + '<th class="n">' + (hp ? 'Company’s number' : 'Bought' + (C ? ' (ctn)' : ' ($)')) + '</th>' + (uq ? '<th class="n">Bought ($)</th>' : '') + (hp ? '<th class="n">Difference</th>' : '') + '<th class="n">Left</th></tr></thead><tbody>' + o.M.map(mrow).join('') + trow + '</tbody></table></div>' +
+    '<div class="dg"><div><div class="card gr"><div class="sec"><h3>Purchases by month</h3>' + (o.fin ? '<div class="r"><span class="mut" style="font-size:13.5px">Counted until ' + dmy(o.fin) + '</span></div>' : '') + '</div><div class="tw sc"><table class="t"><thead><tr><th>Month</th><th class="n">Target</th>' + (hp ? '<th class="n">HangPopok</th>' : '') + '<th class="n">' + (hp ? 'Company’s number' : 'Bought' + (C ? ' (ctn)' : ' ($)')) + '</th>' + (uq ? '<th class="n">Bought ($)</th>' : '') + (hp ? '<th class="n">Difference</th>' : '') + '<th class="n">Left</th></tr></thead><tbody>' + o.M.filter(m => !m.cut).map(mrow).join('') + trow + '</tbody></table></div>' +
     (hp || by ? '<div class="hlp">' + (hp ? (shift ? '<b style="font-weight:600;color:var(--ink2)">' + esc(shift) + '</b><br>' : '') + 'The app uses the company’s number. While a month is running, it uses HangPopok when that is higher.' : s.sup && hpOn ? 'HangPopok has no stock order from this company name. Check the company in Edit.' : !s.sup ? 'Choose the company in Edit, so HangPopok can fill in the purchases.' : 'Type the number from the company’s app, or add up your invoices.') + (hp && C && o.h.np.length ? ' ' + pl(o.h.np.length, 'product') + ' without a carton size ' + (o.h.np.length === 1 ? 'is' : 'are') + ' not counted. Set it in the Order app.' : '') + '</div>' : '') + '</div>' +
-    '<div class="card gr"><div class="sec"><h3>Rewards</h3></div><div class="tw sc"><table class="t rwt"><thead><tr><th>Reward</th>' + (anyM ? o.M.map(m => '<th class="c">' + mLab(m) + '</th>').join('') : '') + (anyE ? '<th class="c">' + (anyM ? 'At the end' : 'Now') + '</th>' : '') + '<th class="n">At target</th></tr></thead><tbody>' +
-    (s.ben || []).map(bn => '<tr><td class="rn"><b>' + esc(bn.n || 'Reward') + '</b><small>' + esc(ruleTx(bn)) + '</small></td>' + (anyM ? o.M.map(m => '<td class="c">' + (bn.when === 'm' ? cell(bn, m) : '<span class="mut">–</span>') + '</td>').join('') : '') + (anyE ? '<td class="c">' + (bn.when !== 'm' ? cell(bn) : '<span class="mut">–</span>') + '</td>' : '') + '<td class="n"><b class="v">' + (fl(bn) > .004 ? usx(fl(bn)) : bn.t === 'gift' ? 'Goods' : '–') + '</b></td></tr>').join('') +
-    '<tr class="sumr"><td>Total</td>' + (anyM ? o.M.map(m => '<td class="c">' + usx(sumA(slots(o).filter(x => x.m && x.m.i === m.i), xv)) + '</td>').join('') : '') + (anyE ? '<td class="c">' + usx(sumA(slots(o).filter(x => !x.m), xv)) + '</td>' : '') + '<td class="n">' + usx(o.full) + '</td></tr></tbody></table></div>' +
+    '<div class="card gr"><div class="sec"><h3>Rewards</h3></div><div class="tw sc"><table class="t rwt"><thead><tr><th>Reward</th>' + (anyM ? o.M.filter(m => !m.cut).map(m => '<th class="c">' + mLab(m) + '</th>').join('') : '') + (anyE ? '<th class="c">' + (anyM ? 'At the end' : 'Now') + '</th>' : '') + '<th class="n">At target</th></tr></thead><tbody>' +
+    (s.ben || []).map(bn => '<tr><td class="rn"><b>' + esc(bn.n || 'Reward') + '</b><small>' + esc(ruleTx(bn)) + '</small></td>' + (anyM ? o.M.filter(m => !m.cut).map(m => '<td class="c">' + (bn.when === 'm' ? cell(bn, m) : '<span class="mut">–</span>') + '</td>').join('') : '') + (anyE ? '<td class="c">' + (bn.when !== 'm' ? cell(bn) : '<span class="mut">–</span>') + '</td>' : '') + '<td class="n"><b class="v">' + (fl(bn) > .004 ? usx(fl(bn)) : isGoods(bn) ? 'Goods' : '–') + '</b></td></tr>').join('') +
+    '<tr class="sumr"><td>Total</td>' + (anyM ? o.M.filter(m => !m.cut).map(m => '<td class="c">' + usx(sumA(slots(o).filter(x => x.m && x.m.i === m.i), xv)) + '</td>').join('') : '') + (anyE ? '<td class="c">' + usx(sumA(slots(o).filter(x => !x.m), xv)) + '</td>' : '') + '<td class="n">' + usx(o.full) + '</td></tr></tbody></table></div>' +
     (o.extra > .004 ? '<div class="hlp">' + usx(o.extra) + ' more needs another condition. Press it in the list when you did it.</div>' : '') + '</div>' +
     (hp && o.h.L.length ? '<div class="card gr"><div class="sec"><h3>Stock orders in HangPopok</h3><div class="r"><span class="mut" style="font-size:13.5px">' + pl(o.h.L.length, 'stock order') + '</span></div></div><div class="tw sc"><table class="t"><thead><tr><th>Date</th><th>Code</th><th class="n">Products</th><th class="n">Cartons</th><th class="n">Counted</th>' + (o.h.L.some(v => v.on) ? '<th class="n">Other</th>' : '') + '</tr></thead><tbody>' + o.h.L.slice(0, soN).map(v => soH(v, o.h.L.some(y => y.on))).join('') + '</tbody></table></div>' + (o.h.L.length > soN ? '<button type="button" class="more" data-d="more">Show all ' + o.h.L.length + '</button>' : '') + '</div>' : '') +
     '</div><div>' + simpleH(s, o) +
@@ -1181,13 +1208,13 @@ function soH(v, oth) {
 /* the scheme in simple words: buy this much → get this, with the parts of each reward */
 function simpleH(s, o) {
   const C = o.C, B = s.ben || [], cond = b => b.need === 'x' || b.need === 'y', R = [], nm = b => esc(b.n || 'Reward'), same = o.M.every(m => m.t === (o.M[0] || {}).t), t1 = o.M[0] ? o.M[0].t : 0;
-  const val = (b, i) => { const x = o.L.find(y => y.b === b && (i == null ? !y.m : y.m && y.m.i === i)); return x ? x.full : 0 }, part = (L, i) => L.map(b => nm(b) + ' ' + (b.t === 'gift' ? esc(giftTx(b)) : usx(val(b, i)))).join(' + ');
-  const row = (en, km, v, sm) => { R.push('<li><div>' + en + '<span class="km">' + km.replace(/\bgoods\b/g, 'ទំនិញ') + '</span>' + (sm ? '<small>' + sm + '</small>' : '') + '</div><b>' + v + '</b></li>') }, tot = (L, i) => { const v = sumA(L, b => val(b, i)), g = L.filter(b => b.t === 'gift' && !(+b.w > 0)); return (v > .004 ? usx(v) : '') + (g.length ? (v > .004 ? ' + ' : '') + 'goods' : '') || '–' };
+  const val = (b, i) => { const x = o.L.find(y => y.b === b && (i == null ? !y.m : y.m && y.m.i === i)); return x ? x.full : 0 }, part = (L, i) => L.map(b => nm(b) + ' ' + (b.t === 'gift' ? esc(giftTx(b)) : b.t === 'tier' && !(val(b, i) > .004) ? 'by step' : usx(val(b, i)))).join(' + ');
+  const row = (en, km, v, sm) => { R.push('<li><div>' + en + '<span class="km">' + km.replace(/\bgoods\b/g, 'ទំនិញ') + '</span>' + (sm ? '<small>' + sm + '</small>' : '') + '</div><b>' + v + '</b></li>') }, tot = (L, i) => { const v = sumA(L, b => val(b, i)), g = L.filter(b => isGoods(b) && !(+b.w > 0) && !(val(b, i) > .004)); return (v > .004 ? usx(v) : '') + (g.length ? (v > .004 ? ' + ' : '') + 'goods' : '') || '–' };
   const mo = B.filter(b => b.when === 'm' && !cond(b)), en = B.filter(b => b.when === 'e' && !cond(b) && b.need !== 'm'), ev = B.filter(b => b.need === 'm' && b.when === 'e'), iv = B.filter(b => b.when === 'i'), T = vt(C, o.T), n = o.n;
   if (mo.length) same ? row('Buy ' + vt(C, t1) + ' in a month', 'ទិញ ' + vt(C, t1) + ' ក្នុងមួយខែ បាន ' + tot(mo, 0), tot(mo, 0), mo.length > 1 ? part(mo, 0) : nm(mo[0])) : o.M.forEach(m => row('Buy ' + vt(C, m.t) + ' in ' + mLab(m), 'ទិញ ' + vt(C, m.t) + ' ក្នុង ' + mLab(m), tot(mo, m.i), part(mo, m.i)));
   if (en.length) row('Buy ' + T + ' in all ' + pl(n, 'month'), 'ទិញសរុប ' + T + ' ក្នុង ' + n + ' ខែ' + (mo.length ? ' បានបន្ថែម ' : ' បាន ') + tot(en), (mo.length ? '+ ' : '') + tot(en), part(en));
   if (ev.length) row('Every month reaches its target', 'ទិញដល់គោលដៅគ្រប់ខែ', tot(ev), part(ev));
-  B.filter(b => cond(b) && b.when !== 'i').forEach(b => row('Only if: ' + esc(b.c || 'another condition'), 'លុះត្រាតែបំពេញលក្ខខណ្ឌនេះ', '+ ' + (b.t === 'gift' ? esc(giftTx(b)) : usx(val(b, b.when === 'm' ? 0 : null))), nm(b)));
+  B.filter(b => cond(b) && b.when !== 'i').forEach(b => row('Only if: ' + esc(b.c || 'another condition'), 'លុះត្រាតែបំពេញលក្ខខណ្ឌនេះ', '+ ' + (b.t === 'gift' ? esc(giftTx(b)) : b.t === 'tier' ? esc(tierTx(b)) : usx(val(b, b.when === 'm' ? 0 : null))), nm(b)));
   iv.forEach(b => row('Off every invoice', 'កាត់ចេញពីវិក្កយបត្រ', esc(amtTx(b).replace(' of purchases', '')), nm(b)));
   if (!R.length || !o.T) return '';
   const lo = B.filter(b => +b.lo && !cond(b) && b.when !== 'i'), miss = mo.some(b => (b.need || 't') === 't' && !+b.lo);
@@ -1225,6 +1252,8 @@ $('#lDet').addEventListener('click', async e => {
   switch (d.dataset.d) {
     case 'edit': go('edit/' + s.id); break;
     case 'again': go('again/' + s.id); break;
+    case 'fin': finBox(s); break;
+    case 'unfin': { const v = await ask('Undo finish early?', 'Purchases until ' + dmy(s.to) + ' count again in this scheme. Check that the next scheme does not count them too.', [{v: 1, label: 'Undo', cls: 'pri'}, {v: 0, label: 'Cancel'}]); if (v) { saveS(s, {fin: null}); toast('Counted until ' + dmy(s.to) + ' again') } break }
     case 'more': soN = 999; render(); break;
     case 'pic': addPics(); break;
     case 'usual': saveS(s, {qs: usualQ(s)}); break;
@@ -1250,7 +1279,7 @@ const HW = {
 const HT = {claim: 'Claimed', chg: 'Claim changed', uncl: 'Claim removed', rec: 'Recorded', fix: 'Changed', ok: 'Confirmed', back: 'Sent back', open: 'Opened again', no: 'Closed without payment', del: 'Record deleted'};
 const isGM = () => !!ME && ME.role === 'gm', myId = () => ME ? ME.id || (user && user.uid) || '' : '', hw = h => HW[h] || HW[HOW[0]], who = h => h === 'Goods' ? 'General Manager' : 'Accounting';
 const onlyOk = () => can('sc.ok') && !can('sc.rewards');
-const isGift = b => b.t === 'gift' && !(+b.w > 0), own = g => g.ui ? g.ui === myId() : g.by === uid();
+const isGift = b => isGoods(b) && !(+b.w > 0), own = g => g.ui ? g.ui === myId() : g.by === uid();
 /* who may confirm: goods = General Manager, money = the privilege "Confirm money". Nobody confirms their own record, only the General Manager may */
 const mayOk = x => x.st === 'wait' && (isGM() || (can('sc.ok') && x.got.h !== 'Goods' && !x.miss && !own(x.got)));
 const isMine = x => mayOk(x) && !x.miss && (!isGM() || x.got.h === 'Goods');
@@ -1258,7 +1287,7 @@ const MISS = {photo: 'Photo to add', inv: 'Invoice to add'};
 const slots = o => o.L.concat(o.R), findX = (s, key) => slots(calcS(s)).find(y => y.key === key);
 const exT = x => x.cl && x.cl.a != null ? +x.cl.a : r2(x.now);
 const hist = (key, w, o) => ({hs: {[key]: {[Date.now()]: Object.assign({w, by: uid()}, o || {})}}});
-const gotTx = x => { const g = x.got; return g && g.a > .004 ? usx(+g.a) : g && g.n && (g.h === 'Goods' || isGift(x.b)) ? esc(g.n) : isGift(x.b) ? esc(giftTx(x.b)) : usx(g ? +g.a || 0 : exT(x)) };
+const gotTx = x => { const g = x.got; return g && g.a > .004 ? usx(+g.a) : g && g.n && (g.h === 'Goods' || isGift(x.b)) ? esc(g.n) : isGift(x.b) ? esc(goodsTx(x.b, x)) : usx(g ? +g.a || 0 : exT(x)) };
 const forTx = (s, x) => (x.m ? mLab(x.m) : perTx(s)) + (x.rest ? ' · rest' : '');
 const headTx = (s, x) => '<h3>' + esc(x.b.n || 'Reward') + (x.rest ? ' (rest)' : '') + '</h3><p>' + esc(s.n) + ' · ' + forTx(s, x) + '</p>';
 
@@ -1295,7 +1324,7 @@ function claim(s, key, act) {
   if (x.st === 'claim') return g ? dRec(s, x) : dView(s, x);
   if (!g) return;
   if (x.cond) {
-    box(headTx(s, x) + '<div class="sb y">' + ic('q') + '<div><b class="l">Did we do this: ' + esc(b.c || 'the other condition') + '?</b><small>Then the reward is ' + esc(b.t === 'gift' ? giftTx(b) : usx(x.full)) + '.</small></div></div><div class="dact"><button type="button" class="btn" data-close>Not yet</button><button type="button" class="btn pri" id="ckY">Yes, we did</button></div>');
+    box(headTx(s, x) + '<div class="sb y">' + ic('q') + '<div><b class="l">Did we do this: ' + esc(b.c || 'the other condition') + '?</b><small>Then the reward is ' + esc(isGoods(b) ? goodsTx(b, x) : usx(x.full)) + '.</small></div></div><div class="dact"><button type="button" class="btn" data-close>Not yet</button><button type="button" class="btn pri" id="ckY">Yes, we did</button></div>');
     $('#ckY').addEventListener('click', () => { closeBox(); saveS(s, {ok: {[key]: 1}}) }); return;
   }
   if (!x.done && !x.rest) { if (!x.tick) return; box(headTx(s, x) + '<div class="dact"><button type="button" class="btn" data-close>Close</button><button type="button" class="btn dang" id="ckN">We did not do it</button></div>'); $('#ckN').addEventListener('click', () => { closeBox(); saveS(s, {ok: {[key]: null}}) }); return }
@@ -1342,7 +1371,7 @@ function dRec(s, x) {
   const labels = () => {
     const h = f.h.value, w = hw(h), a = f.a.value === '' ? 0 : r2(+f.a.value), df = r2(a - exp), gd = h === 'Goods';
     $('#lA').textContent = gd ? 'Value ($, if known)' : 'Amount received ($)'; $('#lN').textContent = w.n; $('#lP').textContent = w.p; $('#lPk').textContent = w.km; $('#wDn').hidden = !gd; $('#wPi').hidden = h !== 'Credit note';
-    $('#lessH').className = !gd && !gift && df < -.009 ? 'w' : ''; $('#lessH').textContent = gift || gd ? (exp > .004 ? 'Expected ' + usx(exp) : 'Expected ' + giftTx(b)) : Math.abs(df) < .01 ? 'Same as ' + (x.cl ? 'agreed' : 'expected') : df < 0 ? usx(-df) + ' less than ' + (x.cl ? 'agreed' : 'expected') + '.' + (df <= -1 ? ' The rest stays in To collect.' : '') : usx(df) + ' more than ' + (x.cl ? 'agreed' : 'expected');
+    $('#lessH').className = !gd && !gift && df < -.009 ? 'w' : ''; $('#lessH').textContent = gift || gd ? (exp > .004 ? 'Expected ' + usx(exp) : 'Expected ' + goodsTx(b, x)) : Math.abs(df) < .01 ? 'Same as ' + (x.cl ? 'agreed' : 'expected') : df < 0 ? usx(-df) + ' less than ' + (x.cl ? 'agreed' : 'expected') + '.' + (df <= -1 ? ' The rest stays in To collect.' : '') : usx(df) + ' more than ' + (x.cl ? 'agreed' : 'expected');
     $('#dupH').innerHTML = sameH(sameNo(s.id, key, h, f.n.value, D.ph.map(p => p.id).filter(Boolean)), a);
     $('#gS').textContent = h === 'Credit note' && !(f.iv.value.trim() && D.pi.length) ? 'Save credit note' : 'Send to ' + who(h);
   };
@@ -1410,25 +1439,31 @@ function dView(s, x) {
 /* ============================ new / edit scheme ============================ */
 let FM = null, fmIs = '';
 const qStart = (y, q) => { const t = y * 4 + q, Y = Math.floor(t / 4), Q = t - Y * 4; return [Y, Q, Y + '-' + pad(Q * 3 + 1) + '-01'] };
-function newB(t) { return Object.assign({id: 'r' + nid().slice(-6), t, n: t === 'gift' ? 'Free goods' : '', v: '', when: 'e', need: 't'}, t === 'pct' ? {when: 'm'} : t === 'gift' ? {q: '', g: ''} : {}) }
+function newB(t) { return Object.assign({id: 'r' + nid().slice(-6), t, n: t === 'gift' ? 'Free goods' : '', v: '', when: 'e', need: 't'}, t === 'pct' ? {when: 'm'} : t === 'gift' ? {q: '', g: ''} : t === 'tier' ? {n: 'Steps', k: 'gift', by: 'q', g: '', s: [{f: '', v: ''}, {f: '', v: ''}], need: 'a'} : {}) }
 function openForm(mode, id) {
   const key = mode + '/' + (id || ''); if (fmIs === key && FM) return; fmIs = key;
   if (mode === 'new') { const d = today(), q = qStart(+d.slice(0, 4), Math.floor((+d.slice(5, 7) - 1) / 3)); FM = {n: '', sup: '', kw: '', gr: [], px: {}, br: [], from: q[2], to: addD(addM(q[2], 3), -1), unit: '$', tg: ['', '', ''], ben: [], raw: ''} }
   else { const s = SCH.get(id); if (!s) { FM = null; fmIs = ''; return } FM = JSON.parse(JSON.stringify(s));
-    if (mode === 'again') { const n = months(s.from, s.to).length, from = addD(s.to, 1), a = s.from.slice(8) === '01' && addD(s.to, 1).slice(8) === '01', f = a ? from : from; FM = {n: s.n, sup: s.sup, kw: s.kw, gr: s.gr || [], px: s.px || {}, br: s.br || [], from: f, to: addD(addM(f, n), -1), unit: s.unit, tg: s.tg.slice(0, n), ben: FM.ben, raw: '', old: 1}; const q = /Q([1-4])\s*(20\d\d)/.exec(s.n); if (q && n === 3) { const z = qStart(+f.slice(0, 4), Math.floor((+f.slice(5, 7) - 1) / 3)); FM.n = s.n.replace(q[0], 'Q' + (z[1] + 1) + ' ' + z[0]) } } }
+    if (mode === 'again') { const n = months(s.from, s.to).length, from = addD(finOf(s) || s.to, 1), a = s.from.slice(8) === '01' && addD(s.to, 1).slice(8) === '01', f = a ? from : from; FM = {n: s.n, sup: s.sup, kw: s.kw, gr: s.gr || [], px: s.px || {}, br: s.br || [], from: f, to: addD(addM(f, n), -1), unit: s.unit, tg: s.tg.slice(0, n), ben: FM.ben, raw: '', old: 1}; const q = /Q([1-4])\s*(20\d\d)/.exec(s.n); if (q && n === 3) { const z = qStart(+f.slice(0, 4), Math.floor((+f.slice(5, 7) - 1) / 3)); FM.n = s.n.replace(q[0], 'Q' + (z[1] + 1) + ' ' + z[0]) } } }
   FM._o = FM.sup; drawForm(mode);
 }
-const BT = [['pct', '% of purchases'], ['fix', 'Fixed amount'], ['ctn', '$ per carton'], ['gift', 'Free goods']];
+const BT = [['pct', '% of purchases'], ['fix', 'Fixed amount'], ['ctn', '$ per carton'], ['gift', 'Free goods'], ['tier', 'Steps: buy more, get more']];
 const opt = (L, v) => L.map(x => '<option value="' + x[0] + '"' + (x[0] === v ? ' selected' : '') + '>' + esc(x[1]) + '</option>').join('');
 function benH(b, i) {
   const f = (l, h, c) => '<label class="fld ' + (c || '') + '">' + l + h + '</label>', inp = (k, v, a) => '<input class="in" data-b="' + i + '" data-k="' + k + '" value="' + esc(v == null ? '' : v) + '" ' + (a || '') + '>', nm = 'type="number" step="any" min="0" inputmode="decimal"', sel = (k, L, v) => '<div class="sel"><select data-b="' + i + '" data-k="' + k + '">' + opt(L, v) + '</select></div>';
   return '<div class="bn1" data-bi="' + i + '"><div class="h"><b>Reward ' + (i + 1) + '</b><button type="button" class="x" data-bx="' + i + '" title="Remove" aria-label="Remove reward">' + ic('x') + '</button></div><div class="fr">' +
     f('Name', inp('n', b.n, 'list="benDl" maxlength="50" placeholder="Incentive, Display fee…" autocomplete="off"'), 'w2') + f('Type', sel('t', BT, b.t)) +
-    (b.t === 'pct' ? f('Percent', inp('v', b.v, nm + ' placeholder="0.6"')) : b.t === 'fix' ? f('Amount ($)', inp('v', b.v, nm + ' placeholder="500"')) : b.t === 'ctn' ? f('$ per carton', inp('v', b.v, nm + ' placeholder="12"')) : f('How many', inp('q', b.q, nm + ' placeholder="15"'))) +
-    (b.t === 'ctn' ? f('Count only above (ctn)', inp('b', b.b, nm + ' placeholder="0"')) : '') + (b.t === 'gift' ? f('Goods', inp('g', b.g, 'maxlength="60" placeholder="bags of diapers"'), 'w2') + f('Value of one ($)', inp('w', b.w, nm + ' placeholder="optional"')) : '') +
+    (b.t === 'tier' ? f('Counted by', sel('by', [['q', 'Cartons bought'], ['a', 'Dollars bought'], ['p', '% of the target']], b.by)) + f('Each step gives', sel('k', [['gift', 'Free goods'], ['pct', '% of purchases'], ['fix', 'Fixed amount ($)']], b.k)) + (b.k === 'gift' ? f('Goods', inp('g', b.g, 'maxlength="60" placeholder="cases of diapers"'), 'w2') + f('Value of one ($)', inp('w', b.w, nm + ' placeholder="optional"')) : '') + stepsH(b, i, nm) :
+    b.t === 'pct' ? f('Percent', inp('v', b.v, nm + ' placeholder="0.6"')) : b.t === 'fix' ? f('Amount ($)', inp('v', b.v, nm + ' placeholder="500"')) : b.t === 'ctn' ? f('$ per carton', inp('v', b.v, nm + ' placeholder="12"')) : f('How many', inp('q', b.q, nm + ' placeholder="15"'))) +
+    (b.t === 'ctn' ? f('Count only above (ctn)', inp('b', b.b, nm + ' placeholder="0"')) : '') + (b.t === 'gift' && b.t !== 'tier' ? f('Goods', inp('g', b.g, 'maxlength="60" placeholder="bags of diapers"'), 'w2') + f('Value of one ($)', inp('w', b.w, nm + ' placeholder="optional"')) : '') +
     f('Paid', sel('when', [['m', 'Every month'], ['e', 'Once, at the end'], ['i', 'Off every invoice']], b.when)) +
     (b.when === 'i' ? '' : f('We get it when', sel('need', [['t', b.when === 'm' ? 'The month reaches its target' : 'The total target is reached'], ['m', 'Every month reaches its target'], ['a', 'Always, no target'], ['x', 'Another condition'], ['y', 'Target reached + another condition']], b.need), 'w2') +
-      (b.need === 'x' || b.need === 'y' ? f('Condition', inp('c', b.c, 'maxlength="80" placeholder="We pay COD"'), 'w2') : b.need === 'a' || b.t === 'gift' ? '' : f('If missed (% of purchases)', inp('lo', b.lo, nm + ' placeholder="0"')))) + '</div></div>';
+      (b.need === 'x' || b.need === 'y' ? f('Condition', inp('c', b.c, 'maxlength="80" placeholder="We pay COD"'), 'w2') : b.need === 'a' || b.t === 'gift' || b.t === 'tier' ? '' : f('If missed (% of purchases)', inp('lo', b.lo, nm + ' placeholder="0"')))) + '</div></div>';
+}
+/* the steps of a steps reward: from → gets */
+function stepsH(b, i, nm) {
+  const u = b.by === 'a' ? 'From ($)' : b.by === 'p' ? 'From (% of target)' : 'From (ctn)', g = b.k === 'pct' ? 'Gets (% of purchases)' : b.k === 'gift' ? 'Gets (how many)' : 'Gets ($)', S = b.s && b.s.length ? b.s : [];
+  return '<div class="wf tst"><b>Steps</b>' + (S.length ? '<div class="tsh"><span>' + u + '</span><span>' + g + '</span><span></span></div>' : '') + S.map((x, j) => '<div class="tsr"><input class="in" aria-label="' + u + '" data-b="' + i + '" data-s="' + j + '" data-sk="f" value="' + esc(x.f == null ? '' : x.f) + '" ' + nm + ' placeholder="' + (b.by === 'p' ? '100' : b.by === 'a' ? '5000' : '15') + '"><input class="in" aria-label="' + g + '" data-b="' + i + '" data-s="' + j + '" data-sk="v" value="' + esc(x.v == null ? '' : x.v) + '" ' + nm + ' placeholder="' + (b.k === 'pct' ? '3' : b.k === 'gift' ? '1' : '100') + '"><button type="button" class="x" data-sx="' + i + ':' + j + '" title="Remove step" aria-label="Remove step">' + ic('x') + '</button></div>').join('') + '<button type="button" class="btn sm" data-sadd="' + i + '" style="justify-self:start">' + ic('plus', 15) + 'Step</button></div>';
 }
 function drawForm(mode) {
   const s = FM, d = today(), y = +d.slice(0, 4), q = Math.floor((+d.slice(5, 7) - 1) / 3), Q = [-1, 0, 1, 2].map(k => qStart(y, q + k)), sh = OUTS.length ? OUTS : ['BT1-TPR', 'BT2-PS'];
@@ -1436,7 +1471,7 @@ function drawForm(mode) {
     '<div class="fsec"><h3>1. Company<span class="km">ក្រុមហ៊ុន</span></h3><div class="fr"><label class="fld wf">Scheme name<input class="in" name="n" required maxlength="80" value="' + esc(s.n) + '" placeholder="Similac Q4 2026"></label><label class="fld wf">Company in HangPopok<input class="in" name="sup" list="supDl" maxlength="120" value="' + esc(s.sup) + '" placeholder="Choose from the list"></label>' +
     '<div class="fld wf">Shops in this scheme<div class="seg" id="fBr">' + sh.map(b => '<button type="button" data-br="' + esc(b) + '" aria-pressed="' + (!s.br || !s.br.length || s.br.includes(b)) + '">' + esc(b) + '</button>').join('') + '</div></div></div></div>' +
     '<div class="fsec" id="fPs"><h3>2. Products that count<span class="km">ទំនិញដែលរាប់ក្នុង Scheme</span></h3><div class="fld" id="fGw">Product groups<div class="seg" id="fG"></div></div><label class="fld" style="margin-top:14px">Words in the product name<input class="in" name="kw" maxlength="80" value="' + esc(s.kw) + '" placeholder="pants, tape"><small>Leave empty for every name. A comma means “or”.</small></label><div class="plh"><b id="fPn"></b><button type="button" class="btn sm" data-pa="1">Tick all</button><button type="button" class="btn sm" data-pa="0">Untick all</button></div><div class="pll" id="fPl"></div></div>' +
-    '<div class="fsec"><h3>3. Period<span class="km">រយៈពេល</span></h3><div class="seg" id="fQ">' + Q.map(x => '<button type="button" data-q="' + x[2] + '">Q' + (x[1] + 1) + ' ' + x[0] + '</button>').join('') + [2, 3, 4, 6].map(n => '<button type="button" data-n="' + n + '">' + n + ' months</button>').join('') + '</div><div class="fr" style="margin-top:14px"><label class="fld">First day<input class="in" type="date" name="from" required value="' + s.from + '"></label><label class="fld">Last day<input class="in" type="date" name="to" required value="' + s.to + '"></label></div></div>' +
+    '<div class="fsec"><h3>3. Period<span class="km">រយៈពេល</span></h3><div class="seg" id="fQ">' + Q.map(x => '<button type="button" data-q="' + x[2] + '">Q' + (x[1] + 1) + ' ' + x[0] + '</button>').join('') + [2, 3, 4, 6].map(n => '<button type="button" data-n="' + n + '">' + n + ' months</button>').join('') + '</div><div class="fr" style="margin-top:14px"><label class="fld">First day<input class="in" type="date" name="from" required value="' + s.from + '"></label><label class="fld">Last day<input class="in" type="date" name="to" required value="' + s.to + '"></label></div><div id="fOv"></div></div>' +
     '<div class="fsec"><h3>4. Target to buy<span class="km">គោលដៅទិញ</span></h3><div class="seg" id="fU"><button type="button" data-u="$" aria-pressed="' + (s.unit === '$') + '">Dollars</button><button type="button" data-u="ctn" aria-pressed="' + (s.unit === 'ctn') + '">Cartons / cases</button></div><div class="mts" id="fT"></div></div>' +
     '<div class="fsec"><h3>5. Rewards<span class="km">រង្វាន់ដែលទទួលបាន</span></h3><div id="fB"></div><div class="seg">' + BT.map(x => '<button type="button" data-add="' + x[0] + '">+ ' + x[1] + '</button>').join('') + '</div></div>' +
     '<div class="fsec"><h3>6. What the company sent<span class="km">ខ្លឹមសារពីក្រុមហ៊ុន</span></h3><textarea class="in" name="raw" rows="6" maxlength="4000" style="height:auto;padding:10px 12px;line-height:1.6" placeholder="Paste the message here, to check it later">' + esc(s.raw) + '</textarea></div></div>' +
@@ -1461,9 +1496,17 @@ function fT() {
 }
 function fTot() { const t = $('#fTot'); if (t && document.activeElement !== t) t.value = FM.tg.some(v => v !== '') ? r2(sumA(FM.tg, v => +v || 0)) : '' }
 function fB() { $('#fB').innerHTML = FM.ben.length ? FM.ben.map(benH).join('') : '<p class="mut" style="margin:0 0 12px;font-size:14px">Add each reward the company gives.</p>' }
+/* another scheme of the same company and products in the same days: purchases count twice */
+function fOv() {
+  const el = $('#fOv'); if (!el || !FM) return; const me = fmIs.startsWith('edit/') ? fmIs.split('/')[1] : '', n = norm(FM.sup);
+  const L = !n ? [] : [...SCH.values()].filter(x => x.id !== me && norm(x.sup) === n && (x.kw || '') === (FM.kw || '') && (x.gr || []).join(',') === (FM.gr || []).join(',')).map(x => { const e = finOf(x) || x.to; return {x, a: x.from > FM.from ? x.from : FM.from, b: e < FM.to ? e : FM.to} }).filter(y => y.a <= y.b);
+  const h = L.length ? '<div class="sb y" style="margin-top:12px">' + ic('alert') + '<div style="font-size:14px;line-height:1.5"><b>' + L.map(y => esc(y.x.n)).join(', ') + '</b> also count' + (L.length > 1 ? '' : 's') + ' purchases from ' + dmy(L[0].a) + ' to ' + dmy(L[0].b) + ', so they are counted twice. If the company closed ' + (L.length > 1 ? 'them' : 'it') + ' early, open ' + (L.length > 1 ? 'them' : 'it') + ' and press <b>Finish early</b>.<span class="km">ការទិញក្នុងថ្ងៃទាំងនេះ ត្រូវរាប់ពីរដង។</span></div></div>' : '';
+  if (el.innerHTML !== h) el.innerHTML = h;
+}
 function fP() {
+  fOv();
   const s = FM, nr = normOf(s), o = calc(Object.assign({}, s, {co: null, got: null, ok: null}), null, addD(s.from, -1), nr ? nr.rate : 0), C = o.C;
-  const rows = s.ben.map(b => { const L = o.L.filter(x => x.b === b), v = sumA(L, x => x.full), x = (b.need === 'x' || b.need === 'y') && b.when !== 'i', noR = C && b.t === 'pct' && !o.rate; return '<li><span>' + esc(b.n || BT.find(t => t[0] === b.t)[1]) + '<small>' + esc(noR ? 'no cost per carton yet' : (b.when === 'm' && o.n > 1 ? (b.t === 'gift' ? o.n + ' × ' + giftTx(b) : L.every(y => Math.abs(y.full - L[0].full) < .005) ? o.n + ' × ' + usx(L[0].full) : amtTx(b) + ', every month') : amtTx(b)) + (x ? ' · only if ' + (b.c || 'condition') : '')) + '</small></span><b>' + (noR ? '–' : v > .004 ? (x ? '+' : '') + usx(v) : b.t === 'gift' ? 'Goods' : '–') + '</b></li>' }).join('');
+  const rows = s.ben.map(b => { const L = o.L.filter(x => x.b === b), v = sumA(L, x => x.full), x = (b.need === 'x' || b.need === 'y') && b.when !== 'i', noR = C && (b.t === 'pct' || (b.t === 'tier' && b.k === 'pct')) && !o.rate; return '<li><span>' + esc(b.n || BT.find(t => t[0] === b.t)[1]) + '<small>' + esc(noR ? 'no cost per carton yet' : (b.when === 'm' && o.n > 1 ? (b.t === 'gift' ? o.n + ' × ' + giftTx(b) : L.every(y => Math.abs(y.full - L[0].full) < .005) ? o.n + ' × ' + usx(L[0].full) : amtTx(b) + ', every month') : amtTx(b)) + (x ? ' · only if ' + (b.c || 'condition') : '')) + '</small></span><b>' + (noR ? '–' : v > .004 ? (x ? '+' : '') + usx(v) : isGoods(b) ? 'Goods' : '–') + '</b></li>' }).join('');
   const per = nr ? (C ? nr.ctn : nr.usd) : 0, tm = o.n ? o.T / o.n : 0;
   $('#fP').innerHTML = (rows ? '<ul>' + rows + '</ul>' : '<div class="cb mut" style="font-size:14px">Nothing yet.</div>') + '<div class="tt"><span>Reward</span><b>' + usx(o.full) + '</b></div><div class="cb" style="padding-top:0;font-size:14px;color:var(--ink2);line-height:1.6">' + (o.T ? 'You buy <b>' + vt(C, o.T) + '</b> in ' + pl(o.n, 'month') + '.' + (o.pct ? ' The reward is <b>' + n1(o.pct) + '%</b> of that.' : C && o.full ? ' That is <b>' + usd(o.full / o.T) + '</b> per carton.' : '') : '') + (per > 0 && tm > 0 ? '<br>You normally sell <b>' + vt(C, C ? per : Math.round(per)) + '</b> a month' + (C ? '' : ' (at cost)') + ', the target is <b' + (tm > per * 1.02 ? ' style="color:var(--wn)"' : '') + '>' + vt(C, C ? tm : Math.round(tm)) + '</b> a month.' : '') + '</div>';
 }
@@ -1471,6 +1514,7 @@ $('#lForm').addEventListener('input', e => {
   const t = e.target; if (!FM) return;
   if (t.dataset.t != null) { FM.tg[+t.dataset.t] = t.value; fTot(); return fP() }
   if (t.id === 'fTot') { const n = FM.tg.length, C = FM.unit === 'ctn', v = +t.value || 0, k = C ? Math.floor(v / n) : r2(Math.floor(v / n * 100) / 100); FM.tg = FM.tg.map((_, i) => t.value === '' ? '' : i === n - 1 ? r2(v - k * (n - 1)) : k); document.querySelectorAll('#fT [data-t]').forEach(x => { x.value = FM.tg[+x.dataset.t] }); return fP() }
+  if (t.dataset.s != null) { FM.ben[+t.dataset.b].s[+t.dataset.s][t.dataset.sk] = t.value; return fP() }
   if (t.dataset.b != null && t.tagName === 'INPUT') { FM.ben[+t.dataset.b][t.dataset.k] = t.value; return fP() }
   if (t.name && ['n', 'sup', 'kw', 'raw'].includes(t.name)) { FM[t.name] = t.value; if (t.name === 'kw') FM.px = {}; if (t.name === 'sup' || t.name === 'kw') { fP(); fPl() } }
 });
@@ -1492,6 +1536,8 @@ $('#lForm').addEventListener('click', e => {
   if (t.dataset.br) { const on = t.getAttribute('aria-pressed') === 'true'; if (on && document.querySelectorAll('#fBr [aria-pressed=true]').length < 2) return toast('Choose at least one shop', true); t.setAttribute('aria-pressed', !on); const B = [...document.querySelectorAll('#fBr button')], A = B.filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.br); FM.br = A.length === B.length ? [] : A; return }
   if (t.dataset.add) { FM.ben.push(newB(t.dataset.add)); fB(); fP(); const i = $('#fB .bn1:last-child input'); if (i) i.focus(); return }
   if (t.dataset.bx != null) { FM.ben.splice(+t.dataset.bx, 1); fB(); fP() }
+  if (t.dataset.sadd != null) { const b = FM.ben[+t.dataset.sadd]; b.s = (b.s || []).concat({f: '', v: ''}); fB(); fP(); const L = document.querySelectorAll('#fB [data-b="' + t.dataset.sadd + '"][data-sk="f"]'); if (L.length) L[L.length - 1].focus(); return }
+  if (t.dataset.sx != null) { const [i, j] = t.dataset.sx.split(':').map(Number); FM.ben[i].s.splice(j, 1); fB(); fP() }
 });
 $('#lForm').addEventListener('submit', async e => {
   e.preventDefault(); const s = FM, mode = fmIs.split('/')[0], P = months(s.from, s.to), N = v => v === '' || v == null ? 0 : r2(Math.max(0, +v) || 0);
@@ -1499,9 +1545,9 @@ $('#lForm').addEventListener('submit', async e => {
   if (!s.n.trim()) return toast('Type a name for the scheme.', true);
   { const A = prodsOf(s); if (A.length && !A.some(r => r.on)) return toast('Tick at least one product that counts.', true) }
   if (!s.ben.length) return toast('Add at least one reward.', true);
-  const bad = s.ben.findIndex(b => b.t === 'gift' ? !String(b.g || '').trim() : !(+b.v > 0)); if (bad >= 0) return toast('Reward ' + (bad + 1) + ' has no ' + (s.ben[bad].t === 'gift' ? 'goods' : 'amount') + '.', true);
+  const bad = s.ben.findIndex(b => b.t === 'tier' ? !stepsOf(b).length || (b.k === 'gift' && !String(b.g || '').trim()) : b.t === 'gift' ? !String(b.g || '').trim() : !(+b.v > 0)); if (bad >= 0) { const b = s.ben[bad]; return toast('Reward ' + (bad + 1) + ' has no ' + (b.t === 'tier' ? (stepsOf(b).length ? 'goods' : 'steps') : b.t === 'gift' ? 'goods' : 'amount') + '.', true) }
   const T = sumA(s.tg, v => +v || 0); if (!T && s.ben.some(b => b.when !== 'i' && ['t', 'm', 'y'].includes(b.need))) return toast('Type the target to buy.', true);
-  const ben = s.ben.map(b => { const o = {id: b.id, n: String(b.n || '').trim() || BT.find(t => t[0] === b.t)[1], t: b.t, when: b.when, need: b.when === 'i' ? 'a' : b.need || 't'}; if (b.t === 'gift') { o.q = N(b.q); o.g = String(b.g).trim(); if (+b.w > 0) o.w = N(b.w) } else o.v = Math.round(+b.v * 1e4) / 1e4; if (b.t === 'ctn' && +b.b > 0) o.b = N(b.b); if (o.need === 'x' || o.need === 'y') o.c = String(b.c || '').trim(); if ((o.need === 't' || o.need === 'm') && +b.lo > 0) o.lo = Math.round(+b.lo * 1e4) / 1e4; return o });
+  const ben = s.ben.map(b => { const o = {id: b.id, n: String(b.n || '').trim() || BT.find(t => t[0] === b.t)[1], t: b.t, when: b.when, need: b.when === 'i' ? 'a' : b.need || 't'}; if (b.t === 'tier') { o.k = b.k || 'gift'; o.by = b.by || 'q'; o.s = stepsOf(b).map(x => ({f: N(x.f), v: Math.round(+x.v * 1e4) / 1e4})); if (o.k === 'gift') { o.g = String(b.g || '').trim(); if (+b.w > 0) o.w = N(b.w) } } else if (b.t === 'gift') { o.q = N(b.q); o.g = String(b.g).trim(); if (+b.w > 0) o.w = N(b.w) } else o.v = Math.round(+b.v * 1e4) / 1e4; if (b.t === 'ctn' && +b.b > 0) o.b = N(b.b); if (o.need === 'x' || o.need === 'y') o.c = String(b.c || '').trim(); if ((o.need === 't' || o.need === 'm') && +b.lo > 0) o.lo = Math.round(+b.lo * 1e4) / 1e4; return o });
   const d = {n: s.n.trim(), sup: String(s.sup || '').trim(), kw: String(s.kw || '').trim(), gr: s.gr || [], px: Object.assign({}, s.px), pc: 1, br: s.br || [], from: s.from, to: s.to, unit: s.unit, tg: s.tg.slice(0, P.length).map(N), ben, raw: String(s.raw || '').trim()};
   if (mode === 'edit') { const c = SCH.get(fmIs.split('/')[1]); if (!c) return;
     const K = Object.keys(c.cl || {}).concat(Object.keys(c.got || {})), fits = (B, n, k) => { const z = k.split('~')[0], j = z.lastIndexOf('_'), q = (B || []).find(y => y.id === z.slice(0, j)), i = z.slice(j + 1); return !!q && (q.when === 'm' ? +i < n : i === (q.when === 'i' ? 'i' : 'e')) }, n0 = months(c.from, c.to).length;
@@ -1573,13 +1619,15 @@ $('#rXls').addEventListener('click', () => {
 $('#lXls').addEventListener('click', () => {
   if (!window.XLSX) return toast('The Excel library did not load. Check the internet.', true);
   const {L} = listRows(); if (!L.length) return toast('Nothing to export', true);
-  const D = '#,##0.00', cols = [['No.', 6, '#,##0'], ['Scheme', 32], ['Company', 34], ['First day', 12], ['Last day', 12], ['Days left', 9, '#,##0'], ['Unit', 8], ['Target', 12, D], ['Bought', 12, D], ['Left to buy', 12, D], ['Status', 18], ['Reward now ($)', 13, D], ['Reward at target ($)', 13, D], ['% of purchases', 11, D], ['To collect ($)', 12, D], ['Waiting to confirm ($)', 14, D], ['Completed ($)', 12, D], ['Rewards', 80]];
-  const data = L.map(({s, o}, i) => [i + 1, s.n, s.sup || '', dmy(s.from), dmy(s.to), o.st === 'run' ? o.days : '', o.C ? 'ctn' : '$', o.T, r2(o.V), r2(o.left), TAG[o.tag][0], r2(o.now), r2(o.full), o.pct ? r2(o.pct) : '', r2(o.due), r2(o.wait), r2(o.gotSum), (s.ben || []).map(b => b.n + ': ' + ruleTx(b)).join('; ')]);
+  const D = '#,##0.00', cols = [['No.', 6, '#,##0'], ['Scheme', 32], ['Company', 34], ['First day', 12], ['Last day', 12], ['Finished early', 13], ['Days left', 9, '#,##0'], ['Unit', 8], ['Target', 12, D], ['Bought', 12, D], ['Left to buy', 12, D], ['Status', 18], ['Reward now ($)', 13, D], ['Reward at target ($)', 13, D], ['% of purchases', 11, D], ['To collect ($)', 12, D], ['Waiting to confirm ($)', 14, D], ['Completed ($)', 12, D], ['Rewards', 80]];
+  const data = L.map(({s, o}, i) => [i + 1, s.n, s.sup || '', dmy(s.from), dmy(s.to), o.fin ? dmy(o.fin) : '', o.st === 'run' ? o.days : '', o.C ? 'ctn' : '$', o.T, r2(o.V), r2(o.left), TAG[o.tag][0], r2(o.now), r2(o.full), o.pct ? r2(o.pct) : '', r2(o.due), r2(o.wait), r2(o.gotSum), (s.ben || []).map(b => b.n + ': ' + ruleTx(b)).join('; ')]);
   const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, sheet('Schemes', STS.find(k => k[0] === F.st)[1] + ' · ' + dmy(today()), cols, data), 'Schemes'); saveX(wb, 'Schemes_' + today() + '.xlsx');
 });
 
 /* ============================ page: guide ============================ */
 const GW = [
+  ['Steps', 'ស្គីមជាជំហាន', 'The more you buy, the more you get. Each step is an amount with its own reward; the highest step reached counts.', 'ទិញកាន់តែច្រើន បានកាន់តែច្រើន។ ជំហានខ្ពស់បំផុតដែលទិញដល់ គឺជារង្វាន់។', '15 cases +1 pack, 35 cases +1 case, 65 cases +2'],
+  ['Finish early', 'បញ្ចប់មុនកំណត់', 'The company closes the scheme when the target is reached and starts a new contract at once. Press Finish early, so purchases are not counted twice.', 'ក្រុមហ៊ុនបិទ Scheme ពេលទិញដល់គោលដៅ ហើយចាប់ផ្តើមកិច្ចសន្យាថ្មីភ្លាម។', 'Old contract 12 Sep – 11 Dec, new one from 21 Nov'],
   ['Scheme', 'កម្មវិធីលើកទឹកចិត្តពីក្រុមហ៊ុន', 'A deal with the company: buy this much in this period and get a reward.', 'ទិញឱ្យបានចំនួនប៉ុណ្ណេះ ក្នុងរយៈពេលប៉ុណ្ណេះ នឹងបានរង្វាន់។', 'Buy $18,000 in Q4, get $500'],
   ['Target', 'គោលដៅទិញ', 'How much you must buy, in dollars or cartons.', 'ចំនួនដែលត្រូវទិញ ជាដុល្លារ ឬជាកេស។', '$6,000 a month, or 200 cases a quarter'],
   ['M1, M2, M3', 'ខែទី១ ទី២ ទី៣', 'The first, second and third month of the scheme.', 'ខែទីមួយ ទីពីរ និងទីបីនៃ Scheme។', 'M1: 65, M2: 65, M3: 70 cases'],
@@ -1599,6 +1647,16 @@ function renderGuide() {
     '<div class="card mt"><div class="sec"><h3>From reward to money' + k('ពីរង្វាន់ទៅជាលុយ') + '</h3></div><div class="gst">' + GR.map(x => '<div><b>' + x[0] + '</b><p>' + x[1] + '</p>' + k(x[2]) + '<p style="margin-top:8px;font-weight:700">' + x[3] + '</p></div>').join('') + '</div></div>' +
     '<div class="card gr mt"><div class="sec"><h3>Words the companies use</h3></div><div class="tw"><table class="t gwt"><thead><tr><th>Word</th><th>Meaning</th><th>Example</th></tr></thead><tbody>' + GW.map(x => '<tr><td><b class="v">' + x[0] + '</b>' + k(x[1]) + '</td><td>' + x[2] + k(x[3]) + '</td><td>' + x[4] + '</td></tr>').join('') + '</tbody></table></div></div>' +
     '<div class="card mt"><div class="sec"><h3>Before you say yes</h3></div><ol class="gnum">' + GB.map(x => '<li>' + x[0] + k(x[1]) + '</li>').join('') + '</ol></div></div>';
+}
+
+/* finish early: the day the target was reached in HangPopok, to suggest it */
+function reachDay(s, o) { if (!o.h || !o.h.L.length || !o.T) return ''; let v = 0; for (const x of o.h.L.slice().sort((a, b) => a.t - b.t)) { v += o.C ? x.q : x.a; if (v >= o.T - EPS) return x.d } return '' }
+function finBox(s) {
+  const o = calcS(s), td = today(), last = addD(s.to, -1), r = reachDay(s, o), d0 = r && r <= td ? r : td < last ? td : last;
+  box('<h3>Finish this scheme early?</h3><span class="km" style="display:block;margin:-2px 0 12px;color:var(--mut)">បញ្ចប់ Scheme នេះមុនកំណត់?</span><p>Use this when the company closes the scheme before its last day, for example when the target is reached and a new contract starts. Purchases after the day below are not counted here, so they are not counted twice. The rewards can then be claimed.</p>' +
+    (r ? '<div class="sb g" style="margin:12px 0">' + ic('ok') + '<div style="font-size:14px"><b class="l">HangPopok: the target was reached on ' + dmy(r) + '.</b></div></div>' : o.left ? '<div class="sb y" style="margin:12px 0">' + ic('alert') + '<div style="font-size:14px"><b class="l">' + vt(o.C, o.left) + ' is still left to buy.</b><small>Finish early only if the company says the scheme is closed.</small></div></div>' : '') +
+    '<form id="fnF"><label class="fld">Last day counted<input class="in" type="date" name="d" required min="' + s.from + '" max="' + last + '" value="' + d0 + '"></label><label style="display:flex;gap:10px;align-items:center;margin:14px 0 4px;font-size:14.5px;font-weight:600"><input type="checkbox" name="nx" checked style="width:18px;height:18px;flex:none">Start the next scheme the day after</label><div class="dact"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri">Finish early</button></div></form>', 'keep');
+  const F0 = $('#fnF'); F0.addEventListener('submit', e => { e.preventDefault(); const d = F0.d.value, nx = F0.nx.checked; if (!d || d < s.from || d > last) return toast('Choose a day from ' + dmy(s.from) + ' to ' + dmy(last) + '.', true); closeBox(); saveS(s, {fin: d}); toast(s.n + ': finished on ' + dmy(d)); if (nx) go('again/' + s.id) });
 }
 
 /* ============================ dialogs ============================ */
