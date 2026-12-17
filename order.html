@@ -470,6 +470,26 @@ input[type=checkbox],input[type=radio]{accent-color:#344054}
 
 /* page background: cool light grey so the white cards stand out (was cream) */
 .tb{background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.05)}
+
+/* ABC class and Top number */
+.abc{display:inline-block;min-width:22px;height:20px;line-height:20px;padding:0 6px;border-radius:6px;font-size:12px;font-weight:800;text-align:center;white-space:nowrap;vertical-align:middle;background:#F2F4F7;color:#667085}
+.abc.cA{background:#B8EAEB;color:#0E3637}.abc.cB{background:#E1ECFB;color:#344054}
+.tp{display:flex;flex-wrap:wrap;align-items:center;gap:3px 7px;margin-bottom:6px;font-size:14.5px;white-space:nowrap}
+table.t th.tph{text-align:left;line-height:1.2;vertical-align:middle}.tph>span{display:block}
+table.t th.tph button{min-height:0;margin:0 0 1px -5px;padding:3px 14px 3px 5px}.tph button i{right:3px}
+/* narrow laptops: the Order box was cut off at the right */
+@media(min-width:1341px) and (max-width:1420px){.lay{grid-template-columns:226px minmax(0,1fr);gap:14px}.fp{padding:4px 14px 8px}}
+@media(min-width:1341px) and (max-width:1420px),(min-width:1101px) and (max-width:1160px){table.t.sg th:not(:first-child),table.t.sg td:not(:first-child){padding-left:6px}table.t.sg th:not(:last-child),table.t.sg td:not(:last-child){padding-right:6px}table.t.sg th.so:not(:last-child) button{margin-right:-6px}}
+#rDef label small{min-height:0}
+.sg3{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;border:1px solid #d0d5dd;border-radius:999px;overflow:hidden;background:#fff}
+.sg3 button{height:40px;border:0;border-left:1px solid var(--ln);background:none;font-size:14px;font-weight:700;color:var(--ink2)}
+.sg3 button:first-child{border-left:0}.sg3 button:hover{background:#F2F6F8}.sg3 button[aria-checked=true]{background:var(--ac3);color:var(--ink)}
+.rl.r3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.calc .abc{margin-left:4px}
+.ex{font-size:12px;font-weight:700;color:#067647;white-space:nowrap}
+.rx>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--ink2)}.rx .ni{width:76px}.rx .pc{display:inline-flex;align-items:center;gap:8px;font-weight:700}.rx p{margin:0;font-size:13px;color:var(--mut);align-self:center}
+@media(max-width:1340px) and (min-width:761px){.fp{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}}
+@media(max-width:760px){.sg td.stc{align-items:center}.tp{margin:0 4px 0 0}.rl.r3{grid-template-columns:1fr}.rl.r3 label small{min-height:0}}
 </style>
 <link rel="icon" type="image/png" href="img/bunny.png">
 </head>
@@ -541,7 +561,8 @@ input[type=checkbox],input[type=radio]{accent-color:#344054}
         <div class="fs"><h4>Supplier</h4><div class="sel" id="sSupW"><select id="sSup" aria-label="Supplier"></select></div></div>
         <div class="fs st"><h4>Status</h4><div class="sl" id="sSt" role="radiogroup" aria-label="Status"></div></div>
         <div class="fs"><h4>Group</h4><div class="sel" id="sGrpW"><select id="sGrp" aria-label="Group"></select></div></div>
-        <div class="fs"><h4>Sort by</h4><div class="srt"><div class="sel"><select id="sSort" aria-label="Sort by"><option value="urg">Most urgent first</option><option value="best">Best sellers first</option><option value="sup">Supplier</option><option value="name">Product name</option><option value="stock">Stock</option><option value="s30">Sold 30 days</option><option value="s90">Sold 90 days</option><option value="avg">Average per day</option><option value="days">Days left</option><option value="rop">Reorder point</option><option value="sug">Suggest</option><option value="ord">Order</option></select></div><button type="button" class="btn" id="sDir" hidden>↑</button></div></div>
+        <div class="fs"><h4>ABC</h4><div class="sg3" id="sAbc" role="radiogroup" aria-label="ABC class"></div></div>
+        <div class="fs"><h4>Sort by</h4><div class="srt"><div class="sel"><select id="sSort" aria-label="Sort by"><option value="urg">Most urgent first</option><option value="top">Top (best sellers)</option><option value="sup">Supplier</option><option value="name">Product name</option><option value="stock">Stock</option><option value="s30">Sold 30 days</option><option value="s90">Sold 90 days</option><option value="avg">Average per day</option><option value="days">Days left</option><option value="rop">Reorder point</option><option value="sug">Suggest</option><option value="ord">Order</option></select></div><button type="button" class="btn" id="sDir" hidden>↑</button></div></div>
       </aside>
       <div>
         <header class="hd"><div><h1>Suggest order<span class="km">ណែនាំការកម្មង់</span></h1><div class="meta" id="sMeta"></div></div>
@@ -567,7 +588,9 @@ input[type=checkbox],input[type=radio]{accent-color:#344054}
   </section>
   <section id="v-rules" hidden>
     <header class="hd"><div><h1>Order rules<span class="km">លក្ខខណ្ឌកម្មង់</span></h1></div></header>
-    <div class="card"><div class="sec"><h3>Default for every supplier</h3></div><div class="rl" id="rDef"></div></div>
+    <div class="card"><div class="sec"><h3>Default for every supplier</h3></div><div class="rl r3" id="rDef"></div></div>
+    <div class="card mt"><div class="sec"><h3>Safety stock by ABC<span class="km" style="font-weight:500;font-size:14px;color:var(--mut);margin-left:8px">ថ្ងៃបម្រុង</span></h3></div><div class="rl r3" id="rAbc"></div></div>
+    <div class="card mt"><div class="sec"><h3>Extra safety stock for Top products<span class="km" style="font-weight:500;font-size:14px;color:var(--mut);margin-left:8px">ស្តុកបម្រុងបន្ថែម</span></h3></div><div class="rl r3 rx" id="rTop"></div></div>
     <div class="card gr mt"><div class="sec"><h3>Suppliers</h3><div class="qs"><svg class="i"><use href="#i-search"/></svg><input type="search" id="rQ" placeholder="Search supplier" aria-label="Search supplier" autocomplete="off"></div><div class="r"><button type="button" class="btn" id="rAdd"><svg class="i"><use href="#i-plus"/></svg>Add supplier</button></div></div>
       <div class="tw sc"><table class="t" id="rTbl"></table></div></div>
   </section>
@@ -593,7 +616,7 @@ input[type=checkbox],input[type=radio]{accent-color:#344054}
 'use strict';
 /* Baby Town · Order app
    Suggest order: average sales of 30 and 90 days + stock (both from HangPopok, kept in Firestore by the POS sync) → what to order.
-   Orders: the saved orders per supplier. Order rules: lead time, order cycle and safety days per supplier. */
+   Orders: the saved orders per supplier. Order rules: lead time and order cycle per supplier, safety days per ABC class. */
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
 const pad = n => String(n).padStart(2, '0');
@@ -670,7 +693,7 @@ function splitQty(total, parts) {
 /* ============================ data ============================ */
 const X = {meta: null, prods: null, byId: new Map(), stock: {}, stockAt: {}, sales: null, buy: {s: [], p: {}}, buyAt: 0, err: ''};
 const POS_IMG = 'https://s3-ap-southeast-1.amazonaws.com/hangpopok.com/product/';
-const DEF0 = {lt: 3, cy: 7, sd: 7, w: 60};
+const DEF0 = {lt: 3, cy: 7, w: 60, sA: 10, sB: 7, sC: 3, t1: 100, x1: 30, t2: 300, x2: 20};   /* sA, sB, sC: safety days of the fast, medium and slow products · Top 1 to t1: x1 % more safety stock, up to t2: x2 % more */
 let RULES = {def: {}, sup: {}}, PR = {}, ORD = new Map(), ordOk = false, RSUP = [];
 let fdb = null, user = null, ME = null, ROLE = '', BRS = [], OUTS = [], OUT = 'ALL', ACC = new Set(), HAS = () => false;
 let un = [], stUn = {}, prodAt = 0, salesAt = 0, buyAt = 0, ROWS = null, LINES = null;
@@ -680,7 +703,32 @@ const dErr = e => toast(e && e.code === 'permission-denied' ? 'This user is not 
 const DEL = () => firebase.firestore.FieldValue.delete();
 
 const def = () => Object.assign({}, DEF0, RULES.def);
-const ruleOf = sup => { const d = def(), s = (sup && RULES.sup[sup]) || {}; return {lt: s.lt != null ? s.lt : d.lt, cy: s.cy != null ? s.cy : d.cy, sd: s.sd != null ? s.sd : d.sd, w: d.w} };
+const ruleOf = sup => { const d = def(), s = (sup && RULES.sup[sup]) || {}; return {lt: s.lt != null ? s.lt : d.lt, cy: s.cy != null ? s.cy : d.cy, w: d.w} };
+/* ABC, the same rule as Cycle Count so a product has the same letter in both apps: by 90-day sales value at one outlet,
+   A = first 80 % of the value, B = next 15 %, C = the rest and no sales. A barcode counts once; products Cycle Count never counts are left out. */
+const bcKey = s => String(s).trim().replace(/\s+/g, '').toUpperCase();
+let NEVER = {}, ABC = {}, SHELF = null;
+const val90 = (it, i) => { const S = X.sales, sv = S.j[it.pid]; return sv && i >= 0 ? Math.max(0, +sv[S.cols.length + i] || 0) * (it.price || 0) : 0 };
+function abcOf(br) {
+  const key = [prodAt, X.sales.to, salesAt, (NEVER[br] || []).join()].join('|'); if (ABC[br] && ABC[br].key === key) return ABC[br];
+  if (!SHELF || SHELF.at !== X.prods) SHELF = {at: X.prods, L: X.prods.filter(x => !x.bp && !x.off).sort((a, b) => (a.group || '\uffff').localeCompare(b.group || '\uffff') || a.name.localeCompare(b.name) || a.pid - b.pid)};
+  const no = new Set(NEVER[br] || []), seen = new Set(), i = X.sales.cols.indexOf(br), R = [], m = new Map();
+  SHELF.L.forEach(it => { const k = bcKey(it.bc); if (seen.has(k) || no.has(it.pid)) return; seen.add(k); const v = val90(it, i); if (v > 0) R.push([it.pid, v]) });
+  const tot = R.reduce((n, x) => n + x[1], 0); let cum = 0, vA = Infinity, vB = Infinity;
+  R.sort((a, b) => b[1] - a[1]).forEach(x => { const c = cum < tot * .8 ? 'A' : cum < tot * .95 ? 'B' : 'C'; m.set(x[0], c); if (c === 'A') vA = x[1]; if (c === 'B') vB = x[1]; cum += x[1] });
+  return (ABC[br] = {key, cls: it => { if (m.has(it.pid)) return m.get(it.pid); const v = val90(it, i); return v > 0 && v >= vA ? 'A' : v > 0 && v >= vB ? 'B' : 'C' }});
+}
+/* Top 1 = the best seller: products in order of their 90-day sales value at these outlets. Promo items and the delivery service have no number. */
+function topOf(brs) {
+  const ix = brs.map(b => X.sales.cols.indexOf(b)), R = [], m = new Map();
+  X.prods.forEach(it => { if (it.bp || it.off || (AUTO_SKIP.test(it.name) && skipOf(it))) return; const v = ix.reduce((n, i) => n + val90(it, i), 0); if (v > 0) R.push([it.pid, v, it.name]) });
+  R.sort((a, b) => b[1] - a[1] || a[2].localeCompare(b[2]) || a[0] - b[0]).forEach((x, i) => m.set(x[0], i + 1));
+  return m;
+}
+/* safety days of one product at one outlet: its own days, else the days of its class. A new product (NPD) uses B until day 90: it has too few sales for a fair class */
+const safeOf = (it, cls, d) => { const p = PR[it.pid]; return p && p.sd != null ? p.sd : d['s' + cls] };
+/* % more safety stock for the best sellers of one outlet; not for new products and not for products with their own safety days */
+const moreOf = (it, top, npd, d) => { const p = PR[it.pid]; return !top || npd || (p && p.sd != null) ? 0 : top <= d.t1 ? d.x1 : top <= d.t2 ? d.x2 : 0 };
 const buyOf = pid => X.buy.p[pid] || null;
 const supOf = pid => { const p = PR[pid]; if (p && p.s) return p.s; const b = buyOf(pid); return b && b[0] >= 0 ? X.buy.s[b[0]] || '' : '' };
 const packOf = it => { const p = PR[it.pid]; return p && p.k ? p.k : it.k || 1 };
@@ -725,13 +773,13 @@ const sumQ = q => Object.keys(q || {}).reduce((a, k) => a + (+q[k] || 0), 0);
 function rows() {
   if (ROWS) return ROWS;
   if (!X.prods || !X.sales || !outs().every(b => X.stock[b])) return null;
-  const O = outs(), S = X.sales, C = S.cols.length, ix = O.map(b => S.cols.indexOf(b)), n30 = Math.min(30, S.d30 || 30), n90 = S.d90 || 90, com = openLines().com, out = [];
+  const O = outs(), S = X.sales, C = S.cols.length, ix = O.map(b => S.cols.indexOf(b)), n30 = Math.min(30, S.d30 || 30), n90 = S.d90 || 90, com = openLines().com, out = [], DF = def(), AB = O.map(abcOf), TP = topOf(O), T1 = O.length > 1 ? O.map(b => topOf([b])) : [TP];
   X.prods.forEach(it => {
     if (it.bp || it.off) return;
     const sv = S.j[it.pid], sup = supOf(it.pid), r = ruleOf(sup), c = com.get(it.pid) || {};
     /* new products: the average uses the days since launch until it is 30 and 90 days old */
     const N = npdOf(it), on = !!(N && N.on), nd = on ? Math.max(NPD.min, dayNo(S.to) - dayNo(N.d) + 1) : 999, u30 = Math.min(n30, nd), u90 = Math.min(n90, nd);
-    const parts = O.map((b, i) => calcOne(Math.max(0, sv && ix[i] >= 0 ? +sv[ix[i]] || 0 : 0), Math.max(0, sv && ix[i] >= 0 ? +sv[C + ix[i]] || 0 : 0), u30, u90, +X.stock[b][it.pid] || 0, c[b] || 0, r));
+    const parts = O.map((b, i) => { const cls = on ? 'B' : AB[i].cls(it), sd = safeOf(it, cls, DF), top = T1[i].get(it.pid) || null, ex = moreOf(it, top, on, DF); return Object.assign(calcOne(Math.max(0, sv && ix[i] >= 0 ? +sv[ix[i]] || 0 : 0), Math.max(0, sv && ix[i] >= 0 ? +sv[C + ix[i]] || 0 : 0), u30, u90, +X.stock[b][it.pid] || 0, c[b] || 0, Object.assign({}, r, {sd: sd * (1 + ex / 100)})), {cls, sd, ex, top}) });
     const pack = packOf(it), a = calcAll(parts, pack);
     if (a.st === 'none') return;
     const b = buyOf(it.pid), x = skipOf(it);
@@ -740,7 +788,7 @@ function rows() {
     let st = x ? 'skip' : fresh ? 'ok' : a.st, tag = fresh ? 'New stock' : '';
     if (on && a.q90 <= 0) { st = 'ok'; if (N.day > NPD.slow) tag = 'Slow NPD' }
     else if (est && a.s <= 0 && st === 'now') tag = 'Out of stock';
-    out.push(Object.assign(a, {it, pid: it.pid, parts, pack, sup, r, cost: costOf(it.pid), fresh, st, tag, u30, u90, npd: on ? N : null, est: est && a.sug > 0, ended: !x && N && N.day > NPD.days && N.end >= NPD.from && !pr.nd ? N : null, promo: !x && pr.nd === 'promo'}));
+    out.push(Object.assign(a, {it, pid: it.pid, parts, pack, sup, r, cost: costOf(it.pid), fresh, st, tag, u30, u90, top: TP.get(it.pid) || null, cls: parts.reduce((m, p) => p.cls < m ? p.cls : m, 'C'), npd: on ? N : null, est: est && a.sug > 0, ended: !x && N && N.day > NPD.days && N.end >= NPD.from && !pr.nd ? N : null, promo: !x && pr.nd === 'promo'}));
   });
   return (ROWS = out);
 }
@@ -753,18 +801,19 @@ const qtyOf = r => QTY.has(r.pid) ? QTY.get(r.pid) : r.sug;
 function clearSel() { SEL.clear(); QTY.clear() }
 
 /* ============================ page: suggest order ============================ */
-const F = {q: '', sup: '', st: 'now', grp: '', sort: 'urg', dir: 1, n: 100};
+const F = {q: '', sup: '', st: 'now', grp: '', abc: '', sort: 'urg', dir: 1, n: 100};
+const CLS = {A: 'Fast', B: 'Medium', C: 'Slow'};
 /* columns to sort by: [key, name, first direction (1 = low to high), value; null = "–", always last] */
-const COLS = [['stock', 'Stock', 1, r => r.raw], ['s30', 'Sold 30 days', -1, r => r.q30], ['s90', 'Sold 90 days', -1, r => r.q90], ['avg', 'Average per day', -1, r => r.ads], ['days', 'Days left', 1, r => r.days],
+const COLS = [['top', 'Top', 1, r => r.top], ['stock', 'Stock', 1, r => r.raw], ['s30', 'Sold 30 days', -1, r => r.q30], ['s90', 'Sold 90 days', -1, r => r.q90], ['avg', 'Average per day', -1, r => r.ads], ['days', 'Days left', 1, r => r.days],
   ['rop', 'Reorder point', -1, r => r.rop > 0 ? r.rop : null], ['sug', 'Suggest', -1, r => r.sug > 0 ? r.sug : null], ['ord', 'Order', -1, r => SEL.has(r.pid) ? SEL.get(r.pid) : qtyOf(r)]];
 const colOf = k => COLS.find(c => c[0] === k);
 function sortBy(k) { const c = colOf(k); F.dir = F.sort === k ? -F.dir : c ? c[2] : 1; setF('sort', k) }
 const STS = [['all', 'All products', ''], ['now', 'Order now', 'ត្រូវកម្មង់'], ['near', 'Order soon', 'ជិតដល់'], ['ok', 'Enough', 'គ្រប់គ្រាន់'], ['dead', 'Dead stock', 'មិនលក់ 90 ថ្ងៃ'], ['way', 'On order', 'កំពុងមក'], ['npd', 'NPD', 'ផលិតផលថ្មី'], ['slow', 'Slow NPD', ''], ['end', 'NPD ended', ''], ['pro', 'To promote', ''], ['skip', 'Not ordered', ''], ['sel', 'Ticked', '']];
 const STL = {now: 'Order now', near: 'Order soon', ok: 'Enough', dead: 'Dead stock', way: 'On order', skip: 'Not ordered'};
 const norm = s => String(s || '').toLowerCase();
-function baseRows() {   /* search, supplier and group, before the status */
+function baseRows() {   /* search, supplier, group and ABC, before the status */
   const R = rows() || [], q = norm(F.q).trim().split(/\s+/).filter(Boolean);
-  return R.filter(r => (!F.sup || (F.sup === '-' ? !r.sup : r.sup === F.sup)) && (!F.grp || (r.it.group || 'No group') === F.grp) && (!q.length || q.every(w => norm(r.it.name + ' ' + r.it.bc + ' ' + r.it.bc2 + ' ' + r.sup).includes(w))));
+  return R.filter(r => (!F.sup || (F.sup === '-' ? !r.sup : r.sup === F.sup)) && (!F.grp || (r.it.group || 'No group') === F.grp) && (!F.abc || r.cls === F.abc) && (!q.length || q.every(w => norm(r.it.name + ' ' + r.it.bc + ' ' + r.it.bc2 + ' ' + r.sup).includes(w))));
 }
 const inSt = (r, s) => s === 'all' ? r.st !== 'skip' : s === 'sel' ? SEL.has(r.pid) : s === 'npd' ? !!r.npd : s === 'slow' ? r.tag === 'Slow NPD' : s === 'end' ? !!r.ended : s === 'pro' ? r.promo : r.st === s;
 function sorted(L) {
@@ -772,7 +821,7 @@ function sorted(L) {
   const c = colOf(F.sort);
   if (c) { const V = new Map(L.map(r => [r, c[3](r)])); return L.slice().sort((a, b) => { const x = V.get(a), y = V.get(b); return (x == null) - (y == null) || (x == null ? 0 : (x - y) * F.dir) || v(b) - v(a) || nm(a, b) }) }
   const o = {urg: (a, b) => (RANK[a.st] ?? 9) - (RANK[b.st] ?? 9) || (a.st === 'dead' ? b.s - a.s : Math.floor(a.days ?? 1e9) - Math.floor(b.days ?? 1e9)) || v(b) - v(a) || nm(a, b),
-    best: (a, b) => v(b) - v(a) || nm(a, b), sup: (a, b) => (a.sup || '￿').localeCompare(b.sup || '￿') || nm(a, b), name: nm}[F.sort];
+    sup: (a, b) => (a.sup || '￿').localeCompare(b.sup || '￿') || nm(a, b), name: nm}[F.sort];
   return L.slice().sort(o);
 }
 const unit = (r, q) => r.pack > 1 ? n1(q / r.pack) + ' ctn' : nf(q) + ' pcs';
@@ -807,11 +856,12 @@ function renderSuggest() {
   const names = [...seen.keys()].sort((a, b) => a.localeCompare(b)); if (F.sup && F.sup !== '-' && !seen.has(F.sup)) names.push(F.sup);
   sel($('#sSup'), F.sup, [['', 'All suppliers']].concat(names.map(n => [n, n + (need.get(n) ? ' (' + need.get(n) + ')' : '')]), none || F.sup === '-' ? [['-', 'No supplier (' + none + ')']] : []));
   sel($('#sGrp'), F.grp, [['', 'All groups']].concat([...new Set(all.map(r => r.it.group || 'No group'))].sort((a, b) => a.localeCompare(b)).map(g => [g, g])));
+  $('#sAbc').innerHTML = ['', 'A', 'B', 'C'].map(k => '<button type="button" role="radio" data-abc="' + k + '" aria-checked="' + (F.abc === k) + '"' + (k ? ' title="' + CLS[k] + ' moving"' : '') + '>' + (k || 'All') + '</button>').join('');
   $('#sSort').value = F.sort; const sc = colOf(F.sort), dirT = F.dir > 0 ? 'low to high' : 'high to low';
   $('#sDir').hidden = !sc; $('#sDir').textContent = F.dir > 0 ? '↑' : '↓'; $('#sDir').title = 'Now ' + dirT + '. Press to turn around.'; $('#sDir').setAttribute('aria-label', $('#sDir').title);
-  const act = F.q || F.sup || F.grp || F.st !== 'now' || F.sort !== 'urg'; $('#sClr').disabled = !act;
+  const act = F.q || F.sup || F.grp || F.abc || F.st !== 'now' || F.sort !== 'urg'; $('#sClr').disabled = !act;
   const ch = (k, t) => '<button type="button" class="chip" data-x="' + k + '"><span>' + esc(t) + '</span>' + ic('x') + '</button>';
-  $('#sChips').innerHTML = (F.sup ? ch('sup', F.sup === '-' ? 'No supplier' : F.sup) : '') + (F.grp ? ch('grp', F.grp) : '') + (F.q ? ch('q', '“' + F.q + '”') : '');
+  $('#sChips').innerHTML = (F.sup ? ch('sup', F.sup === '-' ? 'No supplier' : F.sup) : '') + (F.grp ? ch('grp', F.grp) : '') + (F.abc ? ch('abc', F.abc + ' · ' + CLS[F.abc] + ' moving') : '') + (F.q ? ch('q', '“' + F.q + '”') : '');
   /* table */
   const L = sorted(base.filter(r => inSt(r, F.st))), show = L.slice(0, F.n);
   $('#sCnt').textContent = R ? STS.find(s => s[0] === F.st)[1] + ' · ' + pl(L.length, 'item') : '';
@@ -819,13 +869,13 @@ function renderSuggest() {
     if (!sm.hidden) { const t = String(sub[F.st] || ''); sm.innerHTML = esc(t.charAt(0).toUpperCase() + t.slice(1)) + ' <small>· ' + pl(L.length, 'product') + '</small>' } }
   if (!R || !L.length) {
     const wait = !R && !X.err;
-    $('#sTbl').innerHTML = '<tbody><tr style="display:table-row"><td class="emp" style="text-align:center!important">' + (wait ? ic('clock') + '<b>Loading stock and sales…</b>' : X.err ? ic('warn') + '<b>Could not load the POS data</b>' + esc(X.err) : ic('ok') + '<b>' + (F.st === 'now' ? 'Nothing to order now' : 'No products here') + '</b>' + (F.q || F.sup || F.grp ? 'Try another search, supplier or group.' : '')) + '</td></tr></tbody>';
+    $('#sTbl').innerHTML = '<tbody><tr style="display:table-row"><td class="emp" style="text-align:center!important">' + (wait ? ic('clock') + '<b>Loading stock and sales…</b>' : X.err ? ic('warn') + '<b>Could not load the POS data</b>' + esc(X.err) : ic('ok') + '<b>' + (F.st === 'now' ? 'Nothing to order now' : 'No products here') + '</b>' + (F.q || F.sup || F.grp || F.abc ? 'Try another search, supplier, group or ABC class.' : '')) + '</td></tr></tbody>';
     renderBar(); return;
   }
   const dec = (F.st === 'end' || F.st === 'pro') && can('od.rules'), tk = mk && !dec;   /* these two lists ask for a decision, not for a quantity */
   const can1 = show.filter(r => qtyOf(r) > 0 && !r.est), allOn = can1.length > 0 && can1.every(r => SEL.has(r.pid)), multi = O.length > 1, w = def();
   $('#sTbl').innerHTML = '<thead><tr>' + (tk ? '<th class="ck"><label title="Tick all ' + L.length + '"><input type="checkbox" id="sAll" aria-label="Tick all"' + (allOn ? ' checked' : '') + '></label></th>' : '') +
-    '<th>Product</th><th>Status</th>' + sh('stock', 'Stock') + sh('s30', 'Sold<br>30 days') + sh('s90', 'Sold<br>90 days') + sh('avg', 'Average<br>per day', w.w + '% of the 30-day average + ' + (100 - w.w) + '% of the 90-day average') + sh('days', 'Days<br>left') + sh('rop', 'Reorder<br>point') + sh('sug', 'Suggest') + (dec ? '<th class="n">Decision</th>' : tk ? sh('ord', 'Order') : '') + '</tr></thead><tbody>' +
+    '<th>Product</th>' + sh('top', 'Top', 'Top 1 = best seller by 90-day sales value').replace('class="n so', 'class="tph so').replace('</button></th>', '</button><span>Status</span></th>') + sh('stock', 'Stock') + sh('s30', 'Sold<br>30 days') + sh('s90', 'Sold<br>90 days') + sh('avg', 'Average<br>per day', w.w + '% of the 30-day average + ' + (100 - w.w) + '% of the 90-day average') + sh('days', 'Days<br>left') + sh('rop', 'Reorder<br>point') + sh('sug', 'Suggest') + (dec ? '<th class="n">Decision</th>' : tk ? sh('ord', 'Order') : '') + '</tr></thead><tbody>' +
     show.map(r => rowH(r, tk, multi, dec)).join('') + '</tbody>';
   const tw = $('#sTbl').parentNode; let m = tw.querySelector('.more'); if (m) m.remove();
   if (L.length > show.length) { m = document.createElement('button'); m.type = 'button'; m.className = 'more'; m.textContent = 'Show more (' + nf(L.length - show.length) + ' left)'; m.onclick = () => { F.n += 200; renderSuggest() }; tw.appendChild(m) }
@@ -835,12 +885,16 @@ function renderSuggest() {
 function sh(k, t, tip) { const on = F.sort === k; return '<th class="n so' + (on ? ' on' : '') + '" aria-sort="' + (on ? (F.dir > 0 ? 'ascending' : 'descending') : 'none') + '"><button type="button" data-so="' + k + '" title="Sort by ' + colOf(k)[1] + (tip ? ' (' + tip + ')' : '') + '"><span>' + t + '</span><i>' + (on ? (F.dir > 0 ? '▲' : '▼') : '↕') + '</i></button></th>' }
 function picH(it, cls) { return it.img ? '<button type="button" class="pic ' + (cls || '') + '" data-zoom="' + it.pid + '" aria-label="Show picture"><img src="' + esc(it.img) + '" alt="" loading="lazy"></button>' : '<span class="pic no ' + (cls || '') + '">' + ic('cube') + '</span>' }
 const npdH = r => r.npd ? '<span class="npd" title="Launched ' + dmy(r.npd.d) + ' · ends ' + dmy(r.npd.end) + '">NPD · day ' + r.npd.day + '</span>' : r.ended ? '<span class="npd off">NPD ended ' + dmy(r.ended.end) + '</span>' : '';
+/* the class letter; with two outlets and two different letters both are shown */
+const abcH = r => { const L = r.parts.map(p => p.cls), one = L.every(c => c === L[0]); return '<span class="abc c' + r.cls + '" title="' + (one ? CLS[r.cls] + ' moving' : r.parts.map((p, i) => short(outs()[i]) + ' ' + p.cls).join(' · ')) + (r.npd ? ' (NPD uses B until day 90)' : '') + '">' + (one ? r.cls : L.join('/')) + '</span>' };
+/* "+30%" beside the Top number; "+30/20%" when the outlets differ */
+const exH = r => { const L = r.parts.map(p => p.ex); if (r.st === 'skip' || !L.some(x => x)) return ''; const one = L.every(x => x === L[0]); return '<span class="ex" title="' + (one ? L[0] + '% more safety stock' : 'More safety stock: ' + r.parts.map((p, i) => short(outs()[i]) + ' +' + p.ex + '%').join(' · ')) + '">+' + (one ? L[0] : L.join('/')) + '%</span>' };
 function rowH(r, mk, multi, dec) {
   const it = r.it, q = qtyOf(r), on = SEL.has(r.pid), lasts = r.sug > 0 && r.ads > 0 ? (r.s + r.coming + r.sug) / r.ads : 0;
   const neg = r.parts.some(p => p.raw < 0);
   return '<tr data-p="' + r.pid + '" class="s-' + r.st + (on ? ' tk' : '') + '">' + (mk ? '<td class="ck"><label><input type="checkbox" data-ck aria-label="Tick ' + esc(it.name) + '"' + (on ? ' checked' : '') + '></label></td>' : '') +
     '<td class="pn"><div class="pc">' + picH(it) + '<div><button type="button" class="nm" data-open title="Show the calculation">' + esc(it.name) + '</button><span class="bc"><b>' + esc(it.bc) + '</b>' + (r.pack > 1 ? ' · 1 ctn = ' + r.pack + ' pcs' : '') + '</span><span class="sp' + (r.sup ? '' : ' none') + '">' + esc(r.sup || 'No supplier') + '</span></div></div></td>' +
-    '<td class="stc"><span class="pill p-' + (r.tag === 'Slow NPD' ? 'near' : r.st) + '"><i></i>' + (r.tag || STL[r.st]) + '</span>' + npdH(r) + '</td>' +
+    '<td class="stc"><span class="tp">' + (r.top ? '<b>Top ' + r.top + '</b>' : '') + abcH(r) + exH(r) + '</span><span class="pill p-' + (r.tag === 'Slow NPD' ? 'near' : r.st) + '"><i></i>' + (r.tag || STL[r.st]) + '</span>' + npdH(r) + '</td>' +
     '<td class="n" data-l="Stock"><b class="v' + (r.s <= 0 ? ' red' : '') + '">' + nf(r.s) + '</b>' + (multi ? '<small>' + r.parts.map((p, i) => short(OUTS[i]) + ' ' + nf(p.s)).join(' · ') + '</small>' : '') + (neg ? '<small class="am">POS is negative</small>' : '') + (r.coming > 0 ? '<small class="cm">+' + nf(r.coming) + ' coming</small>' : '') + '</td>' +
     '<td class="n" data-l="Sold 30 days"><b class="v">' + nf(r.q30) + '</b><small>' + n2(r.a30) + ' / day</small></td>' +
     '<td class="n" data-l="Sold 90 days"><b class="v">' + nf(r.q90) + '</b><small>' + n2(r.a90) + ' / day</small></td>' +
@@ -899,11 +953,12 @@ $('#sKp').addEventListener('click', e => { const b = e.target.closest('[data-st]
 $('#sSt').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b) setF('st', b.dataset.st) });
 $('#sSup').addEventListener('change', e => setF('sup', e.target.value));
 $('#sGrp').addEventListener('change', e => setF('grp', e.target.value));
+$('#sAbc').addEventListener('click', e => { const b = e.target.closest('[data-abc]'); if (b) setF('abc', b.dataset.abc) });
 $('#sSort').addEventListener('change', e => { const c = colOf(e.target.value); F.dir = c ? c[2] : 1; setF('sort', e.target.value) });
 $('#sDir').addEventListener('click', () => sortBy(F.sort));
 $('#sTbl').addEventListener('click', e => { const b = e.target.closest('[data-so]'); if (!b) return; const k = b.dataset.so; sortBy(k); const n = $('#sTbl [data-so="' + k + '"]'); if (n) n.focus({preventScroll: true}) });
 let qT = 0; $('#sQ').addEventListener('input', e => { clearTimeout(qT); qT = setTimeout(() => { if (e.target.value && !F.q) F.st = 'all'; setF('q', e.target.value) }, 160) });
-$('#sClr').addEventListener('click', () => { Object.assign(F, {q: '', sup: '', st: 'now', grp: '', sort: 'urg', dir: 1, n: 100}); $('#sQ').value = ''; renderSuggest() });
+$('#sClr').addEventListener('click', () => { Object.assign(F, {q: '', sup: '', st: 'now', grp: '', abc: '', sort: 'urg', dir: 1, n: 100}); $('#sQ').value = ''; renderSuggest() });
 $('#sChips').addEventListener('click', e => { const b = e.target.closest('[data-x]'); if (!b) return; if (b.dataset.x === 'q') $('#sQ').value = ''; setF(b.dataset.x, '') });
 $('#sFtg').addEventListener('click', () => $('#sFp').classList.toggle('open'));
 $('#oFtg').addEventListener('click', () => $('#oFp').classList.toggle('open'));
@@ -921,18 +976,19 @@ async function decide90(pid, v) {
 
 /* ---- one product: how the number is made, and its supplier / pack size ---- */
 function openProd(pid) {
-  const r = rowOf(pid); if (!r) return; const O = outs(), P = r.parts, d = r.r, n30 = r.u30, n90 = r.u90, N = r.npd || r.ended, wk = r.npd && r.npd.day <= NPD.min ? ', first week' : '', pl0 = posLaunch(pid), ld = (PR[pid] || {}).ld || '', ed = can('od.rules'), m = P.length > 1;
+  const r = rowOf(pid); if (!r) return; const O = outs(), P = r.parts, d = r.r, n30 = r.u30, n90 = r.u90, N = r.npd || r.ended, wk = r.npd && r.npd.day <= NPD.min ? ', first week' : '', pl0 = posLaunch(pid), ld = (PR[pid] || {}).ld || '', ed = can('od.rules'), m = P.length > 1, own = (PR[pid] || {}).sd;
   const tr = (l, f, c) => '<tr class="' + (c || '') + '"><td>' + l + '</td>' + P.map(p => '<td>' + f(p) + '</td>').join('') + '</tr>';
   box('<div style="display:flex;gap:14px;align-items:center">' + picH(r.it) + '<div><h3 style="margin:0">' + esc(r.it.name) + '</h3><span class="bc">' + esc(r.it.bc) + '</span></div></div>' +
     (N ? '<div class="npi"><b>' + (r.npd ? 'NPD · day ' + N.day + ' of ' + NPD.days : 'NPD ended') + '</b><span>Launched ' + dmy(N.d) + ' · ' + (r.npd ? 'ends ' : 'ended ') + dmy(N.end) + '</span></div>' : '') +
     '<table class="calc"><thead><tr><th>Calculation</th>' + O.map(b => '<th>' + esc(b) + '</th>').join('') + '</tr></thead><tbody>' +
+    tr('Top and ABC class', p => '<b>' + (p.top ? 'Top ' + p.top : '–') + '</b> <span class="abc c' + p.cls + '">' + p.cls + '</span>') +
     tr('Average 30 days <small>(sold ÷ ' + n30 + wk + ')</small>', p => nf(p.q30) + ' ÷ ' + n30 + ' = ' + n2(p.a30)) + tr('Average 90 days <small>(sold ÷ ' + n90 + wk + ')</small>', p => nf(p.q90) + ' ÷ ' + n90 + ' = ' + n2(p.a90)) +
-    tr('Average per day <small>(' + d.w + '% + ' + (100 - d.w) + '%)</small>', p => n2(p.ads), 'k') + tr('Safety stock <small>(' + d.sd + ' days)</small>', p => f2(p.ss)) +
+    tr('Average per day <small>(' + d.w + '% + ' + (100 - d.w) + '%)</small>', p => n2(p.ads), 'k') + tr('Safety stock <small>(' + (own != null ? 'own days' : r.npd ? 'NPD uses class B' : P.some(p => p.ex) ? 'days of its class + extra for Top' : 'days of its class') + ')</small>', p => '<small>' + p.sd + ' days' + (p.ex ? ' + ' + p.ex + '%' : '') + ' → </small>' + f2(p.ss)) +
     tr('Reorder point <small>(lead time ' + d.lt + ' days + safety)</small>', p => f2(p.rop), 'k') + tr('Stock to reach <small>(' + d.lt + ' + ' + d.cy + ' days + safety)</small>', p => f2(p.target)) +
     tr('Stock now', p => (p.raw < 0 ? '<small class="am">POS ' + nf(p.raw) + ' → </small>' : '') + '− ' + nf(p.s)) + (r.coming > 0 ? tr('Already ordered, coming', p => '− ' + n1(p.coming)) : '') + tr('Need', p => f2(p.need), 'k') +
     '<tr class="tot"><td>Suggest order' + (r.est ? ' <span class="est">estimate</span>' : '') + '</td><td colspan="' + P.length + '">' + (r.sug ? (m || r.pack > 1 ? '<small>' + (m ? P.map(p => f2(p.need)).join(' + ') + ' = ' : '') + f2(r.need) + ' → </small>' : '') + (r.pack > 1 ? nf(r.sug / r.pack) + ' ctn × ' + r.pack + ' = ' : '') + nf(r.sug) + ' pcs' : '0') + '</td></tr></tbody></table>' +
     (ed ? '<form id="pF"><div class="g2"><label class="fld">Supplier<input class="in" name="s" list="supDl" autocomplete="off" value="' + esc(r.sup) + '" placeholder="Choose or type a supplier"></label><label class="fld">Pieces per carton<input class="in" name="k" type="number" min="1" inputmode="numeric" value="' + r.pack + '"></label></div>' +
-      '<div class="g2"><label class="fld">Launch date' + (pl0 ? ' <span style="font-weight:400;color:var(--mut)">first received ' + dmy(pl0) + '</span>' : '') + '<input class="in" name="ld" type="date" max="' + today() + '" value="' + (ld === 'no' ? '' : ld || pl0) + '"' + (ld === 'no' ? ' disabled' : '') + '></label></div>' +
+      '<div class="g2" style="align-items:end"><label class="fld">Launch date' + (pl0 ? ' <span style="font-weight:400;color:var(--mut)">first received ' + dmy(pl0) + '</span>' : '') + '<input class="in" name="ld" type="date" max="' + today() + '" value="' + (ld === 'no' ? '' : ld || pl0) + '"' + (ld === 'no' ? ' disabled' : '') + '></label><label class="fld">Safety days<input class="in" name="sd" type="number" min="0" max="120" inputmode="numeric" value="' + (own != null ? own : '') + '" placeholder="' + [...new Set(P.map(p => def()['s' + p.cls]))].join(' / ') + ' by ABC"></label></div>' +
       (N || ld === 'no' ? '<label class="tg"><input type="checkbox" name="no"' + (ld === 'no' ? ' checked' : '') + '>This is not a new product (no NPD)</label>' : '') +
       '<label class="tg"><input type="checkbox" name="x"' + (skipOf(r.it) ? ' checked' : '') + '>Do not suggest this product any more</label><div class="dact"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri">Save</button></div></form>' : '<div class="dact"><button type="button" class="btn" data-close>Close</button></div>'), 'w');
   fillDl();
@@ -942,6 +998,7 @@ function openProd(pid) {
     v.s = s && s !== posSup ? s : DEL(); v.k = k !== (r.it.k || 1) ? k : DEL(); const au = AUTO_SKIP.test(r.it.name), on = f.x.checked; v.x = on === au ? DEL() : on ? 1 : 0;
     const loc = {}; if (s && s !== posSup) loc.s = s; if (k !== (r.it.k || 1)) loc.k = k; if (on !== au) loc.x = on ? 1 : 0;
     const o0 = PR[pid] || {}, nl = f.no && f.no.checked ? 'no' : f.ld.value && f.ld.value !== pl0 ? f.ld.value : ''; if (nl) loc.ld = nl; v.ld = nl || DEL();
+    if (f.sd.value !== '') v.sd = loc.sd = clampN(+f.sd.value, 0, 120); else v.sd = DEL();
     if (nl === (o0.ld || '') && o0.nd && !(o0.nd === 'stop' && !on)) loc.nd = o0.nd; else if (o0.nd) v.nd = DEL();   /* a new launch date, or ordering again: the old decision is over */
     QTY.delete(pid); SEL.delete(pid); if (Object.keys(loc).length) PR[pid] = loc; else delete PR[pid];
     closeBox(); dirty(); renderSuggest();
@@ -1094,8 +1151,9 @@ $('#sXls').addEventListener('click', () => {
   if (!window.XLSX) return toast('The Excel library did not load. Check the internet.', true);
   const L = sorted(baseRows().filter(r => inSt(r, F.st))); if (!L.length) return toast('Nothing to export', true);
   const c = can('od.cost'), O = outs(), m = O.length > 1, N = '#,##0', D = '#,##0.00', S = X.sales;
-  const cols = [['No.', 6, N], ['Barcode', 17], ['Product', 46], ['Supplier', 24], ['Group', 18], ['Status', 12], ['NPD day', 8, N], ['Launch date', 12]].concat(m ? O.map(b => ['Stock ' + b, 10, N]) : [['Stock', 10, N]], [['Coming', 9, N], ['Sold 30 days', 10, N], ['Sold 90 days', 10, N], ['Average 30 days', 10, D], ['Average 90 days', 10, D], ['Average per day', 10, D], ['Days left', 9, '#,##0.0'], ['Reorder point', 10, N], ['Pcs per carton', 9, N], ['Suggest (pcs)', 10, N], ['Suggest (cartons)', 10, D], ['Order (pcs)', 10, N]], c ? [['Last cost', 10, '$#,##0.00'], ['Amount', 12, '$#,##0.00']] : []);
-  const data = L.map((r, i) => { const q = SEL.size ? SEL.get(r.pid) || 0 : qtyOf(r); return [i + 1, r.it.bc, r.it.name, r.sup, r.it.group, (r.tag || STL[r.st]) + (r.est ? ' (estimate)' : ''), r.npd ? r.npd.day : '', r.npd ? dmy(r.npd.d) : ''].concat(m ? r.parts.map(p => p.raw) : [r.raw], [Math.round(r.coming), r.q30, r.q90, r.a30, r.a90, r.ads, r.days == null ? '' : r.days, Math.ceil(r.rop - 1e-9), r.pack, r.sug, r.pack > 1 ? r.sug / r.pack : '', q], c ? [r.cost == null ? '' : r.cost, r.cost == null ? '' : r.cost * q] : []) });
+  const cols = [['No.', 6, N], ['Barcode', 17], ['Product', 46], ['Supplier', 24], ['Group', 18], ['Status', 12], ['Top', 8, N], ['ABC', 7], ['Safety days', 8], ['Extra safety %', 9], ['NPD day', 8, N], ['Launch date', 12]].concat(m ? O.map(b => ['Stock ' + b, 10, N]) : [['Stock', 10, N]], [['Coming', 9, N], ['Sold 30 days', 10, N], ['Sold 90 days', 10, N], ['Average 30 days', 10, D], ['Average 90 days', 10, D], ['Average per day', 10, D], ['Days left', 9, '#,##0.0'], ['Reorder point', 10, N], ['Pcs per carton', 9, N], ['Suggest (pcs)', 10, N], ['Suggest (cartons)', 10, D], ['Order (pcs)', 10, N]], c ? [['Last cost', 10, '$#,##0.00'], ['Amount', 12, '$#,##0.00']] : []);
+  const one = (r, k) => { const v = [...new Set(r.parts.map(p => p[k]))]; return v.length > 1 ? r.parts.map(p => p[k]).join(' / ') : v[0] };
+  const data = L.map((r, i) => { const q = SEL.size ? SEL.get(r.pid) || 0 : qtyOf(r); return [i + 1, r.it.bc, r.it.name, r.sup, r.it.group, (r.tag || STL[r.st]) + (r.est ? ' (estimate)' : ''), r.top || '', one(r, 'cls'), one(r, 'sd'), one(r, 'ex') || '', r.npd ? r.npd.day : '', r.npd ? dmy(r.npd.d) : ''].concat(m ? r.parts.map(p => p.raw) : [r.raw], [Math.round(r.coming), r.q30, r.q90, r.a30, r.a90, r.ads, r.days == null ? '' : r.days, Math.ceil(r.rop - 1e-9), r.pack, r.sug, r.pack > 1 ? r.sug / r.pack : '', q], c ? [r.cost == null ? '' : r.cost, r.cost == null ? '' : r.cost * q] : []) });
   const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, sheet('Suggest order · ' + (OUT === 'ALL' ? O.join(' + ') : OUT), STS.find(s => s[0] === F.st)[1] + (F.sup && F.sup !== '-' ? ' · ' + F.sup : '') + ' · stock ' + at(Math.min(...O.map(b => X.stockAt[b] || 0))) + ' · sales up to ' + dmy(S.to), cols, data), 'Suggest order');
   saveX(wb, 'SuggestOrder_' + fname(OUT === 'ALL' ? 'All' : OUT) + (F.sup && F.sup !== '-' ? '_' + fname(F.sup) : '') + '_' + today() + '.xlsx');
 });
@@ -1110,36 +1168,49 @@ function xlsOrder(o) {
 }
 
 /* ============================ order rules ============================ */
-const RD = [['lt', 'Lead time', 'ថ្ងៃកម្មង់ដល់ទំនិញមក', 'From ordering to goods arriving', 'days', 0, 120], ['cy', 'Order every', 'ចន្លោះថ្ងៃកម្មង់', 'From one order to the next', 'days', 1, 120], ['sd', 'Safety stock', 'ថ្ងៃបម្រុង', 'Extra days kept in stock', 'days', 0, 120], ['w', 'Weight of last 30 days', 'ទម្ងន់ 30 ថ្ងៃ', 'The rest is the 90-day average', '%', 0, 100]];
+const RD = [['lt', 'Lead time', 'ថ្ងៃកម្មង់ដល់ទំនិញមក', 'From ordering to goods arriving', 'days', 0, 120], ['cy', 'Order every', 'ចន្លោះថ្ងៃកម្មង់', 'From one order to the next', 'days', 1, 120], ['w', 'Weight of last 30 days', 'ទម្ងន់ 30 ថ្ងៃ', 'The rest is the 90-day average', '%', 0, 100]];
+const RS = [['sA', 'Fast moving', 'លក់ដាច់', 'A', 0, 120], ['sB', 'Medium moving', 'លក់មធ្យម', 'B', 0, 120], ['sC', 'Slow moving', 'លក់យឺត', 'C', 0, 120]];
+const CSH = {A: 'Top 80% of sales value', B: 'Next 15%', C: 'Last 5%, and no sales'};
+const RT = {t1: [0, 5000], x1: [0, 200], t2: [0, 5000], x2: [0, 200]};
 let rq = '';
 function renderRules() {
   const d = def();
   if (!$('#rDef').contains(document.activeElement)) $('#rDef').innerHTML = RD.map(x => '<label>' + x[1] + ' <span class="km" style="font-weight:500;color:var(--mut)">' + x[2] + '</span><small>' + x[3] + '</small><span class="u"><input class="ni" type="number" inputmode="numeric" min="' + x[5] + '" max="' + x[6] + '" data-def="' + x[0] + '" value="' + d[x[0]] + '">' + x[4] + '</span></label>').join('');
+  if (!$('#rAbc').contains(document.activeElement)) { const R = (allRows() || []).filter(r => r.st !== 'skip'), n = c => OUTS.map((b, i) => (OUTS.length > 1 ? short(b) + ' ' : '') + nf(R.filter(r => r.parts[i].cls === c).length)).join(' · ');
+    $('#rAbc').innerHTML = RS.map(x => '<label><span class="abc c' + x[3] + '">' + x[3] + '</span> ' + x[1] + ' <span class="km" style="font-weight:500;color:var(--mut)">' + x[2] + '</span><small>' + CSH[x[3]] + (R.length ? '<br>Products: ' + n(x[3]) : '') + '</small><span class="u"><input class="ni" type="number" inputmode="numeric" min="0" max="120" data-def="' + x[0] + '" value="' + d[x[0]] + '">days</span></label>').join('') }
+  if (!$('#rTop').contains(document.activeElement)) { const bx = (k, l) => '<input class="ni" type="number" inputmode="numeric" min="' + RT[k][0] + '" max="' + RT[k][1] + '" data-def="' + k + '" value="' + d[k] + '" aria-label="' + l + '">';
+    const ln = (n, f, t, x) => '<div><b>Top <span' + (n > 1 ? ' id="rT2"' : '') + '>' + f + '</span> to</b> ' + bx(t, 'Last Top number, range ' + n) + ' <b>get</b> <span class="pc">+ ' + bx(x, 'Extra percent, range ' + n) + ' %</span></div>';
+    $('#rTop').innerHTML = ln(1, 1, 't1', 'x1') + ln(2, d.t1 + 1, 't2', 'x2') + '<p>Uses the Top number of each outlet. New products (NPD) and products with their own safety days get no extra.</p>' }
   if ($('#rTbl').contains(document.activeElement)) return;
   const cnt = new Map(), now = new Map(); (allRows() || []).forEach(r => { if (r.st === 'skip') return; cnt.set(r.sup, (cnt.get(r.sup) || 0) + 1); if (r.st === 'now') now.set(r.sup, (now.get(r.sup) || 0) + 1) });
   const L = supNames().filter(n => !rq || norm(n).includes(norm(rq))).sort((a, b) => (cnt.get(b) ? 1 : 0) - (cnt.get(a) ? 1 : 0) || a.localeCompare(b)), none = cnt.get('') || 0;
   const inp = (n, k) => { const v = (RULES.sup[n] || {})[k]; return '<input class="ni" type="number" inputmode="numeric" min="' + (k === 'cy' ? 1 : 0) + '" max="120" data-sn="' + esc(n) + '" data-k="' + k + '" value="' + (v == null ? '' : v) + '" placeholder="' + d[k] + '" aria-label="' + esc(n + ' ' + k) + '">' };
-  $('#rTbl').innerHTML = '<thead><tr><th>Supplier</th><th class="n">Products</th><th class="n">Lead time<br>(days)</th><th class="n">Order every<br>(days)</th><th class="n">Safety stock<br>(days)</th><th></th></tr></thead><tbody>' +
-    (none && !rq ? '<tr><td><b class="v" style="color:var(--wn)">No supplier</b><small>Uses the default rules</small></td><td class="n"><b class="v">' + nf(none) + '</b></td><td></td><td></td><td></td><td class="n"><button type="button" class="btn sm" data-see="-">See products</button></td></tr>' : '') +
-    (L.length ? L.map(n => '<tr><td><b class="v">' + esc(n) + '</b>' + (now.get(n) ? '<small style="color:#b42318">' + pl(now.get(n), 'product') + ' to order now</small>' : '') + '</td><td class="n"><b class="v">' + nf(cnt.get(n) || 0) + '</b></td><td class="n">' + inp(n, 'lt') + '</td><td class="n">' + inp(n, 'cy') + '</td><td class="n">' + inp(n, 'sd') + '</td><td class="n" style="white-space:nowrap">' + (cnt.get(n) ? '<button type="button" class="btn sm" data-see="' + esc(n) + '">See products</button>' : RULES.sup[n] ? '<button type="button" class="x" style="display:inline-grid" data-rs="' + esc(n) + '" title="Remove supplier" aria-label="Remove supplier">' + ic('x') + '</button>' : '') + '</td></tr>').join('') : none ? '' : '<tr><td colspan="6" class="emp"><b>No suppliers yet</b>They are read from the stock orders in HangPopok, or add one by hand.</td></tr>') + '</tbody>';
+  $('#rTbl').innerHTML = '<thead><tr><th>Supplier</th><th class="n">Products</th><th class="n">Lead time<br>(days)</th><th class="n">Order every<br>(days)</th><th></th></tr></thead><tbody>' +
+    (none && !rq ? '<tr><td><b class="v" style="color:var(--wn)">No supplier</b><small>Uses the default rules</small></td><td class="n"><b class="v">' + nf(none) + '</b></td><td></td><td></td><td class="n"><button type="button" class="btn sm" data-see="-">See products</button></td></tr>' : '') +
+    (L.length ? L.map(n => '<tr><td><b class="v">' + esc(n) + '</b>' + (now.get(n) ? '<small style="color:#b42318">' + pl(now.get(n), 'product') + ' to order now</small>' : '') + '</td><td class="n"><b class="v">' + nf(cnt.get(n) || 0) + '</b></td><td class="n">' + inp(n, 'lt') + '</td><td class="n">' + inp(n, 'cy') + '</td><td class="n" style="white-space:nowrap">' + (cnt.get(n) ? '<button type="button" class="btn sm" data-see="' + esc(n) + '">See products</button>' : RULES.sup[n] ? '<button type="button" class="x" style="display:inline-grid" data-rs="' + esc(n) + '" title="Remove supplier" aria-label="Remove supplier">' + ic('x') + '</button>' : '') + '</td></tr>').join('') : none ? '' : '<tr><td colspan="5" class="emp"><b>No suppliers yet</b>They are read from the stock orders in HangPopok, or add one by hand.</td></tr>') + '</tbody>';
 }
 /* products of all outlets, for the counts on this page */
 function allRows() { if (OUT === 'ALL') return rows(); const o = OUT, r = ROWS; OUT = 'ALL'; ROWS = null; const x = rows(); OUT = o; ROWS = r; return x }
 const clampN = (v, a, b) => Math.min(b, Math.max(a, Math.round(v)));
-$('#rDef').addEventListener('change', async e => { const k = e.target.dataset.def; if (!k) return; const x = RD.find(y => y[0] === k), v = e.target.value === '' ? DEF0[k] : clampN(+e.target.value, x[5], x[6]); e.target.value = v; RULES.def = Object.assign({}, RULES.def, {[k]: v}); dirty(); try { await fdb.collection('order').doc('rules').set({def: {[k]: v}}, {merge: true}); toast('Saved') } catch (er) { dErr(er) } });
+const saveDef = async e => { const k = e.target.dataset.def; if (!k) return; const x = RD.find(y => y[0] === k), g = RT[k] || (x ? [x[5], x[6]] : [0, 120]), o = def(); let v = e.target.value === '' ? DEF0[k] : clampN(+e.target.value, g[0], g[1]);
+  /* the first range must end before the second one */
+  const no = k === 't1' && v >= o.t2 ? 'The first range must end before Top ' + o.t2 + '. Change the second one first.' : k === 't2' && v <= o.t1 ? 'The second range must end after Top ' + o.t1 + '.' : '';
+  if (no) { e.target.value = o[k]; return toast(no, true) }
+  e.target.value = v; if (k === 't1' && $('#rT2')) $('#rT2').textContent = v + 1; if (v === o[k]) return; RULES.def = Object.assign({}, RULES.def, {[k]: v}); dirty(); try { await fdb.collection('order').doc('rules').set({def: {[k]: v}}, {merge: true}); toast('Saved') } catch (er) { dErr(er) } };
+$('#rDef').addEventListener('change', saveDef); $('#rAbc').addEventListener('change', saveDef); $('#rTop').addEventListener('change', saveDef);
 $('#rTbl').addEventListener('change', async e => { const t = e.target, n = t.dataset.sn; if (!n) return; const k = t.dataset.k, v = t.value === '' ? null : clampN(+t.value, k === 'cy' ? 1 : 0, 120); if (v != null) t.value = v;
   const s = Object.assign({}, RULES.sup[n]); if (v == null) delete s[k]; else s[k] = v; RULES.sup[n] = s; dirty(); try { await fdb.collection('order').doc('rules').set({sup: {[n]: {[k]: v == null ? DEL() : v}}}, {merge: true}); toast('Saved for ' + n) } catch (er) { dErr(er) } });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches && e.target.matches('.ni')) { e.preventDefault(); const L = [...document.querySelectorAll('.ni')], i = L.indexOf(e.target); e.target.blur(); if (L[i + 1] && L[i + 1].isConnected) L[i + 1].focus() } });
 $('#rTbl').addEventListener('click', async e => {
-  const s = e.target.closest('[data-see]'); if (s) { Object.assign(F, {q: '', sup: s.dataset.see, st: 'all', grp: '', n: 100}); $('#sQ').value = ''; return go('suggest') }
+  const s = e.target.closest('[data-see]'); if (s) { Object.assign(F, {q: '', sup: s.dataset.see, st: 'all', grp: '', abc: '', n: 100}); $('#sQ').value = ''; return go('suggest') }
   const r = e.target.closest('[data-rs]'); if (r) { delete RULES.sup[r.dataset.rs]; RSUP = RSUP.filter(x => x !== r.dataset.rs); r.blur(); renderRules(); try { await fdb.collection('order').doc('rules').set({sup: {[r.dataset.rs]: DEL()}}, {merge: true}) } catch (er) { dErr(er) } }
 });
 $('#rQ').addEventListener('input', e => { rq = e.target.value; renderRules() });
 $('#rAdd').addEventListener('click', () => {
-  const d = def(); box('<h3>Add supplier</h3><form id="aF" style="margin-top:12px"><label class="fld">Name<input class="in" name="n" required maxlength="80" autocomplete="off"></label><div class="rl" style="grid-template-columns:repeat(3,1fr);padding:14px 0 0;gap:12px">' + RD.slice(0, 3).map(x => '<label class="fld">' + x[1] + '<input class="in" type="number" inputmode="numeric" min="' + x[5] + '" max="120" name="' + x[0] + '" placeholder="' + d[x[0]] + '"></label>').join('') + '</div><div class="dact"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri">Add</button></div></form>');
+  const d = def(); box('<h3>Add supplier</h3><form id="aF" style="margin-top:12px"><label class="fld">Name<input class="in" name="n" required maxlength="80" autocomplete="off"></label><div class="rl" style="grid-template-columns:repeat(2,1fr);padding:14px 0 0;gap:12px">' + RD.slice(0, 2).map(x => '<label class="fld">' + x[1] + '<input class="in" type="number" inputmode="numeric" min="' + x[5] + '" max="120" name="' + x[0] + '" placeholder="' + d[x[0]] + '"></label>').join('') + '</div><div class="dact"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri">Add</button></div></form>');
   $('#aF').n.focus();
   $('#aF').addEventListener('submit', async e => { e.preventDefault(); const f = e.target, n = f.n.value.trim(); if (!n) return; if (supNames().some(x => norm(x) === norm(n))) return toast('This supplier is already in the list', true);
-    const v = {}; ['lt', 'cy', 'sd'].forEach(k => { if (f[k].value !== '') v[k] = clampN(+f[k].value, k === 'cy' ? 1 : 0, 120) }); v.add = 1; RULES.sup[n] = v; closeBox(); dirty(); renderRules(); try { await fdb.collection('order').doc('rules').set({sup: {[n]: v}}, {merge: true}); toast(n + ' added') } catch (er) { dErr(er) } });
+    const v = {}; ['lt', 'cy'].forEach(k => { if (f[k].value !== '') v[k] = clampN(+f[k].value, k === 'cy' ? 1 : 0, 120) }); v.add = 1; RULES.sup[n] = v; closeBox(); dirty(); renderRules(); try { await fdb.collection('order').doc('rules').set({sup: {[n]: v}}, {merge: true}); toast(n + ' added') } catch (er) { dErr(er) } });
 });
 
 /* ============================ dialogs ============================ */
@@ -1210,7 +1281,7 @@ function go(h) { if (location.hash.slice(1) === h) route(); else location.hash =
 function route() {
   const [t, sub] = location.hash.slice(1).split('/'); let x = ACC.has(t) ? t : [...ACC][0] || 'suggest';
   if (t === 'orders' && sub && OST.some(s => s[0] === sub)) { OF.st = sub; oid = '' } else oid = x === 'orders' && sub ? sub : '';
-  if (t === 'suggest' && STS.some(s => s[0] === sub)) { Object.assign(F, {q: '', sup: '', grp: '', st: sub, n: 100}); $('#sQ').value = ''; history.replaceState(null, '', '#suggest') }
+  if (t === 'suggest' && STS.some(s => s[0] === sub)) { Object.assign(F, {q: '', sup: '', grp: '', abc: '', st: sub, n: 100}); $('#sQ').value = ''; history.replaceState(null, '', '#suggest') }
   tab = x; ddOpen = ''; PAGES.forEach(p => { $('#v-' + p[0]).hidden = p[0] !== tab }); document.title = PAGES.find(p => p[0] === tab)[2] + ' · ' + $('#bName').textContent;
   renderTop(); render(); window.scrollTo(0, 0);
 }
@@ -1265,9 +1336,11 @@ function autoDone() {
 }
 /* outlets with stock in HangPopok that this user may see */
 function setOuts() {
+  const nv = b => { if (NEVER[b]) return; NEVER[b] = []; fdb.collection('cyclecount').doc(b).get().then(d => { const L = d.exists ? (d.data() || {}).posNever : null; if (Array.isArray(L) && L.length) { NEVER[b] = L; dirty(); later() } }).catch(() => {}) };
   const c = (X.meta && X.meta.stockCols) || ['BT1-TPR', 'BT2-PS'], L = c.filter(b => BRS.includes(b)), first = !OUTS.length; OUTS = L.length ? L : c.slice(0, 1);
   if (first) { const s = lsG('bt_outlet'); OUT = OUTS.includes(s) ? s : OUTS.length > 1 ? 'ALL' : OUTS[0] } else if (OUT !== 'ALL' && !OUTS.includes(OUT)) OUT = OUTS.length > 1 ? 'ALL' : OUTS[0];
   if (OUTS.length < 2) OUT = OUTS[0];
+  OUTS.forEach(nv);
   OUTS.forEach(b => { if (stUn[b]) return; stUn[b] = fdb.collection('pos').doc('stock_' + b).onSnapshot(d => { const x = d.exists ? d.data() : {}; X.stock[b] = J(x.j || '{}', {}); X.stockAt[b] = x.at || 0; dirty(); later() }, pErr) });
   dirty(); renderTop();
 }
