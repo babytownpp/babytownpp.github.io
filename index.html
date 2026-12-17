@@ -2698,7 +2698,7 @@ function showAuth(mode) {
   endBoot();
   const el = $('#auth'); el.hidden = false; const name = company();
   const mark = `<img class="bt-logo auth-logo" src="img/logo-babytown.png" alt="Baby Town">`;
-  if (mode === 'loading') { el.innerHTML = `<div class="auth-card">${mark}<h1>${esc(name)}</h1><p>Loading data…</p></div>`; return; }
+  if (mode === 'loading') { el.innerHTML = `<div class="auth-card">${mark}<p>Loading data…</p></div>`; return; }
   const users = [...S.users.values()].filter(u => u.status !== 'inactive').sort((a,b) => a.name.localeCompare(b.name));
   if (!S.users.size) {
     el.innerHTML = `<div class="auth-card">${mark}<h1>Create the first account</h1><p>This account is the General Manager. It can add other users and set their privileges.</p>
@@ -2728,12 +2728,11 @@ function showAuth(mode) {
     };
     return;
   }
-  el.innerHTML = `<div class="auth-card">${mark}<h1>${esc(name)}</h1><p>Returns &amp; replacement control. Sign in to continue.</p>
+  el.innerHTML = `<div class="auth-card">${mark}<p>Returns &amp; replacement control. Sign in to continue.</p>
     <form id="loginF" autocomplete="off">
       <label class="f">User<select name="u" required>${users.map(u => `<option value="${u.id}" ${u.id === lsGet('rc_last','') ? 'selected' : ''}>${esc(u.name)} (${esc(u.uid)})</option>`).join('')}</select></label>
       <label class="f">PIN<input name="pin" type="password" inputmode="numeric" class="pinbox" required autofocus></label>
-      <button class="btn solid t-ink">Sign in</button>
-      <span class="sub">Forgot your PIN? Ask a General Manager to set a new one.</span></form></div>`;
+      <button class="btn solid t-ink">Sign in</button></form></div>`;
   setTimeout(() => $('#loginF [name=pin]')?.focus(), 50);
   $('#loginF').onsubmit = async e => {
     e.preventDefault();
@@ -2980,13 +2979,12 @@ function loginScreen(note) {
   endBoot();
   note = note || ssGet('fb_note'); ssSet('fb_note', null);
   const el = $('#auth'); el.hidden = false;
-  el.innerHTML = `<div class="auth-card">${markHtml()}<h1>${esc(company())}</h1><p>Returns &amp; replacement control. Sign in to continue.</p>
+  el.innerHTML = `<div class="auth-card">${markHtml()}<p>Returns &amp; replacement control. Sign in to continue.</p>
     ${note ? `<div class="info t-ng">${note}</div>` : ''}
     <form id="fbLogin" autocomplete="on">
       <label class="f">User ID<input name="id" autocomplete="username" autocapitalize="none" spellcheck="false" required value="${esc(lsGet('rc_lastId', ''))}"></label>
       <label class="f">Password<input name="pw" type="password" autocomplete="current-password" required></label>
-      <button class="btn solid t-ink">Sign in</button>
-      <span class="sub">Forgot your password? Ask a General Manager to set a new one.</span></form></div>`;
+      <button class="btn solid t-ink">Sign in</button></form></div>`;
   setTimeout(() => $(lsGet('rc_lastId', '') ? '#fbLogin [name=pw]' : '#fbLogin [name=id]')?.focus(), 50);
   $('#fbLogin').onsubmit = async e => {
     e.preventDefault(); const f = e.target, btn = f.querySelector('button'); btn.disabled = true; btn.textContent = 'Signing in…';
