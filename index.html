@@ -1210,6 +1210,7 @@ function go(t) {
   if (ctipEl) ctipEl.hidden = true; openMenu = null; closeOut(); closeHP();
   $('#endPad').style.height = '0px'; refresh(); window.scrollTo(0, 0);
 }
+document.addEventListener('click', e => { const a = e.target.closest('#bnav [data-app]'); if (a) openTile(a.dataset.app); });
 document.addEventListener('click', e => {
   const g = e.target.closest('[data-go]'); if (!g || g.closest('#ov')) return;
   if (g.dataset.filter) pendingFilter = g.dataset.filter;
@@ -1235,6 +1236,7 @@ const odItems = () => OD_SUB.filter(x => can('app.order') && can('od.' + x[0]));
 const SC_SUB = [['list', 'gift', 'Schemes'], ['rewards', 'receipt', 'Rewards'], ['guide', 'book', 'How it works']];   /* scheme.html */
 const scItems = () => SC_SUB.filter(x => can('app.scheme') && (x[0] === 'guide' ? can('sc.list') || can('sc.rewards') || can('sc.ok') : x[0] === 'rewards' ? can('sc.rewards') || can('sc.ok') : can('sc.' + x[0])));
 let openMenu = null;
+const BN_APP = { rr: ['returns', 'Returns'], cc: ['cycle', 'Count'], od: ['order', 'Order'], sc: ['scheme', 'Scheme'] };
 /* the Returns pages with their waiting counts (top menu, ☰ panel and phone tabs) */
 function rrItems() {
   const ng = NG(), good = GOOD();
@@ -1272,10 +1274,15 @@ function shell() {
   $('#outBtn').innerHTML = `${outAv(o)}<span class="out-t"><small>Outlet</small><b>${o === 'ALL' ? 'All outlets' : esc(o)}</b></span>${L.length > 1 ? car : ''}`;
   $('#outBtn').disabled = L.length < 2; $('#outW').hidden = !ME || !L.length;
   const by = Object.fromEntries(rrItems().map(x => [x[0], x]));
-  const B = [['home', 'home', 'Home', 't-ink'], ['dash', 'grid', 'Overview', 't-ink'], ['ng', 'alert', 'Not Good', 't-ng'], ['sup', 'truck', 'Supplier', 't-sup'], ['good', 'box', 'Good', 't-good']]
-    .filter(x => x[0] === 'home' || by[x[0]]);
-  $('#bnav').innerHTML = B.map(([k, i, l, t]) => { const n = by[k]?.[3] || 0;
-    return `<button type="button" class="bn ${t} ${tab === k ? 'on' : ''}" data-go="${k}">${ic(i, 21)}<span>${l}</span>${n ? `<b class="bd">${n > 99 ? '99+' : n}</b>` : ''}</button>`; }).join('');
+  /* phone tabs: on Home they switch between the apps, inside Returns they are the Returns pages */
+  const appTabs = tab === 'home' && !!ME && M.length > 1;   /* one app only: keep its pages */
+  const B = appTabs
+    ? [['home', 'home', 'Home', 't-ink'], ...M.map(m => [BN_APP[m.k][0], m.i, BN_APP[m.k][1], m.t])]
+    : [['home', 'home', 'Home', 't-ink'], ['dash', 'grid', 'Overview', 't-ink'], ['ng', 'alert', 'Not Good', 't-ng'], ['sup', 'truck', 'Supplier', 't-sup'], ['good', 'box', 'Good', 't-good']]
+      .filter(x => x[0] === 'home' || by[x[0]]);
+  $('#bnav').style.gridTemplateColumns = `repeat(${Math.max(B.length, 1)},minmax(0,1fr))`;
+  $('#bnav').innerHTML = B.map(([k, i, l, t]) => { const n = appTabs ? 0 : by[k]?.[3] || 0, app = appTabs && k !== 'home';
+    return `<button type="button" class="bn ${t} ${tab === k ? 'on' : ''}" ${app ? `data-app="${k}"` : `data-go="${k}"`}>${ic(i, 21)}<span>${l}</span>${n ? `<b class="bd">${n > 99 ? '99+' : n}</b>` : ''}</button>`; }).join('');
   $('#bnav').hidden = !!ME && B.length < 3;
   $('#supList').innerHTML = supplierNames().map(n => `<option value="${esc(n)}">`).join('');
   if (ME && !openMenu) { const c = JSON.stringify({ t: $('#track').innerHTML, o: $('#outBtn').innerHTML, m: $('#mark').textContent, c: $('#coName').textContent });
