@@ -715,6 +715,14 @@ td small.okc{color:var(--ok);font-weight:700}
 .fdh>.i{color:var(--mut);transition:transform .15s}.fdh[aria-expanded=true]>.i{transform:rotate(180deg)}.fdh:hover{background:#FAFBFC}
 .fdb{margin-top:18px;display:grid;gap:18px}.fdb>.dg{margin-top:0}.mact{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:760px){#lKp{display:none!important}.stb td[data-l="Reward now"]{display:none}.stb td[data-l="Reward at target"]{grid-column:2/-1}.rwl2{padding:2px 16px 8px}.fdh{padding:14px 16px}.tdb{height:30px;padding:0 13px}}
+/* To do: compare rows in one row, Show all / Show less */
+button.td1{width:100%;border:0;border-top:1px solid var(--ln2);background:none;font:inherit;text-align:left;cursor:pointer}
+.tdb.off{background:var(--line2);color:var(--ink2)}.tdb .i{width:15px;height:15px;margin-left:4px}.i.up{transform:rotate(180deg)}
+.more .i{width:16px;height:16px;margin-left:6px;vertical-align:-3px}
+.tdg{margin:0 20px 12px 68px;border:1px solid var(--ln);border-radius:16px;overflow:hidden}
+.tdr{display:flex;align-items:center;gap:10px;padding:9px 14px;border-top:1px solid var(--ln2);color:inherit;text-decoration:none}.tdr:first-child{border-top:0}.tdr:hover{background:#FAFBFC}
+.tdr div{flex:1;min-width:0}.tdr b{display:block;font-size:14px;font-weight:700;line-height:1.35}.tdr small{display:block;font-size:12.5px;color:var(--mut);line-height:1.4}.tdr .tdb{height:28px;padding:0 12px;font-size:12.5px}
+@media(max-width:760px){.tdg{margin:0 16px 12px 16px}}
 /* a stock order counted in another month */
 .pill.sm{height:21px;padding:0 8px;gap:5px;margin-left:6px;font-size:11.5px;vertical-align:1px}.pill.sm i{width:6px;height:6px}
 #mF .wf{grid-column:1/-1}@media(max-width:560px){#mF .fr{grid-template-columns:minmax(0,1fr)}}#mF .dact{position:sticky;bottom:-16px;margin:18px -22px -22px;padding:14px 22px 16px;background:#fff;border-top:1px solid var(--ln);border-radius:0 0 22px 22px}
@@ -1169,7 +1177,7 @@ const fullTx = o => { const g = o.L.filter(x => isGoods(x.b) && !(x.full > 0) &&
 function agOf(s, m, o) { const tol = o.C ? .05 : 1, a = (s.ag || {})[m.i], c = (s.co || {})[m.i] || {}, h = o.h && o.h.M[m.i], cv = o.C ? c.q : c.a, hv = h ? (o.C ? h.q : h.a) : null; return a && Math.abs(a.v - m.v) <= tol ? a : cv != null && hv != null && Math.abs(cv - hv) <= tol ? {same: 1} : null }
 const cmpL = (s, o) => o.M.filter(m => { if (m.st !== 'past' || !m.known || daysBetween(m.b, today()) > 60 || agOf(s, m, o)) return false; let L = o.L.filter(x => x.m && x.m.i === m.i); if (!L.length) L = o.L.filter(x => !x.m && x.b.when !== 'i'); return !L.length || L.some(x => !x.got && !x.cl) });
 const REM = 10;   /* days before a month or a scheme ends */
-let doAll = false;
+let doAll = false, doGrp = false;
 function todoL() {
   const R = [], A = all().map(s => ({s, o: calcS(s)})), S = A.flatMap(({s, o}) => slots(o).map(x => ({s, x}))), rw = ACC.has('rewards'), get = can('sc.get') && rw, sum = L => usx(sumA(L, y => y.x.amt)), nm = L => [...new Set(L.map(y => y.s.n))].slice(0, 3).map(esc).join(', ');
   const add = (f, c, i, h, t, k, b) => { const L = S.filter(y => f(y.x)); if (L.length) R.push({c, i, h, b, t: t(L.length) + (L.some(y => y.x.amt > .004) ? ': ' + sum(L) : ''), sm: k + ' · ' + nm(L)}) };
@@ -1183,13 +1191,21 @@ function todoL() {
     if (b.length) R.push({c: 'r', i: 'undo', h: '#s/' + s.id, b: 'Fix', t: esc(s.n) + ': ' + b.map(esc).join(', ') + ' sent back', sm: 'ត្រូវកែ · count in another month'});
     if (lt.length) R.push({c: 'y', i: 'truck', h: '#s/' + s.id, b: 'Count', t: esc(s.n) + ': ' + pl(lt.length, 'stock order') + ' arrived after the end', sm: 'មកដល់ក្រោយថ្ងៃបញ្ចប់ · count in ' + mLab(P[P.length - 1]) + '?'}) });
   A.forEach(({s, o}) => o.steps.filter(x => x.days <= REM).forEach(x => R.push({c: 'y', i: 'target', h: '#s/' + s.id, b: 'Open', t: esc(s.n) + ': buy ' + vt(o.C, x.gap) + ' more by ' + dmy(x.by), sm: 'នៅសល់ ' + x.days + ' ថ្ងៃ · ' + (x.days ? pl(x.days, 'day') + ' left' : 'last day') + (x.gain > .004 ? ' · reward +' + usx(x.gain) : '')})));
-  if (can('sc.buy')) A.forEach(({s, o}) => { const L = cmpL(s, o); if (L.length) R.push({c: '', i: 'swap', h: '#s/' + s.id + '/more', b: 'Compare', t: esc(s.n) + ': compare ' + L.map(m => mLab(m)).join(', ') + ' with the company', sm: 'ផ្ទៀងផ្ទាត់លេខទិញជាមួយក្រុមហ៊ុន'}) });
+  if (can('sc.buy')) { const G = A.map(({s, o}) => ({s, L: cmpL(s, o)})).filter(y => y.L.length).map(y => ({h: '#s/' + y.s.id + '/more', n: esc(y.s.n), m: y.L.map(m => mLab(m)).join(', ')}));
+    /* one scheme: its own row. More: one row that opens a short list */
+    if (G.length === 1) R.push({c: '', i: 'swap', h: G[0].h, b: 'Compare', t: G[0].n + ': compare ' + G[0].m + ' with the company', sm: 'ផ្ទៀងផ្ទាត់លេខទិញជាមួយក្រុមហ៊ុន'});
+    else if (G.length) R.push({c: '', i: 'swap', grp: G, b: 'Compare', t: G.length + ' schemes to compare with the company', sm: 'ផ្ទៀងផ្ទាត់លេខទិញជាមួយក្រុមហ៊ុន'}) }
   return R;
 }
 function renderTodo() {
-  const R = todoL(), N = 3, L = doAll || R.length <= N + 1 ? R : R.slice(0, N);
-  $('#lDo').innerHTML = !R.length ? '' : '<div class="card gr td0"><div class="sec"><h3>To do<span class="km">ត្រូវធ្វើ</span></h3></div>' + L.map(r => '<a class="td1 ' + r.c + '" href="' + r.h + '">' + ic(r.i) + '<div><b>' + r.t + '</b><small>' + r.sm + '</small></div>' + (r.b ? '<span class="tdb">' + r.b + '</span>' : '<svg class="i go"><use href="#i-arr"/></svg>') + '</a>').join('') + (L.length < R.length ? '<button type="button" class="more" id="doM">Show all ' + R.length + '</button>' : '') + '</div>';
-  if ($('#doM')) $('#doM').addEventListener('click', () => { doAll = true; renderTodo() });
+  const R = todoL(), N = 3, many = R.length > N + 1, L = doAll || !many ? R : R.slice(0, N);
+  const row = r => r.grp ? '<button type="button" class="td1 ' + r.c + '" id="doG" aria-expanded="' + doGrp + '">' + ic(r.i) + '<div><b>' + r.t + '</b><small>' + r.sm + '</small></div><span class="tdb' + (doGrp ? ' off' : '') + '">' + (doGrp ? 'Hide' + ic('car', 15).replace('class="i"', 'class="i up"') : r.b) + '</span></button>' +
+      (doGrp ? '<div class="tdg">' + r.grp.map(g => '<a class="tdr" href="' + g.h + '"><div><b>' + g.n + '</b><small>' + g.m + '</small></div><span class="tdb">Compare</span></a>').join('') + '</div>' : '')
+    : '<a class="td1 ' + r.c + '" href="' + r.h + '">' + ic(r.i) + '<div><b>' + r.t + '</b><small>' + r.sm + '</small></div>' + (r.b ? '<span class="tdb">' + r.b + '</span>' : '<svg class="i go"><use href="#i-arr"/></svg>') + '</a>';
+  $('#lDo').innerHTML = !R.length ? '' : '<div class="card gr td0"><div class="sec"><h3>To do<span class="km">ត្រូវធ្វើ</span></h3></div>' + L.map(row).join('') +
+    (many ? '<button type="button" class="more" id="doM">' + (doAll ? 'Show less' + ic('car', 16).replace('class="i"', 'class="i up"') : 'Show all ' + R.length + ic('car', 16)) + '</button>' : '') + '</div>';
+  if ($('#doM')) $('#doM').addEventListener('click', () => { doAll = !doAll; renderTodo(); if (!doAll) { const t = $('#lDo').getBoundingClientRect().top; if (t < 70) window.scrollTo(0, t + window.scrollY - 84) } });
+  if ($('#doG')) $('#doG').addEventListener('click', () => { doGrp = !doGrp; renderTodo() });
 }
 function renderList() {
   renderTodo();
