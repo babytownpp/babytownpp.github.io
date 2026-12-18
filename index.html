@@ -755,6 +755,19 @@ input[type=checkbox],input[type=radio]{accent-color:#344054}
 
 /* page background: cool light grey so the white cards stand out (was cream) */
 .tb{background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.05)}
+
+/* ================= Soft look, option C ================= */
+/* soft LIVE pill */
+.tb-live{background:#F3F5F8;color:#475467;box-shadow:inset 0 0 0 1px #E1E5EA}
+.tb-live .dot{background:#C6CCD5!important;opacity:1}
+.tb-live[data-mode=online]{background:#EEF9F2;color:#2C7A4B;box-shadow:inset 0 0 0 1px #CDEEDA}
+.tb-live[data-mode=online] .dot{background:#3FBF77!important;box-shadow:0 0 0 3px #D3F0DE}
+.tb-live[data-mode=offline],.tb-live[data-mode=local]{background:#FFF7E8;color:#86560F;box-shadow:inset 0 0 0 1px #F8E3B5}
+.tb-live[data-mode=offline] .dot,.tb-live[data-mode=local] .dot{background:#F7C86B!important}
+.tb-live[data-mode=slow],.tb-live[data-mode=error]{background:#FFF3F5;color:#A23A50;box-shadow:inset 0 0 0 1px #FFD9DF}
+.tb-live[data-mode=slow] .dot,.tb-live[data-mode=error] .dot{background:#F4919A!important}
+.tb-live[data-mode=readonly]{background:#F3F5F8;color:#475467}
+@media(max-width:959px){.tb-live{width:34px;height:34px}}
 </style>
 <link rel="icon" type="image/png" href="img/bunny.png">
 </head>

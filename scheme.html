@@ -670,6 +670,81 @@ td small.okc{color:var(--ok);font-weight:700}
 .tst>b{font-size:13px;color:var(--ink2)}
 .tsr,.tsh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px;gap:10px;align-items:center}
 .tsh{font-size:12.5px;font-weight:600;color:var(--ink2);margin-bottom:-2px}
+
+/* ================= Soft look, option C: pastel colours from the logo, small icons, no coloured lines on the left ================= */
+:root{--sfNow:#F4919A;--sfNowB:#FFF3F5;--sfNowL:#FFD9DF;--sfNowT:#A23A50;--sfNear:#F7C86B;--sfNearB:#FFF7E8;--sfNearL:#F8E3B5;--sfNearT:#86560F;
+  --sfOk:#8FD6AB;--sfOkB:#EEF9F2;--sfOkL:#CDEEDA;--sfOkT:#2C7A4B;--sfTl:#7FD4D5;--sfTlB:#EFFAFA;--sfTlL:#CDEFEF;--sfTlT:#35676A;
+  --sfCl:#C9B8EE;--sfClB:#F6F2FE;--sfClL:#E4DAFA;--sfClT:#5A3EAE;--sfDead:#C6CCD5;--sfDeadB:#F3F5F8;--sfDeadL:#E1E5EA;--sfDeadT:#475467;--sfInk:#34405A}
+:root{--wn:#A95C12;--bad:#B4364B}
+.k-now{--k:var(--sfNow);--kb:var(--sfNowB);--kl:var(--sfNowL);--kt:var(--sfNowT)}.k-near{--k:var(--sfNear);--kb:var(--sfNearB);--kl:var(--sfNearL);--kt:var(--sfNearT)}
+.k-ok{--k:var(--sfOk);--kb:var(--sfOkB);--kl:var(--sfOkL);--kt:var(--sfOkT)}.k-sc{--k:var(--sfTl);--kb:var(--sfTlB);--kl:var(--sfTlL);--kt:var(--sfTlT)}
+.k-cl{--k:var(--sfCl);--kb:var(--sfClB);--kl:var(--sfClL);--kt:var(--sfClT)}
+/* status cards: white, a small pastel icon next to the title */
+.kc::before{display:none}
+.kc{padding:13px 15px 12px;background:#fff;border-color:#EDF0F3;box-shadow:0 6px 18px -12px rgba(52,64,90,.18)}
+.kc[aria-pressed=true]{border-color:var(--k);box-shadow:0 0 0 1px var(--k)}
+.kc .t{align-items:center;gap:7px;font-size:13.5px;color:var(--kt)}
+.kc .ki{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--kb);color:var(--kt)}
+.kc .ki .i{width:14px;height:14px}
+.kc b{margin-top:5px;font-size:27px;font-weight:700;letter-spacing:-.01em;color:var(--sfInk)}
+.kc small.red{color:var(--sfNowT)!important}
+/* progress bar: rounder, pastel, a small dot for "where you should be" */
+.pb{background:#EEF1F5;height:10px}
+.pb i{background:var(--sfTl)}
+.pb.b-slow i{background:var(--sfNow)}.pb.b-ok i,.pb.b-hit i{background:var(--sfOk)}.pb.b-miss i,.pb.b-nodata i{background:var(--sfDead)}
+.pb u{top:50%;bottom:auto;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 0 0 2.5px #98A2B3}
+.stb td.pg .pb{height:10px}
+.hero .pb{height:14px}.hero .pb u{width:16px;height:16px;margin:-8px 0 0 -8px}
+/* status labels */
+.pill{font-weight:600;background:var(--sfDeadB);color:var(--sfDeadT)}
+.pill i{width:8px;height:8px}
+.p-slow,.p-now,.p-late{background:var(--sfNowB);color:var(--sfNowT)}.p-slow i,.p-now i,.p-late i{background:var(--sfNow)}
+.p-hit,.p-ok,.p-done{background:var(--sfOkB);color:var(--sfOkT)}.p-hit i,.p-ok i,.p-done i{background:var(--sfOk)}
+.p-nodata,.p-near,.p-part{background:var(--sfNearB);color:var(--sfNearT)}.p-nodata i,.p-near i,.p-part i{background:var(--sfNear)}
+.p-next,.p-way{background:var(--sfTlB);color:var(--sfTlT)}.p-next i,.p-way i{background:var(--sfTl)}
+.p-miss{background:var(--sfDeadB);color:var(--sfDeadT)}.p-miss i{background:var(--sfDead)}
+/* tables: no coloured lines on the left, lighter header, softer text */
+table.t tr td:first-child,.stb tbody tr,.sg tbody tr{box-shadow:none!important}
+table.t th{background:#F3FAFA;color:#475467;font-weight:600}
+table.t td{border-bottom-color:#F0F2F5}
+.stb .sn b{font-weight:700;color:var(--sfInk)}
+.stb td.pg span{font-weight:600;color:var(--sfInk)}
+td b.v{font-weight:600;color:var(--sfInk)}
+.hero .bg{font-weight:700;color:var(--sfInk)}
+h1,.gh h3,.sb b.l{font-weight:700}
+.sb b.l{color:var(--sfInk)}
+/* soft LIVE pill */
+.tb-live{background:#F3F5F8;color:#475467;box-shadow:inset 0 0 0 1px #E1E5EA}
+.tb-live .tdot{background:#C6CCD5;opacity:1}
+.tb-live[data-mode=online]{background:#EEF9F2;color:#2C7A4B;box-shadow:inset 0 0 0 1px #CDEEDA}
+.tb-live[data-mode=online] .tdot{background:#3FBF77;box-shadow:0 0 0 3px #D3F0DE}
+.tb-live[data-mode=offline],.tb-live[data-mode=local]{background:#FFF7E8;color:#86560F;box-shadow:inset 0 0 0 1px #F8E3B5}
+.tb-live[data-mode=offline] .tdot,.tb-live[data-mode=local] .tdot{background:#F7C86B}
+.tb-live[data-mode=slow],.tb-live[data-mode=error]{background:#FFF3F5;color:#A23A50;box-shadow:inset 0 0 0 1px #FFD9DF}
+.tb-live[data-mode=slow] .tdot,.tb-live[data-mode=error] .tdot{background:#F4919A}
+.tb-live[data-mode=readonly]{background:#F3F5F8;color:#475467}
+@media(max-width:959px){.tb-live{width:34px;height:34px}}
+@media(max-width:760px){
+  .kp{gap:8px}
+  .kc{padding:11px 13px 10px;border-radius:20px}
+  .kc .t{font-size:13px}
+  .kc b{font-size:24px;margin-top:4px}
+  .kc small{font-size:12px}
+  /* scheme list: each scheme is its own card, status at the top right */
+  .scl{background:none;border:0;box-shadow:none;overflow:visible}
+  .scl .gh{padding:4px 4px 10px;border:0;min-height:0}
+  .stb tbody{display:grid!important;gap:12px}
+  .stb tbody tr{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;padding:14px 16px;background:#fff;border:1px solid #EDF0F3!important;border-radius:20px;box-shadow:0 6px 16px -12px rgba(52,64,90,.22)!important}
+  .stb td.sn{grid-column:1/3;grid-row:1}
+  .stb td[data-l="Status"]{grid-column:3;grid-row:1;justify-self:end}
+  .stb td[data-l="Status"]::before,.stb td[data-l="Period"]::before{display:none}
+  .stb td[data-l="Period"]{grid-column:1/-1;grid-row:2;font-size:13px;color:var(--mut)}
+  .stb td[data-l="Period"] small{display:inline;margin-left:8px;font-size:13px}
+  .stb td.pg{grid-row:3;margin:4px 0}
+  .stb td.n b.v{font-size:14.5px}
+  .stb td.n small{font-size:11px}
+  .stb td[data-l]::before{font-size:12px}
+}
 </style>
 <link rel="icon" type="image/png" href="img/bunny.png">
 </head>
@@ -751,7 +826,7 @@ td small.okc{color:var(--ok);font-weight:700}
         <div class="note" id="lNote" hidden></div>
         <div id="lDo"></div>
         <div class="kp" id="lKp"></div>
-        <div class="card gr"><div class="gh"><h3 id="lTi">Schemes</h3></div><div class="tw"><table class="t stb" id="lTbl"></table></div></div>
+        <div class="card gr scl"><div class="gh"><h3 id="lTi">Schemes</h3></div><div class="tw"><table class="t stb" id="lTbl"></table></div></div>
       </div></div></div>
     <div id="lDet" hidden></div>
     <div id="lForm" hidden></div>
@@ -1077,7 +1152,7 @@ function renderList() {
   renderTodo();
   const A0 = all().map(s => ({s, o: calcS(s)})), {A, L} = listRows(), N = k => A0.filter(x => inSt(x.o, k)).length, due = sumA(A0, x => x.o.due), nd = sumA(A0, x => x.o.nDue), nl = sumA(A0, x => x.o.nLate), nc = sumA(A0, x => x.o.nCheck);
   $('#lNew').hidden = $('#lImp').hidden = !can('sc.edit'); $('#lXls').hidden = !SCH.size;
-  const kc = (k, t, km, v, sm) => '<button type="button" class="kc k-' + {slow: 'now', ok: 'ok', soon: 'near', due: 'sc'}[k] + '" data-k="' + k + '" aria-pressed="' + (F.st === k) + '"><span class="t">' + t + '<span class="km">' + km + '</span></span><b>' + v + '</b><small>' + sm + '</small></button>';
+  const kc = (k, t, km, v, sm) => '<button type="button" class="kc k-' + {slow: 'now', ok: 'ok', soon: 'near', due: 'sc'}[k] + '" data-k="' + k + '" aria-pressed="' + (F.st === k) + '"><span class="t"><span class="ki">' + ic({slow: 'alert', ok: 'ok', soon: 'clock', due: 'gift'}[k]) + '</span>' + t + '<span class="km">' + km + '</span></span><b>' + v + '</b><small>' + sm + '</small></button>';
   $('#lKp').hidden = !SCH.size;
   $('#lKp').innerHTML = kc('slow', 'Behind', 'នៅយឺត', N('slow'), 'of ' + N('run') + ' running') + kc('ok', 'On track', 'ទាន់ពេល', N('ok'), 'of ' + N('run') + ' running') + kc('soon', 'Ends in ' + SOON + ' days', 'ជិតផុតកំណត់', N('soon'), 'and not reached yet') + kc('due', 'To collect', 'ត្រូវទទួល', usx(due), nd || nc ? [nd ? pl(nd, 'reward') : '', nl ? nl + ' late' : '', nc ? nc + ' to check' : ''].filter(Boolean).join(' · ') : 'nothing now');
   $('#lSt').innerHTML = STS.map(x => '<button type="button" role="radio" class="si c-' + ({slow: 'now', ok: 'ok', soon: 'near', hit: 'hit', next: 'next', run: 'run', nodata: 'chk'}[x[0]] || 'end') + '" data-st="' + x[0] + '" aria-checked="' + (F.st === x[0]) + '"><i></i><span>' + x[1] + '</span><em>' + A.filter(y => inSt(y.o, x[0])).length + '</em></button>').join('');
@@ -1593,7 +1668,7 @@ function renderRewards() {
   $('#rSt').innerHTML = rstL().map(k => { const n = N(k[0]).length; return '<button type="button" role="radio" class="si c-' + col[k[0]] + (n && (k[0] === 'mine' || k[0] === 'back') ? ' hot' : '') + '" data-st="' + k[0] + '" aria-checked="' + (G.st === k[0]) + '"><i></i><span>' + k[1] + '</span><em>' + n + '</em></button>' }).join('');
   $('#rSup').innerHTML = supOpts(all(), G.sup); $('#rSupW').classList.toggle('on', !!G.sup);
   /* the four steps of a reward */
-  const kc = (k, c, t, km, sm, red) => { const M = N(k); return '<button type="button" class="kc k-' + c + '" data-st="' + k + '" aria-pressed="' + (G.st === k) + '"><span class="t">' + t + '<span class="km">' + km + '</span></span><b>' + usx(sumA(M, y => rAmt(y.x))) + '</b><small' + (red ? ' class="red"' : '') + '>' + (sm || pl(M.length, 'reward')) + '</small></button>' }, late = A.filter(y => y.x.late).length, miss = A.filter(y => y.x.miss).length;
+  const kc = (k, c, t, km, sm, red) => { const M = N(k); return '<button type="button" class="kc k-' + c + '" data-st="' + k + '" aria-pressed="' + (G.st === k) + '"><span class="t"><span class="ki">' + ic({due: 'gift', claim: 'receipt', wait: 'clock', got: 'ok'}[k] || 'gift') + '</span>' + t + '<span class="km">' + km + '</span></span><b>' + usx(sumA(M, y => rAmt(y.x))) + '</b><small' + (red ? ' class="red"' : '') + '>' + (sm || pl(M.length, 'reward')) + '</small></button>' }, late = A.filter(y => y.x.late).length, miss = A.filter(y => y.x.miss).length;
   $('#rKp').hidden = onlyOk() || !SCH.size;
   $('#rKp').innerHTML = onlyOk() ? '' : kc('due', 'sc', '1. To collect', 'ត្រូវទារ') + kc('claim', 'cl', '2. Claimed', 'បានទារ', late ? pl(N('claim').length, 'reward') + ' · ' + late + ' late' : '', late) + kc('wait', 'near', '3. Waiting to confirm', 'រង់ចាំបញ្ជាក់', miss ? pl(N('wait').length, 'reward') + ' · ' + miss + ' to add' : '') + kc('got', 'ok', '4. Completed', 'បានបញ្ចប់');
   const t = sumA(L, y => rAmt(y.x)); $('#rTi').innerHTML = esc(RST.find(k => k[0] === G.st)[1]) + '<span>' + pl(L.length, 'reward') + (t > .004 ? ' · ' + usx(t) : '') + '</span>'; $('#rXls').hidden = !L.length;

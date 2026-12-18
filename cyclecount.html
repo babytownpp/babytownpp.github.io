@@ -2567,6 +2567,41 @@ input[type=checkbox],input[type=radio]{accent-color:#344054}
 
 /* page background: cool light grey so the white cards stand out (was cream) */
 .tb{background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.05)}
+
+/* ================= Soft look, option C: pastel colours from the logo, small icons, no coloured lines on the cards ================= */
+:root{--sfNow:#F4919A;--sfNowB:#FFF3F5;--sfNowL:#FFD9DF;--sfNowT:#A23A50;--sfNear:#F7C86B;--sfNearB:#FFF7E8;--sfNearL:#F8E3B5;--sfNearT:#86560F;
+  --sfOk:#8FD6AB;--sfOkB:#EEF9F2;--sfOkL:#CDEEDA;--sfOkT:#2C7A4B;--sfTl:#7FD4D5;--sfTlB:#EFFAFA;--sfTlL:#CDEFEF;--sfTlT:#35676A;
+  --sfCl:#C9B8EE;--sfClB:#F6F2FE;--sfClL:#E4DAFA;--sfClT:#5A3EAE;--sfDead:#C6CCD5;--sfDeadB:#F3F5F8;--sfDeadL:#E1E5EA;--sfDeadT:#475467;--sfInk:#34405A}
+/* dashboard cards */
+.ov-kpi::before{display:none}
+.ov-kpi{border:1px solid #EDF0F3;box-shadow:0 6px 18px -12px rgba(52,64,90,.18)}
+.ov-kh{justify-content:flex-start;gap:8px;font-size:13.5px}
+.ov-ki{order:-1;width:26px;height:26px;border-radius:50%}
+.ov-ki .i{width:14px;height:14px}
+.ov-kpi.k-good .ov-ki{background:var(--sfOkB);color:var(--sfOkT)}.ov-kpi.k-good .ov-kh{color:var(--sfOkT)}.ov-kpi.k-good .ov-kb i{background:var(--sfOk)}
+.ov-kpi.k-prog .ov-ki{background:var(--sfTlB);color:var(--sfTlT)}.ov-kpi.k-prog .ov-kh{color:var(--sfTlT)}.ov-kpi.k-prog .ov-kb i{background:var(--sfTl)}
+.ov-kpi.k-warn .ov-ki{background:var(--sfNearB);color:var(--sfNearT)}.ov-kpi.k-warn .ov-kh{color:var(--sfNearT)}.ov-kpi.k-warn .ov-kb i{background:var(--sfNear)}
+.ov-kpi.k-idle .ov-ki{background:var(--sfDeadB);color:var(--sfDeadT)}.ov-kpi.k-idle .ov-kb i{background:var(--sfDead)}
+.ov-kpi > b{font-weight:700;color:var(--sfInk)}
+.ov-seg span{color:#2E3A4F;font-weight:700}
+/* count list rows: keep the thin line, in pastel */
+.pi.st-free{box-shadow:inset 4px 0 0 #9DB9DC}
+.pi.st-short{box-shadow:inset 4px 0 0 var(--sfNow)}
+.pi.st-over{box-shadow:inset 4px 0 0 var(--sfNear)}
+.pi.st-match{box-shadow:inset 4px 0 0 var(--sfOk)}
+.pi.st-skip{box-shadow:inset 4px 0 0 #C9B8EE}
+.ls-t tr.on td:first-child,.ls-t tr.ls-main.on td:first-child{box-shadow:inset 4px 0 0 var(--sfOk)}
+/* soft LIVE pill */
+.tb-live{background:#F3F5F8;color:#475467;box-shadow:inset 0 0 0 1px #E1E5EA}
+.tb-live .tdot{background:#C6CCD5;opacity:1}
+.tb-live[data-mode=online]{background:#EEF9F2;color:#2C7A4B;box-shadow:inset 0 0 0 1px #CDEEDA}
+.tb-live[data-mode=online] .tdot{background:#3FBF77;box-shadow:0 0 0 3px #D3F0DE}
+.tb-live[data-mode=offline],.tb-live[data-mode=local]{background:#FFF7E8;color:#86560F;box-shadow:inset 0 0 0 1px #F8E3B5}
+.tb-live[data-mode=offline] .tdot,.tb-live[data-mode=local] .tdot{background:#F7C86B}
+.tb-live[data-mode=slow],.tb-live[data-mode=error]{background:#FFF3F5;color:#A23A50;box-shadow:inset 0 0 0 1px #FFD9DF}
+.tb-live[data-mode=slow] .tdot,.tb-live[data-mode=error] .tdot{background:#F4919A}
+.tb-live[data-mode=readonly]{background:#F3F5F8;color:#475467}
+@media(max-width:959px){.tb-live{width:34px;height:34px}}
 </style>
 <link rel="icon" type="image/png" href="img/bunny.png">
 </head>
@@ -4243,7 +4278,7 @@ function stRender() {
 }
 /* Overview: the list in use, how far the count is, and which product groups are left */
 let ovAll = false, ovSort = 'shelf';
-const OVC = {counted: ['Counted', '#12b76a'], prog: ['In progress', '#62C9CA'], none: ['Not counted', '#eaecf0']};
+const OVC = {counted: ['Counted', '#8FD6AB'], prog: ['In progress', '#7FD4D5'], none: ['Not counted', '#eaecf0']};
 function ovRender(c) {
   const br = S.settings.branch, L = P.count || null;
   $('#ovEmpty').hidden = !!L; $('#ovBody').hidden = !L;
