@@ -490,8 +490,43 @@ table.t th.tph button{min-height:0;margin:0 0 1px -5px;padding:3px 14px 3px 5px}
 .rx>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--ink2)}.rx .ni{width:76px}.rx .pc{display:inline-flex;align-items:center;gap:8px;font-weight:700}.rx p{margin:0;font-size:13px;color:var(--mut);align-self:center}
 @media(max-width:1340px) and (min-width:761px){.fp{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}}
 @media(max-width:760px){.sg td.stc{align-items:center}.tp{margin:0 4px 0 0}.rl.r3{grid-template-columns:1fr}.rl.r3 label small{min-height:0}}
+/* ================= Soft look for Suggest order (pastel colours from the logo, no coloured line on the left) ================= */
+:root{--sfNow:#F4919A;--sfNowB:#FFF0F3;--sfNowL:#FFD0D8;--sfNowT:#9E2F45;
+  --sfNear:#F7C86B;--sfNearB:#FFF6E3;--sfNearL:#F7DFA9;--sfNearT:#7A4A0C;
+  --sfOk:#93D8AE;--sfOkB:#EAF7EF;--sfOkL:#C3E9D1;--sfOkT:#1F6B40;
+  --sfDead:#C6CCD5;--sfDeadB:#F2F4F7;--sfDeadL:#DDE2E8;--sfDeadT:#475467}
+/* no coloured line on the left of the product rows */
+table.t tbody tr td:first-child{box-shadow:none!important}
+.sg tbody tr{box-shadow:none!important}
+/* status buttons: white with a pastel dot, the chosen one softly tinted; dark numbers */
+.k-now{--k:var(--sfNow);--kt:var(--sfNowT);--kb:var(--sfNowB);--kl:var(--sfNowL)}.k-near{--k:var(--sfNear);--kt:var(--sfNearT);--kb:var(--sfNearB);--kl:var(--sfNearL)}
+.k-ok{--k:var(--sfOk);--kt:var(--sfOkT);--kb:var(--sfOkB);--kl:var(--sfOkL)}.k-dead{--k:var(--sfDead);--kt:var(--sfDeadT);--kb:var(--sfDeadB);--kl:var(--sfDeadL)}
+#sKp .kc{border-color:#E3E8EC}
+#sKp .kc .t{font-weight:600;color:var(--ink2)}
+#sKp .kc b{font-weight:700;color:var(--ink)}
+#sKp .kc[aria-pressed=true]{background:var(--kb);border-color:var(--kl);box-shadow:inset 0 0 0 1px var(--kl)}
+#sKp .kc[aria-pressed=true] .t,#sKp .kc[aria-pressed=true] b{color:var(--kt)}
+#sKp .kc:hover{background:#FAFBFC}
+#sKp .kc[aria-pressed=true]:hover{background:var(--kb)}
+/* money: one quiet line, only the amount in dark pink */
+.kp-sum{gap:5px;min-height:30px;padding:0 4px;background:none;border-radius:0;color:var(--mut);font-weight:500}
+.kp-sum b{font-weight:700;color:var(--sfNowT)}
+.kp-sum small{font-weight:500;color:var(--mut)}
+.kp-sum::before{width:18px;height:18px}
+@media(max-width:900px){.kp-sum{justify-content:flex-start;padding:2px 4px 0;min-height:0}}
+/* status labels in the rows and on the Orders page */
+.pill{font-weight:600;background:var(--sfDeadB);color:var(--sfDeadT)}
+.p-now,.p-late{background:var(--sfNowB);color:var(--sfNowT)}.p-near,.p-part{background:var(--sfNearB);color:var(--sfNearT)}.p-ok,.p-done{background:var(--sfOkB);color:var(--sfOkT)}
+.pill i{background:currentColor;opacity:.7}
+.p-now i,.p-late i{background:var(--sfNow);opacity:1}.p-near i,.p-part i{background:var(--sfNear);opacity:1}.p-ok i,.p-done i{background:var(--sfOk);opacity:1}
+/* dots in the Status list on the left */
+.c-now i,i.c-now{background:var(--sfNow)}.c-near i,i.c-near,.c-slow i{background:var(--sfNear)}.c-ok i,i.c-ok{background:var(--sfOk)}.c-dead i,i.c-dead{background:var(--sfDead)}
+/* no bright red numbers in the list: stock 0 and days left stay dark, "POS is negative" is a small soft tag */
+#sTbl b.v.red{color:var(--ink)!important}
+#sTbl td small.am{display:table;margin:4px 0 0 auto;padding:0 5px;border-radius:6px;font-size:11.5px;background:var(--sfNearB);color:var(--sfNearT);font-weight:600}
+@media(max-width:760px){#sTbl td small.am{display:inline-block}}
 </style>
-<link rel="icon" type="image/png" href="img/bunny.png">
+<link rel="icon\" type="image/png" href="img/bunny.png">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -866,7 +901,7 @@ function renderSuggest() {
   const L = sorted(base.filter(r => inSt(r, F.st))), show = L.slice(0, F.n);
   $('#sCnt').textContent = R ? STS.find(s => s[0] === F.st)[1] + ' · ' + pl(L.length, 'item') : '';
   { const pk = ['now', 'near', 'ok', 'dead'].includes(F.st); $('#sCnt').hidden = pk; const sm = $('#sSum'); sm.hidden = !(R && pk && L.length);
-    if (!sm.hidden) { const t = String(sub[F.st] || ''); sm.innerHTML = esc(t.charAt(0).toUpperCase() + t.slice(1)) + ' <small>· ' + pl(L.length, 'product') + '</small>' } }
+    if (!sm.hidden) { const t = String(sub[F.st] || ''); sm.innerHTML = esc(t.charAt(0).toUpperCase() + t.slice(1)).replace(/(\$[\d,.]+)/, '<b>$1</b>') + ' <small>· ' + pl(L.length, 'product') + '</small>' } }
   if (!R || !L.length) {
     const wait = !R && !X.err;
     $('#sTbl').innerHTML = '<tbody><tr style="display:table-row"><td class="emp" style="text-align:center!important">' + (wait ? ic('clock') + '<b>Loading stock and sales…</b>' : X.err ? ic('warn') + '<b>Could not load the POS data</b>' + esc(X.err) : ic('ok') + '<b>' + (F.st === 'now' ? 'Nothing to order now' : 'No products here') + '</b>' + (F.q || F.sup || F.grp || F.abc ? 'Try another search, supplier, group or ABC class.' : '')) + '</td></tr></tbody>';
