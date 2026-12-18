@@ -703,6 +703,18 @@ td small.okc{color:var(--ok);font-weight:700}
 .p-nodata,.p-near,.p-part{background:var(--sfNearB);color:var(--sfNearT)}.p-nodata i,.p-near i,.p-part i{background:var(--sfNear)}
 .p-next,.p-way{background:var(--sfTlB);color:var(--sfTlT)}.p-next i,.p-way i{background:var(--sfTl)}
 .p-miss{background:var(--sfDeadB);color:var(--sfDeadT)}.p-miss i{background:var(--sfDead)}
+/* simple view: To do with one button, a short scheme page, the rest folded */
+.tdb{display:inline-flex;align-items:center;height:32px;padding:0 15px;border-radius:999px;background:var(--ac);color:#0E3637;font-size:13px;font-weight:700;white-space:nowrap}
+.td1.r .tdb{background:#FFE4E8;color:#A23A50}.td1.y .tdb{background:#FFF1D6;color:#86560F}
+.hero .lsub{margin-top:2px;font-size:14px;font-weight:600;color:var(--mut)}.hero .lsub.am{color:var(--sfNowT)}.hero .lsub.ok{color:var(--sfOkT)}
+.hero h4 .km{margin-left:8px;font-weight:500}
+.rwl2{padding:2px 20px 8px}.rwr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--ln2)}.rwr:first-child{border-top:0}
+.rwr b{display:block;font-size:14.5px;font-weight:700;color:var(--sfInk);line-height:1.35}.rwr small{display:block;margin-top:2px;font-size:13px;color:var(--mut);line-height:1.45}.rwr .n{text-align:right;white-space:nowrap}.rwr .n small.red{color:var(--sfNowT)}.rwr .n small.okc{color:var(--sfOkT);font-weight:700}.rwr .pill.sm{margin-left:4px}.rwr .btn{flex:none}
+.fdh{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:18px;padding:15px 20px;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
+.fdh .fdt{display:flex;align-items:center;gap:10px;font-size:15.5px;font-weight:700}.fdh .fdt small{font-size:13px;font-weight:500;color:var(--mut)}.fdh .fdt .km{font-size:13px;font-weight:500;color:var(--mut)}
+.fdh>.i{color:var(--mut);transition:transform .15s}.fdh[aria-expanded=true]>.i{transform:rotate(180deg)}.fdh:hover{background:#FAFBFC}
+.fdb{margin-top:18px;display:grid;gap:18px}.fdb>.dg{margin-top:0}.mact{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:760px){#lKp{display:none!important}.stb td[data-l="Reward now"]{display:none}.stb td[data-l="Reward at target"]{grid-column:2/-1}.rwl2{padding:2px 16px 8px}.fdh{padding:14px 16px}.tdb{height:30px;padding:0 13px}}
 /* a stock order counted in another month */
 .pill.sm{height:21px;padding:0 8px;gap:5px;margin-left:6px;font-size:11.5px;vertical-align:1px}.pill.sm i{width:6px;height:6px}
 #mF .wf{grid-column:1/-1}@media(max-width:560px){#mF .fr{grid-template-columns:minmax(0,1fr)}}#mF .dact{position:sticky;bottom:-16px;margin:18px -22px -22px;padding:14px 22px 16px;background:#fff;border-top:1px solid var(--ln);border-radius:0 0 22px 22px}
@@ -818,17 +830,18 @@ h1,.gh h3,.sb b.l{font-weight:700}
   </div></div></header>
 <main>
   <section id="v-list" hidden>
-    <div id="lList"><div class="lay">
+    <div id="lList">
+        <header class="hd"><div><h1>Schemes<span class="km">កម្មវិធី Scheme របស់ក្រុមហ៊ុន</span></h1></div>
+          <div class="r"><button type="button" class="btn" id="lImp" hidden><svg class="i"><use href="#i-file"/></svg>Add from file</button><input type="file" id="lFile" accept=".json,application/json" hidden><button type="button" class="btn" id="lXls"><svg class="i"><use href="#i-down"/></svg>Excel</button><a class="btn pri" id="lNew" href="#new" hidden><svg class="i"><use href="#i-plus"/></svg>New scheme</a></div></header>
+        <div class="note" id="lNote" hidden></div>
+        <div id="lDo"></div>
+      <div class="lay">
       <aside class="fp" id="lFp" aria-label="Filters">
         <div class="fs fq"><h4>Search</h4><div class="qs"><svg class="i"><use href="#i-search"/></svg><input type="search" id="lQ" placeholder="Scheme or company" aria-label="Search schemes" autocomplete="off"></div><button type="button" class="btn ftg" id="lFtg">Filters</button></div>
         <div class="fs st"><h4>Status</h4><div class="sl" id="lSt" role="radiogroup" aria-label="Status"></div></div>
         <div class="fs"><h4>Company</h4><div class="sel" id="lSupW"><select id="lSup" aria-label="Company"></select></div></div>
       </aside>
       <div>
-        <header class="hd"><div><h1>Schemes<span class="km">កម្មវិធី Scheme របស់ក្រុមហ៊ុន</span></h1></div>
-          <div class="r"><button type="button" class="btn" id="lImp" hidden><svg class="i"><use href="#i-file"/></svg>Add from file</button><input type="file" id="lFile" accept=".json,application/json" hidden><button type="button" class="btn" id="lXls"><svg class="i"><use href="#i-down"/></svg>Excel</button><a class="btn pri" id="lNew" href="#new" hidden><svg class="i"><use href="#i-plus"/></svg>New scheme</a></div></header>
-        <div class="note" id="lNote" hidden></div>
-        <div id="lDo"></div>
         <div class="kp" id="lKp"></div>
         <div class="card gr scl"><div class="gh"><h3 id="lTi">Schemes</h3></div><div class="tw"><table class="t stb" id="lTbl"></table></div></div>
       </div></div></div>
@@ -1159,22 +1172,23 @@ const REM = 10;   /* days before a month or a scheme ends */
 let doAll = false;
 function todoL() {
   const R = [], A = all().map(s => ({s, o: calcS(s)})), S = A.flatMap(({s, o}) => slots(o).map(x => ({s, x}))), rw = ACC.has('rewards'), get = can('sc.get') && rw, sum = L => usx(sumA(L, y => y.x.amt)), nm = L => [...new Set(L.map(y => y.s.n))].slice(0, 3).map(esc).join(', ');
-  const add = (f, c, i, h, t, k) => { const L = S.filter(y => f(y.x)); if (L.length) R.push({c, i, h, t: t(L.length) + (L.some(y => y.x.amt > .004) ? ': ' + sum(L) : ''), sm: k + ' · ' + nm(L)}) };
-  if (rw) add(isMine, 'r', 'ok', '#rewards/mine', n => pl(n, 'reward') + (n === 1 ? ' waits' : ' wait') + ' for you to confirm', 'រង់ចាំអ្នកបញ្ជាក់');
-  if (get) add(x => x.st === 'back', 'r', 'undo', '#rewards/back', n => pl(n, 'reward') + (n === 1 ? ' was' : ' were') + ' sent back', 'ត្រូវកែ');
-  if (rw) add(x => x.late, 'r', 'clock', '#rewards/claim', n => pl(n, 'payment') + (n === 1 ? ' is' : ' are') + ' late', 'ក្រុមហ៊ុនបង់យឺត');
-  if (get) add(x => x.st === 'wait' && x.miss, 'y', 'cam', '#rewards/wait', n => pl(n, 'reward') + (n === 1 ? ' needs' : ' need') + ' a photo or an invoice', 'ត្រូវបន្ថែមឯកសារ');
-  if (isGM()) { const W = A.flatMap(({s}) => Object.keys(s.mv || {}).filter(c => s.mv[c] && s.mv[c].st === 'w').map(c => ({s, c}))); if (W.length) R.push({c: 'r', i: 'ok', h: '#s/' + W[0].s.id, t: pl(W.length, 'stock order') + (W.length === 1 ? ' waits' : ' wait') + ' for you: count in another month', sm: 'រង់ចាំអ្នកអនុម័ត · ' + [...new Set(W.map(y => esc(y.s.n)))].slice(0, 3).join(', ')}) }
+  const add = (f, c, i, h, t, k, b) => { const L = S.filter(y => f(y.x)); if (L.length) R.push({c, i, h, b, t: t(L.length) + (L.some(y => y.x.amt > .004) ? ': ' + sum(L) : ''), sm: k + ' · ' + nm(L)}) };
+  if (rw) add(isMine, 'r', 'ok', '#rewards/mine', n => pl(n, 'reward') + (n === 1 ? ' waits' : ' wait') + ' for you to confirm', 'រង់ចាំអ្នកបញ្ជាក់', 'Check');
+  if (get) add(x => x.st === 'back', 'r', 'undo', '#rewards/back', n => pl(n, 'reward') + (n === 1 ? ' was' : ' were') + ' sent back', 'ត្រូវកែ', 'Fix');
+  if (rw) add(x => x.late, 'r', 'clock', '#rewards/claim', n => pl(n, 'payment') + (n === 1 ? ' is' : ' are') + ' late', 'ក្រុមហ៊ុនបង់យឺត', 'Open');
+  if (get) add(x => x.st === 'wait' && x.miss, 'y', 'cam', '#rewards/wait', n => pl(n, 'reward') + (n === 1 ? ' needs' : ' need') + ' a photo or an invoice', 'ត្រូវបន្ថែមឯកសារ', 'Add');
+  if (get) add(x => x.st === 'due', '', 'gift', '#rewards/due', n => pl(n, 'reward') + ' to collect', 'ត្រូវទារពីក្រុមហ៊ុន', 'Claim');
+  if (isGM()) { const W = A.flatMap(({s}) => Object.keys(s.mv || {}).filter(c => s.mv[c] && s.mv[c].st === 'w').map(c => ({s, c}))); if (W.length) R.push({c: 'r', i: 'ok', h: '#s/' + W[0].s.id, b: 'Check', t: pl(W.length, 'stock order') + (W.length === 1 ? ' waits' : ' wait') + ' for you: count in another month', sm: 'រង់ចាំអ្នកអនុម័ត · ' + [...new Set(W.map(y => esc(y.s.n)))].slice(0, 3).join(', ')}) }
   if (mayMv()) A.forEach(({s, o}) => { const M = s.mv || {}, b = Object.keys(M).filter(c => M[c] && M[c].st === 'back'), P = mvMs(o), lt = o.h && P.length && today() <= addD(o.end, LATE + 7) ? (o.h.LT || []).filter(v => !v.g) : [];
-    if (b.length) R.push({c: 'r', i: 'undo', h: '#s/' + s.id, t: esc(s.n) + ': ' + b.map(esc).join(', ') + ' sent back', sm: 'ត្រូវកែ · count in another month'});
-    if (lt.length) R.push({c: 'y', i: 'truck', h: '#s/' + s.id, t: esc(s.n) + ': ' + pl(lt.length, 'stock order') + ' arrived after the end', sm: 'មកដល់ក្រោយថ្ងៃបញ្ចប់ · count in ' + mLab(P[P.length - 1]) + '?'}) });
-  A.forEach(({s, o}) => o.steps.filter(x => x.days <= REM).forEach(x => R.push({c: 'y', i: 'target', h: '#s/' + s.id, t: esc(s.n) + ': buy ' + vt(o.C, x.gap) + ' more by ' + dmy(x.by), sm: 'នៅសល់ ' + x.days + ' ថ្ងៃ · ' + (x.days ? pl(x.days, 'day') + ' left' : 'last day') + (x.gain > .004 ? ' · reward +' + usx(x.gain) : '')})));
-  if (can('sc.buy')) A.forEach(({s, o}) => { const L = cmpL(s, o); if (L.length) R.push({c: '', i: 'swap', h: '#s/' + s.id, t: esc(s.n) + ': compare ' + L.map(m => mLab(m)).join(', ') + ' with the company', sm: 'ផ្ទៀងផ្ទាត់លេខទិញជាមួយក្រុមហ៊ុន'}) });
+    if (b.length) R.push({c: 'r', i: 'undo', h: '#s/' + s.id, b: 'Fix', t: esc(s.n) + ': ' + b.map(esc).join(', ') + ' sent back', sm: 'ត្រូវកែ · count in another month'});
+    if (lt.length) R.push({c: 'y', i: 'truck', h: '#s/' + s.id, b: 'Count', t: esc(s.n) + ': ' + pl(lt.length, 'stock order') + ' arrived after the end', sm: 'មកដល់ក្រោយថ្ងៃបញ្ចប់ · count in ' + mLab(P[P.length - 1]) + '?'}) });
+  A.forEach(({s, o}) => o.steps.filter(x => x.days <= REM).forEach(x => R.push({c: 'y', i: 'target', h: '#s/' + s.id, b: 'Open', t: esc(s.n) + ': buy ' + vt(o.C, x.gap) + ' more by ' + dmy(x.by), sm: 'នៅសល់ ' + x.days + ' ថ្ងៃ · ' + (x.days ? pl(x.days, 'day') + ' left' : 'last day') + (x.gain > .004 ? ' · reward +' + usx(x.gain) : '')})));
+  if (can('sc.buy')) A.forEach(({s, o}) => { const L = cmpL(s, o); if (L.length) R.push({c: '', i: 'swap', h: '#s/' + s.id + '/more', b: 'Compare', t: esc(s.n) + ': compare ' + L.map(m => mLab(m)).join(', ') + ' with the company', sm: 'ផ្ទៀងផ្ទាត់លេខទិញជាមួយក្រុមហ៊ុន'}) });
   return R;
 }
 function renderTodo() {
   const R = todoL(), N = 3, L = doAll || R.length <= N + 1 ? R : R.slice(0, N);
-  $('#lDo').innerHTML = !R.length ? '' : '<div class="card gr td0"><div class="sec"><h3>To do<span class="km">ត្រូវធ្វើ</span></h3></div>' + L.map(r => '<a class="td1 ' + r.c + '" href="' + r.h + '">' + ic(r.i) + '<div><b>' + r.t + '</b><small>' + r.sm + '</small></div><svg class="i go"><use href="#i-arr"/></svg></a>').join('') + (L.length < R.length ? '<button type="button" class="more" id="doM">Show all ' + R.length + '</button>' : '') + '</div>';
+  $('#lDo').innerHTML = !R.length ? '' : '<div class="card gr td0"><div class="sec"><h3>To do<span class="km">ត្រូវធ្វើ</span></h3></div>' + L.map(r => '<a class="td1 ' + r.c + '" href="' + r.h + '">' + ic(r.i) + '<div><b>' + r.t + '</b><small>' + r.sm + '</small></div>' + (r.b ? '<span class="tdb">' + r.b + '</span>' : '<svg class="i go"><use href="#i-arr"/></svg>') + '</a>').join('') + (L.length < R.length ? '<button type="button" class="more" id="doM">Show all ' + R.length + '</button>' : '') + '</div>';
   if ($('#doM')) $('#doM').addEventListener('click', () => { doAll = true; renderTodo() });
 }
 function renderList() {
@@ -1238,7 +1252,7 @@ function stepH(s, o) {
     H.push(bx('', 'target', en, k, sm.join(' ')));
   });
   if (o.pend) { const ms = o.pm.map(m => mLab(m)).join(' and '), lf = Math.max(0, o.T - o.V + o.pend);
-    H.push('<div class="sb y">' + ic('truck') + '<div style="flex:1"><b class="l">' + vt(o.C, o.pend) + ' is in HangPopok but not in the company’s number yet (' + ms + ').</b>' + km('មាន ' + vt(o.C, o.pend) + ' ក្នុង HangPopok ប៉ុន្តែមិនទាន់មានក្នុងលេខរបស់ក្រុមហ៊ុនទេ។ សូមផ្ញើបញ្ជីទំនិញនេះឱ្យក្រុមហ៊ុនពិនិត្យ។') + '<small>Send them the stock orders. ' + (o.T && lf > EPS ? 'If they do not count it, ' + vt(o.C, lf) + ' is left to buy, not ' + vt(o.C, o.left) + '.' : '') + '</small>' + (s.sup && o.h && o.h.L.length ? '<button type="button" class="btn sm" data-d="copyo" style="margin-top:10px">' + ic('copy', 15) + 'Copy stock orders</button>' : '') + '</div></div>') }
+    H.push('<div class="sb y">' + ic('truck') + '<div style="flex:1"><b class="l">' + vt(o.C, o.pend) + ' is in HangPopok but not in the company’s number yet (' + ms + ').</b>' + km('មាន ' + vt(o.C, o.pend) + ' ក្នុង HangPopok ប៉ុន្តែមិនទាន់មានក្នុងលេខរបស់ក្រុមហ៊ុនទេ។ សូមផ្ញើបញ្ជីទំនិញនេះឱ្យក្រុមហ៊ុនពិនិត្យ។') + '<small>Send them the stock orders. Their number goes in More details. ' + (o.T && lf > EPS ? 'If they do not count it, ' + vt(o.C, lf) + ' is left to buy, not ' + vt(o.C, o.left) + '.' : '') + '</small>' + (s.sup && o.h && o.h.L.length ? '<button type="button" class="btn sm" data-d="copyo" style="margin-top:10px">' + ic('copy', 15) + 'Copy stock orders</button>' : '') + '</div></div>') }
   /* steps: how much more to the next step */
   let tOpen = false;
   if (o.st === 'run') o.L.filter(x => x.b.t === 'tier' && x.b.when !== 'i' && x.tr && x.tr.nx && !x.done && !x.next && (!x.m || x.m.st === 'now')).forEach(x => {
@@ -1280,29 +1294,58 @@ function renderDet() {
   const anyM = (s.ben || []).some(x => x.when === 'm'), anyE = (s.ben || []).some(x => x.when !== 'm'), cell = (bn, m) => { const L = slots(o).filter(y => y.b === bn && (m ? y.m && y.m.i === m.i : !y.m)); return L.length ? L.map(x => cellH(x, o)).join('<br>') : '<span class="mut">–</span>' }, xv = x => x.cond && !x.got && !x.cl ? 0 : x.got || x.cl ? x.amt : x.now;
   const fl = bn => sumA(o.L.filter(y => y.b === bn), y => y.full), nr = o.nr, per = nr ? (C ? nr.ctn : nr.usd) : 0, tm = o.n ? o.T / o.n : 0, rt = per > 0 ? tm / per : 0;
   const pics = PICS.get(s.id), qs = s.qs || [];
-  $('#lDet').innerHTML = '<div style="margin-bottom:14px"><a class="btn sm" href="#list">‹ All schemes</a></div><div class="card gr"><div class="dh"><div><h2>' + esc(s.n) + tagH(o) + '</h2><div class="meta"><span>' + supH(s) + '</span><span><b>' + perTx(s) + '</b> · ' + pl(o.n, 'month') + '</span><span><b' + (o.st === 'run' && o.days <= SOON ? ' style="color:var(--wn)"' : '') + '>' + dayTx(o) + '</b></span>' + ((s.br || []).length ? '<span>' + s.br.map(esc).join(' + ') + '</span>' : '') + '</div></div><div class="r">' + (ed ? b('del', 'trash', 'Delete', 'dang') + (o.fin ? b('unfin', 'undo', 'Undo finish') : o.st === 'run' ? b('fin', 'ok', 'Finish early') : '') + b('again', 'copy', o.fin ? 'Start next scheme' : 'Use again') + b('edit', 'edit', 'Edit', 'pri') : '') + '</div></div>' +
-    (!chose(s) && s.sup && ed ? '<div style="padding:16px 22px;border-bottom:1px solid var(--ln)"><div class="sb y">' + ic('alert') + '<div style="flex:1"><b class="l">Every product of this company counts now. Is that right?</b><span class="km">ឥឡូវនេះ រាប់ទំនិញទាំងអស់របស់ក្រុមហ៊ុន។ តើត្រឹមត្រូវទេ?</span><a class="btn sm pri" style="margin-top:10px" href="#edit/' + s.id + '/products">Choose products</a></div></div></div>' : '') +
-    '<div class="hero"><div><h4>Bought</h4><div class="bg">' + (o.known ? vt(C, o.V) : '–') + ' <em>of ' + vt(C, o.T) + '</em></div>' + barH(o) + '<div class="ft">' + (o.T && o.left ? '<span>Left to buy <b>' + vt(C, o.left) + '</b></span>' : '') + (o.st === 'run' && o.left ? '<span>Should be at <b>' + vt(C, C ? Math.round(o.exp * 10) / 10 : Math.round(o.exp)) + '</b> today</span>' : '') + (C && o.A ? '<span>Worth <b>' + usx(o.A) + '</b></span>' : '') + '</div></div>' +
-    '<div class="rw"><div><h4>Reward now</h4><div class="bg">' + (o.known || o.now ? usx(o.now) : '–') + '</div></div>' + ic('arr', 22) + '<div><h4>Reward at target</h4><div class="bg" style="color:#1D2939">' + fullTx(o) + '</div></div></div></div>' +
+  const fo1 = FO[s.id] || (FO[s.id] = {}), mon = monL(s, o), lt = hp && o.h.LT ? o.h.LT.length : 0, nSo = hp ? o.h.L.length + lt : 0;
+  const fold = (k, i, t, sm) => '<button type="button" class="card fdh" data-fold="' + k + '" aria-expanded="' + !!fo1[k] + '"><span class="fdt">' + ic(i) + t + '<small>' + sm + '</small></span>' + ic('car', 20) + '</button>';
+  $('#lDet').innerHTML = '<div style="margin-bottom:14px"><a class="btn sm" href="#list">‹ All schemes</a></div><div class="card gr"><div class="dh"><div><h2>' + esc(s.n) + tagH(o) + '</h2><div class="meta"><span>' + supH(s) + '</span><span><b>' + perTx(s) + '</b> · ' + pl(o.n, 'month') + '</span><span><b' + (o.st === 'run' && o.days <= SOON ? ' style="color:var(--wn)"' : '') + '>' + dayTx(o) + '</b></span>' + ((s.br || []).length ? '<span>' + s.br.map(esc).join(' + ') + '</span>' : '') + '</div></div><div class="r">' + (ed ? b('edit', 'edit', 'Edit', 'pri') : '') + '</div></div>' +
+    (!chose(s) && s.sup && ed ? '<div style="padding:16px 22px;border-bottom:1px solid var(--ln)"><div class="sb y">' + ic('alert') + '<div style="flex:1"><b class="l">Every product of this company counts now. Is that right?</b><span class="km">ឥឡូវនេះ រាប់ទំនិញទាំងអស់របស់ក្រុមហ៊ុន។ តើត្រឹមត្រូវទេ?</span><a class="btn sm pri" style="margin-top:10px" href="#edit/' + s.id + '/products">Choose products</a></div></div></div>' : '') + heroS(s, o) +
     '<div class="stp">' + stepH(s, o) + '</div></div>' +
-    '<div class="dg"><div><div class="card gr"><div class="sec"><h3>Purchases by month</h3>' + (o.fin ? '<div class="r"><span class="mut" style="font-size:13.5px">Counted until ' + dmy(o.fin) + '</span></div>' : '') + '</div><div class="tw sc"><table class="t"><thead><tr><th>Month</th><th class="n">Target</th>' + (hp ? '<th class="n">HangPopok</th>' : '') + '<th class="n">' + (hp ? 'Company’s number' : 'Bought' + (C ? ' (ctn)' : ' ($)')) + '</th>' + (uq ? '<th class="n">Bought ($)</th>' : '') + (hp ? '<th class="n">Difference</th>' : '') + '<th class="n">Left</th></tr></thead><tbody>' + o.M.filter(m => !m.cut).map(mrow).join('') + trow + '</tbody></table></div>' +
-    (hp || by ? '<div class="hlp">' + (hp ? (shift ? '<b style="font-weight:600;color:var(--ink2)">' + esc(shift) + '</b><br>' : '') + 'The app uses the company’s number. While a month is running, it uses HangPopok when that is higher.' : s.sup && hpOn ? 'HangPopok has no stock order from this company name. Check the company in Edit.' : !s.sup ? 'Choose the company in Edit, so HangPopok can fill in the purchases.' : 'Type the number from the company’s app, or add up your invoices.') + (hp && C && o.h.np.length ? ' ' + pl(o.h.np.length, 'product') + ' without a carton size ' + (o.h.np.length === 1 ? 'is' : 'are') + ' not counted. Set it in the Order app.' : '') + '</div>' : '') + '</div>' +
-    '<div class="card gr"><div class="sec"><h3>Rewards</h3></div><div class="tw sc"><table class="t rwt"><thead><tr><th>Reward</th>' + (anyM ? o.M.filter(m => !m.cut).map(m => '<th class="c">' + mLab(m) + '</th>').join('') : '') + (anyE ? '<th class="c">' + (anyM ? 'At the end' : 'Now') + '</th>' : '') + '<th class="n">At target</th></tr></thead><tbody>' +
+    (mon ? '<div class="dg"><div>' + rewL(s, o) + '</div><div>' + mon + '</div></div>' : '<div style="margin-top:18px">' + rewL(s, o) + '</div>') +
+    (nSo ? fold('so', 'tbl', 'Stock orders', pl(nSo, 'stock order') + (lt ? ' · ' + lt + ' arrived late' : '')) + (fo1.so ? '<div class="fdb">' + (hp && o.h.LT && o.h.LT.length ? ltCard(s, o) : '') + (hp && o.h.L.length ? '<div class="card gr"><div class="sec"><h3>Stock orders in HangPopok</h3><div class="r"><span class="mut" style="font-size:13.5px">' + pl(o.h.L.length, 'stock order') + '</span></div></div><div class="tw sc"><table class="t"><thead><tr><th>Date</th><th>Code</th><th class="n">Products</th><th class="n">Cartons</th><th class="n">Counted</th>' + (o.h.L.some(v => v.on) ? '<th class="n">Other</th>' : '') + '</tr></thead><tbody>' + o.h.L.slice(0, soN).map(v => soH(v, o.h.L.some(y => y.on), s, mayMv() && mvMs(o).length > 1)).join('') + '</tbody></table></div>' + (o.h.L.length > soN ? '<button type="button" class="more" data-d="more">Show all ' + o.h.L.length + '</button>' : '') + '</div>' : '') + '</div>' : '') : '') +
+    (ed || by ? fold('more', 'dots', 'More details', 'ព័ត៌មានបន្ថែម') + (fo1.more ? '<div class="fdb">' + (ed ? '<div class="card"><div class="cb mact">' + (o.fin ? b('unfin', 'undo', 'Undo finish') : o.st === 'run' ? b('fin', 'ok', 'Finish early') : '') + b('again', 'copy', o.fin ? 'Start next scheme' : 'Use again') + b('del', 'trash', 'Delete', 'dang') + '</div></div>' : '') +
+      '<div class="dg"><div>' + '<div class="card gr"><div class="sec"><h3>Purchases by month</h3>' + (o.fin ? '<div class="r"><span class="mut" style="font-size:13.5px">Counted until ' + dmy(o.fin) + '</span></div>' : '') + '</div><div class="tw sc"><table class="t"><thead><tr><th>Month</th><th class="n">Target</th>' + (hp ? '<th class="n">HangPopok</th>' : '') + '<th class="n">' + (hp ? 'Company’s number' : 'Bought' + (C ? ' (ctn)' : ' ($)')) + '</th>' + (uq ? '<th class="n">Bought ($)</th>' : '') + (hp ? '<th class="n">Difference</th>' : '') + '<th class="n">Left</th></tr></thead><tbody>' + o.M.filter(m => !m.cut).map(mrow).join('') + trow + '</tbody></table></div>' +
+    (hp || by ? '<div class="hlp">' + (hp ? (shift ? '<b style="font-weight:600;color:var(--ink2)">' + esc(shift) + '</b><br>' : '') + 'The app uses the company’s number. While a month is running, it uses HangPopok when that is higher.' : s.sup && hpOn ? 'HangPopok has no stock order from this company name. Check the company in Edit.' : !s.sup ? 'Choose the company in Edit, so HangPopok can fill in the purchases.' : 'Type the number from the company’s app, or add up your invoices.') + (hp && C && o.h.np.length ? ' ' + pl(o.h.np.length, 'product') + ' without a carton size ' + (o.h.np.length === 1 ? 'is' : 'are') + ' not counted. Set it in the Order app.' : '') + '</div>' : '') + '</div>' + '<div class="card gr"><div class="sec"><h3>Rewards</h3></div><div class="tw sc"><table class="t rwt"><thead><tr><th>Reward</th>' + (anyM ? o.M.filter(m => !m.cut).map(m => '<th class="c">' + mLab(m) + '</th>').join('') : '') + (anyE ? '<th class="c">' + (anyM ? 'At the end' : 'Now') + '</th>' : '') + '<th class="n">At target</th></tr></thead><tbody>' +
     (s.ben || []).map(bn => '<tr><td class="rn"><b>' + esc(bn.n || 'Reward') + '</b><small>' + esc(ruleTx(bn)) + '</small></td>' + (anyM ? o.M.filter(m => !m.cut).map(m => '<td class="c">' + (bn.when === 'm' ? cell(bn, m) : '<span class="mut">–</span>') + '</td>').join('') : '') + (anyE ? '<td class="c">' + (bn.when !== 'm' ? cell(bn) : '<span class="mut">–</span>') + '</td>' : '') + '<td class="n"><b class="v">' + (fl(bn) > .004 ? usx(fl(bn)) : isGoods(bn) ? 'Goods' : '–') + '</b></td></tr>').join('') +
     '<tr class="sumr"><td>Total</td>' + (anyM ? o.M.filter(m => !m.cut).map(m => '<td class="c">' + usx(sumA(slots(o).filter(x => x.m && x.m.i === m.i), xv)) + '</td>').join('') : '') + (anyE ? '<td class="c">' + usx(sumA(slots(o).filter(x => !x.m), xv)) + '</td>' : '') + '<td class="n">' + usx(o.full) + '</td></tr></tbody></table></div>' +
-    (o.extra > .004 ? '<div class="hlp">' + usx(o.extra) + ' more needs another condition. Press it in the list when you did it.</div>' : '') + '</div>' +
-    (hp && o.h.LT && o.h.LT.length ? ltCard(s, o) : '') + (hp && o.h.L.length ? '<div class="card gr"><div class="sec"><h3>Stock orders in HangPopok</h3><div class="r"><span class="mut" style="font-size:13.5px">' + pl(o.h.L.length, 'stock order') + '</span></div></div><div class="tw sc"><table class="t"><thead><tr><th>Date</th><th>Code</th><th class="n">Products</th><th class="n">Cartons</th><th class="n">Counted</th>' + (o.h.L.some(v => v.on) ? '<th class="n">Other</th>' : '') + '</tr></thead><tbody>' + o.h.L.slice(0, soN).map(v => soH(v, o.h.L.some(y => y.on), s, mayMv() && mvMs(o).length > 1)).join('') + '</tbody></table></div>' + (o.h.L.length > soN ? '<button type="button" class="more" data-d="more">Show all ' + o.h.L.length + '</button>' : '') + '</div>' : '') +
-    '</div><div>' + simpleH(s, o) +
+    (o.extra > .004 ? '<div class="hlp">' + usx(o.extra) + ' more needs another condition. Press it in the list when you did it.</div>' : '') + '</div>' + '</div><div>' + simpleH(s, o) +
     (per > 0 && tm > 0 ? '<div class="card"><div class="sec"><h3>Is the target realistic?</h3></div><div class="cb"><dl class="kv"><dt>You normally sell</dt><dd>' + vt(C, C ? per : Math.round(per)) + ' a month</dd><dt>The target is</dt><dd>' + vt(C, C ? tm : Math.round(tm)) + ' a month</dd></dl><div class="sb ' + (rt <= 1.02 ? 'g' : 'y') + '" style="margin-top:12px">' + ic(rt <= 1.02 ? 'ok' : 'alert') + '<div style="font-size:14px;line-height:1.5">' + (rt <= 1.02 ? 'Your normal sales cover the target.' : 'The target is ' + Math.round((rt - 1) * 100) + '% more than you sell. The rest stays in stock.') + '</div></div><small class="mut" style="display:block;margin-top:9px;font-size:12.5px">Average of 30 and 90 days' + (C ? '' : ', at cost') + '.</small></div></div>' : '') +
     (s.sup && X.prods ? prodCard(s, ed) : '') +
     '<div class="card"><div class="sec"><h3>Ask the company</h3><div class="r">' + (qs.some(x => !x.d) ? '<button type="button" class="btn sm" data-d="copyq">' + ic('copy', 15) + 'Copy</button>' : '') + (by ? '<button type="button" class="btn sm" data-d="addq">' + ic('plus', 15) + 'Add</button>' : '') + '</div></div>' +
     (qs.length ? '<ul class="ql">' + qs.map((x, i) => '<li class="' + (x.d ? 'dn' : '') + '"><input type="checkbox" data-qd="' + i + '" data-f="qd' + i + '"' + (x.d ? ' checked' : '') + (by ? '' : ' disabled') + ' aria-label="Answered"><div class="qx">' + esc(x.q) + (x.k ? '<span class="km">' + esc(x.k) + '</span>' : '') + '</div>' + (by ? '<button type="button" class="x" data-qx="' + i + '" title="Remove" aria-label="Remove question">' + ic('x') + '</button>' : '<span></span>') + (by ? '<input class="in" data-qa="' + i + '" data-f="qa' + i + '" maxlength="300" value="' + esc(x.a || '') + '" placeholder="Answer" aria-label="Answer">' : x.a ? '<div style="grid-column:2/-1;font-weight:600">' + esc(x.a) + '</div>' : '') + '</li>').join('') + '</ul>' : '<div class="cb mut" style="font-size:14px">No questions.' + (by ? ' <button type="button" class="btn sm" data-d="usual" style="margin-left:8px">Add the usual questions</button>' : '') + '</div>') + '</div>' +
     '<div class="card"><div class="sec"><h3>Agreement photos</h3>' + (by ? '<div class="r"><button type="button" class="btn sm" data-d="pic">' + ic('cam', 15) + 'Add</button></div>' : '') + '</div><div class="cb">' + (!pics ? '<span class="mut" style="font-size:14px">Loading…</span>' : pics.length ? '<div class="phs">' + pics.map(p => '<div class="ph1"><button type="button" data-pz="' + p.id + '" aria-label="Open photo"><img src="' + p.d + '" alt=""></button>' + (by ? '<button type="button" class="x" data-px="' + p.id + '" aria-label="Delete photo">' + ic('x') + '</button>' : '') + '</div>').join('') + '</div>' : '<span class="mut" style="font-size:14px">No photos.</span>') + '</div></div>' +
-    (s.raw ? '<div class="card"><div class="sec"><h3>What the company sent</h3></div><div class="cb raw">' + esc(s.raw) + '</div></div>' : '') + '</div></div>';
+    (s.raw ? '<div class="card"><div class="sec"><h3>What the company sent</h3></div><div class="cb raw">' + esc(s.raw) + '</div></div>' : '') + '</div></div></div>' : '') : '');
   if (fo) { const el = $('#lDet [data-f="' + CSS.escape(fo) + '"]'); if (el) el.focus() }
+  if (toMore) { toMore = false; setTimeout(() => { const el = $('#lDet [data-fold="more"]'); if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 84) }, 60) }
   if (!pics) loadPics(s.id);
 }
-let soN = 8;
+let soN = 8, toMore = false;
+const FO = {};   /* folded parts of a scheme page that are open: {id: {so, more}} */
+/* the top of a scheme: how much is left to buy, by when, and the reward */
+function heroS(s, o) {
+  const C = o.C, L = !o.T ? ['Bought', 'ទិញបាន', o.known ? vt(C, o.V) : '–', dayTx(o), ''] : o.st === 'next' ? ['Target', 'គោលដៅ', vt(C, o.T), 'Starts on ' + dmy(s.from), ''] : !o.known ? ['Left to buy', 'នៅខ្វះ', vt(C, o.T), 'No purchases yet', ''] :
+    o.hit ? ['Bought', 'ទិញបាន', vt(C, o.V) + ' <em>of ' + vt(C, o.T) + '</em>', 'Target reached', 'ok'] : o.st === 'end' ? ['Missed by', 'ខ្វះ', vt(C, o.left), 'Ended ' + dmy(o.end), ''] : ['Left to buy', 'នៅខ្វះ', vt(C, o.left), 'by ' + dmy(o.end) + ' · ' + (o.days ? pl(o.days, 'day') + ' left' : 'last day'), o.days <= SOON ? 'am' : ''];
+  return '<div class="hero"><div><h4>' + L[0] + '<span class="km">' + L[1] + '</span></h4><div class="bg">' + L[2] + '</div><div class="lsub ' + L[4] + '">' + L[3] + '</div>' + barH(o) + '<div class="ft"><span>Bought <b>' + (o.known ? vt(C, o.V) : '–') + '</b></span>' + (o.T ? '<span>Target <b>' + vt(C, o.T) + '</b></span>' : '') + (C && o.A ? '<span>Worth <b>' + usx(o.A) + '</b></span>' : '') + '</div></div>' +
+    '<div class="rw"><div><h4>Reward now</h4><div class="bg">' + (o.known || o.now ? usx(o.now) : '–') + '</div></div>' + ic('arr', 22) + '<div><h4>Reward at target</h4><div class="bg" style="color:#1D2939">' + fullTx(o) + '</div></div></div></div>';
+}
+/* rewards as a short list: one button for what to do next */
+function rewL(s, o) {
+  const L = slots(o), get = can('sc.get'); if (!L.length) return '';
+  const row = x => {
+    const b = x.b, gift = isGift(b), g = goodsTx(b, x), rec = ['claim', 'wait', 'back', 'got'].includes(x.st), amt = v => gift ? esc(g) : usx(v);
+    const t = rec ? gotTx(x) : ['no', 'lost', 'next', 'nodata', 'check'].includes(x.st) ? amt(x.full) : x.st === 'run' && gift ? esc(g) : amt(x.now);
+    const cond = (b.need === 'x' || b.need === 'y') && ['run', 'won', 'next'].includes(x.st), act = rec || x.st === 'no' ? ACC.has('rewards') || get : get && (x.st === 'due' || x.st === 'check' || cond);
+    const bl = !act ? '' : isMine(x) ? 'Check' : x.st === 'due' ? 'Claim' : x.st === 'check' ? 'Check' : x.cond ? 'Done?' : x.st === 'claim' ? (get ? 'Received' : 'Open') : x.st === 'back' ? (get ? 'Fix' : 'Open') : x.st === 'wait' && x.miss && get ? (x.miss === 'inv' ? 'Add invoice' : 'Add photo') : 'Open';
+    const pk = {due: 'next', claim: x.late ? 'now' : 'near', wait: 'near', back: 'now', got: 'ok', won: 'ok', inv: 'ok', check: 'near'}[x.st] || 'miss';
+    return '<div class="rwr"><div><b>' + esc(b.n || 'Reward') + (x.m ? ' · ' + mLab(x.m) : '') + (x.rest ? ' (rest)' : '') + '</b><small>' + t + (x.st === 'run' && !gift && x.full > x.now + .004 ? ' now, ' + usx(x.full) + ' at target' : '') + '<span class="pill sm p-' + pk + '"><i></i>' + stTx(x) + '</span></small></div>' +
+      (bl ? '<button type="button" class="btn sm' + (bl === 'Open' ? '' : ' pri') + '" data-cell="' + x.key + '">' + bl + '</button>' : '') + '</div>';
+  };
+  return '<div class="card gr"><div class="sec"><h3>Rewards<span class="km" style="font-weight:500;font-size:13px;color:var(--mut);margin-left:8px">រង្វាន់</span></h3><div class="r"><span class="mut" style="font-size:13.5px">At target ' + fullTx(o) + '</span></div></div><div class="rwl2">' + L.map(row).join('') + '</div>' + (o.extra > .004 ? '<div class="hlp">' + usx(o.extra) + ' more needs another condition. Press Done? when you did it.</div>' : '') + '</div>';
+}
+/* what was bought each month, for schemes of more than one month */
+function monL(s, o) {
+  const M = o.M.filter(m => !m.cut), C = o.C; if (M.length < 2) return '';
+  return '<div class="card gr"><div class="sec"><h3>Bought each month<span class="km" style="font-weight:500;font-size:13px;color:var(--mut);margin-left:8px">ទិញបានប្រចាំខែ</span></h3></div><div class="rwl2">' + M.map(m => { const h = o.h && o.h.M[m.i], mi = h && h.mi > .004 ? ' · incl. ' + vt(C, C ? h.mq : h.mi) + ' moved in' : '';
+    return '<div class="rwr"><div><b>' + mLab(m) + '</b><small>' + (m.st === 'now' ? 'so far' : m.st === 'next' ? 'not started' : '') + (m.t ? (m.st === 'now' || m.st === 'next' ? ' · ' : '') + 'target ' + vt(C, m.t) : '') + mi + '</small></div><div class="n"><b class="v">' + (m.known ? vt(C, m.v) : '–') + '</b>' + (m.known && m.t ? (m.hit ? '<small class="okc">Reached</small>' : m.st === 'past' ? '<small class="red">' + vt(C, m.t - m.v) + ' short</small>' : '<small>' + vt(C, m.t - m.v) + ' left</small>') : '') + '</div></div>' }).join('') + '</div></div>';
+}
 const SO = new Set();   /* opened stock orders */
 /* one stock order; press it to see its products, the ones that count first */
 function soH(v, oth, s, mv) {
@@ -1367,6 +1410,7 @@ $('#lDet').addEventListener('keydown', e => { const t = e.target.closest && e.ta
 $('#lDet').addEventListener('focusin', e => { if (e.target.matches('.num')) e.target.select() });
 $('#lDet').addEventListener('click', async e => {
   const s = SCH.get(sid); if (!s) return;
+  const fd = e.target.closest('[data-fold]'); if (fd) { const f = FO[s.id] || (FO[s.id] = {}); f[fd.dataset.fold] = !f[fd.dataset.fold]; return render() }
   const mv = e.target.closest('[data-mv]'); if (mv) return dMove(s, mv.dataset.mv);
   const so = e.target.closest('[data-so]'); if (so) { const k = so.dataset.so; SO.has(k) ? SO.delete(k) : SO.add(k); return render() }
   const c = e.target.closest('[data-cell]'); if (c) return claim(s, c.dataset.cell);
@@ -1925,7 +1969,7 @@ function route() {
   view = tab !== 'list' ? '' : t === 's' && sub ? 'det' : ed && (t === 'new' || ((t === 'edit' || t === 'again') && sub)) ? t : 'list'; const was = sid; sid = view === 'list' || view === 'new' || !view ? '' : sub || ''; if (sid !== was) soN = 8;
   if (!['new', 'edit', 'again'].includes(view)) { FM = null; fmIs = '' }
   ddOpen = ''; PAGES.forEach(p => { $('#v-' + p[0]).hidden = p[0] !== tab }); document.title = PAGES.find(p => p[0] === tab)[2] + ' · ' + $('#bName').textContent;
-  toPs = sub2 === 'products'; renderTop(); window.scrollTo(0, 0); render();
+  toPs = sub2 === 'products'; if (view === 'det' && sub2 === 'more') { (FO[sub] || (FO[sub] = {})).more = 1; toMore = true } renderTop(); window.scrollTo(0, 0); render();
 }
 window.addEventListener('hashchange', route);
 let rT = 0;
