@@ -930,8 +930,11 @@ const PERMS = [
   ['od.rules',     'Order rules page', 'Change lead time, order cycle, safety days, suppliers and carton sizes'],
   ['od.make',      'Create and change orders', 'Tick products, create orders, mark them as ordered or received'],
   ['od.cost',      'See cost prices', 'Last cost and amounts in the Order app'],
-  ['od.req',       'Shop requests page', 'See and answer the requests and customer questions sent from the Shop app'],
-  ['sh.req',       'Send requests', 'Shop app: ask the managers to order a product'],
+  ['od.req',       'Shop lists page', 'See the weekly lists approved by the Store Managers, change or send them back, answer urgent requests and customer questions'],
+  ['sh.list',      'Weekly order list', 'Shop app: fill in the weekly order list and send it to the Store Manager'],
+  ['sh.approve',   'Approve weekly list', 'Shop app: change, approve or send back the weekly list of their shop (Store Manager)'],
+  ['sh.dlv',       'Check delivery', 'Shop app: count deliveries at the door, make the shortage note with signatures, mark exchanged or returned'],
+  ['sh.req',       'Send urgent requests', 'Shop app: send one item that cannot wait straight to Lee'],
   ['sh.exp',       'Enter expiry dates', 'Shop app: type the nearest expiry date of products on the shelf'],
   ['sh.ask',       'Customer asked', 'Shop app: note products customers asked for that the shop did not have'],
   ['sc.list',      'Schemes page', 'See every scheme with its target, purchases and rewards'],
@@ -945,11 +948,11 @@ const RR_PAGES = ['rr.dash','rr.ng','rr.sup','rr.good'];
 const DEFAULT_ROLES = [
   { id: 'gm',   name: 'General Manager',   perms: PERMS.map(p => p[0]), locked: true },
   { id: 'wh',   name: 'Warehouse Officer', v: 4, perms: ['app.returns',...RR_PAGES,'ng.add','ng.edit','ng.return','sup.settle','good.receive','good.send','export','app.cycle','cc.scan','cc.report'] },
-  { id: 'sm',   name: 'Store Manager',     v: 4, perms: ['app.returns',...RR_PAGES,'ng.add','ng.edit','export','app.cycle','cc.scan','cc.report'] },
+  { id: 'sm',   name: 'Store Manager',     v: 4, perms: ['app.returns',...RR_PAGES,'ng.add','ng.edit','export','app.cycle','cc.scan','cc.report','app.shop','sh.list','sh.approve','sh.dlv','sh.req','sh.exp','sh.ask'] },
   { id: 'acc',  name: 'Accounting',        v: 4, perms: ['app.returns',...RR_PAGES,'cn.deduct','export'] },
   { id: 'cc',   name: 'Cycle Counter',     v: 4, perms: ['app.cycle','cc.scan'] },
   { id: 'view', name: 'Viewer',            v: 4, perms: ['app.returns',...RR_PAGES] },
-  { id: 'shop', name: 'Shop Staff',        v: 4, perms: ['app.shop','sh.req','sh.exp','sh.ask'] },
+  { id: 'shop', name: 'Shop Staff',        v: 4, perms: ['app.shop','sh.list','sh.dlv','sh.req','sh.exp','sh.ask'] },
 ];
 let ME = null;
 /* older saved privileges had one 'settings' permission: it becomes the four separate ones */
@@ -1242,9 +1245,9 @@ function navTo(p) {
 window.addEventListener('hashchange', () => { const h = location.hash.slice(1), t = h.split('/')[0]; if (TABS[t] && (t !== tab || h.includes('/'))) navTo(h); });
 
 const CC_SUB = [['scan', 'scan', 'Scan'], ['report', 'chart', 'Report'], ['setup', 'gear', 'Setup']];   /* the Dashboard is inside Setup */
-const OD_SUB = [['suggest', 'target', 'Suggest order'], ['orders', 'receipt', 'Orders'], ['req', 'alert', 'Shop requests'], ['rules', 'gear', 'Order rules']];   /* order.html */
-const SH_SUB = [['low', 'box', 'Low stock', 'app.shop'], ['req', 'receipt', 'My requests', 'sh.req'], ['exp', 'clock', 'Expiry', 'sh.exp'], ['ask', 'user', 'Customer asked', 'sh.ask']];   /* shop.html */
-const shItems = () => can('app.shop') ? SH_SUB.filter(x => can(x[3])) : [];
+const OD_SUB = [['suggest', 'target', 'Suggest order'], ['orders', 'receipt', 'Orders'], ['req', 'alert', 'Shop lists'], ['rules', 'gear', 'Order rules']];   /* order.html */
+const SH_SUB = [['low', 'box', 'Low stock', ['app.shop']], ['week', 'receipt', 'Weekly order', ['sh.list', 'sh.approve', 'sh.req']], ['dlv', 'truck', 'Deliveries', ['sh.dlv']], ['exp', 'clock', 'Expiry', ['sh.exp']], ['ask', 'user', 'Customer asked', ['sh.ask']]];   /* shop.html */
+const shItems = () => can('app.shop') ? SH_SUB.filter(x => x[3].some(can)) : [];
 const odItems = () => OD_SUB.filter(x => can('app.order') && can('od.' + x[0]));
 const SC_SUB = [['list', 'gift', 'Schemes'], ['rewards', 'receipt', 'Rewards'], ['guide', 'book', 'How it works']];   /* scheme.html */
 const scItems = () => SC_SUB.filter(x => can('app.scheme') && (x[0] === 'guide' ? can('sc.list') || can('sc.rewards') || can('sc.ok') : x[0] === 'rewards' ? can('sc.rewards') || can('sc.ok') : can('sc.' + x[0])));
@@ -1501,7 +1504,7 @@ TABS.home = {
     }
     if (ts.includes('shop')) {
       out.push(card('t-sh', 'box', 'shop.html', 'Shop', 'កម្មវិធីសម្រាប់បុគ្គលិកហាង',
-        st(ic('box', 22), 'Low stock at my shop', 'shop.html#low') + (can('sh.exp') ? st(ic('clock', 22), 'Expiry dates', 'shop.html#exp') : ''),
+        st(ic('box', 22), 'Low stock at my shop', 'shop.html#low') + (can('sh.list') || can('sh.approve') ? st(ic('receipt', 22), 'Weekly order list', 'shop.html#week') : '') + (can('sh.exp') ? st(ic('clock', 22), 'Expiry dates', 'shop.html#exp') : ''),
         shItems().map(x => lk('shop.html#' + x[0], x[1], x[2])).join('')));
     }
     $('#appTiles').innerHTML = out.join('') || `<div class="home-none">${ic('lock', 28)}<p style="margin:8px 0 0"><b style="color:var(--ink)">No apps yet</b><br>Your privilege does not open any app. Ask a General Manager.</p></div>`;
@@ -2791,6 +2794,16 @@ function signIn(u) {
     const r = DEFAULT_ROLES.find(x => x.id === 'cc');
     put('roles', { ...clone(r), order: S.roles.size }); put('settings', { ...clone(cfg()), id: 'app', ccRole: true });
   }
+  /* weekly shop lists: Shop Staff fill in the list, Store Managers approve it (added once; a General Manager can change it after) */
+  if (ME.role === 'gm' && !readOnly && S.roles.size && !cfg().listRoles) {
+    const add = (id, ps) => { const r = S.roles.get(id); if (r) put('roles', { ...clone(r), perms: [...new Set([...(r.perms || []), ...ps])] }); };
+    add('shop', ['sh.list']); add('sm', ['app.shop', 'sh.list', 'sh.approve', 'sh.req', 'sh.exp', 'sh.ask']);
+    put('settings', { ...clone(cfg()), id: 'app', listRoles: true });
+  }
+  if (ME.role === 'gm' && !readOnly && S.roles.size && !cfg().dlvRoles) {
+    ['shop', 'sm'].forEach(id => { const r = S.roles.get(id); if (r) put('roles', { ...clone(r), perms: [...new Set([...(r.perms || []), 'sh.dlv'])] }); });
+    put('settings', { ...clone(cfg()), id: 'app', dlvRoles: true });
+  }
   /* the Shop Staff privilege is added once, for the Shop app; a General Manager can change or delete it after */
   if (ME.role === 'gm' && !readOnly && S.roles.size && !S.roles.has('shop') && !cfg().shopRole) {
     const r = DEFAULT_ROLES.find(x => x.id === 'shop');
@@ -2849,7 +2862,7 @@ const PGROUPS = [
   ['Order: menus', 't-od', ['od.suggest','od.orders','od.rules']],
   ['Order: orders and prices', 't-od', ['od.make','od.cost']],
   ['Order: shop requests', 't-od', ['od.req']],
-  ['Shop app (shop staff)', 't-good', ['sh.req','sh.exp','sh.ask']],
+  ['Shop app (shop staff)', 't-good', ['sh.list','sh.approve','sh.dlv','sh.req','sh.exp','sh.ask']],
   ['Scheme: menus', 't-sc', ['sc.list','sc.rewards']],
   ['Scheme: changes', 't-sc', ['sc.edit','sc.buy','sc.get','sc.ok']],
   ['Settings', 't-disp', SET_KEYS],
