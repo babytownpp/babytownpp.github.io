@@ -44,6 +44,7 @@ h1{font-size:22px;margin:2px 2px 2px}
 .chips button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;white-space:nowrap}
 .chips button[aria-pressed=true]{background:var(--tx);border-color:var(--tx);color:#fff}
 .chips em{font-style:normal;opacity:.7;margin-left:4px}
+.lF{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.lF select{height:44px;font-size:15px;font-weight:600}
 .note{display:flex;gap:10px;background:var(--ambt);color:#7a2e0e;border-radius:14px;padding:10px 12px;font-size:14px;margin-bottom:10px}
 /* cards */
 .list{display:grid;gap:10px}
@@ -210,7 +211,7 @@ const W = {
   dueStaff: ['Staff send by', 'បុគ្គលិកផ្ញើមុន'], dueMgr: ['Store Manager approves by', 'អ្នកគ្រប់គ្រងអនុម័តមុន'], dueLee: ['Lee orders by', 'Lee កម្មង់មុន'], late: ['Late', 'យឺត'],
   products: ['products', 'មុខទំនិញ'], addProduct: ['Add product', 'បន្ថែមទំនិញ'], sendMgr: ['Send to manager', 'ផ្ញើទៅអ្នកគ្រប់គ្រង'], approve: ['Approve', 'អនុម័ត'], sendBack: ['Send back', 'បញ្ជូនត្រឡប់'],
   backWhy: ['What should be changed?', 'តើត្រូវកែអ្វីខ្លះ?'], emptyList: ['The list is empty', 'បញ្ជីទទេ'], history: ['History', 'ប្រវត្តិ'], olderLists: ['Older lists not ordered yet', 'បញ្ជីចាស់ដែលមិនទាន់កម្មង់'], thisWeek: ['This week', 'សប្តាហ៍នេះ'],
-  stepStaff: ['Staff', 'បុគ្គលិក'], stepMgr: ['Manager', 'អ្នកគ្រប់គ្រង'], stepLee: ['Lee', 'Lee'], changedBy: ['Changed by', 'កែដោយ'], sendMine: ['Send my products', 'ផ្ញើទំនិញរបស់ខ្ញុំ'], sentBy: ['Sent by', 'ផ្ញើដោយ'], notSent: ['Not sent yet', 'មិនទាន់ផ្ញើ'], lineSent: ['Already sent to the manager. Ask the Store Manager to change it.', 'បានផ្ញើទៅអ្នកគ្រប់គ្រងហើយ។ សូមឲ្យអ្នកគ្រប់គ្រងហាងកែ។'], nSent: ['{a} of {b} products sent to the manager', 'បានផ្ញើ {a} ក្នុងចំណោម {b} មុខទៅអ្នកគ្រប់គ្រង'], nothingMine: ['You have no products to send', 'អ្នកមិនមានទំនិញត្រូវផ្ញើទេ'], unsentAsk: ['{n} products are not sent by staff yet', 'មាន {n} មុខដែលបុគ្គលិកមិនទាន់ផ្ញើ'], includeThem: ['Include them', 'បញ្ចូលផង'], leaveOut: ['Leave them out', 'ទុកចោល'], addedBy: ['Added by', 'បន្ថែមដោយ'], notYours: ['Only {n} or the Store Manager can change this product', 'មានតែ {n} ឬអ្នកគ្រប់គ្រងហាងទេ ដែលអាចកែទំនិញនេះ'], someone: ['someone else', 'អ្នកផ្សេង'], removed: ['Removed', 'បានដកចេញ'],
+  stepStaff: ['Staff', 'បុគ្គលិក'], stepMgr: ['Manager', 'អ្នកគ្រប់គ្រង'], stepLee: ['Lee', 'Lee'], changedBy: ['Changed by', 'កែដោយ'], allCat: ['All categories', 'ប្រភេទទាំងអស់'], noGroup: ['No category', 'គ្មានប្រភេទ'], sortUrg: ['Most urgent first', 'បន្ទាន់មុន'], sortCat: ['By category', 'តាមប្រភេទ'], sendMine: ['Send my products', 'ផ្ញើទំនិញរបស់ខ្ញុំ'], sentBy: ['Sent by', 'ផ្ញើដោយ'], notSent: ['Not sent yet', 'មិនទាន់ផ្ញើ'], lineSent: ['Already sent to the manager. Ask the Store Manager to change it.', 'បានផ្ញើទៅអ្នកគ្រប់គ្រងហើយ។ សូមឲ្យអ្នកគ្រប់គ្រងហាងកែ។'], nSent: ['{a} of {b} products sent to the manager', 'បានផ្ញើ {a} ក្នុងចំណោម {b} មុខទៅអ្នកគ្រប់គ្រង'], nothingMine: ['You have no products to send', 'អ្នកមិនមានទំនិញត្រូវផ្ញើទេ'], unsentAsk: ['{n} products are not sent by staff yet', 'មាន {n} មុខដែលបុគ្គលិកមិនទាន់ផ្ញើ'], includeThem: ['Include them', 'បញ្ចូលផង'], leaveOut: ['Leave them out', 'ទុកចោល'], addedBy: ['Added by', 'បន្ថែមដោយ'], notYours: ['Only {n} or the Store Manager can change this product', 'មានតែ {n} ឬអ្នកគ្រប់គ្រងហាងទេ ដែលអាចកែទំនិញនេះ'], someone: ['someone else', 'អ្នកផ្សេង'], removed: ['Removed', 'បានដកចេញ'],
   urgentTitle: ['Urgent requests', 'សំណើបន្ទាន់'], urgentSub: ['For one item that cannot wait for the weekly list. It goes straight to Lee.', 'សម្រាប់ទំនិញដែលមិនអាចរង់ចាំបញ្ជីប្រចាំសប្តាហ៍។ វាទៅដល់ Lee ភ្លាម។'],
   add: ['Add', 'បន្ថែម'], addToList: ['Add to weekly list', 'បន្ថែមទៅបញ្ជីប្រចាំសប្តាហ៍'], urgent: ['Urgent to Lee', 'បន្ទាន់ទៅ Lee'], inList: ['In list', 'ក្នុងបញ្ជី'], listLocked: ['The weekly list is already with the manager or Lee.', 'បញ្ជីប្រចាំសប្តាហ៍នៅអ្នកគ្រប់គ្រង ឬ Lee រួចហើយ។'], added: ['Added to the weekly list', 'បានបន្ថែមទៅបញ្ជី'],
   dlv: ['Deliveries', 'ទទួលទំនិញ'], dlvSub: ['Count each delivery at the door. If something is short, damaged or expired, do not sign the invoice: make the shortage note and sign it with the delivery person.', 'រាប់ទំនិញរាល់ពេលទទួល។ បើខ្វះ ខូច ឬផុតកំណត់ កុំចុះហត្ថលេខាលើវិក្កយបត្រ៖ ធ្វើកំណត់ត្រាទំនិញខ្វះ ហើយចុះហត្ថលេខាជាមួយអ្នកដឹកជញ្ជូន។'],
@@ -233,7 +234,8 @@ const norm = s => String(s || '').toLowerCase();
 
 /* ---------- state ---------- */
 let tab = 'low', mineId = '', lsUn = null, reqUn = null, askUn = null, expUn = null, rUn = null, lastReq = +lsG('bt_shop_req') || 0;
-const LF = {st: 'now', q: '', n: 40};
+const LF = {st: 'now', q: '', n: 40, g: lsG('bt_shop_grp') || '', o: lsG('bt_shop_sort') || 'urg'};
+const grpOf = r => r.it.group || T('noGroup');
 function dirty() { ROWS = null; LINES = null }
 let rT = 0; const later = () => { clearTimeout(rT); rT = setTimeout(render, 90) };
 const ic2 = (n, s) => ic(n, s);
@@ -301,24 +303,30 @@ function lowList() {
   let L = R.filter(r => r.st !== 'skip');
   if (q.length) L = L.filter(r => q.every(w => norm(r.it.name + ' ' + r.it.bc + ' ' + r.it.bc2).includes(w)));
   else L = L.filter(r => LF.st === 'all' ? r.st !== 'dead' || r.s > 0 : LF.st === 'out' ? r.s <= 0 && r.q90 > 0 : r.st === LF.st);
+  lowList.base = L; if (LF.g) L = L.filter(r => grpOf(r) === LF.g);
   const v = r => r.ads * (r.it.price || 1);
-  return L.sort((a, b) => (RANK[a.st] ?? 9) - (RANK[b.st] ?? 9) || Math.floor(a.days ?? 1e9) - Math.floor(b.days ?? 1e9) || v(b) - v(a) || a.it.name.localeCompare(b.it.name));
+  return L.sort((a, b) => (LF.o === 'cat' ? grpOf(a).localeCompare(grpOf(b)) : 0) || (RANK[a.st] ?? 9) - (RANK[b.st] ?? 9) || Math.floor(a.days ?? 1e9) - Math.floor(b.days ?? 1e9) || v(b) - v(a) || a.it.name.localeCompare(b.it.name));
 }
 function renderLow() {
   const R = rows(), L = lowList(), cnt = k => R ? R.filter(r => r.st !== 'skip' && (k === 'out' ? r.s <= 0 && r.q90 > 0 : r.st === k)).length : 0, foc = document.activeElement && document.activeElement.id === 'lQ';
-  if (!$('#lQ')) $('#main').innerHTML = '<h1 id="lH"></h1><p class="sub" id="lS"></p><label class="qs">' + ic('search') + '<input type="search" id="lQ" autocomplete="off" enterkeyhint="search"></label><div class="chips" id="lC"></div><div id="lN"></div><div class="list" id="lL"></div>';
+  if (!$('#lQ')) $('#main').innerHTML = '<h1 id="lH"></h1><p class="sub" id="lS"></p><label class="qs">' + ic('search') + '<input type="search" id="lQ" autocomplete="off" enterkeyhint="search"></label><div class="chips" id="lC"></div><div class="lF"><select class="in" id="lG" aria-label="Category"></select><select class="in" id="lO" aria-label="Sort"></select></div><div id="lN"></div><div class="list" id="lL"></div>';
   $('#lH').textContent = T('low'); $('#lS').textContent = T('lowSub') + (X.stockAt[OUT] ? ' ' + T('stock') + ': ' + at(X.stockAt[OUT]) : ''); $('#lQ').placeholder = T('search'); if (!foc) $('#lQ').value = LF.q;
   $('#lC').innerHTML = LF.q ? '' : [['now', cnt('now')], ['near', cnt('near')], ['out', cnt('out')], ['all', null]].map(x => '<button type="button" data-st="' + x[0] + '" aria-pressed="' + (LF.st === x[0]) + '">' + T(x[0]) + (x[1] != null && R ? '<em>' + nf(x[1]) + '</em>' : '') + '</button>').join('');
+  { const B = lowList.base || [], cn = {}; B.forEach(r => { const g = grpOf(r); cn[g] = (cn[g] || 0) + 1 }); if (LF.g && !cn[LF.g]) cn[LF.g] = 0;
+    $('#lG').innerHTML = '<option value="">' + T('allCat') + ' (' + nf(B.length) + ')</option>' + Object.keys(cn).sort((a, b) => a.localeCompare(b)).map(g => '<option value="' + esc(g) + '"' + (g === LF.g ? ' selected' : '') + '>' + esc(g) + ' (' + nf(cn[g]) + ')</option>').join('');
+    $('#lO').innerHTML = [['urg', T('sortUrg')], ['cat', T('sortCat')]].map(x => '<option value="' + x[0] + '"' + (x[0] === LF.o ? ' selected' : '') + '>' + x[1] + '</option>').join('') }
   $('#lN').innerHTML = X.err ? '<div class="note">' + ic('warn') + '<span>' + esc(X.err) + '</span></div>' : '';
   if (!L) { $('#lL').innerHTML = '<div class="emp">' + ic('clock', 28) + '<b>' + T('loading') + '</b></div>'; return }
   if (!L.length) { $('#lL').innerHTML = '<div class="emp">' + ic('ok', 28) + '<b>' + (LF.q ? T('nothing') : T('noLow')) + '</b></div>'; return }
   const show = L.slice(0, LF.n), rq = can('sh.req') || canStart();
-  $('#lL').innerHTML = show.map(r => '<div class="cd" data-p="' + r.pid + '">' + picH(r.it) + '<div class="tx"><b class="n">' + esc(r.it.name) + '</b><span class="bc">' + esc(r.it.bc) + (r.pack > 1 ? ' · 1 ' + T('ctn') + ' = ' + r.pack + ' ' + T('pcs') : '') + '</span>' +
+  const hd = (r, i) => LF.o === 'cat' && !LF.g && (i === 0 || grpOf(show[i - 1]) !== grpOf(r)) ? '<div class="grp" style="margin:6px 0 -2px"><span>' + esc(grpOf(r)) + '</span><span>' + nf(L.filter(x => grpOf(x) === grpOf(r)).length) + '</span></div>' : '';
+  $('#lL').innerHTML = show.map((r, i) => hd(r, i) + '<div class="cd" data-p="' + r.pid + '">' + picH(r.it) + '<div class="tx"><b class="n">' + esc(r.it.name) + '</b><span class="bc">' + esc(r.it.bc) + (r.pack > 1 ? ' · 1 ' + T('ctn') + ' = ' + r.pack + ' ' + T('pcs') : '') + '</span>' +
     '<div class="nums"><span>' + T('stock') + ' <b class="' + (r.s <= 0 ? 'red' : '') + '">' + nf(r.s) + '</b>' + (r.coming > 0 ? ' <span style="color:var(--blu)">+' + nf(r.coming) + ' ' + T('coming') + '</span>' : '') + '</span><span>' + T('sells') + ' <b>' + n2(r.ads) + '</b> ' + T('perDay') + '</span>' + (r.days != null ? '<span><b>' + (r.days >= 999 ? '999+' : n1(r.days)) + '</b> ' + T('daysLeft') + '</span>' : '') + '</div>' +
     '<div class="tags">' + tagsH(r) + '</div></div>' +
     '<div class="act"><span class="sg">' + (r.sug > 0 ? T('sug') + ' <b>' + ctnTx(r, r.sug) + '</b>' : '&nbsp;') + '</span>' + (rq ? '<button type="button" class="btn ' + (r.sug > 0 ? 'pri' : '') + '" data-rq>' + T('add') + '</button>' : '') + '</div></div>').join('') +
     (L.length > show.length ? '<button type="button" class="btn more" id="lMore">' + T('more') + ' (' + nf(L.length - show.length) + ')</button>' : '');
 }
+document.addEventListener('change', e => { if (e.target.id === 'lG') { LF.g = e.target.value; lsS('bt_shop_grp', LF.g); LF.n = 40; renderLow() } else if (e.target.id === 'lO') { LF.o = e.target.value; lsS('bt_shop_sort', LF.o); LF.n = 40; renderLow() } });
 document.addEventListener('input', e => { if (e.target.id === 'lQ') { clearTimeout(rT); LF.q = e.target.value; LF.n = 40; renderLow() } });
 $('#main').addEventListener('click', e => {
   const c = e.target.closest('#lC [data-st]'); if (c) { LF.st = c.dataset.st; LF.n = 40; return renderLow() }
