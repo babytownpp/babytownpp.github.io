@@ -538,6 +538,12 @@ table.t tbody tr td:first-child{box-shadow:none!important}
 .tb-live[data-mode=slow] .tdot,.tb-live[data-mode=error] .tdot{background:#F4919A}
 .tb-live[data-mode=readonly]{background:#F3F5F8;color:#475467}
 @media(max-width:959px){.tb-live{width:34px;height:34px}}
+.xt{display:inline-block;margin:4px 4px 0 0;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.xt.rq{background:#eef4ff;color:#3538cd}.xt.ex{background:#fff4e5;color:#b54708}.xt.ex.gone{background:#fef3f2;color:#b42318}.xt.cp{background:#f2f4f7;color:#344054}
+.rqL{display:grid;gap:10px;padding:14px 18px 18px}.rqI{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff}
+.rqI .tx{flex:1}.rqI .tx b{display:block}.rqI .tx small{display:block;color:var(--mut)}.rqI .ac{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.rqT{display:flex;gap:6px;flex-wrap:wrap;padding:0 18px}.rqT button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-weight:700;font-size:13px}.rqT button[aria-pressed=true]{background:#344054;color:#fff;border-color:#344054}
+.cpT td input{width:90px}
 </style>
 <link rel="icon" type="image/png" href="img/bunny.png">
 </head>
@@ -634,11 +640,18 @@ table.t tbody tr td:first-child{box-shadow:none!important}
       </div></div></div>
     <div id="oDet" hidden></div>
   </section>
+  <section id="v-req" hidden>
+    <header class="hd"><div><h1>Shop requests<span class="km">សំណើពីហាង</span></h1><div class="meta"><span>Sent by the shop staff from the Shop app</span></div></div></header>
+    <div class="card"><div class="rqT" id="qTabs" style="padding-top:14px"></div><div class="rqL" id="qList"></div></div>
+  </section>
   <section id="v-rules" hidden>
     <header class="hd"><div><h1>Order rules<span class="km">លក្ខខណ្ឌកម្មង់</span></h1></div></header>
     <div class="card"><div class="sec"><h3>Default for every supplier</h3></div><div class="rl r3" id="rDef"></div></div>
     <div class="card mt"><div class="sec"><h3>Safety stock by ABC<span class="km" style="font-weight:500;font-size:14px;color:var(--mut);margin-left:8px">ថ្ងៃបម្រុង</span></h3></div><div class="rl r3" id="rAbc"></div></div>
     <div class="card mt"><div class="sec"><h3>Extra safety stock for Top products<span class="km" style="font-weight:500;font-size:14px;color:var(--mut);margin-left:8px">ស្តុកបម្រុងបន្ថែម</span></h3></div><div class="rl r3 rx" id="rTop"></div></div>
+    <div class="card mt"><div class="sec"><h3>Storage limits<span class="km" style="font-weight:500;font-size:14px;color:var(--mut);margin-left:8px">ទំហំឃ្លាំង</span></h3><div class="r"><button type="button" class="btn" id="cAdd"><svg class="i"><use href="#i-plus"/></svg>Add limit</button></div></div>
+      <p style="margin:0 18px;color:var(--mut);font-size:14px">The most cartons an outlet can hold, for a product group (for example diapers) or one product. Stock + coming + the new order must fit, so a suggestion is cut when there is no room.</p>
+      <div class="tw sc"><table class="t cpT" id="cTbl"></table></div></div>
     <div class="card gr mt"><div class="sec"><h3>Suppliers</h3><div class="qs"><svg class="i"><use href="#i-search"/></svg><input type="search" id="rQ" placeholder="Search supplier" aria-label="Search supplier" autocomplete="off"></div><div class="r"><button type="button" class="btn" id="rAdd"><svg class="i"><use href="#i-plus"/></svg>Add supplier</button></div></div>
       <div class="tw sc"><table class="t" id="rTbl"></table></div></div>
   </section>
@@ -660,186 +673,12 @@ table.t tbody tr td:first-child{box-shadow:none!important}
 <script>(window.firebase && firebase.auth) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"><\/script>')</script>
 <script src="lib/firebase-firestore-compat.js"></script>
 <script>(window.firebase && firebase.firestore) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"><\/script>')</script>
+<script src="lib/order-core.js?v=1"></script>
 <script>
 'use strict';
 /* Baby Town · Order app
    Suggest order: average sales of 30 and 90 days + stock (both from HangPopok, kept in Firestore by the POS sync) → what to order.
    Orders: the saved orders per supplier. Order rules: lead time and order cycle per supplier, safety days per ABC class. */
-const $ = s => document.querySelector(s);
-const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
-const pad = n => String(n).padStart(2, '0');
-const ymd = t => { const d = new Date(t); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) };
-const today = () => ymd(Date.now());
-const addD = (s, n) => { const p = s.split('-'); return ymd(new Date(+p[0], +p[1] - 1, +p[2] + n, 12)) };
-const dmy = s => s ? s.split('-').reverse().join('/') : '';
-const hm = t => { const d = new Date(t); return pad(d.getHours()) + ':' + pad(d.getMinutes()) };
-const at = t => t ? dmy(ymd(t)) + ' ' + hm(t) : '–';
-const nf = n => (Math.round(n) || 0).toLocaleString('en-US');
-const n1 = n => (Math.round(n * 10) / 10).toLocaleString('en-US');
-const n2 = n => n >= 100 ? nf(n) : n >= 10 ? n1(n) : (Math.round(n * 100) / 100).toLocaleString('en-US');
-const f2 = n => (Math.round(n * 100) / 100).toLocaleString('en-US');
-const usd = n => '$' + (+n || 0).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-const usd0 = n => '$' + nf(n);
-const pl = (n, w) => nf(n) + ' ' + w + (n === 1 ? '' : 's');
-const ic = (n, s) => '<svg class="i"' + (s ? ' style="width:' + s + 'px;height:' + s + 'px"' : '') + '><use href="#i-' + n + '"/></svg>';
-const lsG = k => { try { return localStorage.getItem(k) } catch (e) { return null } };
-const lsS = (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} };
-let toastT = 0;
-function toast(m, bad) { const t = $('#toast'); t.textContent = m; t.className = 'toast on' + (bad ? ' bad' : ''); clearTimeout(toastT); toastT = setTimeout(() => { t.className = 'toast' + (bad ? ' bad' : '') }, bad ? 4200 : 2400) }
-
-const FB_CONFIG = {
-  apiKey: "AIzaSyCM9xnAS4d32CuMRshOhmjkitPmt4w_g2k",
-  authDomain: "babytown-55b45.firebaseapp.com",
-  projectId: "babytown-55b45",
-  storageBucket: "babytown-55b45.firebasestorage.app",
-  messagingSenderId: "773828999625",
-  appId: "1:773828999625:web:19892ab63b8fb0b27d5018"
-};
-/* Google Apps Script web-app URL of the POS sync (Deploy → Manage deployments, ends with /exec) */
-const POS_SYNC_URL = 'https://script.google.com/macros/s/AKfycbywFutCnqh_qkxBTWiN1EoMiGBHLFKfFcygEEmwFcW3hbRkoUreNiHSwgC7g-gyIjla/exec';
-
-/* ============================ the calculation ============================ */
-/* one product at one outlet. r = {lt, cy, sd, w}: lead time, order every … days, safety days, weight of the last 30 days in % */
-function calcOne(q30, q90, n30, n90, stock, coming, r) {
-  const w = r.w / 100, a30 = q30 / (n30 || 30), a90 = q90 / (n90 || 90), ads = w * a30 + (1 - w) * a90;
-  const ss = ads * r.sd, rop = ads * r.lt + ss, target = ads * (r.lt + r.cy) + ss;
-  const s = Math.max(0, stock), pos = s + coming; let need = Math.max(0, target - pos);
-  if (coming > 0 && need < 1) need = 0;   /* an order shared over the outlets is in whole pieces: less than one piece is no new need */
-  const st = q90 <= 0 ? (s > 0 ? 'dead' : 'none') : pos < rop - 1e-9 ? 'now' : s < rop - 1e-9 ? 'way' : need > 1e-9 ? 'near' : 'ok';
-  return {q30, q90, a30, a90, ads, ss, rop, target, raw: stock, s, coming, pos, need, st};
-}
-const RANK = {now: 0, way: 1, near: 2, ok: 3, dead: 4, none: 5};
-/* all chosen outlets together: each outlet is checked by itself, then the needs are added and rounded up to full packs once */
-function calcAll(parts, pack) {
-  const o = {q30: 0, q90: 0, a30: 0, a90: 0, ads: 0, rop: 0, target: 0, s: 0, raw: 0, coming: 0, need: 0, st: 'none'};
-  parts.forEach(p => { ['q30', 'q90', 'a30', 'a90', 'ads', 'rop', 'target', 's', 'raw', 'coming', 'need'].forEach(k => { o[k] += p[k] }); if (RANK[p.st] < RANK[o.st]) o.st = p.st });
-  const k = pack > 1 ? pack : 1;
-  o.sug = o.need > 1e-9 ? Math.ceil(o.need / k - 1e-9) * k : 0;
-  o.days = o.ads > 0 ? o.s / o.ads : null;
-  return o;
-}
-/* NPD = new product: from the day it was received from a supplier for the first time (day 1) to day 90, then it ends by itself.
-   est: the first 14 days are only an estimate · min: in the first week the average is sold ÷ 7, so one good day does not count too much · slow: no sale after 30 days · from: products that end from this day on ask for a decision */
-const NPD = {days: 90, est: 14, min: 7, slow: 30, from: '2026-12-15'};
-const dayNo = s => { const p = String(s).split('-'); return Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5) };
-function npdCalc(launch, now) {
-  if (!launch) return null;
-  const day = dayNo(now) - dayNo(launch) + 1;
-  return {d: launch, day, on: day >= 1 && day <= NPD.days, end: addD(launch, NPD.days - 1)};
-}
-/* share a total over the outlets by their need (or by their sales when nobody needs any); whole pieces, the sum stays the same */
-function splitQty(total, parts) {
-  let w = parts.map(p => p.need); let W = w.reduce((a, b) => a + b, 0);
-  if (W <= 1e-9) { w = parts.map(p => p.ads); W = w.reduce((a, b) => a + b, 0) }
-  if (W <= 1e-9) { w = parts.map(() => 1); W = parts.length }
-  const raw = w.map(x => total * x / W), out = raw.map(x => Math.floor(x + 1e-9));
-  let left = total - out.reduce((a, b) => a + b, 0);
-  raw.map((x, i) => [x - out[i], i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).forEach(x => { if (left > 0) { out[x[1]]++; left-- } });
-  return out;
-}
-
-/* ============================ data ============================ */
-const X = {meta: null, prods: null, byId: new Map(), stock: {}, stockAt: {}, sales: null, buy: {s: [], p: {}}, buyAt: 0, err: ''};
-const POS_IMG = 'https://s3-ap-southeast-1.amazonaws.com/hangpopok.com/product/';
-const DEF0 = {lt: 3, cy: 7, w: 60, sA: 10, sB: 7, sC: 3, t1: 100, x1: 30, t2: 300, x2: 20};   /* sA, sB, sC: safety days of the fast, medium and slow products · Top 1 to t1: x1 % more safety stock, up to t2: x2 % more */
-let RULES = {def: {}, sup: {}}, PR = {}, ORD = new Map(), ordOk = false, RSUP = [];
-let fdb = null, user = null, ME = null, ROLE = '', BRS = [], OUTS = [], OUT = 'ALL', ACC = new Set(), HAS = () => false;
-let un = [], stUn = {}, prodAt = 0, salesAt = 0, buyAt = 0, ROWS = null, LINES = null;
-const can = p => HAS(p);
-const uid = () => ME ? ME.name : '';
-const dErr = e => toast(e && e.code === 'permission-denied' ? 'This user is not allowed to save or read this data.' : e && e.code === 'resource-exhausted' ? 'The free daily Firebase limit is used up. Try again tomorrow.' : 'Firebase: ' + (e && e.message || e), true);
-const DEL = () => firebase.firestore.FieldValue.delete();
-
-const def = () => Object.assign({}, DEF0, RULES.def);
-const ruleOf = sup => { const d = def(), s = (sup && RULES.sup[sup]) || {}; return {lt: s.lt != null ? s.lt : d.lt, cy: s.cy != null ? s.cy : d.cy, w: d.w} };
-/* ABC, the same rule as Cycle Count so a product has the same letter in both apps: by 90-day sales value at one outlet,
-   A = first 80 % of the value, B = next 15 %, C = the rest and no sales. A barcode counts once; products Cycle Count never counts are left out. */
-const bcKey = s => String(s).trim().replace(/\s+/g, '').toUpperCase();
-let NEVER = {}, ABC = {}, SHELF = null;
-const val90 = (it, i) => { const S = X.sales, sv = S.j[it.pid]; return sv && i >= 0 ? Math.max(0, +sv[S.cols.length + i] || 0) * (it.price || 0) : 0 };
-function abcOf(br) {
-  const key = [prodAt, X.sales.to, salesAt, (NEVER[br] || []).join()].join('|'); if (ABC[br] && ABC[br].key === key) return ABC[br];
-  if (!SHELF || SHELF.at !== X.prods) SHELF = {at: X.prods, L: X.prods.filter(x => !x.bp && !x.off).sort((a, b) => (a.group || '\uffff').localeCompare(b.group || '\uffff') || a.name.localeCompare(b.name) || a.pid - b.pid)};
-  const no = new Set(NEVER[br] || []), seen = new Set(), i = X.sales.cols.indexOf(br), R = [], m = new Map();
-  SHELF.L.forEach(it => { const k = bcKey(it.bc); if (seen.has(k) || no.has(it.pid)) return; seen.add(k); const v = val90(it, i); if (v > 0) R.push([it.pid, v]) });
-  const tot = R.reduce((n, x) => n + x[1], 0); let cum = 0, vA = Infinity, vB = Infinity;
-  R.sort((a, b) => b[1] - a[1]).forEach(x => { const c = cum < tot * .8 ? 'A' : cum < tot * .95 ? 'B' : 'C'; m.set(x[0], c); if (c === 'A') vA = x[1]; if (c === 'B') vB = x[1]; cum += x[1] });
-  return (ABC[br] = {key, cls: it => { if (m.has(it.pid)) return m.get(it.pid); const v = val90(it, i); return v > 0 && v >= vA ? 'A' : v > 0 && v >= vB ? 'B' : 'C' }});
-}
-/* Top 1 = the best seller: products in order of their 90-day sales value at these outlets. Promo items and the delivery service have no number. */
-function topOf(brs) {
-  const ix = brs.map(b => X.sales.cols.indexOf(b)), R = [], m = new Map();
-  X.prods.forEach(it => { if (it.bp || it.off || (AUTO_SKIP.test(it.name) && skipOf(it))) return; const v = ix.reduce((n, i) => n + val90(it, i), 0); if (v > 0) R.push([it.pid, v, it.name]) });
-  R.sort((a, b) => b[1] - a[1] || a[2].localeCompare(b[2]) || a[0] - b[0]).forEach((x, i) => m.set(x[0], i + 1));
-  return m;
-}
-/* safety days of one product at one outlet: its own days, else the days of its class. A new product (NPD) uses B until day 90: it has too few sales for a fair class */
-const safeOf = (it, cls, d) => { const p = PR[it.pid]; return p && p.sd != null ? p.sd : d['s' + cls] };
-/* % more safety stock for the best sellers of one outlet; not for new products and not for products with their own safety days */
-const moreOf = (it, top, npd, d) => { const p = PR[it.pid]; return !top || npd || (p && p.sd != null) ? 0 : top <= d.t1 ? d.x1 : top <= d.t2 ? d.x2 : 0 };
-const buyOf = pid => X.buy.p[pid] || null;
-const supOf = pid => { const p = PR[pid]; if (p && p.s) return p.s; const b = buyOf(pid); return b && b[0] >= 0 ? X.buy.s[b[0]] || '' : '' };
-const packOf = it => { const p = PR[it.pid]; return p && p.k ? p.k : it.k || 1 };
-/* promo items and the delivery service are sold in HangPopok but never ordered; a choice made by hand always wins */
-const AUTO_SKIP = /^\s*(promo(cs)?|delivery)\b/i;
-const skipOf = it => { const p = PR[it.pid]; return p && p.x != null ? !!p.x : AUTO_SKIP.test(it.name) };
-/* launch date: the first received date of HangPopok, or the date typed by hand (PR.ld; 'no' = not a new product) */
-const posLaunch = pid => { const b = buyOf(pid); return b && b[4] > 0 ? ymd(b[4]) : '' };
-const npdOf = it => { const p = PR[it.pid] || {}; return p.ld === 'no' || skipOf(it) ? null : npdCalc(p.ld || posLaunch(it.pid), today()) };
-const costOf = pid => { const b = buyOf(pid); return b && b[1] > 0 ? b[1] : null };
-const outs = () => OUT === 'ALL' ? OUTS : [OUT];
-const short = b => b === 'Warehouse' ? 'WH' : b.split('-').pop();
-function supNames() {
-  const s = new Set(Object.keys(RULES.sup)); X.buy.s.forEach(n => n && s.add(n)); RSUP.forEach(n => n && s.add(n));
-  Object.keys(PR).forEach(k => PR[k] && PR[k].s && s.add(PR[k].s));
-  return [...s].sort((a, b) => a.localeCompare(b));
-}
-
-/* what is still coming: saved orders that are not finished, less what HangPopok already received after the order was placed (oldest order first) */
-function openLines() {
-  if (LINES) return LINES;
-  const com = new Map(), got = new Map();   /* com: pid → {outlet: pcs} · got: order id → {pid: pcs received} */
-  /* finished orders also take their own goods, so one delivery is never given to a second order */
-  const L = [...ORD.values()].filter(o => o.st === 'draft' || o.st === 'ordered' || (o.st === 'done' && o.oat)).sort((a, b) => (a.oat || a.at) - (b.oat || b.at));
-  const by = new Map();
-  L.forEach(o => { got.set(o.id, {}); (o.lines || []).forEach(l => { const T = sumQ(l.q); if (!by.has(l.pid)) by.set(l.pid, []); by.get(l.pid).push({o, l, T, left: T}) }) });
-  by.forEach((ls, pid) => {
-    const b = buyOf(pid);
-    ((b && b[3]) || []).slice().sort((x, y) => x[0] - y[0]).forEach(r => {
-      let q = r[1];
-      ls.forEach(x => { if (q <= 0 || x.o.st === 'draft' || r[0] <= (x.o.oat || x.o.at) || (x.o.st === 'done' && r[0] > (x.o.dat || 0) + 2 * 864e5)) return; const n = Math.min(q, x.left); x.left -= n; q -= n; const g = got.get(x.o.id); g[pid] = (g[pid] || 0) + n });
-    });
-    const c = {};
-    ls.forEach(x => { if (x.left > 0 && x.T > 0 && x.o.st !== 'done') Object.keys(x.l.q).forEach(br => { c[br] = (c[br] || 0) + x.l.q[br] * x.left / x.T }) });
-    com.set(pid, c);
-  });
-  return (LINES = {com, got});
-}
-const sumQ = q => Object.keys(q || {}).reduce((a, k) => a + (+q[k] || 0), 0);
-
-/* every product that has stock, was sold in 90 days or is on order, at the chosen outlets */
-function rows() {
-  if (ROWS) return ROWS;
-  if (!X.prods || !X.sales || !outs().every(b => X.stock[b])) return null;
-  const O = outs(), S = X.sales, C = S.cols.length, ix = O.map(b => S.cols.indexOf(b)), n30 = Math.min(30, S.d30 || 30), n90 = S.d90 || 90, com = openLines().com, out = [], DF = def(), AB = O.map(abcOf), TP = topOf(O), T1 = O.length > 1 ? O.map(b => topOf([b])) : [TP];
-  X.prods.forEach(it => {
-    if (it.bp || it.off) return;
-    const sv = S.j[it.pid], sup = supOf(it.pid), r = ruleOf(sup), c = com.get(it.pid) || {};
-    /* new products: the average uses the days since launch until it is 30 and 90 days old */
-    const N = npdOf(it), on = !!(N && N.on), nd = on ? Math.max(NPD.min, dayNo(S.to) - dayNo(N.d) + 1) : 999, u30 = Math.min(n30, nd), u90 = Math.min(n90, nd);
-    const parts = O.map((b, i) => { const cls = on ? 'B' : AB[i].cls(it), sd = safeOf(it, cls, DF), top = T1[i].get(it.pid) || null, ex = moreOf(it, top, on, DF); return Object.assign(calcOne(Math.max(0, sv && ix[i] >= 0 ? +sv[ix[i]] || 0 : 0), Math.max(0, sv && ix[i] >= 0 ? +sv[C + ix[i]] || 0 : 0), u30, u90, +X.stock[b][it.pid] || 0, c[b] || 0, Object.assign({}, r, {sd: sd * (1 + ex / 100)})), {cls, sd, ex, top}) });
-    const pack = packOf(it), a = calcAll(parts, pack);
-    if (a.st === 'none') return;
-    const b = buyOf(it.pid), x = skipOf(it);
-    /* goods received in the last 30 days that have no sale yet are new, not dead stock */
-    const fresh = !on && a.st === 'dead' && b && b[2] > Date.now() - 30 * 864e5, est = on && N.day <= NPD.est, pr = PR[it.pid] || {};
-    let st = x ? 'skip' : fresh ? 'ok' : a.st, tag = fresh ? 'New stock' : '';
-    if (on && a.q90 <= 0) { st = 'ok'; if (N.day > NPD.slow) tag = 'Slow NPD' }
-    else if (est && a.s <= 0 && st === 'now') tag = 'Out of stock';
-    out.push(Object.assign(a, {it, pid: it.pid, parts, pack, sup, r, cost: costOf(it.pid), fresh, st, tag, u30, u90, top: TP.get(it.pid) || null, cls: parts.reduce((m, p) => p.cls < m ? p.cls : m, 'C'), npd: on ? N : null, est: est && a.sug > 0, ended: !x && N && N.day > NPD.days && N.end >= NPD.from && !pr.nd ? N : null, promo: !x && pr.nd === 'promo'}));
-  });
-  return (ROWS = out);
-}
 function dirty() { ROWS = null; LINES = null }
 
 /* ============================ ticks and quantities ============================ */
@@ -856,14 +695,14 @@ const COLS = [['top', 'Top', 1, r => r.top], ['stock', 'Stock', 1, r => r.raw], 
   ['rop', 'Reorder point', -1, r => r.rop > 0 ? r.rop : null], ['sug', 'Suggest', -1, r => r.sug > 0 ? r.sug : null], ['ord', 'Order', -1, r => SEL.has(r.pid) ? SEL.get(r.pid) : qtyOf(r)]];
 const colOf = k => COLS.find(c => c[0] === k);
 function sortBy(k) { const c = colOf(k); F.dir = F.sort === k ? -F.dir : c ? c[2] : 1; setF('sort', k) }
-const STS = [['all', 'All products', ''], ['now', 'Order now', 'ត្រូវកម្មង់'], ['near', 'Order soon', 'ជិតដល់'], ['ok', 'Enough', 'គ្រប់គ្រាន់'], ['dead', 'Dead stock', 'មិនលក់ 90 ថ្ងៃ'], ['way', 'On order', 'កំពុងមក'], ['npd', 'NPD', 'ផលិតផលថ្មី'], ['slow', 'Slow NPD', ''], ['end', 'NPD ended', ''], ['pro', 'To promote', ''], ['skip', 'Not ordered', ''], ['sel', 'Ticked', '']];
+const STS = [['all', 'All products', ''], ['now', 'Order now', 'ត្រូវកម្មង់'], ['near', 'Order soon', 'ជិតដល់'], ['ok', 'Enough', 'គ្រប់គ្រាន់'], ['dead', 'Dead stock', 'មិនលក់ 90 ថ្ងៃ'], ['way', 'On order', 'កំពុងមក'], ['npd', 'NPD', 'ផលិតផលថ្មី'], ['slow', 'Slow NPD', ''], ['end', 'NPD ended', ''], ['pro', 'To promote', ''], ['req', 'Shop asked', 'ហាងស្នើ'], ['exp', 'Expiring', 'ជិតផុតកំណត់'], ['cap', 'Storage full', 'ឃ្លាំងពេញ'], ['skip', 'Not ordered', ''], ['sel', 'Ticked', '']];
 const STL = {now: 'Order now', near: 'Order soon', ok: 'Enough', dead: 'Dead stock', way: 'On order', skip: 'Not ordered'};
 const norm = s => String(s || '').toLowerCase();
 function baseRows() {   /* search, supplier, group and ABC, before the status */
   const R = rows() || [], q = norm(F.q).trim().split(/\s+/).filter(Boolean);
   return R.filter(r => (!F.sup || (F.sup === '-' ? !r.sup : r.sup === F.sup)) && (!F.grp || (r.it.group || 'No group') === F.grp) && (!F.abc || r.cls === F.abc) && (!q.length || q.every(w => norm(r.it.name + ' ' + r.it.bc + ' ' + r.it.bc2 + ' ' + r.sup).includes(w))));
 }
-const inSt = (r, s) => s === 'all' ? r.st !== 'skip' : s === 'sel' ? SEL.has(r.pid) : s === 'npd' ? !!r.npd : s === 'slow' ? r.tag === 'Slow NPD' : s === 'end' ? !!r.ended : s === 'pro' ? r.promo : r.st === s;
+const inSt = (r, s) => s === 'all' ? r.st !== 'skip' : s === 'sel' ? SEL.has(r.pid) : s === 'npd' ? !!r.npd : s === 'slow' ? r.tag === 'Slow NPD' : s === 'end' ? !!r.ended : s === 'pro' ? r.promo : s === 'req' ? !!r.req && r.st !== 'skip' : s === 'exp' ? !!r.exp : s === 'cap' ? !!r.capped && r.st !== 'skip' : r.st === s;
 function sorted(L) {
   const v = r => r.ads * (r.it.price || r.cost || 1), nm = (a, b) => a.it.name.localeCompare(b.it.name);
   const c = colOf(F.sort);
@@ -897,7 +736,7 @@ function renderSuggest() {
     near: 'Runs low before the next order', ok: 'Nothing to order', dead: nf(val('dead', r => r.s)) + ' pcs' + (cost && X.buyAt ? ' · ' + (noC('dead') ? 'about ' : '') + usd0(val('dead', r => r.s * (r.cost || 0))) : '')};
   $('#sKp').innerHTML = ['now', 'near', 'ok', 'dead'].map(k => { const s = STS.find(x => x[0] === k); return '<button type="button" class="kc k-' + k + '" data-st="' + k + '" aria-pressed="' + (F.st === k) + '"><span class="t">' + s[1] + '<span class="km">' + s[2] + '</span></span><b>' + (R ? nf(cnt[k]) : '…') + '</b><small>' + (R ? sub[k] : '&nbsp;') + '</small></button>' }).join('');
   /* filters */
-  $('#sSt').innerHTML = STS.filter(s => !['way', 'skip', 'sel', 'npd', 'slow', 'end', 'pro'].includes(s[0]) || cnt[s[0]] || F.st === s[0]).map(s => '<button type="button" role="radio" class="si c-' + s[0] + '" data-st="' + s[0] + '" aria-checked="' + (F.st === s[0]) + '"><i></i><span>' + s[1] + '</span><em>' + nf(cnt[s[0]]) + '</em></button>').join('');
+  $('#sSt').innerHTML = STS.filter(s => !['way', 'skip', 'sel', 'npd', 'slow', 'end', 'pro', 'req', 'exp', 'cap'].includes(s[0]) || cnt[s[0]] || F.st === s[0]).map(s => '<button type="button" role="radio" class="si c-' + s[0] + '" data-st="' + s[0] + '" aria-checked="' + (F.st === s[0]) + '"><i></i><span>' + s[1] + '</span><em>' + nf(cnt[s[0]]) + '</em></button>').join('');
   const all = R || [], need = new Map(), seen = new Map(); let none = 0;
   all.forEach(r => { if (r.st === 'skip') return; if (!r.sup) { none++; return } seen.set(r.sup, 1); if (r.st === 'now') need.set(r.sup, (need.get(r.sup) || 0) + 1) });
   const sel = (el, v, opts) => { const h = opts.map(o => '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>').join(''); if (el._h !== h) { el.innerHTML = h; el._h = h } el.value = v; el.parentNode.classList.toggle('on', !!v) };
@@ -937,12 +776,16 @@ const npdH = r => r.npd ? '<span class="npd" title="Launched ' + dmy(r.npd.d) + 
 const abcH = r => { const L = r.parts.map(p => p.cls), one = L.every(c => c === L[0]); return '<span class="abc c' + r.cls + '" title="' + (one ? CLS[r.cls] + ' moving' : r.parts.map((p, i) => short(outs()[i]) + ' ' + p.cls).join(' · ')) + (r.npd ? ' (NPD uses B until day 90)' : '') + '">' + (one ? r.cls : L.join('/')) + '</span>' };
 /* "+30%" beside the Top number; "+30/20%" when the outlets differ */
 const exH = r => { const L = r.parts.map(p => p.ex); if (r.st === 'skip' || !L.some(x => x)) return ''; const one = L.every(x => x === L[0]); return '<span class="ex" title="' + (one ? L[0] + '% more safety stock' : 'More safety stock: ' + r.parts.map((p, i) => short(outs()[i]) + ' +' + p.ex + '%').join(' · ')) + '">+' + (one ? L[0] : L.join('/')) + '%</span>' };
+/* small tags from the Shop app and the storage limits */
+const xtH = r => (r.req ? '<span class="xt rq" title="' + pl(r.req.n, 'open request') + ' from the shop">Shop asked ' + unit(r, r.req.q) + '</span>' : '') +
+  (r.exp ? '<span class="xt ex' + (r.exp.days < 0 ? ' gone' : '') + '" title="Typed by the shop staff' + (r.exp.un ? ': about ' + nf(r.exp.un) + ' pcs may not sell before this date' : '') + '">' + (r.exp.days < 0 ? 'Expired ' : 'Expires ') + dmy(r.exp.d) + (r.exp.un ? ' · ' + nf(r.exp.un) + ' pcs at risk' : '') + '</span>' : '') +
+  (r.capped && r.st !== 'skip' ? '<span class="xt cp" title="The storage limit cuts this order">Storage full</span>' : '');
 function rowH(r, mk, multi, dec) {
   const it = r.it, q = qtyOf(r), on = SEL.has(r.pid), lasts = r.sug > 0 && r.ads > 0 ? (r.s + r.coming + r.sug) / r.ads : 0;
   const neg = r.parts.some(p => p.raw < 0);
   return '<tr data-p="' + r.pid + '" class="s-' + r.st + (on ? ' tk' : '') + '">' + (mk ? '<td class="ck"><label><input type="checkbox" data-ck aria-label="Tick ' + esc(it.name) + '"' + (on ? ' checked' : '') + '></label></td>' : '') +
     '<td class="pn"><div class="pc">' + picH(it) + '<div><button type="button" class="nm" data-open title="Show the calculation">' + esc(it.name) + '</button><span class="bc"><b>' + esc(it.bc) + '</b>' + (r.pack > 1 ? ' · 1 ctn = ' + r.pack + ' pcs' : '') + '</span><span class="sp' + (r.sup ? '' : ' none') + '">' + esc(r.sup || 'No supplier') + '</span></div></div></td>' +
-    '<td class="stc"><span class="tp">' + (r.top ? '<b>Top ' + r.top + '</b>' : '') + abcH(r) + exH(r) + '</span><span class="pill p-' + (r.tag === 'Slow NPD' ? 'near' : r.st) + '"><i></i>' + (r.tag || STL[r.st]) + '</span>' + npdH(r) + '</td>' +
+    '<td class="stc"><span class="tp">' + (r.top ? '<b>Top ' + r.top + '</b>' : '') + abcH(r) + exH(r) + '</span><span class="pill p-' + (r.tag === 'Slow NPD' ? 'near' : r.st) + '"><i></i>' + (r.tag || STL[r.st]) + '</span>' + npdH(r) + xtH(r) + '</td>' +
     '<td class="n" data-l="Stock"><b class="v' + (r.s <= 0 ? ' red' : '') + '">' + nf(r.s) + '</b>' + (multi ? '<small>' + r.parts.map((p, i) => short(OUTS[i]) + ' ' + nf(p.s)).join(' · ') + '</small>' : '') + (neg ? '<small class="am">POS is negative</small>' : '') + (r.coming > 0 ? '<small class="cm">+' + nf(r.coming) + ' coming</small>' : '') + '</td>' +
     '<td class="n" data-l="Sold 30 days"><b class="v">' + nf(r.q30) + '</b><small>' + n2(r.a30) + ' / day</small></td>' +
     '<td class="n" data-l="Sold 90 days"><b class="v">' + nf(r.q90) + '</b><small>' + n2(r.a90) + ' / day</small></td>' +
@@ -1022,6 +865,16 @@ async function decide90(pid, v) {
   try { await fdb.collection('order').doc('products').set({p: {[pid]: ch}}, {merge: true}); toast(v === 'keep' ? 'Kept as a normal product' : v === 'promo' ? 'Added to To promote' : 'Not ordered any more') } catch (e) { dErr(e) }
 }
 
+/* storage limit, expiry and shop requests of one product, under its calculation */
+function xNote(r) {
+  const O = outs(), L = [];
+  r.parts.forEach((p, i) => { if (p.capMax) L.push('Storage limit at ' + esc(O[i]) + ': ' + nf(p.capMax) + ' ctn for this product' + (p.capped ? ', the order was cut to fit' : '')) });
+  O.forEach(b => { const g = r.it.group, c = g && GCAP[b] && GCAP[b][g]; if (c) L.push('Storage limit for ' + esc(g) + ' at ' + esc(b) + ': ' + nf(c.cap) + ' ctn, ' + n1(c.used) + ' ctn in stock or coming' + (r.capped ? ', the order was cut to fit' : '')) });
+  (EXP.get(r.pid) || []).filter(e => O.includes(e.br)).sort((x, y) => x.d < y.d ? -1 : 1).forEach(e => L.push('Expiry ' + dmy(e.d) + ' at ' + esc(e.br) + ': ' + nf(e.q) + ' pcs (typed by ' + esc(e.by || 'shop') + ')'));
+  REQ.filter(q => q.pid === r.pid && O.includes(q.br) && q.st !== 'no' && q.st !== 'done').forEach(q => L.push('Shop request from ' + esc(q.br) + ': ' + unit(r, q.q) + ' by ' + esc(q.by || '') + ' on ' + at(q.at) + (q.note ? ' · “' + esc(q.note) + '”' : '')));
+  return L.length ? '<div class="npi" style="display:block;margin-top:12px">' + L.map(x => '<div>' + x + '</div>').join('') + '</div>' : '';
+}
+
 /* ---- one product: how the number is made, and its supplier / pack size ---- */
 function openProd(pid) {
   const r = rowOf(pid); if (!r) return; const O = outs(), P = r.parts, d = r.r, n30 = r.u30, n90 = r.u90, N = r.npd || r.ended, wk = r.npd && r.npd.day <= NPD.min ? ', first week' : '', pl0 = posLaunch(pid), ld = (PR[pid] || {}).ld || '', ed = can('od.rules'), m = P.length > 1, own = (PR[pid] || {}).sd;
@@ -1035,6 +888,7 @@ function openProd(pid) {
     tr('Reorder point <small>(lead time ' + d.lt + ' days + safety)</small>', p => f2(p.rop), 'k') + tr('Stock to reach <small>(' + d.lt + ' + ' + d.cy + ' days + safety)</small>', p => f2(p.target)) +
     tr('Stock now', p => (p.raw < 0 ? '<small class="am">POS ' + nf(p.raw) + ' → </small>' : '') + '− ' + nf(p.s)) + (r.coming > 0 ? tr('Already ordered, coming', p => '− ' + n1(p.coming)) : '') + tr('Need', p => f2(p.need), 'k') +
     '<tr class="tot"><td>Suggest order' + (r.est ? ' <span class="est">estimate</span>' : '') + '</td><td colspan="' + P.length + '">' + (r.sug ? (m || r.pack > 1 ? '<small>' + (m ? P.map(p => f2(p.need)).join(' + ') + ' = ' : '') + f2(r.need) + ' → </small>' : '') + (r.pack > 1 ? nf(r.sug / r.pack) + ' ctn × ' + r.pack + ' = ' : '') + nf(r.sug) + ' pcs' : '0') + '</td></tr></tbody></table>' +
+    xNote(r) +
     (ed ? '<form id="pF"><div class="g2"><label class="fld">Supplier<input class="in" name="s" list="supDl" autocomplete="off" value="' + esc(r.sup) + '" placeholder="Choose or type a supplier"></label><label class="fld">Pieces per carton<input class="in" name="k" type="number" min="1" inputmode="numeric" value="' + r.pack + '"></label></div>' +
       '<div class="g2" style="align-items:end"><label class="fld">Launch date' + (pl0 ? ' <span style="font-weight:400;color:var(--mut)">first received ' + dmy(pl0) + '</span>' : '') + '<input class="in" name="ld" type="date" max="' + today() + '" value="' + (ld === 'no' ? '' : ld || pl0) + '"' + (ld === 'no' ? ' disabled' : '') + '></label><label class="fld">Safety days<input class="in" name="sd" type="number" min="0" max="120" inputmode="numeric" value="' + (own != null ? own : '') + '" placeholder="' + [...new Set(P.map(p => def()['s' + p.cls]))].join(' / ') + ' by ABC"></label></div>' +
       (N || ld === 'no' ? '<label class="tg"><input type="checkbox" name="no"' + (ld === 'no' ? ' checked' : '') + '>This is not a new product (no NPD)</label>' : '') +
@@ -1229,6 +1083,7 @@ function renderRules() {
   if (!$('#rTop').contains(document.activeElement)) { const bx = (k, l) => '<input class="ni" type="number" inputmode="numeric" min="' + RT[k][0] + '" max="' + RT[k][1] + '" data-def="' + k + '" value="' + d[k] + '" aria-label="' + l + '">';
     const ln = (n, f, t, x) => '<div><b>Top <span' + (n > 1 ? ' id="rT2"' : '') + '>' + f + '</span> to</b> ' + bx(t, 'Last Top number, range ' + n) + ' <b>get</b> <span class="pc">+ ' + bx(x, 'Extra percent, range ' + n) + ' %</span></div>';
     $('#rTop').innerHTML = ln(1, 1, 't1', 'x1') + ln(2, d.t1 + 1, 't2', 'x2') + '<p>Uses the Top number of each outlet. New products (NPD) and products with their own safety days get no extra.</p>' }
+  renderCaps();
   if ($('#rTbl').contains(document.activeElement)) return;
   const cnt = new Map(), now = new Map(); (allRows() || []).forEach(r => { if (r.st === 'skip') return; cnt.set(r.sup, (cnt.get(r.sup) || 0) + 1); if (r.st === 'now') now.set(r.sup, (now.get(r.sup) || 0) + 1) });
   const L = supNames().filter(n => !rq || norm(n).includes(norm(rq))).sort((a, b) => (cnt.get(b) ? 1 : 0) - (cnt.get(a) ? 1 : 0) || a.localeCompare(b)), none = cnt.get('') || 0;
@@ -1237,6 +1092,64 @@ function renderRules() {
     (none && !rq ? '<tr><td><b class="v" style="color:var(--wn)">No supplier</b><small>Uses the default rules</small></td><td class="n"><b class="v">' + nf(none) + '</b></td><td></td><td></td><td class="n"><button type="button" class="btn sm" data-see="-">See products</button></td></tr>' : '') +
     (L.length ? L.map(n => '<tr><td><b class="v">' + esc(n) + '</b>' + (now.get(n) ? '<small style="color:#b42318">' + pl(now.get(n), 'product') + ' to order now</small>' : '') + '</td><td class="n"><b class="v">' + nf(cnt.get(n) || 0) + '</b></td><td class="n">' + inp(n, 'lt') + '</td><td class="n">' + inp(n, 'cy') + '</td><td class="n" style="white-space:nowrap">' + (cnt.get(n) ? '<button type="button" class="btn sm" data-see="' + esc(n) + '">See products</button>' : RULES.sup[n] ? '<button type="button" class="x" style="display:inline-grid" data-rs="' + esc(n) + '" title="Remove supplier" aria-label="Remove supplier">' + ic('x') + '</button>' : '') + '</td></tr>').join('') : none ? '' : '<tr><td colspan="5" class="emp"><b>No suppliers yet</b>They are read from the stock orders in HangPopok, or add one by hand.</td></tr>') + '</tbody>';
 }
+/* ---- storage limits ---- */
+function renderCaps() {
+  if ($('#cTbl').contains(document.activeElement)) return;
+  allRows(); const L = [];
+  Object.keys(RULES.cap || {}).sort().forEach(b => { const C = RULES.cap[b] || {};
+    Object.keys(C.g || {}).sort().forEach(g => L.push({b, k: 'g', id: g, name: g, n: C.g[g], u: GCAP[b] && GCAP[b][g]}));
+    Object.keys(C.p || {}).forEach(pid => { const it = X.byId.get(+pid); L.push({b, k: 'p', id: pid, name: it ? it.name : 'Product ' + pid, n: C.p[pid]}) }) });
+  $('#cTbl').innerHTML = '<thead><tr><th>Outlet</th><th>Group or product</th><th class="n">Most cartons</th><th class="n">In stock or coming</th><th></th></tr></thead><tbody>' +
+    (L.length ? L.map(x => '<tr><td><b class="v">' + esc(x.b) + '</b></td><td><b class="v">' + esc(x.name) + '</b><small>' + (x.k === 'g' ? 'Product group' : 'One product') + '</small></td><td class="n"><input class="ni" type="number" inputmode="numeric" min="1" max="100000" data-cb="' + esc(x.b) + '" data-ck="' + x.k + '" data-ci="' + esc(x.id) + '" value="' + x.n + '" aria-label="Most cartons"></td><td class="n">' + (x.u ? '<b class="v' + (x.u.used >= x.u.cap ? ' red' : '') + '">' + n1(x.u.used) + ' ctn</b>' : '–') + '</td><td class="n"><button type="button" class="x" style="display:inline-grid" data-cx="' + esc(x.b) + '|' + x.k + '|' + esc(x.id) + '" title="Remove limit" aria-label="Remove limit">' + ic('x') + '</button></td></tr>').join('')
+      : '<tr><td colspan="5" class="emp"><b>No storage limits yet</b>Add one for diapers or other bulky products.</td></tr>') + '</tbody>';
+}
+const saveCap = async (b, k, id, v) => { RULES.cap = RULES.cap || {}; const C = RULES.cap[b] = RULES.cap[b] || {}; C[k] = C[k] || {}; if (v == null) delete C[k][id]; else C[k][id] = v; dirty(); renderRules();
+  try { await fdb.collection('order').doc('rules').set({cap: {[b]: {[k]: {[id]: v == null ? DEL() : v}}}}, {merge: true}); toast(v == null ? 'Limit removed' : 'Saved') } catch (er) { dErr(er) } };
+$('#cTbl').addEventListener('change', e => { const t = e.target; if (!t.dataset.cb) return; const v = clampN(+t.value || 1, 1, 100000); t.value = v; saveCap(t.dataset.cb, t.dataset.ck, t.dataset.ci, v) });
+$('#cTbl').addEventListener('click', e => { const x = e.target.closest('[data-cx]'); if (!x) return; const [b, k, id] = x.dataset.cx.split('|'); saveCap(b, k, id, null) });
+$('#cAdd').addEventListener('click', () => {
+  const grs = [...new Set((X.prods || []).map(i => i.group).filter(Boolean))].sort((a, b) => a.localeCompare(b)), outsAll = (X.meta && X.meta.stockCols) || OUTS;
+  box('<h3>Add storage limit</h3><form id="cF" style="margin-top:12px"><label class="fld">Outlet<select class="in" name="b">' + outsAll.filter(b => OUTS.includes(b)).map(b => '<option>' + esc(b) + '</option>').join('') + '</select></label>' +
+    '<label class="fld" style="margin-top:10px">Limit for<select class="in" name="k"><option value="g">A product group</option><option value="p">One product (barcode)</option></select></label>' +
+    '<label class="fld" style="margin-top:10px" id="cG">Product group<select class="in" name="g">' + grs.map(g => '<option>' + esc(g) + '</option>').join('') + '</select></label>' +
+    '<label class="fld" style="margin-top:10px" id="cP" hidden>Barcode<input class="in" name="bc" autocomplete="off" placeholder="Scan or type the barcode"></label>' +
+    '<label class="fld" style="margin-top:10px">Most cartons<input class="in" name="n" type="number" min="1" inputmode="numeric" required></label><div class="dact"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri">Add</button></div></form>');
+  const f = $('#cF'); f.k.addEventListener('change', () => { $('#cG').hidden = f.k.value !== 'g'; $('#cP').hidden = f.k.value !== 'p' });
+  f.addEventListener('submit', e => { e.preventDefault(); const n = clampN(+f.n.value || 1, 1, 100000); let id = '';
+    if (f.k.value === 'g') id = f.g.value; else { const c = bcKey(f.bc.value), it = (X.prods || []).find(i => bcKey(i.bc) === c || (i.bc2 && bcKey(i.bc2) === c)); if (!it) return toast('No product with this barcode', true); id = String(it.pid) }
+    if (!id) return; closeBox(); saveCap(f.b.value, f.k.value, id, n) });
+});
+
+/* ---- shop requests and what customers asked for (from the Shop app) ---- */
+const QST = [['new', 'New', 'ថ្មី'], ['seen', 'Seen', 'បានឃើញ'], ['yes', 'Will order', 'នឹងកម្មង់'], ['no', 'Not ordered', 'មិនកម្មង់'], ['ask', 'Customer asked', 'អតិថិជនសួរ']];
+let qTab = 'new';
+function renderReq() {
+  const mine = q => OUTS.includes(q.br), R = REQ.filter(mine), A = ASK.filter(mine), ed = can('od.req');
+  const cnt = k => k === 'ask' ? A.filter(a => a.st !== 'done').length : R.filter(q => q.st === k).length;
+  $('#qTabs').innerHTML = QST.map(x => '<button type="button" data-qt="' + x[0] + '" aria-pressed="' + (qTab === x[0]) + '">' + x[1] + ' <span class="km" style="font-weight:500">' + x[2] + '</span> · ' + nf(cnt(x[0])) + '</button>').join('');
+  if (qTab === 'ask') {
+    const L = A.slice().sort((a, b) => (a.st === 'done') - (b.st === 'done') || b.at - a.at);
+    $('#qList').innerHTML = L.length ? L.map(a => '<div class="rqI"><span class="pic no">' + ic('user') + '</span><div class="tx"><b>' + esc(a.txt) + (a.q ? ' · ' + nf(a.q) + ' pcs' : '') + '</b><small>' + esc(a.br) + ' · ' + esc(a.by || '') + ' · ' + at(a.at) + '</small>' + (a.note ? '<small>“' + esc(a.note) + '”</small>' : '') + (a.st === 'done' ? '<small>Done' + (a.ans ? ': ' + esc(a.ans) : '') + '</small>' : '') + '</div><div class="ac">' + (ed && a.st !== 'done' ? '<button type="button" class="btn sm" data-ad="' + a.id + '">Done</button>' : '') + '</div></div>').join('') : '<div class="emp"><b>Nothing here</b></div>';
+    return;
+  }
+  const L = R.filter(q => q.st === qTab).sort((a, b) => b.at - a.at);
+  $('#qList').innerHTML = L.length ? L.map(q => { const it = X.byId.get(q.pid) || {name: q.name || 'Product ' + q.pid, bc: q.bc || ''}, k = packOf(it) || 1, stk = X.stock[q.br] ? +X.stock[q.br][q.pid] || 0 : null;
+    return '<div class="rqI">' + (it.pid ? picH(it) : '<span class="pic no">' + ic('cube') + '</span>') + '<div class="tx"><b>' + esc(it.name) + '</b><small>' + esc(it.bc || '') + (k > 1 ? ' · 1 ctn = ' + k + ' pcs' : '') + '</small><small><b style="display:inline">' + esc(q.br) + '</b> asks <b style="display:inline">' + (k > 1 ? n1(q.q / k) + ' ctn (' + nf(q.q) + ' pcs)' : nf(q.q) + ' pcs') + '</b>' + (stk != null ? ' · stock now ' + nf(stk) + ' pcs' : '') + '</small><small>' + esc(q.by || '') + ' · ' + at(q.at) + '</small>' + (q.note ? '<small>“' + esc(q.note) + '”</small>' : '') + (q.why ? '<small>Answer: ' + esc(q.why) + '</small>' : '') + '</div>' +
+      '<div class="ac"><button type="button" class="btn sm" data-qs="' + q.id + '" data-v="see">See in Suggest order</button>' + (ed ? (q.st === 'new' ? '<button type="button" class="btn sm" data-qs="' + q.id + '" data-v="seen">Seen</button>' : '') + (q.st !== 'yes' ? '<button type="button" class="btn sm pri" data-qs="' + q.id + '" data-v="yes">Will order</button>' : '') + (q.st !== 'no' ? '<button type="button" class="btn sm dang" data-qs="' + q.id + '" data-v="no">Not ordered</button>' : '') : '') + '</div></div>' }).join('') : '<div class="emp"><b>Nothing here</b>' + (qTab === 'new' ? 'New requests from the shops show here.' : '') + '</div>';
+}
+$('#qTabs').addEventListener('click', e => { const b = e.target.closest('[data-qt]'); if (b) { qTab = b.dataset.qt; renderReq() } });
+$('#qList').addEventListener('click', async e => {
+  const a = e.target.closest('[data-ad]'); if (a) { const ans = await askText('Done', 'What did you do? (optional, the shop sees it)'); if (ans == null) return; try { await fdb.collection('asks').doc(a.dataset.ad).set({st: 'done', ans, upd: Date.now(), updBy: uid()}, {merge: true}); toast('Done') } catch (er) { dErr(er) } return }
+  const b = e.target.closest('[data-qs]'); if (!b) return; const q = REQ.find(x => x.id === b.dataset.qs); if (!q) return; const v = b.dataset.v;
+  if (v === 'see') { const it = X.byId.get(q.pid); if (OUTS.includes(q.br) && OUT !== q.br && OUT !== 'ALL') { OUT = q.br; lsS('bt_outlet', q.br); clearSel() } dirty(); Object.assign(F, {q: it ? it.bc : '', sup: '', st: 'all', grp: '', abc: '', n: 100}); $('#sQ').value = F.q; return go('suggest') }
+  let why = '';
+  if (v === 'no') { why = await askText('Not ordered', 'Tell the shop why (they see this answer)'); if (why == null) return }
+  if (v === 'yes') { why = await askText('Will order', 'A note for the shop (optional)'); if (why == null) return }
+  try { await fdb.collection('requests').doc(q.id).set({st: v, why: why || DEL(), upd: Date.now(), updBy: uid()}, {merge: true}); toast(v === 'seen' ? 'Marked as seen' : v === 'yes' ? 'The shop sees: Will order' : 'The shop sees: Not ordered') } catch (er) { dErr(er) }
+});
+function askText(t, p) { return new Promise(res => { box('<h3>' + esc(t) + '</h3><form id="tF"><label class="fld">' + esc(p) + '<input class="in" name="t" maxlength="200" autocomplete="off"></label><div class="dact"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri">Save</button></div></form>'); askDone = () => res(null); $('#tF').t.focus();
+  $('#tF').addEventListener('submit', e => { e.preventDefault(); const v = e.target.t.value.trim(); askDone = null; closeBox(); res(v) }) }) }
+
 /* products of all outlets, for the counts on this page */
 function allRows() { if (OUT === 'ALL') return rows(); const o = OUT, r = ROWS; OUT = 'ALL'; ROWS = null; const x = rows(); OUT = o; ROWS = r; return x }
 const clampN = (v, a, b) => Math.min(b, Math.max(a, Math.round(v)));
@@ -1270,7 +1183,7 @@ $('#dlg').addEventListener('click', e => { if (e.target === $('#dlg') || e.targe
 document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('#zoom').hidden) { $('#zoom').hidden = true; return } if (!$('#dlg').hidden) closeBox(); closeDD(); closeOut(); closeHP() });
 
 /* ============================ top bar (same as the other apps) ============================ */
-const PAGES = [['suggest', 'target', 'Suggest order'], ['orders', 'receipt', 'Orders'], ['rules', 'set', 'Order rules']];
+const PAGES = [['suggest', 'target', 'Suggest order'], ['orders', 'receipt', 'Orders'], ['req', 'list', 'Shop requests'], ['rules', 'set', 'Order rules']];
 const initials = n => String(n || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
 let tab = 'suggest', hpEl = null, ddOpen = '';
 function nav() {
@@ -1339,7 +1252,7 @@ const later = () => { clearTimeout(rT); rT = setTimeout(render, 90) };
 function render() {
   if (!ME) return;
   if (tab === 'suggest') { const a = document.activeElement; if (a && a.matches && a.matches('#sTbl [data-q]')) { const p = a.closest('tr').dataset.p; renderSuggest(); const n = $('#sTbl tr[data-p="' + p + '"] [data-q]'); if (n) n.focus() } else renderSuggest() }
-  else if (tab === 'orders') renderOrders(); else renderRules();
+  else if (tab === 'orders') renderOrders(); else if (tab === 'req') renderReq(); else renderRules();
   if (tab !== 'suggest') renderBar();
 }
 
@@ -1372,7 +1285,12 @@ async function start() {
     later();
   }, pErr));
   const R = fdb.collection('order');
-  un.push(R.doc('rules').onSnapshot(d => { const x = d.exists ? d.data() : {}; RULES = {def: x.def || {}, sup: x.sup || {}}; dirty(); later() }, dErr));
+  un.push(R.doc('rules').onSnapshot(d => { const x = d.exists ? d.data() : {}; RULES = {def: x.def || {}, sup: x.sup || {}, cap: x.cap || {}}; dirty(); later() }, dErr));
+  /* from the Shop app: expiry dates, requests and what customers asked for (quiet if this user may not read them) */
+  const qErr = () => {};
+  un.push(fdb.collection('expiry').onSnapshot(q => { EXP = new Map(); q.docs.forEach(d => { const e = Object.assign({id: d.id}, d.data()); if (!e.pid || !e.d) return; if (!EXP.has(e.pid)) EXP.set(e.pid, []); EXP.get(e.pid).push(e) }); dirty(); later() }, qErr));
+  un.push(fdb.collection('requests').where('at', '>=', Date.now() - 90 * 864e5).onSnapshot(q => { REQ = q.docs.map(d => Object.assign({id: d.id}, d.data())); dirty(); later(); renderTop() }, qErr));
+  un.push(fdb.collection('asks').where('at', '>=', Date.now() - 90 * 864e5).onSnapshot(q => { ASK = q.docs.map(d => Object.assign({id: d.id}, d.data())); later(); renderTop() }, qErr));
   un.push(R.doc('products').onSnapshot(d => { const x = d.exists ? d.data().p || {} : {}; PR = x; dirty(); later() }, dErr));
   un.push(fdb.collection('orders').where('at', '>=', Date.now() - 180 * 864e5).onSnapshot(q => { ORD = new Map(q.docs.map(d => [d.id, d.data()])); ordOk = true; dirty(); autoDone(); later() }, dErr));
   fdb.collection('suppliers').get().then(q => { RSUP = q.docs.map(d => (d.data() || {}).name).filter(Boolean); if (tab === 'rules') later() }).catch(() => {});

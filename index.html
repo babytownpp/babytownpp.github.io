@@ -705,6 +705,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:4px;z-index:3
 .app-c.t-ng,.tm.t-ng{--c:var(--btApR);--c-tx:var(--btApRx);--c-on:var(--btInk);--bg:var(--btApRt);--bd:var(--btApRl)}
 .app-c.t-bl,.tm.t-bl{--c:var(--btApC);--c-tx:var(--btApCx);--c-on:var(--btInk);--bg:var(--btApCt);--bd:var(--btApCl)}
 .app-c.t-od,.tm.t-od{--c:var(--btApO);--c-tx:var(--btApOx);--c-on:var(--btInk);--bg:var(--btApOt);--bd:var(--btApOl)}
+.t-sh,.app-c.t-sh,.tm.t-sh{--c:#FBD38D;--c-tx:#7A4A00;--c-on:#3D2600;--bg:#FFF6E6;--bd:#F7DDAE}
 .app-c.t-sc,.tm.t-sc{--c:var(--btApS);--c-tx:var(--btApSx);--c-on:var(--btInk);--bg:var(--btApSt);--bd:var(--btApSl)}
 .tmn.tg-ng{--tpf:var(--btApR);--tc:var(--btApRx);--tbg:var(--btApRt)}.tmn.tg-bl{--tpf:var(--btApC);--tc:var(--btApCx);--tbg:var(--btApCt)}
 .tmn.tg-tl{--tpf:var(--btApO);--tc:var(--btApOx);--tbg:var(--btApOt)}.tmn.tg-sc{--tpf:var(--btApS);--tc:var(--btApSx);--tbg:var(--btApSt)}
@@ -893,6 +894,7 @@ const PERMS = [
   ['app.cycle',    'Open Cycle Count', 'Show the Cycle Count app on the Home page'],
   ['app.order',    'Open Order', 'Show the Order app on the Home page'],
   ['app.scheme',   'Open Scheme', 'Show the Scheme app on the Home page'],
+  ['app.shop',     'Open Shop app', 'Show the Shop app for shop staff on the Home page: low stock at their shop'],
   ['rr.dash',      'Overview page', 'Flow, status and items that need attention'],
   ['rr.ng',        'Not Good page', 'Not Good stock lines from the branches'],
   ['rr.sup',       'Supplier page', 'Returns at suppliers, credit notes and rejected product'],
@@ -928,6 +930,10 @@ const PERMS = [
   ['od.rules',     'Order rules page', 'Change lead time, order cycle, safety days, suppliers and carton sizes'],
   ['od.make',      'Create and change orders', 'Tick products, create orders, mark them as ordered or received'],
   ['od.cost',      'See cost prices', 'Last cost and amounts in the Order app'],
+  ['od.req',       'Shop requests page', 'See and answer the requests and customer questions sent from the Shop app'],
+  ['sh.req',       'Send requests', 'Shop app: ask the managers to order a product'],
+  ['sh.exp',       'Enter expiry dates', 'Shop app: type the nearest expiry date of products on the shelf'],
+  ['sh.ask',       'Customer asked', 'Shop app: note products customers asked for that the shop did not have'],
   ['sc.list',      'Schemes page', 'See every scheme with its target, purchases and rewards'],
   ['sc.rewards',   'Rewards page', 'See what each company still has to give and what was received'],
   ['sc.edit',      'Create and change schemes', 'Add, edit and delete schemes'],
@@ -943,6 +949,7 @@ const DEFAULT_ROLES = [
   { id: 'acc',  name: 'Accounting',        v: 4, perms: ['app.returns',...RR_PAGES,'cn.deduct','export'] },
   { id: 'cc',   name: 'Cycle Counter',     v: 4, perms: ['app.cycle','cc.scan'] },
   { id: 'view', name: 'Viewer',            v: 4, perms: ['app.returns',...RR_PAGES] },
+  { id: 'shop', name: 'Shop Staff',        v: 4, perms: ['app.shop','sh.req','sh.exp','sh.ask'] },
 ];
 let ME = null;
 /* older saved privileges had one 'settings' permission: it becomes the four separate ones */
@@ -1235,12 +1242,14 @@ function navTo(p) {
 window.addEventListener('hashchange', () => { const h = location.hash.slice(1), t = h.split('/')[0]; if (TABS[t] && (t !== tab || h.includes('/'))) navTo(h); });
 
 const CC_SUB = [['scan', 'scan', 'Scan'], ['report', 'chart', 'Report'], ['setup', 'gear', 'Setup']];   /* the Dashboard is inside Setup */
-const OD_SUB = [['suggest', 'target', 'Suggest order'], ['orders', 'receipt', 'Orders'], ['rules', 'gear', 'Order rules']];   /* order.html */
+const OD_SUB = [['suggest', 'target', 'Suggest order'], ['orders', 'receipt', 'Orders'], ['req', 'alert', 'Shop requests'], ['rules', 'gear', 'Order rules']];   /* order.html */
+const SH_SUB = [['low', 'box', 'Low stock', 'app.shop'], ['req', 'receipt', 'My requests', 'sh.req'], ['exp', 'clock', 'Expiry', 'sh.exp'], ['ask', 'user', 'Customer asked', 'sh.ask']];   /* shop.html */
+const shItems = () => can('app.shop') ? SH_SUB.filter(x => can(x[3])) : [];
 const odItems = () => OD_SUB.filter(x => can('app.order') && can('od.' + x[0]));
 const SC_SUB = [['list', 'gift', 'Schemes'], ['rewards', 'receipt', 'Rewards'], ['guide', 'book', 'How it works']];   /* scheme.html */
 const scItems = () => SC_SUB.filter(x => can('app.scheme') && (x[0] === 'guide' ? can('sc.list') || can('sc.rewards') || can('sc.ok') : x[0] === 'rewards' ? can('sc.rewards') || can('sc.ok') : can('sc.' + x[0])));
 let openMenu = null;
-const BN_APP = { rr: ['returns', 'Returns'], cc: ['cycle', 'Count'], od: ['order', 'Order'], sc: ['scheme', 'Scheme'] };
+const BN_APP = { rr: ['returns', 'Returns'], cc: ['cycle', 'Count'], od: ['order', 'Order'], sc: ['scheme', 'Scheme'], sh: ['shop', 'Shop'] };
 /* the Returns pages with their waiting counts (top menu, ☰ panel and phone tabs) */
 function rrItems() {
   const ng = NG(), good = GOOD();
@@ -1256,6 +1265,7 @@ function menus() {
     { k: 'cc', l: 'Cycle Count', i: 'scan', t: 't-bl', on: false, ok: cc.length > 0, sub: cc.map(([k, i, l]) => ['@cyclecount.html#' + k, i, l]) },
     { k: 'od', l: 'Order', i: 'target', t: 't-od', on: false, ok: odItems().length > 0, sub: odItems().map(([k, i, l]) => ['@order.html#' + k, i, l]) },
     { k: 'sc', l: 'Scheme', i: 'gift', t: 't-sc', on: false, ok: scItems().length > 0, sub: scItems().map(([k, i, l]) => ['@scheme.html#' + k, i, l]) },
+    { k: 'sh', l: 'Shop', i: 'box', t: 't-sh', on: false, ok: shItems().length > 0, sub: shItems().map(([k, i, l]) => ['@shop.html#' + k, i, l]) },
   ].filter(m => m.ok && !!ME);
 }
 const ddItem = ([p, i, l, n]) => p[0] === '@' ? `<a class="dd-i" role="menuitem" href="${p.slice(1)}">${ic(i, 17)}<span>${esc(l)}</span></a>`
@@ -1397,9 +1407,10 @@ function homeTiles() {
   if (can('app.cycle') && CC_MENUS.some(can)) t.push('cycle');
   if (odItems().length) t.push('order');
   if (scItems().length) t.push('scheme');
+  if (shItems().length) t.push('shop');
   return t;
 }
-function openTile(k) { if (k === 'returns') go(firstRR()); else if (k === 'cycle') location.href = 'cyclecount.html'; else if (k === 'order') location.href = 'order.html'; else if (k === 'scheme') location.href = 'scheme.html'; }
+function openTile(k) { if (k === 'returns') go(firstRR()); else if (k === 'cycle') location.href = 'cyclecount.html'; else if (k === 'order') location.href = 'order.html'; else if (k === 'scheme') location.href = 'scheme.html'; else if (k === 'shop') location.href = 'shop.html'; }
 /* Cycle Count: the count list of each branch (one small read per branch, at most once a minute) */
 let CYC = null, cycAt = 0;
 function loadCycle(force) {
@@ -1487,6 +1498,11 @@ TABS.home = {
       out.push(card('t-sc', 'gift', !see && rw ? 'scheme.html#rewards' : 'scheme.html', 'Scheme', 'កម្មវិធី Scheme របស់ក្រុមហ៊ុន',
         S1.join(''),
         scItems().map(x => lk('scheme.html#' + x[0], x[1], x[2])).join('')));
+    }
+    if (ts.includes('shop')) {
+      out.push(card('t-sh', 'box', 'shop.html', 'Shop', 'កម្មវិធីសម្រាប់បុគ្គលិកហាង',
+        st(ic('box', 22), 'Low stock at my shop', 'shop.html#low') + (can('sh.exp') ? st(ic('clock', 22), 'Expiry dates', 'shop.html#exp') : ''),
+        shItems().map(x => lk('shop.html#' + x[0], x[1], x[2])).join('')));
     }
     $('#appTiles').innerHTML = out.join('') || `<div class="home-none">${ic('lock', 28)}<p style="margin:8px 0 0"><b style="color:var(--ink)">No apps yet</b><br>Your privilege does not open any app. Ask a General Manager.</p></div>`;
   }
@@ -2775,6 +2791,11 @@ function signIn(u) {
     const r = DEFAULT_ROLES.find(x => x.id === 'cc');
     put('roles', { ...clone(r), order: S.roles.size }); put('settings', { ...clone(cfg()), id: 'app', ccRole: true });
   }
+  /* the Shop Staff privilege is added once, for the Shop app; a General Manager can change or delete it after */
+  if (ME.role === 'gm' && !readOnly && S.roles.size && !S.roles.has('shop') && !cfg().shopRole) {
+    const r = DEFAULT_ROLES.find(x => x.id === 'shop');
+    put('roles', { ...clone(r), order: S.roles.size }); put('settings', { ...clone(cfg()), id: 'app', shopRole: true });
+  }
   if (LANDING && tab === 'home') { const ts = homeTiles(); if (ts.length === 1) openTile(ts[0]); }
   LANDING = false;
 }
@@ -2817,7 +2838,7 @@ function changeMyPin() {
 const gmCount = () => [...S.users.values()].filter(u => u.role === 'gm' && u.status !== 'inactive').length;
 const initials = n => String(n || '?').split(/\s+/).filter(Boolean).slice(0,2).map(w => w[0]).join('').toUpperCase();
 const PGROUPS = [
-  ['Apps on the Home page', 't-ink', ['app.returns','app.cycle','app.order','app.scheme']],
+  ['Apps on the Home page', 't-ink', ['app.returns','app.cycle','app.order','app.scheme','app.shop']],
   ['Returns: pages', 't-tl', RR_PAGES],
   ['Returns: Not Good stock', 't-ng', ['ng.add','ng.edit','ng.return']],
   ['Returns: supplier settlement', 't-sup', ['sup.settle','cn.deduct','disp.mark']],
@@ -2827,6 +2848,8 @@ const PGROUPS = [
   ['Cycle Count: saved counts', 't-cn', ['cc.reopen']],
   ['Order: menus', 't-od', ['od.suggest','od.orders','od.rules']],
   ['Order: orders and prices', 't-od', ['od.make','od.cost']],
+  ['Order: shop requests', 't-od', ['od.req']],
+  ['Shop app (shop staff)', 't-good', ['sh.req','sh.exp','sh.ask']],
   ['Scheme: menus', 't-sc', ['sc.list','sc.rewards']],
   ['Scheme: changes', 't-sc', ['sc.edit','sc.buy','sc.get','sc.ok']],
   ['Settings', 't-disp', SET_KEYS],
