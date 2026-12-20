@@ -1021,7 +1021,7 @@ $('#oDet').addEventListener('click', async e => {
   const rm = e.target.closest('[data-rm]'); if (rm) { if (o.lines.length === 1) return toast('The last product cannot be removed. Delete the draft instead.', true); const L = o.lines.slice(); L.splice(+rm.dataset.rm, 1); return saveO(o, {lines: L}) }
   const d = e.target.closest('[data-d]'); if (!d) return;
   switch (d.dataset.d) {
-    case 'order': { const L = o.lines.filter(l => sumQ(l.q) > 0); if (!L.length) return toast('Every quantity is 0.', true); saveO(o, {st: 'ordered', oat: Date.now(), lines: L}); toast(o.no + ' is ordered. Its pieces now count as coming.'); break }
+    case 'order': { const L = o.lines.filter(l => sumQ(l.q) > 0); if (!L.length) return toast('Every quantity is 0.', true); saveO(o, {st: 'ordered', oat: Date.now(), lines: L}); doneReqs(o, L); toast(o.no + ' is ordered. Its pieces now count as coming.'); break }
     case 'done': { const g = openLines().got.get(o.id) || {}, miss = o.lines.filter(l => (g[l.pid] || 0) < sumQ(l.q)).length;
       const v = await ask('Mark ' + o.no + ' as received?', miss ? pl(miss, 'product') + ' in this order ' + (miss === 1 ? 'is' : 'are') + ' not fully entered in HangPopok yet. Until Lee enters the goods, the stock here stays low.' : 'All products are already in HangPopok.', [{v: 1, label: 'Mark as received', cls: 'pri'}, {v: 0, label: 'Cancel'}]); if (v) saveO(o, {st: 'done', dat: Date.now(), got: g}); break }
     case 'cancel': { const v = await ask('Cancel ' + o.no + '?', 'Its products are no longer counted as coming.', [{v: 1, label: 'Cancel this order', cls: 'dang'}, {v: 0, label: 'Keep it'}]); if (v) saveO(o, {st: 'cancel'}); break }
@@ -1199,7 +1199,7 @@ async function makeFromLists(only) {
 }
 
 /* ---- shop requests and what customers asked for (from the Shop app) ---- */
-const QST = [['lists', 'Shop lists', 'បញ្ជីហាង'], ['new', 'Urgent · new', 'បន្ទាន់'], ['seen', 'Seen', 'បានឃើញ'], ['yes', 'Will order', 'នឹងកម្មង់'], ['no', 'Not ordered', 'មិនកម្មង់'], ['ask', 'Customer asked', 'អតិថិជនសួរ']];
+const QST = [['lists', 'Shop lists', 'បញ្ជីហាង'], ['new', 'Urgent · new', 'បន្ទាន់'], ['seen', 'Seen', 'បានឃើញ'], ['yes', 'Will order', 'នឹងកម្មង់'], ['no', 'Not ordered', 'មិនកម្មង់'], ['done', 'Done', 'រួចរាល់'], ['ask', 'Customer asked', 'អតិថិជនសួរ']];
 let qTab = 'lists';
 function renderReq() {
   const mine = q => OUTS.includes(q.br), R = REQ.filter(mine), A = ASK.filter(mine), ed = can('od.req');
@@ -1213,19 +1213,22 @@ function renderReq() {
   }
   const L = R.filter(q => q.st === qTab).sort((a, b) => b.at - a.at);
   $('#qList').innerHTML = L.length ? L.map(q => { const it = X.byId.get(q.pid) || {name: q.name || 'Product ' + q.pid, bc: q.bc || ''}, k = packOf(it) || 1, stk = X.stock[q.br] ? +X.stock[q.br][q.pid] || 0 : null;
-    return '<div class="rqI">' + (it.pid ? picH(it) : '<span class="pic no">' + ic('cube') + '</span>') + '<div class="tx"><b>' + esc(it.name) + '</b><small>' + esc(it.bc || '') + (k > 1 ? ' · 1 ctn = ' + k + ' pcs' : '') + '</small><small><b style="display:inline">' + esc(q.br) + '</b> asks <b style="display:inline">' + (k > 1 ? n1(q.q / k) + ' ctn (' + nf(q.q) + ' pcs)' : nf(q.q) + ' pcs') + '</b>' + (stk != null ? ' · stock now ' + nf(stk) + ' pcs' : '') + '</small><small>' + esc(q.by || '') + ' · ' + at(q.at) + '</small>' + (q.note ? '<small>“' + esc(q.note) + '”</small>' : '') + (q.why ? '<small>Answer: ' + esc(q.why) + '</small>' : '') + '</div>' +
-      '<div class="ac"><button type="button" class="btn sm" data-qs="' + q.id + '" data-v="see">See in Suggest order</button>' + (ed ? (q.st === 'new' ? '<button type="button" class="btn sm" data-qs="' + q.id + '" data-v="seen">Seen</button>' : '') + (q.st !== 'yes' ? '<button type="button" class="btn sm pri" data-qs="' + q.id + '" data-v="yes">Will order</button>' : '') + (q.st !== 'no' ? '<button type="button" class="btn sm dang" data-qs="' + q.id + '" data-v="no">Not ordered</button>' : '') : '') + '</div></div>' }).join('') : '<div class="emp"><b>Nothing here</b>' + (qTab === 'new' ? 'New requests from the shops show here.' : '') + '</div>';
+    return '<div class="rqI">' + (it.pid ? picH(it) : '<span class="pic no">' + ic('cube') + '</span>') + '<div class="tx"><b>' + esc(it.name) + '</b><small>' + esc(it.bc || '') + (k > 1 ? ' · 1 ctn = ' + k + ' pcs' : '') + '</small><small><b style="display:inline">' + esc(q.br) + '</b> asks <b style="display:inline">' + (k > 1 ? n1(q.q / k) + ' ctn (' + nf(q.q) + ' pcs)' : nf(q.q) + ' pcs') + '</b>' + (stk != null ? ' · stock now ' + nf(stk) + ' pcs' : '') + '</small><small>' + esc(q.by || '') + ' · ' + at(q.at) + '</small>' + (q.note ? '<small>“' + esc(q.note) + '”</small>' : '') + (q.why ? '<small>Answer: ' + esc(q.why) + '</small>' : '') + (q.st === 'done' ? '<small>Done' + (q.ono ? ': ordered in <b style="display:inline">' + esc(q.ono) + '</b>' : '') + ' · ' + at(q.upd || q.at) + '</small>' : '') + '</div>' +
+      '<div class="ac"><button type="button" class="btn sm" data-qs="' + q.id + '" data-v="see">See in Suggest order</button>' + (ed ? (q.st === 'new' ? '<button type="button" class="btn sm" data-qs="' + q.id + '" data-v="seen">Seen</button>' : '') + (q.st !== 'yes' && q.st !== 'done' ? '<button type="button" class="btn sm pri" data-qs="' + q.id + '" data-v="yes">Will order</button>' : '') + (q.st !== 'no' && q.st !== 'done' ? '<button type="button" class="btn sm dang" data-qs="' + q.id + '" data-v="no">Not ordered</button>' : '') + (q.st === 'yes' ? '<button type="button" class="btn sm" data-qs="' + q.id + '" data-v="done">Done</button>' : '') : '') + '</div></div>' }).join('') : '<div class="emp"><b>Nothing here</b>' + (qTab === 'new' ? 'New requests from the shops show here.' : '') + '</div>';
 }
 $('#qTabs').addEventListener('click', e => { const b = e.target.closest('[data-qt]'); if (b) { qTab = b.dataset.qt; renderReq() } });
 $('#qList').addEventListener('click', async e => {
   const a = e.target.closest('[data-ad]'); if (a) { const ans = await askText('Done', 'What did you do? (optional, the shop sees it)'); if (ans == null) return; try { await fdb.collection('asks').doc(a.dataset.ad).set({st: 'done', ans, upd: Date.now(), updBy: uid()}, {merge: true}); toast('Done') } catch (er) { dErr(er) } return }
   const b = e.target.closest('[data-qs]'); if (!b) return; const q = REQ.find(x => x.id === b.dataset.qs); if (!q) return; const v = b.dataset.v;
   if (v === 'see') { const it = X.byId.get(q.pid); if (OUTS.includes(q.br) && OUT !== q.br && OUT !== 'ALL') { OUT = q.br; lsS('bt_outlet', q.br); clearSel() } dirty(); Object.assign(F, {q: it ? it.bc : '', sup: '', st: 'all', grp: '', abc: '', n: 100}); $('#sQ').value = F.q; return go('suggest') }
+  if (v === 'done') { try { await fdb.collection('requests').doc(q.id).set({st: 'done', upd: Date.now(), updBy: uid()}, {merge: true}); toast('The shop sees: Done') } catch (er) { dErr(er) } return }
   let why = '';
   if (v === 'no') { why = await askText('Not ordered', 'Tell the shop why (they see this answer)'); if (why == null) return }
   if (v === 'yes') { why = await askText('Will order', 'A note for the shop (optional)'); if (why == null) return }
   try { await fdb.collection('requests').doc(q.id).set({st: v, why: why || DEL(), upd: Date.now(), updBy: uid()}, {merge: true}); toast(v === 'seen' ? 'Marked as seen' : v === 'yes' ? 'The shop sees: Will order' : 'The shop sees: Not ordered') } catch (er) { dErr(er) }
 });
+/* urgent requests for a product and shop that this order brings are done: the shop sees Done with the order number */
+function doneReqs(o, L) { const now = Date.now(); REQ.filter(q => ['new', 'seen', 'yes'].includes(q.st) && L.some(l => l.pid === q.pid && (+(l.q || {})[q.br] || 0) > 0)).forEach(q => fdb.collection('requests').doc(q.id).set({st: 'done', oid: o.id, ono: o.no, upd: now, updBy: uid()}, {merge: true}).catch(dErr)) }
 function askText(t, p) { return new Promise(res => { box('<h3>' + esc(t) + '</h3><form id="tF"><label class="fld">' + esc(p) + '<input class="in" name="t" maxlength="200" autocomplete="off"></label><div class="dact"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri">Save</button></div></form>'); askDone = () => res(null); $('#tF').t.focus();
   $('#tF').addEventListener('submit', e => { e.preventDefault(); const v = e.target.t.value.trim(); askDone = null; closeBox(); res(v) }) }) }
 

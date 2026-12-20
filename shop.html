@@ -210,7 +210,7 @@ const W = {
   dueStaff: ['Staff send by', 'បុគ្គលិកផ្ញើមុន'], dueMgr: ['Store Manager approves by', 'អ្នកគ្រប់គ្រងអនុម័តមុន'], dueLee: ['Lee orders by', 'Lee កម្មង់មុន'], late: ['Late', 'យឺត'],
   products: ['products', 'មុខទំនិញ'], addProduct: ['Add product', 'បន្ថែមទំនិញ'], sendMgr: ['Send to manager', 'ផ្ញើទៅអ្នកគ្រប់គ្រង'], approve: ['Approve', 'អនុម័ត'], sendBack: ['Send back', 'បញ្ជូនត្រឡប់'],
   backWhy: ['What should be changed?', 'តើត្រូវកែអ្វីខ្លះ?'], emptyList: ['The list is empty', 'បញ្ជីទទេ'], history: ['History', 'ប្រវត្តិ'], olderLists: ['Older lists not ordered yet', 'បញ្ជីចាស់ដែលមិនទាន់កម្មង់'], thisWeek: ['This week', 'សប្តាហ៍នេះ'],
-  stepStaff: ['Staff', 'បុគ្គលិក'], stepMgr: ['Manager', 'អ្នកគ្រប់គ្រង'], stepLee: ['Lee', 'Lee'], changedBy: ['Changed by', 'កែដោយ'], addedBy: ['Added by', 'បន្ថែមដោយ'], notYours: ['Only {n} or the Store Manager can change this product', 'មានតែ {n} ឬអ្នកគ្រប់គ្រងហាងទេ ដែលអាចកែទំនិញនេះ'], someone: ['someone else', 'អ្នកផ្សេង'], removed: ['Removed', 'បានដកចេញ'],
+  stepStaff: ['Staff', 'បុគ្គលិក'], stepMgr: ['Manager', 'អ្នកគ្រប់គ្រង'], stepLee: ['Lee', 'Lee'], changedBy: ['Changed by', 'កែដោយ'], sendMine: ['Send my products', 'ផ្ញើទំនិញរបស់ខ្ញុំ'], sentBy: ['Sent by', 'ផ្ញើដោយ'], notSent: ['Not sent yet', 'មិនទាន់ផ្ញើ'], lineSent: ['Already sent to the manager. Ask the Store Manager to change it.', 'បានផ្ញើទៅអ្នកគ្រប់គ្រងហើយ។ សូមឲ្យអ្នកគ្រប់គ្រងហាងកែ។'], nSent: ['{a} of {b} products sent to the manager', 'បានផ្ញើ {a} ក្នុងចំណោម {b} មុខទៅអ្នកគ្រប់គ្រង'], nothingMine: ['You have no products to send', 'អ្នកមិនមានទំនិញត្រូវផ្ញើទេ'], unsentAsk: ['{n} products are not sent by staff yet', 'មាន {n} មុខដែលបុគ្គលិកមិនទាន់ផ្ញើ'], includeThem: ['Include them', 'បញ្ចូលផង'], leaveOut: ['Leave them out', 'ទុកចោល'], addedBy: ['Added by', 'បន្ថែមដោយ'], notYours: ['Only {n} or the Store Manager can change this product', 'មានតែ {n} ឬអ្នកគ្រប់គ្រងហាងទេ ដែលអាចកែទំនិញនេះ'], someone: ['someone else', 'អ្នកផ្សេង'], removed: ['Removed', 'បានដកចេញ'],
   urgentTitle: ['Urgent requests', 'សំណើបន្ទាន់'], urgentSub: ['For one item that cannot wait for the weekly list. It goes straight to Lee.', 'សម្រាប់ទំនិញដែលមិនអាចរង់ចាំបញ្ជីប្រចាំសប្តាហ៍។ វាទៅដល់ Lee ភ្លាម។'],
   add: ['Add', 'បន្ថែម'], addToList: ['Add to weekly list', 'បន្ថែមទៅបញ្ជីប្រចាំសប្តាហ៍'], urgent: ['Urgent to Lee', 'បន្ទាន់ទៅ Lee'], inList: ['In list', 'ក្នុងបញ្ជី'], listLocked: ['The weekly list is already with the manager or Lee.', 'បញ្ជីប្រចាំសប្តាហ៍នៅអ្នកគ្រប់គ្រង ឬ Lee រួចហើយ។'], added: ['Added to the weekly list', 'បានបន្ថែមទៅបញ្ជី'],
   dlv: ['Deliveries', 'ទទួលទំនិញ'], dlvSub: ['Count each delivery at the door. If something is short, damaged or expired, do not sign the invoice: make the shortage note and sign it with the delivery person.', 'រាប់ទំនិញរាល់ពេលទទួល។ បើខ្វះ ខូច ឬផុតកំណត់ កុំចុះហត្ថលេខាលើវិក្កយបត្រ៖ ធ្វើកំណត់ត្រាទំនិញខ្វះ ហើយចុះហត្ថលេខាជាមួយអ្នកដឹកជញ្ជូន។'],
@@ -371,7 +371,8 @@ function canEditL(L) { if (!L) return false; const s = L.st; return s === 'draft
 const lsTx = st => (LSTS[st] || [st])[LANG === 'km' ? 1 : 0];
 const ctnN = (q, k) => k > 1 ? n1(q / k) + ' ' + T('ctn') : nf(q) + ' ' + T('pcs');
 /* lists of this shop where it is this user's turn */
-const myTurn = L => (whoDue(L.st) === 's' && canStart()) || (whoDue(L.st) === 'm' && can('sh.approve'));
+const myUnsent = L => lLines(L).filter(l => l.q > 0 && !l.sent && ownL(l));
+const myTurn = L => (whoDue(L.st) === 's' && canStart() && !can('sh.approve') ? myUnsent(L).length > 0 || !lLines(L).length : whoDue(L.st) === 's' && can('sh.approve') ? lLines(L).some(l => l.sent && l.q > 0) : false) || (whoDue(L.st) === 'm' && can('sh.approve'));
 const wkTx = mon => T('weekOf') + ' ' + dmy2(mon);
 async function startList() {
   const mon = thisMon(), id = OUT + '_' + mon, now = Date.now(), lines = {};
@@ -382,11 +383,13 @@ async function startList() {
 }
 /* change one line; every change after the list was sent is kept with who and when */
 /* staff share one list per shop: each staff member changes only the lines they added; the Store Manager changes everything */
-const mineL = l => can('sh.approve') || !l || (l.addId ? l.addId === mineId : l.add === ME.name);
+const ownL = l => !l || (l.addId ? l.addId === mineId : l.add === ME.name);
+const mineL = l => can('sh.approve') || !l || (ownL(l) && !l.sent);
 async function setLine(L, pid, q, extra) {
+  if (!mineL(L.lines[pid]) && ownL(L.lines[pid])) { toast(T('lineSent'), true); return false }
   if (!mineL(L.lines[pid])) { toast(T('notYours').replace('{n}', L.lines[pid].add || T('someone')), true); return false }
   const old = L.lines[pid], now = Date.now(), it = X.byId.get(pid) || {}, k = old ? old.k : packOf(it) || 1;
-  const h = (old && old.h || []).slice(); if (old && q != null && old.q !== q && L.st !== 'draft') h.push({by: ME.name, s: myStep(), at: now, f: old.q, t: q});
+  const h = (old && old.h || []).slice(); if (old && q != null && old.q !== q && (L.st !== 'draft' || old.sent)) h.push({by: ME.name, s: myStep(), at: now, f: old.q, t: q});
   const line = Object.assign({}, old || {pid, n: it.name || '', bc: it.bc || '', k, add: ME.name, addId: mineId}, q != null ? {q} : {}, {h}, extra || {});
   if (!old && L.st !== 'draft') line.h.push({by: ME.name, s: myStep(), at: now, f: 0, t: line.q});
   L.lines = Object.assign({}, L.lines, {[pid]: line}); L.upd = now; later();
@@ -394,6 +397,7 @@ async function setLine(L, pid, q, extra) {
 }
 async function moveL(L, st, note) {
   const now = Date.now(), ch = {st, upd: now, log: (L.log || []).concat([{st, by: ME.name, at: now, note: note || ''}])};
+  if (st === 'back_staff') { ch.lines = {}; lLines(L).forEach(l => { ch.lines[l.pid] = {sent: null} }) }
   if (st === 'sent' || st === 'approved') { const key = st === 'sent' ? 'q0' : 'q1'; ch.lines = {}; lLines(L).forEach(l => { ch.lines[l.pid] = {[key]: l.q} }) }
   Object.assign(L, ch, {lines: L.lines}); if (ch.lines) lLines(L).forEach(l => Object.assign(l, ch.lines[l.pid])); later();
   try { await fdb.collection('shoplists').doc(L.id).set(ch, {merge: true}); toast(lsTx(st)) } catch (er) { dErr(er) }
@@ -407,7 +411,7 @@ function lineH(L, l, ed) {
   const last = (l.h || []).slice(-1)[0];
   return '<div class="cd" data-lp="' + l.pid + '"' + (off ? ' style="opacity:.6"' : '') + '>' + picH(it) + '<div class="tx"><b class="n">' + esc(it.name || l.n) + '</b><span class="bc">' + esc(l.bc || '') + (k > 1 ? ' · 1 ' + T('ctn') + ' = ' + k + ' ' + T('pcs') : '') + '</span>' +
     (r ? '<div class="nums"><span>' + T('stock') + ' <b class="' + (r.s <= 0 ? 'red' : '') + '">' + nf(r.s) + '</b></span>' + (r.days != null ? '<span><b>' + (r.days >= 999 ? '999+' : n1(r.days)) + '</b> ' + T('daysLeft') + '</span>' : '') + (r.sug > 0 ? '<span>' + T('sug') + ' <b>' + ctnN(r.sug, k) + '</b></span>' : '') + '</div><div class="tags">' + (r.exp ? '<span class="tg ' + (r.exp.days < 0 ? 'exg' : 'ex') + '">' + T('expires') + ' ' + dmy2(r.exp.d) + '</span>' : '') + (r.capped ? '<span class="tg cp">' + T('full') + '</span>' : '') + (off ? '<span class="tg mut">' + T('removed') + '</span>' : '') + '</div>' : '') +
-    (l.add ? '<div class="hint">' + T('addedBy') + ' <b>' + esc(l.add) + '</b></div>' : '') + (steps ? '<div class="hint">' + steps + '</div>' : '') + (last ? '<div class="hint">' + T('changedBy') + ' ' + esc(last.by) + ': ' + ctnN(last.f, k) + ' → ' + ctnN(last.t, k) + '</div>' : '') +
+    (l.add ? '<div class="hint">' + T('addedBy') + ' <b>' + esc(l.add) + '</b></div>' : '') + (l.sent ? '<div class="hint">' + T('sentBy') + ' <b>' + esc(l.sent.by) + '</b> · ' + at(l.sent.at) + '</div>' : (L.st === 'draft' || L.st === 'back_staff') && !off ? '<div class="tags"><span class="tg mut">' + T('notSent') + '</span></div>' : '') + (steps ? '<div class="hint">' + steps + '</div>' : '') + (last ? '<div class="hint">' + T('changedBy') + ' ' + esc(last.by) + ': ' + ctnN(last.f, k) + ' → ' + ctnN(last.t, k) + '</div>' : '') +
     (ed ? '<input class="in" style="height:40px;margin-top:8px;font-size:14px" data-ln="' + l.pid + '" maxlength="200" placeholder="' + esc(T('note')) + '" value="' + esc(l.note || '') + '">' : l.note ? '<div class="hint">“' + esc(l.note) + '”</div>' : '') + '</div>' +
     '<div class="act"><span class="sg">' + (ed ? '' : '<b>' + ctnN(l.q || 0, k) + '</b>') + '</span>' + (ed ? '<div class="stp" style="grid-template-columns:44px 72px 44px;gap:6px"><button type="button" data-ld="-1" aria-label="−" style="height:44px;font-size:22px">−</button><input class="in" data-lq="' + l.pid + '" type="number" inputmode="numeric" min="0" value="' + Math.round((l.q || 0) / k) + '" style="height:44px;font-size:18px;padding:0 4px"><button type="button" data-ld="1" aria-label="+" style="height:44px;font-size:22px">+</button></div>' : '') + '</div></div>';
 }
@@ -424,13 +428,13 @@ function renderWeek() {
       h += '<div class="cd" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b class="n">' + wkTx(L.mon) + '</b><span class="tg ' + (LSTC[st] || 'mut') + '"><i></i>' + lsTx(st) + '</span></div>' +
         (k ? '<div class="hint' + (late ? ' warn' : '') + '">' + T(k === 's' ? 'dueStaff' : k === 'm' ? 'dueMgr' : 'dueLee') + ' ' + dueTx(due, LANG === 'km') + (late ? ' · ' + T('late') : '') + '</div>' : '') +
         (back && /back/.test(L.st) ? '<div class="note" style="margin:8px 0 0">' + ic('warn') + '<span><b>' + lsTx(L.st) + '</b> · ' + esc(back.by) + ': “' + esc(back.note) + '”</span></div>' : '') +
-        '<div class="hint">' + tot.length + ' ' + T('products') + '</div></div>';
+        '<div class="hint">' + tot.length + ' ' + T('products') + ((L.st === 'draft' || L.st === 'back_staff') && tot.length ? ' · ' + T('nSent').replace('{a}', tot.filter(l => l.sent).length).replace('{b}', tot.length) : '') + '</div></div>';
       h += '<div class="list" style="margin-top:10px">' + (Ls.length ? Ls.map(l => lineH(L, l, ed)).join('') : '<div class="emp"><b>' + T('nothing') + '</b></div>') + '</div>';
       if (ed) h += '<button type="button" class="btn wide" id="wAdd" style="margin-top:10px">' + ic('plus') + T('addProduct') + '</button>';
       if (ed && can('sh.approve') && tot.length) h += '<button type="button" class="btn wide dang" id="wClear" style="margin-top:10px">' + T('clearList') + '</button>';
       const acts = [];
-      if ((L.st === 'draft' || L.st === 'back_staff') && can('sh.list') && !can('sh.approve')) acts.push('<button type="button" class="btn pri" data-mv="sent">' + T('sendMgr') + '</button>');
-      if (can('sh.approve') && ['draft', 'back_staff', 'sent', 'back_mgr'].includes(L.st)) { if (L.st === 'sent') acts.push('<button type="button" class="btn dang" data-mv="back_staff">' + T('sendBack') + '</button>'); acts.push('<button type="button" class="btn pri" data-mv="approved">' + T('approve') + '</button>') }
+      if ((L.st === 'draft' || L.st === 'back_staff') && can('sh.list') && !can('sh.approve')) { const n = myUnsent(L).length; acts.push('<button type="button" class="btn pri" id="wSendMine"' + (n ? '' : ' disabled') + '>' + T('sendMine') + (n ? ' (' + n + ')' : '') + '</button>') }
+      if (can('sh.approve') && ['draft', 'back_staff', 'sent', 'back_mgr'].includes(L.st)) { if (L.st === 'sent' || ((L.st === 'draft' || L.st === 'back_staff') && tot.some(l => l.sent))) acts.push('<button type="button" class="btn dang" data-mv="back_staff">' + T('sendBack') + '</button>'); acts.push('<button type="button" class="btn pri" data-mv="approved">' + T('approve') + '</button>') }
       if (acts.length) h += '<div class="dact">' + acts.join('') + '</div>';
       if ((L.log || []).length) h += '<div class="grp"><span>' + T('history') + '</span></div><div class="cd" style="display:block">' + L.log.slice().reverse().map(x => '<div class="hint"><b>' + lsTx(x.st) + '</b> · ' + esc(x.by) + ' · ' + at(x.at) + (x.note ? ' · “' + esc(x.note) + '”' : '') + '</div>').join('') + '</div>';
     }
@@ -441,9 +445,9 @@ function renderWeek() {
 }
 function reqH() {
   const L = REQ.filter(q => q.br === OUT && Date.now() - q.at < 60 * 864e5).sort((a, b) => b.at - a.at);
-  return '<div class="list">' + (L.length ? L.map(q => { const it = X.byId.get(q.pid) || {name: q.name, bc: q.bc, pid: q.pid}, k = q.pk || 1, cls = q.st === 'yes' ? 'ok' : q.st === 'no' ? 'now' : q.st === 'seen' ? 'way' : 'mut';
+  return '<div class="list">' + (L.length ? L.map(q => { const it = X.byId.get(q.pid) || {name: q.name, bc: q.bc, pid: q.pid}, k = q.pk || 1, cls = q.st === 'yes' || q.st === 'done' ? 'ok' : q.st === 'no' ? 'now' : q.st === 'seen' ? 'way' : 'mut';
     return '<div class="cd">' + picH(it) + '<div class="tx"><b class="n">' + esc(it.name || q.name) + '</b><span class="bc">' + esc(q.bc || '') + '</span><div class="nums"><span><b>' + (k > 1 ? n1(q.q / k) + ' ' + T('ctn') + ' · ' : '') + nf(q.q) + ' ' + T('pcs') + '</b></span><span>' + T('by') + ' ' + esc(q.by || '') + ' · ' + at(q.at) + '</span></div>' +
-      '<div class="tags"><span class="tg ' + cls + '"><i></i>' + T('st_' + q.st) + '</span></div>' + (q.note ? '<div class="hint">“' + esc(q.note) + '”</div>' : '') + (q.why ? '<div class="hint"><b>' + T('answer') + ':</b> ' + esc(q.why) + '</div>' : '') + '</div>' +
+      '<div class="tags"><span class="tg ' + cls + '"><i></i>' + T('st_' + q.st) + (q.ono ? ' · ' + esc(q.ono) : '') + '</span></div>' + (q.note ? '<div class="hint">“' + esc(q.note) + '”</div>' : '') + (q.why ? '<div class="hint"><b>' + T('answer') + ':</b> ' + esc(q.why) + '</div>' : '') + '</div>' +
       (q.st === 'new' && (q.byId ? q.byId === mineId : q.by === ME.name) ? '<div class="act"><span class="sg"></span><button type="button" class="btn sm dang" data-cx="' + q.id + '">' + T('cancelReq') + '</button></div>' : '') + '</div>' }).join('') : '<div class="emp" style="padding:16px">' + T('nothing') + '</div>') + '</div>';
 }
 $('#main').addEventListener('click', async e => {
@@ -455,9 +459,16 @@ $('#main').addEventListener('click', async e => {
     $('#wClearOk').addEventListener('click', async () => { closeBox(); const now = Date.now(); L.lines = {}; L.upd = now; L.log = (L.log || []).concat([{st: L.st, by: ME.name, at: now, note: T('clearList')}]); later(); try { await fdb.collection('shoplists').doc(L.id).set(JSON.parse(JSON.stringify(L))) } catch (er) { dErr(er) } }); return }
   if (e.target.closest('#wAdd')) return pickProd(pid => { const ex = L.lines[pid], r = rowOf(pid), k = (r && r.pack) || packOf(X.byId.get(pid) || {}) || 1; setLine(L, pid, ex && ex.q > 0 ? ex.q : Math.max(k, r && r.sug || k)) });
   const d = e.target.closest('[data-ld]'); if (d) { const pid = +d.closest('[data-lp]').dataset.lp, l = L.lines[pid], k = l.k || 1; return setLine(L, pid, Math.max(0, (Math.round((l.q || 0) / k) + +d.dataset.ld) * k)) }
+  if (e.target.closest('#wSendMine')) { const M = myUnsent(L); if (!M.length) return toast(T('nothingMine'), true); const now = Date.now(), ch = {upd: now, lines: {}, log: (L.log || []).concat([{st: 'sent', by: ME.name, at: now, note: M.length + ' ' + T('products')}])};
+    if (L.st === 'back_staff') ch.st = 'draft'; M.forEach(l => { ch.lines[l.pid] = {sent: {by: ME.name, at: now}, q0: l.q} }); M.forEach(l => Object.assign(l, ch.lines[l.pid])); Object.assign(L, ch, {lines: L.lines}); later();
+    try { await fdb.collection('shoplists').doc(L.id).set(ch, {merge: true}); toast(lsTx('sent')) } catch (er) { dErr(er) } return }
   const m = e.target.closest('[data-mv]'); if (m) { const st = m.dataset.mv; let note = '';
     if (st === 'back_staff') { note = await askNote(T('sendBack'), T('backWhy')); if (note == null) return }
     if (st !== 'back_staff' && !lLines(L).some(l => l.q > 0)) return toast(T('emptyList'), true);
+    const U = st === 'approved' && (L.st === 'draft' || L.st === 'back_staff') ? lLines(L).filter(l => l.q > 0 && !l.sent) : [];
+    if (U.length && lLines(L).some(l => l.sent)) { const c = await new Promise(res => { box('<h3>' + T('approve') + '</h3><p class="hint">' + T('unsentAsk').replace('{n}', U.length) + '</p><div class="dact"><button type="button" class="btn" data-uo="out">' + T('leaveOut') + '</button><button type="button" class="btn pri" data-uo="in">' + T('includeThem') + '</button></div>');
+      $('#dlg').addEventListener('click', function f(e) { const b = e.target.closest('[data-uo]'); if (b || e.target === $('#dlg')) { $('#dlg').removeEventListener('click', f); closeBox(); res(b ? b.dataset.uo : null) } }) });
+      if (!c) return; if (c === 'out') { for (const l of U) await setLine(L, l.pid, 0); if (!lLines(L).some(l => l.q > 0)) return toast(T('emptyList'), true) } }
     return moveL(L, st, note) }
 });
 $('#main').addEventListener('change', e => {
