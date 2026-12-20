@@ -73,6 +73,7 @@ h1{font-size:22px;margin:2px 2px 2px}
 .bn{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--line);display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
 .bn button{border:0;background:none;display:grid;justify-items:center;gap:2px;padding:6px 2px;border-radius:14px;font-size:12px;font-weight:800;color:var(--mut);position:relative}
 .bn button .i{width:24px;height:24px}
+.bn button span{font-size:11px;line-height:1.2}
 .bn button.on{color:var(--tx);background:var(--tt)}
 .bn b.bd{position:absolute;top:2px;right:calc(50% - 26px);background:var(--red);color:#fff;border-radius:999px;font-size:11px;min-width:18px;height:18px;line-height:18px;padding:0 5px}
 /* sheet (dialog from the bottom on phones) */
@@ -89,7 +90,7 @@ textarea.in{height:auto;min-height:70px;padding:10px 12px}
 .stp input{text-align:center;font-size:22px;font-weight:800;height:52px}
 .hint{font-size:13px;color:var(--mut);margin-top:4px}
 .warn{color:var(--amb)}
-.dact{display:flex;gap:10px;margin-top:16px}.dact .btn{flex:1}
+.dact{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.dact .btn{flex:1 1 40%;white-space:normal;line-height:1.2;min-height:44px;height:auto;padding:8px 10px}.dact .btn:nth-child(3){flex-basis:100%}
 .pick{display:grid;gap:6px;margin-top:8px;max-height:260px;overflow:auto}
 .pick button{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px}
 .pick .pic{width:40px;height:40px;border-radius:10px}
@@ -212,6 +213,15 @@ const W = {
   stepStaff: ['Staff', 'បុគ្គលិក'], stepMgr: ['Manager', 'អ្នកគ្រប់គ្រង'], stepLee: ['Lee', 'Lee'], changedBy: ['Changed by', 'កែដោយ'], removed: ['Removed', 'បានដកចេញ'],
   urgentTitle: ['Urgent requests', 'សំណើបន្ទាន់'], urgentSub: ['For one item that cannot wait for the weekly list. It goes straight to Lee.', 'សម្រាប់ទំនិញដែលមិនអាចរង់ចាំបញ្ជីប្រចាំសប្តាហ៍។ វាទៅដល់ Lee ភ្លាម។'],
   add: ['Add', 'បន្ថែម'], addToList: ['Add to weekly list', 'បន្ថែមទៅបញ្ជីប្រចាំសប្តាហ៍'], urgent: ['Urgent to Lee', 'បន្ទាន់ទៅ Lee'], inList: ['In list', 'ក្នុងបញ្ជី'], listLocked: ['The weekly list is already with the manager or Lee.', 'បញ្ជីប្រចាំសប្តាហ៍នៅអ្នកគ្រប់គ្រង ឬ Lee រួចហើយ។'], added: ['Added to the weekly list', 'បានបន្ថែមទៅបញ្ជី'],
+  dlv: ['Deliveries', 'ទទួលទំនិញ'], dlvSub: ['Count each delivery at the door. If something is short, damaged or expired, do not sign the invoice: make the shortage note and sign it with the delivery person.', 'រាប់ទំនិញរាល់ពេលទទួល។ បើខ្វះ ខូច ឬផុតកំណត់ កុំចុះហត្ថលេខាលើវិក្កយបត្រ៖ ធ្វើកំណត់ត្រាទំនិញខ្វះ ហើយចុះហត្ថលេខាជាមួយអ្នកដឹកជញ្ជូន។'],
+  dlvTodo: ['Coming to this shop', 'កំពុងមកហាងនេះ'], dlvWait: ['Waiting for the supplier to exchange', 'រង់ចាំក្រុមហ៊ុនប្តូរ'], dlvDone: ['Checked', 'បានពិនិត្យ'], deliverBy: ['deliver by', 'ដឹកមកមុន'],
+  checkDlv: ['Check delivery', 'ពិនិត្យការដឹកជញ្ជូន'], checkHint: ['Type the pieces that are good, damaged or expired. Anything missing is counted as short.', 'បញ្ចូលចំនួនដុំដែលល្អ ខូច ឬផុតកំណត់។ ចំនួនដែលបាត់ គឺខ្វះ។'],
+  ordered: ['Ordered', 'បានកម្មង់'], gotOk: ['Good', 'ល្អ'], damaged: ['Damaged', 'ខូច'], expiredQ: ['Expired', 'ផុតកំណត់'], shortQ: ['Short', 'ខ្វះ'], tooMany: ['More than ordered on a line', 'លើសចំនួនកម្មង់'],
+  next: ['Next', 'បន្ទាប់'], back: ['Back', 'ត្រឡប់'], shortNote: ['Shortage note', 'កំណត់ត្រាទំនិញខ្វះ'], noSign: ['Do not sign the supplier\'s invoice until the supplier exchanges these goods.', 'កុំចុះហត្ថលេខាលើវិក្កយបត្ររបស់ក្រុមហ៊ុន រហូតដល់ក្រុមហ៊ុនប្តូរទំនិញទាំងនេះ។'],
+  driverName: ['Delivery person\'s name', 'ឈ្មោះអ្នកដឹកជញ្ជូន'], sigStaff: ['Staff signature', 'ហត្ថលេខាបុគ្គលិក'], sigDriver: ['Delivery person signature', 'ហត្ថលេខាអ្នកដឹកជញ្ជូន'], clear: ['Clear', 'លុប'], needSig: ['Both people must sign', 'ត្រូវការហត្ថលេខាទាំងពីរ'],
+  saveNote: ['Save shortage note', 'រក្សាទុកកំណត់ត្រា'], seeNote: ['See note', 'មើលកំណត់ត្រា'], exchanged: ['Exchanged, sign invoice', 'បានប្តូរ ចុះហត្ថលេខា'], returnedAll: ['Returned all', 'ប្រគល់ត្រឡប់ទាំងអស់'], returnWhy: ['Why was everything returned?', 'ហេតុអ្វីប្រគល់ត្រឡប់ទាំងអស់?'],
+  invSigned: ['Invoice signed', 'វិក្កយបត្របានចុះហត្ថលេខា'], invNot: ['Invoice not signed', 'វិក្កយបត្រមិនទាន់ចុះហត្ថលេខា'], allOk: ['Everything arrived in good condition.', 'ទំនិញមកដល់គ្រប់ និងល្អ។'], inPcs: ['Quantities in pieces.', 'ចំនួនគិតជាដុំ។'],
+  toReturns: ['Add the damaged and expired goods in Returns too', 'សូមបញ្ចូលទំនិញខូច និងផុតកំណត់ក្នុង Returns ផងដែរ'],
   updated: ['Stock updated', 'ស្តុកធ្វើបច្ចុប្បន្នភាព'], noEdit: ['Only the person who sent it can cancel it.', 'មានតែអ្នកផ្ញើទេ ដែលអាចបោះបង់បាន។'],
 };
 let LANG = lsG('bt_lang') === 'km' ? 'km' : 'en';
@@ -227,7 +237,7 @@ const LF = {st: 'now', q: '', n: 40};
 function dirty() { ROWS = null; LINES = null }
 let rT = 0; const later = () => { clearTimeout(rT); rT = setTimeout(render, 90) };
 const ic2 = (n, s) => ic(n, s);
-const TABS = [['low', 'box', ['app.shop']], ['week', 'list', ['sh.list', 'sh.approve', 'sh.req']], ['exp', 'clock', ['sh.exp']], ['ask', 'user', ['sh.ask']]];
+const TABS = [['low', 'box', ['app.shop']], ['week', 'list', ['sh.list', 'sh.approve', 'sh.req']], ['dlv', 'truck', ['sh.dlv']], ['exp', 'clock', ['sh.exp']], ['ask', 'user', ['sh.ask']]];
 const tabs = () => TABS.filter(t => t[2].some(can));
 
 /* ---------- dialogs ---------- */
@@ -258,8 +268,9 @@ function renderTop() {
   $('#tSub').textContent = T('shop') + (OUT && OUTS.length < 2 ? ' · ' + OUT : '');
   const s = $('#outSel'); s.hidden = OUTS.length < 2; s.innerHTML = OUTS.map(b => '<option' + (b === OUT ? ' selected' : '') + '>' + esc(b) + '</option>').join('');
   const exN = [...EXP.values()].flat().filter(e => e.br === OUT && daysTo(e.d) <= 30).length, rqN = REQ.filter(q => q.br === OUT && (q.st === 'yes' || q.st === 'no') && (q.upd || 0) > lastReq).length + LISTS.filter(l => l.br === OUT && myTurn(l)).length;
+  const dlN = shopOrders().filter(o => o.st === 'ordered' && (!dlvOf(o) ? o.exp && o.exp <= today() : dlvOf(o).st === 'wait')).length;
   const B = tabs(); $('#bn').hidden = B.length < 2;
-  $('#bn').innerHTML = B.map(t => { const n = t[0] === 'exp' ? exN : t[0] === 'week' ? rqN : 0; return '<button type="button" data-tab="' + t[0] + '" class="' + (tab === t[0] ? 'on' : '') + '"' + (tab === t[0] ? ' aria-current="page"' : '') + '>' + ic(t[1]) + '<span>' + T(t[0]) + '</span>' + (n ? '<b class="bd">' + (n > 99 ? '99+' : n) + '</b>' : '') + '</button>' }).join('');
+  $('#bn').innerHTML = B.map(t => { const n = t[0] === 'exp' ? exN : t[0] === 'week' ? rqN : t[0] === 'dlv' ? dlN : 0; return '<button type="button" data-tab="' + t[0] + '" class="' + (tab === t[0] ? 'on' : '') + '"' + (tab === t[0] ? ' aria-current="page"' : '') + '>' + ic(t[1]) + '<span>' + T(t[0]) + '</span>' + (n ? '<b class="bd">' + (n > 99 ? '99+' : n) + '</b>' : '') + '</button>' }).join('');
 }
 $('#bn').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) location.hash = b.dataset.tab });
 function route() {
@@ -271,7 +282,7 @@ window.addEventListener('hashchange', route);
 function render() {
   if (!ME) return; renderTop();
   document.title = T(tab) + ' · Shop · Baby Town';
-  if (tab === 'low') renderLow(); else if (tab === 'week') renderWeek(); else if (tab === 'exp') renderExp(); else renderAsk();
+  if (tab === 'low') renderLow(); else if (tab === 'week') renderWeek(); else if (tab === 'dlv') renderDlv(); else if (tab === 'exp') renderExp(); else renderAsk();
 }
 
 /* ---------- Low stock ---------- */
@@ -455,6 +466,87 @@ function pickProd(done) {
   $('#ppL').addEventListener('click', e => { const b = e.target.closest('[data-pk]'); if (b) { e.stopPropagation(); go(+b.dataset.pk) } });
 }
 
+/* ---------- check a delivery at the door, the same way as the paper process ----------
+   deliveries/<order id>_<shop>: {oid, no, sup, br, st, inv, lines: {pid: {n, bc, k, q, ok, dmg, exp, note}}, dn (delivery person), sig: {s, d}, log: [{st, by, at, note}], at, by}
+   st: signed (all OK, invoice signed) · wait (shortage note signed, invoice not signed, waiting for the exchange) · returned (supplier refused, all returned) */
+let DLV = [], dlvUn = null;
+const dlvId = o => o.id + '_' + OUT;
+const dlvOf = o => DLV.find(d => d.id === dlvId(o)) || null;
+const DST = {wait: ['Waiting exchange', 'រង់ចាំប្តូរ', 'near'], signed: ['Invoice signed', 'បានចុះហត្ថលេខាវិក្កយបត្រ', 'ok'], returned: ['Returned all', 'បានប្រគល់ត្រឡប់ទាំងអស់', 'now']};
+const dsTx = st => (DST[st] || [st, st])[LANG === 'km' ? 1 : 0];
+/* supplier orders that bring goods to this shop */
+const shopOrders = () => [...ORD.values()].filter(o => (o.st === 'ordered' || o.st === 'done') && (o.lines || []).some(l => (l.q || {})[OUT] > 0)).sort((a, b) => (b.oat || b.at) - (a.oat || a.at));
+function renderDlv() {
+  const O = shopOrders(), todo = O.filter(o => !dlvOf(o) && o.st === 'ordered'), wait = O.filter(o => (dlvOf(o) || {}).st === 'wait'), done = O.filter(o => dlvOf(o) && dlvOf(o).st !== 'wait').slice(0, 15);
+  const card = (o, btn) => { const d = dlvOf(o), n = o.lines.filter(l => (l.q || {})[OUT] > 0).length, late = o.exp && o.exp < today() && !d;
+    return '<div class="cd" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b class="n">' + esc(o.sup || '–') + '</b>' + (d ? '<span class="tg ' + DST[d.st][2] + '"><i></i>' + dsTx(d.st) + '</span>' : late ? '<span class="tg now"><i></i>' + T('late') + '</span>' : '') + '</div>' +
+      '<div class="hint">' + esc(o.no) + ' · ' + n + ' ' + T('products') + (o.exp ? ' · ' + T('deliverBy') + ' ' + dmy2(o.exp) : '') + '</div>' + (d ? '<div class="hint">' + T('by') + ' ' + esc(d.by) + ' · ' + at(d.upd || d.at) + '</div>' : '') + (btn ? '<div class="dact">' + btn + '</div>' : '') + '</div>' };
+  $('#main').innerHTML = '<h1>' + T('dlv') + '</h1><p class="sub">' + T('dlvSub') + '</p>' +
+    '<div class="grp"><span>' + T('dlvTodo') + '</span><span>' + todo.length + '</span></div><div class="list">' + (todo.length ? todo.map(o => card(o, can('sh.dlv') ? '<button type="button" class="btn pri" data-dc="' + o.id + '">' + T('checkDlv') + '</button>' : '')).join('') : '<div class="emp" style="padding:16px">' + T('nothing') + '</div>') + '</div>' +
+    (wait.length ? '<div class="grp"><span>' + T('dlvWait') + '</span><span>' + wait.length + '</span></div><div class="list">' + wait.map(o => card(o, '<button type="button" class="btn" data-dv="' + o.id + '">' + T('seeNote') + '</button>' + (can('sh.dlv') ? '<button type="button" class="btn dang" data-dr="' + o.id + '">' + T('returnedAll') + '</button><button type="button" class="btn pri" data-dx="' + o.id + '">' + T('exchanged') + '</button>' : ''))).join('') + '</div>' : '') +
+    (done.length ? '<div class="grp"><span>' + T('dlvDone') + '</span></div><div class="list">' + done.map(o => card(o, '<button type="button" class="btn" data-dv="' + o.id + '">' + T('seeNote') + '</button>')).join('') + '</div>' : '');
+}
+/* the count screen: every line OK by default; staff type what is damaged, expired or missing */
+function openCheck(o) {
+  const L = o.lines.filter(l => (l.q || {})[OUT] > 0), cn = (q, k) => k > 1 && q % k === 0 ? nf(q / k) + ' ' + T('ctn') + ' (' + nf(q) + ' ' + T('pcs') + ')' : nf(q) + ' ' + T('pcs');
+  box('<h3>' + T('checkDlv') + '</h3><div class="hint">' + esc(o.sup || '') + ' · ' + esc(o.no) + '</div><p class="hint">' + T('checkHint') + '</p><form id="dF">' + L.map(l => { const q = l.q[OUT], it = X.byId.get(l.pid) || {name: l.n, pid: l.pid};
+    return '<div class="cd" style="grid-template-columns:48px 1fr;margin-top:10px" data-dp="' + l.pid + '">' + picH(it, '') + '<div class="tx"><b class="n">' + esc(l.n) + '</b><span class="bc">' + T('ordered') + ': <b>' + cn(q, l.k || 1) + '</b></span>' +
+      '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px">' + [['ok', T('gotOk'), q], ['dmg', T('damaged'), 0], ['exp', T('expiredQ'), 0]].map(x => '<label class="fld" style="margin:0;font-size:12px">' + x[1] + '<input class="in" style="height:42px;padding:0 6px" type="number" inputmode="numeric" min="0" name="' + x[0] + '_' + l.pid + '" value="' + x[2] + '"></label>').join('') + '</div><div class="hint" data-sh="' + l.pid + '"></div></div></div>' }).join('') +
+    '<div class="dact"><button type="button" class="btn" data-close>' + T('cancel') + '</button><button class="btn pri">' + T('next') + '</button></div></form>');
+  const f = $('#dF'), read = () => L.map(l => { const g = k => Math.max(0, Math.round(+f[k + '_' + l.pid].value || 0)), q = l.q[OUT], ok = g('ok'), dmg = g('dmg'), exp = g('exp'); return {pid: l.pid, n: l.n, bc: l.bc, k: l.k || 1, q, ok, dmg, exp, short: Math.max(0, q - ok - dmg - exp)} });
+  const upd = () => read().forEach(x => { const el = f.querySelector('[data-sh="' + x.pid + '"]'); el.textContent = x.short ? T('shortQ') + ': ' + nf(x.short) + ' ' + T('pcs') : ''; el.className = 'hint' + (x.short ? ' warn' : '') });
+  f.addEventListener('input', upd); upd();
+  f.addEventListener('submit', e => { e.preventDefault(); const R = read(); if (R.some(x => x.ok + x.dmg + x.exp > x.q)) return toast(T('tooMany'), true); const bad = R.filter(x => x.short || x.dmg || x.exp);
+    if (!bad.length) return saveDlv(o, R, 'signed', '', null);
+    openNote(o, R) });
+}
+/* the shortage note, signed by the staff and the delivery person; the invoice stays not signed */
+function openNote(o, R) {
+  const bad = R.filter(x => x.short || x.dmg || x.exp);
+  box('<h3>' + T('shortNote') + '</h3><div class="hint">' + esc(o.sup || '') + ' · ' + esc(o.no) + ' · ' + esc(OUT) + ' · ' + dmy2(today()) + '</div>' + noteTbl(bad) +
+    '<div class="note" style="margin-top:10px">' + ic('warn') + '<span>' + T('noSign') + '</span></div><form id="sF"><label class="fld">' + T('driverName') + '<input class="in" name="dn" required maxlength="60" autocomplete="off"></label>' +
+    '<div class="fld">' + T('sigStaff') + ' (' + esc(ME.name) + ')' + padH('s') + '</div><div class="fld">' + T('sigDriver') + padH('d') + '</div>' +
+    '<div class="dact"><button type="button" class="btn" data-back>' + T('back') + '</button><button class="btn pri">' + T('saveNote') + '</button></div></form>');
+  const P = {s: sigPad("s"), d: sigPad("d")};
+  $('#sF').addEventListener('click', e => { if (e.target.closest('[data-back]')) openCheck(o); const c = e.target.closest('[data-clr]'); if (c) P[c.dataset.clr].clear() });
+  $('#sF').addEventListener('submit', e => { e.preventDefault(); if (P.s.empty() || P.d.empty()) return toast(T('needSig'), true); saveDlv(o, R, 'wait', e.target.dn.value.trim(), {s: P.s.url(), d: P.d.url()}) });
+}
+const noteTbl = bad => '<table style="width:100%;border-collapse:collapse;margin-top:10px;font-size:14px"><thead><tr style="text-align:left;border-bottom:1px solid var(--line)"><th style="padding:6px 4px">' + T('product') + '</th><th style="text-align:right;padding:6px 4px">' + T('shortQ') + '</th><th style="text-align:right;padding:6px 4px">' + T('damaged') + '</th><th style="text-align:right;padding:6px 4px">' + T('expiredQ') + '</th></tr></thead><tbody>' +
+  bad.map(x => '<tr style="border-bottom:1px solid var(--line)"><td style="padding:6px 4px">' + esc(x.n) + '<div class="hint" style="margin:0">' + esc(x.bc || '') + '</div></td><td style="text-align:right;padding:6px 4px">' + (x.short || '–') + '</td><td style="text-align:right;padding:6px 4px">' + (x.dmg || '–') + '</td><td style="text-align:right;padding:6px 4px">' + (x.exp || '–') + '</td></tr>').join('') + '</tbody></table><div class="hint">' + T('inPcs') + '</div>';
+const padH = k => '<div style="position:relative;border:1px dashed #98a2b3;border-radius:14px;background:#fff;height:130px;touch-action:none"><canvas data-pad="' + k + '" style="width:100%;height:100%;display:block;border-radius:14px"></canvas><button type="button" class="btn sm" data-clr="' + k + '" style="position:absolute;top:6px;right:6px">' + T('clear') + '</button></div>';
+/* a signature pad: draw with a finger or a pen */
+function sigPad(k) {
+  const c = $('[data-pad="' + k + '"]'), r = c.getBoundingClientRect(), x = c.getContext('2d'); c.width = Math.round(r.width * 2); c.height = Math.round(r.height * 2); x.scale(2, 2); x.lineWidth = 2.2; x.lineCap = 'round'; x.strokeStyle = '#101828';
+  let on = false, n = 0; const p = e => { const b = c.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top] };
+  c.addEventListener('pointerdown', e => { on = true; c.setPointerCapture(e.pointerId); const [a, b] = p(e); x.beginPath(); x.moveTo(a, b) });
+  c.addEventListener('pointermove', e => { if (!on) return; const [a, b] = p(e); x.lineTo(a, b); x.stroke(); n++ });
+  c.addEventListener('pointerup', () => { on = false });
+  return {empty: () => n < 3, clear: () => { x.clearRect(0, 0, c.width, c.height); n = 0 }, url: () => { const t = document.createElement('canvas'); t.width = 360; t.height = Math.round(360 * c.height / c.width); t.getContext('2d').drawImage(c, 0, 0, t.width, t.height); return t.toDataURL('image/png') }};
+}
+async function saveDlv(o, R, st, dn, sig) {
+  const now = Date.now(), lines = {}; R.forEach(x => { lines[x.pid] = x });
+  const d = {id: dlvId(o), oid: o.id, no: o.no, sup: o.sup || '', br: OUT, st, inv: st === 'signed' ? 'signed' : 'unsigned', lines, dn: dn || '', sig: sig || null, at: now, upd: now, by: ME.name, log: [{st, by: ME.name, at: now, note: ''}]};
+  DLV = DLV.filter(x => x.id !== d.id).concat([d]); closeBox(); later();
+  try { await fdb.collection('deliveries').doc(d.id).set(d); toast(dsTx(st)) } catch (er) { dErr(er) }
+  if (st === 'wait' && R.some(x => x.dmg || x.exp)) toast(T('toReturns'));
+}
+async function moveDlv(o, st) {
+  const d = dlvOf(o); if (!d) return; const note = st === 'returned' ? await askNote(T('returnedAll'), T('returnWhy')) : ''; if (note == null) return;
+  const now = Date.now(), ch = {st, inv: st === 'signed' ? 'signed' : d.inv, upd: now, log: (d.log || []).concat([{st, by: ME.name, at: now, note}])}; Object.assign(d, ch); later();
+  try { await fdb.collection('deliveries').doc(d.id).set(ch, {merge: true}); toast(dsTx(st)) } catch (er) { dErr(er) }
+}
+function viewDlv(o) {
+  const d = dlvOf(o); if (!d) return; const bad = Object.values(d.lines || {}).filter(x => x.short || x.dmg || x.exp);
+  box('<h3>' + T('shortNote') + '</h3><div class="hint">' + esc(d.sup) + ' · ' + esc(d.no) + ' · ' + esc(d.br) + ' · ' + at(d.at) + '</div><div class="tags"><span class="tg ' + DST[d.st][2] + '"><i></i>' + dsTx(d.st) + '</span><span class="tg ' + (d.inv === 'signed' ? 'ok' : 'near') + '">' + T(d.inv === 'signed' ? 'invSigned' : 'invNot') + '</span></div>' +
+    (bad.length ? noteTbl(bad) : '<p class="hint">' + T('allOk') + '</p>') + (d.sig ? '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px"><div class="hint">' + T('sigStaff') + '<br><img alt="" style="width:100%;border:1px solid var(--line);border-radius:10px" src="' + esc(d.sig.s) + '"><br>' + esc(d.by) + '</div><div class="hint">' + T('sigDriver') + '<br><img alt="" style="width:100%;border:1px solid var(--line);border-radius:10px" src="' + esc(d.sig.d) + '"><br>' + esc(d.dn) + '</div></div>' : '') +
+    '<div class="grp"><span>' + T('history') + '</span></div>' + (d.log || []).map(x => '<div class="hint"><b>' + dsTx(x.st) + '</b> · ' + esc(x.by) + ' · ' + at(x.at) + (x.note ? ' · “' + esc(x.note) + '”' : '') + '</div>').join('') +
+    '<div class="dact"><button type="button" class="btn" data-close>' + T('close') + '</button></div>');
+}
+$('#main').addEventListener('click', e => {
+  if (tab !== 'dlv') return; const b = e.target.closest('[data-dc],[data-dv],[data-dx],[data-dr]'); if (!b) return; const o = ORD.get(b.dataset.dc || b.dataset.dv || b.dataset.dx || b.dataset.dr); if (!o) return;
+  if (b.dataset.dc) openCheck(o); else if (b.dataset.dv) viewDlv(o); else if (b.dataset.dx) moveDlv(o, 'signed'); else moveDlv(o, 'returned');
+});
+
 /* ---------- expiry dates ---------- */
 function expRows() {
   const L = [], R = rows() || [], by = new Map(R.map(r => [r.pid, r]));
@@ -552,7 +644,8 @@ function setOuts() {
 function setOut(b) { if (!OUTS.includes(b) || b === OUT) return; OUT = b; lsS('bt_shop_out', b); LF.n = 40; dirty(); watchOut(); render() }
 /* stock, requests, expiry dates and customer questions of the chosen shop */
 function watchOut() {
-  [rUn, reqUn, askUn, expUn, lsUn].forEach(f => f && f()); const b = OUT;
+  [rUn, reqUn, askUn, expUn, lsUn, dlvUn].forEach(f => f && f()); const b = OUT;
+  dlvUn = fdb.collection('deliveries').where('br', '==', b).onSnapshot(q => { DLV = q.docs.map(d => Object.assign({id: d.id}, d.data())); later() }, qErr);
   lsUn = fdb.collection('shoplists').where('br', '==', b).onSnapshot(q => { LISTS = q.docs.map(d => Object.assign({id: d.id}, d.data())); later() }, qErr);
   rUn = fdb.collection('pos').doc('stock_' + b).onSnapshot(d => { const x = d.exists ? d.data() : {}; X.stock[b] = J(x.j || '{}', {}); X.stockAt[b] = x.at || 0; dirty(); later() }, pErr);
   reqUn = fdb.collection('requests').where('br', '==', b).onSnapshot(q => { REQ = q.docs.map(d => Object.assign({id: d.id}, d.data())); dirty(); later() }, qErr);
