@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#7FD4D5">
+<title>Shop · Baby Town</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="img/bunny.png">
+<style>
+/* Baby Town · Shop app for shop staff. Phone first: one column, big buttons, tabs at the bottom. English or Khmer. */
+:root{color-scheme:light;--bg:#f6f7f9;--card:#fff;--ink:#101828;--ink2:#344054;--mut:#667085;--line:#e4e7ec;--t:#7FD4D5;--td:#2B8A8B;--tt:#E6F7F7;--tx:#0E3637;--p:#F4919A;--pt:#FFF0F3;
+  --red:#b42318;--redt:#fef3f2;--amb:#b54708;--ambt:#fff4e5;--grn:#067647;--grnt:#ecfdf3;--blu:#3538cd;--blut:#eef4ff;--r:18px}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 'Nunito',"Kantumruy Pro","Noto Sans Khmer",system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+body.km{font-family:"Kantumruy Pro","Noto Sans Khmer",'Nunito',sans-serif}
+body.modal{overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--td);outline-offset:2px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* top */
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 14px 8px;display:flex;align-items:center;gap:10px}
+.top img{width:36px;height:36px;object-fit:contain}
+.top .nm{flex:1;line-height:1.15}.top .nm b{display:block;font-size:16px}.top .nm small{color:var(--mut);font-size:13px}
+.top select{border:1px solid var(--line);border-radius:12px;background:#fff;padding:6px 8px;font-weight:700;font-size:14px;max-width:120px}
+.lg{border:1px solid var(--line);background:#fff;border-radius:12px;height:38px;padding:0 10px;font-weight:800;font-size:14px}
+.mb{border:0;background:#f2f4f7;border-radius:12px;width:40px;height:38px;display:grid;place-items:center}
+.menu{position:fixed;top:60px;right:10px;z-index:40;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(16,24,40,.16);padding:8px;min-width:220px}
+.menu a,.menu button{display:flex;gap:10px;align-items:center;width:100%;padding:11px 12px;border:0;background:none;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:700;text-align:left}
+.menu a:hover,.menu button:hover{background:#f2f4f7}.menu .who{padding:8px 12px 10px;border-bottom:1px solid var(--line);margin-bottom:4px;color:var(--mut);font-size:14px}.menu .who b{display:block;color:var(--ink)}
+/* page */
+main{max-width:760px;margin:0 auto;padding:14px 12px 24px}
+h1{font-size:22px;margin:2px 2px 2px}
+.sub{color:var(--mut);font-size:14px;margin:0 2px 12px}
+.qs{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 12px;height:48px;margin-bottom:10px}
+.qs input{flex:1;border:0;outline:0;background:none;font-size:16px;height:100%}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
+.chips button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--tx);border-color:var(--tx);color:#fff}
+.chips em{font-style:normal;opacity:.7;margin-left:4px}
+.note{display:flex;gap:10px;background:var(--ambt);color:#7a2e0e;border-radius:14px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+/* cards */
+.list{display:grid;gap:10px}
+.cd{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px;display:grid;grid-template-columns:64px 1fr;gap:12px}
+.pic{width:64px;height:64px;border-radius:14px;background:#f2f4f7;overflow:hidden;display:grid;place-items:center;color:#98a2b3;border:0;padding:0}
+.pic img{width:100%;height:100%;object-fit:cover}
+.cd .tx b.n{display:block;font-size:15px;line-height:1.3}
+.cd .bc{display:block;color:var(--mut);font-size:13px}
+.nums{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:14px;color:var(--ink2)}.nums b{color:var(--ink)}.nums .red{color:var(--red)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tg{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:800}
+.tg i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.tg.now{background:var(--redt);color:var(--red)}.tg.near{background:var(--ambt);color:var(--amb)}.tg.ok{background:var(--grnt);color:var(--grn)}.tg.way{background:var(--blut);color:var(--blu)}
+.tg.rq{background:var(--blut);color:var(--blu)}.tg.ex{background:var(--ambt);color:var(--amb)}.tg.exg{background:var(--redt);color:var(--red)}.tg.cp{background:#f2f4f7;color:var(--ink2)}.tg.mut{background:#f2f4f7;color:var(--mut)}
+.act{grid-column:1/-1;display:flex;align-items:center;gap:10px;border-top:1px dashed var(--line);padding-top:10px}
+.act .sg{flex:1;font-size:14px;color:var(--ink2)}.act .sg b{font-size:17px;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:#fff;font-weight:800;font-size:15px;white-space:nowrap}
+.btn.pri{background:var(--t);border-color:var(--t);color:var(--tx)}
+.btn.dang{color:var(--red);border-color:#fecdca}
+.btn.sm{height:36px;padding:0 12px;font-size:14px;border-radius:12px}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.5;cursor:default}
+.emp{text-align:center;color:var(--mut);padding:36px 12px}.emp b{display:block;color:var(--ink);font-size:17px;margin:8px 0 4px}
+.more{display:block;margin:12px auto 0}
+.grp{font-weight:800;font-size:14px;color:var(--ink2);margin:14px 4px 2px;display:flex;justify-content:space-between}
+/* bottom tabs */
+.bn{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--line);display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.bn button{border:0;background:none;display:grid;justify-items:center;gap:2px;padding:6px 2px;border-radius:14px;font-size:12px;font-weight:800;color:var(--mut);position:relative}
+.bn button .i{width:24px;height:24px}
+.bn button.on{color:var(--tx);background:var(--tt)}
+.bn b.bd{position:absolute;top:2px;right:calc(50% - 26px);background:var(--red);color:#fff;border-radius:999px;font-size:11px;min-width:18px;height:18px;line-height:18px;padding:0 5px}
+/* sheet (dialog from the bottom on phones) */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(16,24,40,.45);display:flex;align-items:flex-end;justify-content:center}
+.sh{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+@media(min-width:620px){.ov{align-items:center}.sh{border-radius:22px}}
+.sh h3{margin:0 0 4px;font-size:19px}
+.sh .pr{display:flex;gap:12px;align-items:center;margin:10px 0 12px}
+.fld{display:grid;gap:5px;font-weight:700;font-size:14px;margin-top:12px}
+.in{height:48px;border:1px solid #d0d5dd;border-radius:14px;padding:0 12px;font-size:16px;background:#fff;width:100%}
+textarea.in{height:auto;min-height:70px;padding:10px 12px}
+.stp{display:grid;grid-template-columns:56px 1fr 56px;gap:8px;align-items:center}
+.stp button{height:52px;border-radius:14px;border:1px solid var(--line);background:#f9fafb;font-size:26px;font-weight:700}
+.stp input{text-align:center;font-size:22px;font-weight:800;height:52px}
+.hint{font-size:13px;color:var(--mut);margin-top:4px}
+.warn{color:var(--amb)}
+.dact{display:flex;gap:10px;margin-top:16px}.dact .btn{flex:1}
+.pick{display:grid;gap:6px;margin-top:8px;max-height:260px;overflow:auto}
+.pick button{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px}
+.pick .pic{width:40px;height:40px;border-radius:10px}
+.pick small{display:block;color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#101828;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:60;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}.toast.bad{background:var(--red)}
+.login{position:fixed;inset:0;z-index:70;background:var(--bg);display:grid;place-items:center;text-align:center;padding:24px}
+.login img{width:72px}.login p{color:var(--mut)}
+.zoom{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.8);display:grid;place-items:center;padding:20px}.zoom img{max-width:100%;max-height:80vh;border-radius:12px;background:#fff}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M8 8.5v7M11 8.5v7M13.5 8.5v7M16 8.5v7"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.5M4.5 12h.5M4.5 17.5h.5"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16.5V11M12 16.5V6.5M17 16.5V9"/></symbol>
+<symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+<symbol id="i-shelf" viewBox="0 0 24 24"><path d="M4 3.5v17M20 3.5v17M4 10h16M4 16.5h16M6.5 10V6.5H10V10M12 10V7.5h3V10M6.5 16.5v-3H9v3M11 16.5v-4h3.5v4"/></symbol>
+<symbol id="i-stairs" viewBox="0 0 24 24"><path d="M3.5 20.5h5V16h4.5v-4.5h4.5V7h3"/><path d="M3.5 20.5V4"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5 12 11.5l8.5-4M12 11.5v9M7.8 5.5l8.4 4"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4.5 9.5 9 5M4.5 9.5H14a5.5 5.5 0 0 1 0 11h-3"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15.5V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11.5M7.5 11 12 15.5l4.5-4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M10.3 4.3 2.8 17.5a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0zM12 9.5V14M12 17.2v.1"/></symbol>
+<symbol id="i-rec" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9M19.5 4.5V9H15"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3.5V8h4.5M9.5 12.5l5 5M14.5 12.5l-5 5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+<symbol id="i-arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-fplus" viewBox="0 0 24 24"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M12 11v5M9.5 13.5h5"/></symbol>
+<symbol id="i-tbl" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5M18 13.5v5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h5"/></symbol>
+<symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10 11v5.5M14 11v5.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-tdn" viewBox="0 0 24 24"><path d="M3 7l6 6 4-4 8 8M21 11v6h-6"/></symbol>
+<symbol id="i-tup" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M21 13V7h-6"/></symbol>
+<symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M13 6h8M13 11h6M13 16h4"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4.5" rx="1"/><path d="M5 12.500V20.500h14v-8M12 8v12.500M12 8C9.500 8 7 7.400 7 5.400 7 4 8 3.200 9.200 3.200 11 3.200 12 5.500 12 8zM12 8c2.500 0 5-.6 5-2.600 0-1.400-1-2.200-2.200-2.200C13 3.200 12 5.500 12 8z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.500C10.500 5 8 4.500 3.500 4.500v13.500c4.500 0 7 .5 8.500 2 1.500-1.500 4-2 8.500-2V4.500C16 4.500 13.500 5 12 6.500zM12 6.500V20"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 11.9v.2"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M10 4H6.5A1.5 1.5 0 0 0 5 5.5v13A1.5 1.5 0 0 0 6.5 20H10M15 8l4 4-4 4M19 12H9.5"/></symbol>
+<symbol id="i-apps" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.1"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol>
+<symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="19" cy="5" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/><circle cx="5" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-5.5h4V20"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></symbol>
+<symbol id="i-free" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M8 8.5v7M11 8.5v7M14 8.5v3M17.5 14.5v6M14.5 17.5h6"/></symbol>
+</svg>
+<header class="top" id="top">
+  <img src="img/bunny.png" alt="">
+  <div class="nm"><b id="tName">Baby Town</b><small id="tSub">Shop</small></div>
+  <select id="outSel" aria-label="Shop" hidden></select>
+  <button type="button" class="lg" id="lgBtn" aria-label="Language">ខ្មែរ</button>
+  <button type="button" class="mb" id="mBtn" aria-label="Menu" aria-haspopup="menu"><svg class="i"><use href="#i-menu"/></svg></button>
+</header>
+<main id="main"></main>
+<nav class="bn" id="bn" aria-label="Pages"></nav>
+<div class="ov" id="dlg" role="dialog" aria-modal="true" hidden></div>
+<div class="zoom" id="zoom" hidden><img id="zImg" alt=""></div>
+<div class="login" id="login"><div><img src="img/bunny.png" alt=""><h2>Shop · Baby Town</h2><p id="lgMsg">Checking your sign-in…</p><a class="btn pri" id="lgHome" href="index.html" hidden>Back to Home</a></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="lib/firebase-app-compat.js"></script>
+<script>window.firebase || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"><\/script>')</script>
+<script src="lib/firebase-auth-compat.js"></script>
+<script>(window.firebase && firebase.auth) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"><\/script>')</script>
+<script src="lib/firebase-firestore-compat.js"></script>
+<script>(window.firebase && firebase.firestore) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"><\/script>')</script>
+<script src="lib/order-core.js?v=1"></script>
+<script>
+'use strict';
+/* Baby Town · Shop app, for the staff of one shop.
+   Low stock: what the shop runs out of, with the same numbers as the Order app (lib/order-core.js). Staff send a request; managers answer in Order → Shop requests.
+   Expiry: staff type the nearest expiry date of products on the shelf; the Order app warns about them.
+   Customer asked: products customers wanted that the shop did not have.
+   Firestore: requests, expiry, asks (new) · reads pos/*, order/rules, order/products, orders. Staff never see cost prices. */
+
+/* ---------- words: English and Khmer (a staff member should check the Khmer) ---------- */
+const W = {
+  low: ['Low stock', 'ស្តុកជិតអស់'], req: ['Requests', 'សំណើ'], exp: ['Expiry', 'ផុតកំណត់'], ask: ['Customer asked', 'អតិថិជនសួររក'],
+  lowSub: ['Products your shop will run out of soon.', 'ទំនិញដែលហាងជិតអស់ពីស្តុក។'],
+  reqSub: ['What your shop asked the managers to order.', 'ទំនិញដែលហាងបានស្នើឱ្យអ្នកគ្រប់គ្រងកម្មង់។'],
+  expSub: ['Type the nearest expiry date of products on the shelf. Sell the oldest first.', 'បញ្ចូលថ្ងៃផុតកំណត់ដែលជិតបំផុតនៃទំនិញលើធ្នើរ។ លក់ទំនិញចាស់មុន។'],
+  askSub: ['Products customers asked for that the shop did not have.', 'ទំនិញដែលអតិថិជនសួររក ប៉ុន្តែហាងគ្មាន។'],
+  search: ['Search name or barcode', 'ស្វែងរកឈ្មោះ ឬបាកូដ'],
+  now: ['Order now', 'ត្រូវកម្មង់'], near: ['Order soon', 'ជិតដល់ពេលកម្មង់'], out: ['Out of stock', 'អស់ស្តុក'], all: ['All', 'ទាំងអស់'], ok: ['Enough', 'គ្រប់គ្រាន់'], way: ['On order', 'កំពុងមក'], dead: ['No sales 90 days', 'មិនលក់ 90 ថ្ងៃ'],
+  stock: ['Stock', 'ស្តុក'], perDay: ['a day', 'ក្នុងមួយថ្ងៃ'], sells: ['Sells', 'លក់'], daysLeft: ['days left', 'ថ្ងៃទៀតអស់'], coming: ['coming', 'កំពុងមក'],
+  sug: ['Suggested', 'ណែនាំ'], request: ['Request', 'ស្នើកម្មង់'], requested: ['Requested', 'បានស្នើ'],
+  ctn: ['ctn', 'កេស'], pcs: ['pcs', 'ដុំ'],
+  st_new: ['Sent', 'បានផ្ញើ'], st_seen: ['Seen', 'បានឃើញ'], st_yes: ['Will order', 'នឹងកម្មង់'], st_no: ['Not ordered', 'មិនកម្មង់'], st_done: ['Done', 'រួចរាល់'],
+  full: ['Storage full', 'ឃ្លាំងពេញ'], expires: ['Expires', 'ផុតកំណត់'], expired: ['Expired', 'ផុតកំណត់ហើយ'],
+  send: ['Send', 'ផ្ញើ'], cancel: ['Cancel', 'បោះបង់'], save: ['Save', 'រក្សាទុក'], close: ['Close', 'បិទ'], note: ['Note (optional)', 'កំណត់សម្គាល់ (មិនចាំបាច់)'],
+  qty: ['How many?', 'ចំនួនប៉ុន្មាន?'], room: ['Storage limit: room for', 'ទំហំឃ្លាំង: ដាក់បានត្រឹម'], noRoom: ['No room left in storage', 'ឃ្លាំងគ្មានកន្លែងទៀតទេ'],
+  sent: ['Request sent', 'បានផ្ញើសំណើ'], answer: ['Answer', 'ចម្លើយ'], by: ['by', 'ដោយ'], cancelReq: ['Cancel request', 'បោះបង់សំណើ'],
+  addExp: ['Add expiry date', 'បញ្ចូលថ្ងៃផុតកំណត់'], product: ['Product', 'ទំនិញ'], pick: ['Scan or search the product', 'ស្កេន ឬស្វែងរកទំនិញ'], date: ['Expiry date', 'ថ្ងៃផុតកំណត់'], pieces: ['Pieces with this date', 'ចំនួនដុំដែលមានថ្ងៃនេះ'],
+  gone: ['Gone', 'អស់ហើយ'], change: ['Change', 'កែ'], atRisk: ['may not sell in time', 'អាចលក់មិនទាន់'], sellFirst: ['Sell first', 'លក់មុនគេ'],
+  g_old: ['Expired', 'ផុតកំណត់ហើយ'], g30: ['Within 30 days', 'ក្នុងរយៈពេល 30 ថ្ងៃ'], g60: ['31 to 60 days', '31 ដល់ 60 ថ្ងៃ'], g90: ['61 to 90 days', '61 ដល់ 90 ថ្ងៃ'], gLate: ['More than 90 days', 'លើសពី 90 ថ្ងៃ'],
+  askWhat: ['What did the customer ask for?', 'តើអតិថិជនសួររកអ្វី?'], askQ: ['How many (optional)', 'ចំនួន (មិនចាំបាច់)'], askSend: ['Save', 'រក្សាទុក'],
+  nothing: ['Nothing here', 'មិនមានទេ'], noLow: ['Nothing to order now', 'មិនមានអ្វីត្រូវកម្មង់ទេ'], loading: ['Loading stock and sales…', 'កំពុងផ្ទុកស្តុក និងការលក់…'],
+  more: ['Show more', 'បង្ហាញបន្ថែម'], home: ['Home', 'ទំព័រដើម'], logout: ['Log out', 'ចាកចេញ'], shop: ['Shop', 'ហាង'],
+  updated: ['Stock updated', 'ស្តុកធ្វើបច្ចុប្បន្នភាព'], noEdit: ['Only the person who sent it can cancel it.', 'មានតែអ្នកផ្ញើទេ ដែលអាចបោះបង់បាន។'],
+};
+let LANG = lsG('bt_lang') === 'km' ? 'km' : 'en';
+const T = k => { const w = W[k]; return w ? w[LANG === 'km' ? 1 : 0] : k };
+const ctnTx = (r, q) => { const k = r && r.pack > 1 ? r.pack : 1; return k > 1 ? n1(q / k) + ' ' + T('ctn') + ' · ' + nf(q) + ' ' + T('pcs') : nf(q) + ' ' + T('pcs') };
+const dmy2 = s => { if (!s) return ''; const p = s.split('-'); return p[2] + '/' + p[1] + '/' + p[0] };
+const daysTo = d => dayNo(d) - dayNo(today());
+const norm = s => String(s || '').toLowerCase();
+
+/* ---------- state ---------- */
+let tab = 'low', mineId = '', reqUn = null, askUn = null, expUn = null, rUn = null, lastReq = +lsG('bt_shop_req') || 0;
+const LF = {st: 'now', q: '', n: 40};
+function dirty() { ROWS = null; LINES = null }
+let rT = 0; const later = () => { clearTimeout(rT); rT = setTimeout(render, 90) };
+const ic2 = (n, s) => ic(n, s);
+const TABS = [['low', 'box', 'app.shop'], ['req', 'receipt', 'sh.req'], ['exp', 'clock', 'sh.exp'], ['ask', 'user', 'sh.ask']];
+const tabs = () => TABS.filter(t => can(t[2]));
+
+/* ---------- dialogs ---------- */
+function box(h) { $('#dlg').innerHTML = '<div class="sh">' + h + '</div>'; $('#dlg').hidden = false; document.body.classList.add('modal') }
+function closeBox() { $('#dlg').hidden = true; $('#dlg').innerHTML = ''; document.body.classList.remove('modal') }
+$('#dlg').addEventListener('click', e => { if (e.target === $('#dlg') || e.target.closest('[data-close]')) closeBox() });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#zoom').hidden) $('#zoom').hidden = true; else if (!$('#dlg').hidden) closeBox(); closeMenu() } });
+function picH(it, cls) { return it && it.img ? '<button type="button" class="pic ' + (cls || '') + '" data-zoom="' + it.pid + '" aria-label="Picture"><img src="' + esc(it.img) + '" alt="" loading="lazy"></button>' : '<span class="pic ' + (cls || '') + '">' + ic('cube', 26) + '</span>' }
+document.addEventListener('click', e => { const z = e.target.closest('[data-zoom]'); if (z) { const it = X.byId.get(+z.dataset.zoom); if (it && it.img) { $('#zImg').src = it.img; $('#zoom').hidden = false } } });
+$('#zoom').addEventListener('click', () => { $('#zoom').hidden = true });
+
+/* ---------- top bar, menu, language, bottom tabs ---------- */
+let menuEl = null;
+function closeMenu() { if (menuEl) { menuEl.remove(); menuEl = null } }
+$('#mBtn').addEventListener('click', () => {
+  if (menuEl) return closeMenu();
+  menuEl = document.createElement('div'); menuEl.className = 'menu'; menuEl.setAttribute('role', 'menu');
+  menuEl.innerHTML = (ME ? '<div class="who"><b>' + esc(ME.name) + '</b>' + esc(ROLE) + '</div>' : '') + '<a href="index.html#home">' + ic('home') + T('home') + '</a><button type="button" id="mOut">' + ic('out') + T('logout') + '</button>';
+  document.body.appendChild(menuEl);
+  menuEl.addEventListener('click', async e => { if (e.target.closest('#mOut')) { try { await firebase.auth().signOut() } catch (x) {} location.replace('index.html') } });
+});
+document.addEventListener('mousedown', e => { if (menuEl && !menuEl.contains(e.target) && !e.target.closest('#mBtn')) closeMenu() }, true);
+$('#lgBtn').addEventListener('click', () => { LANG = LANG === 'km' ? 'en' : 'km'; lsS('bt_lang', LANG); render() });
+$('#outSel').addEventListener('change', e => setOut(e.target.value));
+function renderTop() {
+  document.body.classList.toggle('km', LANG === 'km'); document.documentElement.lang = LANG === 'km' ? 'km' : 'en';
+  $('#lgBtn').textContent = LANG === 'km' ? 'EN' : 'ខ្មែរ';
+  $('#tSub').textContent = T('shop') + (OUT && OUTS.length < 2 ? ' · ' + OUT : '');
+  const s = $('#outSel'); s.hidden = OUTS.length < 2; s.innerHTML = OUTS.map(b => '<option' + (b === OUT ? ' selected' : '') + '>' + esc(b) + '</option>').join('');
+  const exN = [...EXP.values()].flat().filter(e => e.br === OUT && daysTo(e.d) <= 30).length, rqN = REQ.filter(q => q.br === OUT && (q.st === 'yes' || q.st === 'no') && (q.upd || 0) > lastReq).length;
+  const B = tabs(); $('#bn').hidden = B.length < 2;
+  $('#bn').innerHTML = B.map(t => { const n = t[0] === 'exp' ? exN : t[0] === 'req' ? rqN : 0; return '<button type="button" data-tab="' + t[0] + '" class="' + (tab === t[0] ? 'on' : '') + '"' + (tab === t[0] ? ' aria-current="page"' : '') + '>' + ic(t[1]) + '<span>' + T(t[0]) + '</span>' + (n ? '<b class="bd">' + (n > 99 ? '99+' : n) + '</b>' : '') + '</button>' }).join('');
+}
+$('#bn').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) location.hash = b.dataset.tab });
+function route() {
+  const t = location.hash.slice(1).split('/')[0], ok = tabs().map(x => x[0]); tab = ok.includes(t) ? t : ok[0] || 'low';
+  if (tab === 'req') { lastReq = Date.now(); lsS('bt_shop_req', String(lastReq)) }
+  render(); window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+function render() {
+  if (!ME) return; renderTop();
+  document.title = T(tab) + ' · Shop · Baby Town';
+  if (tab === 'low') renderLow(); else if (tab === 'req') renderReq(); else if (tab === 'exp') renderExp(); else renderAsk();
+}
+
+/* ---------- Low stock ---------- */
+const reqMine = pid => REQ.filter(q => q.pid === pid && q.br === OUT && q.st !== 'done').sort((a, b) => b.at - a.at)[0] || null;
+const stTag = r => r.st === 'now' && r.s <= 0 ? '<span class="tg now"><i></i>' + T('out') + '</span>' : '<span class="tg ' + (r.st === 'dead' ? 'mut' : r.st) + '"><i></i>' + T(r.st) + '</span>';
+function tagsH(r) {
+  const q = reqMine(r.pid), e = r.exp;
+  return stTag(r) + (q && (q.st !== 'no' || Date.now() - (q.upd || q.at) < 7 * 864e5) ? '<span class="tg rq">' + T('requested') + ' · ' + T('st_' + q.st) + '</span>' : '') +
+    (e ? '<span class="tg ' + (e.days < 0 ? 'exg' : 'ex') + '">' + (e.days < 0 ? T('expired') : T('expires')) + ' ' + dmy2(e.d) + '</span>' : '') +
+    (r.capped ? '<span class="tg cp">' + T('full') + '</span>' : '');
+}
+function lowList() {
+  const R = rows(); if (!R) return null;
+  const q = norm(LF.q).trim().split(/\s+/).filter(Boolean);
+  let L = R.filter(r => r.st !== 'skip');
+  if (q.length) L = L.filter(r => q.every(w => norm(r.it.name + ' ' + r.it.bc + ' ' + r.it.bc2).includes(w)));
+  else L = L.filter(r => LF.st === 'all' ? r.st !== 'dead' || r.s > 0 : LF.st === 'out' ? r.s <= 0 && r.q90 > 0 : r.st === LF.st);
+  const v = r => r.ads * (r.it.price || 1);
+  return L.sort((a, b) => (RANK[a.st] ?? 9) - (RANK[b.st] ?? 9) || Math.floor(a.days ?? 1e9) - Math.floor(b.days ?? 1e9) || v(b) - v(a) || a.it.name.localeCompare(b.it.name));
+}
+function renderLow() {
+  const R = rows(), L = lowList(), cnt = k => R ? R.filter(r => r.st !== 'skip' && (k === 'out' ? r.s <= 0 && r.q90 > 0 : r.st === k)).length : 0, foc = document.activeElement && document.activeElement.id === 'lQ';
+  if (!$('#lQ')) $('#main').innerHTML = '<h1 id="lH"></h1><p class="sub" id="lS"></p><label class="qs">' + ic('search') + '<input type="search" id="lQ" autocomplete="off" enterkeyhint="search"></label><div class="chips" id="lC"></div><div id="lN"></div><div class="list" id="lL"></div>';
+  $('#lH').textContent = T('low'); $('#lS').textContent = T('lowSub') + (X.stockAt[OUT] ? ' ' + T('stock') + ': ' + at(X.stockAt[OUT]) : ''); $('#lQ').placeholder = T('search'); if (!foc) $('#lQ').value = LF.q;
+  $('#lC').innerHTML = LF.q ? '' : [['now', cnt('now')], ['near', cnt('near')], ['out', cnt('out')], ['all', null]].map(x => '<button type="button" data-st="' + x[0] + '" aria-pressed="' + (LF.st === x[0]) + '">' + T(x[0]) + (x[1] != null && R ? '<em>' + nf(x[1]) + '</em>' : '') + '</button>').join('');
+  $('#lN').innerHTML = X.err ? '<div class="note">' + ic('warn') + '<span>' + esc(X.err) + '</span></div>' : '';
+  if (!L) { $('#lL').innerHTML = '<div class="emp">' + ic('clock', 28) + '<b>' + T('loading') + '</b></div>'; return }
+  if (!L.length) { $('#lL').innerHTML = '<div class="emp">' + ic('ok', 28) + '<b>' + (LF.q ? T('nothing') : T('noLow')) + '</b></div>'; return }
+  const show = L.slice(0, LF.n), rq = can('sh.req');
+  $('#lL').innerHTML = show.map(r => '<div class="cd" data-p="' + r.pid + '">' + picH(r.it) + '<div class="tx"><b class="n">' + esc(r.it.name) + '</b><span class="bc">' + esc(r.it.bc) + (r.pack > 1 ? ' · 1 ' + T('ctn') + ' = ' + r.pack + ' ' + T('pcs') : '') + '</span>' +
+    '<div class="nums"><span>' + T('stock') + ' <b class="' + (r.s <= 0 ? 'red' : '') + '">' + nf(r.s) + '</b>' + (r.coming > 0 ? ' <span style="color:var(--blu)">+' + nf(r.coming) + ' ' + T('coming') + '</span>' : '') + '</span><span>' + T('sells') + ' <b>' + n2(r.ads) + '</b> ' + T('perDay') + '</span>' + (r.days != null ? '<span><b>' + (r.days >= 999 ? '999+' : n1(r.days)) + '</b> ' + T('daysLeft') + '</span>' : '') + '</div>' +
+    '<div class="tags">' + tagsH(r) + '</div></div>' +
+    '<div class="act"><span class="sg">' + (r.sug > 0 ? T('sug') + ' <b>' + ctnTx(r, r.sug) + '</b>' : '&nbsp;') + '</span>' + (rq ? '<button type="button" class="btn ' + (r.sug > 0 ? 'pri' : '') + '" data-rq>' + T('request') + '</button>' : '') + '</div></div>').join('') +
+    (L.length > show.length ? '<button type="button" class="btn more" id="lMore">' + T('more') + ' (' + nf(L.length - show.length) + ')</button>' : '');
+}
+document.addEventListener('input', e => { if (e.target.id === 'lQ') { clearTimeout(rT); LF.q = e.target.value; LF.n = 40; renderLow() } });
+$('#main').addEventListener('click', e => {
+  const c = e.target.closest('#lC [data-st]'); if (c) { LF.st = c.dataset.st; LF.n = 40; return renderLow() }
+  if (e.target.closest('#lMore')) { LF.n += 60; return renderLow() }
+  const r = e.target.closest('[data-rq]'); if (r) return openReq(+r.closest('[data-p]').dataset.p);
+});
+
+/* ---------- send a request ---------- */
+const rowOf = pid => (rows() || []).find(r => r.pid === pid);
+/* cartons that still fit at this shop, or null when no storage limit is set */
+function roomOf(r) {
+  const p = r.parts[0], k = r.pack > 1 ? r.pack : 1; let room = null;
+  if (p.capMax) room = Math.max(0, (p.capMax * k - p.pos) / k);
+  const g = r.it.group, c = g && GCAP[OUT] && GCAP[OUT][g]; if (c) { const gr = Math.max(0, c.cap - c.used); room = room == null ? gr : Math.min(room, gr) }
+  return room == null ? null : Math.floor(room + 1e-9);
+}
+function openReq(pid) {
+  const r = rowOf(pid); if (!r) return; const k = r.pack > 1 ? r.pack : 1, room = roomOf(r), def0 = Math.max(1, Math.round((r.sug || k) / k)), start = room != null ? Math.min(def0, room) : def0;
+  box('<h3>' + T('request') + '</h3><div class="pr">' + picH(r.it) + '<div><b>' + esc(r.it.name) + '</b><div class="hint">' + T('stock') + ' ' + nf(r.s) + ' ' + T('pcs') + (r.sug > 0 ? ' · ' + T('sug') + ' ' + ctnTx(r, r.sug) : '') + '</div></div></div>' +
+    '<form id="rF"><label class="fld">' + T('qty') + ' (' + (k > 1 ? T('ctn') + ', 1 = ' + k + ' ' + T('pcs') : T('pcs')) + ')<div class="stp"><button type="button" data-s="-1" aria-label="−">−</button><input class="in" name="q" type="number" inputmode="numeric" min="1" value="' + start + '"><button type="button" data-s="1" aria-label="+">+</button></div></label>' +
+    (room != null ? '<div class="hint' + (room < 1 ? ' warn' : '') + '">' + (room < 1 ? T('noRoom') : T('room') + ' ' + nf(room) + ' ' + (k > 1 ? T('ctn') : T('pcs'))) + '</div>' : '') +
+    '<label class="fld">' + T('note') + '<textarea class="in" name="n" maxlength="200"></textarea></label><div class="dact"><button type="button" class="btn" data-close>' + T('cancel') + '</button><button class="btn pri"' + (room != null && room < 1 ? ' disabled' : '') + '>' + T('send') + '</button></div></form>');
+  const f = $('#rF');
+  f.addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; let v = Math.max(1, (+f.q.value || 0) + +b.dataset.s); if (room != null) v = Math.min(v, Math.max(1, room)); f.q.value = v });
+  f.addEventListener('submit', async e => { e.preventDefault(); let n = Math.max(1, Math.round(+f.q.value || 0)); if (room != null && n > room) { f.q.value = room; return toast(T('room') + ' ' + nf(room), true) }
+    const d = {br: OUT, pid, name: r.it.name, bc: r.it.bc, q: n * k, pk: k, note: f.n.value.trim(), by: ME.name, byId: mineId, at: Date.now(), st: 'new'};
+    closeBox(); try { await fdb.collection('requests').add(d); toast(T('sent')) } catch (er) { dErr(er) } });
+}
+
+/* ---------- my shop's requests ---------- */
+function renderReq() {
+  const L = REQ.filter(q => q.br === OUT && Date.now() - q.at < 60 * 864e5).sort((a, b) => b.at - a.at);
+  $('#main').innerHTML = '<h1>' + T('req') + '</h1><p class="sub">' + T('reqSub') + '</p><div class="list">' + (L.length ? L.map(q => { const it = X.byId.get(q.pid) || {name: q.name, bc: q.bc, pid: q.pid}, k = q.pk || 1, cls = q.st === 'yes' ? 'ok' : q.st === 'no' ? 'now' : q.st === 'seen' ? 'way' : 'mut';
+    return '<div class="cd">' + picH(it) + '<div class="tx"><b class="n">' + esc(it.name || q.name) + '</b><span class="bc">' + esc(q.bc || '') + '</span><div class="nums"><span><b>' + (k > 1 ? n1(q.q / k) + ' ' + T('ctn') + ' · ' : '') + nf(q.q) + ' ' + T('pcs') + '</b></span><span>' + T('by') + ' ' + esc(q.by || '') + ' · ' + at(q.at) + '</span></div>' +
+      '<div class="tags"><span class="tg ' + cls + '"><i></i>' + T('st_' + q.st) + '</span></div>' + (q.note ? '<div class="hint">“' + esc(q.note) + '”</div>' : '') + (q.why ? '<div class="hint"><b>' + T('answer') + ':</b> ' + esc(q.why) + '</div>' : '') + '</div>' +
+      (q.st === 'new' && (q.byId ? q.byId === mineId : q.by === ME.name) ? '<div class="act"><span class="sg"></span><button type="button" class="btn sm dang" data-cx="' + q.id + '">' + T('cancelReq') + '</button></div>' : '') + '</div>' }).join('') : '<div class="emp">' + ic('receipt', 28) + '<b>' + T('nothing') + '</b></div>') + '</div>';
+}
+$('#main').addEventListener('click', async e => { const b = e.target.closest('[data-cx]'); if (!b) return; b.disabled = true; try { await fdb.collection('requests').doc(b.dataset.cx).delete() } catch (er) { b.disabled = false; dErr(er) } });
+
+/* ---------- expiry dates ---------- */
+function expRows() {
+  const L = [], R = rows() || [], by = new Map(R.map(r => [r.pid, r]));
+  EXP.forEach((es, pid) => { let cum = 0; const r = by.get(pid), ads = r ? r.ads : 0;
+    es.filter(e => e.br === OUT).sort((a, b) => a.d < b.d ? -1 : 1).forEach(e => { cum += +e.q || 0; const d = daysTo(e.d); L.push({e, d, it: X.byId.get(pid) || {name: e.name, pid}, un: Math.max(0, Math.round(cum - ads * Math.max(0, d)))}) }) });
+  return L.sort((a, b) => a.d - b.d);
+}
+function renderExp() {
+  const L = expRows(), G = [['g_old', x => x.d < 0], ['g30', x => x.d >= 0 && x.d <= 30], ['g60', x => x.d > 30 && x.d <= 60], ['g90', x => x.d > 60 && x.d <= 90], ['gLate', x => x.d > 90]];
+  $('#main').innerHTML = '<h1>' + T('exp') + '</h1><p class="sub">' + T('expSub') + '</p><button type="button" class="btn pri wide" id="eAdd">' + ic('plus') + T('addExp') + '</button>' +
+    (L.length ? G.map(g => { const M = L.filter(g[1]); return M.length ? '<div class="grp"><span>' + T(g[0]) + '</span><span>' + M.length + '</span></div><div class="list">' + M.map(x => '<div class="cd">' + picH(x.it) + '<div class="tx"><b class="n">' + esc(x.it.name || '') + '</b><div class="nums"><span>' + T('date') + ' <b class="' + (x.d <= 30 ? 'red' : '') + '">' + dmy2(x.e.d) + '</b></span><span><b>' + nf(x.e.q) + '</b> ' + T('pcs') + '</span></div>' +
+      '<div class="tags">' + (x.d < 0 ? '<span class="tg exg">' + T('expired') + '</span>' : x.d <= 90 ? '<span class="tg ex">' + T('sellFirst') + '</span>' : '') + (x.un > 0 && x.d >= 0 && x.d <= 90 ? '<span class="tg now">' + nf(x.un) + ' ' + T('pcs') + ' ' + T('atRisk') + '</span>' : '') + '</div><div class="hint">' + T('by') + ' ' + esc(x.e.by || '') + ' · ' + at(x.e.at) + '</div></div>' +
+      '<div class="act"><span class="sg"></span><button type="button" class="btn sm" data-ec="' + esc(x.e.id) + '">' + T('change') + '</button><button type="button" class="btn sm dang" data-eg="' + esc(x.e.id) + '">' + T('gone') + '</button></div></div>').join('') + '</div>' : '' }).join('') : '<div class="emp">' + ic('clock', 28) + '<b>' + T('nothing') + '</b></div>');
+}
+const expById = id => [...EXP.values()].flat().find(e => e.id === id);
+$('#main').addEventListener('click', async e => {
+  if (e.target.closest('#eAdd')) return openExp();
+  const c = e.target.closest('[data-ec]'); if (c) { const x = expById(c.dataset.ec); if (x) openExp(x); return }
+  const g = e.target.closest('[data-eg]'); if (g) { g.disabled = true; try { await fdb.collection('expiry').doc(g.dataset.eg).delete() } catch (er) { g.disabled = false; dErr(er) } }
+});
+const findProds = q => { const c = bcKey(q), w = norm(q).trim().split(/\s+/).filter(Boolean); if (!w.length) return [];
+  const L = (X.prods || []).filter(i => !i.bp && !i.off); const ex = L.filter(i => bcKey(i.bc) === c || (i.bc2 && bcKey(i.bc2) === c)); if (ex.length) return ex;
+  return L.filter(i => w.every(x => norm(i.name + ' ' + i.bc + ' ' + i.bc2).includes(x))).slice(0, 20) };
+function openExp(old) {
+  let pid = old ? old.pid : 0;
+  const prodH = () => { const it = X.byId.get(pid); return it ? '<div class="pr">' + picH(it) + '<div><b>' + esc(it.name) + '</b><div class="hint">' + esc(it.bc) + ' · ' + T('stock') + ' ' + nf(X.stock[OUT] ? +X.stock[OUT][pid] || 0 : 0) + ' ' + T('pcs') + '</div></div></div>' : '' };
+  box('<h3>' + T('addExp') + '</h3><form id="eF">' + (old ? '' : '<label class="fld">' + T('product') + '<input class="in" name="s" type="search" autocomplete="off" placeholder="' + esc(T('pick')) + '" enterkeyhint="search"></label><div class="pick" id="ePick"></div>') + '<div id="eProd">' + prodH() + '</div>' +
+    '<label class="fld">' + T('date') + '<input class="in" name="d" type="date" required value="' + (old ? old.d : '') + '"></label><label class="fld">' + T('pieces') + '<input class="in" name="q" type="number" inputmode="numeric" min="1" required value="' + (old ? old.q : '') + '"></label>' +
+    '<div class="dact"><button type="button" class="btn" data-close>' + T('cancel') + '</button><button class="btn pri">' + T('save') + '</button></div></form>');
+  const f = $('#eF');
+  const choose = id => { pid = id; $('#eProd').innerHTML = prodH(); $('#ePick').innerHTML = ''; f.s.value = ''; if (!f.q.value) { const s = X.stock[OUT] ? +X.stock[OUT][pid] || 0 : 0; if (s > 0) f.q.value = s } f.d.focus() };
+  if (!old) {
+    f.s.focus();
+    f.s.addEventListener('input', () => { const L = findProds(f.s.value); if (L.length === 1 && bcKey(f.s.value) === bcKey(L[0].bc)) return choose(L[0].pid);
+      $('#ePick').innerHTML = L.map(i => '<button type="button" data-pk="' + i.pid + '">' + picH(i) + '<span><b>' + esc(i.name) + '</b><small>' + esc(i.bc) + '</small></span></button>').join('') });
+    f.s.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const L = findProds(f.s.value); if (L.length) choose(L[0].pid) } });
+    $('#ePick').addEventListener('click', e => { const b = e.target.closest('[data-pk]'); if (b) { e.stopPropagation(); choose(+b.dataset.pk) } });
+  }
+  f.addEventListener('submit', async e => { e.preventDefault(); if (!pid) return toast(T('pick'), true); const d = f.d.value, q = Math.max(1, Math.round(+f.q.value || 0)); if (!d) return; const it = X.byId.get(pid) || {};
+    const id = OUT + '_' + pid + '_' + d, rec = {br: OUT, pid, name: it.name || (old && old.name) || '', bc: it.bc || '', d, q, by: ME.name, byId: mineId, at: Date.now()};
+    closeBox();
+    try { const b = fdb.batch(); if (old && old.id !== id) b.delete(fdb.collection('expiry').doc(old.id)); b.set(fdb.collection('expiry').doc(id), rec); await b.commit(); toast(T('save') + ' ✓') } catch (er) { dErr(er) } });
+}
+
+/* ---------- customer asked ---------- */
+function renderAsk() {
+  const L = ASK.filter(a => a.br === OUT && Date.now() - a.at < 60 * 864e5).sort((a, b) => b.at - a.at);
+  $('#main').innerHTML = '<h1>' + T('ask') + '</h1><p class="sub">' + T('askSub') + '</p><form class="cd" id="aF" style="display:block"><label class="fld" style="margin-top:0">' + T('askWhat') + '<input class="in" name="t" required maxlength="120" autocomplete="off"></label><label class="fld">' + T('askQ') + '<input class="in" name="q" type="number" inputmode="numeric" min="1"></label><label class="fld">' + T('note') + '<input class="in" name="n" maxlength="200" autocomplete="off"></label><div class="dact"><button class="btn pri">' + T('askSend') + '</button></div></form>' +
+    '<div class="list" style="margin-top:12px">' + L.map(a => '<div class="cd" style="display:block"><b class="n">' + esc(a.txt) + (a.q ? ' · ' + nf(a.q) + ' ' + T('pcs') : '') + '</b><div class="hint">' + T('by') + ' ' + esc(a.by || '') + ' · ' + at(a.at) + '</div>' + (a.note ? '<div class="hint">“' + esc(a.note) + '”</div>' : '') + '<div class="tags"><span class="tg ' + (a.st === 'done' ? 'ok' : 'mut') + '"><i></i>' + T(a.st === 'done' ? 'st_done' : 'st_new') + '</span></div>' + (a.ans ? '<div class="hint"><b>' + T('answer') + ':</b> ' + esc(a.ans) + '</div>' : '') + '</div>').join('') + '</div>';
+}
+$('#main').addEventListener('submit', async e => { if (e.target.id !== 'aF') return; e.preventDefault(); const f = e.target, t = f.t.value.trim(); if (!t) return;
+  const d = {br: OUT, txt: t, q: Math.max(0, Math.round(+f.q.value || 0)), note: f.n.value.trim(), by: ME.name, byId: mineId, at: Date.now(), st: 'new'};
+  f.reset(); try { await fdb.collection('asks').add(d); toast(T('save') + ' ✓') } catch (er) { dErr(er) } });
+
+/* ============================ Firebase ============================ */
+let idbP = null;
+const idb = () => idbP || (idbP = new Promise((ok, no) => { const r = indexedDB.open('bt-order', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error) }));
+const kGet = async k => { try { const d = await idb(); return await new Promise((ok, no) => { const q = d.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error) }) } catch (e) { return null } };
+const kSet = async (k, v) => { try { const d = await idb(); d.transaction('kv', 'readwrite').objectStore('kv').put(v, k) } catch (e) {} };
+const J = (s, d) => { try { return JSON.parse(s) } catch (e) { return d } };
+function setProds(L, t) { const seen = new Set(); L = L.filter(i => !seen.has(i.pid) && seen.add(i.pid)); X.prods = L; X.byId = new Map(L.map(i => [i.pid, i])); prodAt = t; dirty() }
+async function loadProds(m) {
+  const base = m.imgBase || POS_IMG, ds = await Promise.all(Array.from({length: m.prodChunks || 0}, (_, i) => fdb.collection('pos').doc('prod_' + String(i).padStart(4, '0')).get())), L = [], pk = {};
+  ds.forEach(d => J(d.exists ? d.data().j : '[]', []).forEach(p => { if (!p || !p.c) return; if (p.bp && p.x > 1) pk[p.bp] = Math.max(pk[p.bp] || 0, p.x);
+    L.push({pid: p.i, bc: String(p.c), bc2: p.b ? String(p.b) : '', name: p.n || '', group: p.g || '', k: p.k || 0, img: p.m ? (/^https?:/i.test(p.m) ? p.m : base + p.m) : '', price: +p.p || 0, bp: p.bp || 0, off: p.off ? 1 : 0}) }));
+  L.forEach(i => { if (!i.k && pk[i.pid]) i.k = pk[i.pid] });
+  setProds(L, m.prodAt); kSet('prods', {at: m.prodAt, L});
+}
+async function loadSales(m) { const d = await fdb.collection('pos').doc('sales').get(); if (d.exists) { const x = d.data(); X.sales = {j: J(x.j, {}), cols: x.cols || ['BT1-TPR', 'BT2-PS', 'Warehouse'], to: x.to || '', d30: x.d30 || 0, d90: x.d90 || 0}; kSet('sales', {at: m.salesAt, S: X.sales}) } salesAt = m.salesAt; dirty() }
+async function loadBuy(m) { const d = await fdb.collection('pos').doc('buy').get(); if (d.exists) { const j = J(d.data().j, null); if (j) X.buy = {v: j.v || 1, s: j.s || [], p: j.p || {}}; X.buyAt = d.data().at || 1; kSet('buy', {at: m.buyAt, B: X.buy, t: X.buyAt}) } buyAt = m.buyAt; dirty() }
+const pErr = e => { X.err = e && e.code === 'permission-denied' ? 'This user cannot read the POS data. Ask a General Manager.' : (e && e.message) || 'Unknown error'; later() };
+const qErr = e => { if (e && e.code === 'permission-denied') toast('Firebase rules do not allow this yet. Ask a General Manager.', true) };
+async function start() {
+  const [p, s, b] = await Promise.all([kGet('prods'), kGet('sales'), kGet('buy')]);
+  if (p && p.L && p.L.length) setProds(p.L, p.at); if (s && s.S) { X.sales = s.S; salesAt = s.at } if (b && b.B) { X.buy = b.B; X.buyAt = b.t; buyAt = b.at }
+  later();
+  un.push(fdb.collection('pos').doc('meta').onSnapshot(async d => {
+    const m = X.meta = d.exists ? d.data() : {}; X.err = d.exists ? '' : 'The POS sync has not run yet.'; setOuts();
+    try { const j = []; if (m.prodAt && m.prodAt !== prodAt) j.push(loadProds(m)); if (m.salesAt && m.salesAt !== salesAt) j.push(loadSales(m)); if (m.buyAt && m.buyAt !== buyAt) j.push(loadBuy(m)); await Promise.all(j) } catch (e) { if (!X.prods) return pErr(e) }
+    later();
+  }, pErr));
+  const R = fdb.collection('order'), quiet = () => {};
+  un.push(R.doc('rules').onSnapshot(d => { const x = d.exists ? d.data() : {}; RULES = {def: x.def || {}, sup: x.sup || {}, cap: x.cap || {}}; dirty(); later() }, quiet));
+  un.push(R.doc('products').onSnapshot(d => { PR = d.exists ? d.data().p || {} : {}; dirty(); later() }, quiet));
+  un.push(fdb.collection('orders').where('at', '>=', Date.now() - 180 * 864e5).onSnapshot(q => { ORD = new Map(q.docs.map(d => [d.id, d.data()])); ordOk = true; dirty(); later() }, quiet));
+}
+/* the shops this user works at */
+function setOuts() {
+  const c = (X.meta && X.meta.stockCols) || ['BT1-TPR', 'BT2-PS'], L = c.filter(b => BRS.includes(b)); OUTS = L.length ? L : [];
+  if (!OUTS.length) { X.err = 'This user has no shop. Ask a General Manager to choose the shop in Settings → Users.'; later(); return }
+  if (!OUTS.includes(OUT)) { const s = lsG('bt_shop_out'); OUT = OUTS.includes(s) ? s : OUTS[0]; watchOut() }
+  OUTS.forEach(b => { if (NEVER[b]) return; NEVER[b] = []; fdb.collection('cyclecount').doc(b).get().then(d => { const P = d.exists ? (d.data() || {}).posNever : null; if (Array.isArray(P) && P.length) { NEVER[b] = P; dirty(); later() } }).catch(() => {}) });
+  renderTop();
+}
+function setOut(b) { if (!OUTS.includes(b) || b === OUT) return; OUT = b; lsS('bt_shop_out', b); LF.n = 40; dirty(); watchOut(); render() }
+/* stock, requests, expiry dates and customer questions of the chosen shop */
+function watchOut() {
+  [rUn, reqUn, askUn, expUn].forEach(f => f && f()); const b = OUT;
+  rUn = fdb.collection('pos').doc('stock_' + b).onSnapshot(d => { const x = d.exists ? d.data() : {}; X.stock[b] = J(x.j || '{}', {}); X.stockAt[b] = x.at || 0; dirty(); later() }, pErr);
+  reqUn = fdb.collection('requests').where('br', '==', b).onSnapshot(q => { REQ = q.docs.map(d => Object.assign({id: d.id}, d.data())); dirty(); later() }, qErr);
+  askUn = fdb.collection('asks').where('br', '==', b).onSnapshot(q => { ASK = q.docs.map(d => Object.assign({id: d.id}, d.data())); later() }, qErr);
+  expUn = fdb.collection('expiry').where('br', '==', b).onSnapshot(q => { EXP = new Map(); q.docs.forEach(d => { const e = Object.assign({id: d.id}, d.data()); if (!e.pid || !e.d) return; if (!EXP.has(e.pid)) EXP.set(e.pid, []); EXP.get(e.pid).push(e) }); dirty(); later() }, qErr);
+}
+const OWNER = 'babytown@babytown.app';
+function boot() {
+  if (!window.firebase || !firebase.firestore) { $('#lgMsg').textContent = 'Could not load. Check the internet and open the page again.'; return }
+  firebase.initializeApp(FB_CONFIG); fdb = firebase.firestore();
+  (async () => {
+    try { await fdb.enablePersistence({synchronizeTabs: true}) } catch (e) {}
+    let users = new Map(), roles = new Map(), cfg = {}, seen = new Set(), watching = false, started = false;
+    const decide = () => {
+      if (!user || seen.size < 3) return;
+      const L = [...users.entries()], hit = L.find(x => x[1].fbUid === user.uid) || (user.email === OWNER ? L.find(x => x[1].uid === 'babytown') : null), me = hit ? hit[1] : null;
+      if (!me || me.status === 'inactive') { try { sessionStorage.setItem('fb_note', me ? 'This user is inactive. Ask a General Manager.' : 'This user is not set up yet. Ask a General Manager.') } catch (e) {} firebase.auth().signOut(); return }
+      ME = me; mineId = hit[0]; const r = roles.get(me.role), perms = me.role === 'gm' ? null : (r && r.perms) || []; HAS = p => !perms || perms.includes(p); ROLE = me.role === 'gm' ? 'General Manager' : r ? r.name || '' : '';
+      $('#tName').textContent = cfg.company || 'Baby Town';
+      if (!can('app.shop')) { un.forEach(f => f()); un = []; started = false; $('#login').hidden = false; $('#lgMsg').textContent = 'Your privilege does not open the Shop app. Ask a General Manager.'; $('#lgHome').hidden = false; return }
+      const brs = Array.isArray(cfg.branches) && cfg.branches.length ? cfg.branches : ['BT1-TPR', 'BT2-PS'];
+      BRS = me.role === 'gm' || (me.outlets || []).includes('ALL') ? brs : brs.filter(b => (me.outlets || []).includes(b));
+      $('#login').hidden = true; if (X.meta) setOuts(); if (!started) { started = true; start() } if (!route.on) { route.on = 1; route() } else later();
+    };
+    const watch = () => { if (watching) return; watching = true; const no = e => { if (e && e.code === 'permission-denied') { try { sessionStorage.setItem('fb_note', 'This user cannot open the data. Ask a General Manager.') } catch (x) {} firebase.auth().signOut() } else dErr(e) };
+      fdb.collection('users').onSnapshot(q => { users = new Map(q.docs.map(d => [d.id, d.data()])); seen.add('u'); decide() }, no);
+      fdb.collection('roles').onSnapshot(q => { roles = new Map(q.docs.map(d => [d.id, d.data()])); seen.add('r'); decide() }, no);
+      fdb.collection('settings').doc('app').onSnapshot(d => { cfg = d.exists ? d.data() : {}; seen.add('s'); decide() }, no) };
+    firebase.auth().onAuthStateChanged(u => { user = u; if (!u) { location.replace('index.html'); return } watch(); decide() });
+  })();
+}
+boot();
+</script>
+</body>
+</html>
