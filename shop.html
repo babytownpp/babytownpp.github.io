@@ -206,7 +206,7 @@ const W = {
   nothing: ['Nothing here', 'មិនមានទេ'], noLow: ['Nothing to order now', 'មិនមានអ្វីត្រូវកម្មង់ទេ'], loading: ['Loading stock and sales…', 'កំពុងផ្ទុកស្តុក និងការលក់…'],
   more: ['Show more', 'បង្ហាញបន្ថែម'], home: ['Home', 'ទំព័រដើម'], logout: ['Log out', 'ចាកចេញ'], shop: ['Shop', 'ហាង'],
   week: ['Weekly order', 'កម្មង់ប្រចាំសប្តាហ៍'], weekSub: ['One list a week for your shop: staff fill it in, the Store Manager approves, then Lee orders from the companies.', 'បញ្ជីមួយក្នុងមួយសប្តាហ៍សម្រាប់ហាង៖ បុគ្គលិកបំពេញ អ្នកគ្រប់គ្រងហាងអនុម័ត បន្ទាប់មក Lee កម្មង់ពីក្រុមហ៊ុន។'],
-  weekOf: ['Week of', 'សប្តាហ៍ចាប់ពី'], noList: ['No list for this week yet.', 'មិនទាន់មានបញ្ជីសម្រាប់សប្តាហ៍នេះទេ។'], startList: ['Start this week\'s list', 'ចាប់ផ្តើមបញ្ជីសប្តាហ៍នេះ'],
+  weekOf: ['Week of', 'សប្តាហ៍ចាប់ពី'], noList: ['No list for this week yet.', 'មិនទាន់មានបញ្ជីសម្រាប់សប្តាហ៍នេះទេ។'], startList: ['Start this week\'s list', 'ចាប់ផ្តើមបញ្ជីសប្តាហ៍នេះ'], sugTitle: ['Suggested, not on the list yet', 'ណែនាំ មិនទាន់មានក្នុងបញ្ជី'], sugSub: ['Order now and Order soon items. Tap Add for what this shop really needs.', 'ទំនិញត្រូវកម្មង់ឥឡូវ និងឆាប់ៗ។ ចុច បន្ថែម សម្រាប់អ្វីដែលហាងត្រូវការពិតប្រាកដ។'], addAll: ['Add all', 'បន្ថែមទាំងអស់'], showAll: ['Show all', 'បង្ហាញទាំងអស់'], clearList: ['Clear list', 'សម្អាតបញ្ជី'], clearAsk: ['Remove every product from this list?', 'ដកទំនិញទាំងអស់ចេញពីបញ្ជីនេះ?'],
   dueStaff: ['Staff send by', 'បុគ្គលិកផ្ញើមុន'], dueMgr: ['Store Manager approves by', 'អ្នកគ្រប់គ្រងអនុម័តមុន'], dueLee: ['Lee orders by', 'Lee កម្មង់មុន'], late: ['Late', 'យឺត'],
   products: ['products', 'មុខទំនិញ'], addProduct: ['Add product', 'បន្ថែមទំនិញ'], sendMgr: ['Send to manager', 'ផ្ញើទៅអ្នកគ្រប់គ្រង'], approve: ['Approve', 'អនុម័ត'], sendBack: ['Send back', 'បញ្ជូនត្រឡប់'],
   backWhy: ['What should be changed?', 'តើត្រូវកែអ្វីខ្លះ?'], emptyList: ['The list is empty', 'បញ្ជីទទេ'], history: ['History', 'ប្រវត្តិ'], olderLists: ['Older lists not ordered yet', 'បញ្ជីចាស់ដែលមិនទាន់កម្មង់'], thisWeek: ['This week', 'សប្តាហ៍នេះ'],
@@ -360,7 +360,11 @@ $('#main').addEventListener('click', async e => { const b = e.target.closest('[d
 
 /* ---------- weekly order list: staff fill it in, the Store Manager approves it, Lee orders ---------- */
 let openL = '';   /* an older list that is open instead of this week's */
-const thisMon = () => monOf(Date.now());
+/* the week a list belongs to: this week's list while it is still being worked on; once the staff deadline has passed, a new list is for next week */
+const thisMon = () => { const now = Date.now(), m = monOf(now), L = LISTS.find(l => l.id === OUT + '_' + m);
+  if (L && !['ordered', 'received'].includes(listSt(L)) && (L.st !== 'draft' || lLines(L).some(l => l.q > 0))) return m;
+  return now > dueAt(m, wkDef().s) ? monOf(dueAt(m, 0) + 864e5) : m };
+let sugAll = false;
 const curL = () => LISTS.find(l => l.id === (openL || OUT + '_' + thisMon())) || null;
 const myStep = () => can('sh.approve') ? 'mgr' : 'staff';
 const canStart = () => can('sh.list') || can('sh.approve');
@@ -372,7 +376,6 @@ const myTurn = L => (whoDue(L.st) === 's' && canStart()) || (whoDue(L.st) === 'm
 const wkTx = mon => T('weekOf') + ' ' + dmy2(mon);
 async function startList() {
   const mon = thisMon(), id = OUT + '_' + mon, now = Date.now(), lines = {};
-  (rows() || []).filter(r => r.st !== 'skip' && (r.st === 'now' || r.st === 'near') && r.sug > 0).forEach(r => { lines[r.pid] = {pid: r.pid, n: r.it.name, bc: r.it.bc, k: r.pack, q: r.sug, sug: r.sug, h: []} });
   const L = {id, br: OUT, mon, st: 'draft', lines, at: now, upd: now, by: ME.name, log: [{st: 'draft', by: ME.name, at: now, note: ''}]};
   LISTS = LISTS.filter(x => x.id !== id).concat([L]); later();
   try { await fdb.collection('shoplists').doc(id).set(L) } catch (er) { dErr(er) }
@@ -405,13 +408,21 @@ function lineH(L, l, ed) {
     (ed ? '<input class="in" style="height:40px;margin-top:8px;font-size:14px" data-ln="' + l.pid + '" maxlength="200" placeholder="' + esc(T('note')) + '" value="' + esc(l.note || '') + '">' : l.note ? '<div class="hint">“' + esc(l.note) + '”</div>' : '') + '</div>' +
     '<div class="act"><span class="sg">' + (ed ? '' : '<b>' + ctnN(l.q || 0, k) + '</b>') + '</span>' + (ed ? '<div class="stp" style="grid-template-columns:44px 72px 44px;gap:6px"><button type="button" data-ld="-1" aria-label="−" style="height:44px;font-size:22px">−</button><input class="in" data-lq="' + l.pid + '" type="number" inputmode="numeric" min="0" value="' + Math.round((l.q || 0) / k) + '" style="height:44px;font-size:18px;padding:0 4px"><button type="button" data-ld="1" aria-label="+" style="height:44px;font-size:22px">+</button></div>' : '') + '</div></div>';
 }
+/* suggested items that are not on the list: nothing is added until staff tap Add */
+const sugRows = L => (rows() || []).filter(r => r.st !== 'skip' && (r.st === 'now' || r.st === 'near') && r.sug > 0 && !(L.lines[r.pid] && L.lines[r.pid].q > 0)).sort((a, b) => (a.st === 'now' ? 0 : 1) - (b.st === 'now' ? 0 : 1) || (a.days ?? 999) - (b.days ?? 999));
+function sugH(L) {
+  const S = sugRows(L); if (!S.length) return ''; const V = sugAll ? S : S.slice(0, 30);
+  return '<div class="grp"><span>' + T('sugTitle') + '</span><span>' + S.length + '</span></div><p class="sub">' + T('sugSub') + '</p><div class="dact" style="margin:0 0 10px"><button type="button" class="btn" id="wAddAll">' + ic('plus') + T('addAll') + ' (' + S.length + ')</button></div><div class="list">' +
+    V.map(r => { const k = r.pack || 1; return '<div class="cd" data-sp="' + r.pid + '">' + picH(r.it) + '<div class="tx"><b class="n">' + esc(r.it.name) + '</b><span class="bc">' + esc(r.it.bc || '') + '</span><div class="nums"><span>' + T('stock') + ' <b class="' + (r.s <= 0 ? 'red' : '') + '">' + nf(r.s) + '</b></span>' + (r.days != null ? '<span><b>' + (r.days >= 999 ? '999+' : n1(r.days)) + '</b> ' + T('daysLeft') + '</span>' : '') + '<span>' + T('sug') + ' <b>' + ctnN(r.sug, k) + '</b></span></div></div><div class="act"><span class="sg"></span><button type="button" class="btn sm pri" data-sa="' + r.pid + '">' + ic('plus') + T('add') + '</button></div></div>' }).join('') +
+    '</div>' + (S.length > V.length ? '<button type="button" class="btn wide" id="wSugAll" style="margin-top:10px">' + T('showAll') + ' (' + S.length + ')</button>' : '');
+}
 function renderWeek() {
-  const L = curL(), old = LISTS.filter(x => x.br === OUT && x.mon < thisMon() && !['ordered', 'received'].includes(listSt(x)) && x.id !== openL).sort((a, b) => a.mon < b.mon ? 1 : -1);
+  const L = curL(), old = LISTS.filter(x => x.br === OUT && x.mon < thisMon() && !['ordered', 'received'].includes(listSt(x)) && !(x.st === 'draft' && !lLines(x).some(l => l.q > 0)) && x.id !== openL).sort((a, b) => a.mon < b.mon ? 1 : -1);
   let h = '<h1>' + T('week') + '</h1><p class="sub">' + T('weekSub') + '</p>';
   if (openL) h += '<button type="button" class="btn sm" data-lo="" style="margin-bottom:10px">← ' + T('thisWeek') + '</button>';
   if (canStart() || can('sh.approve')) {
-    if (!L) { const n = (rows() || []).filter(r => r.st !== 'skip' && (r.st === 'now' || r.st === 'near') && r.sug > 0).length;
-      h += '<div class="cd" style="display:block"><b class="n">' + wkTx(thisMon()) + '</b><div class="hint">' + T('noList') + '</div><div class="hint">' + T('dueStaff') + ' ' + dueTx(dueAt(thisMon(), wkDef().s), LANG === 'km') + '</div><div class="dact"><button type="button" class="btn pri" id="wStart"' + (rows() ? '' : ' disabled') + '>' + T('startList') + (rows() ? ' (' + n + ')' : '') + '</button></div></div>';
+    if (!L) {
+      h += '<div class="cd" style="display:block"><b class="n">' + wkTx(thisMon()) + '</b><div class="hint">' + T('noList') + '</div><div class="hint">' + T('dueStaff') + ' ' + dueTx(dueAt(thisMon(), wkDef().s), LANG === 'km') + '</div><div class="dact"><button type="button" class="btn pri" id="wStart"' + (rows() ? '' : ' disabled') + '>' + T('startList') + '</button></div></div>';
     } else {
       const st = listSt(L), k = whoDue(L.st), due = k ? listDue(L)[k] : 0, late = lateL(L), ed = canEditL(L), back = (L.log || []).slice().reverse().find(x => x.note), Ls = lLines(L).sort((a, b) => (b.q > 0) - (a.q > 0) || (a.n || '').localeCompare(b.n || ''));
       const tot = Ls.filter(l => l.q > 0);
@@ -421,10 +432,12 @@ function renderWeek() {
         '<div class="hint">' + tot.length + ' ' + T('products') + '</div></div>';
       h += '<div class="list" style="margin-top:10px">' + (Ls.length ? Ls.map(l => lineH(L, l, ed)).join('') : '<div class="emp"><b>' + T('nothing') + '</b></div>') + '</div>';
       if (ed) h += '<button type="button" class="btn wide" id="wAdd" style="margin-top:10px">' + ic('plus') + T('addProduct') + '</button>';
+      if (ed && (L.st === 'draft' || L.st === 'back_staff') && tot.length) h += '<button type="button" class="btn wide dang" id="wClear" style="margin-top:10px">' + T('clearList') + '</button>';
       const acts = [];
       if ((L.st === 'draft' || L.st === 'back_staff') && can('sh.list') && !can('sh.approve')) acts.push('<button type="button" class="btn pri" data-mv="sent">' + T('sendMgr') + '</button>');
       if (can('sh.approve') && ['draft', 'back_staff', 'sent', 'back_mgr'].includes(L.st)) { if (L.st === 'sent') acts.push('<button type="button" class="btn dang" data-mv="back_staff">' + T('sendBack') + '</button>'); acts.push('<button type="button" class="btn pri" data-mv="approved">' + T('approve') + '</button>') }
       if (acts.length) h += '<div class="dact">' + acts.join('') + '</div>';
+      if (ed) h += sugH(L);
       if ((L.log || []).length) h += '<div class="grp"><span>' + T('history') + '</span></div><div class="cd" style="display:block">' + L.log.slice().reverse().map(x => '<div class="hint"><b>' + lsTx(x.st) + '</b> · ' + esc(x.by) + ' · ' + at(x.at) + (x.note ? ' · “' + esc(x.note) + '”' : '') + '</div>').join('') + '</div>';
     }
     if (old.length) h += '<div class="grp"><span>' + T('olderLists') + '</span></div><div class="list">' + old.map(x => '<button type="button" class="cd" data-lo="' + esc(x.id) + '" style="display:flex;justify-content:space-between;text-align:left;font:inherit"><b>' + wkTx(x.mon) + '</b><span class="tg ' + (LSTC[listSt(x)] || 'mut') + '"><i></i>' + lsTx(listSt(x)) + '</span></button>').join('') + '</div>';
@@ -444,6 +457,12 @@ $('#main').addEventListener('click', async e => {
   const o = e.target.closest('[data-lo]'); if (o) { openL = o.dataset.lo; return renderWeek() }
   if (e.target.closest('#wStart')) { e.target.closest('#wStart').disabled = true; await startList(); return }
   const L = curL(); if (!L) return;
+  const sa = e.target.closest('[data-sa]'); if (sa) { const r = rowOf(+sa.dataset.sa); if (r) { sa.disabled = true; await setLine(L, r.pid, r.sug, L.lines[r.pid] ? {} : {note: ''}); toast(T('added')) } return }
+  if (e.target.closest('#wSugAll')) { sugAll = true; return renderWeek() }
+  if (e.target.closest('#wAddAll')) { const S = sugRows(L), now = Date.now(), add = {}; S.forEach(r => { const old = L.lines[r.pid], h = (old && old.h || []).slice(); if (L.st !== 'draft') h.push({by: ME.name, s: myStep(), at: now, f: old ? old.q || 0 : 0, t: r.sug}); add[r.pid] = Object.assign({}, old || {pid: r.pid, n: r.it.name, bc: r.it.bc, k: r.pack || 1, add: ME.name, note: ''}, {q: r.sug, h}) });
+    L.lines = Object.assign({}, L.lines, add); L.upd = now; later(); try { await fdb.collection('shoplists').doc(L.id).set({lines: add, upd: now}, {merge: true}); toast(T('added') + ' (' + S.length + ')') } catch (er) { dErr(er) } return }
+  if (e.target.closest('#wClear')) { box('<h3>' + T('clearList') + '</h3><p class="hint">' + T('clearAsk') + '</p><div class="dact"><button type="button" class="btn" data-close>' + T('cancel') + '</button><button type="button" class="btn dang" id="wClearOk">' + T('clearList') + '</button></div>');
+    $('#wClearOk').addEventListener('click', async () => { closeBox(); const now = Date.now(); L.lines = {}; L.upd = now; L.log = (L.log || []).concat([{st: L.st, by: ME.name, at: now, note: T('clearList')}]); later(); try { await fdb.collection('shoplists').doc(L.id).set(JSON.parse(JSON.stringify(L))) } catch (er) { dErr(er) } }); return }
   if (e.target.closest('#wAdd')) return pickProd(pid => { const ex = L.lines[pid], r = rowOf(pid), k = (r && r.pack) || packOf(X.byId.get(pid) || {}) || 1; setLine(L, pid, ex && ex.q > 0 ? ex.q : Math.max(k, r && r.sug || k)) });
   const d = e.target.closest('[data-ld]'); if (d) { const pid = +d.closest('[data-lp]').dataset.lp, l = L.lines[pid], k = l.k || 1; return setLine(L, pid, Math.max(0, (Math.round((l.q || 0) / k) + +d.dataset.ld) * k)) }
   const m = e.target.closest('[data-mv]'); if (m) { const st = m.dataset.mv; let note = '';
