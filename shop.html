@@ -247,7 +247,7 @@ $('#outSel').addEventListener('change', e => setOut(e.target.value));
 function renderTop() {
   document.body.classList.toggle('km', LANG === 'km'); document.documentElement.lang = LANG === 'km' ? 'km' : 'en';
   $('#lgBtn').textContent = LANG === 'km' ? 'EN' : 'ខ្មែរ';
-  $('#tSub').textContent = T('shop') + (OUT ? ' · ' + OUT : '');
+  $('#tSub').textContent = T('shop') + (OUT && OUTS.length < 2 ? ' · ' + OUT : '');
   const s = $('#outSel'); s.hidden = OUTS.length < 2; s.innerHTML = OUTS.map(b => '<option' + (b === OUT ? ' selected' : '') + '>' + esc(b) + '</option>').join('');
   const exN = [...EXP.values()].flat().filter(e => e.br === OUT && daysTo(e.d) <= 30).length, rqN = REQ.filter(q => q.br === OUT && (q.st === 'yes' || q.st === 'no') && (q.upd || 0) > lastReq).length;
   const B = tabs(); $('#bn').hidden = B.length < 2;
