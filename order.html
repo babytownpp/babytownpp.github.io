@@ -542,6 +542,8 @@ table.t tbody tr td:first-child{box-shadow:none!important}
 .xt.rq{background:#eef4ff;color:#3538cd}.xt.ex{background:#fff4e5;color:#b54708}.xt.ex.gone{background:#fef3f2;color:#b42318}.xt.cp{background:#f2f4f7;color:#344054}
 .rqL{display:grid;gap:10px;padding:14px 18px 18px}.rqI{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff}
 .rqI{flex-wrap:wrap}.rqI .tx{flex:1 1 220px}.rqI .tx b{display:block}.rqI .tx small{display:block;color:var(--mut)}.rqI .ac{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.rqT .qn{font-style:normal;display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:999px;background:#E8590C;color:#fff;font-size:12px;line-height:20px;text-align:center}.rqI .tx .lsS{margin:0 0 4px}
+.rqF{border-top:1px solid var(--line);margin-top:4px;padding-top:6px}.rqF>summary{cursor:pointer;font-weight:700;color:var(--mut);padding:8px 2px;list-style-position:inside}.rqF>.rqL{padding:6px 0 0}.rqF .rqI{background:#FAFBFC}
 .lsW{margin-top:6px}.lsW .fp{top:88px;overflow:visible;max-height:none}.lsM{overflow:visible}.lsM h3 small{font-weight:500;color:var(--mut)}
 .lsTb{width:100%;color:#0E7C7D}.lsTr{margin-top:8px;padding:9px 10px;border:1px solid #d0d5dd;border-radius:12px;font-size:13px;color:var(--ink2);text-align:center;white-space:pre-line}
 .lsTm{position:relative}.lsTp{position:absolute;z-index:30;left:0;top:100%;width:min(560px,calc(100vw - 32px));background:#fff;border:1px solid var(--ln);border-radius:16px;box-shadow:0 12px 32px rgba(16,24,40,.18);padding:14px;display:grid;gap:14px}
@@ -555,7 +557,7 @@ table.lsx .mo{display:none}
 table.lsx tr.on>td,table.lsx tr.on:hover>td{background:#fff;border-bottom:0}table.lsx tr.on>td:first-child{box-shadow:inset 3px 0 0 #7FD4D5!important}
 table.lsx tr.lsL>td{padding-top:0;background:#fff!important;box-shadow:inset 3px 0 0 #7FD4D5!important}table.lsx tr.lsL table.t th{position:static;background:#F6F8F9}
 table.lsx tr.lsL .sll{border:1px solid var(--ln);border-radius:12px;overflow:hidden}table.lsx tr.lsL .sll>p{padding:0 18px 10px}
-.lnh summary{cursor:pointer;font-size:13px;font-weight:700;color:#0E7C7D;margin-top:2px}.nt small{display:block;color:var(--mut)}
+.nt small{display:block;color:var(--mut)}
 .lsMo{padding:12px;text-align:center}
 @media(max-width:760px){
   .tw.sc.slt,.tw.sc.sll{overflow:visible}
@@ -602,7 +604,7 @@ table.lsx tr.lsL .sll{border:1px solid var(--ln);border-radius:12px;overflow:hid
   .slt .ni{width:84px!important;max-width:none}
   .slt td.tot{margin-left:auto;text-align:right!important}
   /* the tabs stay on one line and slide sideways */
-  .rqT{flex-wrap:nowrap!important;overflow-x:auto;padding:0 14px 4px!important;scrollbar-width:none}.rqT::-webkit-scrollbar{display:none}.rqT button{flex:none;min-height:40px}
+  #qTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:6px 12px 4px!important}#qTabs button{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:52px;padding:6px 4px;font-size:12.5px;line-height:1.2;border-radius:12px;text-align:center}#qTabs button .km{font-size:12px;margin-top:2px}#qTabs .qn{position:absolute;top:-7px;right:-4px;margin:0;box-shadow:0 0 0 2px #fff}
   table.lsx tr.on>td:first-child,table.lsx tr.lsL>td{box-shadow:none!important}
 }
 @media(max-width:400px){main{padding-left:8px;padding-right:8px}.slt tbody tr,.sll tbody tr{padding:10px;grid-template-columns:1fr 1fr}.rqI{padding:10px}.lsg h3{font-size:15px}}
@@ -1277,19 +1279,15 @@ function lsRes() {
       '<td class="n lsP" data-l="Products"><b class="v">' + nf(on.length) + '</b><span class="mo"> ' + (on.length === 1 ? 'product' : 'products') + '</span></td>' +
       '<td class="lsW2" data-l="Last change">' + at(a.t) + (a.by ? '<small>' + esc(a.by) + '</small>' : '') + (back ? '<small class="lsN">“' + esc(back.note) + '”</small>' : '') + '</td>' +
       '<td class="ac"><button type="button" class="btn sm" data-lx="' + esc(L.id) + '">' + (open ? 'Hide products' : 'See products') + '</button>' + (ed && L.st === 'approved' ? '<button type="button" class="btn sm dang" data-lb="' + esc(L.id) + '">Send back</button>' : '') + '</td></tr>' +
-      (open ? '<tr class="lsL"><td colspan="5"><div class="tw sc sll"><table class="t"><thead><tr><th>Product</th><th class="n">Staff</th><th class="n">Manager</th><th class="n">Now</th><th class="n">Ordered</th><th>Note and changes</th></tr></thead><tbody>' + Ls.sort((a, b) => (a.n || '').localeCompare(b.n || '')).map(l => { const c = q => q == null ? '–' : nf(q) + ' pcs' + ((l.k || 1) > 1 ? '<small>' + n1(q / l.k) + ' ctn</small>' : ''); return '<tr><td><b class="v">' + esc(l.n) + '</b><span class="bc">' + esc(l.bc || '') + '</span></td><td class="n" data-l="Staff">' + c(l.q0) + '</td><td class="n" data-l="Manager">' + c(l.q1) + '</td><td class="n" data-l="Now"><b class="v">' + c(l.q) + '</b></td><td class="n' + (l.q2 == null ? ' z' : '') + '" data-l="Ordered">' + c(l.q2) + '</td><td class="nt">' + lnNote(l) + '</td></tr>' }).join('') + '</tbody></table><p style="color:var(--mut);font-size:13px;margin:6px 0 0">Quantities in pieces, as the shop asked; cartons underneath.</p></div></td></tr>' : '') };
+      (open ? '<tr class="lsL"><td colspan="5"><div class="tw sc sll"><table class="t"><thead><tr><th>Product</th><th class="n">Staff</th><th class="n">Manager</th><th class="n">Now</th><th class="n">Ordered</th><th>Note</th></tr></thead><tbody>' + Ls.sort((a, b) => (a.n || '').localeCompare(b.n || '')).map(l => { const c = q => q == null ? '–' : nf(q) + ' pcs' + ((l.k || 1) > 1 ? '<small>' + n1(q / l.k) + ' ctn</small>' : ''); return '<tr><td><b class="v">' + esc(l.n) + '</b><span class="bc">' + esc(l.bc || '') + '</span></td><td class="n" data-l="Staff">' + c(l.q0) + '</td><td class="n" data-l="Manager">' + c(l.q1) + '</td><td class="n" data-l="Now"><b class="v">' + c(l.q) + '</b></td><td class="n' + (l.q2 == null ? ' z' : '') + '" data-l="Ordered">' + c(l.q2) + '</td><td class="nt">' + lnNote(l) + '</td></tr>' }).join('') + '</tbody></table><p style="color:var(--mut);font-size:13px;margin:6px 0 0">Quantities in pieces, as the shop asked; cartons underneath.</p></div></td></tr>' : '') };
   $('#lsC').textContent = '· ' + pl(F.length, 'list') + ' · ' + lfName();
   $('#lsR').innerHTML = F.length ? '<div class="tw"><table class="t lsx"><thead><tr><th>Shop list</th><th>Status</th><th class="n">Products</th><th>Last change</th><th></th></tr></thead><tbody>' + F.slice(0, LF.n).map(row).join('') + '</tbody></table></div>' +
       (F.length > LF.n ? '<div class="lsMo"><button type="button" class="btn" data-lmo="1">Show ' + Math.min(LF.n, F.length - LF.n) + ' more of ' + nf(F.length - LF.n) + '</button></div>' : '')
     : '<div class="emp"><b>No shop list changed ' + (LF.p === 'today' ? 'today' : 'in this time') + '</b>' + (LF.p !== 'd7' ? '<button type="button" class="btn sm" data-lp="d7" style="margin-top:10px">Show the last 7 days</button>' : 'Choose another time at the left.') + '</div>';
   lsTime();
 }
-/* a quantity changed many times: show the latest change and a one-line summary, the whole history behind a tap */
-function lnNote(l) {
-  const H = l.h || [], z = H[H.length - 1], one = x => esc(x.by) + ': ' + nf(x.f) + ' → ' + nf(x.t) + ' pcs, ' + at(x.at);
-  return (l.note ? '“' + esc(l.note) + '”' : '') + (H.length === 1 ? '<small>' + one(z) + '</small>' : '') +
-    (H.length > 1 ? '<small>' + H.length + ' changes: ' + nf(H[0].f) + ' → ' + nf(z.t) + ' pcs · last ' + esc(z.by) + ', ' + at(z.at) + '</small><details class="lnh"><summary>See all changes</summary>' + H.slice().reverse().map(x => '<small>' + one(x) + '</small>').join('') + '</details>' : '');
-}
+/* only the note that staff or the manager wrote; the change history stays saved in the data but is not shown */
+function lnNote(l) { return l.note ? '“' + esc(l.note) + '”' : '' }
 $('#qList').addEventListener('input', e => { if (e.target.id === 'lsQ') { LF.q = e.target.value; LF.n = +($('#lsN') || {}).value || 30; lsRes() } });
 $('#qList').addEventListener('change', e => { const t = e.target; if (t.id === 'lsSt') LF.st = t.value; else if (t.id === 'lsBr') LF.br = t.value; else if (t.id === 'lsN') LF.n = +t.value || 30; else return; lsRes() });
 $('#qList').addEventListener('click', e => {
@@ -1338,22 +1336,29 @@ async function makeFromLists(only) {
 }
 
 /* ---- shop requests and what customers asked for (from the Shop app) ---- */
-const QST = [['lists', 'Shop lists', 'បញ្ជីហាង'], ['new', 'Urgent · new', 'បន្ទាន់'], ['seen', 'Seen', 'បានឃើញ'], ['yes', 'Will order', 'នឹងកម្មង់'], ['no', 'Not ordered', 'មិនកម្មង់'], ['done', 'Done', 'រួចរាល់'], ['ask', 'Customer asked', 'អតិថិជនសួរ']];
+const QST = [['lists', 'Shop lists', 'បញ្ជីហាង'], ['urg', 'Urgent', 'បន្ទាន់'], ['ask', 'Customer asked', 'អតិថិជនសួរ']];
+const RQS = {new: ['New', 'sA'], seen: ['Seen', 'sA'], yes: ['Will order', 'sA'], no: ['Not ordered', 'sC'], done: ['Done', 'sO']};
 let qTab = 'lists';
+/* open ones first; finished ones fold away at the bottom */
+const rqFold = (n, h) => n ? '<details class="rqF"><summary>Finished · ' + nf(n) + '</summary><div class="rqL">' + h + '</div></details>' : '';
 function renderReq() {
-  const mine = q => OUTS.includes(q.br), R = REQ.filter(mine), A = ASK.filter(mine), ed = can('od.req');
-  const cnt = k => k === 'lists' ? LISTS.filter(L => lmine(L) && L.st === 'approved').length : k === 'ask' ? A.filter(a => a.st !== 'done').length : R.filter(q => q.st === k).length;
-  $('#qTabs').innerHTML = QST.map(x => '<button type="button" data-qt="' + x[0] + '" aria-pressed="' + (qTab === x[0]) + '">' + x[1] + ' <span class="km" style="font-weight:500">' + x[2] + '</span> · ' + nf(cnt(x[0])) + '</button>').join('');
+  const mine = q => OUTS.includes(q.br), R = REQ.filter(mine), A = ASK.filter(mine), ed = can('od.req'), opn = q => q.st !== 'no' && q.st !== 'done';
+  const cnt = k => k === 'lists' ? LISTS.filter(L => lmine(L) && L.st === 'approved').length : k === 'ask' ? A.filter(a => a.st !== 'done').length : R.filter(opn).length;
+  $('#qTabs').innerHTML = QST.map(x => { const c = cnt(x[0]); return '<button type="button" data-qt="' + x[0] + '" aria-pressed="' + (qTab === x[0]) + '">' + x[1] + ' <span class="km" style="font-weight:500">' + x[2] + '</span>' + (c ? '<i class="qn">' + nf(c) + '</i>' : '') + '</button>' }).join('');
   if (qTab === 'lists') return renderLists();
+  const nw = (a, b) => (b.upd || b.at) - (a.upd || a.at);
   if (qTab === 'ask') {
-    const L = A.slice().sort((a, b) => (a.st === 'done') - (b.st === 'done') || b.at - a.at);
-    $('#qList').innerHTML = L.length ? L.map(a => '<div class="rqI"><span class="pic no">' + ic('user') + '</span><div class="tx"><b>' + esc(a.txt) + (a.q ? ' · ' + nf(a.q) + ' pcs' : '') + '</b><small>' + esc(a.br) + ' · ' + esc(a.by || '') + ' · ' + at(a.at) + '</small>' + (a.note ? '<small>“' + esc(a.note) + '”</small>' : '') + (a.st === 'done' ? '<small>Done' + (a.ans ? ': ' + esc(a.ans) : '') + '</small>' : '') + '</div><div class="ac">' + (ed && a.st !== 'done' ? '<button type="button" class="btn sm" data-ad="' + a.id + '">Done</button>' : '') + '</div></div>').join('') : '<div class="emp"><b>Nothing here</b></div>';
+    const one = a => '<div class="rqI"><span class="pic no">' + ic('user') + '</span><div class="tx"><b>' + esc(a.txt) + (a.q ? ' · ' + nf(a.q) + ' pcs' : '') + '</b><small><b style="display:inline">' + esc(a.br) + '</b> · ' + esc(a.by || '') + ' · ' + at(a.at) + '</small>' + (a.note ? '<small>“' + esc(a.note) + '”</small>' : '') + (a.st === 'done' ? '<small><span class="lsS sO">Done</span>' + (a.ans ? esc(a.ans) : '') + '</small>' : '') + '</div>' + (ed && a.st !== 'done' ? '<div class="ac"><button type="button" class="btn sm pri" data-ad="' + a.id + '">Done</button></div>' : '') + '</div>';
+    const O = A.filter(a => a.st !== 'done').sort(nw), D = A.filter(a => a.st === 'done').sort(nw);
+    $('#qList').innerHTML = (O.length ? O.map(one).join('') : '<div class="emp"><b>Nothing open</b>When a customer asks for a product the shop does not have, it shows here.</div>') + rqFold(D.length, D.map(one).join(''));
     return;
   }
-  const L = R.filter(q => q.st === qTab).sort((a, b) => b.at - a.at);
-  $('#qList').innerHTML = L.length ? L.map(q => { const it = X.byId.get(q.pid) || {name: q.name || 'Product ' + q.pid, bc: q.bc || ''}, k = packOf(it) || 1, stk = X.stock[q.br] ? +X.stock[q.br][q.pid] || 0 : null;
-    return '<div class="rqI">' + (it.pid ? picH(it) : '<span class="pic no">' + ic('cube') + '</span>') + '<div class="tx"><b>' + esc(it.name) + '</b><small>' + esc(it.bc || '') + (k > 1 ? ' · 1 ctn = ' + k + ' pcs' : '') + '</small><small><b style="display:inline">' + esc(q.br) + '</b> asks <b style="display:inline">' + (k > 1 ? n1(q.q / k) + ' ctn (' + nf(q.q) + ' pcs)' : nf(q.q) + ' pcs') + '</b>' + (stk != null ? ' · stock now ' + nf(stk) + ' pcs' : '') + '</small><small>' + esc(q.by || '') + ' · ' + at(q.at) + '</small>' + (q.note ? '<small>“' + esc(q.note) + '”</small>' : '') + (q.why ? '<small>Answer: ' + esc(q.why) + '</small>' : '') + (q.st === 'done' ? '<small>Done' + (q.ono ? ': ordered in <b style="display:inline">' + esc(q.ono) + '</b>' : '') + ' · ' + at(q.upd || q.at) + '</small>' : '') + '</div>' +
-      '<div class="ac"><button type="button" class="btn sm" data-qs="' + q.id + '" data-v="see">See in Suggest order</button>' + (ed ? (q.st === 'new' ? '<button type="button" class="btn sm" data-qs="' + q.id + '" data-v="seen">Seen</button>' : '') + (q.st !== 'yes' && q.st !== 'done' ? '<button type="button" class="btn sm pri" data-qs="' + q.id + '" data-v="yes">Will order</button>' : '') + (q.st !== 'no' && q.st !== 'done' ? '<button type="button" class="btn sm dang" data-qs="' + q.id + '" data-v="no">Not ordered</button>' : '') + (q.st === 'yes' ? '<button type="button" class="btn sm" data-qs="' + q.id + '" data-v="done">Done</button>' : '') : '') + '</div></div>' }).join('') : '<div class="emp"><b>Nothing here</b>' + (qTab === 'new' ? 'New requests from the shops show here.' : '') + '</div>';
+  const one = q => { const it = X.byId.get(q.pid) || {name: q.name || 'Product ' + q.pid, bc: q.bc || ''}, k = packOf(it) || 1, stk = X.stock[q.br] ? +X.stock[q.br][q.pid] || 0 : null, S = RQS[q.st] || RQS.new, o = opn(q);
+    return '<div class="rqI">' + (it.pid ? picH(it) : '<span class="pic no">' + ic('cube') + '</span>') + '<div class="tx"><span class="lsS ' + S[1] + '">' + S[0] + '</span><b>' + esc(it.name) + '</b><small><b style="display:inline">' + esc(q.br) + '</b> asks <b style="display:inline">' + (k > 1 ? n1(q.q / k) + ' ctn (' + nf(q.q) + ' pcs)' : nf(q.q) + ' pcs') + '</b>' + (o && stk != null ? ' · stock now ' + nf(stk) + ' pcs' : '') + '</small><small>' + esc(q.by || '') + ' · ' + at(q.at) + '</small>' + (q.note ? '<small>“' + esc(q.note) + '”</small>' : '') + (q.why ? '<small>Answer: ' + esc(q.why) + '</small>' : '') + (q.st === 'done' && q.ono ? '<small>Ordered in <b style="display:inline">' + esc(q.ono) + '</b></small>' : '') + '</div>' +
+      (o ? '<div class="ac"><button type="button" class="btn sm" data-qs="' + q.id + '" data-v="see">See in Suggest order</button>' + (ed ? (q.st !== 'yes' ? '<button type="button" class="btn sm pri" data-qs="' + q.id + '" data-v="yes">Will order</button>' : '<button type="button" class="btn sm pri" data-qs="' + q.id + '" data-v="done">Done</button>') + '<button type="button" class="btn sm dang" data-qs="' + q.id + '" data-v="no">Not ordered</button>' : '') + '</div>' : '') + '</div>' };
+  /* waiting for an answer first, then the ones you will order */
+  const O = R.filter(opn).sort((a, b) => (a.st === 'yes') - (b.st === 'yes') || b.at - a.at), D = R.filter(q => !opn(q)).sort(nw);
+  $('#qList').innerHTML = (O.length ? O.map(one).join('') : '<div class="emp"><b>No urgent requests</b>When a shop needs one product before the weekly order, it shows here.</div>') + rqFold(D.length, D.map(one).join(''));
 }
 $('#qTabs').addEventListener('click', e => { const b = e.target.closest('[data-qt]'); if (b) { qTab = b.dataset.qt; renderReq() } });
 $('#qList').addEventListener('click', async e => {
