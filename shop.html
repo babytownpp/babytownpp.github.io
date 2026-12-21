@@ -214,7 +214,7 @@ const W = {
   emptyList: ['The list is empty', 'បញ្ជីទទេ'], history: ['History', 'ប្រវត្តិ'], olderLists: ['Other lists not ordered yet', 'បញ្ជីផ្សេងទៀតដែលមិនទាន់កម្មង់'], thisWeek: ['This week', 'សប្តាហ៍នេះ'],
   stepStaff: ['Staff', 'បុគ្គលិក'], stepMgr: ['Manager', 'អ្នកគ្រប់គ្រង'], stepLee: ['Lee', 'Lee'], changedBy: ['Changed by', 'កែដោយ'], top: ['Top', 'លំដាប់'], orderO: ['Order', 'កម្មង់'], prev: ['PREV', 'PREV'], nextP: ['NEXT', 'NEXT'], ent: ['ENT', 'ENT'], perDayS: ['/day', '/ថ្ងៃ'], listS: ['List', 'បញ្ជី'], ctnUp: ['Rounded up to full cartons:', 'បង្គត់ជាកេសពេញ:'], expS: ['Exp', 'ផុតកំណត់'], sugS: ['Sug', 'ណែនាំ'], needO: ['Type O first', 'សូមបញ្ចូល O សិន'], daily: ['Sold each day', 'លក់ប្រចាំថ្ងៃ'], weeks: ['Last 4 weeks', '៤ សប្តាហ៍ចុងក្រោយ'], sale: ['Sold', 'លក់'], pOut: ['%OUT', '%អស់'], noRecent: ['Daily sales are not ready yet.', 'ទិន្នន័យលក់ប្រចាំថ្ងៃមិនទាន់មាន។'], sug2: ['Suggested', 'ណែនាំ'], allCat: ['All categories', 'ប្រភេទទាំងអស់'], noGroup: ['No category', 'គ្មានប្រភេទ'], sortUrg: ['Most urgent first', 'បន្ទាន់មុន'], sortCat: ['By category', 'តាមប្រភេទ'], addedBy: ['Added by', 'បន្ថែមដោយ'], notYours: ['Only {n} or the Store Manager can change this product', 'មានតែ {n} ឬអ្នកគ្រប់គ្រងហាងទេ ដែលអាចកែទំនិញនេះ'], someone: ['someone else', 'អ្នកផ្សេង'], removed: ['Removed', 'បានដកចេញ'],
   urgentTitle: ['Urgent requests', 'សំណើបន្ទាន់'], urgentSub: ['For one item that cannot wait for the weekly list. It goes straight to Lee.', 'សម្រាប់ទំនិញដែលមិនអាចរង់ចាំបញ្ជីប្រចាំសប្តាហ៍។ វាទៅដល់ Lee ភ្លាម។'],
-  add: ['Add', 'បន្ថែម'], addToList: ['Add to weekly list', 'បន្ថែមទៅបញ្ជីប្រចាំសប្តាហ៍'], urgent: ['Urgent to Lee', 'បន្ទាន់ទៅ Lee'], inList: ['In list', 'ក្នុងបញ្ជី'], listLocked: ['The weekly list is already with the manager or Lee.', 'បញ្ជីប្រចាំសប្តាហ៍នៅអ្នកគ្រប់គ្រង ឬ Lee រួចហើយ។'], added: ['Added to the weekly list', 'បានបន្ថែមទៅបញ្ជី'],
+  add: ['Add', 'បន្ថែម'], addToList: ['Add to weekly list', 'បន្ថែមទៅបញ្ជីប្រចាំសប្តាហ៍'], urgent: ['Urgent to Lee', 'បន្ទាន់ទៅ Lee'], inList: ['In list', 'ក្នុងបញ្ជី'], added: ['Added to the weekly list', 'បានបន្ថែមទៅបញ្ជី'],
   dlv: ['Deliveries', 'ទទួលទំនិញ'], dlvSub: ['Count each delivery at the door. If something is short, damaged or expired, do not sign the invoice: make the shortage note and sign it with the delivery person.', 'រាប់ទំនិញរាល់ពេលទទួល។ បើខ្វះ ខូច ឬផុតកំណត់ កុំចុះហត្ថលេខាលើវិក្កយបត្រ៖ ធ្វើកំណត់ត្រាទំនិញខ្វះ ហើយចុះហត្ថលេខាជាមួយអ្នកដឹកជញ្ជូន។'],
   dlvTodo: ['Coming to this shop', 'កំពុងមកហាងនេះ'], dlvWait: ['Waiting for the supplier to exchange', 'រង់ចាំក្រុមហ៊ុនប្តូរ'], dlvDone: ['Checked', 'បានពិនិត្យ'], deliverBy: ['deliver by', 'ដឹកមកមុន'],
   checkDlv: ['Check delivery', 'ពិនិត្យការដឹកជញ្ជូន'], checkHint: ['Type the pieces that are good, damaged or expired. Anything missing is counted as short.', 'បញ្ចូលចំនួនដុំដែលល្អ ខូច ឬផុតកំណត់។ ចំនួនដែលបាត់ គឺខ្វះ។'],
@@ -298,7 +298,7 @@ const reqMine = pid => REQ.filter(q => q.pid === pid && q.br === OUT && q.st !==
 const stTag = r => r.st === 'now' && r.s <= 0 ? '<span class="tg now"><i></i>' + T('out') + '</span>' : '<span class="tg ' + (r.st === 'dead' ? 'mut' : r.st) + '"><i></i>' + T(r.st) + '</span>';
 function tagsH(r) {
   const q = reqMine(r.pid), e = r.exp;
-  const L = curL(), ln = L && L.lines[r.pid];
+  const L = entL(), ln = L && L.lines[r.pid];
   return stTag(r) + (ln && ln.q > 0 ? '<span class="tg rq">' + T('inList') + ' · ' + ctnN(ln.q, ln.k || 1) + '</span>' : '') + (q && (q.st !== 'no' || Date.now() - (q.upd || q.at) < 7 * 864e5) ? '<span class="tg rq">' + T('requested') + ' · ' + T('st_' + q.st) + '</span>' : '') +
     (e ? '<span class="tg ' + (e.days < 0 ? 'exg' : 'ex') + '">' + (e.days < 0 ? T('expired') : T('expires')) + ' ' + dmy2(e.d) + '</span>' : '') +
     (r.capped ? '<span class="tg cp">' + T('full') + '</span>' : '');
@@ -361,7 +361,7 @@ function openProd(pid, focus) {
   const r = rowOf(pid); if (!r) return; const k = r.pack > 1 ? r.pack : 1, v = recOf(pid), D = (REC && REC.days) || [], p = r.parts[0], gm = isGM();
   /* F = sales until the next order arrives (lead time + order cycle), M = safety stock, I = stock, Io = ordered and on the way */
   const F = Math.round(p.target - p.ss), M = Math.round(p.ss), I = Math.max(0, Math.round(p.s)), Io = Math.round(p.coming), G = F + M - I;
-  const L = curL(), canList = canStart() && (!L || canEditL(L)), canUrg = can('sh.req'), ln = L && L.lines[pid], mine = mineL(ln), room = roomOf(r);
+  const L = entL(), canList = canStart(), canUrg = can('sh.req'), ln = L && L.lines[pid], mine = mineL(ln), room = roomOf(r);
   const seq = pdaList, ix = seq.indexOf(pid), pv = ix > 0 ? seq[ix - 1] : null, nx = ix >= 0 && ix < seq.length - 1 ? seq[ix + 1] : null;
   const o0 = ln && ln.q > 0 && mine ? ln.q : '';
   const DS = [['Sun', 'អា'], ['Mon', 'ច'], ['Tue', 'អ'], ['Wed', 'ពុ'], ['Thu', 'ព្រ'], ['Fri', 'សុ'], ['Sat', 'ស']];   /* short day names that fit the PDA column */
@@ -384,7 +384,6 @@ function openProd(pid, focus) {
   box('<form id="oF"><div class="pr" style="align-items:center">' + picH(r.it) + '<div><b style="font-size:16px">' + esc(r.it.name) + '</b><div class="hint" style="margin:2px 0 0">' + esc(r.it.bc || '') + (k > 1 ? ' · 1 ' + T('ctn') + ' = ' + k + ' ' + T('pcs') : '') + (r.it.group ? ' · ' + esc(r.it.group) : '') + '</div><div class="tags">' + stTag(r) + '</div></div></div>' +
     '<div class="pdg">' + g + '</div>' + wkH +
     (ln && ln.q > 0 && !mine ? '<div class="hint">' + T('inList') + ' · <b>' + ctnN(ln.q, ln.k || 1) + '</b>' + (ln.add ? ' · ' + T('addedBy') + ' ' + esc(ln.add) : '') + '</div>' : '') +
-    (!canList && canStart() ? '<div class="hint warn">' + T('listLocked') + '</div>' : '') +
     '<div class="pdb"><button type="button" class="btn" data-pv' + (pv == null ? ' disabled' : '') + '>‹ ' + T('prev') + '</button><button type="button" class="btn" data-nx' + (nx == null ? ' disabled' : '') + '>' + T('nextP') + ' ›</button>' +
     (canList ? '<button class="btn pri">' + T('ent') + '</button>' : '<button type="button" class="btn" data-close>' + T('close') + '</button>') + '</div>' +
     (canUrg ? '<button type="button" class="btn" data-go="urg" style="width:100%;margin-top:8px">' + T('urgent') + '</button>' : '') + '</form>');
@@ -396,7 +395,7 @@ function openProd(pid, focus) {
       const d = {br: OUT, pid, name: r.it.name, bc: r.it.bc, q: n, pk: k, note: '', by: ME.name, byId: mineId, at: Date.now(), st: 'new', urgent: true};
       try { await fdb.collection('requests').add(d); toast(T('sent')) } catch (er) { dErr(er) } return }
     if (n > 0 || (ln && ln.q > 0 && mine)) {
-      let Lc = curL(); if (!Lc) Lc = await startList();
+      let Lc = entL(); if (!Lc) Lc = await startList(entMon());
       const mgr = can('sh.approve'), now = Date.now();
       if (await setLine(Lc, pid, n, mgr ? null : {sent: {by: ME.name, at: now}, q0: n}) === false) return;
       toast(T(mgr ? 'added' : 'sentMgr'));
@@ -423,6 +422,9 @@ const thisMon = () => { const now = Date.now(), m = monOf(now), nx = monOf(dueAt
   if (L && L.st !== 'draft' && L.st !== 'back_staff') return nx;
   return now > dueAt(m, wkDef().s) ? nx : m };
 const curL = () => LISTS.find(l => l.id === (openL || OUT + '_' + thisMon())) || null;
+/* the list ENT writes to: this week's, or else the first later week whose list can still be changed */
+function entMon() { let m = thisMon(); for (let i = 0; i < 8; i++) { const L = LISTS.find(l => l.id === OUT + '_' + m); if (!L || canEditL(L)) return m; m = addD(m, 7) } return m }
+const entL = () => LISTS.find(l => l.id === OUT + '_' + entMon()) || null;
 const myStep = () => can('sh.approve') ? 'mgr' : 'staff';
 const canStart = () => can('sh.list') || can('sh.approve');
 function canEditL(L) { if (!L) return false; const s = L.st; return s === 'draft' || s === 'back_staff' ? canStart() : s === 'sent' || s === 'back_mgr' ? can('sh.approve') : false }
@@ -432,8 +434,8 @@ const ctnN = q => nf(q) + ' ' + T('pcs');
 /* lists of this shop where it is this user's turn */
 const myTurn = L => can('sh.approve') && whoDue(L.st) === 'm' && lLines(L).some(l => l.q > 0);
 const wkTx = mon => T('weekOf') + ' ' + dmy2(mon);
-async function startList() {
-  const mon = thisMon(), id = OUT + '_' + mon, now = Date.now(), lines = {};
+async function startList(m0) {
+  const mon = m0 || thisMon(), id = OUT + '_' + mon, now = Date.now(), lines = {};
   const L = {id, br: OUT, mon, st: 'draft', lines, at: now, upd: now, by: ME.name, log: [{st: 'draft', by: ME.name, at: now, note: ''}]};
   LISTS = LISTS.filter(x => x.id !== id).concat([L]); later();
   try { await fdb.collection('shoplists').doc(id).set(L) } catch (er) { dErr(er) }
