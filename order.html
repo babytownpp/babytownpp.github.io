@@ -542,8 +542,16 @@ table.t tbody tr td:first-child{box-shadow:none!important}
 .xt.rq{background:#eef4ff;color:#3538cd}.xt.ex{background:#fff4e5;color:#b54708}.xt.ex.gone{background:#fef3f2;color:#b42318}.xt.cp{background:#f2f4f7;color:#344054}
 .rqL{display:grid;gap:10px;padding:14px 18px 18px}.rqI{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff}
 .rqI{flex-wrap:wrap}.rqI .tx{flex:1 1 220px}.rqI .tx b{display:block}.rqI .tx small{display:block;color:var(--mut)}.rqI .ac{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.lsg{padding:14px 0 2px;border:0}.lsg h3 small{font-weight:500;color:var(--mut)}.lsg p{margin:0;flex:1 1 100%;font-size:13px;color:var(--mut)}.lsg .km,.lso .km{font-weight:500;font-size:13px;color:var(--mut);margin-left:8px}
-.lso{display:grid;gap:10px}.lso>summary{cursor:pointer;font-weight:700;font-size:16px;padding:12px 0;min-height:44px}.lso>summary small{font-weight:500;color:var(--mut);margin-left:6px}
+.lsW{margin-top:6px}.lsW .fp{top:88px;overflow:visible;max-height:none}.lsM{overflow:visible}.lsM h3 small{font-weight:500;color:var(--mut)}
+.lsTb{width:100%;color:#0E7C7D}.lsTr{margin-top:8px;padding:9px 10px;border:1px solid #d0d5dd;border-radius:12px;font-size:13px;color:var(--ink2);text-align:center;white-space:pre-line}
+.lsTm{position:relative}.lsTp{position:absolute;z-index:30;left:0;top:100%;width:min(560px,calc(100vw - 32px));background:#fff;border:1px solid var(--ln);border-radius:16px;box-shadow:0 12px 32px rgba(16,24,40,.18);padding:14px;display:grid;gap:14px}
+.lsTp[hidden]{display:none}.lsTp h5{margin:0 0 6px;font-size:12.5px;color:var(--mut)}
+.lsTg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lsTg>div{display:grid;gap:6px;align-content:start}.lsTg .btn{justify-content:flex-start}.lsTg .btn.on{border-color:var(--ac);background:var(--ac2);color:#0E7C7D}
+.lsTc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;border-top:1px solid var(--ln2);padding-top:12px}.lsTc h5{grid-column:1/-1}.lsTc label{font-size:13px;font-weight:600;color:var(--ink2);display:grid;gap:4px}.lsTa{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
+table.lsx td{vertical-align:top}table.lsx td small{display:block;color:var(--mut)}table.lsx td.ac{text-align:right;white-space:nowrap}table.lsx td.ac .btn{margin-left:6px}.lsN{max-width:260px}
+table.lsx tr.on>td{background:var(--ac2)}table.lsx tr.lsL>td{padding-top:0;background:var(--ac2)}table.lsx tr.lsL table.t th{position:static}
+.lnh summary{cursor:pointer;font-size:13px;font-weight:700;color:#0E7C7D;margin-top:2px}.nt small{display:block;color:var(--mut)}
+.lsMo{padding:12px;text-align:center}
 @media(max-width:760px){
   .tw.sc.slt,.tw.sc.sll{overflow:visible}
   .tw.sc.slt table.t,.tw.sc.slt table.t tbody,.tw.sc.sll table.t,.tw.sc.sll table.t tbody{display:block}
@@ -555,6 +563,14 @@ table.t tbody tr td:first-child{box-shadow:none!important}
   .slt td small,.sll td small{display:block}
   .slt .ni{width:100%;max-width:140px;height:44px;font-size:17px}
   .slt .pc .pic{width:44px;height:44px;flex:none}
+  .lsW{display:block}.lsW .fp{margin-bottom:12px}.lsW .fp:not(.open) .fs.lsTm{display:block}
+  table.lsx td{overflow-wrap:anywhere}
+  .lsTp{position:static;width:auto;margin-top:8px;box-shadow:none}.lsTg,.lsTc{grid-template-columns:1fr 1fr}
+  table.lsx>tbody>tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:12px 14px;border-bottom:1px solid var(--ln)}
+  table.lsx>tbody>tr>td{display:block;padding:0!important;border:0!important;text-align:left!important;background:none!important}table.lsx>tbody>tr.on,table.lsx>tbody>tr.lsL{background:var(--ac2)}
+  table.lsx>tbody>tr>td[data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--mut);line-height:1.3;margin-bottom:2px}
+  table.lsx td.ac{grid-column:1/-1;display:flex;gap:8px}table.lsx td.ac .btn{flex:1;margin:0;min-height:44px}
+  table.lsx>tbody>tr.lsL{display:block;padding:0 0 8px}table.lsx>tbody>tr.lsL>td{display:block}
 }
 @media(max-width:400px){main{padding-left:8px;padding-right:8px}.slt tbody tr,.sll tbody tr{padding:10px;grid-template-columns:1fr 1fr}.rqI{padding:10px}.lsg h3{font-size:15px}}
 @media(max-width:760px){.rqI .ac{flex:1 1 100%;justify-content:flex-start;border-top:1px dashed var(--line);padding-top:10px}.rqI .ac .btn{flex:1 1 auto}}
@@ -1178,22 +1194,84 @@ function renderLists() {
             '<td class="n tot" data-l="Total">' + (x.k > 1 ? '<b class="v">' + nf(Math.ceil(tot / x.k - 1e-9)) + ' ctn</b><small>' + nf(tot) + ' pcs asked</small>' : '<b class="v">' + nf(tot) + ' pcs</b>') + '</td></tr>' }).join('') + '</tbody></table></div></div>';
     });
   }
-  /* group the lists: this week (and older lists still open), next week's lists started early, then finished or empty older weeks folded away */
-  const cur = monOf(Date.now()), done = L => L.st === 'ordered' || L.st === 'received', empty = L => !lLines(L).some(l => l.q > 0),
-    gNext = A.filter(L => L.mon > cur), gNow = A.filter(L => L.mon === cur || (L.mon < cur && !done(L) && !empty(L))), gOld = A.filter(L => L.mon < cur && (done(L) || empty(L)));
-  const card = L => { const st = listSt(L), old = L.mon < cur && empty(L) && !done(L), k = old ? '' : whoDue(L.st), late = !old && lateL(L), Ls = lLines(L), on = Ls.filter(l => l.q > 0), back = (L.log || []).slice().reverse().find(x => x.note), open = lOpen === L.id;
-    return '<div class="rqI" style="display:block"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between"><div class="tx"><b>' + esc(L.br) + ' · Week of ' + dmy(L.mon) + '</b><small>' + (old ? '<span class="xt cp">Empty, not used</span>' : '<span class="xt ' + (st === 'approved' ? 'rq' : st === 'ordered' || st === 'received' ? 'cp' : /back/.test(st) ? 'ex' : 'cp') + '">' + lsName(st) + '</span>') + (late ? ' <span class="xt ex gone">Late</span>' : '') + ' · ' + pl(on.length, 'product') + (k ? ' · ' + (k === 's' ? 'staff send by ' : k === 'm' ? 'manager approves by ' : 'order by ') + dueTx(listDue(L)[k]) : '') + '</small>' + (back ? '<small>Last note, ' + esc(back.by) + ': “' + esc(back.note) + '”</small>' : '') + '</div>' +
-      '<div class="ac"><button type="button" class="btn sm" data-lx="' + esc(L.id) + '">' + (open ? 'Hide lines' : 'See lines') + '</button>' + (ed && L.st === 'approved' ? '<button type="button" class="btn sm dang" data-lb="' + esc(L.id) + '">Send back to manager</button>' : '') + '</div></div>' +
-      (open ? '<div class="tw sc sll" style="margin-top:10px"><table class="t"><thead><tr><th>Product</th><th class="n">Staff</th><th class="n">Manager</th><th class="n">Now</th><th class="n">Ordered</th><th>Note and changes</th></tr></thead><tbody>' + Ls.sort((a, b) => (a.n || '').localeCompare(b.n || '')).map(l => { const c = q => q == null ? '–' : nf(q) + ' pcs' + ((l.k || 1) > 1 ? '<small>' + n1(q / l.k) + ' ctn</small>' : ''); return '<tr><td><b class="v">' + esc(l.n) + '</b><span class="bc">' + esc(l.bc || '') + '</span></td><td class="n" data-l="Staff">' + c(l.q0) + '</td><td class="n" data-l="Manager">' + c(l.q1) + '</td><td class="n" data-l="Now"><b class="v">' + c(l.q) + '</b></td><td class="n" data-l="Ordered">' + c(l.q2) + '</td><td class="nt">' + (l.note ? '“' + esc(l.note) + '”' : '') + (l.h || []).map(x => '<small>' + esc(x.by) + ': ' + nf(x.f) + ' → ' + nf(x.t) + ' pcs, ' + at(x.at) + '</small>').join('') + '</td></tr>' }).join('') + '</tbody></table><p style="color:var(--mut);font-size:13px;margin:6px 0 0">Quantities in pieces, as the shop asked; cartons underneath.</p></div>' : '') + '</div>' };
-  const grp = (t, km, G, note) => '<div class="sec lsg"><h3>' + t + '<span class="km">' + km + '</span> <small>· ' + G.length + '</small></h3>' + (note ? '<p>' + note + '</p>' : '') + '</div>' + G.map(card).join('');
-  h += A.length ? (gNow.length ? grp('This week', 'សប្តាហ៍នេះ', gNow, 'Week of ' + dmy(cur) + ', plus any older list that is still open') : '<div class="sec lsg"><h3>This week<span class="km">សប្តាហ៍នេះ</span></h3><p>No list for the week of ' + dmy(cur) + ' yet.</p></div>') +
-      (gNext.length ? grp('Next week', 'សប្តាហ៍ក្រោយ', gNext, 'Lists the shops have already started for the week of ' + dmy(gNext[0].mon)) : '') +
-      (gOld.length ? '<details class="lso"' + (gOld.some(L => L.id === lOpen) ? ' open' : '') + '><summary>Earlier weeks<span class="km">សប្តាហ៍មុនៗ</span> · ' + gOld.length + ' <small>ordered, received or empty</small></summary>' + gOld.map(card).join('') + '</details>' : '')
-    : '<div class="emp"><b>No shop lists yet</b>Shop staff start the weekly list in the Shop app.</div>';
-  $('#qList').innerHTML = h;
+  /* the filters and the time stay when a snapshot arrives: only the parts inside are drawn again */
+  if (!$('#lsFp')) $('#qList').innerHTML = '<div id="lsWait"></div>' + lsShell();
+  $('#lsWait').innerHTML = h; lsRes();
 }
+/* ---- All shop lists: search, status, outlet and time at the left, like the POS; Today by default ---- */
+const LF = {q: '', st: '', br: '', p: 'today', a: 0, b: 0, n: 30, tp: false};
+const LSF = [['', 'All'], ['mgr', 'Manager checking'], ['approved', 'Manager approved'], ['back_mgr', 'Sent back to manager'], ['ordered', 'Ordered'], ['received', 'Received'], ['empty', 'Empty, not used']];
+const LTP = [['Date and week', [['today', 'Today'], ['yday', 'Yesterday'], ['week', 'This week'], ['lweek', 'Last week'], ['d7', 'Last 7 days']]],
+  ['Month', [['month', 'This month'], ['lmonth', 'Last month'], ['d30', 'Last 30 days'], ['d90', 'Last 90 days'], ['all', 'All (120 days)']]]];
+const d0 = (t, n) => { const d = new Date(t); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + (n || 0)); return d.getTime() };
+function lfRange() {
+  const n = Date.now(), t0 = d0(n), e = d0(n, 1) - 1, mo = d0(n, -((new Date(n).getDay() + 6) % 7)), m1 = new Date(n); m1.setHours(0, 0, 0, 0); m1.setDate(1); const ms = m1.getTime(), lm = new Date(ms); lm.setMonth(lm.getMonth() - 1);
+  return ({today: [t0, e], yday: [d0(n, -1), t0 - 1], week: [mo, d0(mo, 7) - 1], lweek: [d0(mo, -7), mo - 1], d7: [d0(n, -6), e], month: [ms, e], lmonth: [lm.getTime(), ms - 1], d30: [d0(n, -29), e], d90: [d0(n, -89), e], all: [0, Infinity], cus: [LF.a, LF.b]})[LF.p] || [t0, e];
+}
+const fdt = t => { const d = new Date(t); return pad(d.getDate()) + '-' + pad(d.getMonth() + 1) + '-' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) };
+const ldt = t => { const d = new Date(t); return ymd(t) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()) };
+const lfName = () => LF.p === 'cus' ? 'Custom' : (LTP.flatMap(g => g[1]).find(x => x[0] === LF.p) || [0, 'Today'])[1];
+const lfTx = () => { const r = lfRange(); return LF.p === 'all' ? 'Everything loaded, last 120 days' : fdt(r[0]) + '\nto ' + fdt(r[1]) };
+/* the last time anyone touched a list, and who: the list itself, its notes, or a quantity change */
+function lAct(L) { let t = 0, by = L.by || ''; (L.log || []).forEach(x => { if (x.at >= t) { t = x.at; by = x.by || by } }); lLines(L).forEach(l => (l.h || []).forEach(x => { if (x.at >= t) { t = x.at; by = x.by || by } }));
+  return {t: Math.max(t, L.upd || 0, L.at || 0), by} }
+function lsShell() {
+  const o = (L, v) => L.map(x => '<option value="' + esc(x[0]) + '"' + (x[0] === v ? ' selected' : '') + '>' + esc(x[1]) + '</option>').join('');
+  return '<div class="lay lsW"><aside class="fp" id="lsFp" aria-label="Filters">' +
+    '<div class="fs fq"><h4>Search</h4><div class="qs"><svg class="i"><use href="#i-search"/></svg><input type="search" id="lsQ" placeholder="Outlet, product, barcode" aria-label="Search shop lists" autocomplete="off" value="' + esc(LF.q) + '"></div><button type="button" class="btn ftg" id="lsFtg">Filters</button></div>' +
+    '<div class="fs"><h4>Status</h4><div class="sel"><select id="lsSt" aria-label="Status">' + o(LSF, LF.st) + '</select></div></div>' +
+    '<div class="fs"><h4>Outlet</h4><div class="sel"><select id="lsBr" aria-label="Outlet">' + o([['', 'All outlets']].concat(BRS.map(b => [b, b])), LF.br) + '</select></div></div>' +
+    '<div class="fs lsTm"><h4>Time</h4><button type="button" class="btn lsTb" id="lsT" aria-expanded="false">' + lfName() + '</button><div class="lsTr" id="lsTr">' + lfTx() + '</div><div class="lsTp" id="lsTp" hidden></div></div>' +
+    '<div class="fs"><h4>Page size</h4><div class="sel"><select id="lsN" aria-label="Page size">' + o([['30', '30'], ['50', '50'], ['100', '100']], String(LF.n)) + '</select></div></div>' +
+    '</aside><div class="card lsM"><div class="sec"><h3>All shop lists <small id="lsC"></small></h3></div><div id="lsR"></div></div></div>';
+}
+function lsTime() {
+  const r = lfRange(), p = $('#lsTp'); $('#lsT').textContent = lfName(); $('#lsTr').textContent = lfTx(); $('#lsT').setAttribute('aria-expanded', LF.tp);
+  p.hidden = !LF.tp; if (!LF.tp) return;
+  p.innerHTML = '<div class="lsTg">' + LTP.map(g => '<div><h5>' + g[0] + '</h5>' + g[1].map(x => '<button type="button" class="btn sm' + (LF.p === x[0] ? ' on' : '') + '" data-lp="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>').join('') + '</div>' +
+    '<div class="lsTc"><h5>From and to</h5><label>From<input class="in" type="datetime-local" id="lsA" value="' + (r[0] ? ldt(r[0]) : '') + '"></label><label>To<input class="in" type="datetime-local" id="lsB" value="' + (isFinite(r[1]) ? ldt(r[1]) : '') + '"></label>' +
+    '<div class="lsTa"><button type="button" class="btn sm" id="lsX">Cancel</button><button type="button" class="btn sm pri" id="lsOk">Apply</button></div></div>';
+}
+function lsRes() {
+  if (!$('#lsR')) return;
+  const ed = can('od.req'), cur = monOf(Date.now()), rg = lfRange(), q = LF.q.trim().toLowerCase(), done = L => L.st === 'ordered' || L.st === 'received', empty = L => !lLines(L).some(l => l.q > 0);
+  const stOk = L => { const st = listSt(L); return !LF.st || (LF.st === 'empty' ? empty(L) && !done(L) : LF.st === 'mgr' ? /^(draft|sent|back_staff)$/.test(st) && !empty(L) : st === LF.st) };
+  const F = LISTS.filter(lmine).map(L => ({L, a: lAct(L)})).filter(({L, a}) => a.t >= rg[0] && a.t <= rg[1] && (!LF.br || L.br === LF.br) && stOk(L) &&
+    (!q || (L.br + ' ' + dmy(L.mon) + ' ' + lLines(L).map(l => l.n + ' ' + (l.bc || '')).join(' ')).toLowerCase().includes(q))).sort((x, y) => y.a.t - x.a.t);
+  const row = ({L, a}) => { const st = listSt(L), old = L.mon < cur && empty(L) && !done(L), k = old ? '' : whoDue(L.st), late = !old && lateL(L), Ls = lLines(L), on = Ls.filter(l => l.q > 0), back = (L.log || []).slice().reverse().find(x => x.note), open = lOpen === L.id;
+    return '<tr' + (open ? ' class="on"' : '') + '><td data-l="Shop list"><b class="v">' + esc(L.br) + '</b><span class="bc">Week of ' + dmy(L.mon) + '</span></td>' +
+      '<td data-l="Status">' + (old ? '<span class="xt cp">Empty, not used</span>' : '<span class="xt ' + (st === 'approved' ? 'rq' : st === 'ordered' || st === 'received' ? 'cp' : /back/.test(st) ? 'ex' : 'cp') + '">' + lsName(st) + '</span>') + (late ? ' <span class="xt ex gone">Late</span>' : '') + (k ? '<small>' + (k === 's' ? 'staff send by ' : k === 'm' ? 'manager approves by ' : 'order by ') + dueTx(listDue(L)[k]) + '</small>' : '') + '</td>' +
+      '<td class="n" data-l="Products"><b class="v">' + nf(on.length) + '</b></td>' +
+      '<td data-l="Last change">' + at(a.t) + (a.by ? '<small>' + esc(a.by) + '</small>' : '') + (back ? '<small class="lsN">“' + esc(back.note) + '”</small>' : '') + '</td>' +
+      '<td class="ac"><button type="button" class="btn sm" data-lx="' + esc(L.id) + '">' + (open ? 'Hide lines' : 'See lines') + '</button>' + (ed && L.st === 'approved' ? '<button type="button" class="btn sm dang" data-lb="' + esc(L.id) + '">Send back</button>' : '') + '</td></tr>' +
+      (open ? '<tr class="lsL"><td colspan="5"><div class="tw sc sll"><table class="t"><thead><tr><th>Product</th><th class="n">Staff</th><th class="n">Manager</th><th class="n">Now</th><th class="n">Ordered</th><th>Note and changes</th></tr></thead><tbody>' + Ls.sort((a, b) => (a.n || '').localeCompare(b.n || '')).map(l => { const c = q => q == null ? '–' : nf(q) + ' pcs' + ((l.k || 1) > 1 ? '<small>' + n1(q / l.k) + ' ctn</small>' : ''); return '<tr><td><b class="v">' + esc(l.n) + '</b><span class="bc">' + esc(l.bc || '') + '</span></td><td class="n" data-l="Staff">' + c(l.q0) + '</td><td class="n" data-l="Manager">' + c(l.q1) + '</td><td class="n" data-l="Now"><b class="v">' + c(l.q) + '</b></td><td class="n" data-l="Ordered">' + c(l.q2) + '</td><td class="nt">' + lnNote(l) + '</td></tr>' }).join('') + '</tbody></table><p style="color:var(--mut);font-size:13px;margin:6px 0 0">Quantities in pieces, as the shop asked; cartons underneath.</p></div></td></tr>' : '') };
+  $('#lsC').textContent = '· ' + pl(F.length, 'list') + ' · ' + lfName();
+  $('#lsR').innerHTML = F.length ? '<div class="tw"><table class="t lsx"><thead><tr><th>Shop list</th><th>Status</th><th class="n">Products</th><th>Last change</th><th></th></tr></thead><tbody>' + F.slice(0, LF.n).map(row).join('') + '</tbody></table></div>' +
+      (F.length > LF.n ? '<div class="lsMo"><button type="button" class="btn" data-lmo="1">Show ' + Math.min(LF.n, F.length - LF.n) + ' more of ' + nf(F.length - LF.n) + '</button></div>' : '')
+    : '<div class="emp"><b>No shop list changed ' + (LF.p === 'today' ? 'today' : 'in this time') + '</b>' + (LF.p !== 'd7' ? '<button type="button" class="btn sm" data-lp="d7" style="margin-top:10px">Show the last 7 days</button>' : 'Choose another time at the left.') + '</div>';
+  lsTime();
+}
+/* a quantity changed many times: show the latest change and a one-line summary, the whole history behind a tap */
+function lnNote(l) {
+  const H = l.h || [], z = H[H.length - 1], one = x => esc(x.by) + ': ' + nf(x.f) + ' → ' + nf(x.t) + ' pcs, ' + at(x.at);
+  return (l.note ? '“' + esc(l.note) + '”' : '') + (H.length === 1 ? '<small>' + one(z) + '</small>' : '') +
+    (H.length > 1 ? '<small>' + H.length + ' changes: ' + nf(H[0].f) + ' → ' + nf(z.t) + ' pcs · last ' + esc(z.by) + ', ' + at(z.at) + '</small><details class="lnh"><summary>See all changes</summary>' + H.slice().reverse().map(x => '<small>' + one(x) + '</small>').join('') + '</details>' : '');
+}
+$('#qList').addEventListener('input', e => { if (e.target.id === 'lsQ') { LF.q = e.target.value; LF.n = +($('#lsN') || {}).value || 30; lsRes() } });
+$('#qList').addEventListener('change', e => { const t = e.target; if (t.id === 'lsSt') LF.st = t.value; else if (t.id === 'lsBr') LF.br = t.value; else if (t.id === 'lsN') LF.n = +t.value || 30; else return; lsRes() });
+$('#qList').addEventListener('click', e => {
+  const t = e.target;
+  if (t.closest('#lsFtg')) return $('#lsFp').classList.toggle('open');
+  if (t.closest('#lsT')) { LF.tp = !LF.tp; return lsTime() }
+  if (t.closest('#lsX')) { LF.tp = false; return lsTime() }
+  if (t.closest('#lsOk')) { const a = new Date($('#lsA').value).getTime(), b = new Date($('#lsB').value).getTime(); if (!(a <= b)) return toast('Choose a start before the end', true); Object.assign(LF, {p: 'cus', a, b: b + 59999, tp: false}); return lsRes() }
+  const p = t.closest('[data-lp]'); if (p) { Object.assign(LF, {p: p.dataset.lp, tp: false}); return lsRes() }
+  if (t.closest('[data-lmo]')) { LF.n += +($('#lsN') || {}).value || 30; return lsRes() }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && LF.tp && $('#lsTp')) { LF.tp = false; lsTime() } });
+document.addEventListener('click', e => { if (LF.tp && $('#lsTp') && !e.target.closest('.lsTm')) { LF.tp = false; lsTime() } });
 $('#qList').addEventListener('click', async e => {
-  const x = e.target.closest('[data-lx]'); if (x) { lOpen = lOpen === x.dataset.lx ? '' : x.dataset.lx; return renderLists() }
+  const x = e.target.closest('[data-lx]'); if (x) { lOpen = lOpen === x.dataset.lx ? '' : x.dataset.lx; return lsRes() }
   const b = e.target.closest('[data-lb]'); if (b) { const L = LISTS.find(l => l.id === b.dataset.lb); if (!L) return; const note = await askText('Send back to ' + L.br + ' manager', 'What should the Store Manager change? (they see this note)'); if (!note) { if (note === '') toast('Write a note for the manager', true); return }
     const now = Date.now(); try { await fdb.collection('shoplists').doc(L.id).set({st: 'back_mgr', upd: now, log: (L.log || []).concat([{st: 'back_mgr', by: uid(), at: now, note}])}, {merge: true}); toast('Sent back to ' + L.br) } catch (er) { dErr(er) } return }
   const m = e.target.closest('[data-lm]'); if (m) makeFromLists(m.dataset.lm === '*' ? null : m.dataset.lm);
