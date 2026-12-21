@@ -381,10 +381,10 @@ body.hasbar .toast{bottom:92px}
   #pr .c{text-align:center!important;white-space:nowrap}
   #pr tr{break-inside:avoid}
   #pr thead{display:table-header-group}
-  #pr .poN{margin-top:12px;border:1px solid #D0D5DD;border-radius:8px;padding:8px 10px}
+  #pr .poN{margin-top:12px;border:1px solid #D0D5DD;border-radius:8px;padding:8px 10px;min-height:64px}
   #pr .poPg+.poPg{break-before:page}
-  #pr .poSg{display:grid;grid-template-columns:repeat(2,1fr);gap:80px;margin-top:64px;break-inside:avoid}
-  #pr .poSg div{border-top:1px solid #1D2939;padding-top:6px;font-size:11.5px}
+  #pr .poSg{display:flex;justify-content:space-between;margin-top:64px;break-inside:avoid}
+  #pr .poSg div{width:55mm;border-top:1px solid #1D2939;padding-top:6px;font-size:11.5px;text-align:center}
   #pr .poSg span{display:block;color:#667085}
   @page{size:A4;margin:12mm}
 }
@@ -1152,9 +1152,9 @@ function printO(o) {
     return '<div class="poPg"><div class="ph"><div class="poL"><img src="img/logo-babytown-po.png" alt="' + esc(co) + '"></div><div class="poT"><h1>PURCHASE ORDER</h1><table class="poM"><tr><th>PO No.</th><td><b>' + esc(poNo(o, b)) + '</b></td></tr><tr><th>Date</th><td>' + dmy(ymd(o.oat || o.at)) + '</td></tr></table></div></div>' +
       '<div class="poP"><div><h5>Supplier</h5><b>' + esc(o.sup || '–') + '</b></div><div><h5>Deliver to</h5><b>' + esc(co) + ' · ' + esc(b) + '</b></div></div>' +
       '<table class="poI"><thead><tr><th class="c">No.</th><th>Barcode</th><th>Product</th><th class="c">Pack</th><th class="n">Quantity</th>' + (c ? '<th class="n">Unit price<br><small>per ' + (u === 'pcs' ? 'piece' : 'carton') + '</small></th><th class="n">Amount</th>' : '') + '</tr></thead><tbody>' +
-      L.map((l, i) => { const T = +l.q[b]; return '<tr><td class="c">' + (i + 1) + '</td><td>' + esc(l.bc) + '</td><td>' + esc(l.n) + '</td><td class="c">' + (l.k > 1 ? '1 ctn = ' + nf(l.k) + ' pcs' : '–') + '</td><td class="n"><b>' + poQ(T, l.k, u) + '</b></td>' + (c ? '<td class="n">' + up(l) + '</td><td class="n">' + (l.c > 0 ? usd(poN(T, l.k, u) * per(l) * l.c) : '–') + '</td>' : '') + '</tr>' }).join('') +
+      L.map((l, i) => { const T = +l.q[b]; return '<tr><td class="c">' + (i + 1) + '</td><td>' + esc(l.bc) + '</td><td>' + esc(l.n) + '</td><td class="c">' + (l.k > 1 ? nf(l.k) + ' pcs' : '–') + '</td><td class="n"><b>' + poQ(T, l.k, u) + '</b></td>' + (c ? '<td class="n">' + up(l) + '</td><td class="n">' + (l.c > 0 ? usd(poN(T, l.k, u) * per(l) * l.c) : '–') + '</td>' : '') + '</tr>' }).join('') +
       '</tbody><tfoot><tr><td colspan="4"><b>Total</b> · ' + pl(L.length, 'product') + '</td><td class="n"><b>' + poTot(o, b) + '</b></td>' + (c ? '<td></td><td class="n"><b>' + usd(amt) + '</b></td>' : '') + '</tr></tfoot></table>' +
-      (o.note ? '<div class="poN"><h5>Note</h5>' + esc(o.note) + '</div>' : '') +
+      '<div class="poN"><h5>Note</h5>' + esc(o.note || '') + '</div>' +
       '<div class="poSg"><div><span>Prepared by</span></div><div><span>Approved by</span></div></div></div>' };
   $('#pr').innerHTML = o.br.filter(b => o.lines.some(l => +l.q[b] > 0)).map(page).join('');
   /* print once the logo has loaded, or it can be missing on the first print */
