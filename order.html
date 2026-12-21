@@ -546,8 +546,9 @@ table.t tbody tr td:first-child{box-shadow:none!important}
 .rqF{border-top:1px solid var(--line);margin-top:4px;padding-top:6px}.rqF>summary{cursor:pointer;font-weight:700;color:var(--mut);padding:8px 2px;list-style-position:inside}.rqF>.rqL{padding:6px 0 0}.rqF .rqI{background:#FAFBFC}
 .lsW{margin-top:6px}.lsW .fp{top:88px;overflow:visible;max-height:none}.lsM{overflow:visible}.lsM h3 small{font-weight:500;color:var(--mut)}
 .lsTb{width:100%;color:#0E7C7D}.lsTr{margin-top:8px;padding:9px 10px;border:1px solid #d0d5dd;border-radius:12px;font-size:13px;color:var(--ink2);text-align:center;white-space:pre-line}
-.lsTm{position:relative}.lsTp{position:absolute;z-index:30;left:0;top:100%;width:min(560px,calc(100vw - 32px));background:#fff;border:1px solid var(--ln);border-radius:16px;box-shadow:0 12px 32px rgba(16,24,40,.18);padding:14px;display:grid;gap:14px}
-.lsTp[hidden]{display:none}.lsTp h5{margin:0 0 6px;font-size:12.5px;color:var(--mut)}
+.lsTm{position:relative}.lsTp{position:absolute;z-index:30;left:calc(100% + 28px);top:-8px;width:min(560px,calc(100vw - 32px));background:#fff;border:1px solid var(--ln);border-radius:16px;box-shadow:0 12px 32px rgba(16,24,40,.18);padding:14px;display:grid;gap:14px}
+@media(min-width:761px){.slt table.t{table-layout:fixed;width:100%}.slt col.cs{width:150px}.slt col.ct{width:190px}}
+.lsTp[hidden]{display:none}.slt small.lsEx{color:#7A4A0C;font-weight:600;white-space:normal}.lsTp h5{margin:0 0 6px;font-size:12.5px;color:var(--mut)}
 .lsTg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lsTg>div{display:grid;gap:6px;align-content:start}.lsTg .btn{justify-content:flex-start}.lsTg .btn.on{border-color:var(--ac);background:var(--ac2);color:#0E7C7D}
 .lsTc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;border-top:1px solid var(--ln2);padding-top:12px}.lsTc h5{grid-column:1/-1}.lsTc label{font-size:13px;font-weight:600;color:var(--ink2);display:grid;gap:4px}.lsTa{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
 table.lsx td{vertical-align:top}table.lsx td small{display:block;color:var(--mut)}table.lsx td.ac{text-align:right;white-space:nowrap}table.lsx td.ac .btn{margin-left:6px}.lsN{max-width:260px}
@@ -1225,17 +1226,23 @@ function waitBySup() {
     if (!m.has(l.pid)) m.set(l.pid, {pid: l.pid, n: l.n, bc: l.bc, k: l.k || 1, per: {}}); const x = m.get(l.pid).per[L.br] = m.get(l.pid).per[L.br] || {q: 0, ids: []}; x.q += l.q; x.ids.push(L.id) }));
   return {W, by};
 }
+/* suppliers sell full cartons: the pieces that fill the last carton go to the shop that asked the most (same rule as makeFromLists) */
+function exTx(x, brs, tot) {
+  const ex = Math.ceil(tot / x.k - 1e-9) * x.k - tot; if (!(ex > 0)) return '';
+  const top = brs.filter(b => x.per[b]).sort((a, b) => x.per[b].q - x.per[a].q || a.localeCompare(b))[0];
+  return '<small class="lsEx">+' + nf(ex) + ' pcs extra' + (top ? ' → ' + esc(top) : '') + '</small>';
+}
 function renderLists() {
   const {W, by} = waitBySup(), mk = can('od.make'), ed = can('od.req'), A = LISTS.filter(lmine).sort((a, b) => a.mon < b.mon ? 1 : a.mon > b.mon ? -1 : a.br.localeCompare(b.br)), brs = [...new Set(W.map(L => L.br))].sort(), R = allRows() || [], rmap = new Map(R.map(r => [r.pid, r]));
   let h = '';
   if (by.size) {
     h += '<div class="sec" style="padding:4px 0 10px"><h3>' + pl(W.length, 'approved list') + ' to order</h3>' + (mk ? '<div class="r"><button type="button" class="btn pri" data-lm="*">Create all draft orders</button></div>' : '') + '</div>';
     [...by.entries()].sort((a, b) => (a[0] || '\uffff').localeCompare(b[0] || '\uffff')).forEach(([sup, m]) => {
-      h += '<div class="card" style="margin-bottom:12px"><div class="sec"><h3>' + esc(sup || 'No supplier') + ' <small style="font-weight:500;color:var(--mut)">' + pl(m.size, 'product') + '</small></h3>' + (mk ? '<div class="r"><button type="button" class="btn" data-lm="' + esc(sup) + '">Create draft order</button></div>' : '') + '</div><div class="tw sc slt"><table class="t"><thead><tr><th>Product</th>' + brs.map(b => '<th class="n">' + esc(b) + '<br><small>pcs asked</small></th>').join('') + '<th class="n">Total</th></tr></thead><tbody>' +
+      h += '<div class="card" style="margin-bottom:12px"><div class="sec"><h3>' + esc(sup || 'No supplier') + ' <small style="font-weight:500;color:var(--mut)">' + pl(m.size, 'product') + '</small></h3>' + (mk ? '<div class="r"><button type="button" class="btn" data-lm="' + esc(sup) + '">Create draft order</button></div>' : '') + '</div><div class="tw sc slt"><table class="t"><colgroup><col>' + brs.map(() => '<col class="cs">').join('') + '<col class="ct"></colgroup><thead><tr><th>Product</th>' + brs.map(b => '<th class="n">' + esc(b) + '<br><small>pcs asked</small></th>').join('') + '<th class="n">Total</th></tr></thead><tbody>' +
         [...m.values()].sort((a, b) => (a.n || '').localeCompare(b.n || '')).map(x => { const r = rmap.get(x.pid), it = X.byId.get(x.pid) || {name: x.n, bc: x.bc}, tot = brs.reduce((a, b) => a + ((x.per[b] || {}).q || 0), 0);
           return '<tr><td><div class="pc">' + (it.pid ? picH(it) : '') + '<div><b class="v">' + esc(it.name || x.n) + '</b><span class="bc">' + esc(x.bc || '') + (x.k > 1 ? ' · 1 ctn = ' + x.k + ' pcs' : '') + '</span>' + (r ? xtH(r) : '') + '</div></div></td>' +
             brs.map((b, i) => { const p = x.per[b], st = X.stock[b] ? +X.stock[b][x.pid] || 0 : null; return '<td class="n" data-l="' + esc(b) + '">' + (p ? (ed ? '<input class="ni" type="number" inputmode="numeric" min="0" style="width:70px" data-lc="' + esc(p.ids[0]) + '|' + x.pid + '" value="' + p.q + '" aria-label="Pieces for ' + esc(b) + '">' : '<b class="v">' + nf(p.q) + '</b>') + (x.k > 1 ? '<small>' + n1(p.q / x.k) + ' ctn</small>' : '') : '–') + (st != null ? '<small>stock ' + nf(st) + '</small>' : '') + '</td>' }).join('') +
-            '<td class="n tot" data-l="Total">' + (x.k > 1 ? '<b class="v">' + nf(Math.ceil(tot / x.k - 1e-9)) + ' ctn</b><small>' + nf(tot) + ' pcs asked</small>' : '<b class="v">' + nf(tot) + ' pcs</b>') + '</td></tr>' }).join('') + '</tbody></table></div></div>';
+            '<td class="n tot" data-l="Total">' + (x.k > 1 ? '<b class="v">' + nf(Math.ceil(tot / x.k - 1e-9)) + ' ctn</b><small>' + nf(tot) + ' pcs asked</small>' + exTx(x, brs, tot) : '<b class="v">' + nf(tot) + ' pcs</b>') + '</td></tr>' }).join('') + '</tbody></table></div></div>';
     });
   }
   /* the filters and the time stay when a snapshot arrives: only the parts inside are drawn again */
@@ -1272,10 +1279,12 @@ function lsShell() {
 }
 function lsTime() {
   const r = lfRange(), p = $('#lsTp'); $('#lsT').textContent = lfName(); $('#lsTr').textContent = lfTx(); $('#lsT').setAttribute('aria-expanded', LF.tp);
-  p.hidden = !LF.tp; if (!LF.tp) return;
+  p.hidden = !LF.tp; p.style.top = ''; if (!LF.tp) return;
   p.innerHTML = '<div class="lsTg">' + LTP.map(g => '<div><h5>' + g[0] + '</h5>' + g[1].map(x => '<button type="button" class="btn sm' + (LF.p === x[0] ? ' on' : '') + '" data-lp="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>').join('') + '</div>' +
     '<div class="lsTc"><h5>From and to</h5><label>From<input class="in" type="datetime-local" id="lsA" value="' + (r[0] ? ldt(r[0]) : '') + '"></label><label>To<input class="in" type="datetime-local" id="lsB" value="' + (isFinite(r[1]) ? ldt(r[1]) : '') + '"></label>' +
     '<div class="lsTa"><button type="button" class="btn sm" id="lsX">Cancel</button><button type="button" class="btn sm pri" id="lsOk">Apply</button></div></div>';
+  /* keep the whole popup on the screen (on a phone it opens in the panel, so nothing to move) */
+  if (getComputedStyle(p).position === 'absolute') { const b = p.getBoundingClientRect(), over = b.bottom - (innerHeight - 12); if (over > 0) p.style.top = (-8 - Math.min(over, Math.max(0, b.top - 90))) + 'px' }
 }
 function lsRes() {
   if (!$('#lsR')) return;
@@ -1334,7 +1343,7 @@ async function makeFromLists(only) {
       const l = {pid: x.pid, bc: x.bc, n: x.n, k: x.k, q}; const c = costOf(x.pid); if (c) l.c = c; lines.push(l) });
     if (lines.length) groups.push([sup, lines, [...brs].sort()]) });
   if (!groups.length) return;
-  if (!await ask('Create ' + pl(groups.length, 'draft order') + '?', 'One draft per supplier. Each product is rounded up to full cartons; the extra pieces go to the shop that asked the most. The shop lists become Ordered. You then send each order to the supplier from the Orders page, as usual.', [{v: 1, label: 'Create', cls: 'pri'}, {v: 0, label: 'Cancel'}])) return;
+  if (!await ask('Create ' + pl(groups.length, 'draft order') + '?', 'One draft per supplier. Suppliers sell full cartons, so each product is rounded up to full cartons. The extra pieces this adds go to the shop that asked for the most (under Total you see, for example, “+2 pcs extra → BT2-PS”). The shop lists become Ordered. You then send each order to the supplier from the Orders page, as usual.', [{v: 1, label: 'Create', cls: 'pri'}, {v: 0, label: 'Cancel'}])) return;
   const made = newDrafts(groups), now = Date.now(), upd = new Map();
   made.forEach(o => o.lines.forEach(l => Object.keys(l.q).forEach(b => { const Ls = LISTS.filter(L => L.br === b && L.st === 'approved' && L.lines[l.pid] && L.lines[l.pid].q > 0 && !L.lines[l.pid].oid);
     /* pieces added to reach full cartons are counted as ordered on this shop's first list */
