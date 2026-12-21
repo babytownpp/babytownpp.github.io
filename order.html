@@ -603,16 +603,22 @@ table.lsx tr.lsL .sll{border:1px solid var(--ln);border-radius:12px;overflow:hid
   .slt tbody td[data-l]:not(.tot) small{display:inline!important}
   .slt .ni{width:84px!important;max-width:none}
   .slt td.tot{margin-left:auto;text-align:right!important}
-  /* the 4 tabs share the width; English on top, Khmer and the count under it */
-  #qTabs{display:grid;grid-template-columns:repeat(4,1fr);width:auto;max-width:none;margin:12px 12px 0;padding:4px;gap:3px}#qTabs button{flex-direction:column;justify-content:center;gap:3px;height:auto;min-height:60px;padding:6px 2px;font-size:12.5px;line-height:1.2;white-space:normal;text-align:center}#qTabs .qk{gap:5px}#qTabs .km{font-size:11.5px}#qTabs .qn{min-width:20px;height:18px;font-size:11.5px;padding:0 5px}
   table.lsx tr.on>td:first-child,table.lsx tr.lsL>td{box-shadow:none!important}
 }
 @media(max-width:400px){main{padding-left:8px;padding-right:8px}.slt tbody tr,.sll tbody tr{padding:10px;grid-template-columns:1fr 1fr}.rqI{padding:10px}.lsg h3{font-size:15px}}
 @media(max-width:760px){.rqI .ac{flex:1 1 100%;justify-content:flex-start;border-top:1px dashed var(--line);padding-top:10px}.rqI .ac .btn{flex:1 1 auto}}
-.rqT{display:flex;gap:4px;margin:16px 18px 0;padding:5px;background:#E9EDF2;border-radius:16px;width:fit-content;max-width:calc(100% - 36px);overflow-x:auto;scrollbar-width:none}.rqT::-webkit-scrollbar{display:none}.rqT button{display:flex;align-items:center;gap:8px;height:42px;padding:0 16px;border:0;border-radius:11px;background:transparent;font-size:14px;font-weight:600;color:var(--ink2);white-space:nowrap;cursor:pointer}.rqT button:hover{color:var(--ink);background:rgba(255,255,255,.55)}.rqT button[aria-selected=true]{background:#fff;color:#0E3637;font-weight:700;box-shadow:0 1px 3px rgba(16,24,40,.1),0 1px 2px rgba(16,24,40,.06)}.rqT .qk{display:inline-flex;align-items:center;gap:8px}.rqT .km{font-weight:500;color:var(--mut)}.rqT .qn{font-style:normal;min-width:22px;height:20px;padding:0 6px;border-radius:12px;background:rgba(16,24,40,.07);display:inline-grid;place-items:center;font-size:12px;font-weight:700;color:#667085}.rqT .qn.on{background:#FFF0F3;color:#9E2F45;box-shadow:inset 0 0 0 1px #FFD0D8}
 .cpT td input{width:90px}
-/* small phones: the tabs go 2 by 2 so the words are not squeezed */
-@media(max-width:420px){#qTabs{grid-template-columns:1fr 1fr;gap:4px}#qTabs button{min-height:52px}}
+/* Shop lists tabs: the same chips as Order now, Order soon, Enough, Dead stock on Suggest order */
+#qTabs{display:flex;flex-wrap:wrap;gap:8px}
+#qTabs .kc{display:inline-flex;align-items:center;gap:8px;width:auto;height:38px;padding:0 15px 0 13px;border:1px solid #E3E8EC;border-radius:999px;background:#fff;box-shadow:none;transform:none;overflow:visible;cursor:pointer}
+#qTabs .kc::before{content:"";position:static;width:9px;height:9px;border-radius:50%;background:var(--k);flex:none}
+#qTabs .kc .t{font-size:14px;font-weight:600;color:var(--ink2)}
+#qTabs .kc b{display:inline;margin:0;font-size:15px;font-weight:700;line-height:1;color:var(--ink);letter-spacing:0}
+#qTabs .kc:hover{background:#FAFBFC;box-shadow:none;transform:none}
+#qTabs .kc[aria-selected=true]{background:var(--kb);border-color:var(--kl);box-shadow:inset 0 0 0 1px var(--kl)}
+#qTabs .kc[aria-selected=true] .t,#qTabs .kc[aria-selected=true] b{color:var(--kt)}
+.k-tl{--k:#7FD4D5;--kt:#0E3637;--kb:#E6F7F7;--kl:#B8EAEB}
+@media(max-width:760px){#qTabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}#qTabs .kc{width:100%;padding:0 12px 0 11px}#qTabs .kc b{margin-left:auto}#qTabs .kc .t{font-size:13px}}
 </style>
 <link rel="icon" type="image/png" href="img/bunny.png">
 </head>
@@ -711,7 +717,7 @@ table.lsx tr.lsL .sll{border:1px solid var(--ln);border-radius:12px;overflow:hid
   </section>
   <section id="v-req" hidden>
     <header class="hd"><div><h1>Shop lists<span class="km">បញ្ជីកម្មង់ពីហាង</span></h1><div class="meta"><span>Weekly lists approved by the Store Managers, urgent requests and customer questions from the Shop app</span></div></div></header>
-    <div class="card"><div class="rqT" id="qTabs" role="tablist" aria-label="Shop lists"></div><div class="rqL" id="qList"></div></div>
+    <div class="card"><div class="gh"><div id="qTabs" role="tablist" aria-label="Shop lists"></div></div><div class="rqL" id="qList"></div></div>
   </section>
   <section id="v-rules" hidden>
     <header class="hd"><div><h1>Order rules<span class="km">លក្ខខណ្ឌកម្មង់</span></h1></div></header>
@@ -1339,7 +1345,7 @@ async function makeFromLists(only) {
 }
 
 /* ---- shop requests and what customers asked for (from the Shop app) ---- */
-const QST = [['wait', 'To order', 'ត្រូវកម្មង់'], ['lists', 'All shop lists', 'បញ្ជីទាំងអស់'], ['urg', 'Urgent', 'បន្ទាន់'], ['ask', 'Customer asked', 'អតិថិជនសួរ']];
+const QST = [['wait', 'To order', 'near'], ['lists', 'All shop lists', 'dead'], ['urg', 'Urgent', 'now'], ['ask', 'Customer asked', 'tl']];
 const RQS = {new: ['New', 'sA'], seen: ['Seen', 'sA'], yes: ['Will order', 'sW'], no: ['Not ordered', 'sC'], done: ['Done', 'sO']};
 /* the page opens on the tab used last time */
 let qTab = QST.some(x => x[0] === lsG('bt_qtab')) ? lsG('bt_qtab') : 'wait';
@@ -1348,7 +1354,7 @@ const rqFold = (n, h) => n ? '<details class="rqF"><summary>Finished · ' + nf(n
 function renderReq() {
   const mine = q => OUTS.includes(q.br), R = REQ.filter(mine), A = ASK.filter(mine), ed = can('od.req'), opn = q => q.st !== 'no' && q.st !== 'done';
   const cnt = k => k === 'lists' ? -1 : k === 'wait' ? LISTS.filter(L => lmine(L) && L.st === 'approved').length : k === 'ask' ? A.filter(a => a.st !== 'done').length : R.filter(opn).length;
-  $('#qTabs').innerHTML = QST.map(x => { const c = cnt(x[0]); return '<button type="button" role="tab" data-qt="' + x[0] + '" aria-selected="' + (qTab === x[0]) + '"><span>' + x[1] + '</span><span class="qk"><span class="km">' + x[2] + '</span>' + (c < 0 ? '' : '<i class="qn' + (c ? ' on' : '') + '">' + nf(c) + '</i>') + '</span></button>' }).join('');
+  $('#qTabs').innerHTML = QST.map(x => { const c = cnt(x[0]); return '<button type="button" role="tab" class="kc k-' + x[2] + '" data-qt="' + x[0] + '" aria-selected="' + (qTab === x[0]) + '"><span class="t">' + x[1] + '</span>' + (c < 0 ? '' : '<b>' + nf(c) + '</b>') + '</button>' }).join('');
   if (qTab === 'wait' || qTab === 'lists') return renderLists();
   const nw = (a, b) => (b.upd || b.at) - (a.upd || a.at);
   if (qTab === 'ask') {
