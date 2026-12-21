@@ -931,7 +931,7 @@ const PERMS = [
   ['od.make',      'Create and change orders', 'Tick products, create orders, mark them as ordered or received'],
   ['od.cost',      'See cost prices', 'Last cost and amounts in the Order app'],
   ['od.req',       'Shop lists page', 'See the weekly lists approved by the Store Managers, change or send them back, answer urgent requests and customer questions'],
-  ['sh.list',      'Weekly order list', 'Shop app: fill in the weekly order list and send it to the Store Manager'],
+  ['sh.list',      'Weekly order list', 'Shop app: type O and press ENT; the product goes straight to the Store Manager’s weekly list'],
   ['sh.approve',   'Approve weekly list', 'Shop app: change, approve or send back the weekly list of their shop (Store Manager)'],
   ['sh.dlv',       'Check delivery', 'Shop app: count deliveries at the door, make the shortage note with signatures, mark exchanged or returned'],
   ['sh.req',       'Send urgent requests', 'Shop app: send one item that cannot wait straight to Lee'],
@@ -1246,8 +1246,9 @@ window.addEventListener('hashchange', () => { const h = location.hash.slice(1), 
 
 const CC_SUB = [['scan', 'scan', 'Scan'], ['report', 'chart', 'Report'], ['setup', 'gear', 'Setup']];   /* the Dashboard is inside Setup */
 const OD_SUB = [['suggest', 'target', 'Suggest order'], ['orders', 'receipt', 'Orders'], ['req', 'alert', 'Shop lists'], ['rules', 'gear', 'Order rules']];   /* order.html */
-const SH_SUB = [['low', 'box', 'Low stock', ['app.shop']], ['week', 'receipt', 'Weekly order', ['sh.list', 'sh.approve', 'sh.req']], ['dlv', 'truck', 'Deliveries', ['sh.dlv']], ['exp', 'clock', 'Expiry', ['sh.exp']], ['ask', 'user', 'Customer asked', ['sh.ask']]];   /* shop.html */
-const shItems = () => can('app.shop') ? SH_SUB.filter(x => x[3].some(can)) : [];
+const SH_SUB = [['low', 'box', 'Low stock', ['app.shop']], ['week', 'receipt', 'Weekly order', ['sh.approve', 'sh.req']], ['dlv', 'truck', 'Deliveries', ['sh.dlv']], ['exp', 'clock', 'Expiry', ['sh.exp']], ['ask', 'user', 'Customer asked', ['sh.ask']]];   /* shop.html */
+/* the weekly list is for the Store Manager; on that tab staff only see their urgent requests */
+const shItems = () => can('app.shop') ? SH_SUB.filter(x => x[3].some(can)).map(x => x[0] === 'week' && !can('sh.approve') ? [x[0], x[1], 'Urgent', x[3]] : x) : [];
 const odItems = () => OD_SUB.filter(x => can('app.order') && can('od.' + x[0]));
 const SC_SUB = [['list', 'gift', 'Schemes'], ['rewards', 'receipt', 'Rewards'], ['guide', 'book', 'How it works']];   /* scheme.html */
 const scItems = () => SC_SUB.filter(x => can('app.scheme') && (x[0] === 'guide' ? can('sc.list') || can('sc.rewards') || can('sc.ok') : x[0] === 'rewards' ? can('sc.rewards') || can('sc.ok') : can('sc.' + x[0])));
@@ -1504,7 +1505,7 @@ TABS.home = {
     }
     if (ts.includes('shop')) {
       out.push(card('t-sh', 'box', 'shop.html', 'Shop', 'កម្មវិធីសម្រាប់បុគ្គលិកហាង',
-        st(ic('box', 22), 'Low stock at my shop', 'shop.html#low') + (can('sh.list') || can('sh.approve') ? st(ic('receipt', 22), 'Weekly order list', 'shop.html#week') : '') + (can('sh.exp') ? st(ic('clock', 22), 'Expiry dates', 'shop.html#exp') : ''),
+        st(ic('box', 22), 'Low stock at my shop', 'shop.html#low') + (can('sh.approve') ? st(ic('receipt', 22), 'Weekly order list', 'shop.html#week') : can('sh.req') ? st(ic('receipt', 22), 'Urgent requests', 'shop.html#week') : '') + (can('sh.exp') ? st(ic('clock', 22), 'Expiry dates', 'shop.html#exp') : ''),
         shItems().map(x => lk('shop.html#' + x[0], x[1], x[2])).join('')));
     }
     $('#appTiles').innerHTML = out.join('') || `<div class="home-none">${ic('lock', 28)}<p style="margin:8px 0 0"><b style="color:var(--ink)">No apps yet</b><br>Your privilege does not open any app. Ask a General Manager.</p></div>`;
