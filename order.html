@@ -1029,7 +1029,7 @@ $('#sRef').addEventListener('click', async () => {
 /* ============================ orders ============================ */
 const OF = {q: '', st: '', sup: ''};
 let oid = '';
-const OST = [['draft', 'Draft'], ['ordered', 'Ordered'], ['done', 'Received'], ['all', 'All orders']];
+const OST = [['draft', 'Draft'], ['ordered', 'Ordered'], ['done', 'Received'], ['cancel', 'Cancelled'], ['all', 'All orders']];
 const OSL = {draft: 'Draft', ordered: 'Ordered', part: 'Partly received', done: 'Received', cancel: 'Cancelled', late: 'Late'};
 /* status shown: an ordered one becomes partly received / received by itself when HangPopok has the goods */
 function eff(o) {
