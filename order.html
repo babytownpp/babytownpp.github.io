@@ -542,7 +542,7 @@ table.t tbody tr td:first-child{box-shadow:none!important}
 .xt.rq{background:#eef4ff;color:#3538cd}.xt.ex{background:#fff4e5;color:#b54708}.xt.ex.gone{background:#fef3f2;color:#b42318}.xt.cp{background:#f2f4f7;color:#344054}
 .rqL{display:grid;gap:10px;padding:14px 18px 18px}.rqI{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff}
 .rqI{flex-wrap:wrap}.rqI .tx{flex:1 1 220px}.rqI .tx b{display:block}.rqI .tx small{display:block;color:var(--mut)}.rqI .ac{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.rqT .qn{font-style:normal;display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:999px;background:#E8590C;color:#fff;font-size:12px;line-height:20px;text-align:center}.rqI .tx .lsS{margin:0 0 4px}
+.rqI .tx .lsS{margin:0 0 4px}
 .rqF{border-top:1px solid var(--line);margin-top:4px;padding-top:6px}.rqF>summary{cursor:pointer;font-weight:700;color:var(--mut);padding:8px 2px;list-style-position:inside}.rqF>.rqL{padding:6px 0 0}.rqF .rqI{background:#FAFBFC}
 .lsW{margin-top:6px}.lsW .fp{top:88px;overflow:visible;max-height:none}.lsM{overflow:visible}.lsM h3 small{font-weight:500;color:var(--mut)}
 .lsTb{width:100%;color:#0E7C7D}.lsTr{margin-top:8px;padding:9px 10px;border:1px solid #d0d5dd;border-radius:12px;font-size:13px;color:var(--ink2);text-align:center;white-space:pre-line}
@@ -551,8 +551,8 @@ table.t tbody tr td:first-child{box-shadow:none!important}
 .lsTg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lsTg>div{display:grid;gap:6px;align-content:start}.lsTg .btn{justify-content:flex-start}.lsTg .btn.on{border-color:var(--ac);background:var(--ac2);color:#0E7C7D}
 .lsTc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;border-top:1px solid var(--ln2);padding-top:12px}.lsTc h5{grid-column:1/-1}.lsTc label{font-size:13px;font-weight:600;color:var(--ink2);display:grid;gap:4px}.lsTa{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
 table.lsx td{vertical-align:top}table.lsx td small{display:block;color:var(--mut)}table.lsx td.ac{text-align:right;white-space:nowrap}table.lsx td.ac .btn{margin-left:6px}.lsN{max-width:260px}
-.lsS{display:inline-block;margin:2px 4px 2px 0;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap}
-.lsS.sA{background:#FFF6E3;color:#7A4A0C}.lsS.sO{background:#EAF7EF;color:#1F6B40}.lsS.sB{background:#FFF0F3;color:#9E2F45}.lsS.sC{background:#F2F4F7;color:#475467}
+.lsS{margin:2px 4px 2px 0;vertical-align:middle}
+.lsS.sA{background:#FFF6E3;color:#7A4A0C}.lsS.sO{background:#EAF7EF;color:#1F6B40}.lsS.sB{background:#FFF0F3;color:#9E2F45}.lsS.sC{background:#F2F4F7;color:#475467}.lsS.sW{background:#EEF5FF;color:#1D4F91}
 table.lsx .mo{display:none}
 table.lsx tr.on>td,table.lsx tr.on:hover>td{background:#fff;border-bottom:0}table.lsx tr.on>td:first-child{box-shadow:inset 3px 0 0 #7FD4D5!important}
 table.lsx tr.lsL>td{padding-top:0;background:#fff!important;box-shadow:inset 3px 0 0 #7FD4D5!important}table.lsx tr.lsL table.t th{position:static;background:#F6F8F9}
@@ -603,14 +603,16 @@ table.lsx tr.lsL .sll{border:1px solid var(--ln);border-radius:12px;overflow:hid
   .slt tbody td[data-l]:not(.tot) small{display:inline!important}
   .slt .ni{width:84px!important;max-width:none}
   .slt td.tot{margin-left:auto;text-align:right!important}
-  /* the tabs stay on one line and slide sideways */
-  #qTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:6px 12px 4px!important}#qTabs button{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:52px;padding:6px 4px;font-size:12.5px;line-height:1.2;border-radius:12px;text-align:center}#qTabs button .km{font-size:12px;margin-top:2px}#qTabs .qn{position:absolute;top:-7px;right:-4px;margin:0;box-shadow:0 0 0 2px #fff}
+  /* the 4 tabs share the width; English on top, Khmer and the count under it */
+  #qTabs{display:grid;grid-template-columns:repeat(4,1fr);width:auto;max-width:none;margin:12px 12px 0;padding:4px;gap:3px}#qTabs button{flex-direction:column;justify-content:center;gap:3px;height:auto;min-height:60px;padding:6px 2px;font-size:12.5px;line-height:1.2;white-space:normal;text-align:center}#qTabs .qk{gap:5px}#qTabs .km{font-size:11.5px}#qTabs .qn{min-width:20px;height:18px;font-size:11.5px;padding:0 5px}
   table.lsx tr.on>td:first-child,table.lsx tr.lsL>td{box-shadow:none!important}
 }
 @media(max-width:400px){main{padding-left:8px;padding-right:8px}.slt tbody tr,.sll tbody tr{padding:10px;grid-template-columns:1fr 1fr}.rqI{padding:10px}.lsg h3{font-size:15px}}
 @media(max-width:760px){.rqI .ac{flex:1 1 100%;justify-content:flex-start;border-top:1px dashed var(--line);padding-top:10px}.rqI .ac .btn{flex:1 1 auto}}
-.rqT{display:flex;gap:6px;flex-wrap:wrap;padding:0 18px}.rqT button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-weight:700;font-size:13px}.rqT button[aria-pressed=true]{background:#344054;color:#fff;border-color:#344054}
+.rqT{display:flex;gap:4px;margin:16px 18px 0;padding:5px;background:#E9EDF2;border-radius:16px;width:fit-content;max-width:calc(100% - 36px);overflow-x:auto;scrollbar-width:none}.rqT::-webkit-scrollbar{display:none}.rqT button{display:flex;align-items:center;gap:8px;height:42px;padding:0 16px;border:0;border-radius:11px;background:transparent;font-size:14px;font-weight:600;color:var(--ink2);white-space:nowrap;cursor:pointer}.rqT button:hover{color:var(--ink);background:rgba(255,255,255,.55)}.rqT button[aria-selected=true]{background:#fff;color:#0E3637;font-weight:700;box-shadow:0 1px 3px rgba(16,24,40,.1),0 1px 2px rgba(16,24,40,.06)}.rqT .qk{display:inline-flex;align-items:center;gap:8px}.rqT .km{font-weight:500;color:var(--mut)}.rqT .qn{font-style:normal;min-width:22px;height:20px;padding:0 6px;border-radius:12px;background:rgba(16,24,40,.07);display:inline-grid;place-items:center;font-size:12px;font-weight:700;color:#667085}.rqT .qn.on{background:#FFF0F3;color:#9E2F45;box-shadow:inset 0 0 0 1px #FFD0D8}
 .cpT td input{width:90px}
+/* small phones: the tabs go 2 by 2 so the words are not squeezed */
+@media(max-width:420px){#qTabs{grid-template-columns:1fr 1fr;gap:4px}#qTabs button{min-height:52px}}
 </style>
 <link rel="icon" type="image/png" href="img/bunny.png">
 </head>
@@ -709,7 +711,7 @@ table.lsx tr.lsL .sll{border:1px solid var(--ln);border-radius:12px;overflow:hid
   </section>
   <section id="v-req" hidden>
     <header class="hd"><div><h1>Shop lists<span class="km">បញ្ជីកម្មង់ពីហាង</span></h1><div class="meta"><span>Weekly lists approved by the Store Managers, urgent requests and customer questions from the Shop app</span></div></div></header>
-    <div class="card"><div class="rqT" id="qTabs" style="padding-top:14px"></div><div class="rqL" id="qList"></div></div>
+    <div class="card"><div class="rqT" id="qTabs" role="tablist" aria-label="Shop lists"></div><div class="rqL" id="qList"></div></div>
   </section>
   <section id="v-rules" hidden>
     <header class="hd"><div><h1>Order rules<span class="km">លក្ខខណ្ឌកម្មង់</span></h1></div></header>
@@ -1220,7 +1222,7 @@ function renderLists() {
   const {W, by} = waitBySup(), mk = can('od.make'), ed = can('od.req'), A = LISTS.filter(lmine).sort((a, b) => a.mon < b.mon ? 1 : a.mon > b.mon ? -1 : a.br.localeCompare(b.br)), brs = [...new Set(W.map(L => L.br))].sort(), R = allRows() || [], rmap = new Map(R.map(r => [r.pid, r]));
   let h = '';
   if (by.size) {
-    h += '<div class="sec" style="padding:4px 0 10px"><h3>Waiting for you · ' + pl(W.length, 'approved list') + '</h3>' + (mk ? '<div class="r"><button type="button" class="btn pri" data-lm="*">Create all draft orders</button></div>' : '') + '</div>';
+    h += '<div class="sec" style="padding:4px 0 10px"><h3>' + pl(W.length, 'approved list') + ' to order</h3>' + (mk ? '<div class="r"><button type="button" class="btn pri" data-lm="*">Create all draft orders</button></div>' : '') + '</div>';
     [...by.entries()].sort((a, b) => (a[0] || '\uffff').localeCompare(b[0] || '\uffff')).forEach(([sup, m]) => {
       h += '<div class="card" style="margin-bottom:12px"><div class="sec"><h3>' + esc(sup || 'No supplier') + ' <small style="font-weight:500;color:var(--mut)">' + pl(m.size, 'product') + '</small></h3>' + (mk ? '<div class="r"><button type="button" class="btn" data-lm="' + esc(sup) + '">Create draft order</button></div>' : '') + '</div><div class="tw sc slt"><table class="t"><thead><tr><th>Product</th>' + brs.map(b => '<th class="n">' + esc(b) + '<br><small>pcs asked</small></th>').join('') + '<th class="n">Total</th></tr></thead><tbody>' +
         [...m.values()].sort((a, b) => (a.n || '').localeCompare(b.n || '')).map(x => { const r = rmap.get(x.pid), it = X.byId.get(x.pid) || {name: x.n, bc: x.bc}, tot = brs.reduce((a, b) => a + ((x.per[b] || {}).q || 0), 0);
@@ -1230,8 +1232,9 @@ function renderLists() {
     });
   }
   /* the filters and the time stay when a snapshot arrives: only the parts inside are drawn again */
-  if (!$('#lsFp')) $('#qList').innerHTML = '<div id="lsWait"></div>' + lsShell();
-  $('#lsWait').innerHTML = h; lsRes();
+  if (qTab === 'wait') { $('#qList').innerHTML = h || '<div class="emp"><b>Nothing to order</b>When a Store Manager approves a weekly list, it shows here.<button type="button" class="btn sm" data-qgo="lists" style="margin-top:10px">See all shop lists</button></div>'; return }
+  if (!$('#lsFp')) $('#qList').innerHTML = lsShell();
+  lsRes();
 }
 /* ---- All shop lists: search, status, outlet and time at the left, like the POS; Today by default ---- */
 const LF = {q: '', st: '', br: '', p: 'today', a: 0, b: 0, n: 30, tp: false};
@@ -1275,7 +1278,7 @@ function lsRes() {
     (!q || (L.br + ' ' + dmy(L.mon) + ' ' + lLines(L).map(l => l.n + ' ' + (l.bc || '')).join(' ')).toLowerCase().includes(q))).sort((x, y) => y.a.t - x.a.t);
   const row = ({L, a}) => { const st = listSt(L), old = L.mon < cur && empty(L) && !done(L), k = old ? '' : whoDue(L.st), late = !old && lateL(L), Ls = lLines(L), on = Ls.filter(l => l.q > 0), back = (L.log || []).slice().reverse().find(x => x.note), open = lOpen === L.id;
     return '<tr' + (open ? ' class="on"' : '') + '><td data-l="Shop list"><b class="v">' + esc(L.br) + '</b><span class="bc">Week of ' + dmy(L.mon) + '</span></td>' +
-      '<td data-l="Status">' + (old ? '<span class="lsS sC">Empty, not used</span>' : '<span class="lsS ' + (st === 'approved' ? 'sA' : st === 'ordered' || st === 'received' ? 'sO' : /back/.test(st) ? 'sB' : 'sC') + '">' + lsName(st) + '</span>') + (late ? ' <span class="lsS sB">Late</span>' : '') + (k ? '<small>' + (k === 's' ? 'staff send by ' : k === 'm' ? 'manager approves by ' : 'order by ') + dueTx(listDue(L)[k]) + '</small>' : '') + '</td>' +
+      '<td data-l="Status">' + (old ? '<span class="pill lsS sC"><i></i>Empty, not used</span>' : '<span class="pill lsS ' + (st === 'approved' ? 'sA' : st === 'ordered' || st === 'received' ? 'sO' : /back/.test(st) ? 'sB' : 'sC') + '"><i></i>' + lsName(st) + '</span>') + (late ? ' <span class="pill lsS sB"><i></i>Late</span>' : '') + (k ? '<small>' + (k === 's' ? 'staff send by ' : k === 'm' ? 'manager approves by ' : 'order by ') + dueTx(listDue(L)[k]) + '</small>' : '') + '</td>' +
       '<td class="n lsP" data-l="Products"><b class="v">' + nf(on.length) + '</b><span class="mo"> ' + (on.length === 1 ? 'product' : 'products') + '</span></td>' +
       '<td class="lsW2" data-l="Last change">' + at(a.t) + (a.by ? '<small>' + esc(a.by) + '</small>' : '') + (back ? '<small class="lsN">“' + esc(back.note) + '”</small>' : '') + '</td>' +
       '<td class="ac"><button type="button" class="btn sm" data-lx="' + esc(L.id) + '">' + (open ? 'Hide products' : 'See products') + '</button>' + (ed && L.st === 'approved' ? '<button type="button" class="btn sm dang" data-lb="' + esc(L.id) + '">Send back</button>' : '') + '</td></tr>' +
@@ -1336,31 +1339,33 @@ async function makeFromLists(only) {
 }
 
 /* ---- shop requests and what customers asked for (from the Shop app) ---- */
-const QST = [['lists', 'Shop lists', 'បញ្ជីហាង'], ['urg', 'Urgent', 'បន្ទាន់'], ['ask', 'Customer asked', 'អតិថិជនសួរ']];
-const RQS = {new: ['New', 'sA'], seen: ['Seen', 'sA'], yes: ['Will order', 'sA'], no: ['Not ordered', 'sC'], done: ['Done', 'sO']};
-let qTab = 'lists';
+const QST = [['wait', 'To order', 'ត្រូវកម្មង់'], ['lists', 'All shop lists', 'បញ្ជីទាំងអស់'], ['urg', 'Urgent', 'បន្ទាន់'], ['ask', 'Customer asked', 'អតិថិជនសួរ']];
+const RQS = {new: ['New', 'sA'], seen: ['Seen', 'sA'], yes: ['Will order', 'sW'], no: ['Not ordered', 'sC'], done: ['Done', 'sO']};
+/* the page opens on the tab used last time */
+let qTab = QST.some(x => x[0] === lsG('bt_qtab')) ? lsG('bt_qtab') : 'wait';
 /* open ones first; finished ones fold away at the bottom */
 const rqFold = (n, h) => n ? '<details class="rqF"><summary>Finished · ' + nf(n) + '</summary><div class="rqL">' + h + '</div></details>' : '';
 function renderReq() {
   const mine = q => OUTS.includes(q.br), R = REQ.filter(mine), A = ASK.filter(mine), ed = can('od.req'), opn = q => q.st !== 'no' && q.st !== 'done';
-  const cnt = k => k === 'lists' ? LISTS.filter(L => lmine(L) && L.st === 'approved').length : k === 'ask' ? A.filter(a => a.st !== 'done').length : R.filter(opn).length;
-  $('#qTabs').innerHTML = QST.map(x => { const c = cnt(x[0]); return '<button type="button" data-qt="' + x[0] + '" aria-pressed="' + (qTab === x[0]) + '">' + x[1] + ' <span class="km" style="font-weight:500">' + x[2] + '</span>' + (c ? '<i class="qn">' + nf(c) + '</i>' : '') + '</button>' }).join('');
-  if (qTab === 'lists') return renderLists();
+  const cnt = k => k === 'lists' ? -1 : k === 'wait' ? LISTS.filter(L => lmine(L) && L.st === 'approved').length : k === 'ask' ? A.filter(a => a.st !== 'done').length : R.filter(opn).length;
+  $('#qTabs').innerHTML = QST.map(x => { const c = cnt(x[0]); return '<button type="button" role="tab" data-qt="' + x[0] + '" aria-selected="' + (qTab === x[0]) + '"><span>' + x[1] + '</span><span class="qk"><span class="km">' + x[2] + '</span>' + (c < 0 ? '' : '<i class="qn' + (c ? ' on' : '') + '">' + nf(c) + '</i>') + '</span></button>' }).join('');
+  if (qTab === 'wait' || qTab === 'lists') return renderLists();
   const nw = (a, b) => (b.upd || b.at) - (a.upd || a.at);
   if (qTab === 'ask') {
-    const one = a => '<div class="rqI"><span class="pic no">' + ic('user') + '</span><div class="tx"><b>' + esc(a.txt) + (a.q ? ' · ' + nf(a.q) + ' pcs' : '') + '</b><small><b style="display:inline">' + esc(a.br) + '</b> · ' + esc(a.by || '') + ' · ' + at(a.at) + '</small>' + (a.note ? '<small>“' + esc(a.note) + '”</small>' : '') + (a.st === 'done' ? '<small><span class="lsS sO">Done</span>' + (a.ans ? esc(a.ans) : '') + '</small>' : '') + '</div>' + (ed && a.st !== 'done' ? '<div class="ac"><button type="button" class="btn sm pri" data-ad="' + a.id + '">Done</button></div>' : '') + '</div>';
+    const one = a => '<div class="rqI"><span class="pic no">' + ic('user') + '</span><div class="tx"><b>' + esc(a.txt) + (a.q ? ' · ' + nf(a.q) + ' pcs' : '') + '</b><small><b style="display:inline">' + esc(a.br) + '</b> · ' + esc(a.by || '') + ' · ' + at(a.at) + '</small>' + (a.note ? '<small>“' + esc(a.note) + '”</small>' : '') + (a.st === 'done' ? '<small><span class="pill lsS sO"><i></i>Done</span>' + (a.ans ? esc(a.ans) : '') + '</small>' : '') + '</div>' + (ed && a.st !== 'done' ? '<div class="ac"><button type="button" class="btn sm pri" data-ad="' + a.id + '">Done</button></div>' : '') + '</div>';
     const O = A.filter(a => a.st !== 'done').sort(nw), D = A.filter(a => a.st === 'done').sort(nw);
     $('#qList').innerHTML = (O.length ? O.map(one).join('') : '<div class="emp"><b>Nothing open</b>When a customer asks for a product the shop does not have, it shows here.</div>') + rqFold(D.length, D.map(one).join(''));
     return;
   }
   const one = q => { const it = X.byId.get(q.pid) || {name: q.name || 'Product ' + q.pid, bc: q.bc || ''}, k = packOf(it) || 1, stk = X.stock[q.br] ? +X.stock[q.br][q.pid] || 0 : null, S = RQS[q.st] || RQS.new, o = opn(q);
-    return '<div class="rqI">' + (it.pid ? picH(it) : '<span class="pic no">' + ic('cube') + '</span>') + '<div class="tx"><span class="lsS ' + S[1] + '">' + S[0] + '</span><b>' + esc(it.name) + '</b><small><b style="display:inline">' + esc(q.br) + '</b> asks <b style="display:inline">' + (k > 1 ? n1(q.q / k) + ' ctn (' + nf(q.q) + ' pcs)' : nf(q.q) + ' pcs') + '</b>' + (o && stk != null ? ' · stock now ' + nf(stk) + ' pcs' : '') + '</small><small>' + esc(q.by || '') + ' · ' + at(q.at) + '</small>' + (q.note ? '<small>“' + esc(q.note) + '”</small>' : '') + (q.why ? '<small>Answer: ' + esc(q.why) + '</small>' : '') + (q.st === 'done' && q.ono ? '<small>Ordered in <b style="display:inline">' + esc(q.ono) + '</b></small>' : '') + '</div>' +
+    return '<div class="rqI">' + (it.pid ? picH(it) : '<span class="pic no">' + ic('cube') + '</span>') + '<div class="tx"><span class="pill lsS ' + S[1] + '"><i></i>' + S[0] + '</span><b>' + esc(it.name) + '</b><small><b style="display:inline">' + esc(q.br) + '</b> asks <b style="display:inline">' + (k > 1 ? n1(q.q / k) + ' ctn (' + nf(q.q) + ' pcs)' : nf(q.q) + ' pcs') + '</b>' + (o && stk != null ? ' · stock now ' + nf(stk) + ' pcs' : '') + '</small><small>' + esc(q.by || '') + ' · ' + at(q.at) + '</small>' + (q.note ? '<small>“' + esc(q.note) + '”</small>' : '') + (q.why ? '<small>Answer: ' + esc(q.why) + '</small>' : '') + (q.st === 'done' && q.ono ? '<small>Ordered in <b style="display:inline">' + esc(q.ono) + '</b></small>' : '') + '</div>' +
       (o ? '<div class="ac"><button type="button" class="btn sm" data-qs="' + q.id + '" data-v="see">See in Suggest order</button>' + (ed ? (q.st !== 'yes' ? '<button type="button" class="btn sm pri" data-qs="' + q.id + '" data-v="yes">Will order</button>' : '<button type="button" class="btn sm pri" data-qs="' + q.id + '" data-v="done">Done</button>') + '<button type="button" class="btn sm dang" data-qs="' + q.id + '" data-v="no">Not ordered</button>' : '') + '</div>' : '') + '</div>' };
   /* waiting for an answer first, then the ones you will order */
   const O = R.filter(opn).sort((a, b) => (a.st === 'yes') - (b.st === 'yes') || b.at - a.at), D = R.filter(q => !opn(q)).sort(nw);
   $('#qList').innerHTML = (O.length ? O.map(one).join('') : '<div class="emp"><b>No urgent requests</b>When a shop needs one product before the weekly order, it shows here.</div>') + rqFold(D.length, D.map(one).join(''));
 }
-$('#qTabs').addEventListener('click', e => { const b = e.target.closest('[data-qt]'); if (b) { qTab = b.dataset.qt; renderReq() } });
+$('#qList').addEventListener('click', e => { const b = e.target.closest('[data-qgo]'); if (b) { qTab = b.dataset.qgo; lsS('bt_qtab', qTab); renderReq() } });
+$('#qTabs').addEventListener('click', e => { const b = e.target.closest('[data-qt]'); if (b) { qTab = b.dataset.qt; lsS('bt_qtab', qTab); renderReq() } });
 $('#qList').addEventListener('click', async e => {
   const a = e.target.closest('[data-ad]'); if (a) { const ans = await askText('Done', 'What did you do? (optional, the shop sees it)'); if (ans == null) return; try { await fdb.collection('asks').doc(a.dataset.ad).set({st: 'done', ans, upd: Date.now(), updBy: uid()}, {merge: true}); toast('Done') } catch (er) { dErr(er) } return }
   const b = e.target.closest('[data-qs]'); if (!b) return; const q = REQ.find(x => x.id === b.dataset.qs); if (!q) return; const v = b.dataset.v;
