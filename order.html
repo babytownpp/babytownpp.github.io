@@ -549,7 +549,12 @@ table.t tbody tr td:first-child{box-shadow:none!important}
 .lsTg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lsTg>div{display:grid;gap:6px;align-content:start}.lsTg .btn{justify-content:flex-start}.lsTg .btn.on{border-color:var(--ac);background:var(--ac2);color:#0E7C7D}
 .lsTc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;border-top:1px solid var(--ln2);padding-top:12px}.lsTc h5{grid-column:1/-1}.lsTc label{font-size:13px;font-weight:600;color:var(--ink2);display:grid;gap:4px}.lsTa{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
 table.lsx td{vertical-align:top}table.lsx td small{display:block;color:var(--mut)}table.lsx td.ac{text-align:right;white-space:nowrap}table.lsx td.ac .btn{margin-left:6px}.lsN{max-width:260px}
-table.lsx tr.on>td{background:var(--ac2)}table.lsx tr.lsL>td{padding-top:0;background:var(--ac2)}table.lsx tr.lsL table.t th{position:static}
+.lsS{display:inline-block;margin:2px 4px 2px 0;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.lsS.sA{background:#FFF6E3;color:#7A4A0C}.lsS.sO{background:#EAF7EF;color:#1F6B40}.lsS.sB{background:#FFF0F3;color:#9E2F45}.lsS.sC{background:#F2F4F7;color:#475467}
+table.lsx .mo{display:none}
+table.lsx tr.on>td,table.lsx tr.on:hover>td{background:#fff;border-bottom:0}table.lsx tr.on>td:first-child{box-shadow:inset 3px 0 0 #7FD4D5!important}
+table.lsx tr.lsL>td{padding-top:0;background:#fff!important;box-shadow:inset 3px 0 0 #7FD4D5!important}table.lsx tr.lsL table.t th{position:static;background:#F6F8F9}
+table.lsx tr.lsL .sll{border:1px solid var(--ln);border-radius:12px;overflow:hidden}table.lsx tr.lsL .sll>p{padding:0 18px 10px}
 .lnh summary{cursor:pointer;font-size:13px;font-weight:700;color:#0E7C7D;margin-top:2px}.nt small{display:block;color:var(--mut)}
 .lsMo{padding:12px;text-align:center}
 @media(max-width:760px){
@@ -566,11 +571,39 @@ table.lsx tr.on>td{background:var(--ac2)}table.lsx tr.lsL>td{padding-top:0;backg
   .lsW{display:block}.lsW .fp{margin-bottom:12px}.lsW .fp:not(.open) .fs.lsTm{display:block}
   table.lsx td{overflow-wrap:anywhere}
   .lsTp{position:static;width:auto;margin-top:8px;box-shadow:none}.lsTg,.lsTc{grid-template-columns:1fr 1fr}
-  table.lsx>tbody>tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:12px 14px;border-bottom:1px solid var(--ln)}
-  table.lsx>tbody>tr>td{display:block;padding:0!important;border:0!important;text-align:left!important;background:none!important}table.lsx>tbody>tr.on,table.lsx>tbody>tr.lsL{background:var(--ac2)}
-  table.lsx>tbody>tr>td[data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--mut);line-height:1.3;margin-bottom:2px}
-  table.lsx td.ac{grid-column:1/-1;display:flex;gap:8px}table.lsx td.ac .btn{flex:1;margin:0;min-height:44px}
-  table.lsx>tbody>tr.lsL{display:block;padding:0 0 8px}table.lsx>tbody>tr.lsL>td{display:block}
+  /* one card per list: outlet and week, status, products and last change, then the buttons */
+  .lsM{background:none;border:0;box-shadow:none}.lsM>.sec{padding:4px 2px 10px;border:0}
+  table.lsx>tbody{display:grid;gap:10px}
+  table.lsx>tbody>tr{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"a a" "b b" "c d" "e e";gap:6px 12px;padding:14px;border:1px solid var(--ln);border-radius:18px;background:#fff;box-shadow:var(--sh)}
+  table.lsx>tbody>tr>td{display:block;padding:0!important;border:0!important;text-align:left!important;background:none!important;box-shadow:none!important}
+  table.lsx>tbody>tr>td:nth-child(1){grid-area:a}table.lsx>tbody>tr>td:nth-child(1) b.v{display:inline;font-size:17px}table.lsx>tbody>tr>td:nth-child(1) .bc{display:inline;margin-left:8px}
+  table.lsx>tbody>tr>td:nth-child(2){grid-area:b}table.lsx>tbody>tr>td:nth-child(2) small{display:inline;margin-left:4px;white-space:normal}
+  table.lsx td.lsP{grid-area:c;font-size:14px;color:var(--ink2)}table.lsx td.lsP b.v{display:inline;font-size:14px}table.lsx .mo{display:inline}
+  table.lsx td.lsW2{grid-area:d;font-size:14px;color:var(--ink2);text-align:right!important}table.lsx td.lsW2 small{display:inline;margin-left:4px}table.lsx td.lsW2 small.lsN{display:block;margin:2px 0 0;max-width:none}
+  table.lsx td.ac{grid-area:e;display:flex;gap:8px;margin-top:4px}table.lsx td.ac .btn{flex:1;margin:0;min-height:44px}
+  table.lsx>tbody>tr.on{border-color:#7FD4D5;border-bottom-left-radius:0;border-bottom-right-radius:0;box-shadow:none}
+  table.lsx>tbody>tr.lsL{display:block;margin-top:-11px;padding:0 0 4px;border:1px solid #7FD4D5;border-top:1px dashed var(--ln);border-radius:0 0 18px 18px;background:#fff}table.lsx>tbody>tr.lsL>td{display:block}
+  table.lsx tr.lsL .sll{border:0;border-radius:0}
+  table.lsx tr.lsL>td>.sll>p{padding:0 14px 8px}
+  /* one product: name and the quantity now on the first line, staff and manager on the second, the note under it */
+  .sll tbody tr{display:flex!important;flex-wrap:wrap;align-items:baseline;gap:2px 14px;padding:12px 14px!important}
+  .sll tbody td:first-child{flex:1 1 calc(100% - 110px);order:0}.sll tbody td:first-child b.v{font-size:15px}
+  .sll tbody td:nth-child(4){order:1;flex:0 0 auto;text-align:right!important}.sll tbody td:nth-child(4)::before{display:none!important}.sll tbody td:nth-child(4) b.v{font-size:17px}.sll tbody td:nth-child(4) b.v small{font-weight:600}
+  .sll tbody td:nth-child(2),.sll tbody td:nth-child(3),.sll tbody td:nth-child(5){order:2;flex:0 0 auto;font-size:13px;color:var(--mut)}
+  .sll tbody td:nth-child(2)::before,.sll tbody td:nth-child(3)::before,.sll tbody td:nth-child(5)::before{display:inline!important;font-size:13px!important;font-weight:600!important;margin-right:4px}
+  .sll tbody td:nth-child(2) small,.sll tbody td:nth-child(3) small,.sll tbody td:nth-child(5) small{display:none!important}
+  .sll tbody td.z{display:none!important}
+  .sll td.nt{order:3;flex:1 1 100%;font-size:13px}
+  /* waiting for you: the shop's box and its cartons on one line */
+  .slt tbody tr{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 14px}
+  .slt tbody td:first-child{flex:1 1 100%}
+  .slt tbody td[data-l]:not(.tot){display:flex!important;flex-wrap:wrap;align-items:center;gap:2px 8px}.slt tbody td[data-l]:not(.tot)::before{margin:0!important;flex:1 1 100%}
+  .slt tbody td[data-l]:not(.tot) small{display:inline!important}
+  .slt .ni{width:84px!important;max-width:none}
+  .slt td.tot{margin-left:auto;text-align:right!important}
+  /* the tabs stay on one line and slide sideways */
+  .rqT{flex-wrap:nowrap!important;overflow-x:auto;padding:0 14px 4px!important;scrollbar-width:none}.rqT::-webkit-scrollbar{display:none}.rqT button{flex:none;min-height:40px}
+  table.lsx tr.on>td:first-child,table.lsx tr.lsL>td{box-shadow:none!important}
 }
 @media(max-width:400px){main{padding-left:8px;padding-right:8px}.slt tbody tr,.sll tbody tr{padding:10px;grid-template-columns:1fr 1fr}.rqI{padding:10px}.lsg h3{font-size:15px}}
 @media(max-width:760px){.rqI .ac{flex:1 1 100%;justify-content:flex-start;border-top:1px dashed var(--line);padding-top:10px}.rqI .ac .btn{flex:1 1 auto}}
@@ -1240,11 +1273,11 @@ function lsRes() {
     (!q || (L.br + ' ' + dmy(L.mon) + ' ' + lLines(L).map(l => l.n + ' ' + (l.bc || '')).join(' ')).toLowerCase().includes(q))).sort((x, y) => y.a.t - x.a.t);
   const row = ({L, a}) => { const st = listSt(L), old = L.mon < cur && empty(L) && !done(L), k = old ? '' : whoDue(L.st), late = !old && lateL(L), Ls = lLines(L), on = Ls.filter(l => l.q > 0), back = (L.log || []).slice().reverse().find(x => x.note), open = lOpen === L.id;
     return '<tr' + (open ? ' class="on"' : '') + '><td data-l="Shop list"><b class="v">' + esc(L.br) + '</b><span class="bc">Week of ' + dmy(L.mon) + '</span></td>' +
-      '<td data-l="Status">' + (old ? '<span class="xt cp">Empty, not used</span>' : '<span class="xt ' + (st === 'approved' ? 'rq' : st === 'ordered' || st === 'received' ? 'cp' : /back/.test(st) ? 'ex' : 'cp') + '">' + lsName(st) + '</span>') + (late ? ' <span class="xt ex gone">Late</span>' : '') + (k ? '<small>' + (k === 's' ? 'staff send by ' : k === 'm' ? 'manager approves by ' : 'order by ') + dueTx(listDue(L)[k]) + '</small>' : '') + '</td>' +
-      '<td class="n" data-l="Products"><b class="v">' + nf(on.length) + '</b></td>' +
-      '<td data-l="Last change">' + at(a.t) + (a.by ? '<small>' + esc(a.by) + '</small>' : '') + (back ? '<small class="lsN">“' + esc(back.note) + '”</small>' : '') + '</td>' +
-      '<td class="ac"><button type="button" class="btn sm" data-lx="' + esc(L.id) + '">' + (open ? 'Hide lines' : 'See lines') + '</button>' + (ed && L.st === 'approved' ? '<button type="button" class="btn sm dang" data-lb="' + esc(L.id) + '">Send back</button>' : '') + '</td></tr>' +
-      (open ? '<tr class="lsL"><td colspan="5"><div class="tw sc sll"><table class="t"><thead><tr><th>Product</th><th class="n">Staff</th><th class="n">Manager</th><th class="n">Now</th><th class="n">Ordered</th><th>Note and changes</th></tr></thead><tbody>' + Ls.sort((a, b) => (a.n || '').localeCompare(b.n || '')).map(l => { const c = q => q == null ? '–' : nf(q) + ' pcs' + ((l.k || 1) > 1 ? '<small>' + n1(q / l.k) + ' ctn</small>' : ''); return '<tr><td><b class="v">' + esc(l.n) + '</b><span class="bc">' + esc(l.bc || '') + '</span></td><td class="n" data-l="Staff">' + c(l.q0) + '</td><td class="n" data-l="Manager">' + c(l.q1) + '</td><td class="n" data-l="Now"><b class="v">' + c(l.q) + '</b></td><td class="n" data-l="Ordered">' + c(l.q2) + '</td><td class="nt">' + lnNote(l) + '</td></tr>' }).join('') + '</tbody></table><p style="color:var(--mut);font-size:13px;margin:6px 0 0">Quantities in pieces, as the shop asked; cartons underneath.</p></div></td></tr>' : '') };
+      '<td data-l="Status">' + (old ? '<span class="lsS sC">Empty, not used</span>' : '<span class="lsS ' + (st === 'approved' ? 'sA' : st === 'ordered' || st === 'received' ? 'sO' : /back/.test(st) ? 'sB' : 'sC') + '">' + lsName(st) + '</span>') + (late ? ' <span class="lsS sB">Late</span>' : '') + (k ? '<small>' + (k === 's' ? 'staff send by ' : k === 'm' ? 'manager approves by ' : 'order by ') + dueTx(listDue(L)[k]) + '</small>' : '') + '</td>' +
+      '<td class="n lsP" data-l="Products"><b class="v">' + nf(on.length) + '</b><span class="mo"> ' + (on.length === 1 ? 'product' : 'products') + '</span></td>' +
+      '<td class="lsW2" data-l="Last change">' + at(a.t) + (a.by ? '<small>' + esc(a.by) + '</small>' : '') + (back ? '<small class="lsN">“' + esc(back.note) + '”</small>' : '') + '</td>' +
+      '<td class="ac"><button type="button" class="btn sm" data-lx="' + esc(L.id) + '">' + (open ? 'Hide products' : 'See products') + '</button>' + (ed && L.st === 'approved' ? '<button type="button" class="btn sm dang" data-lb="' + esc(L.id) + '">Send back</button>' : '') + '</td></tr>' +
+      (open ? '<tr class="lsL"><td colspan="5"><div class="tw sc sll"><table class="t"><thead><tr><th>Product</th><th class="n">Staff</th><th class="n">Manager</th><th class="n">Now</th><th class="n">Ordered</th><th>Note and changes</th></tr></thead><tbody>' + Ls.sort((a, b) => (a.n || '').localeCompare(b.n || '')).map(l => { const c = q => q == null ? '–' : nf(q) + ' pcs' + ((l.k || 1) > 1 ? '<small>' + n1(q / l.k) + ' ctn</small>' : ''); return '<tr><td><b class="v">' + esc(l.n) + '</b><span class="bc">' + esc(l.bc || '') + '</span></td><td class="n" data-l="Staff">' + c(l.q0) + '</td><td class="n" data-l="Manager">' + c(l.q1) + '</td><td class="n" data-l="Now"><b class="v">' + c(l.q) + '</b></td><td class="n' + (l.q2 == null ? ' z' : '') + '" data-l="Ordered">' + c(l.q2) + '</td><td class="nt">' + lnNote(l) + '</td></tr>' }).join('') + '</tbody></table><p style="color:var(--mut);font-size:13px;margin:6px 0 0">Quantities in pieces, as the shop asked; cartons underneath.</p></div></td></tr>' : '') };
   $('#lsC').textContent = '· ' + pl(F.length, 'list') + ' · ' + lfName();
   $('#lsR').innerHTML = F.length ? '<div class="tw"><table class="t lsx"><thead><tr><th>Shop list</th><th>Status</th><th class="n">Products</th><th>Last change</th><th></th></tr></thead><tbody>' + F.slice(0, LF.n).map(row).join('') + '</tbody></table></div>' +
       (F.length > LF.n ? '<div class="lsMo"><button type="button" class="btn" data-lmo="1">Show ' + Math.min(LF.n, F.length - LF.n) + ' more of ' + nf(F.length - LF.n) + '</button></div>' : '')
