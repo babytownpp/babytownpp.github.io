@@ -359,18 +359,34 @@ body.hasbar .toast{bottom:92px}
 @media print{
   body{background:#fff}
   body>*:not(#pr){display:none!important}
-  #pr{display:block;font-size:12px;color:#000}
-  #pr h1{font-size:20px}
-  #pr .ph{display:flex;justify-content:space-between;gap:20px;margin-bottom:14px}
-  #pr .ph div{font-size:12.5px;line-height:1.6}
-  #pr table{width:100%;border-collapse:collapse}
-  #pr th,#pr td{border:1px solid #98a2b3;padding:6px 8px;text-align:left}
-  #pr th{background:#E6F7F7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  #pr .n{text-align:right}
+  body::before,body::after{display:none!important}
+  #pr{display:block;font-size:12px;color:#1D2939;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #pr .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:12px;border-bottom:3px solid #7FD4D5}
+  #pr .poL img{width:52mm;height:auto;display:block}
+  #pr .poT{text-align:right}
+  #pr h1{margin:2px 0 8px;font-size:22px;letter-spacing:.06em;color:#1D2939}
+  #pr table.poM{margin-left:auto;border-collapse:collapse;width:auto}
+  #pr table.poM th,#pr table.poM td{border:0;padding:2px 0 2px 14px;font-size:12.5px;text-align:right;background:none}
+  #pr table.poM th{font-weight:600;color:#667085}
+  #pr .poP{display:grid;grid-template-columns:1.4fr 1.4fr 1fr;gap:12px;margin:14px 0}
+  #pr .poP>div{border:1px solid #D0D5DD;border-radius:8px;padding:8px 10px;line-height:1.5}
+  #pr h5{margin:0 0 2px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#667085}
+  #pr table.poI{width:100%;border-collapse:collapse}
+  #pr table.poI th,#pr table.poI td{border:1px solid #98A2B3;padding:6px 8px;text-align:left;vertical-align:top}
+  #pr table.poI th{background:#E6F7F7;font-size:11.5px}
+  #pr table.poI th small{font-weight:500}
+  #pr table.poI tfoot td{background:#F2F4F7}
+  #pr td small{display:block;color:#667085;font-size:10.5px;margin-top:1px}
+  #pr .n{text-align:right!important;white-space:nowrap}
+  #pr .c{text-align:center!important;white-space:nowrap}
   #pr tr{break-inside:avoid}
-  #pr .sg2{display:flex;gap:60px;margin-top:48px}
-  #pr .sg2 div{flex:1;border-top:1px solid #000;padding-top:6px}
-  @page{size:A4;margin:14mm}
+  #pr thead{display:table-header-group}
+  #pr .poN{margin-top:12px;border:1px solid #D0D5DD;border-radius:8px;padding:8px 10px}
+  #pr .poSg{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px;break-inside:avoid}
+  #pr .poSg div{border-top:1px solid #1D2939;padding-top:6px;font-size:11.5px}
+  #pr .poSg span{display:block;color:#667085}
+  #pr .poSg b{display:block;margin-top:2px;min-height:16px}
+  @page{size:A4;margin:12mm}
 }
 
 /* Suggest order: status pills in the Products bar, money in a pink pill */
@@ -1109,21 +1125,39 @@ $('#oDet').addEventListener('click', async e => {
     case 'print': printO(o); break;
   }
 });
+/* the PO goes to the supplier in cartons; a supplier set to pieces in Order rules (TBW-Tunsay Baby by default) gets pieces */
+const poU = sup => { const u = (RULES.sup[sup] || {}).u; return u === 'pcs' || u === 'ctn' ? u : /^TBW\b/i.test(sup || '') ? 'pcs' : 'ctn' };
+/* a quantity as the supplier reads it: "6 ctn", "5 ctn + 10 pcs" (not a full carton) or "24 pcs" */
+const poQ = (T, k, u) => { if (u === 'pcs' || !(k > 1)) return nf(T) + ' pcs'; const c = Math.floor(T / k), r = T - c * k; return (c ? nf(c) + ' ctn' : '') + (r ? (c ? ' + ' : '') + nf(r) + ' pcs' : '') };
+/* the whole order: full cartons plus loose pieces, or only pieces for a piece supplier */
+const poTot = o => { const L = o.lines.filter(l => sumQ(l.q) > 0), pcs = L.reduce((a, l) => a + sumQ(l.q), 0); if (poU(o.sup) === 'pcs') return nf(pcs) + ' pcs';
+  const ctn = L.reduce((a, l) => a + (l.k > 1 ? Math.floor(sumQ(l.q) / l.k) : 0), 0), loose = pcs - L.reduce((a, l) => a + (l.k > 1 ? Math.floor(sumQ(l.q) / l.k) * l.k : 0), 0);
+  return (ctn ? nf(ctn) + ' ctn' : '') + (loose ? (ctn ? ' + ' : '') + nf(loose) + ' pcs' : '') + (ctn ? ' (' + nf(pcs) + ' pcs)' : '') };
 function msgOf(o) {
   const multi = o.br.length > 1, co = $('#bName').textContent;
   return [co + ' · Order ' + o.no, o.sup ? 'To: ' + o.sup : '', 'Date: ' + dmy(ymd(o.oat || o.at)) + (o.exp ? ' · Deliver by: ' + dmy(o.exp) : ''), ''].filter((x, i) => x || i === 3).join('\n') + '\n' +
-    o.lines.filter(l => sumQ(l.q) > 0).map((l, i) => { const T = sumQ(l.q), f = l.k > 1 && T % l.k === 0; return (i + 1) + '. ' + l.n + '\n   ' + l.bc + ' : ' + (f ? nf(T / l.k) + ' ctn (' + nf(T) + ' pcs)' : nf(T) + ' pcs') + (multi ? '  [' + o.br.map(b => short(b) + ' ' + nf(l.q[b])).join(' · ') + ']' : '') }).join('\n') +
-    '\n\nTotal: ' + pl(o.lines.filter(l => sumQ(l.q) > 0).length, 'product') + ' · ' + nf(oPcs(o)) + ' pcs' + (o.note ? '\nNote: ' + o.note : '');
+    o.lines.filter(l => sumQ(l.q) > 0).map((l, i) => { const T = sumQ(l.q), u = poU(o.sup); return (i + 1) + '. ' + l.n + '\n   ' + l.bc + ' : ' + poQ(T, l.k, u) + (u === 'ctn' && l.k > 1 ? ' (' + nf(T) + ' pcs)' : '') + (multi ? '  [' + o.br.map(b => short(b) + ' ' + nf(l.q[b])).join(' · ') + ']' : '') }).join('\n') +
+    '\n\nTotal: ' + pl(o.lines.filter(l => sumQ(l.q) > 0).length, 'product') + ' · ' + poTot(o) + (o.note ? '\nNote: ' + o.note : '');
 }
 async function copyTx(t) {
   try { await navigator.clipboard.writeText(t) } catch (e) { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove() }
   toast('Copied. Paste it in Telegram to the supplier.');
 }
 function printO(o) {
-  const multi = o.br.length > 1, L = o.lines.filter(l => sumQ(l.q) > 0);
-  $('#pr').innerHTML = '<div class="ph"><div><h1>Purchase order</h1><b>' + esc($('#bName').textContent) + '</b><br>Outlet: ' + o.br.map(esc).join(' + ') + '</div><div style="text-align:right"><b style="font-size:15px">' + esc(o.no) + '</b><br>Supplier: ' + esc(o.sup || '–') + '<br>Date: ' + dmy(ymd(o.oat || o.at)) + '<br>Deliver by: ' + (dmy(o.exp) || '–') + '</div></div><table><thead><tr><th>#</th><th>Barcode</th><th>Product</th>' + (multi ? o.br.map(b => '<th class="n">' + esc(b) + '</th>').join('') : '') + '<th class="n">Pieces</th><th class="n">Cartons</th></tr></thead><tbody>' +
-    L.map((l, i) => { const T = sumQ(l.q); return '<tr><td>' + (i + 1) + '</td><td>' + esc(l.bc) + '</td><td>' + esc(l.n) + '</td>' + (multi ? o.br.map(b => '<td class="n">' + nf(l.q[b]) + '</td>').join('') : '') + '<td class="n"><b>' + nf(T) + '</b></td><td class="n">' + (l.k > 1 ? Math.round(T / l.k * 100) / 100 : '–') + '</td></tr>' }).join('') + '<tr><td colspan="3"><b>Total</b></td>' + (multi ? o.br.map(b => '<td class="n">' + nf(L.reduce((a, l) => a + (+l.q[b] || 0), 0)) + '</td>').join('') : '') + '<td class="n"><b>' + nf(oPcs(o)) + '</b></td><td class="n">' + ctnT(o) + '</td></tr></tbody></table>' + (o.note ? '<p>Note: ' + esc(o.note) + '</p>' : '') + '<div class="sg2"><div>Ordered by: ' + esc(o.by) + '</div><div>Supplier</div></div>';
-  const t = document.title; document.title = o.no + (o.sup ? ' ' + o.sup : ''); window.print(); document.title = t;
+  const u = poU(o.sup), multi = o.br.length > 1, L = o.lines.filter(l => sumQ(l.q) > 0), co = $('#bName').textContent, c = can('od.cost') && L.some(l => l.c > 0);
+  /* unit price per carton for a carton supplier, per piece for a piece supplier */
+  const up = l => !(l.c > 0) ? '–' : usd(u === 'ctn' && l.k > 1 ? l.c * l.k : l.c), amt = L.reduce((a, l) => a + sumQ(l.q) * (l.c || 0), 0);
+  const pcs = L.reduce((a, l) => a + sumQ(l.q), 0), ctn = L.reduce((a, l) => a + (l.k > 1 ? Math.floor(sumQ(l.q) / l.k) : 0), 0), loose = pcs - L.reduce((a, l) => a + (l.k > 1 ? Math.floor(sumQ(l.q) / l.k) * l.k : 0), 0);
+  $('#pr').innerHTML = '<div class="ph"><div class="poL"><img src="img/logo-babytown-po.png" alt="' + esc(co) + '"></div><div class="poT"><h1>PURCHASE ORDER</h1><table class="poM"><tr><th>PO No.</th><td><b>' + esc(o.no) + '</b></td></tr><tr><th>Date</th><td>' + dmy(ymd(o.oat || o.at)) + '</td></tr><tr><th>Deliver by</th><td>' + (dmy(o.exp) || '–') + '</td></tr></table></div></div>' +
+    '<div class="poP"><div><h5>Supplier</h5><b>' + esc(o.sup || '–') + '</b></div><div><h5>Deliver to</h5><b>' + esc(co) + '</b><br>' + o.br.map(esc).join(', ') + '</div><div><h5>Order in</h5><b>' + (u === 'pcs' ? 'Pieces' : 'Cartons') + '</b></div></div>' +
+    '<table class="poI"><thead><tr><th class="c">No.</th><th>Barcode</th><th>Product</th><th class="c">Pack</th><th class="n">Quantity</th>' + (c ? '<th class="n">Unit price<br><small>per ' + (u === 'pcs' ? 'piece' : 'carton') + '</small></th><th class="n">Amount</th>' : '') + '</tr></thead><tbody>' +
+    L.map((l, i) => { const T = sumQ(l.q); return '<tr><td class="c">' + (i + 1) + '</td><td>' + esc(l.bc) + '</td><td>' + esc(l.n) + (multi ? '<small>' + o.br.filter(b => +l.q[b] > 0).map(b => esc(b) + ' ' + nf(l.q[b]) + ' pcs').join(' · ') + '</small>' : '') + '</td><td class="c">' + (l.k > 1 ? '1 ctn = ' + nf(l.k) + ' pcs' : '–') + '</td><td class="n"><b>' + poQ(T, l.k, u) + '</b>' + (u === 'ctn' && l.k > 1 ? '<small>' + nf(T) + ' pcs</small>' : '') + '</td>' + (c ? '<td class="n">' + up(l) + '</td><td class="n">' + (l.c > 0 ? usd(T * l.c) : '–') + '</td>' : '') + '</tr>' }).join('') +
+    '</tbody><tfoot><tr><td colspan="4"><b>Total</b> · ' + pl(L.length, 'product') + '</td><td class="n"><b>' + (u === 'pcs' ? nf(pcs) + ' pcs' : (ctn ? nf(ctn) + ' ctn' : '') + (loose ? (ctn ? ' + ' : '') + nf(loose) + ' pcs' : '')) + '</b>' + (u === 'ctn' && ctn ? '<small>' + nf(pcs) + ' pcs</small>' : '') + '</td>' + (c ? '<td></td><td class="n"><b>' + usd(amt) + '</b></td>' : '') + '</tr></tfoot></table>' +
+    (o.note ? '<div class="poN"><h5>Note</h5>' + esc(o.note) + '</div>' : '') +
+    '<div class="poSg"><div><span>Prepared by</span><b>' + esc(o.by || '') + '</b></div><div><span>Approved by</span><b>&nbsp;</b></div><div><span>Supplier confirmation</span><b>&nbsp;</b></div></div>';
+  /* print once the logo has loaded, or it can be missing on the first print */
+  const t = document.title, im = $('#pr img'), go = () => { document.title = o.no + (o.sup ? ' ' + o.sup : ''); window.print(); document.title = t };
+  if (im && !im.complete) { im.onload = im.onerror = go } else go();
 }
 
 /* ============================ Excel ============================ */
@@ -1182,9 +1216,9 @@ function renderRules() {
   const cnt = new Map(), now = new Map(); (allRows() || []).forEach(r => { if (r.st === 'skip') return; cnt.set(r.sup, (cnt.get(r.sup) || 0) + 1); if (r.st === 'now') now.set(r.sup, (now.get(r.sup) || 0) + 1) });
   const L = supNames().filter(n => !rq || norm(n).includes(norm(rq))).sort((a, b) => (cnt.get(b) ? 1 : 0) - (cnt.get(a) ? 1 : 0) || a.localeCompare(b)), none = cnt.get('') || 0;
   const inp = (n, k) => { const v = (RULES.sup[n] || {})[k]; return '<input class="ni" type="number" inputmode="numeric" min="' + (k === 'cy' ? 1 : 0) + '" max="120" data-sn="' + esc(n) + '" data-k="' + k + '" value="' + (v == null ? '' : v) + '" placeholder="' + d[k] + '" aria-label="' + esc(n + ' ' + k) + '">' };
-  $('#rTbl').innerHTML = '<thead><tr><th>Supplier</th><th class="n">Products</th><th class="n">Lead time<br>(days)</th><th class="n">Order every<br>(days)</th><th></th></tr></thead><tbody>' +
-    (none && !rq ? '<tr><td><b class="v" style="color:var(--wn)">No supplier</b><small>Uses the default rules</small></td><td class="n"><b class="v">' + nf(none) + '</b></td><td></td><td></td><td class="n"><button type="button" class="btn sm" data-see="-">See products</button></td></tr>' : '') +
-    (L.length ? L.map(n => '<tr><td><b class="v">' + esc(n) + '</b>' + (now.get(n) ? '<small style="color:#b42318">' + pl(now.get(n), 'product') + ' to order now</small>' : '') + '</td><td class="n"><b class="v">' + nf(cnt.get(n) || 0) + '</b></td><td class="n">' + inp(n, 'lt') + '</td><td class="n">' + inp(n, 'cy') + '</td><td class="n" style="white-space:nowrap">' + (cnt.get(n) ? '<button type="button" class="btn sm" data-see="' + esc(n) + '">See products</button>' : RULES.sup[n] ? '<button type="button" class="x" style="display:inline-grid" data-rs="' + esc(n) + '" title="Remove supplier" aria-label="Remove supplier">' + ic('x') + '</button>' : '') + '</td></tr>').join('') : none ? '' : '<tr><td colspan="5" class="emp"><b>No suppliers yet</b>They are read from the stock orders in HangPopok, or add one by hand.</td></tr>') + '</tbody>';
+  $('#rTbl').innerHTML = '<thead><tr><th>Supplier</th><th class="n">Products</th><th class="n">Lead time<br>(days)</th><th class="n">Order every<br>(days)</th><th class="n">PO in</th><th></th></tr></thead><tbody>' +
+    (none && !rq ? '<tr><td><b class="v" style="color:var(--wn)">No supplier</b><small>Uses the default rules</small></td><td class="n"><b class="v">' + nf(none) + '</b></td><td></td><td></td><td></td><td class="n"><button type="button" class="btn sm" data-see="-">See products</button></td></tr>' : '') +
+    (L.length ? L.map(n => '<tr><td><b class="v">' + esc(n) + '</b>' + (now.get(n) ? '<small style="color:#b42318">' + pl(now.get(n), 'product') + ' to order now</small>' : '') + '</td><td class="n"><b class="v">' + nf(cnt.get(n) || 0) + '</b></td><td class="n">' + inp(n, 'lt') + '</td><td class="n">' + inp(n, 'cy') + '</td><td class="n"><select class="ni" style="width:auto" data-sn="' + esc(n) + '" data-k="u" aria-label="' + esc(n) + ' PO in">' + [['ctn', 'Cartons'], ['pcs', 'Pieces']].map(x => '<option value="' + x[0] + '"' + (poU(n) === x[0] ? ' selected' : '') + '>' + x[1] + '</option>').join('') + '</select></td><td class="n" style="white-space:nowrap">' + (cnt.get(n) ? '<button type="button" class="btn sm" data-see="' + esc(n) + '">See products</button>' : RULES.sup[n] ? '<button type="button" class="x" style="display:inline-grid" data-rs="' + esc(n) + '" title="Remove supplier" aria-label="Remove supplier">' + ic('x') + '</button>' : '') + '</td></tr>').join('') : none ? '' : '<tr><td colspan="6" class="emp"><b>No suppliers yet</b>They are read from the stock orders in HangPopok, or add one by hand.</td></tr>') + '</tbody>';
 }
 /* ---- storage limits ---- */
 function renderCaps() {
@@ -1420,7 +1454,9 @@ const saveDef = async e => { const k = e.target.dataset.def; if (!k) return; con
   if (no) { e.target.value = o[k]; return toast(no, true) }
   e.target.value = v; if (k === 't1' && $('#rT2')) $('#rT2').textContent = v + 1; if (v === o[k]) return; RULES.def = Object.assign({}, RULES.def, {[k]: v}); dirty(); try { await fdb.collection('order').doc('rules').set({def: {[k]: v}}, {merge: true}); toast('Saved') } catch (er) { dErr(er) } };
 $('#rDef').addEventListener('change', saveDef); $('#rAbc').addEventListener('change', saveDef); $('#rTop').addEventListener('change', saveDef);
-$('#rTbl').addEventListener('change', async e => { const t = e.target, n = t.dataset.sn; if (!n) return; const k = t.dataset.k, v = t.value === '' ? null : clampN(+t.value, k === 'cy' ? 1 : 0, 120); if (v != null) t.value = v;
+$('#rTbl').addEventListener('change', async e => { const t = e.target, n = t.dataset.sn; if (!n) return;
+  if (t.dataset.k === 'u') { RULES.sup[n] = Object.assign({}, RULES.sup[n], {u: t.value}); try { await fdb.collection('order').doc('rules').set({sup: {[n]: {u: t.value}}}, {merge: true}); toast(n + ': PO in ' + (t.value === 'pcs' ? 'pieces' : 'cartons')) } catch (er) { dErr(er) } return }
+  const k = t.dataset.k, v = t.value === '' ? null : clampN(+t.value, k === 'cy' ? 1 : 0, 120); if (v != null) t.value = v;
   const s = Object.assign({}, RULES.sup[n]); if (v == null) delete s[k]; else s[k] = v; RULES.sup[n] = s; dirty(); try { await fdb.collection('order').doc('rules').set({sup: {[n]: {[k]: v == null ? DEL() : v}}}, {merge: true}); toast('Saved for ' + n) } catch (er) { dErr(er) } });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches && e.target.matches('.ni')) { e.preventDefault(); const L = [...document.querySelectorAll('.ni')], i = L.indexOf(e.target); e.target.blur(); if (L[i + 1] && L[i + 1].isConnected) L[i + 1].focus() } });
 $('#rTbl').addEventListener('click', async e => {
