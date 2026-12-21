@@ -351,11 +351,11 @@ function roomOf(r) {
 }
 /* the product screen, laid out like the 7-11 PDA: the last 7 days down the left, then P, sales a day, PK, TOP, Io, F, M and the O box,
    and SALE and %OUT of the last 4 weeks underneath. Staff type only O (cartons); ENT saves it into the weekly list and opens the next product.
-   I (stock) and F+M−I−Io are for the GM only. */
+   The I row stays but its number is for the GM only, like an empty box on the PDA. */
 function openProd(pid, focus) {
   const r = rowOf(pid); if (!r) return; const k = r.pack > 1 ? r.pack : 1, v = recOf(pid), D = (REC && REC.days) || [], p = r.parts[0], gm = isGM();
   /* F = sales until the next order arrives (lead time + order cycle), M = safety stock, I = stock, Io = ordered and on the way */
-  const F = Math.round(p.target - p.ss), M = Math.round(p.ss), I = Math.max(0, Math.round(p.s)), Io = Math.round(p.coming), G = F + M - I - Io;
+  const F = Math.round(p.target - p.ss), M = Math.round(p.ss), I = Math.max(0, Math.round(p.s)), Io = Math.round(p.coming), G = F + M - I;
   const L = curL(), canList = canStart() && (!L || canEditL(L)), canUrg = can('sh.req'), ln = L && L.lines[pid], mine = mineL(ln), room = roomOf(r);
   const seq = pdaList, ix = seq.indexOf(pid), pv = ix > 0 ? seq[ix - 1] : null, nx = ix >= 0 && ix < seq.length - 1 ? seq[ix + 1] : null;
   const o0 = ln && ln.q > 0 && mine ? Math.round(ln.q / k) : '';
@@ -363,10 +363,12 @@ function openProd(pid, focus) {
   const dayL = d => { const q = d.split('-'), t = new Date(+q[0], +q[1] - 1, +q[2]); return DS[t.getDay()][LANG === 'km' ? 1 : 0] };
   const wk = i => { if (D.length < 7) return ''; const q = D[6].split('-'), t = new Date(+q[0], +q[1] - 1, +q[2] - 7 * i - 6); return pad(t.getDate()) + '/' + pad(t.getMonth() + 1) };
   const oIn = '<input name="q" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="O" value="' + o0 + '">';
-  const mid = [['P', +r.it.price ? usd(r.it.price) : '–'], [T('perDayS'), n2(r.ads)], ['PK', nf(k)], [T('listS'), ln && ln.q > 0 ? ctnN(ln.q, ln.k || 1) : '–'], [T('expS'), r.exp ? dmy2(r.exp.d).slice(0, 5) : '–']]
-    .concat(gm ? [['F+M−I−Io', (G < 0 ? '−' : '') + nf(Math.abs(G))], [T('sugS'), r.sug > 0 ? ctnN(r.sug, k) : '0']] : []);
-  const right = [['TOP', r.top ? nf(r.top) : '–'], ['Io', nf(Io)]].concat(gm ? [['I', nf(I), I <= 0 ? 'red' : '']] : [], [['F', nf(F)], ['M', nf(M)], ['O', oIn, 'o']]);
-  const pair = c => c ? '<div class="l">' + c[0] + '</div><div class="' + (c[2] === 'o' ? 'o' : 'v' + (c[2] ? ' ' + c[2] : '')) + '">' + c[1] + '</div>' : '<div class="l"></div><div class="x"></div>';
+  /* the size as on the PDA (250g): taken from the name, else the POS unit */
+  const sz = (String(r.it.name).match(/(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l|cl|oz|pcs|pc|sheets|m)\b/i) || [])[0] || r.it.u || '–';
+  const mid = [['', esc(sz), 'sz'], ['P', +r.it.price ? usd(r.it.price) : '–'], [T('perDayS'), n2(r.ads)], [T('listS'), ln && ln.q > 0 ? ctnN(ln.q, ln.k || 1) : '–'], [T('expS'), r.exp ? dmy2(r.exp.d).slice(0, 5) : '–'], ['PK', nf(k)], ['F+M−I', (G < 0 ? '−' : '') + nf(Math.abs(G))]];
+  /* I keeps its row, but its number is for the GM only */
+  const right = [gm ? [T('sugS'), r.sug > 0 ? ctnN(r.sug, k) : '0'] : null, ['TOP', r.top ? nf(r.top) : '–'], ['Io', nf(Io)], ['I', gm ? nf(I) : '', gm && I <= 0 ? 'red' : ''], ['F', nf(F)], ['M', nf(M)], ['O', oIn, 'o']];
+  const pair = c => !c ? '<div class="l"></div><div class="x"></div>' : c[2] === 'sz' ? '<div class="v" style="grid-column:span 2;justify-content:flex-start">' + c[1] + '</div>' : '<div class="l">' + c[0] + '</div><div class="' + (c[2] === 'o' ? 'o' : 'v' + (c[2] ? ' ' + c[2] : '')) + '">' + c[1] + '</div>';
   let g = '';
   for (let i = 0; i < 7; i++) g += (D[i] ? '<div class="d">' + dayL(D[i]) + '</div><div class="q">' + nf(v ? v[i] : 0) + '</div>' : '<div class="d">–</div><div class="q">–</div>') + pair(mid[i]) + pair(right[i]);
   const wv = f => [3, 2, 1, 0].map(i => '<div class="v">' + f(i) + '</div>').join('');
@@ -378,21 +380,20 @@ function openProd(pid, focus) {
     '<p class="hint">' + (gm ? T('pdaLegGM') + ' ' : '') + T('pdaLeg').replace('{u}', k > 1 ? T('ctn') + ' (1 = ' + k + ' ' + T('pcs') + ')' : T('pcs')) + '</p>' +
     (room != null ? '<div class="hint' + (room < 1 ? ' warn' : '') + '">' + (room < 1 ? T('noRoom') : T('room') + ' ' + nf(room) + ' ' + (k > 1 ? T('ctn') : T('pcs'))) + '</div>' : '') +
     (ln && ln.q > 0 && !mine ? '<div class="hint">' + T('inList') + ' · <b>' + ctnN(ln.q, ln.k || 1) + '</b>' + (ln.add ? ' · ' + T('addedBy') + ' ' + esc(ln.add) : '') + (ln.sent ? ' · ' + T('sentBy') + ' ' + esc(ln.sent.by) : '') + '</div>' : '') +
-    '<input class="in" name="n" maxlength="200" style="height:40px;margin-top:8px;font-size:14px" placeholder="' + esc(T('note')) + '" value="' + esc(ln && mine ? ln.note || '' : '') + '">' +
     (canList ? '<div class="hint">' + T('toList').replace('{d}', dmy2(L ? L.mon : thisMon())) + '</div>' : canStart() ? '<div class="hint warn">' + T('listLocked') + '</div>' : '') +
     '<div class="pdb"><button type="button" class="btn" data-pv' + (pv == null ? ' disabled' : '') + '>‹ ' + T('prev') + '</button><button type="button" class="btn" data-nx' + (nx == null ? ' disabled' : '') + '>' + T('nextP') + ' ›</button>' +
     (canList ? '<button class="btn pri">' + T('ent') + '</button>' : '<button type="button" class="btn" data-close>' + T('close') + '</button>') + '</div>' +
     (canUrg ? '<button type="button" class="btn" data-go="urg" style="width:100%;margin-top:8px">' + T('urgent') + '</button>' : '') + '</form>');
   const f = $('#oF'); if (focus) f.q.focus();
   const go = async kind => {
-    const n = Math.max(0, Math.round(+f.q.value || 0)), note = f.n.value.trim();
+    const n = Math.max(0, Math.round(+f.q.value || 0));
     if (room != null && n > room && n > (+o0 || 0)) { f.q.value = Math.max(0, room); return toast(room < 1 ? T('noRoom') : T('room') + ' ' + nf(room), true) }
     if (kind === 'urg') { if (n < 1) { f.q.focus(); return toast(T('needO'), true) } closeBox();
-      const d = {br: OUT, pid, name: r.it.name, bc: r.it.bc, q: n * k, pk: k, note, by: ME.name, byId: mineId, at: Date.now(), st: 'new', urgent: true};
+      const d = {br: OUT, pid, name: r.it.name, bc: r.it.bc, q: n * k, pk: k, note: '', by: ME.name, byId: mineId, at: Date.now(), st: 'new', urgent: true};
       try { await fdb.collection('requests').add(d); toast(T('sent')) } catch (er) { dErr(er) } return }
     if (n > 0 || (ln && ln.q > 0 && mine)) {
       let Lc = curL(); if (!Lc) Lc = await startList();
-      if (await setLine(Lc, pid, n * k, {note}) === false) return;
+      if (await setLine(Lc, pid, n * k) === false) return;
       toast(T('added'));
     }
     if (nx != null) openProd(nx, true); else closeBox();
@@ -683,7 +684,7 @@ function setProds(L, t) { const seen = new Set(); L = L.filter(i => !seen.has(i.
 async function loadProds(m) {
   const base = m.imgBase || POS_IMG, ds = await Promise.all(Array.from({length: m.prodChunks || 0}, (_, i) => fdb.collection('pos').doc('prod_' + String(i).padStart(4, '0')).get())), L = [], pk = {};
   ds.forEach(d => J(d.exists ? d.data().j : '[]', []).forEach(p => { if (!p || !p.c) return; if (p.bp && p.x > 1) pk[p.bp] = Math.max(pk[p.bp] || 0, p.x);
-    L.push({pid: p.i, bc: String(p.c), bc2: p.b ? String(p.b) : '', name: p.n || '', group: p.g || '', k: p.k || 0, img: p.m ? (/^https?:/i.test(p.m) ? p.m : base + p.m) : '', price: +p.p || 0, bp: p.bp || 0, off: p.off ? 1 : 0}) }));
+    L.push({pid: p.i, bc: String(p.c), bc2: p.b ? String(p.b) : '', name: p.n || '', group: p.g || '', k: p.k || 0, img: p.m ? (/^https?:/i.test(p.m) ? p.m : base + p.m) : '', price: +p.p || 0, u: p.u || '', bp: p.bp || 0, off: p.off ? 1 : 0}) }));
   L.forEach(i => { if (!i.k && pk[i.pid]) i.k = pk[i.pid] });
   setProds(L, m.prodAt); kSet('prods', {at: m.prodAt, L});
 }
