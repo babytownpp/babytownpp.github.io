@@ -368,7 +368,7 @@ body.hasbar .toast{bottom:92px}
   #pr table.poM{margin-left:auto;border-collapse:collapse;width:auto}
   #pr table.poM th,#pr table.poM td{border:0;padding:2px 0 2px 14px;font-size:12.5px;text-align:right;background:none}
   #pr table.poM th{font-weight:600;color:#667085}
-  #pr .poP{display:grid;grid-template-columns:1.4fr 1.4fr 1fr;gap:12px;margin:14px 0}
+  #pr .poP{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
   #pr .poP>div{border:1px solid #D0D5DD;border-radius:8px;padding:8px 10px;line-height:1.5}
   #pr h5{margin:0 0 2px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#667085}
   #pr table.poI{width:100%;border-collapse:collapse}
@@ -382,10 +382,10 @@ body.hasbar .toast{bottom:92px}
   #pr tr{break-inside:avoid}
   #pr thead{display:table-header-group}
   #pr .poN{margin-top:12px;border:1px solid #D0D5DD;border-radius:8px;padding:8px 10px}
-  #pr .poSg{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px;break-inside:avoid}
+  #pr .poPg+.poPg{break-before:page}
+  #pr .poSg{display:grid;grid-template-columns:repeat(2,1fr);gap:80px;margin-top:64px;break-inside:avoid}
   #pr .poSg div{border-top:1px solid #1D2939;padding-top:6px;font-size:11.5px}
   #pr .poSg span{display:block;color:#667085}
-  #pr .poSg b{display:block;margin-top:2px;min-height:16px}
   @page{size:A4;margin:12mm}
 }
 
@@ -1049,7 +1049,7 @@ function newDrafts(groups) {
 }
 async function makeOrders() {
   const by = new Map(), O = outs();
-  SEL.forEach((q, pid) => { const r = rowOf(pid); if (!r || q <= 0) return; if (!by.has(r.sup)) by.set(r.sup, []); const sp = splitQty(q, r.parts), m = {}; O.forEach((b, i) => { m[b] = sp[i] }); const l = {pid: r.pid, bc: r.it.bc, n: r.it.name, k: r.pack, q: m}; if (r.cost) l.c = r.cost; by.get(r.sup).push(l) });
+  SEL.forEach((q, pid) => { const r = rowOf(pid); if (!r || q <= 0) return; if (!by.has(r.sup)) by.set(r.sup, []); const k = r.pack > 1 && poU(r.sup) === 'ctn' && q % r.pack === 0 ? r.pack : 1, sp = splitQty(q / k, r.parts).map(x => x * k), m = {}; O.forEach((b, i) => { m[b] = sp[i] }); const l = {pid: r.pid, bc: r.it.bc, n: r.it.name, k: r.pack, q: m}; if (r.cost) l.c = r.cost; by.get(r.sup).push(l) });
   if (!by.size) return;
   if (by.has('')) { const v = await ask('No supplier for ' + pl(by.get('').length, 'product'), 'These products go into one order without a supplier name. You can also go back and set their supplier first.', [{v: 1, label: 'Create anyway', cls: 'pri'}, {v: 0, label: 'Go back'}]); if (!v) return }
   const made = newDrafts([...by.entries()].map(([sup, lines]) => [sup, lines, O.slice()]));
@@ -1127,34 +1127,36 @@ $('#oDet').addEventListener('click', async e => {
 });
 /* the PO goes to the supplier in cartons; a supplier set to pieces in Order rules (TBW-Tunsay Baby by default) gets pieces */
 const poU = sup => { const u = (RULES.sup[sup] || {}).u; return u === 'pcs' || u === 'ctn' ? u : /^TBW\b/i.test(sup || '') ? 'pcs' : 'ctn' };
-/* a quantity as the supplier reads it: "6 ctn", "5 ctn + 10 pcs" (not a full carton) or "24 pcs" */
-const poQ = (T, k, u) => { if (u === 'pcs' || !(k > 1)) return nf(T) + ' pcs'; const c = Math.floor(T / k), r = T - c * k; return (c ? nf(c) + ' ctn' : '') + (r ? (c ? ' + ' : '') + nf(r) + ' pcs' : '') };
-/* the whole order: full cartons plus loose pieces, or only pieces for a piece supplier */
-const poTot = o => { const L = o.lines.filter(l => sumQ(l.q) > 0), pcs = L.reduce((a, l) => a + sumQ(l.q), 0); if (poU(o.sup) === 'pcs') return nf(pcs) + ' pcs';
-  const ctn = L.reduce((a, l) => a + (l.k > 1 ? Math.floor(sumQ(l.q) / l.k) : 0), 0), loose = pcs - L.reduce((a, l) => a + (l.k > 1 ? Math.floor(sumQ(l.q) / l.k) * l.k : 0), 0);
-  return (ctn ? nf(ctn) + ' ctn' : '') + (loose ? (ctn ? ' + ' : '') + nf(loose) + ' pcs' : '') + (ctn ? ' (' + nf(pcs) + ' pcs)' : '') };
+/* one shop's quantity of one product as the supplier gets it: full cartons (rounded up), or pieces */
+const poN = (T, k, u) => u === 'pcs' || !(k > 1) ? T : Math.ceil(T / k - 1e-9);
+const poQ = (T, k, u) => nf(poN(T, k, u)) + (u === 'pcs' || !(k > 1) ? ' pcs' : ' ctn');
+/* each shop gets its own PO */
+const poNo = (o, b) => o.br.length > 1 ? o.no + '-' + short(b) : o.no;
+const poTot = (o, b) => { const u = poU(o.sup), L = o.lines.filter(l => +l.q[b] > 0), c = L.reduce((a, l) => a + (u === 'ctn' && l.k > 1 ? poN(+l.q[b], l.k, u) : 0), 0), p = L.reduce((a, l) => a + (u === 'ctn' && l.k > 1 ? 0 : +l.q[b]), 0);
+  return [c ? nf(c) + ' ctn' : '', p ? nf(p) + ' pcs' : ''].filter(Boolean).join(' + ') || '0' };
 function msgOf(o) {
-  const multi = o.br.length > 1, co = $('#bName').textContent;
-  return [co + ' · Order ' + o.no, o.sup ? 'To: ' + o.sup : '', 'Date: ' + dmy(ymd(o.oat || o.at)) + (o.exp ? ' · Deliver by: ' + dmy(o.exp) : ''), ''].filter((x, i) => x || i === 3).join('\n') + '\n' +
-    o.lines.filter(l => sumQ(l.q) > 0).map((l, i) => { const T = sumQ(l.q), u = poU(o.sup); return (i + 1) + '. ' + l.n + '\n   ' + l.bc + ' : ' + poQ(T, l.k, u) + (u === 'ctn' && l.k > 1 ? ' (' + nf(T) + ' pcs)' : '') + (multi ? '  [' + o.br.map(b => short(b) + ' ' + nf(l.q[b])).join(' · ') + ']' : '') }).join('\n') +
-    '\n\nTotal: ' + pl(o.lines.filter(l => sumQ(l.q) > 0).length, 'product') + ' · ' + poTot(o) + (o.note ? '\nNote: ' + o.note : '');
+  const co = $('#bName').textContent, u = poU(o.sup);
+  return o.br.filter(b => o.lines.some(l => +l.q[b] > 0)).map(b => { const L = o.lines.filter(l => +l.q[b] > 0);
+    return [co + ' · ' + b + ' · Order ' + poNo(o, b), o.sup ? 'To: ' + o.sup : '', 'Date: ' + dmy(ymd(o.oat || o.at)), ''].filter((x, i) => x || i === 3).join('\n') + '\n' +
+      L.map((l, i) => (i + 1) + '. ' + l.n + '\n   ' + l.bc + ' : ' + poQ(+l.q[b], l.k, u)).join('\n') + '\n\nTotal: ' + pl(L.length, 'product') + ' · ' + poTot(o, b) + (o.note ? '\nNote: ' + o.note : '') }).join('\n\n----------\n\n');
 }
 async function copyTx(t) {
   try { await navigator.clipboard.writeText(t) } catch (e) { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove() }
   toast('Copied. Paste it in Telegram to the supplier.');
 }
 function printO(o) {
-  const u = poU(o.sup), multi = o.br.length > 1, L = o.lines.filter(l => sumQ(l.q) > 0), co = $('#bName').textContent, c = can('od.cost') && L.some(l => l.c > 0);
+  const u = poU(o.sup), co = $('#bName').textContent, c = can('od.cost') && o.lines.some(l => l.c > 0);
   /* unit price per carton for a carton supplier, per piece for a piece supplier */
-  const up = l => !(l.c > 0) ? '–' : usd(u === 'ctn' && l.k > 1 ? l.c * l.k : l.c), amt = L.reduce((a, l) => a + sumQ(l.q) * (l.c || 0), 0);
-  const pcs = L.reduce((a, l) => a + sumQ(l.q), 0), ctn = L.reduce((a, l) => a + (l.k > 1 ? Math.floor(sumQ(l.q) / l.k) : 0), 0), loose = pcs - L.reduce((a, l) => a + (l.k > 1 ? Math.floor(sumQ(l.q) / l.k) * l.k : 0), 0);
-  $('#pr').innerHTML = '<div class="ph"><div class="poL"><img src="img/logo-babytown-po.png" alt="' + esc(co) + '"></div><div class="poT"><h1>PURCHASE ORDER</h1><table class="poM"><tr><th>PO No.</th><td><b>' + esc(o.no) + '</b></td></tr><tr><th>Date</th><td>' + dmy(ymd(o.oat || o.at)) + '</td></tr><tr><th>Deliver by</th><td>' + (dmy(o.exp) || '–') + '</td></tr></table></div></div>' +
-    '<div class="poP"><div><h5>Supplier</h5><b>' + esc(o.sup || '–') + '</b></div><div><h5>Deliver to</h5><b>' + esc(co) + '</b><br>' + o.br.map(esc).join(', ') + '</div><div><h5>Order in</h5><b>' + (u === 'pcs' ? 'Pieces' : 'Cartons') + '</b></div></div>' +
-    '<table class="poI"><thead><tr><th class="c">No.</th><th>Barcode</th><th>Product</th><th class="c">Pack</th><th class="n">Quantity</th>' + (c ? '<th class="n">Unit price<br><small>per ' + (u === 'pcs' ? 'piece' : 'carton') + '</small></th><th class="n">Amount</th>' : '') + '</tr></thead><tbody>' +
-    L.map((l, i) => { const T = sumQ(l.q); return '<tr><td class="c">' + (i + 1) + '</td><td>' + esc(l.bc) + '</td><td>' + esc(l.n) + (multi ? '<small>' + o.br.filter(b => +l.q[b] > 0).map(b => esc(b) + ' ' + nf(l.q[b]) + ' pcs').join(' · ') + '</small>' : '') + '</td><td class="c">' + (l.k > 1 ? '1 ctn = ' + nf(l.k) + ' pcs' : '–') + '</td><td class="n"><b>' + poQ(T, l.k, u) + '</b>' + (u === 'ctn' && l.k > 1 ? '<small>' + nf(T) + ' pcs</small>' : '') + '</td>' + (c ? '<td class="n">' + up(l) + '</td><td class="n">' + (l.c > 0 ? usd(T * l.c) : '–') + '</td>' : '') + '</tr>' }).join('') +
-    '</tbody><tfoot><tr><td colspan="4"><b>Total</b> · ' + pl(L.length, 'product') + '</td><td class="n"><b>' + (u === 'pcs' ? nf(pcs) + ' pcs' : (ctn ? nf(ctn) + ' ctn' : '') + (loose ? (ctn ? ' + ' : '') + nf(loose) + ' pcs' : '')) + '</b>' + (u === 'ctn' && ctn ? '<small>' + nf(pcs) + ' pcs</small>' : '') + '</td>' + (c ? '<td></td><td class="n"><b>' + usd(amt) + '</b></td>' : '') + '</tr></tfoot></table>' +
-    (o.note ? '<div class="poN"><h5>Note</h5>' + esc(o.note) + '</div>' : '') +
-    '<div class="poSg"><div><span>Prepared by</span><b>' + esc(o.by || '') + '</b></div><div><span>Approved by</span><b>&nbsp;</b></div><div><span>Supplier confirmation</span><b>&nbsp;</b></div></div>';
+  const per = l => u === 'ctn' && l.k > 1 ? l.k : 1, up = l => l.c > 0 ? usd(l.c * per(l)) : '–';
+  const page = b => { const L = o.lines.filter(l => +l.q[b] > 0), amt = L.reduce((a, l) => a + poN(+l.q[b], l.k, u) * per(l) * (l.c || 0), 0);
+    return '<div class="poPg"><div class="ph"><div class="poL"><img src="img/logo-babytown-po.png" alt="' + esc(co) + '"></div><div class="poT"><h1>PURCHASE ORDER</h1><table class="poM"><tr><th>PO No.</th><td><b>' + esc(poNo(o, b)) + '</b></td></tr><tr><th>Date</th><td>' + dmy(ymd(o.oat || o.at)) + '</td></tr></table></div></div>' +
+      '<div class="poP"><div><h5>Supplier</h5><b>' + esc(o.sup || '–') + '</b></div><div><h5>Deliver to</h5><b>' + esc(co) + ' · ' + esc(b) + '</b></div></div>' +
+      '<table class="poI"><thead><tr><th class="c">No.</th><th>Barcode</th><th>Product</th><th class="c">Pack</th><th class="n">Quantity</th>' + (c ? '<th class="n">Unit price<br><small>per ' + (u === 'pcs' ? 'piece' : 'carton') + '</small></th><th class="n">Amount</th>' : '') + '</tr></thead><tbody>' +
+      L.map((l, i) => { const T = +l.q[b]; return '<tr><td class="c">' + (i + 1) + '</td><td>' + esc(l.bc) + '</td><td>' + esc(l.n) + '</td><td class="c">' + (l.k > 1 ? '1 ctn = ' + nf(l.k) + ' pcs' : '–') + '</td><td class="n"><b>' + poQ(T, l.k, u) + '</b></td>' + (c ? '<td class="n">' + up(l) + '</td><td class="n">' + (l.c > 0 ? usd(poN(T, l.k, u) * per(l) * l.c) : '–') + '</td>' : '') + '</tr>' }).join('') +
+      '</tbody><tfoot><tr><td colspan="4"><b>Total</b> · ' + pl(L.length, 'product') + '</td><td class="n"><b>' + poTot(o, b) + '</b></td>' + (c ? '<td></td><td class="n"><b>' + usd(amt) + '</b></td>' : '') + '</tr></tfoot></table>' +
+      (o.note ? '<div class="poN"><h5>Note</h5>' + esc(o.note) + '</div>' : '') +
+      '<div class="poSg"><div><span>Prepared by</span></div><div><span>Approved by</span></div></div></div>' };
+  $('#pr').innerHTML = o.br.filter(b => o.lines.some(l => +l.q[b] > 0)).map(page).join('');
   /* print once the logo has loaded, or it can be missing on the first print */
   const t = document.title, im = $('#pr img'), go = () => { document.title = o.no + (o.sup ? ' ' + o.sup : ''); window.print(); document.title = t };
   if (im && !im.complete) { im.onload = im.onerror = go } else go();
@@ -1260,12 +1262,8 @@ function waitBySup() {
     if (!m.has(l.pid)) m.set(l.pid, {pid: l.pid, n: l.n, bc: l.bc, k: l.k || 1, per: {}}); const x = m.get(l.pid).per[L.br] = m.get(l.pid).per[L.br] || {q: 0, ids: []}; x.q += l.q; x.ids.push(L.id) }));
   return {W, by};
 }
-/* suppliers sell full cartons: the pieces that fill the last carton go to the shop that asked the most (same rule as makeFromLists) */
-function exTx(x, brs, tot) {
-  const ex = Math.ceil(tot / x.k - 1e-9) * x.k - tot; if (!(ex > 0)) return '';
-  const top = brs.filter(b => x.per[b]).sort((a, b) => x.per[b].q - x.per[a].q || a.localeCompare(b))[0];
-  return '<small class="lsEx">+' + nf(ex) + ' pcs extra' + (top ? ' → ' + esc(top) : '') + '</small>';
-}
+/* the pieces added so that each shop gets full cartons */
+function exTx(x, brs, tot, k) { const ex = brs.reduce((a, b) => a + (x.per[b] ? Math.ceil(x.per[b].q / k - 1e-9) * k - x.per[b].q : 0), 0); return ex > 0 ? '<small class="lsEx">+' + nf(ex) + ' pcs to fill the cartons</small>' : '' }
 function renderLists() {
   const {W, by} = waitBySup(), mk = can('od.make'), ed = can('od.req'), A = LISTS.filter(lmine).sort((a, b) => a.mon < b.mon ? 1 : a.mon > b.mon ? -1 : a.br.localeCompare(b.br)), brs = [...new Set(W.map(L => L.br))].sort(), R = allRows() || [], rmap = new Map(R.map(r => [r.pid, r]));
   let h = '';
@@ -1273,10 +1271,10 @@ function renderLists() {
     h += '<div class="sec" style="padding:4px 0 10px"><h3>' + pl(W.length, 'approved list') + ' to order</h3>' + (mk ? '<div class="r"><button type="button" class="btn pri" data-lm="*">Create all draft orders</button></div>' : '') + '</div>';
     [...by.entries()].sort((a, b) => (a[0] || '\uffff').localeCompare(b[0] || '\uffff')).forEach(([sup, m]) => {
       h += '<div class="card" style="margin-bottom:12px"><div class="sec"><h3>' + esc(sup || 'No supplier') + ' <small style="font-weight:500;color:var(--mut)">' + pl(m.size, 'product') + '</small></h3>' + (mk ? '<div class="r"><button type="button" class="btn" data-lm="' + esc(sup) + '">Create draft order</button></div>' : '') + '</div><div class="tw sc slt"><table class="t"><colgroup><col>' + brs.map(() => '<col class="cs">').join('') + '<col class="ct"></colgroup><thead><tr><th>Product</th>' + brs.map(b => '<th class="n">' + esc(b) + '<br><small>pcs asked</small></th>').join('') + '<th class="n">Total</th></tr></thead><tbody>' +
-        [...m.values()].sort((a, b) => (a.n || '').localeCompare(b.n || '')).map(x => { const r = rmap.get(x.pid), it = X.byId.get(x.pid) || {name: x.n, bc: x.bc}, tot = brs.reduce((a, b) => a + ((x.per[b] || {}).q || 0), 0);
+        [...m.values()].sort((a, b) => (a.n || '').localeCompare(b.n || '')).map(x => { const r = rmap.get(x.pid), it = X.byId.get(x.pid) || {name: x.n, bc: x.bc}, tot = brs.reduce((a, b) => a + ((x.per[b] || {}).q || 0), 0), k = x.k > 1 && poU(sup) === 'ctn' ? x.k : 1, ctn = brs.reduce((a, b) => a + (x.per[b] ? Math.ceil(x.per[b].q / k - 1e-9) : 0), 0);
           return '<tr><td><div class="pc">' + (it.pid ? picH(it) : '') + '<div><b class="v">' + esc(it.name || x.n) + '</b><span class="bc">' + esc(x.bc || '') + (x.k > 1 ? ' · 1 ctn = ' + x.k + ' pcs' : '') + '</span>' + (r ? xtH(r) : '') + '</div></div></td>' +
-            brs.map((b, i) => { const p = x.per[b], st = X.stock[b] ? +X.stock[b][x.pid] || 0 : null; return '<td class="n" data-l="' + esc(b) + '">' + (p ? (ed ? '<input class="ni" type="number" inputmode="numeric" min="0" style="width:70px" data-lc="' + esc(p.ids[0]) + '|' + x.pid + '" value="' + p.q + '" aria-label="Pieces for ' + esc(b) + '">' : '<b class="v">' + nf(p.q) + '</b>') + (x.k > 1 ? '<small>' + n1(p.q / x.k) + ' ctn</small>' : '') : '–') + (st != null ? '<small>stock ' + nf(st) + '</small>' : '') + '</td>' }).join('') +
-            '<td class="n tot" data-l="Total">' + (x.k > 1 ? '<b class="v">' + nf(Math.ceil(tot / x.k - 1e-9)) + ' ctn</b><small>' + nf(tot) + ' pcs asked</small>' + exTx(x, brs, tot) : '<b class="v">' + nf(tot) + ' pcs</b>') + '</td></tr>' }).join('') + '</tbody></table></div></div>';
+            brs.map((b, i) => { const p = x.per[b], st = X.stock[b] ? +X.stock[b][x.pid] || 0 : null; return '<td class="n" data-l="' + esc(b) + '">' + (p ? (ed ? '<input class="ni" type="number" inputmode="numeric" min="0" style="width:70px" data-lc="' + esc(p.ids[0]) + '|' + x.pid + '" value="' + p.q + '" aria-label="Pieces for ' + esc(b) + '">' : '<b class="v">' + nf(p.q) + '</b>') + (k > 1 ? '<small>' + nf(Math.ceil(p.q / k - 1e-9)) + ' ctn</small>' : '') : '–') + (st != null ? '<small>stock ' + nf(st) + '</small>' : '') + '</td>' }).join('') +
+            '<td class="n tot" data-l="Total">' + (k > 1 ? '<b class="v">' + nf(ctn) + ' ctn</b><small>' + nf(tot) + ' pcs asked</small>' + exTx(x, brs, tot, k) : '<b class="v">' + nf(tot) + ' pcs</b>') + '</td></tr>' }).join('') + '</tbody></table></div></div>';
     });
   }
   /* the filters and the time stay when a snapshot arrives: only the parts inside are drawn again */
@@ -1371,16 +1369,15 @@ async function makeFromLists(only) {
   const {by} = waitBySup(), groups = [];
   by.forEach((m, sup) => { if (only != null && sup !== only) return; const lines = [], brs = new Set();
     m.forEach(x => { const q = {}; Object.keys(x.per).forEach(b => { q[b] = x.per[b].q; brs.add(b) });
-      /* shops ask in pieces; the supplier gets full cartons: round the total up and give the extra pieces to the shop that asked the most */
-      const k = x.k > 1 ? x.k : 1, tot = Object.values(q).reduce((a, v) => a + v, 0), ex = Math.ceil(tot / k - 1e-9) * k - tot;
-      if (ex > 0) { const top = Object.keys(q).sort((a, b) => q[b] - q[a] || a.localeCompare(b))[0]; q[top] += ex }
+      /* shops ask in pieces; each shop gets its own PO in full cartons, so each shop is rounded up (suppliers set to pieces are not) */
+      const k = x.k > 1 && poU(sup) === 'ctn' ? x.k : 1; Object.keys(q).forEach(b => { q[b] = Math.ceil(q[b] / k - 1e-9) * k });
       const l = {pid: x.pid, bc: x.bc, n: x.n, k: x.k, q}; const c = costOf(x.pid); if (c) l.c = c; lines.push(l) });
     if (lines.length) groups.push([sup, lines, [...brs].sort()]) });
   if (!groups.length) return;
-  if (!await ask('Create ' + pl(groups.length, 'draft order') + '?', 'One draft per supplier. Suppliers sell full cartons, so each product is rounded up to full cartons. The extra pieces this adds go to the shop that asked for the most (under Total you see, for example, “+2 pcs extra → BT2-PS”). The shop lists become Ordered. You then send each order to the supplier from the Orders page, as usual.', [{v: 1, label: 'Create', cls: 'pri'}, {v: 0, label: 'Cancel'}])) return;
+  if (!await ask('Create ' + pl(groups.length, 'draft order') + '?', 'One draft per supplier. Each shop gets its own PO, so each shop is rounded up to full cartons (suppliers set to Pieces, like TBW-Tunsay Baby, are not rounded). The shop lists become Ordered. You then send each order to the supplier from the Orders page, as usual.', [{v: 1, label: 'Create', cls: 'pri'}, {v: 0, label: 'Cancel'}])) return;
   const made = newDrafts(groups), now = Date.now(), upd = new Map();
   made.forEach(o => o.lines.forEach(l => Object.keys(l.q).forEach(b => { const Ls = LISTS.filter(L => L.br === b && L.st === 'approved' && L.lines[l.pid] && L.lines[l.pid].q > 0 && !L.lines[l.pid].oid);
-    /* pieces added to reach full cartons are counted as ordered on this shop's first list */
+    /* pieces added to fill this shop's cartons are counted as ordered on its first list */
     let ex = (l.q[b] || 0) - Ls.reduce((a, L) => a + L.lines[l.pid].q, 0);
     Ls.forEach(L => { if (!upd.has(L.id)) upd.set(L.id, {}); upd.get(L.id)[l.pid] = {oid: o.id, q2: L.lines[l.pid].q + Math.max(0, ex)}; ex = 0 }) })));
   upd.forEach((ln, id) => { const L = LISTS.find(x => x.id === id); Object.keys(ln).forEach(p => Object.assign(L.lines[p], ln[p])); const done = lLines(L).every(l => !(l.q > 0) || l.oid), ch = {lines: ln, upd: now};
