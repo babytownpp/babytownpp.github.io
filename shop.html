@@ -298,7 +298,8 @@ function tagsH(r) {
   const q = reqMine(r.pid), e = r.exp;
   const L = curL(), ln = L && L.lines[r.pid];
   return stTag(r) + (ln && ln.q > 0 ? '<span class="tg rq">' + T('inList') + ' · ' + ctnN(ln.q, ln.k || 1) + '</span>' : '') + (q && (q.st !== 'no' || Date.now() - (q.upd || q.at) < 7 * 864e5) ? '<span class="tg rq">' + T('requested') + ' · ' + T('st_' + q.st) + '</span>' : '') +
-    (e ? '<span class="tg ' + (e.days < 0 ? 'exg' : 'ex') + '">' + (e.days < 0 ? T('expired') : T('expires')) + ' ' + dmy2(e.d) + '</span>' : '');
+    (e ? '<span class="tg ' + (e.days < 0 ? 'exg' : 'ex') + '">' + (e.days < 0 ? T('expired') : T('expires')) + ' ' + dmy2(e.d) + '</span>' : '') +
+    (r.capped ? '<span class="tg cp">' + T('full') + '</span>' : '');
 }
 function lowList() {
   const R = rows(); if (!R) return null;
@@ -341,6 +342,16 @@ $('#main').addEventListener('click', e => {
 
 /* ---------- send a request ---------- */
 const rowOf = pid => (rows() || []).find(r => r.pid === pid);
+/* pieces that still fit at this shop, or null when no storage limit is set (Order rules → Storage limits, set in cartons) */
+function roomOf(r) {
+  const p = r.parts[0], k = r.pack > 1 ? r.pack : 1; let room = null;
+  if (p.capMax) room = Math.max(0, p.capMax * k - p.pos);
+  const g = r.it.group, c = g && GCAP[OUT] && GCAP[OUT][g]; if (c) { const gr = Math.max(0, c.cap - c.used) * k; room = room == null ? gr : Math.min(room, gr) }
+  return room == null ? null : Math.floor(room + 1e-9);
+}
+const roomTx = room => room < 1 ? T('noRoom') : T('room') + ' ' + nf(room) + ' ' + T('pcs');
+/* staff and the Store Manager cannot ask for more than fits; a quantity already in the list can stay */
+function capQ(pid, q, old) { const r = rowOf(pid), room = r ? roomOf(r) : null, top = room == null ? null : Math.max(room, old || 0); if (top != null && q > top) { toast(roomTx(room), true); return top } return q }
 /* the product screen, laid out like the 7-11 PDA: the last 7 days down the left, then P, sales a day, PK, TOP, Io, F, M and the O box,
    and SALE and %OUT of the last 4 weeks underneath. Staff type only O (cartons); ENT saves it into the weekly list and opens the next product.
    The I row stays but its number is for the GM only, like an empty box on the PDA. */
@@ -348,7 +359,7 @@ function openProd(pid, focus) {
   const r = rowOf(pid); if (!r) return; const k = r.pack > 1 ? r.pack : 1, v = recOf(pid), D = (REC && REC.days) || [], p = r.parts[0], gm = isGM();
   /* F = sales until the next order arrives (lead time + order cycle), M = safety stock, I = stock, Io = ordered and on the way */
   const F = Math.round(p.target - p.ss), M = Math.round(p.ss), I = Math.max(0, Math.round(p.s)), Io = Math.round(p.coming), G = F + M - I;
-  const L = curL(), canList = canStart() && (!L || canEditL(L)), canUrg = can('sh.req'), ln = L && L.lines[pid], mine = mineL(ln);
+  const L = curL(), canList = canStart() && (!L || canEditL(L)), canUrg = can('sh.req'), ln = L && L.lines[pid], mine = mineL(ln), room = roomOf(r);
   const seq = pdaList, ix = seq.indexOf(pid), pv = ix > 0 ? seq[ix - 1] : null, nx = ix >= 0 && ix < seq.length - 1 ? seq[ix + 1] : null;
   const o0 = ln && ln.q > 0 && mine ? ln.q : '';
   const DS = [['Sun', 'អា'], ['Mon', 'ច'], ['Tue', 'អ'], ['Wed', 'ពុ'], ['Thu', 'ព្រ'], ['Fri', 'សុ'], ['Sat', 'ស']];   /* short day names that fit the PDA column */
@@ -379,6 +390,7 @@ function openProd(pid, focus) {
   const f = $('#oF'); if (focus) f.q.focus();
   const go = async kind => {
     const n = Math.max(0, Math.round(+f.q.value || 0));
+    if (room != null && n > room && n > (+o0 || 0)) { f.q.value = Math.max(+o0 || 0, room); return toast(roomTx(room), true) }
     if (kind === 'urg') { if (n < 1) { f.q.focus(); return toast(T('needO'), true) } closeBox();
       const d = {br: OUT, pid, name: r.it.name, bc: r.it.bc, q: n, pk: k, note: '', by: ME.name, byId: mineId, at: Date.now(), st: 'new', urgent: true};
       try { await fdb.collection('requests').add(d); toast(T('sent')) } catch (er) { dErr(er) } return }
@@ -455,7 +467,7 @@ function lineH(L, l, ed) {
   const steps = [['q0', 'stepStaff'], ['q1', 'stepMgr'], ['q2', 'stepLee']].filter(s => l[s[0]] != null).map(s => T(s[1]) + ' ' + ctnN(l[s[0]], k)).join(' → ');
   const last = (l.h || []).slice(-1)[0];
   return '<div class="cd" data-lp="' + l.pid + '"' + (off ? ' style="opacity:.6"' : '') + '>' + picH(it) + '<div class="tx"><b class="n">' + esc(it.name || l.n) + '</b><span class="bc">' + esc(l.bc || '') + (k > 1 ? ' · 1 ' + T('ctn') + ' = ' + k + ' ' + T('pcs') : '') + '</span>' +
-    (r ? '<div class="nums">' + (isGM() ? '<span>' + T('stock') + ' <b class="' + (r.s <= 0 ? 'red' : '') + '">' + nf(r.s) + '</b></span>' : '') + (r.coming > 0 ? '<span style="color:var(--blu)">+' + nf(r.coming) + ' ' + T('coming') + '</span>' : '') + (isGM() && r.days != null ? '<span><b>' + (r.days >= 999 ? '999+' : n1(r.days)) + '</b> ' + T('daysLeft') + '</span>' : '') + (isGM() && r.sug > 0 ? '<span>' + T('sug') + ' <b>' + ctnN(r.sug, k) + '</b></span>' : '') + '</div><div class="tags">' + (r.exp ? '<span class="tg ' + (r.exp.days < 0 ? 'exg' : 'ex') + '">' + T('expires') + ' ' + dmy2(r.exp.d) + '</span>' : '') + (off ? '<span class="tg mut">' + T('removed') + '</span>' : '') + '</div>' : '') +
+    (r ? '<div class="nums">' + (isGM() ? '<span>' + T('stock') + ' <b class="' + (r.s <= 0 ? 'red' : '') + '">' + nf(r.s) + '</b></span>' : '') + (r.coming > 0 ? '<span style="color:var(--blu)">+' + nf(r.coming) + ' ' + T('coming') + '</span>' : '') + (isGM() && r.days != null ? '<span><b>' + (r.days >= 999 ? '999+' : n1(r.days)) + '</b> ' + T('daysLeft') + '</span>' : '') + (isGM() && r.sug > 0 ? '<span>' + T('sug') + ' <b>' + ctnN(r.sug, k) + '</b></span>' : '') + '</div><div class="tags">' + (r.exp ? '<span class="tg ' + (r.exp.days < 0 ? 'exg' : 'ex') + '">' + T('expires') + ' ' + dmy2(r.exp.d) + '</span>' : '') + (r.capped ? '<span class="tg cp">' + T('full') + '</span>' : '') + (off ? '<span class="tg mut">' + T('removed') + '</span>' : '') + '</div>' : '') +
     (l.add ? '<div class="hint">' + T('addedBy') + ' <b>' + esc(l.add) + '</b></div>' : '') + (l.sent ? '<div class="hint">' + T('sentBy') + ' <b>' + esc(l.sent.by) + '</b> · ' + at(l.sent.at) + '</div>' : (L.st === 'draft' || L.st === 'back_staff') && !off ? '<div class="tags"><span class="tg mut">' + T('notSent') + '</span></div>' : '') + (steps ? '<div class="hint">' + steps + '</div>' : '') + (can('sh.approve') && k > 1 && l.q > 0 ? '<div class="hint">' + T('ctnUp') + ' <b>' + nf(Math.ceil(l.q / k - 1e-9)) + ' ' + T('ctn') + '</b></div>' : '') + (last ? '<div class="hint">' + T('changedBy') + ' ' + esc(last.by) + ': ' + ctnN(last.f, k) + ' → ' + ctnN(last.t, k) + '</div>' : '') +
     (ed ? '<input class="in" style="height:40px;margin-top:8px;font-size:14px" data-ln="' + l.pid + '" maxlength="200" placeholder="' + esc(T('note')) + '" value="' + esc(l.note || '') + '">' : l.note ? '<div class="hint">“' + esc(l.note) + '”</div>' : '') + '</div>' +
     '<div class="act"><span class="sg">' + (ed ? '' : '<b>' + ctnN(l.q || 0, k) + '</b>') + '</span>' + (ed ? '<div class="stp" style="grid-template-columns:44px 72px 44px;gap:6px"><button type="button" data-ld="-1" aria-label="−" style="height:44px;font-size:22px">−</button><input class="in" data-lq="' + l.pid + '" type="number" inputmode="numeric" min="0" value="' + (l.q || 0) + '" style="height:44px;font-size:18px;padding:0 4px"><button type="button" data-ld="1" aria-label="+" style="height:44px;font-size:22px">+</button></div>' : '') + '</div></div>';
@@ -503,7 +515,7 @@ $('#main').addEventListener('click', async e => {
   if (e.target.closest('#wClear') && can('sh.approve')) { box('<h3>' + T('clearList') + '</h3><p class="hint">' + T('clearAsk') + '</p><div class="dact"><button type="button" class="btn" data-close>' + T('cancel') + '</button><button type="button" class="btn dang" id="wClearOk">' + T('clearList') + '</button></div>');
     $('#wClearOk').addEventListener('click', async () => { closeBox(); const now = Date.now(); L.lines = {}; L.upd = now; L.log = (L.log || []).concat([{st: L.st, by: ME.name, at: now, note: T('clearList')}]); later(); try { await fdb.collection('shoplists').doc(L.id).set(JSON.parse(JSON.stringify(L))) } catch (er) { dErr(er) } }); return }
   if (e.target.closest('#wAdd')) return pickProd(pid => { if (rowOf(pid)) { pdaList = [pid]; return openProd(pid, true) } const ex = L.lines[pid]; setLine(L, pid, ex && ex.q > 0 ? ex.q : 1) });
-  const d = e.target.closest('[data-ld]'); if (d) { const pid = +d.closest('[data-lp]').dataset.lp, l = L.lines[pid]; return setLine(L, pid, Math.max(0, (l.q || 0) + +d.dataset.ld)) }
+  const d = e.target.closest('[data-ld]'); if (d) { const pid = +d.closest('[data-lp]').dataset.lp, l = L.lines[pid]; return setLine(L, pid, capQ(pid, Math.max(0, (l.q || 0) + +d.dataset.ld), l.q)) }
   if (e.target.closest('#wSendMine')) { const M = myUnsent(L); if (!M.length) return toast(T('nothingMine'), true); const now = Date.now(), ch = {upd: now, lines: {}, log: (L.log || []).concat([{st: 'sent', by: ME.name, at: now, note: M.length + ' ' + T('products')}])};
     if (L.st === 'back_staff') ch.st = 'draft'; M.forEach(l => { ch.lines[l.pid] = {sent: {by: ME.name, at: now}, q0: l.q} }); M.forEach(l => Object.assign(l, ch.lines[l.pid])); Object.assign(L, ch, {lines: L.lines}); later();
     try { await fdb.collection('shoplists').doc(L.id).set(ch, {merge: true}); toast(lsTx('sent')) } catch (er) { dErr(er) } return }
@@ -518,7 +530,7 @@ $('#main').addEventListener('click', async e => {
 });
 $('#main').addEventListener('change', e => {
   if (tab !== 'week') return; const L = curL(); if (!L) return;
-  if (e.target.dataset.lq) setLine(L, +e.target.dataset.lq, Math.max(0, Math.round(+e.target.value || 0)));
+  if (e.target.dataset.lq) { const pid = +e.target.dataset.lq, q = capQ(pid, Math.max(0, Math.round(+e.target.value || 0)), (L.lines[pid] || {}).q); e.target.value = q; setLine(L, pid, q) }
   if (e.target.dataset.ln) setLine(L, +e.target.dataset.ln, null, {note: e.target.value.trim()});
 });
 /* choose a product by name or barcode (scanner works like a keyboard) */
