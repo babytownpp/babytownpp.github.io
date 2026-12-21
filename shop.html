@@ -298,8 +298,7 @@ function tagsH(r) {
   const q = reqMine(r.pid), e = r.exp;
   const L = curL(), ln = L && L.lines[r.pid];
   return stTag(r) + (ln && ln.q > 0 ? '<span class="tg rq">' + T('inList') + ' · ' + ctnN(ln.q, ln.k || 1) + '</span>' : '') + (q && (q.st !== 'no' || Date.now() - (q.upd || q.at) < 7 * 864e5) ? '<span class="tg rq">' + T('requested') + ' · ' + T('st_' + q.st) + '</span>' : '') +
-    (e ? '<span class="tg ' + (e.days < 0 ? 'exg' : 'ex') + '">' + (e.days < 0 ? T('expired') : T('expires')) + ' ' + dmy2(e.d) + '</span>' : '') +
-    (r.capped ? '<span class="tg cp">' + T('full') + '</span>' : '');
+    (e ? '<span class="tg ' + (e.days < 0 ? 'exg' : 'ex') + '">' + (e.days < 0 ? T('expired') : T('expires')) + ' ' + dmy2(e.d) + '</span>' : '');
 }
 function lowList() {
   const R = rows(); if (!R) return null;
@@ -342,13 +341,6 @@ $('#main').addEventListener('click', e => {
 
 /* ---------- send a request ---------- */
 const rowOf = pid => (rows() || []).find(r => r.pid === pid);
-/* cartons that still fit at this shop, or null when no storage limit is set */
-function roomOf(r) {
-  const p = r.parts[0], k = r.pack > 1 ? r.pack : 1; let room = null;
-  if (p.capMax) room = Math.max(0, (p.capMax * k - p.pos) / k);
-  const g = r.it.group, c = g && GCAP[OUT] && GCAP[OUT][g]; if (c) { const gr = Math.max(0, c.cap - c.used); room = room == null ? gr : Math.min(room, gr) }
-  return room == null ? null : Math.floor(room + 1e-9);
-}
 /* the product screen, laid out like the 7-11 PDA: the last 7 days down the left, then P, sales a day, PK, TOP, Io, F, M and the O box,
    and SALE and %OUT of the last 4 weeks underneath. Staff type only O (cartons); ENT saves it into the weekly list and opens the next product.
    The I row stays but its number is for the GM only, like an empty box on the PDA. */
@@ -356,9 +348,9 @@ function openProd(pid, focus) {
   const r = rowOf(pid); if (!r) return; const k = r.pack > 1 ? r.pack : 1, v = recOf(pid), D = (REC && REC.days) || [], p = r.parts[0], gm = isGM();
   /* F = sales until the next order arrives (lead time + order cycle), M = safety stock, I = stock, Io = ordered and on the way */
   const F = Math.round(p.target - p.ss), M = Math.round(p.ss), I = Math.max(0, Math.round(p.s)), Io = Math.round(p.coming), G = F + M - I;
-  const L = curL(), canList = canStart() && (!L || canEditL(L)), canUrg = can('sh.req'), ln = L && L.lines[pid], mine = mineL(ln), room = roomOf(r);
+  const L = curL(), canList = canStart() && (!L || canEditL(L)), canUrg = can('sh.req'), ln = L && L.lines[pid], mine = mineL(ln);
   const seq = pdaList, ix = seq.indexOf(pid), pv = ix > 0 ? seq[ix - 1] : null, nx = ix >= 0 && ix < seq.length - 1 ? seq[ix + 1] : null;
-  const o0 = ln && ln.q > 0 && mine ? Math.round(ln.q / k) : '';
+  const o0 = ln && ln.q > 0 && mine ? ln.q : '';
   const DS = [['Sun', 'អា'], ['Mon', 'ច'], ['Tue', 'អ'], ['Wed', 'ពុ'], ['Thu', 'ព្រ'], ['Fri', 'សុ'], ['Sat', 'ស']];   /* short day names that fit the PDA column */
   const dayL = d => { const q = d.split('-'), t = new Date(+q[0], +q[1] - 1, +q[2]); return DS[t.getDay()][LANG === 'km' ? 1 : 0] };
   const wk = i => { if (D.length < 7) return ''; const q = D[6].split('-'), t = new Date(+q[0], +q[1] - 1, +q[2] - 7 * i - 6); return pad(t.getDate()) + '/' + pad(t.getMonth() + 1) };
@@ -378,7 +370,7 @@ function openProd(pid, focus) {
     '<div class="l">%OUT</div>' + wv(i => { const x = v ? +v[11 + i] || 0 : 0; return REC && REC.out && REC.out[i] ? '<span style="color:' + (x > 0 ? 'var(--red)' : 'inherit') + '">' + x.toFixed(1) + '</span>' : '–' }) + '</div>';
   box('<form id="oF"><div class="pr" style="align-items:center">' + picH(r.it) + '<div><b style="font-size:16px">' + esc(r.it.name) + '</b><div class="hint" style="margin:2px 0 0">' + esc(r.it.bc || '') + (k > 1 ? ' · 1 ' + T('ctn') + ' = ' + k + ' ' + T('pcs') : '') + (r.it.group ? ' · ' + esc(r.it.group) : '') + '</div><div class="tags">' + stTag(r) + '</div></div></div>' +
     '<div class="pdg">' + g + '</div>' + wkH +
-    '<p class="hint">' + (gm ? T('pdaLegGM') + ' ' : '') + T('pdaLeg').replace('{u}', k > 1 ? T('ctn') + ' (1 = ' + k + ' ' + T('pcs') + ')' : T('pcs')) + '</p>' +
+    '<p class="hint">' + (gm ? T('pdaLegGM') + ' ' : '') + T('pdaLeg').replace('{u}', T('pcs')) + '</p>' +
     (ln && ln.q > 0 && !mine ? '<div class="hint">' + T('inList') + ' · <b>' + ctnN(ln.q, ln.k || 1) + '</b>' + (ln.add ? ' · ' + T('addedBy') + ' ' + esc(ln.add) : '') + (ln.sent ? ' · ' + T('sentBy') + ' ' + esc(ln.sent.by) : '') + '</div>' : '') +
     (canList ? '<div class="hint">' + T('toList').replace('{d}', dmy2(L ? L.mon : thisMon())) + '</div>' : canStart() ? '<div class="hint warn">' + T('listLocked') + '</div>' : '') +
     '<div class="pdb"><button type="button" class="btn" data-pv' + (pv == null ? ' disabled' : '') + '>‹ ' + T('prev') + '</button><button type="button" class="btn" data-nx' + (nx == null ? ' disabled' : '') + '>' + T('nextP') + ' ›</button>' +
@@ -387,13 +379,12 @@ function openProd(pid, focus) {
   const f = $('#oF'); if (focus) f.q.focus();
   const go = async kind => {
     const n = Math.max(0, Math.round(+f.q.value || 0));
-    if (room != null && n > room && n > (+o0 || 0)) { f.q.value = Math.max(0, room); return toast(room < 1 ? T('noRoom') : T('room') + ' ' + nf(room), true) }
     if (kind === 'urg') { if (n < 1) { f.q.focus(); return toast(T('needO'), true) } closeBox();
-      const d = {br: OUT, pid, name: r.it.name, bc: r.it.bc, q: n * k, pk: k, note: '', by: ME.name, byId: mineId, at: Date.now(), st: 'new', urgent: true};
+      const d = {br: OUT, pid, name: r.it.name, bc: r.it.bc, q: n, pk: k, note: '', by: ME.name, byId: mineId, at: Date.now(), st: 'new', urgent: true};
       try { await fdb.collection('requests').add(d); toast(T('sent')) } catch (er) { dErr(er) } return }
     if (n > 0 || (ln && ln.q > 0 && mine)) {
       let Lc = curL(); if (!Lc) Lc = await startList();
-      if (await setLine(Lc, pid, n * k) === false) return;
+      if (await setLine(Lc, pid, n) === false) return;
       toast(T('added'));
     }
     if (nx != null) openProd(nx, true); else closeBox();
@@ -422,7 +413,8 @@ const myStep = () => can('sh.approve') ? 'mgr' : 'staff';
 const canStart = () => can('sh.list') || can('sh.approve');
 function canEditL(L) { if (!L) return false; const s = L.st; return s === 'draft' || s === 'back_staff' ? canStart() : s === 'sent' || s === 'back_mgr' ? can('sh.approve') : false }
 const lsTx = st => (LSTS[st] || [st])[LANG === 'km' ? 1 : 0];
-const ctnN = (q, k) => k > 1 ? n1(q / k) + ' ' + T('ctn') : nf(q) + ' ' + T('pcs');
+/* staff and the Store Manager work in pieces; only Lee turns them into cartons in the Order app */
+const ctnN = q => nf(q) + ' ' + T('pcs');
 /* lists of this shop where it is this user's turn */
 const myUnsent = L => lLines(L).filter(l => l.q > 0 && !l.sent && ownL(l));
 const myTurn = L => (whoDue(L.st) === 's' && canStart() && !can('sh.approve') ? myUnsent(L).length > 0 || !lLines(L).length : whoDue(L.st) === 's' && can('sh.approve') ? lLines(L).some(l => l.sent && l.q > 0) : false) || (whoDue(L.st) === 'm' && can('sh.approve'));
@@ -463,10 +455,10 @@ function lineH(L, l, ed) {
   const steps = [['q0', 'stepStaff'], ['q1', 'stepMgr'], ['q2', 'stepLee']].filter(s => l[s[0]] != null).map(s => T(s[1]) + ' ' + ctnN(l[s[0]], k)).join(' → ');
   const last = (l.h || []).slice(-1)[0];
   return '<div class="cd" data-lp="' + l.pid + '"' + (off ? ' style="opacity:.6"' : '') + '>' + picH(it) + '<div class="tx"><b class="n">' + esc(it.name || l.n) + '</b><span class="bc">' + esc(l.bc || '') + (k > 1 ? ' · 1 ' + T('ctn') + ' = ' + k + ' ' + T('pcs') : '') + '</span>' +
-    (r ? '<div class="nums">' + (isGM() ? '<span>' + T('stock') + ' <b class="' + (r.s <= 0 ? 'red' : '') + '">' + nf(r.s) + '</b></span>' : '') + (r.coming > 0 ? '<span style="color:var(--blu)">+' + nf(r.coming) + ' ' + T('coming') + '</span>' : '') + (isGM() && r.days != null ? '<span><b>' + (r.days >= 999 ? '999+' : n1(r.days)) + '</b> ' + T('daysLeft') + '</span>' : '') + (isGM() && r.sug > 0 ? '<span>' + T('sug') + ' <b>' + ctnN(r.sug, k) + '</b></span>' : '') + '</div><div class="tags">' + (r.exp ? '<span class="tg ' + (r.exp.days < 0 ? 'exg' : 'ex') + '">' + T('expires') + ' ' + dmy2(r.exp.d) + '</span>' : '') + (r.capped ? '<span class="tg cp">' + T('full') + '</span>' : '') + (off ? '<span class="tg mut">' + T('removed') + '</span>' : '') + '</div>' : '') +
+    (r ? '<div class="nums">' + (isGM() ? '<span>' + T('stock') + ' <b class="' + (r.s <= 0 ? 'red' : '') + '">' + nf(r.s) + '</b></span>' : '') + (r.coming > 0 ? '<span style="color:var(--blu)">+' + nf(r.coming) + ' ' + T('coming') + '</span>' : '') + (isGM() && r.days != null ? '<span><b>' + (r.days >= 999 ? '999+' : n1(r.days)) + '</b> ' + T('daysLeft') + '</span>' : '') + (isGM() && r.sug > 0 ? '<span>' + T('sug') + ' <b>' + ctnN(r.sug, k) + '</b></span>' : '') + '</div><div class="tags">' + (r.exp ? '<span class="tg ' + (r.exp.days < 0 ? 'exg' : 'ex') + '">' + T('expires') + ' ' + dmy2(r.exp.d) + '</span>' : '') + (off ? '<span class="tg mut">' + T('removed') + '</span>' : '') + '</div>' : '') +
     (l.add ? '<div class="hint">' + T('addedBy') + ' <b>' + esc(l.add) + '</b></div>' : '') + (l.sent ? '<div class="hint">' + T('sentBy') + ' <b>' + esc(l.sent.by) + '</b> · ' + at(l.sent.at) + '</div>' : (L.st === 'draft' || L.st === 'back_staff') && !off ? '<div class="tags"><span class="tg mut">' + T('notSent') + '</span></div>' : '') + (steps ? '<div class="hint">' + steps + '</div>' : '') + (last ? '<div class="hint">' + T('changedBy') + ' ' + esc(last.by) + ': ' + ctnN(last.f, k) + ' → ' + ctnN(last.t, k) + '</div>' : '') +
     (ed ? '<input class="in" style="height:40px;margin-top:8px;font-size:14px" data-ln="' + l.pid + '" maxlength="200" placeholder="' + esc(T('note')) + '" value="' + esc(l.note || '') + '">' : l.note ? '<div class="hint">“' + esc(l.note) + '”</div>' : '') + '</div>' +
-    '<div class="act"><span class="sg">' + (ed ? '' : '<b>' + ctnN(l.q || 0, k) + '</b>') + '</span>' + (ed ? '<div class="stp" style="grid-template-columns:44px 72px 44px;gap:6px"><button type="button" data-ld="-1" aria-label="−" style="height:44px;font-size:22px">−</button><input class="in" data-lq="' + l.pid + '" type="number" inputmode="numeric" min="0" value="' + Math.round((l.q || 0) / k) + '" style="height:44px;font-size:18px;padding:0 4px"><button type="button" data-ld="1" aria-label="+" style="height:44px;font-size:22px">+</button></div>' : '') + '</div></div>';
+    '<div class="act"><span class="sg">' + (ed ? '' : '<b>' + ctnN(l.q || 0, k) + '</b>') + '</span>' + (ed ? '<div class="stp" style="grid-template-columns:44px 72px 44px;gap:6px"><button type="button" data-ld="-1" aria-label="−" style="height:44px;font-size:22px">−</button><input class="in" data-lq="' + l.pid + '" type="number" inputmode="numeric" min="0" value="' + (l.q || 0) + '" style="height:44px;font-size:18px;padding:0 4px"><button type="button" data-ld="1" aria-label="+" style="height:44px;font-size:22px">+</button></div>' : '') + '</div></div>';
 }
 function renderWeek() {
   const L = curL(), old = LISTS.filter(x => x.br === OUT && x.mon !== thisMon() && !['ordered', 'received'].includes(listSt(x)) && !(x.st === 'draft' && !lLines(x).some(l => l.q > 0)) && x.id !== openL).sort((a, b) => a.mon < b.mon ? 1 : -1);
@@ -499,7 +491,7 @@ function renderWeek() {
 function reqH() {
   const L = REQ.filter(q => q.br === OUT && Date.now() - q.at < 60 * 864e5).sort((a, b) => b.at - a.at);
   return '<div class="list">' + (L.length ? L.map(q => { const it = X.byId.get(q.pid) || {name: q.name, bc: q.bc, pid: q.pid}, k = q.pk || 1, cls = q.st === 'yes' || q.st === 'done' ? 'ok' : q.st === 'no' ? 'now' : q.st === 'seen' ? 'way' : 'mut';
-    return '<div class="cd">' + picH(it) + '<div class="tx"><b class="n">' + esc(it.name || q.name) + '</b><span class="bc">' + esc(q.bc || '') + '</span><div class="nums"><span><b>' + (k > 1 ? n1(q.q / k) + ' ' + T('ctn') + ' · ' : '') + nf(q.q) + ' ' + T('pcs') + '</b></span><span>' + T('by') + ' ' + esc(q.by || '') + ' · ' + at(q.at) + '</span></div>' +
+    return '<div class="cd">' + picH(it) + '<div class="tx"><b class="n">' + esc(it.name || q.name) + '</b><span class="bc">' + esc(q.bc || '') + '</span><div class="nums"><span><b>' + nf(q.q) + ' ' + T('pcs') + '</b></span><span>' + T('by') + ' ' + esc(q.by || '') + ' · ' + at(q.at) + '</span></div>' +
       '<div class="tags"><span class="tg ' + cls + '"><i></i>' + T('st_' + q.st) + (q.ono ? ' · ' + esc(q.ono) : '') + '</span></div>' + (q.note ? '<div class="hint">“' + esc(q.note) + '”</div>' : '') + (q.why ? '<div class="hint"><b>' + T('answer') + ':</b> ' + esc(q.why) + '</div>' : '') + '</div>' +
       (q.st === 'new' && (q.byId ? q.byId === mineId : q.by === ME.name) ? '<div class="act"><span class="sg"></span><button type="button" class="btn sm dang" data-cx="' + q.id + '">' + T('cancelReq') + '</button></div>' : '') + '</div>' }).join('') : '<div class="emp" style="padding:16px">' + T('nothing') + '</div>') + '</div>';
 }
@@ -510,8 +502,8 @@ $('#main').addEventListener('click', async e => {
   const L = curL(); if (!L) return;
   if (e.target.closest('#wClear') && can('sh.approve')) { box('<h3>' + T('clearList') + '</h3><p class="hint">' + T('clearAsk') + '</p><div class="dact"><button type="button" class="btn" data-close>' + T('cancel') + '</button><button type="button" class="btn dang" id="wClearOk">' + T('clearList') + '</button></div>');
     $('#wClearOk').addEventListener('click', async () => { closeBox(); const now = Date.now(); L.lines = {}; L.upd = now; L.log = (L.log || []).concat([{st: L.st, by: ME.name, at: now, note: T('clearList')}]); later(); try { await fdb.collection('shoplists').doc(L.id).set(JSON.parse(JSON.stringify(L))) } catch (er) { dErr(er) } }); return }
-  if (e.target.closest('#wAdd')) return pickProd(pid => { const ex = L.lines[pid], r = rowOf(pid), k = (r && r.pack) || packOf(X.byId.get(pid) || {}) || 1; setLine(L, pid, ex && ex.q > 0 ? ex.q : Math.max(k, r && r.sug || k)) });
-  const d = e.target.closest('[data-ld]'); if (d) { const pid = +d.closest('[data-lp]').dataset.lp, l = L.lines[pid], k = l.k || 1; return setLine(L, pid, Math.max(0, (Math.round((l.q || 0) / k) + +d.dataset.ld) * k)) }
+  if (e.target.closest('#wAdd')) return pickProd(pid => { if (rowOf(pid)) { pdaList = [pid]; return openProd(pid, true) } const ex = L.lines[pid]; setLine(L, pid, ex && ex.q > 0 ? ex.q : 1) });
+  const d = e.target.closest('[data-ld]'); if (d) { const pid = +d.closest('[data-lp]').dataset.lp, l = L.lines[pid]; return setLine(L, pid, Math.max(0, (l.q || 0) + +d.dataset.ld)) }
   if (e.target.closest('#wSendMine')) { const M = myUnsent(L); if (!M.length) return toast(T('nothingMine'), true); const now = Date.now(), ch = {upd: now, lines: {}, log: (L.log || []).concat([{st: 'sent', by: ME.name, at: now, note: M.length + ' ' + T('products')}])};
     if (L.st === 'back_staff') ch.st = 'draft'; M.forEach(l => { ch.lines[l.pid] = {sent: {by: ME.name, at: now}, q0: l.q} }); M.forEach(l => Object.assign(l, ch.lines[l.pid])); Object.assign(L, ch, {lines: L.lines}); later();
     try { await fdb.collection('shoplists').doc(L.id).set(ch, {merge: true}); toast(lsTx('sent')) } catch (er) { dErr(er) } return }
@@ -526,7 +518,7 @@ $('#main').addEventListener('click', async e => {
 });
 $('#main').addEventListener('change', e => {
   if (tab !== 'week') return; const L = curL(); if (!L) return;
-  if (e.target.dataset.lq) { const pid = +e.target.dataset.lq, k = (L.lines[pid] || {}).k || 1; setLine(L, pid, Math.max(0, Math.round(+e.target.value || 0)) * k) }
+  if (e.target.dataset.lq) setLine(L, +e.target.dataset.lq, Math.max(0, Math.round(+e.target.value || 0)));
   if (e.target.dataset.ln) setLine(L, +e.target.dataset.ln, null, {note: e.target.value.trim()});
 });
 /* choose a product by name or barcode (scanner works like a keyboard) */
