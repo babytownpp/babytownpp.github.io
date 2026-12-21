@@ -618,6 +618,7 @@ table.lsx tr.lsL .sll{border:1px solid var(--ln);border-radius:12px;overflow:hid
 #qTabs .kc[aria-selected=true]{background:var(--kb);border-color:var(--kl);box-shadow:inset 0 0 0 1px var(--kl)}
 #qTabs .kc[aria-selected=true] .t,#qTabs .kc[aria-selected=true] b{color:var(--kt)}
 .k-tl{--k:#7FD4D5;--kt:#0E3637;--kb:#E6F7F7;--kl:#B8EAEB}
+.btn.xdel{width:36px;min-width:36px;padding:0;flex:none!important}
 @media(max-width:760px){#qTabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}#qTabs .kc{width:100%;padding:0 12px 0 11px}#qTabs .kc b{margin-left:auto}#qTabs .kc .t{font-size:13px}}
 </style>
 <link rel="icon" type="image/png" href="img/bunny.png">
@@ -1384,7 +1385,7 @@ $('#qList').addEventListener('click', async e => {
 });
 /* the GM can delete a shop list, an urgent request or a customer question that was entered by mistake or is test data */
 const isGM = () => !!ME && ME.role === 'gm';
-const delB = (k, id) => isGM() ? '<button type="button" class="btn sm dang" data-xdel="' + k + '|' + esc(id) + '">' + ic('trash', 15) + 'Delete</button>' : '';
+const delB = (k, id) => isGM() ? '<button type="button" class="btn sm dang xdel" data-xdel="' + k + '|' + esc(id) + '" title="Delete" aria-label="Delete">' + ic('trash', 17) + '</button>' : '';
 $('#qList').addEventListener('click', async e => {
   const b = e.target.closest('[data-xdel]'); if (!b || !isGM()) return;
   const [k, id] = b.dataset.xdel.split('|'), C = {l: 'shoplists', r: 'requests', a: 'asks'}[k];
