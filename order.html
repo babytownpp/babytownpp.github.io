@@ -131,7 +131,7 @@ h1 .km{font-size:15px;font-weight:600;color:var(--mut);letter-spacing:0;margin-l
 .si em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}
 .si:hover{background:#f5f7fa}
 .si[aria-checked=true]{background:var(--ac2);color:var(--ink);font-weight:700}
-.si[aria-checked=true] em{color:var(--ac-tx,var(--ac)))}
+.si[aria-checked=true] em{color:var(--ac-tx,var(--ac)))}.si .slt{font-weight:700;color:#9E2F45}
 .c-now i,i.c-now{background:#f04438}.c-near i,i.c-near{background:#fdb022}.c-ok i,i.c-ok{background:#17b26a}.c-dead i,i.c-dead{background:#b6bdc9}.c-way i,i.c-way{background:#7FD4D5}.c-npd i,.c-end i,.c-pro i{background:#8E74C0}.c-slow i{background:#fdb022}
 /* head */
 .hd{display:flex;align-items:flex-start;flex-wrap:wrap;gap:12px 20px;margin-bottom:18px}
@@ -822,7 +822,7 @@ function renderSuggest() {
   const ended = R ? R.filter(r => r.ended).length : 0;
   if (ended && can('od.rules') && F.st !== 'end') nt.push(pl(ended, 'product') + (ended === 1 ? ' is' : ' are') + ' no longer NPD. <a href="#suggest/end" style="color:inherit;font-weight:700">Keep, promote or stop?</a>');
   const late = oRows().filter(isLate).length;
-  if (late && ACC.has('orders')) nt.push(pl(late, 'order') + (late === 1 ? ' is' : ' are') + ' past the delivery date and still counted as coming. <a href="#orders/late" style="color:inherit;font-weight:700">Check</a>');
+  if (late && ACC.has('orders')) nt.push(pl(late, 'order') + (late === 1 ? ' is' : ' are') + ' past the delivery date and still counted as coming. <a href="#orders/ordered" style="color:inherit;font-weight:700">Check</a>');
   $('#sNote').hidden = !nt.length; $('#sNote').innerHTML = nt.length ? ic('warn') + '<span>' + nt.join('<br>') + '</span>' : '';
   const base = baseRows(), cnt = {}; STS.forEach(s => { cnt[s[0]] = base.filter(r => inSt(r, s[0])).length });
   if ((F.st === 'sel' && !SEL.size) || (F.st === 'skip' && !cnt.skip && !F.q)) F.st = 'now';
@@ -1027,9 +1027,9 @@ $('#sRef').addEventListener('click', async () => {
 });
 
 /* ============================ orders ============================ */
-const OF = {q: '', st: 'open', sup: ''};
+const OF = {q: '', st: '', sup: ''};
 let oid = '';
-const OST = [['open', 'Not finished'], ['draft', 'Draft'], ['ordered', 'Ordered'], ['late', 'Late'], ['done', 'Received'], ['cancel', 'Cancelled'], ['all', 'All orders']];
+const OST = [['draft', 'Draft'], ['ordered', 'Ordered'], ['done', 'Received'], ['all', 'All orders']];
 const OSL = {draft: 'Draft', ordered: 'Ordered', part: 'Partly received', done: 'Received', cancel: 'Cancelled', late: 'Late'};
 /* status shown: an ordered one becomes partly received / received by itself when HangPopok has the goods */
 function eff(o) {
@@ -1070,10 +1070,13 @@ function renderOrders() {
   $('#oList').hidden = !!oid; $('#oDet').hidden = !oid;
   if (oid) { if (o) renderDet(o); else $('#oDet').innerHTML = ''; return }
   const q = norm(OF.q).trim(), all = oRows(), A = all.filter(x => (!OF.sup || (x.sup || '-') === OF.sup) && (!q || norm(x.no + ' ' + x.sup + ' ' + x.lines.map(l => l.n + ' ' + l.bc).join(' ')).includes(q)));
-  $('#oSt').innerHTML = OST.map(s => '<button type="button" role="radio" class="si c-' + ({draft: 'x', ordered: 'way', late: 'now', done: 'ok', open: 'near'}[s[0]] || 'dead') + '" data-st="' + s[0] + '" aria-checked="' + (OF.st === s[0]) + '"><i></i><span>' + s[1] + '</span><em>' + A.filter(x => oIn(x, s[0])).length + '</em></button>').join('');
+  /* opens on Draft when there are drafts to send, otherwise on Ordered */
+  if (!OF.st && ordOk) OF.st = all.some(x => eff(x) === 'draft') ? 'draft' : 'ordered';
+  const nLate = A.filter(isLate).length;
+  $('#oSt').innerHTML = OST.map(s => '<button type="button" role="radio" class="si c-' + ({draft: 'x', ordered: 'way', done: 'ok'}[s[0]] || 'dead') + '" data-st="' + s[0] + '" aria-checked="' + (OF.st === s[0]) + '"><i></i><span>' + s[1] + (s[0] === 'ordered' && nLate ? '<b class="slt"> · ' + nf(nLate) + ' late</b>' : '') + '</span><em>' + A.filter(x => oIn(x, s[0])).length + '</em></button>').join('');
   const h = '<option value="">All suppliers</option>' + [...new Set(all.map(x => x.sup || '-'))].sort().map(n => '<option value="' + esc(n) + '">' + esc(n === '-' ? 'No supplier' : n) + '</option>').join('');
   if ($('#oSup')._h !== h) { $('#oSup').innerHTML = h; $('#oSup')._h = h } $('#oSup').value = OF.sup; $('#oSupW').classList.toggle('on', !!OF.sup);
-  const L = A.filter(x => oIn(x, OF.st)), c = can('od.cost'); $('#oCnt').textContent = ordOk ? pl(L.length, 'order') : '';
+  const L = A.filter(x => oIn(x, OF.st)).sort((a, b) => OF.st === 'ordered' ? isLate(b) - isLate(a) : 0), c = can('od.cost'); $('#oCnt').textContent = ordOk ? pl(L.length, 'order') : '';
   if (!L.length) { $('#oTbl').innerHTML = '<tbody><tr style="display:table-row"><td class="emp" style="cursor:default;text-align:center!important">' + (ordOk ? ic('file') + '<b>No orders here</b>Tick products in Suggest order, then press Create order.' : ic('clock') + '<b>Loading…</b>') + '</td></tr></tbody>'; return }
   $('#oTbl').innerHTML = '<thead><tr><th>Order</th><th>Supplier</th><th>Outlet</th><th>Status</th><th>Deliver by</th><th class="n">Products</th><th class="n">Pieces</th>' + (c ? '<th class="n">Amount</th>' : '') + '</tr></thead><tbody>' +
     L.map(x => '<tr data-o="' + x.id + '"><td><span class="ono">' + esc(x.no) + '</span><small>' + at(x.at) + ' · ' + esc(x.by) + '</small></td><td><b class="v">' + esc(x.sup || 'No supplier') + '</b></td><td data-l="Outlet">' + x.br.map(esc).join(', ') + '</td><td>' + oPill(x) + dlvH(x) + '</td><td data-l="Deliver by">' + (dmy(x.exp) || '–') + '</td><td class="n" data-l="Products">' + x.lines.length + '</td><td class="n" data-l="Pieces">' + nf(oPcs(x)) + '</td>' + (c ? '<td class="n" data-l="Amount"><b class="v">' + (oAmt(x) ? usd(oAmt(x)) : '–') + '</b></td>' : '') + '</tr>').join('') + '</tbody>';
