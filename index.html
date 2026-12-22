@@ -999,7 +999,9 @@ async function migrateBranches() {
       jobs.push(['good', { ...clone(g), fromBranch: fix(g.fromBranch), dispatches: (g.dispatches||[]).map(d => ({ ...d, branch: fix(d.branch) })) }]);
   }
   const c = cfg();
-  if (Array.isArray(c.branches) && c.branches.some(b => RENAME[b])) jobs.push(['settings', { ...clone(c), branches: c.branches.map(fix) }]);
+  const brFix = Array.isArray(c.branches) && c.branches.some(b => RENAME[b]);
+  if (brFix && DB) await putCfg({ branches: c.branches.map(fix) });
+  else if (brFix) jobs.push(['settings', { ...clone(c), branches: c.branches.map(fix) }]);
   if (!jobs.length) return;
   if (DB) { for (const [col, rec] of jobs) await put(col, rec); }
   else { jobs.forEach(([col, rec]) => S[col].set(rec.id, rec)); saveLocal(); refresh(); }
@@ -1012,6 +1014,15 @@ async function put(col, rec) {
   if (!DB) return saveLocal();
   if (FS) { FS.collection(col).doc(rec.id).set(rec).catch(writeErr); unarchive([[col, rec.id]]); return; }
   try { await DB.collection(col).doc(rec.id).set(rec); } catch (e) { writeErr(e); }
+}
+/* settings/app: send only the fields that change. Writing the whole document from this device's copy could put back
+   older values, such as the last backup time that the Drive backup script records (settings/app.lastBackupAt). */
+async function putCfg(patch) {
+  const rec = { ...clone(cfg()), ...patch, id: 'app' };
+  if (!FS) return put('settings', rec);
+  const p = { ...clone(patch), updatedAt: Date.now() }; if (ME) p.updatedBy = ME.name;
+  S.settings.set('app', { ...rec, ...p }); refresh();
+  FS.collection('settings').doc('app').set(p, { merge: true }).catch(writeErr);
 }
 async function remove(col, id) {
   S[col].delete(id); refresh();
@@ -2593,7 +2604,7 @@ TABS.settings = {
   init() {
     this.cycRead = false;
     $('#setNav').onclick = e => { const b = e.target.closest('[data-secbtn]'); if (!b) return; setSec = b.dataset.secbtn; this.cycRead = false; this.refresh(); applyPerms(); };
-    const saveCfg = async (patch, msg) => { if (guard()) return; await put('settings', { ...clone(cfg()), id: 'app', ...patch }); toast(msg); };
+    const saveCfg = async (patch, msg) => { if (guard()) return; await putCfg(patch); toast(msg); };
     $('#fCompany').onsubmit = e => { e.preventDefault(); if (!can('set.company')) return; saveCfg({ company: e.target.company.value.trim() }, 'Company name saved'); };
     $('#fBranches').onsubmit = e => { e.preventDefault(); if (!can('set.branches')) return;
       const branches = [...new Set(e.target.branches.value.split(',').map(x => x.trim()).filter(Boolean))];
@@ -2692,7 +2703,7 @@ async function downloadBackup() {
       try { o.order = await orderBackup(); } catch { toast('Could not read the Order data. The backup has the other data only.', 1); }
       try { o.scheme = await schemeBackup(); } catch { toast('Could not read the Scheme data. The backup has the other data only.', 1); } }
     download(`backup-${company().replace(/\W+/g,'-').toLowerCase()}-${today()}.json`, JSON.stringify(o), 'application/json');
-    if (!readOnly) put('settings', { ...clone(cfg()), id: 'app', lastBackupAt: Date.now() });
+    if (!readOnly) putCfg({ lastBackupAt: Date.now() });
   } finally { bkBusy = false; }
 }
 function bkSummary() {
@@ -2765,7 +2776,7 @@ function showAuth(mode) {
       e.preventDefault(); const d = Object.fromEntries(new FormData(e.target));
       if (d.pin !== d.pin2) return toast('The two PINs are different', 1);
       for (let i = 0; i < DEFAULT_ROLES.length; i++) await put('roles', { ...clone(DEFAULT_ROLES[i]), order: i, v: 4 });
-      if (d.co.trim() !== cfg().company) await put('settings', { ...clone(cfg()), id: 'app', company: d.co.trim() });
+      if (d.co.trim() !== cfg().company) await putCfg({ company: d.co.trim() });
       const id = uid();
       await put('users', { id, uid: d.uid.trim().toLowerCase(), name: d.name.trim(), role: 'gm', outlets: ['ALL'], status: 'active', pin: await hashPin(d.pin, id), createdAt: Date.now() });
       signIn(S.users.get(id));
@@ -2793,22 +2804,22 @@ function signIn(u) {
   go(tab); toast(`Signed in as ${esc(u.name)}`); laterArchive();
   if (ME.role === 'gm' && !readOnly && S.roles.size && !S.roles.has('cc') && !cfg().ccRole) {
     const r = DEFAULT_ROLES.find(x => x.id === 'cc');
-    put('roles', { ...clone(r), order: S.roles.size }); put('settings', { ...clone(cfg()), id: 'app', ccRole: true });
+    put('roles', { ...clone(r), order: S.roles.size }); putCfg({ ccRole: true });
   }
   /* weekly shop lists: Shop Staff fill in the list, Store Managers approve it (added once; a General Manager can change it after) */
   if (ME.role === 'gm' && !readOnly && S.roles.size && !cfg().listRoles) {
     const add = (id, ps) => { const r = S.roles.get(id); if (r) put('roles', { ...clone(r), perms: [...new Set([...(r.perms || []), ...ps])] }); };
     add('shop', ['sh.list']); add('sm', ['app.shop', 'sh.list', 'sh.approve', 'sh.req', 'sh.exp', 'sh.ask']);
-    put('settings', { ...clone(cfg()), id: 'app', listRoles: true });
+    putCfg({ listRoles: true });
   }
   if (ME.role === 'gm' && !readOnly && S.roles.size && !cfg().dlvRoles) {
     ['shop', 'sm'].forEach(id => { const r = S.roles.get(id); if (r) put('roles', { ...clone(r), perms: [...new Set([...(r.perms || []), 'sh.dlv'])] }); });
-    put('settings', { ...clone(cfg()), id: 'app', dlvRoles: true });
+    putCfg({ dlvRoles: true });
   }
   /* the Shop Staff privilege is added once, for the Shop app; a General Manager can change or delete it after */
   if (ME.role === 'gm' && !readOnly && S.roles.size && !S.roles.has('shop') && !cfg().shopRole) {
     const r = DEFAULT_ROLES.find(x => x.id === 'shop');
-    put('roles', { ...clone(r), order: S.roles.size }); put('settings', { ...clone(cfg()), id: 'app', shopRole: true });
+    put('roles', { ...clone(r), order: S.roles.size }); putCfg({ shopRole: true });
   }
   if (LANDING && tab === 'home') { const ts = homeTiles(); if (ts.length === 1) openTile(ts[0]); }
   LANDING = false;
@@ -3107,7 +3118,7 @@ function ownerSetup(user, note) {
   $('#ownF').onsubmit = async e => {
     e.preventDefault(); const d = Object.fromEntries(new FormData(e.target));
     if (!S.roles.size) for (let i = 0; i < DEFAULT_ROLES.length; i++) await put('roles', { ...clone(DEFAULT_ROLES[i]), order: i, v: 4 });
-    if (d.co.trim() !== cfg().company) await put('settings', { ...clone(cfg()), id: 'app', company: d.co.trim() });
+    if (d.co.trim() !== cfg().company) await putCfg({ company: d.co.trim() });
     const id = uid();
     await put('users', { id, uid: OWNER_ID, name: d.name.trim(), role: 'gm', outlets: ['ALL'], status: 'active', fbUid: user.uid, createdAt: Date.now() });
     signIn(S.users.get(id));
