@@ -79,8 +79,11 @@ h1{font-size:22px;margin:2px 2px 2px}
 .grp{font-weight:800;font-size:14px;color:var(--ink2);margin:14px 4px 2px;display:flex;justify-content:space-between}
 /* sheet (dialog from the bottom on phones) */
 .ov{position:fixed;inset:0;z-index:50;background:rgba(16,24,40,.45);display:flex;align-items:flex-end;justify-content:center}
-.sh{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.sh{position:relative;background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
 @media(min-width:620px){.ov{align-items:center}.sh{border-radius:22px}}
+/* the ✕ at the top right of every popup */
+.shx{position:absolute;top:10px;right:10px;z-index:1;width:36px;height:36px;border:0;border-radius:50%;background:#F2F4F7;color:#475467;display:grid;place-items:center;cursor:pointer}.shx:hover{background:#E4E7EC;color:var(--ink)}
+.sh>h3:first-child,.sh>form>.pr:first-child{padding-right:40px}
 .sh h3{margin:0 0 4px;font-size:19px}
 .sh .pr{display:flex;gap:12px;align-items:center;margin:10px 0 12px}
 .fld{display:grid;gap:5px;font-weight:700;font-size:14px;margin-top:12px}
@@ -490,8 +493,24 @@ const tabs = () => TABS.filter(t => t[2].some(can) && (t[0] !== 'urg' || can('sh
 const tabN = t => T(t === 'urg' ? 'urgentTitle' : t === 'week' && !can('sh.approve') ? 'tabUrg' : t);
 
 /* ---------- dialogs ---------- */
-function box(h) { $('#dlg').innerHTML = '<div class="sh">' + h + '</div>'; $('#dlg').hidden = false; document.body.classList.add('modal') }
-function closeBox() { $('#dlg').hidden = true; $('#dlg').innerHTML = ''; document.body.classList.remove('modal') }
+/* popups: a ✕ button closes them, and so does the phone's Back button (a history step is added while a popup is open) */
+let bxBack = false;
+const bxPush = () => { try { history.pushState({bx: 1}, '') } catch (e) {} };   /* some embedded views do not allow history steps: then only Back is skipped */
+function box(h) {
+  const was = !$('#dlg').hidden;
+  $('#dlg').innerHTML = '<div class="sh">' + h + '<button type="button" class="shx" data-close aria-label="' + esc(T('close')) + '" title="' + esc(T('close')) + '">' + ic('x') + '</button></div>';
+  $('#dlg').hidden = false; document.body.classList.add('modal');
+  if (!was && !(history.state && history.state.bx)) bxPush();
+}
+function closeBox(fromBack) {
+  const was = !$('#dlg').hidden;
+  $('#dlg').hidden = true; $('#dlg').innerHTML = ''; document.body.classList.remove('modal');
+  if (was && !fromBack && history.state && history.state.bx) { bxBack = true; history.back() }
+}
+window.addEventListener('popstate', () => {
+  if (bxBack) { bxBack = false; if (!$('#dlg').hidden) bxPush(); return }
+  if (!$('#dlg').hidden) closeBox(true);
+});
 $('#dlg').addEventListener('click', e => { if (e.target === $('#dlg') || e.target.closest('[data-close]')) closeBox() });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { const fo = $('.fp.open'); if (fo) fo.classList.remove('open'); if (!$('#zoom').hidden) $('#zoom').hidden = true; else if (!$('#dlg').hidden) closeBox(); closeMenu() } });
 function picH(it, cls) { return it && it.img ? '<button type="button" class="pic ' + (cls || '') + '" data-zoom="' + it.pid + '" aria-label="Picture"><img src="' + esc(it.img) + '" alt="" loading="lazy"></button>' : '<span class="pic ' + (cls || '') + '">' + ic('cube', 26) + '</span>' }
