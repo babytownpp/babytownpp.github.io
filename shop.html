@@ -95,7 +95,6 @@ textarea.in{height:auto;min-height:70px;padding:10px 12px}
 .tm-b>.i{color:var(--mut)}.tm-b .car{color:#98a2b3;margin-left:-3px;transition:transform .15s}
 .tm-b:hover,.tmn.open .tm-b{background:#f5f7fa;color:var(--ink)}.tmn.open .tm-b .car{transform:rotate(180deg)}
 .tmn.on .tm-b{background:var(--tpf);color:#101828}.tmn.on .tm-b>.i{color:#101828}
-.tm-b .tbd{min-width:20px;height:20px;line-height:20px;padding:0 6px;border-radius:999px;background:#fff;color:#B42318;font-size:11.5px;letter-spacing:0;text-align:center}
 .dd{position:absolute;top:calc(100% + 10px);left:0;min-width:248px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 40px -10px rgba(16,24,40,.24),0 4px 8px -4px rgba(16,24,40,.06);padding:8px;z-index:45}
 .dd-i{display:flex;align-items:center;gap:12px;min-height:42px;padding:0 12px;border-radius:9px;color:var(--ink);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
 .dd-i>.i{color:var(--mut)}.dd-i:hover{background:#f5f7fa}.dd-i.on{background:var(--tbg);color:var(--tc)}.dd-i.on>.i{color:var(--tc)}
@@ -126,6 +125,7 @@ main{max-width:1880px;padding:22px 24px 48px}
 @media(max-width:1180px){.top{gap:6px;padding:0 16px}.tlive{width:40px;padding:0;justify-content:center}.tlive span{display:none}.outb>.out-t small{display:none}.top .dkl img{height:38px}.lg{padding:0 10px}.tm-b{padding:0 8px;font-size:13px}}
 /* the page: the same layout as Cycle count and Scheme */
 .lay{display:grid;grid-template-columns:248px minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:1300px){.lay{grid-template-columns:224px minmax(0,1fr);gap:16px}main{padding-left:16px;padding-right:16px}}
 .fp{position:sticky;top:92px;background:#fff;border:1px solid #E3E8EC;border-radius:18px;box-shadow:0 1px 2px rgba(16,24,40,.04);padding:4px 14px 8px;max-height:calc(100vh - 112px);overflow:auto;scrollbar-width:thin}
 .fs{padding:16px 0;border-bottom:1px solid #EEF2F5}.fs:last-child{border-bottom:0}
 .fp h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
@@ -177,23 +177,23 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
 /* tables, like the Cycle count report */
 .tw{background:#fff;border:1px solid #E3E8EC;border-radius:16px;overflow:auto;container-type:inline-size}
 .pt{width:100%;border-collapse:collapse;font-size:13.5px}
-.pt th{background:#F1F8F8;color:#1D2939;text-align:left;font-size:12.5px;font-weight:800;padding:10px;border-bottom:1px solid #DDEDED;line-height:1.3;position:sticky;top:0}
-.pt td{padding:8px 10px;border-bottom:1px solid #EEF2F5;vertical-align:middle}
+.pt th{background:#F1F8F8;color:#1D2939;text-align:left;font-size:12.5px;font-weight:800;padding:10px 8px;border-bottom:1px solid #DDEDED;line-height:1.3;position:sticky;top:0}
+.pt td{padding:8px;border-bottom:1px solid #EEF2F5;vertical-align:middle}
 .pt tr:last-child td{border-bottom:0}
 .pt tbody tr:hover td{background:#FAFBFC}
 .pt tr[data-p]{cursor:pointer}
 .pt .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.pt .pc{display:flex;align-items:center;gap:10px;min-width:200px}
+.pt .pc{display:flex;align-items:center;gap:10px;min-width:170px}
 .pt .pic{width:40px;height:40px;border-radius:10px;flex:none}.pt .pic .i{width:20px;height:20px}
 .pt .pc b{display:block;font-size:14px;line-height:1.3}.pt .pc small{display:block;color:var(--mut);font-size:12px}
-.pt .red{color:var(--red)}.pt .blu{color:var(--blu);font-size:12px}
+.pt .red{color:var(--red)}.pt .blu{color:var(--blu);font-size:12px;white-space:normal}
 .pt .tags{margin:0;gap:4px}.pt .tg{font-size:11.5px;padding:1px 8px}
 .pt .hint{font-size:12px;margin-top:2px}
-.pt td.ac{text-align:right;white-space:nowrap}.pt td.ac .btn+.btn{margin-left:6px}
+.pt td.ac{text-align:right}.pt td.ac .btn{margin:2px 0 2px 6px}
 .pt .btn{height:34px;padding:0 12px;font-size:13.5px;border-radius:999px}
-.pt .in{height:36px;font-size:13px;border-radius:10px;min-width:130px}
-.pt .stp{display:inline-grid;grid-template-columns:34px 58px 34px;gap:4px}.pt .stp button{height:34px;font-size:18px;border-radius:10px}.pt .stp input{height:34px;width:58px;min-width:0;font-size:15px;padding:0 4px;text-align:center}
-.pt td.wr{min-width:140px;max-width:320px;color:var(--ink2)}
+.pt .in{height:36px;font-size:13px;border-radius:10px;min-width:100px}
+.pt .stp{display:inline-grid;grid-template-columns:32px 52px 32px;gap:4px}.pt .stp button{height:34px;font-size:18px;border-radius:10px}.pt .stp input{height:34px;width:52px;min-width:0;font-size:15px;padding:0 4px;text-align:center}
+.pt td.wr{min-width:120px;max-width:320px;color:var(--ink2)}
 .lh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px -6px}
 .lh h3{margin:0;font-size:17px;font-weight:800}.lh h3 em{font-style:normal;color:var(--mut);font-weight:700;margin-left:8px;font-size:14px}
 .mn .list{grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
@@ -211,7 +211,7 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
 /* the menu: on small screens the other apps are here, the Shop pages stay in the SHOP menu at the top */
 .menu .ma{display:none}
 /* a narrow table (phone, tablet, zoomed in or a small window): each row becomes a small card, the column names stay above the numbers */
-@container (max-width:940px){
+@container (max-width:840px){
   .pt,.pt tbody{display:block}
   .pt thead{display:none}
   .pt tr{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 18px;padding:12px 14px;border-bottom:1px solid #EEF2F5}
@@ -484,8 +484,8 @@ function appMenus() {
 }
 function renderNav() {
   const bd = n => n > 99 ? '99+' : n;
-  $('#tNav').innerHTML = appMenus().map(m => { const n = m[4].reduce((t, x) => t + (x[4] || 0), 0);
-    return '<div class="tmn ' + m[3] + (m[0] === 'sh' ? ' on' : '') + (ddOpen === m[0] ? ' open' : '') + '"><button type="button" class="tm-b" data-tmo="' + m[0] + '" aria-haspopup="menu" aria-expanded="' + (ddOpen === m[0]) + '">' + ic(m[1], 17) + '<span>' + m[2] + '</span>' + (n ? '<b class="tbd">' + bd(n) + '</b>' : '') + '<svg class="i car" style="width:15px;height:15px"><use href="#i-car"/></svg></button><div class="dd" role="menu"' + (ddOpen === m[0] ? '' : ' hidden') + '>' + m[4].map(x => '<a class="dd-i' + (x[3] ? ' on' : '') + '" role="menuitem" href="' + x[0] + '">' + ic(x[1], 17) + '<span>' + esc(x[2]) + '</span>' + (x[4] ? '<em>' + bd(x[4]) + '</em>' : '') + '</a>').join('') + '</div></div>' }).join('');
+  $('#tNav').innerHTML = appMenus().map(m => {
+    return '<div class="tmn ' + m[3] + (m[0] === 'sh' ? ' on' : '') + (ddOpen === m[0] ? ' open' : '') + '"><button type="button" class="tm-b" data-tmo="' + m[0] + '" aria-haspopup="menu" aria-expanded="' + (ddOpen === m[0]) + '">' + ic(m[1], 17) + '<span>' + m[2] + '</span><svg class="i car" style="width:15px;height:15px"><use href="#i-car"/></svg></button><div class="dd" role="menu"' + (ddOpen === m[0] ? '' : ' hidden') + '>' + m[4].map(x => '<a class="dd-i' + (x[3] ? ' on' : '') + '" role="menuitem" href="' + x[0] + '">' + ic(x[1], 17) + '<span>' + esc(x[2]) + '</span>' + (x[4] ? '<em>' + bd(x[4]) + '</em>' : '') + '</a>').join('') + '</div></div>' }).join('');
 }
 /* the numbers on the Shop pages: expiry within 30 days, lists and answers waiting, deliveries to check */
 function tabCnt() {
