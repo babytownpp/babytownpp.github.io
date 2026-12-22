@@ -771,7 +771,7 @@ table.lsx tr.lsL .sll{border:1px solid var(--ln);border-radius:12px;overflow:hid
 <script>(window.firebase && firebase.auth) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"><\/script>')</script>
 <script src="lib/firebase-firestore-compat.js"></script>
 <script>(window.firebase && firebase.firestore) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"><\/script>')</script>
-<script src="lib/order-core.js?v=1"></script>
+<script src="lib/order-core.js?v=2"></script>
 <script>
 'use strict';
 /* Baby Town · Order app
@@ -1220,7 +1220,7 @@ function renderRules() {
   renderCaps();
   if (!$('#rWk').contains(document.activeElement)) { const w = wkDef(), dsel = (k, l, s) => '<label>' + l + '<small>' + s + '</small><span class="u"><select class="ni" style="width:auto" data-wk="' + k + '">' + [1, 2, 3, 4, 5, 6, 0].map(d => '<option value="' + d + '"' + (w[k] === d ? ' selected' : '') + '>' + ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d] + '</option>').join('') + '</select></span></label>';
     $('#rWk').innerHTML = dsel('s', 'Staff send by', 'The shop staff send the list to the Store Manager') + dsel('m', 'Store Manager approves by', 'Then it goes to Lee') + dsel('l', 'Lee orders by', 'Lee, or the General Manager, creates the orders') +
-      '<label>Time of day<small>For all three deadlines</small><span class="u"><input class="ni" type="number" min="0" max="23" inputmode="numeric" data-wk="h" value="' + w.h + '">:00</span></label>' }
+      '<label>Time of day<small>For all three deadlines</small><span class="u"><select class="ni" style="width:auto" data-wk="h">' + Array.from({length: 25}, (_, h) => h).map(h => '<option value="' + h + '"' + ((w.h < 24 ? w.h : 24) === h ? ' selected' : '') + '>' + (h === 24 ? 'End of day (23:59)' : pad(h) + ':00') + '</option>').join('') + '</select></span></label>' }
   if ($('#rTbl').contains(document.activeElement)) return;
   const cnt = new Map(), now = new Map(); (allRows() || []).forEach(r => { if (r.st === 'skip') return; cnt.set(r.sup, (cnt.get(r.sup) || 0) + 1); if (r.st === 'now') now.set(r.sup, (now.get(r.sup) || 0) + 1) });
   const L = supNames().filter(n => !rq || norm(n).includes(norm(rq))).sort((a, b) => (cnt.get(b) ? 1 : 0) - (cnt.get(a) ? 1 : 0) || a.localeCompare(b)), none = cnt.get('') || 0;
@@ -1242,7 +1242,7 @@ function renderCaps() {
 }
 const saveCap = async (b, k, id, v) => { RULES.cap = RULES.cap || {}; const C = RULES.cap[b] = RULES.cap[b] || {}; C[k] = C[k] || {}; if (v == null) delete C[k][id]; else C[k][id] = v; dirty(); renderRules();
   try { await fdb.collection('order').doc('rules').set({cap: {[b]: {[k]: {[id]: v == null ? DEL() : v}}}}, {merge: true}); toast(v == null ? 'Limit removed' : 'Saved') } catch (er) { dErr(er) } };
-$('#rWk').addEventListener('change', async e => { const k = e.target.dataset.wk; if (!k) return; const v = clampN(+e.target.value || 0, 0, k === 'h' ? 23 : 6); RULES.wk = Object.assign({}, RULES.wk, {[k]: v}); try { await fdb.collection('order').doc('rules').set({wk: {[k]: v}}, {merge: true}); toast('Saved') } catch (er) { dErr(er) } });
+$('#rWk').addEventListener('change', async e => { const k = e.target.dataset.wk; if (!k) return; const v = clampN(+e.target.value || 0, 0, k === 'h' ? 24 : 6); RULES.wk = Object.assign({}, RULES.wk, {[k]: v}); try { await fdb.collection('order').doc('rules').set({wk: {[k]: v}}, {merge: true}); toast('Saved') } catch (er) { dErr(er) } });
 $('#cTbl').addEventListener('change', e => { const t = e.target; if (!t.dataset.cb) return; const v = clampN(+t.value || 1, 1, 100000); t.value = v; saveCap(t.dataset.cb, t.dataset.ck, t.dataset.ci, v) });
 $('#cTbl').addEventListener('click', e => { const x = e.target.closest('[data-cx]'); if (!x) return; const [b, k, id] = x.dataset.cx.split('|'); saveCap(b, k, id, null) });
 $('#cAdd').addEventListener('click', () => {
