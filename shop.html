@@ -211,7 +211,12 @@ const W = {
   weekOf: ['Week of', 'សប្តាហ៍ចាប់ពី'], noList: ['No list for this week yet.', 'មិនទាន់មានបញ្ជីសម្រាប់សប្តាហ៍នេះទេ។'], clearList: ['Clear list', 'សម្អាតបញ្ជី'], clearAsk: ['Remove every product from this list?', 'ដកទំនិញទាំងអស់ចេញពីបញ្ជីនេះ?'],
   dueStaff: ['Staff add products by', 'បុគ្គលិកបញ្ចូលទំនិញមុន'], dueMgr: ['Store Manager approves by', 'អ្នកគ្រប់គ្រងអនុម័តមុន'], dueLee: ['Lee orders by', 'Lee កម្មង់មុន'], late: ['Late', 'យឺត'],
   products: ['products', 'មុខទំនិញ'], sendMgr: ['Send to manager', 'ផ្ញើទៅអ្នកគ្រប់គ្រង'], approve: ['Approve', 'អនុម័ត'],
-  emptyList: ['The list is empty', 'បញ្ជីទទេ'], history: ['History', 'ប្រវត្តិ'], olderLists: ['Other lists not ordered yet', 'បញ្ជីផ្សេងទៀតដែលមិនទាន់កម្មង់'], thisWeek: ['This week', 'សប្តាហ៍នេះ'],
+  emptyList: ['The list is empty', 'បញ្ជីទទេ'], history: ['History', 'ប្រវត្តិ'], olderLists: ['Other lists not ordered yet', 'បញ្ជីផ្សេងទៀតដែលមិនទាន់កម្មង់'],
+  reopen: ['Reopen for ordering', 'បើកឡើងវិញដើម្បីកម្មង់'], reopened: ['Reopened', 'បានបើកឡើងវិញ'],
+  reopenAsk: ['The list goes back to Manager checking. Staff can add products with ENT again, the Store Manager checks and approves it, then Lee orders it.', 'បញ្ជីនឹងត្រឡប់ទៅ «អ្នកគ្រប់គ្រងកំពុងពិនិត្យ» វិញ។ បុគ្គលិកអាចបញ្ចូលទំនិញដោយ ENT ម្តងទៀត អ្នកគ្រប់គ្រងហាងពិនិត្យ និងអនុម័ត បន្ទាប់មក Lee កម្មង់។'],
+  inOrder: ['Already in order', 'មានក្នុងការកម្មង់រួចហើយ'], allOrdered: ['Everything is already in an order', 'ទំនិញទាំងអស់មានក្នុងការកម្មង់រួចហើយ'],
+  reopenKeep: ['Still in an order, so they stay there and are not ordered twice:', 'នៅក្នុងការកម្មង់នៅឡើយ ដូច្នេះនៅដដែល ហើយមិនកម្មង់ពីរដងទេ៖'],
+  reopenNone: ['Every product in this list is still in an order. To order again, first delete or cancel that order in the Order app.', 'ទំនិញទាំងអស់ក្នុងបញ្ជីនេះ នៅក្នុងការកម្មង់នៅឡើយ។ ដើម្បីកម្មង់ម្តងទៀត សូមលុប ឬបោះបង់ការកម្មង់នោះក្នុងកម្មវិធី Order ជាមុនសិន។'], thisWeek: ['This week', 'សប្តាហ៍នេះ'],
   stepStaff: ['Staff', 'បុគ្គលិក'], stepMgr: ['Manager', 'អ្នកគ្រប់គ្រង'], stepLee: ['Lee', 'Lee'], changedBy: ['Changed by', 'កែដោយ'], top: ['Top', 'លំដាប់'], orderO: ['Order', 'កម្មង់'], prev: ['PREV', 'PREV'], nextP: ['NEXT', 'NEXT'], ent: ['ENT', 'ENT'], perDayS: ['/day', '/ថ្ងៃ'], listS: ['List', 'បញ្ជី'], ctnUp: ['Rounded up to full cartons:', 'បង្គត់ជាកេសពេញ:'], expS: ['Exp', 'ផុតកំណត់'], sugS: ['Sug', 'ណែនាំ'], needO: ['Type O first', 'សូមបញ្ចូល O សិន'], daily: ['Sold each day', 'លក់ប្រចាំថ្ងៃ'], weeks: ['Last 4 weeks', '៤ សប្តាហ៍ចុងក្រោយ'], sale: ['Sold', 'លក់'], pOut: ['%OUT', '%អស់'], noRecent: ['Daily sales are not ready yet.', 'ទិន្នន័យលក់ប្រចាំថ្ងៃមិនទាន់មាន។'], sug2: ['Suggested', 'ណែនាំ'], allCat: ['All categories', 'ប្រភេទទាំងអស់'], noGroup: ['No category', 'គ្មានប្រភេទ'], sortUrg: ['Most urgent first', 'បន្ទាន់មុន'], sortCat: ['By category', 'តាមប្រភេទ'], addedBy: ['Added by', 'បន្ថែមដោយ'], notYours: ['Only {n} or the Store Manager can change this product', 'មានតែ {n} ឬអ្នកគ្រប់គ្រងហាងទេ ដែលអាចកែទំនិញនេះ'], someone: ['someone else', 'អ្នកផ្សេង'], removed: ['Removed', 'បានដកចេញ'],
   urgentTitle: ['Urgent requests', 'សំណើបន្ទាន់'], urgentSub: ['For one item that cannot wait for the weekly list. It goes straight to Lee.', 'សម្រាប់ទំនិញដែលមិនអាចរង់ចាំបញ្ជីប្រចាំសប្តាហ៍។ វាទៅដល់ Lee ភ្លាម។'],
   add: ['Add', 'បន្ថែម'], addToList: ['Add to weekly list', 'បន្ថែមទៅបញ្ជីប្រចាំសប្តាហ៍'], urgent: ['Urgent to Lee', 'បន្ទាន់ទៅ Lee'], inList: ['In list', 'ក្នុងបញ្ជី'], listLocked: ['The weekly list is already with the manager or Lee.', 'បញ្ជីប្រចាំសប្តាហ៍នៅអ្នកគ្រប់គ្រង ឬ Lee រួចហើយ។'], added: ['Added to the weekly list', 'បានបន្ថែមទៅបញ្ជី'],
@@ -361,7 +366,7 @@ function openProd(pid, focus) {
   const r = rowOf(pid); if (!r) return; const k = r.pack > 1 ? r.pack : 1, v = recOf(pid), D = (REC && REC.days) || [], p = r.parts[0], gm = isGM();
   /* F = sales until the next order arrives (lead time + order cycle), M = safety stock, I = stock, Io = ordered and on the way */
   const F = Math.round(p.target - p.ss), M = Math.round(p.ss), I = Math.max(0, Math.round(p.s)), Io = Math.round(p.coming), G = F + M - I;
-  const L = curL(), canList = canStart() && (!L || canEditL(L)), canUrg = can('sh.req'), ln = L && L.lines[pid], mine = mineL(ln), room = roomOf(r);
+  const L = curL(), ln = L && L.lines[pid], inOrd = inOrdL(ln), canList = canStart() && (!L || canEditL(L)) && !inOrd, canUrg = can('sh.req'), mine = mineL(ln), room = roomOf(r);
   const seq = pdaList, ix = seq.indexOf(pid), pv = ix > 0 ? seq[ix - 1] : null, nx = ix >= 0 && ix < seq.length - 1 ? seq[ix + 1] : null;
   const o0 = ln && ln.q > 0 && mine ? ln.q : '';
   const DS = [['Sun', 'អា'], ['Mon', 'ច'], ['Tue', 'អ'], ['Wed', 'ពុ'], ['Thu', 'ព្រ'], ['Fri', 'សុ'], ['Sat', 'ស']];   /* short day names that fit the PDA column */
@@ -384,7 +389,7 @@ function openProd(pid, focus) {
   box('<form id="oF"><div class="pr" style="align-items:center">' + picH(r.it) + '<div><b style="font-size:16px">' + esc(r.it.name) + '</b><div class="hint" style="margin:2px 0 0">' + esc(r.it.bc || '') + (k > 1 ? ' · 1 ' + T('ctn') + ' = ' + k + ' ' + T('pcs') : '') + (r.it.group ? ' · ' + esc(r.it.group) : '') + '</div><div class="tags">' + stTag(r) + '</div></div></div>' +
     '<div class="pdg">' + g + '</div>' + wkH +
     (ln && ln.q > 0 && !mine ? '<div class="hint">' + T('inList') + ' · <b>' + ctnN(ln.q, ln.k || 1) + '</b>' + (ln.add ? ' · ' + T('addedBy') + ' ' + esc(ln.add) : '') + '</div>' : '') +
-    (!canList && canStart() ? '<div class="hint warn">' + T('listLocked') + '</div>' : '') +
+    (!canList && canStart() ? '<div class="hint warn">' + (inOrd ? T('inOrder') + ' ' + esc((ORD.get(ln.oid) || {}).no || '') : T('listLocked')) + '</div>' : '') +
     '<div class="pdb"><button type="button" class="btn" data-pv' + (pv == null ? ' disabled' : '') + '>‹ ' + T('prev') + '</button><button type="button" class="btn" data-nx' + (nx == null ? ' disabled' : '') + '>' + T('nextP') + ' ›</button>' +
     (canList ? '<button class="btn pri">' + T('ent') + '</button>' : '<button type="button" class="btn" data-close>' + T('close') + '</button>') + '</div>' +
     (canUrg ? '<button type="button" class="btn" data-go="urg" style="width:100%;margin-top:8px">' + T('urgent') + '</button>' : '') + '</form>');
@@ -423,6 +428,11 @@ const thisMon = () => { const now = Date.now(), m = monOf(now), nx = monOf(dueAt
   if (L && L.st !== 'draft' && L.st !== 'back_staff') return nx;
   return now > dueAt(m, wkDef().s) ? nx : m };
 const curL = () => LISTS.find(l => l.id === (openL || OUT + '_' + thisMon())) || null;
+/* an ordered list whose supplier order was deleted or cancelled: the GM can reopen it so Lee orders those products again */
+const ordLive = id => { const o = ORD.get(id); return !!o && o.st !== 'cancel' };
+const inOrdL = l => !!(l && l.q > 0 && l.oid && ordLive(l.oid));
+const reFree = L => lLines(L).filter(l => l.q > 0 && !inOrdL(l));
+const canReopen = L => isGM() && ordOk && L.st === 'ordered' && listSt(L) === 'ordered';
 const myStep = () => can('sh.approve') ? 'mgr' : 'staff';
 const canStart = () => can('sh.list') || can('sh.approve');
 function canEditL(L) { if (!L) return false; const s = L.st; return s === 'draft' || s === 'back_staff' ? canStart() : s === 'sent' || s === 'back_mgr' ? can('sh.approve') : false }
@@ -462,18 +472,18 @@ async function moveL(L, st, note) {
 function askNote(title, hint) { return new Promise(res => { box('<h3>' + esc(title) + '</h3><form id="nF"><label class="fld">' + esc(hint) + '<textarea class="in" name="t" maxlength="300" required></textarea></label><div class="dact"><button type="button" class="btn" data-close>' + T('cancel') + '</button><button class="btn pri">' + T('send') + '</button></div></form>');
   $('#nF').t.focus(); $('#nF').addEventListener('submit', e => { e.preventDefault(); const v = e.target.t.value.trim(); if (!v) return; closeBox(); res(v) }); $('#dlg').addEventListener('click', function f(e) { if (e.target === $('#dlg') || e.target.closest('[data-close]')) { $('#dlg').removeEventListener('click', f); res(null) } }) }) }
 function lineH(L, l, ed) {
-  ed = ed && mineL(l);
+  const io = inOrdL(l); ed = ed && mineL(l) && !io;
   const it = X.byId.get(l.pid) || {name: l.n, bc: l.bc, pid: l.pid}, r = rowOf(l.pid), k = l.k || 1, off = !(l.q > 0);
   const steps = [['q0', 'stepStaff'], ['q1', 'stepMgr'], ['q2', 'stepLee']].filter(s => l[s[0]] != null).map(s => T(s[1]) + ' ' + ctnN(l[s[0]], k)).join(' → ');
   const last = (l.h || []).slice(-1)[0];
   return '<div class="cd" data-lp="' + l.pid + '"' + (off ? ' style="opacity:.6"' : '') + '>' + picH(it) + '<div class="tx"><b class="n">' + esc(it.name || l.n) + '</b><span class="bc">' + esc(l.bc || '') + (k > 1 ? ' · 1 ' + T('ctn') + ' = ' + k + ' ' + T('pcs') : '') + '</span>' +
-    (r ? '<div class="nums">' + (isGM() ? '<span>' + T('stock') + ' <b class="' + (r.s <= 0 ? 'red' : '') + '">' + nf(r.s) + '</b></span>' : '') + (r.coming > 0 ? '<span style="color:var(--blu)">+' + nf(r.coming) + ' ' + T('coming') + '</span>' : '') + (isGM() && r.days != null ? '<span><b>' + (r.days >= 999 ? '999+' : n1(r.days)) + '</b> ' + T('daysLeft') + '</span>' : '') + (r.sug > 0 ? '<span>' + T('sug') + ' <b>' + ctnN(r.sug, k) + '</b></span>' : '') + '</div><div class="tags">' + (r.exp ? '<span class="tg ' + (r.exp.days < 0 ? 'exg' : 'ex') + '">' + T('expires') + ' ' + dmy2(r.exp.d) + '</span>' : '') + (r.capped ? '<span class="tg cp">' + T('full') + '</span>' : '') + (off ? '<span class="tg mut">' + T('removed') + '</span>' : '') + '</div>' : '') +
+    (r ? '<div class="nums">' + (isGM() ? '<span>' + T('stock') + ' <b class="' + (r.s <= 0 ? 'red' : '') + '">' + nf(r.s) + '</b></span>' : '') + (r.coming > 0 ? '<span style="color:var(--blu)">+' + nf(r.coming) + ' ' + T('coming') + '</span>' : '') + (isGM() && r.days != null ? '<span><b>' + (r.days >= 999 ? '999+' : n1(r.days)) + '</b> ' + T('daysLeft') + '</span>' : '') + (r.sug > 0 ? '<span>' + T('sug') + ' <b>' + ctnN(r.sug, k) + '</b></span>' : '') + '</div><div class="tags">' + (r.exp ? '<span class="tg ' + (r.exp.days < 0 ? 'exg' : 'ex') + '">' + T('expires') + ' ' + dmy2(r.exp.d) + '</span>' : '') + (r.capped ? '<span class="tg cp">' + T('full') + '</span>' : '') + (off ? '<span class="tg mut">' + T('removed') + '</span>' : '') + (io && L.st !== 'ordered' ? '<span class="tg ok">' + T('inOrder') + ' ' + esc((ORD.get(l.oid) || {}).no || '') + '</span>' : '') + '</div>' : '') +
     (l.add ? '<div class="hint">' + T('addedBy') + ' <b>' + esc(l.add) + '</b>' + (l.sent ? ' · ' + at(l.sent.at) : '') + '</div>' : '') + (steps ? '<div class="hint">' + steps + '</div>' : '') + (can('sh.approve') && k > 1 && l.q > 0 ? '<div class="hint">' + T('ctnUp') + ' <b>' + nf(Math.ceil(l.q / k - 1e-9)) + ' ' + T('ctn') + '</b></div>' : '') + (last ? '<div class="hint">' + T('changedBy') + ' ' + esc(last.by) + ': ' + ctnN(last.f, k) + ' → ' + ctnN(last.t, k) + '</div>' : '') +
     (ed ? '<input class="in" style="height:40px;margin-top:8px;font-size:14px" data-ln="' + l.pid + '" maxlength="200" placeholder="' + esc(T('note')) + '" value="' + esc(l.note || '') + '">' : l.note ? '<div class="hint">“' + esc(l.note) + '”</div>' : '') + '</div>' +
     '<div class="act"><span class="sg">' + (ed ? '<button type="button" class="btn sm dang" data-rm="' + l.pid + '">' + T('removeP') + '</button>' : '<b>' + ctnN(l.q || 0, k) + '</b>') + '</span>' + (ed ? '<div class="stp" style="grid-template-columns:44px 72px 44px;gap:6px"><button type="button" data-ld="-1" aria-label="−" style="height:44px;font-size:22px">−</button><input class="in" data-lq="' + l.pid + '" type="number" inputmode="numeric" min="0" value="' + (l.q || 0) + '" style="height:44px;font-size:18px;padding:0 4px"><button type="button" data-ld="1" aria-label="+" style="height:44px;font-size:22px">+</button></div>' : '') + '</div></div>';
 }
 function renderWeek() {
-  const L = curL(), old = LISTS.filter(x => x.br === OUT && x.mon !== thisMon() && !['ordered', 'received'].includes(listSt(x)) && !(x.st === 'draft' && !lLines(x).some(l => l.q > 0)) && x.id !== openL).sort((a, b) => a.mon < b.mon ? 1 : -1);
+  const L = curL(), reOld = ymd(new Date(Date.now() - 170 * 864e5)), old = LISTS.filter(x => x.br === OUT && x.mon !== thisMon() && (!['ordered', 'received'].includes(listSt(x)) || canReopen(x) && x.mon >= reOld && reFree(x).length > 0) && !(x.st === 'draft' && !lLines(x).some(l => l.q > 0)) && x.id !== openL).sort((a, b) => a.mon < b.mon ? 1 : -1);
   if (!can('sh.approve')) { $('#main').innerHTML = '<h1>' + T('urgentTitle') + '</h1><p class="sub">' + T('urgentSub') + '</p>' + reqH(); return }
   let h = '<h1>' + T('week') + '</h1>';
   if (openL) h += '<button type="button" class="btn sm" data-lo="" style="margin-bottom:10px">← ' + T('thisWeek') + '</button>';
@@ -491,6 +501,7 @@ function renderWeek() {
       if (ed && can('sh.approve') && tot.length) h += '<button type="button" class="btn wide dang" id="wClear" style="margin-top:10px">' + T('clearList') + '</button>';
       const acts = [];
       if (can('sh.approve') && ['draft', 'back_staff', 'sent', 'back_mgr'].includes(L.st)) { acts.push('<button type="button" class="btn pri" data-mv="approved">' + T('approve') + '</button>') }
+      if (canReopen(L)) acts.push('<button type="button" class="btn pri" id="wReopen">' + T('reopen') + '</button>');
       if (acts.length) h += '<div class="dact">' + acts.join('') + '</div>';
       if ((L.log || []).length) h += '<div class="grp"><span>' + T('history') + '</span></div><div class="cd" style="display:block">' + L.log.slice().reverse().map(x => '<div class="hint"><b>' + (x.st === 'draft' && !x.note ? T('listStarted') : lsTx(x.st)) + '</b> · ' + esc(x.by) + ' · ' + at(x.at) + (x.note ? ' · “' + esc(x.note) + '”' : '') + '</div>').join('') + '</div>';
     }
@@ -511,11 +522,18 @@ $('#main').addEventListener('click', async e => {
   const o = e.target.closest('[data-lo]'); if (o) { openL = o.dataset.lo; return renderWeek() }
   const L = curL(); if (!L) return;
   if (e.target.closest('#wClear') && can('sh.approve')) { box('<h3>' + T('clearList') + '</h3><p class="hint">' + T('clearAsk') + '</p><div class="dact"><button type="button" class="btn" data-close>' + T('cancel') + '</button><button type="button" class="btn dang" id="wClearOk">' + T('clearList') + '</button></div>');
-    $('#wClearOk').addEventListener('click', async () => { closeBox(); const now = Date.now(); L.lines = {}; L.upd = now; L.log = (L.log || []).concat([{st: L.st, by: ME.name, at: now, note: T('clearList')}]); later(); try { await fdb.collection('shoplists').doc(L.id).set(JSON.parse(JSON.stringify(L))) } catch (er) { dErr(er) } }); return }
+    $('#wClearOk').addEventListener('click', async () => { closeBox(); const now = Date.now(), kp = {}; lLines(L).filter(inOrdL).forEach(l => { kp[l.pid] = l }); L.lines = kp; L.upd = now; L.log = (L.log || []).concat([{st: L.st, by: ME.name, at: now, note: T('clearList')}]); later(); try { await fdb.collection('shoplists').doc(L.id).set(JSON.parse(JSON.stringify(L))) } catch (er) { dErr(er) } }); return }
+  if (e.target.closest('#wReopen') && canReopen(L)) { const free = reFree(L), keep = lLines(L).filter(inOrdL), kH = keep.length ? '<p class="hint">' + T('reopenKeep') + '</p><div class="hint">' + keep.map(l => '<b>' + esc(l.n || '') + '</b> · ' + esc((ORD.get(l.oid) || {}).no || '')).join('<br>') + '</div>' : '';
+    if (!free.length) { box('<h3>' + T('reopen') + '</h3><p class="hint">' + T('reopenNone') + '</p>' + kH + '<div class="dact"><button type="button" class="btn" data-close>' + T('close') + '</button></div>'); return }
+    box('<h3>' + T('reopen') + '</h3><p class="hint">' + T('reopenAsk') + '</p><div class="hint">' + free.map(l => '<b>' + esc(l.n || '') + '</b> · ' + ctnN(l.q, l.k || 1)).join('<br>') + '</div>' + kH + '<div class="dact"><button type="button" class="btn" data-close>' + T('cancel') + '</button><button type="button" class="btn pri" id="wReopenOk">' + T('reopen') + '</button></div>');
+    $('#wReopenOk').addEventListener('click', async () => { closeBox(); const now = Date.now(), ch = {st: 'draft', upd: now, log: (L.log || []).concat([{st: 'draft', by: ME.name, at: now, note: T('reopened')}]), lines: {}};
+      free.forEach(l => { ch.lines[l.pid] = {oid: null, q2: null}; l.oid = null; l.q2 = null }); Object.assign(L, ch, {lines: L.lines}); later();
+      try { await fdb.collection('shoplists').doc(L.id).set(ch, {merge: true}); toast(T('reopened')) } catch (er) { dErr(er) } }); return }
   const rm = e.target.closest('[data-rm]'); if (rm) { rm.disabled = true; if (await setLine(L, +rm.dataset.rm, 0) !== false) toast(T('removedT')); return }
   const d = e.target.closest('[data-ld]'); if (d) { const pid = +d.closest('[data-lp]').dataset.lp, l = L.lines[pid]; return setLine(L, pid, capQ(pid, Math.max(0, (l.q || 0) + +d.dataset.ld), l.q)) }
   const m = e.target.closest('[data-mv]'); if (m) { const st = m.dataset.mv; let note = '';
     if (!lLines(L).some(l => l.q > 0)) return toast(T('emptyList'), true);
+    if (st === 'approved' && lLines(L).filter(l => l.q > 0).every(inOrdL)) return moveL(L, 'ordered', T('allOrdered'));
     return moveL(L, st, note) }
 });
 $('#main').addEventListener('change', e => {
