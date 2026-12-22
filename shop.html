@@ -495,11 +495,12 @@ const tabN = t => T(t === 'urg' ? 'urgentTitle' : t === 'week' && !can('sh.appro
 /* ---------- dialogs ---------- */
 /* popups: a ✕ button closes them, and so does the phone's Back button (a history step is added while a popup is open) */
 let bxBack = false;
+const bxPush = () => { try { history.pushState({bx: 1}, '') } catch (e) {} };   /* some embedded views do not allow history steps: then only Back is skipped */
 function box(h) {
   const was = !$('#dlg').hidden;
   $('#dlg').innerHTML = '<div class="sh">' + h + '<button type="button" class="shx" data-close aria-label="' + esc(T('close')) + '" title="' + esc(T('close')) + '">' + ic('x') + '</button></div>';
   $('#dlg').hidden = false; document.body.classList.add('modal');
-  if (!was && !(history.state && history.state.bx)) history.pushState({bx: 1}, '');
+  if (!was && !(history.state && history.state.bx)) bxPush();
 }
 function closeBox(fromBack) {
   const was = !$('#dlg').hidden;
@@ -507,7 +508,7 @@ function closeBox(fromBack) {
   if (was && !fromBack && history.state && history.state.bx) { bxBack = true; history.back() }
 }
 window.addEventListener('popstate', () => {
-  if (bxBack) { bxBack = false; if (!$('#dlg').hidden) history.pushState({bx: 1}, ''); return }
+  if (bxBack) { bxBack = false; if (!$('#dlg').hidden) bxPush(); return }
   if (!$('#dlg').hidden) closeBox(true);
 });
 $('#dlg').addEventListener('click', e => { if (e.target === $('#dlg') || e.target.closest('[data-close]')) closeBox() });
