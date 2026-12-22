@@ -458,7 +458,7 @@ const W = {
   toReturns: ['Add the damaged and expired goods in Returns too', 'សូមបញ្ចូលទំនិញខូច និងផុតកំណត់ក្នុង Returns ផងដែរ'],
   updated: ['Stock updated', 'ស្តុកធ្វើបច្ចុប្បន្នភាព'], noEdit: ['Only the person who sent it can cancel it.', 'មានតែអ្នកផ្ញើទេ ដែលអាចបោះបង់បាន។'],
   /* computer layout */
-  searchH: ['Search', 'ស្វែងរក'], status: ['Status', 'ស្ថានភាព'], category: ['Category', 'ប្រភេទ'], sortBy: ['Sort by', 'តម្រៀបតាម'], outlet: ['Outlet', 'ហាង'], prodsH: ['Products', 'ទំនិញ'],
+  searchH: ['Search', 'ស្វែងរក'], status: ['Status', 'ស្ថានភាព'], category: ['Category', 'ប្រភេទ'], supH: ['Supplier', 'អ្នកផ្គត់ផ្គង់'], supAll: ['All suppliers', 'អ្នកផ្គត់ផ្គង់ទាំងអស់'], supNo: ['Without TBW', 'មិនរួម TBW'], supTbw: ['TBW only', 'តែ TBW'], sortBy: ['Sort by', 'តម្រៀបតាម'], outlet: ['Outlet', 'ហាង'], prodsH: ['Products', 'ទំនិញ'],
   live: ['Live', 'Live'], offline: ['Offline', 'គ្មានអ៊ីនធឺណិត'], nearMore: ['more to order soon', 'ទៀតជិតដល់ពេលកម្មង់'], outSub: ['Sold in the last 90 days, none on the shelf', 'បានលក់ក្នុង 90 ថ្ងៃចុងក្រោយ តែគ្មាននៅលើធ្នើរ'],
   weeksH: ['Weeks', 'សប្តាហ៍'], deadlines: ['Deadlines', 'ថ្ងៃកំណត់'], notStarted: ['Not started', 'មិនទាន់ចាប់ផ្តើម'], inList2: ['In the list', 'ក្នុងបញ្ជី'], listSt: ['List status', 'ស្ថានភាពបញ្ជី'], nextDue: ['Next deadline', 'ថ្ងៃកំណត់បន្ទាប់'],
   inT: ['in', 'ក្នុង'], daysW: ['days', 'ថ្ងៃទៀត'], hoursW: ['hours', 'ម៉ោងទៀត'], noDue: ['No deadline now', 'គ្មានថ្ងៃកំណត់ឥឡូវ'], today: ['Today', 'ថ្ងៃនេះ'], pcsTot: ['pieces in total', 'ដុំសរុប'],
@@ -478,7 +478,10 @@ const norm = s => String(s || '').toLowerCase();
 
 /* ---------- state ---------- */
 let tab = 'low', mineId = '', lsUn = null, reqUn = null, askUn = null, expUn = null, rUn = null, lastReq = +lsG('bt_shop_req') || 0;
-const LF = {st: 'now', q: '', n: 40, g: lsG('bt_shop_grp') || '', o: lsG('bt_shop_sort') || 'urg'};
+const LF = {st: 'now', q: '', n: 40, g: lsG('bt_shop_grp') || '', o: lsG('bt_shop_sort') || 'urg', sp: lsG('bt_shop_sup') || ''};
+/* TBW-Tunsay Baby products are not ordered in the Shop app: the Supplier filter shows all, all but TBW, or TBW only */
+const isTbw = pid => /^\s*TBW\b/i.test(supOf(pid) || '');
+const spOk = r => !LF.sp || (LF.sp === 'tbw') === isTbw(r.pid);
 const isGM = () => !!ME && ME.role === 'gm';   /* only the General Manager sees the stock (I), the suggested order and days left */
 let REC = null, recUn = null, pdaList = [];
 const recOf = pid => REC && REC.j ? REC.j[pid] || null : null;
@@ -625,7 +628,7 @@ function tagsH(r) {
 function lowList() {
   const R = rows(); if (!R) return null;
   const q = norm(LF.q).trim().split(/\s+/).filter(Boolean);
-  let L = R.filter(r => r.st !== 'skip');
+  let L = R.filter(r => r.st !== 'skip' && spOk(r));
   if (q.length) L = L.filter(r => q.every(w => norm(r.it.name + ' ' + r.it.bc + ' ' + r.it.bc2).includes(w)));
   else L = L.filter(r => LF.st === 'all' ? r.st !== 'dead' || r.s > 0 : LF.st === 'out' ? r.s <= 0 && r.q90 > 0 : r.st === LF.st);
   lowList.base = L; if (LF.g) L = L.filter(r => grpOf(r) === LF.g);
@@ -633,14 +636,14 @@ function lowList() {
   return L.sort((a, b) => (LF.o === 'cat' ? grpOf(a).localeCompare(grpOf(b)) : 0) || (RANK[a.st] ?? 9) - (RANK[b.st] ?? 9) || Math.floor(a.days ?? 1e9) - Math.floor(b.days ?? 1e9) || v(b) - v(a) || a.it.name.localeCompare(b.it.name));
 }
 function renderLow() {
-  const R = rows(), L = lowList(), cnt = k => R ? R.filter(r => r.st !== 'skip' && (k === 'out' ? r.s <= 0 && r.q90 > 0 : r.st === k)).length : 0, foc = document.activeElement && document.activeElement.id === 'lQ';
+  const R = rows(), L = lowList(), cnt = k => R ? R.filter(r => r.st !== 'skip' && spOk(r) && (k === 'out' ? r.s <= 0 && r.q90 > 0 : r.st === k)).length : 0, foc = document.activeElement && document.activeElement.id === 'lQ';
   if (!$('#lQ')) $('#main').innerHTML = layH(fsH(T('searchH'), '<label class="qs">' + ic('search') + '<input type="search" id="lQ" autocomplete="off" enterkeyhint="search"></label>', 'fq fqb') +
       '<button type="button" class="fbtn" id="fBtn">' + ic('set') + '<span id="fBt"></span><em id="fN"></em></button>' + fsH(T('status'), '<div class="sl" id="lC"></div>') +
-      '<div class="fmw"><div class="fmh"><b id="fHt"></b><button type="button" class="mb" data-fx aria-label="' + esc(T('close')) + '">' + ic('x') + '</button></div>' + fsH(T('category'), '<div class="sl sc" id="lGl"></div>') + fsH(T('sortBy'), '<div class="sl" id="lOl"></div>') +
+      '<div class="fmw"><div class="fmh"><b id="fHt"></b><button type="button" class="mb" data-fx aria-label="' + esc(T('close')) + '">' + ic('x') + '</button></div>' + fsH(T('supH'), '<div class="sl" id="lSl"></div>') + fsH(T('category'), '<div class="sl sc" id="lGl"></div>') + fsH(T('sortBy'), '<div class="sl" id="lOl"></div>') +
       '<div class="fmf"><button type="button" class="btn" id="fClr">' + T('clear') + '</button><button type="button" class="btn pri" data-fx>' + T('showProds') + '</button></div></div>',
       '<div id="lHd"></div><div id="lHero"></div><div id="lN"></div><div id="lCnt"></div><div class="list" id="lL"></div>');
   $('#lQ').placeholder = T('search'); if (!foc) $('#lQ').value = LF.q;
-  const nF = (LF.g ? 1 : 0) + (LF.o === 'cat' ? 1 : 0); $('#fBt').textContent = $('#fHt').textContent = T('filterH'); $('#fN').textContent = nF || '';
+  const nF = (LF.sp ? 1 : 0) + (LF.g ? 1 : 0) + (LF.o === 'cat' ? 1 : 0); $('#fBt').textContent = $('#fHt').textContent = T('filterH'); $('#fN').textContent = nF || '';
   const B = lowList.base || [], cn = {}; B.forEach(r => { const g = grpOf(r); cn[g] = (cn[g] || 0) + 1 }); if (LF.g && !cn[LF.g]) cn[LF.g] = 0;
   const G = Object.keys(cn).sort((a, b) => a.localeCompare(b));
   const Lc = LISTS.find(l => l.id === OUT + '_' + thisMon()) || null, nL = Lc ? lLines(Lc).filter(l => l.q > 0).length : 0;
@@ -651,6 +654,7 @@ function renderLow() {
     {i: 'list', l: T('week'), v: nf(nL), u: T('products'), s: Lc ? wkTx(Lc.mon) + ' · <b>' + lsTx(listSt(Lc)) + '</b>' : T('noList'), href: can('sh.approve') ? '#week' : ''}]);
   $('#lC').innerHTML = [['now', 'bad'], ['near', 'warn'], ['out', 'out'], ['all', 'idle']].map(x => siH('data-st="' + x[0] + '"', !LF.q && LF.st === x[0], T(x[0]), x[0] === 'all' || !R ? null : cnt(x[0]), x[1])).join('');
   $('#lGl').innerHTML = siH('data-g=""', !LF.g, T('allCat'), B.length, 'prog') + G.map(g => siH('data-g="' + esc(g) + '"', g === LF.g, esc(g), cn[g], 'idle')).join('');
+  $('#lSl').innerHTML = [['', T('supAll')], ['no', T('supNo')], ['tbw', T('supTbw')]].map(x => siH('data-sp="' + x[0] + '"', LF.sp === x[0], x[1], null, 'rad')).join('');
   $('#lOl').innerHTML = [['urg', T('sortUrg')], ['cat', T('sortCat')]].map(x => siH('data-o="' + x[0] + '"', LF.o === x[0], x[1], null, 'rad')).join('');
   $('#lCnt').innerHTML = L ? lhH(T('prodsH'), L.length) : '';
   $('#lN').innerHTML = X.err ? '<div class="note">' + ic('warn') + '<span>' + esc(X.err) + '</span></div>' : '';
@@ -667,13 +671,14 @@ function renderLow() {
 document.addEventListener('input', e => { if (e.target.id === 'lQ') { clearTimeout(rT); LF.q = e.target.value; LF.n = 40; renderLow() } });
 $('#main').addEventListener('click', e => {
   const c = e.target.closest('#lC [data-st],#lHero [data-st]'); if (c) { LF.st = c.dataset.st; LF.q = ''; LF.n = 40; return renderLow() }
+  const sp = e.target.closest('#lSl [data-sp]'); if (sp) { LF.sp = sp.dataset.sp; lsS('bt_shop_sup', LF.sp); LF.n = 40; return renderLow() }
   const g = e.target.closest('#lGl [data-g]'); if (g) { LF.g = g.dataset.g; lsS('bt_shop_grp', LF.g); LF.n = 40; return renderLow() }
   const so = e.target.closest('#lOl [data-o]'); if (so) { LF.o = so.dataset.o; lsS('bt_shop_sort', LF.o); LF.n = 40; return renderLow() }
   if (e.target.closest('#lMore')) { LF.n += 60; return renderLow() }
   /* phones: the Filter button opens category and sort as a sheet from the bottom */
   const fp = e.target.closest('.fp');
   if (e.target.closest('#fBtn')) return fp.classList.add('open');
-  if (e.target.closest('#fClr')) { LF.g = ''; LF.o = 'urg'; lsS('bt_shop_grp', ''); lsS('bt_shop_sort', 'urg'); LF.n = 40; return renderLow() }
+  if (e.target.closest('#fClr')) { LF.sp = ''; LF.g = ''; LF.o = 'urg'; lsS('bt_shop_sup', ''); lsS('bt_shop_grp', ''); lsS('bt_shop_sort', 'urg'); LF.n = 40; return renderLow() }
   if (e.target.closest('[data-fx]') || e.target === fp && fp.classList.contains('open')) return fp.classList.remove('open');
   /* the product screen steps through the products in the order of this list, like Prev and Next on the PDA */
   const r = e.target.closest('[data-rq]'); if (r) { pdaList = (lowList() || []).map(x => x.pid); return openProd(+r.closest('[data-p]').dataset.p, true) }
