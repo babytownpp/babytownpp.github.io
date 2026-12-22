@@ -102,7 +102,7 @@ textarea.in{height:auto;min-height:70px;padding:10px 12px}
 .login{position:fixed;inset:0;z-index:70;background:var(--bg);display:grid;place-items:center;text-align:center;padding:24px}
 .login img{width:72px}.login p{color:var(--mut)}
 /* the same top bar as the other apps on every screen: the Shop pages are in its SHOP menu */
-.lgs{display:none}
+.hp-lg{display:none}
 .tmn{position:relative}
 .tm-b{display:flex;align-items:center;gap:7px;height:42px;padding:0 13px;border:0;border-radius:999px;background:transparent;color:var(--ink2);font-size:13.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
 .tm-b>.i{color:var(--mut)}.tm-b .car{color:#98a2b3;margin-left:-3px;transition:transform .15s}
@@ -122,7 +122,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:4px;z-index:3
 .tlive i{width:8px;height:8px;border-radius:50%;background:#3FBF77;box-shadow:0 0 0 3px #D3F0DE}
 .tlive.off{background:#FFF7E8;color:#86560F;box-shadow:inset 0 0 0 1px #F8E3B5}.tlive.off i{background:#F7C86B;box-shadow:none}
 .outb{display:flex;position:relative;align-items:center;gap:10px;height:50px;min-width:206px;padding:0 12px 0 6px;border:1px solid #E3E8EC;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05);flex:none}
-.outb>.out-av{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:#E6F7F7;color:#145456;font-size:11.5px;font-weight:800;letter-spacing:.02em;flex:none}
+.outb>.out-av{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:#E6F4EE;color:#067647;font-size:11.5px;font-weight:800;letter-spacing:.02em;flex:none}
 .outb>.out-t{display:block;flex:1;min-width:0;line-height:1.15}
 .out-t small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .out-t b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -271,15 +271,16 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
   .fp{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));column-gap:28px}.fs{border-bottom:0}
   .af{grid-template-columns:120px minmax(0,1fr)}.af>:first-child,.af>.btn{grid-column:1/-1}
 }
-/* phones: the small bunny logo, three small summary tiles, and the main buttons stay at the bottom of the screen */
+/* phones: the same logo, LIVE dot and outlet box as Home; the language switch is in the menu; the main buttons stay at the bottom of the screen */
 @media(max-width:600px){
-  .lgw{display:none}.lgs{display:block}.top .dkl img{height:34px}
-  .dkl{margin-right:0}
-  .tlive:not(.off){display:none}
+  .top{padding:0 10px;gap:6px}
+  .top .dkl img{height:40px}.dkl{margin-right:0}
+  .tnav{flex:0 0 auto;margin-right:auto}
+  .tlive{width:34px;height:34px}
+  .outb{height:44px;border-radius:16px;padding:0 8px 0 4px;gap:8px;max-width:170px}.outb>.out-av{width:30px;height:30px}.outb>.out-t small{display:block}
+  .lg{display:none}.hp-lg{display:flex}
+  .tm-b{padding:0 12px;gap:6px}
   .fp{display:block}.fs{border-bottom:1px solid #EEF2F5}.fs:last-child{border-bottom:0}
-  .outb>.out-av{display:none}.outb{padding:0 8px 0 10px;gap:6px}
-  .tm-b{padding:0 10px;gap:6px}
-  .lg{padding:0 9px}
   main{padding:12px 10px 28px}
   .ph{gap:10px}
   .ph h1{font-size:19px}
@@ -299,6 +300,9 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
   .pt .pic{width:48px;height:48px}
   .lh h3{font-size:16px}
 }
+/* very narrow phones: the SHOP button keeps only its icon, and the outlet box drops its arrow */
+@media(max-width:400px){.tm-b>span{display:none}.tm-b>.i:first-child{display:block}.tm-b{padding:0 10px;gap:4px}}
+@media(max-width:380px){.outb>.car{display:none}}
 /* phones: no summary tiles; search and a Filter button in one row, then one row of status buttons to slide; category and sort open as a sheet from the bottom */
 @media(max-width:600px){
   .hero,#lHero{display:none}
@@ -377,7 +381,7 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
 <symbol id="i-free" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M8 8.5v7M11 8.5v7M14 8.5v3M17.5 14.5v6M14.5 17.5h6"/></symbol>
 </svg>
 <header class="top" id="top">
-  <a class="dkl" href="index.html#home" title="Home"><img class="lgw" src="img/logo-babytown.png" alt="Baby Town"><img class="lgs" src="img/bunny.png" alt="Baby Town"></a>
+  <a class="dkl" href="index.html#home" title="Home"><img src="img/logo-babytown.png" alt="Baby Town"></a>
   <nav class="tnav" id="tNav" aria-label="Apps"></nav>
   <span class="tlive" id="tLive"><i></i><span id="tLiveTx">Live</span></span>
   <label class="outb" id="outB"><span class="out-av" id="outAv"></span><span class="out-t"><small id="outL">Outlet</small><b id="outV"></b></span><svg class="i car"><use href="#i-car"/></svg><select id="outSel" aria-label="Shop" hidden></select></label>
@@ -505,10 +509,10 @@ $('#mBtn').addEventListener('click', () => {
   /* small screens: the pages of the other apps are here; the Shop pages stay in the SHOP menu at the top */
   const pages = appMenus().filter(m => m[0] !== 'sh').map(m => m[4].map(x => it([x[0], x[1], m[0] === 'cc' ? 'Count: ' + x[2] : x[2]])).join('')).join('');
   menuEl = document.createElement('div'); menuEl.className = 'hp'; menuEl.setAttribute('role', 'menu');
-  menuEl.innerHTML = '<div class="hp-sec hp-nav"><div class="hp-lb">Pages</div><div class="hp-grid">' + it(['index.html#home', 'home', 'Home']) + pages + '</div></div><div class="hp-sec"><div class="hp-lb">Settings</div><div class="hp-grid">' + secs.map(it).join('') + '</div></div>' +
+  menuEl.innerHTML = '<div class="hp-sec hp-nav"><div class="hp-lb">Pages</div><div class="hp-grid">' + it(['index.html#home', 'home', 'Home']) + pages + '</div></div><div class="hp-sec"><div class="hp-lb">Settings</div><div class="hp-grid"><button type="button" class="hp-i hp-lg" id="hpLg">' + ic('swap') + '<span>' + (LANG === 'km' ? 'English' : 'ខ្មែរ') + '</span></button>' + secs.map(it).join('') + '</div></div>' +
     (ME ? '<div class="hp-me"><span class="av">' + esc(initials(ME.name)) + '</span><span><b>' + esc(ME.name) + '</b><small>' + esc(ROLE) + (ROLE ? ', ' : '') + 'User ID ' + esc(ME.uid || '') + '</small></span><button type="button" class="lo" id="hpOut">' + ic('out', 15) + 'Log out</button></div>' : '');
   document.body.appendChild(menuEl); const r = $('#mBtn').getBoundingClientRect(); menuEl.style.top = (r.bottom + 10) + 'px'; menuEl.style.right = Math.max(10, document.documentElement.clientWidth - r.right) + 'px'; $('#mBtn').classList.add('on'); $('#mBtn').setAttribute('aria-expanded', 'true');
-  menuEl.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); if (e.target.closest('#hpOut')) { closeMenu(); signOut() } });
+  menuEl.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); if (e.target.closest('#hpLg')) { closeMenu(); $('#lgBtn').click() } if (e.target.closest('#hpOut')) { closeMenu(); signOut() } });
 });
 function signOut() {
   box('<h3>Sign out ' + esc(ME ? ME.uid || ME.name : '') + '?</h3><div class="dact"><button type="button" class="btn dang" id="soOk">Sign out</button><button type="button" class="btn" data-close>Cancel</button></div>');
