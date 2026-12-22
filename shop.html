@@ -101,36 +101,106 @@ textarea.in{height:auto;min-height:70px;padding:10px 12px}
 .toast.on{opacity:1;transform:translate(-50%,0)}.toast.bad{background:var(--red)}
 .login{position:fixed;inset:0;z-index:70;background:var(--bg);display:grid;place-items:center;text-align:center;padding:24px}
 .login img{width:72px}.login p{color:var(--mut)}
-/* computer screens: the same app menus as the other apps at the top, the Shop pages as tabs under it, two columns of cards */
-.dkl,.tnav,.out1{display:none}
+/* computer screens: the same top bar as the other apps (the Shop pages are in its Shop menu), filters on the left, soft summary cards on top */
+.dkl,.tnav,.tlive{display:none}
+.outb{display:contents}.outb>.out-av,.outb>.out-t,.outb>.car{display:none}
 .tmn{position:relative}
 .tm-b{display:flex;align-items:center;gap:7px;height:42px;padding:0 13px;border:0;border-radius:999px;background:transparent;color:var(--ink2);font-size:13.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
 .tm-b>.i{color:var(--mut)}.tm-b .car{color:#98a2b3;margin-left:-3px;transition:transform .15s}
 .tm-b:hover,.tmn.open .tm-b{background:#f5f7fa;color:var(--ink)}.tmn.open .tm-b .car{transform:rotate(180deg)}
 .tmn.on .tm-b{background:var(--tpf);color:#101828}.tmn.on .tm-b>.i{color:#101828}
+.tm-b .tbd{min-width:20px;height:20px;line-height:20px;padding:0 6px;border-radius:999px;background:#fff;color:#B42318;font-size:11.5px;letter-spacing:0;text-align:center}
 .dd{position:absolute;top:calc(100% + 10px);left:0;min-width:248px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 40px -10px rgba(16,24,40,.24),0 4px 8px -4px rgba(16,24,40,.06);padding:8px;z-index:45}
 .dd-i{display:flex;align-items:center;gap:12px;min-height:42px;padding:0 12px;border-radius:9px;color:var(--ink);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
 .dd-i>.i{color:var(--mut)}.dd-i:hover{background:#f5f7fa}.dd-i.on{background:var(--tbg);color:var(--tc)}.dd-i.on>.i{color:var(--tc)}
+.dd-i span{flex:1}.dd-i em{font-style:normal;min-width:20px;height:20px;line-height:20px;padding:0 6px;border-radius:999px;background:var(--red);color:#fff;font-size:11.5px;font-weight:800;text-align:center}
 .tg-ng{--tpf:#FFB4BE;--tc:#B42344;--tbg:#FFF0F3}.tg-bl{--tpf:#9DE2E3;--tc:#145456;--tbg:#E6F7F7}.tg-tl{--tpf:#B6D6FA;--tc:#1D4F91;--tbg:#EEF5FF}.tg-sc{--tpf:#DACCFA;--tc:#5A3EAE;--tbg:#F5F1FF}.tg-sh{--tpf:#FBD38D;--tc:#7A4A00;--tbg:#FFF6E6}
 @media(min-width:1024px){
-  body{padding-bottom:0;display:flex;flex-direction:column;min-height:100vh}
-  .top{order:0;height:72px;padding:0 24px;gap:8px;z-index:30}
+  body{padding-bottom:0;background:#F6F8F9}
+  body::before{content:"";position:fixed;left:0;right:0;top:0;height:4px;z-index:39;pointer-events:none;background:linear-gradient(90deg,#7FD4D5,#C3EDED 45%,#F8C3C8 55%,#F4919A)}
+  .top{height:72px;padding:0 24px;gap:10px;z-index:30;border-bottom-color:#E3E8EC;box-shadow:0 1px 3px rgba(16,24,40,.05)}
   .top .phl,.top .nm{display:none}
   .dkl{display:flex;align-items:center;flex:none;margin-right:14px}.top .dkl img{width:auto;height:46px}
   .tnav{display:flex;align-items:center;gap:2px;flex:1;min-width:0}
-  .out1{display:inline-flex;align-items:center;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:14px;font-weight:800;font-size:14px;white-space:nowrap}
-  .top select{height:44px;max-width:200px;font-size:15px;border-radius:14px;padding:0 12px}
-  .lg,.mb{height:44px}
-  .bn{order:1;position:sticky;top:72px;bottom:auto;display:flex;justify-content:center;gap:6px;border-top:0;border-bottom:1px solid var(--line);padding:8px 16px}
-  .bn button{display:flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px}
-  .bn button .i{width:20px;height:20px}.bn button span{font-size:14px}
-  .bn b.bd{position:static}
-  main{order:2;width:100%;max-width:1240px;padding:22px 24px 40px}
-  .list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
-  .list>.emp{grid-column:1/-1}
+  .tlive{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:#EEF9F2;color:#2C7A4B;box-shadow:inset 0 0 0 1px #CDEEDA;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;flex:none}
+  .tlive i{width:8px;height:8px;border-radius:50%;background:#3FBF77;box-shadow:0 0 0 3px #D3F0DE}
+  .tlive.off{background:#FFF7E8;color:#86560F;box-shadow:inset 0 0 0 1px #F8E3B5}.tlive.off i{background:#F7C86B;box-shadow:none}
+  .outb{display:flex;position:relative;align-items:center;gap:10px;height:50px;min-width:206px;padding:0 12px 0 6px;border:1px solid #E3E8EC;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05);flex:none}
+  .outb>.out-av{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:#E6F7F7;color:#145456;font-size:11.5px;font-weight:800;letter-spacing:.02em;flex:none}
+  .outb>.out-t{display:block;flex:1;min-width:0;line-height:1.15}
+  .out-t small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+  .out-t b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .outb>.car{display:block;color:#98a2b3}.outb.one>.car{display:none}
+  .outb:focus-within{border-color:#84D6D7;box-shadow:0 0 0 3px rgba(111,174,175,.14)}
+  .top .outb select{position:absolute;inset:0;width:100%;height:100%;max-width:none;opacity:0;cursor:pointer;border:0}
+  .lg{height:40px;border-radius:999px;padding:0 14px}
+  .mb{width:44px;height:44px;border-radius:12px;background:transparent;color:var(--ink)}.mb:hover{background:#f2f4f7}
+  .bn{display:none!important}
+  main{max-width:1880px;padding:22px 24px 48px}
   .toast{bottom:28px}
   .menu{top:78px;right:24px}
 }
+@media(min-width:1024px) and (max-width:1300px){.tm-b>.i:first-child{display:none}.tm-b{padding:0 10px}.outb{min-width:0}.dkl{margin-right:6px}}
+@media(min-width:1024px) and (max-width:1180px){.top{gap:6px;padding:0 16px}.tlive{width:40px;padding:0;justify-content:center}.tlive span{display:none}.outb>.out-t small{display:none}.top .dkl img{height:38px}.lg{padding:0 10px}.tm-b{padding:0 8px;font-size:13px}}
+/* the page on a computer: the same layout as Cycle count and Scheme */
+.lay{display:grid;grid-template-columns:288px minmax(0,1fr);gap:24px;align-items:start}
+.fp{position:sticky;top:92px;background:#fff;border:1px solid #E3E8EC;border-radius:18px;box-shadow:0 1px 2px rgba(16,24,40,.04);padding:4px 18px 8px;max-height:calc(100vh - 112px);overflow:auto;scrollbar-width:thin}
+.fs{padding:16px 0;border-bottom:1px solid #EEF2F5}.fs:last-child{border-bottom:0}
+.fp h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.fp h4::before{content:"";width:3px;height:14px;border-radius:2px;background:#F4919A;flex:none}
+body.km .fp h4{letter-spacing:0;font-size:13px}
+.fp .qs{height:42px;border-radius:12px;margin:0;border-color:#d0d5dd;padding:0 10px;gap:8px}.fp .qs .i{width:16px;height:16px;color:var(--mut)}.fp .qs input{font-size:14px}
+.fp .qs:focus-within{border-color:#84D6D7;box-shadow:0 0 0 3px rgba(111,174,175,.14)}
+.sl{display:flex;flex-direction:column;gap:2px}
+.si{display:flex;align-items:center;gap:10px;width:100%;min-height:38px;padding:6px 10px;border:0;border-radius:9px;background:none;font-size:14px;color:var(--ink2);text-align:left;line-height:1.3}
+.si>i{width:8px;height:8px;border-radius:50%;background:#98a2b3;flex:none}
+.si.bad>i{background:#F4919A}.si.out>i{background:#D92D20}.si.warn>i{background:#F7C86B}.si.good>i{background:#8FD6AB}.si.prog>i{background:#7FD4D5}.si.blu>i{background:#9DB9DC}.si.idle>i{background:#d0d5dd}
+.si.rad>i{width:14px;height:14px;background:none;box-shadow:inset 0 0 0 2px #d0d5dd}.si.rad[aria-pressed=true]>i{box-shadow:inset 0 0 0 4px #7FD4D5}
+.si>span{flex:1;min-width:0}.si>span small{display:block;font-size:12.5px;color:var(--mut);font-weight:600}
+.si em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}
+.si:hover{background:#F2F6F8;color:var(--ink)}
+.si[aria-pressed=true]{background:#E6F7F7;color:var(--ink);font-weight:800}.si[aria-pressed=true] em{color:var(--ink)}
+.sl.sc{max-height:330px;overflow:auto;scrollbar-width:thin}
+.dl{display:grid;gap:4px;font-size:13.5px}.dl div{display:grid;gap:1px;padding:7px 10px;border-radius:9px;color:var(--mut);line-height:1.35}.dl b{color:var(--ink);white-space:nowrap}.dl .on{background:#FFF7E8;color:#86560F}.dl .on b{color:#86560F}.dl .late{background:#FFF3F5;color:#A23A50}.dl .late b{color:#A23A50}
+.fp .fx{font-size:13px;line-height:1.5;color:var(--mut);margin:0}
+.mn{min-width:0;display:flex;flex-direction:column;gap:20px}
+.ph{display:flex;align-items:flex-start;flex-wrap:wrap;gap:14px 20px}
+.ph .pt{flex:1 1 420px;min-width:0}
+.ph h1{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:0;font-size:26px;font-weight:800;letter-spacing:-.015em;line-height:1.2}
+.ph h1 .tg{font-size:13px;padding:3px 10px;letter-spacing:0}
+.lvp{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:6px;background:#ecfdf3;color:#067647;font-size:12.5px;font-weight:700;letter-spacing:0}.lvp i{width:6px;height:6px;border-radius:50%;background:#17b26a}
+.ml{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:10px}
+.ml>span{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--mut);white-space:nowrap}.ml .i{width:15px;height:15px}.ml b{color:var(--ink);font-weight:700}
+.psub{margin:8px 0 0;font-size:13.5px;color:var(--mut);max-width:860px}
+.pa{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto;align-items:center}
+.pa .btn{height:44px;border-radius:999px;padding:0 18px}
+.hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.hc{display:flex;flex-direction:column;min-width:0;padding:20px 22px;border:1px solid #E3E8EC;border-radius:24px;background:#fff;text-align:left;color:inherit;text-decoration:none;font:inherit;transition:box-shadow .2s}
+.hero>.hc:nth-child(1){background:#F1F8F8;border-color:#D2F1F1}
+.hero>.hc:nth-child(2){background:#FEF5F6;border-color:#F8DCE0}
+.hero>.hc:nth-child(3){background:#FBF6EA;border-color:#EFE3C8}
+a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 8px 20px -8px rgba(16,24,40,.18)}
+.hc.on{box-shadow:inset 0 0 0 2px #7FD4D5}
+.hh{display:flex;align-items:center;gap:10px;min-width:0}
+.hi{width:32px;height:32px;border-radius:50%;background:#fff;color:var(--ink2);display:grid;place-items:center;flex:none}.hi .i{width:17px;height:17px}
+.hl{font-size:14.5px;font-weight:700;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hv{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin-top:16px;font-size:46px;font-weight:800;line-height:1;letter-spacing:-.035em;color:var(--ink);font-variant-numeric:tabular-nums}
+.hv small{font-size:15px;font-weight:600;letter-spacing:0;color:var(--mut);white-space:nowrap}
+.hv.tx{font-size:26px;letter-spacing:-.01em;line-height:1.15;min-height:46px;align-items:center}
+.hv.red{color:#B42318}
+.hs{margin-top:12px;font-size:13.5px;line-height:1.5;color:var(--mut)}.hs b{color:var(--ink)}.hs .warn{color:#B42318;font-weight:700}
+.lh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px -6px}
+.lh h3{margin:0;font-size:17px;font-weight:800}.lh h3 em{font-style:normal;color:var(--mut);font-weight:700;margin-left:8px;font-size:14px}
+.mn .list{grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px;align-items:start}
+.mn .list>.emp{grid-column:1/-1;background:#fff;border:1px dashed #d0d5dd;border-radius:18px}
+.mn .cd{border-color:#E3E8EC;box-shadow:0 1px 2px rgba(16,24,40,.03);padding:14px}
+.mn .note{margin:0}
+.mn .more{margin:0 auto}
+.box2{background:#fff;border:1px solid #E3E8EC;border-radius:18px;padding:16px 18px}
+.box2 h3{margin:0 0 8px;font-size:16px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.af{display:grid;grid-template-columns:minmax(0,2fr) 160px minmax(0,2fr) auto;gap:12px;align-items:end}
+.af .fld{margin:0}.af .btn{height:48px}
 .zoom{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.8);display:grid;place-items:center;padding:20px}.zoom img{max-width:100%;max-height:80vh;border-radius:12px;background:#fff}
 </style>
 </head>
@@ -191,8 +261,8 @@ textarea.in{height:auto;min-height:70px;padding:10px 12px}
   <img class="phl" src="img/bunny.png" alt="">
   <div class="nm"><b id="tName">Baby Town</b><small id="tSub">Shop</small></div>
   <nav class="tnav" id="tNav" aria-label="Apps"></nav>
-  <span class="out1" id="out1" hidden></span>
-  <select id="outSel" aria-label="Shop" hidden></select>
+  <span class="tlive" id="tLive"><i></i><span id="tLiveTx">Live</span></span>
+  <label class="outb" id="outB"><span class="out-av" id="outAv"></span><span class="out-t"><small id="outL">Outlet</small><b id="outV"></b></span><svg class="i car"><use href="#i-car"/></svg><select id="outSel" aria-label="Shop" hidden></select></label>
   <button type="button" class="lg" id="lgBtn" aria-label="Language">ខ្មែរ</button>
   <button type="button" class="mb" id="mBtn" aria-label="Menu" aria-haspopup="menu"><svg class="i"><use href="#i-menu"/></svg></button>
 </header>
@@ -263,6 +333,14 @@ const W = {
   invSigned: ['Invoice signed', 'វិក្កយបត្របានចុះហត្ថលេខា'], invNot: ['Invoice not signed', 'វិក្កយបត្រមិនទាន់ចុះហត្ថលេខា'], allOk: ['Everything arrived in good condition.', 'ទំនិញមកដល់គ្រប់ និងល្អ។'], inPcs: ['Quantities in pieces.', 'ចំនួនគិតជាដុំ។'],
   toReturns: ['Add the damaged and expired goods in Returns too', 'សូមបញ្ចូលទំនិញខូច និងផុតកំណត់ក្នុង Returns ផងដែរ'],
   updated: ['Stock updated', 'ស្តុកធ្វើបច្ចុប្បន្នភាព'], noEdit: ['Only the person who sent it can cancel it.', 'មានតែអ្នកផ្ញើទេ ដែលអាចបោះបង់បាន។'],
+  /* computer layout */
+  searchH: ['Search', 'ស្វែងរក'], status: ['Status', 'ស្ថានភាព'], category: ['Category', 'ប្រភេទ'], sortBy: ['Sort by', 'តម្រៀបតាម'], outlet: ['Outlet', 'ហាង'], prodsH: ['Products', 'ទំនិញ'],
+  live: ['Live', 'Live'], offline: ['Offline', 'គ្មានអ៊ីនធឺណិត'], nearMore: ['more to order soon', 'ទៀតជិតដល់ពេលកម្មង់'], outSub: ['Sold in the last 90 days, none on the shelf', 'បានលក់ក្នុង 90 ថ្ងៃចុងក្រោយ តែគ្មាននៅលើធ្នើរ'],
+  weeksH: ['Weeks', 'សប្តាហ៍'], deadlines: ['Deadlines', 'ថ្ងៃកំណត់'], notStarted: ['Not started', 'មិនទាន់ចាប់ផ្តើម'], inList2: ['In the list', 'ក្នុងបញ្ជី'], listSt: ['List status', 'ស្ថានភាពបញ្ជី'], nextDue: ['Next deadline', 'ថ្ងៃកំណត់បន្ទាប់'],
+  inT: ['in', 'ក្នុង'], daysW: ['days', 'ថ្ងៃទៀត'], hoursW: ['hours', 'ម៉ោងទៀត'], noDue: ['No deadline now', 'គ្មានថ្ងៃកំណត់ឥឡូវ'], today: ['Today', 'ថ្ងៃនេះ'], pcsTot: ['pieces in total', 'ដុំសរុប'],
+  waitA: ['Waiting for an answer', 'រង់ចាំចម្លើយ'], noneLate: ['Nothing late', 'គ្មានយឺត'], lateN: ['late', 'យឺត'], last60: ['in the last 60 days', 'ក្នុង 60 ថ្ងៃចុងក្រោយ'], lastOne: ['Last', 'ចុងក្រោយ'],
+  answered: ['Answered', 'បានឆ្លើយ'], askedN: ['Customers asked', 'អតិថិជនបានសួរ'], when: ['When', 'ពេលណា'], g31_90: ['31 to 90 days', '31 ដល់ 90 ថ្ងៃ'], expProds: ['Expiry dates', 'ថ្ងៃផុតកំណត់'],
+  pcsRisk: ['pieces may not sell in time', 'ដុំអាចលក់មិនទាន់'], pcsN: ['pieces', 'ដុំ'], newAsk: ['New', 'ថ្មី'], dlvAll: ['All deliveries', 'ការដឹកជញ្ជូនទាំងអស់'], urgAll: ['All requests', 'សំណើទាំងអស់'],
 };
 let LANG = lsG('bt_lang') === 'km' ? 'km' : 'en';
 const T = k => { const w = W[k]; return w ? w[LANG === 'km' ? 1 : 0] : k };
@@ -315,23 +393,35 @@ function appMenus() {
   const cc = [['scan', 'scan', 'Scan'], ['report', 'chart', 'Report'], ['setup', 'set', 'Setup']].filter(x => can('app.cycle') && can('cc.' + x[0])).map(x => ['cyclecount.html#' + x[0], x[1], x[2]]);
   const od = [['suggest', 'target', 'Suggest order'], ['orders', 'receipt', 'Orders'], ['req', 'list', 'Shop lists'], ['rules', 'set', 'Order rules']].filter(x => can('app.order') && can('od.' + x[0])).map(x => ['order.html#' + x[0], x[1], x[2]]);
   const sc = [['list', 'gift', 'Schemes'], ['rewards', 'receipt', 'Rewards'], ['guide', 'book', 'How it works']].filter(x => can('app.scheme') && (x[0] === 'guide' ? can('sc.list') || can('sc.rewards') || can('sc.ok') : x[0] === 'rewards' ? can('sc.rewards') || can('sc.ok') : can('sc.' + x[0]))).map(x => ['scheme.html#' + x[0], x[1], x[2]]);
-  const sh = tabs().map(t => ['#' + t[0], t[1], tabN(t[0]), t[0] === tab]);
+  const C = tabCnt(), sh = tabs().map(t => ['#' + t[0], t[1], tabN(t[0]), t[0] === tab, C[t[0]] || 0]);
   return [['rr', 'swap', 'Returns', 'tg-ng', rr], ['cc', 'scan', 'Cycle Count', 'tg-bl', cc], ['od', 'target', 'Order', 'tg-tl', od], ['sc', 'gift', 'Scheme', 'tg-sc', sc], ['sh', 'box', 'Shop', 'tg-sh', sh]].filter(m => m[4].length);
 }
 function renderNav() {
-  $('#tNav').innerHTML = appMenus().map(m => '<div class="tmn ' + m[3] + (m[0] === 'sh' ? ' on' : '') + (ddOpen === m[0] ? ' open' : '') + '"><button type="button" class="tm-b" data-tmo="' + m[0] + '" aria-haspopup="menu" aria-expanded="' + (ddOpen === m[0]) + '">' + ic(m[1], 17) + '<span>' + m[2] + '</span><svg class="i car" style="width:15px;height:15px"><use href="#i-car"/></svg></button><div class="dd" role="menu"' + (ddOpen === m[0] ? '' : ' hidden') + '>' + m[4].map(x => '<a class="dd-i' + (x[3] ? ' on' : '') + '" role="menuitem" href="' + x[0] + '">' + ic(x[1], 17) + '<span>' + esc(x[2]) + '</span></a>').join('') + '</div></div>').join('');
+  const bd = n => n > 99 ? '99+' : n;
+  $('#tNav').innerHTML = appMenus().map(m => { const n = m[4].reduce((t, x) => t + (x[4] || 0), 0);
+    return '<div class="tmn ' + m[3] + (m[0] === 'sh' ? ' on' : '') + (ddOpen === m[0] ? ' open' : '') + '"><button type="button" class="tm-b" data-tmo="' + m[0] + '" aria-haspopup="menu" aria-expanded="' + (ddOpen === m[0]) + '">' + ic(m[1], 17) + '<span>' + m[2] + '</span>' + (n ? '<b class="tbd">' + bd(n) + '</b>' : '') + '<svg class="i car" style="width:15px;height:15px"><use href="#i-car"/></svg></button><div class="dd" role="menu"' + (ddOpen === m[0] ? '' : ' hidden') + '>' + m[4].map(x => '<a class="dd-i' + (x[3] ? ' on' : '') + '" role="menuitem" href="' + x[0] + '">' + ic(x[1], 17) + '<span>' + esc(x[2]) + '</span>' + (x[4] ? '<em>' + bd(x[4]) + '</em>' : '') + '</a>').join('') + '</div></div>' }).join('');
 }
+/* the numbers on the Shop pages: expiry within 30 days, lists and answers waiting, deliveries to check */
+function tabCnt() {
+  if (!ME || !OUT) return {};
+  const exp = [...EXP.values()].flat().filter(e => e.br === OUT && daysTo(e.d) <= 30).length, week = REQ.filter(q => q.br === OUT && (q.st === 'yes' || q.st === 'no') && (q.upd || 0) > lastReq).length + LISTS.filter(l => l.br === OUT && myTurn(l)).length;
+  const dlv = shopOrders().filter(o => o.st === 'ordered' && (!dlvOf(o) ? o.exp && o.exp <= today() : dlvOf(o).st === 'wait')).length;
+  return {exp, week, dlv};
+}
+/* the LIVE pill on computers: green while the internet works */
+function renderLive() { const on = navigator.onLine !== false; $('#tLive').classList.toggle('off', !on); $('#tLiveTx').textContent = on ? T('live') : T('offline') }
+window.addEventListener('online', renderLive); window.addEventListener('offline', renderLive);
 document.addEventListener('click', e => { const t = e.target.closest('[data-tmo]'); if (t) { ddOpen = ddOpen === t.dataset.tmo ? '' : t.dataset.tmo; return renderNav() } if (ddOpen && (!e.target.closest('.tmn') || e.target.closest('.dd-i'))) { ddOpen = ''; renderNav() } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && ddOpen) { ddOpen = ''; renderNav() } });
 function renderTop() {
   document.body.classList.toggle('km', LANG === 'km'); document.documentElement.lang = LANG === 'km' ? 'km' : 'en';
   $('#lgBtn').textContent = LANG === 'km' ? 'EN' : 'ខ្មែរ';
   $('#tSub').textContent = T('shop') + (OUT && OUTS.length < 2 ? ' · ' + OUT : '');
-  const s = $('#outSel'); s.hidden = OUTS.length < 2; $('#out1').hidden = OUTS.length !== 1; $('#out1').textContent = OUT || ''; renderNav(); s.innerHTML = OUTS.map(b => '<option' + (b === OUT ? ' selected' : '') + '>' + esc(b) + '</option>').join('');
-  const exN = [...EXP.values()].flat().filter(e => e.br === OUT && daysTo(e.d) <= 30).length, rqN = REQ.filter(q => q.br === OUT && (q.st === 'yes' || q.st === 'no') && (q.upd || 0) > lastReq).length + LISTS.filter(l => l.br === OUT && myTurn(l)).length;
-  const dlN = shopOrders().filter(o => o.st === 'ordered' && (!dlvOf(o) ? o.exp && o.exp <= today() : dlvOf(o).st === 'wait')).length;
-  const B = tabs(); $('#bn').hidden = B.length < 2;
-  $('#bn').innerHTML = B.map(t => { const n = t[0] === 'exp' ? exN : t[0] === 'week' ? rqN : t[0] === 'dlv' ? dlN : 0; return '<button type="button" data-tab="' + t[0] + '" class="' + (tab === t[0] ? 'on' : '') + '"' + (tab === t[0] ? ' aria-current="page"' : '') + '>' + ic(t[1]) + '<span>' + tabN(t[0]) + '</span>' + (n ? '<b class="bd">' + (n > 99 ? '99+' : n) + '</b>' : '') + '</button>' }).join('');
+  const s = $('#outSel'); s.hidden = OUTS.length < 2; s.innerHTML = OUTS.map(b => '<option' + (b === OUT ? ' selected' : '') + '>' + esc(b) + '</option>').join('');
+  $('#outB').hidden = !OUT; $('#outB').classList.toggle('one', OUTS.length < 2); $('#outV').textContent = OUT || ''; $('#outAv').textContent = String(OUT || '').split('-').pop().slice(0, 4); $('#outL').textContent = T('outlet');
+  renderNav(); renderLive();
+  const C = tabCnt(), B = tabs(); $('#bn').hidden = B.length < 2;
+  $('#bn').innerHTML = B.map(t => { const n = C[t[0]] || 0; return '<button type="button" data-tab="' + t[0] + '" class="' + (tab === t[0] ? 'on' : '') + '"' + (tab === t[0] ? ' aria-current="page"' : '') + '>' + ic(t[1]) + '<span>' + tabN(t[0]) + '</span>' + (n ? '<b class="bd">' + (n > 99 ? '99+' : n) + '</b>' : '') + '</button>' }).join('');
 }
 $('#bn').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) location.hash = b.dataset.tab });
 function route() {
@@ -343,8 +433,29 @@ window.addEventListener('hashchange', route);
 function render() {
   if (!ME) return; renderTop();
   document.title = tabN(tab) + ' · Shop · Baby Town';
+  const fo = document.activeElement, fid = fo && fo.id && $('#main').contains(fo) && fo.tagName === 'INPUT' ? fo.id : '', fs = fid ? fo.selectionStart : 0;
   if (tab === 'low') renderLow(); else if (tab === 'week') renderWeek(); else if (tab === 'dlv') renderDlv(); else if (tab === 'exp') renderExp(); else renderAsk();
+  /* typing in a search box keeps going after the page is drawn again */
+  const f2 = fid && $('#' + fid); if (f2 && f2 !== document.activeElement) { f2.focus(); try { f2.setSelectionRange(fs, fs) } catch (e) {} }
 }
+
+/* ---------- computer screens: filters on the left, title and summary cards on top, like Cycle count and Scheme ---------- */
+const DKQ = window.matchMedia('(min-width:1024px)'), dk = () => DKQ.matches;
+DKQ.addEventListener && DKQ.addEventListener('change', () => { $('#main').innerHTML = ''; $('#main').dataset.m = ''; render() });
+const layH = (panel, main) => '<div class="lay"><aside class="fp" aria-label="' + esc(T('status')) + '">' + panel + '</aside><div class="mn">' + main + '</div></div>';
+const fsH = (h, body) => '<div class="fs"><h4>' + h + '</h4>' + body + '</div>';
+/* one line of the side panel: a dot, the name, a number on the right; on = chosen */
+const siH = (attr, on, label, n, cls) => '<button type="button" class="si ' + (cls || '') + '" ' + attr + ' aria-pressed="' + !!on + '"><i></i><span>' + label + '</span>' + (n != null ? '<em>' + nf(n) + '</em>' : '') + '</button>';
+const outM = () => ['home', T('outlet'), esc(OUT || '–')];
+const headH = (t, meta, acts, sub) => '<header class="ph"><div class="pt"><h1>' + t + '</h1><div class="ml">' + meta.filter(Boolean).map(m => '<span>' + ic(m[0], 15) + m[1] + (m[2] != null ? ' <b>' + m[2] + '</b>' : '') + '</span>').join('') + '</div>' + (sub ? '<p class="psub">' + sub + '</p>' : '') + '</div>' + (acts ? '<div class="pa">' + acts + '</div>' : '') + '</header>';
+const lvH = () => '<span class="lvp"><i></i>' + T('live') + '</span>';
+/* three soft cards on top: {i icon, l label, v value, u unit, s small line, tx value is words, at button attributes, href link, on chosen} */
+const heroH = C => '<div class="hero">' + C.map(c => { const tg = c.href ? 'a' : c.at ? 'button' : 'div';
+  return '<' + tg + (c.href ? ' href="' + c.href + '"' : '') + (c.at ? ' type="button" ' + c.at : '') + ' class="hc' + (c.on ? ' on' : '') + '"><div class="hh"><span class="hi">' + ic(c.i, 17) + '</span><span class="hl">' + c.l + '</span></div><div class="hv' + (c.tx ? ' tx' : '') + (c.red ? ' red' : '') + '">' + c.v + (c.u ? '<small>' + c.u + '</small>' : '') + '</div><div class="hs">' + (c.s || '&nbsp;') + '</div></' + tg + '>' }).join('') + '</div>';
+const lhH = (t, n, right) => '<div class="lh"><h3>' + t + (n != null ? '<em>' + nf(n) + '</em>' : '') + '</h3>' + (right || '') + '</div>';
+const durTx = ms => { const h = ms / 36e5; return T('inT') + ' ' + (h >= 48 ? Math.floor(h / 24) + ' ' + T('daysW') : Math.max(1, Math.round(h)) + ' ' + T('hoursW')) };
+/* the colour of a weekly list status as a dot in the side panel */
+const stDot = st => ({draft: 'prog', sent: 'blu', approved: 'blu', back_staff: 'warn', back_mgr: 'warn', ordered: 'good', received: 'good'})[st] || 'idle';
 
 /* ---------- Low stock ---------- */
 const reqMine = pid => REQ.filter(q => q.pid === pid && q.br === OUT && q.st !== 'done').sort((a, b) => b.at - a.at)[0] || null;
@@ -368,12 +479,31 @@ function lowList() {
 }
 function renderLow() {
   const R = rows(), L = lowList(), cnt = k => R ? R.filter(r => r.st !== 'skip' && (k === 'out' ? r.s <= 0 && r.q90 > 0 : r.st === k)).length : 0, foc = document.activeElement && document.activeElement.id === 'lQ';
-  if (!$('#lQ')) $('#main').innerHTML = '<h1 id="lH"></h1><p class="sub" id="lS"></p><label class="qs">' + ic('search') + '<input type="search" id="lQ" autocomplete="off" enterkeyhint="search"></label><div class="chips" id="lC"></div><div class="lF"><select class="in" id="lG" aria-label="Category"></select><select class="in" id="lO" aria-label="Sort"></select></div><div id="lN"></div><div class="list" id="lL"></div>';
-  $('#lH').textContent = T('low'); $('#lS').textContent = T('lowSub') + (X.stockAt[OUT] ? ' ' + T('stock') + ': ' + at(X.stockAt[OUT]) : ''); $('#lQ').placeholder = T('search'); if (!foc) $('#lQ').value = LF.q;
-  $('#lC').innerHTML = LF.q ? '' : [['now', cnt('now')], ['near', cnt('near')], ['out', cnt('out')], ['all', null]].map(x => '<button type="button" data-st="' + x[0] + '" aria-pressed="' + (LF.st === x[0]) + '">' + T(x[0]) + (x[1] != null && R ? '<em>' + nf(x[1]) + '</em>' : '') + '</button>').join('');
-  { const B = lowList.base || [], cn = {}; B.forEach(r => { const g = grpOf(r); cn[g] = (cn[g] || 0) + 1 }); if (LF.g && !cn[LF.g]) cn[LF.g] = 0;
-    $('#lG').innerHTML = '<option value="">' + T('allCat') + ' (' + nf(B.length) + ')</option>' + Object.keys(cn).sort((a, b) => a.localeCompare(b)).map(g => '<option value="' + esc(g) + '"' + (g === LF.g ? ' selected' : '') + '>' + esc(g) + ' (' + nf(cn[g]) + ')</option>').join('');
-    $('#lO').innerHTML = [['urg', T('sortUrg')], ['cat', T('sortCat')]].map(x => '<option value="' + x[0] + '"' + (x[0] === LF.o ? ' selected' : '') + '>' + x[1] + '</option>').join('') }
+  const D = dk(), md = D ? 'dk' : 'ph';
+  if (!$('#lQ') || $('#main').dataset.m !== md) { $('#main').dataset.m = md; $('#main').innerHTML = D ?
+    layH(fsH(T('searchH'), '<label class="qs">' + ic('search') + '<input type="search" id="lQ" autocomplete="off" enterkeyhint="search"></label>') + fsH(T('status'), '<div class="sl" id="lC"></div>') + fsH(T('category'), '<div class="sl sc" id="lGl"></div>') + fsH(T('sortBy'), '<div class="sl" id="lOl"></div>'),
+      '<div id="lHd"></div><div id="lHero"></div><div id="lN"></div><div id="lCnt"></div><div class="list" id="lL"></div>') :
+    '<h1 id="lH"></h1><p class="sub" id="lS"></p><label class="qs">' + ic('search') + '<input type="search" id="lQ" autocomplete="off" enterkeyhint="search"></label><div class="chips" id="lC"></div><div class="lF"><select class="in" id="lG" aria-label="Category"></select><select class="in" id="lO" aria-label="Sort"></select></div><div id="lN"></div><div class="list" id="lL"></div>' }
+  $('#lQ').placeholder = T('search'); if (!foc) $('#lQ').value = LF.q;
+  const B = lowList.base || [], cn = {}; B.forEach(r => { const g = grpOf(r); cn[g] = (cn[g] || 0) + 1 }); if (LF.g && !cn[LF.g]) cn[LF.g] = 0;
+  const G = Object.keys(cn).sort((a, b) => a.localeCompare(b));
+  if (D) {
+    const Lc = LISTS.find(l => l.id === OUT + '_' + thisMon()) || null, nL = Lc ? lLines(Lc).filter(l => l.q > 0).length : 0;
+    $('#lHd').innerHTML = headH(T('low') + lvH(), [outM(), ['clock', T('stock'), X.stockAt[OUT] ? at(X.stockAt[OUT]) : '–']]);
+    $('#lHero').innerHTML = heroH([
+      {i: 'warn', l: T('now'), v: R ? nf(cnt('now')) : '–', u: T('products'), s: R ? '<b>' + nf(cnt('near')) + '</b> ' + T('nearMore') : '', at: 'data-st="now"', on: !LF.q && LF.st === 'now'},
+      {i: 'ban', l: T('out'), v: R ? nf(cnt('out')) : '–', u: T('products'), s: T('outSub'), at: 'data-st="out"', on: !LF.q && LF.st === 'out'},
+      {i: 'list', l: T('week'), v: nf(nL), u: T('products'), s: Lc ? wkTx(Lc.mon) + ' · <b>' + lsTx(listSt(Lc)) + '</b>' : T('noList'), href: can('sh.approve') ? '#week' : ''}]);
+    $('#lC').innerHTML = [['now', 'bad'], ['near', 'warn'], ['out', 'out'], ['all', 'idle']].map(x => siH('data-st="' + x[0] + '"', !LF.q && LF.st === x[0], T(x[0]), x[0] === 'all' || !R ? null : cnt(x[0]), x[1])).join('');
+    $('#lGl').innerHTML = siH('data-g=""', !LF.g, T('allCat'), B.length, 'prog') + G.map(g => siH('data-g="' + esc(g) + '"', g === LF.g, esc(g), cn[g], 'idle')).join('');
+    $('#lOl').innerHTML = [['urg', T('sortUrg')], ['cat', T('sortCat')]].map(x => siH('data-o="' + x[0] + '"', LF.o === x[0], x[1], null, 'rad')).join('');
+    $('#lCnt').innerHTML = L ? lhH(T('prodsH'), L.length) : '';
+  } else {
+    $('#lH').textContent = T('low'); $('#lS').textContent = T('lowSub') + (X.stockAt[OUT] ? ' ' + T('stock') + ': ' + at(X.stockAt[OUT]) : '');
+    $('#lC').innerHTML = LF.q ? '' : [['now', cnt('now')], ['near', cnt('near')], ['out', cnt('out')], ['all', null]].map(x => '<button type="button" data-st="' + x[0] + '" aria-pressed="' + (LF.st === x[0]) + '">' + T(x[0]) + (x[1] != null && R ? '<em>' + nf(x[1]) + '</em>' : '') + '</button>').join('');
+    $('#lG').innerHTML = '<option value="">' + T('allCat') + ' (' + nf(B.length) + ')</option>' + G.map(g => '<option value="' + esc(g) + '"' + (g === LF.g ? ' selected' : '') + '>' + esc(g) + ' (' + nf(cn[g]) + ')</option>').join('');
+    $('#lO').innerHTML = [['urg', T('sortUrg')], ['cat', T('sortCat')]].map(x => '<option value="' + x[0] + '"' + (x[0] === LF.o ? ' selected' : '') + '>' + x[1] + '</option>').join('');
+  }
   $('#lN').innerHTML = X.err ? '<div class="note">' + ic('warn') + '<span>' + esc(X.err) + '</span></div>' : '';
   if (!L) { $('#lL').innerHTML = '<div class="emp">' + ic('clock', 28) + '<b>' + T('loading') + '</b></div>'; return }
   if (!L.length) { $('#lL').innerHTML = '<div class="emp">' + ic('ok', 28) + '<b>' + (LF.q ? T('nothing') : T('noLow')) + '</b></div>'; return }
@@ -388,7 +518,9 @@ function renderLow() {
 document.addEventListener('change', e => { if (e.target.id === 'lG') { LF.g = e.target.value; lsS('bt_shop_grp', LF.g); LF.n = 40; renderLow() } else if (e.target.id === 'lO') { LF.o = e.target.value; lsS('bt_shop_sort', LF.o); LF.n = 40; renderLow() } });
 document.addEventListener('input', e => { if (e.target.id === 'lQ') { clearTimeout(rT); LF.q = e.target.value; LF.n = 40; renderLow() } });
 $('#main').addEventListener('click', e => {
-  const c = e.target.closest('#lC [data-st]'); if (c) { LF.st = c.dataset.st; LF.n = 40; return renderLow() }
+  const c = e.target.closest('#lC [data-st],#lHero [data-st]'); if (c) { LF.st = c.dataset.st; LF.q = ''; LF.n = 40; return renderLow() }
+  const g = e.target.closest('#lGl [data-g]'); if (g) { LF.g = g.dataset.g; lsS('bt_shop_grp', LF.g); LF.n = 40; return renderLow() }
+  const so = e.target.closest('#lOl [data-o]'); if (so) { LF.o = so.dataset.o; lsS('bt_shop_sort', LF.o); LF.n = 40; return renderLow() }
   if (e.target.closest('#lMore')) { LF.n += 60; return renderLow() }
   /* the product screen steps through the products in the order of this list, like Prev and Next on the PDA */
   const r = e.target.closest('[data-rq]'); if (r) { pdaList = (lowList() || []).map(x => x.pid); return openProd(+r.closest('[data-p]').dataset.p, true) }
@@ -538,6 +670,7 @@ function lineH(L, l, ed) {
     '<div class="act"><span class="sg">' + (ed ? '<button type="button" class="btn sm dang" data-rm="' + l.pid + '">' + T('removeP') + '</button>' : '<b>' + ctnN(l.q || 0, k) + '</b>') + '</span>' + (ed ? '<div class="stp" style="grid-template-columns:44px 72px 44px;gap:6px"><button type="button" data-ld="-1" aria-label="−" style="height:44px;font-size:22px">−</button><input class="in" data-lq="' + l.pid + '" type="number" inputmode="numeric" min="0" value="' + (l.q || 0) + '" style="height:44px;font-size:18px;padding:0 4px"><button type="button" data-ld="1" aria-label="+" style="height:44px;font-size:22px">+</button></div>' : '') + '</div></div>';
 }
 function renderWeek() {
+  if (dk()) return renderWeekDk();
   const L = curL(), reOld = ymd(new Date(Date.now() - 170 * 864e5)), old = LISTS.filter(x => x.br === OUT && x.mon !== thisMon() && (!['ordered', 'received'].includes(listSt(x)) || canReopen(x) && x.mon >= reOld && reFree(x).length > 0) && !(x.st === 'draft' && !lLines(x).some(l => l.q > 0)) && x.id !== openL).sort((a, b) => a.mon < b.mon ? 1 : -1);
   if (!can('sh.approve')) { $('#main').innerHTML = '<h1>' + T('urgentTitle') + '</h1><p class="sub">' + T('urgentSub') + '</p>' + reqH(); return }
   let h = '<h1>' + T('week') + '</h1>';
@@ -565,8 +698,46 @@ function renderWeek() {
   if (can('sh.req')) h += '<div class="grp"><span>' + T('urgentTitle') + '</span></div><p class="sub">' + T('urgentSub') + '</p>' + reqH();
   $('#main').innerHTML = h;
 }
-function reqH() {
-  const L = REQ.filter(q => q.br === OUT && Date.now() - q.at < 60 * 864e5).sort((a, b) => b.at - a.at);
+/* the weekly list on a computer: weeks and deadlines on the left, the list in the middle */
+function renderWeekDk() {
+  if (!can('sh.approve')) return renderUrgDk();
+  const tm = thisMon(), Lt = LISTS.find(l => l.id === OUT + '_' + tm) || null, L = curL(), reOld = ymd(new Date(Date.now() - 170 * 864e5)), km = LANG === 'km', now = Date.now();
+  const old = LISTS.filter(x => x.br === OUT && x.mon !== tm && (!['ordered', 'received'].includes(listSt(x)) || canReopen(x) && x.mon >= reOld && reFree(x).length > 0) && !(x.st === 'draft' && !lLines(x).some(l => l.q > 0))).sort((a, b) => a.mon < b.mon ? 1 : -1);
+  const wkI = (id, st, on, lb) => '<button type="button" class="si ' + stDot(st) + '" data-lo="' + esc(id) + '" aria-pressed="' + on + '"><i></i><span>' + lb + '<small>' + (st ? lsTx(st) : T('notStarted')) + '</small></span></button>';
+  const mon = L ? L.mon : tm, w = wkDef(), du = L ? listDue(L) : {s: dueAt(mon, w.s), m: dueAt(mon, w.m), l: dueAt(mon, w.l)}, k = L ? whoDue(L.st) : 's';
+  const panel = fsH(T('weeksH'), '<div class="sl">' + wkI('', Lt ? listSt(Lt) : '', !openL, T('thisWeek') + ' · ' + dmy2(tm)) + old.map(x => wkI(x.id, listSt(x), openL === x.id, wkTx(x.mon))).join('') + '</div>') +
+    fsH(T('deadlines'), '<div class="dl">' + [['s', 'dueStaff'], ['m', 'dueMgr'], ['l', 'dueLee']].map(x => '<div class="' + (x[0] === k ? (now > du[x[0]] ? 'late' : 'on') : '') + '"><span>' + T(x[1]) + '</span><b>' + dueTx(du[x[0]], km) + '</b></div>').join('') + '</div>');
+  const st = L ? listSt(L) : '', ed = !!L && canEditL(L), Ls = L ? lLines(L).filter(l => l.q > 0).sort((a, b) => (a.n || '').localeCompare(b.n || '')) : [], last = L ? (L.log || []).slice(-1)[0] : null, back = L ? (L.log || []).slice().reverse().find(x => x.note) : null;
+  const A = [];
+  if (ed && Ls.length) A.push('<button type="button" class="btn dang" id="wClear">' + ic('trash', 18) + T('clearList') + '</button>');
+  if (L && ['draft', 'back_staff', 'sent', 'back_mgr'].includes(L.st)) A.push('<button type="button" class="btn pri" data-mv="approved">' + ic('ok', 18) + T('approve') + '</button>');
+  if (L && canReopen(L)) A.push('<button type="button" class="btn pri" id="wReopen">' + ic('undo', 18) + T('reopen') + '</button>');
+  const lateNow = !!k && now > du[k], pcs = Ls.reduce((t, l) => t + (l.q || 0), 0);
+  let h = headH(T('week') + (L ? '<span class="tg ' + (LSTC[st] || 'mut') + '"><i></i>' + lsTx(st) + '</span>' : ''), [outM(), ['cal', T('weekOf'), dmy2(mon)], last ? ['user', T('by'), esc(last.by) + ' · ' + at(last.at)] : null], A.join('')) +
+    heroH([
+      {i: 'list', l: T('inList2'), v: nf(Ls.length), u: T('products'), s: L ? '<b>' + nf(pcs) + '</b> ' + T('pcsTot') : T('noList')},
+      {i: 'target', l: T('listSt'), v: L ? lsTx(st) : T('notStarted'), tx: true, s: last ? (last.st === 'draft' && !last.note ? T('listStarted') : lsTx(last.st)) + ' · ' + esc(last.by) + ' · ' + at(last.at) : T('noList')},
+      {i: 'clock', l: k ? T(k === 's' ? 'dueStaff' : k === 'm' ? 'dueMgr' : 'dueLee') : T('nextDue'), v: k ? dueTx(du[k], km) : '–', tx: true, red: lateNow, s: k ? (lateNow ? '<span class="warn">' + T('late') + '</span>' : durTx(du[k] - now)) : T('noDue')}]);
+  if (back && /back/.test(L.st)) h += '<div class="note">' + ic('warn') + '<span><b>' + lsTx(L.st) + '</b> · ' + esc(back.by) + ': “' + esc(back.note) + '”</span></div>';
+  h += lhH(T('prodsH'), L ? Ls.length : null) + '<div class="list">' + (Ls.length ? Ls.map(l => lineH(L, l, ed)).join('') : '<div class="emp">' + ic('list', 28) + '<b>' + T(L ? 'nothing' : 'noList') + '</b>' + (L ? '' : T('dueStaff') + ' ' + dueTx(du.s, km)) + '</div>') + '</div>';
+  const B = [];
+  if (L && (L.log || []).length) B.push('<div class="box2"><h3>' + T('history') + '</h3>' + L.log.slice().reverse().map(x => '<div class="hint"><b>' + (x.st === 'draft' && !x.note ? T('listStarted') : lsTx(x.st)) + '</b> · ' + esc(x.by) + ' · ' + at(x.at) + (x.note ? ' · “' + esc(x.note) + '”' : '') + '</div>').join('') + '</div>');
+  if (can('sh.req')) B.push('<div class="box2"><h3>' + T('urgentTitle') + '</h3><p class="hint" style="margin:0 0 10px">' + T('urgentSub') + '</p>' + reqH() + '</div>');
+  if (B.length) h += B.length > 1 ? '<div class="cols">' + B.join('') + '</div>' : B[0];
+  $('#main').innerHTML = layH(panel, h);
+}
+/* staff: their urgent requests to Lee */
+let UF = '';
+function renderUrgDk() {
+  const A = REQ.filter(q => q.br === OUT && Date.now() - q.at < 60 * 864e5), n = f => A.filter(f).length;
+  const F = [['', T('urgAll'), () => true, 'prog'], ['wait', T('waitA'), q => q.st === 'new' || q.st === 'seen', 'blu'], ['yes', T('st_yes'), q => q.st === 'yes', 'good'], ['no', T('st_no'), q => q.st === 'no', 'bad'], ['done', T('st_done'), q => q.st === 'done', 'idle']], cur = F.find(x => x[0] === UF) || F[0];
+  $('#main').innerHTML = layH(fsH(T('status'), '<div class="sl">' + F.map(x => siH('data-uf="' + x[0] + '"', x === cur, x[1], n(x[2]), x[3])).join('') + '</div>'),
+    headH(T('urgentTitle') + lvH(), [outM()], '', T('urgentSub')) +
+    heroH([{i: 'clock', l: T('waitA'), v: nf(n(F[1][2])), u: T('products'), s: T('last60'), at: 'data-uf="wait"', on: UF === 'wait'}, {i: 'ok', l: T('st_yes'), v: nf(n(F[2][2])), u: T('products'), s: T('last60'), at: 'data-uf="yes"', on: UF === 'yes'}, {i: 'ban', l: T('st_no'), v: nf(n(F[3][2])), u: T('products'), s: T('last60'), at: 'data-uf="no"', on: UF === 'no'}]) +
+    lhH(cur[1], n(cur[2])) + reqH(cur[2]));
+}
+function reqH(f) {
+  const L = REQ.filter(q => q.br === OUT && Date.now() - q.at < 60 * 864e5 && (!f || f(q))).sort((a, b) => b.at - a.at);
   return '<div class="list">' + (L.length ? L.map(q => { const it = X.byId.get(q.pid) || {name: q.name, bc: q.bc, pid: q.pid}, k = q.pk || 1, cls = q.st === 'yes' || q.st === 'done' ? 'ok' : q.st === 'no' ? 'now' : q.st === 'seen' ? 'way' : 'mut';
     return '<div class="cd">' + picH(it) + '<div class="tx"><b class="n">' + esc(it.name || q.name) + '</b><span class="bc">' + esc(q.bc || '') + '</span><div class="nums"><span><b>' + nf(q.q) + ' ' + T('pcs') + '</b></span><span>' + T('by') + ' ' + esc(q.by || '') + ' · ' + at(q.at) + '</span></div>' +
       '<div class="tags"><span class="tg ' + cls + '"><i></i>' + T('st_' + q.st) + (q.ono ? ' · ' + esc(q.ono) : '') + '</span></div>' + (q.note ? '<div class="hint">“' + esc(q.note) + '”</div>' : '') + (q.why ? '<div class="hint"><b>' + T('answer') + ':</b> ' + esc(q.why) + '</div>' : '') + '</div>' +
@@ -608,11 +779,27 @@ const DST = {wait: ['Waiting exchange', 'រង់ចាំប្តូរ', 'ne
 const dsTx = st => (DST[st] || [st, st])[LANG === 'km' ? 1 : 0];
 /* supplier orders that bring goods to this shop */
 const shopOrders = () => [...ORD.values()].filter(o => (o.st === 'ordered' || o.st === 'done') && (o.lines || []).some(l => (l.q || {})[OUT] > 0)).sort((a, b) => (b.oat || b.at) - (a.oat || a.at));
+/* one supplier order coming to this shop, with the buttons for its step */
+const dlvCard = (o, btn) => { const d = dlvOf(o), n = o.lines.filter(l => (l.q || {})[OUT] > 0).length, late = o.exp && o.exp < today() && !d;
+  return '<div class="cd" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b class="n">' + esc(o.sup || '–') + '</b>' + (d ? '<span class="tg ' + DST[d.st][2] + '"><i></i>' + dsTx(d.st) + '</span>' : late ? '<span class="tg now"><i></i>' + T('late') + '</span>' : '') + '</div>' +
+    '<div class="hint">' + esc(o.no) + ' · ' + n + ' ' + T('products') + (o.exp ? ' · ' + T('deliverBy') + ' ' + dmy2(o.exp) : '') + '</div>' + (d ? '<div class="hint">' + T('by') + ' ' + esc(d.by) + ' · ' + at(d.upd || d.at) + '</div>' : '') + (btn ? '<div class="dact">' + btn + '</div>' : '') + '</div>' };
+const dlvBtn = (g, o) => g === 'todo' ? (can('sh.dlv') ? '<button type="button" class="btn pri" data-dc="' + o.id + '">' + T('checkDlv') + '</button>' : '') : '<button type="button" class="btn" data-dv="' + o.id + '">' + T('seeNote') + '</button>' + (g === 'wait' && can('sh.dlv') ? '<button type="button" class="btn dang" data-dr="' + o.id + '">' + T('returnedAll') + '</button><button type="button" class="btn pri" data-dx="' + o.id + '">' + T('exchanged') + '</button>' : '');
+let DF = '';
+function renderDlvDk() {
+  const O = shopOrders(), todo = O.filter(o => !dlvOf(o) && o.st === 'ordered'), wait = O.filter(o => (dlvOf(o) || {}).st === 'wait'), done = O.filter(o => dlvOf(o) && dlvOf(o).st !== 'wait');
+  const late = todo.filter(o => o.exp && o.exp < today()).length, lastD = done.map(dlvOf).sort((a, b) => (b.upd || b.at) - (a.upd || a.at))[0];
+  const G = [['todo', T('dlvTodo'), todo, 'blu'], ['wait', T('dlvWait'), wait, 'warn'], ['done', T('dlvDone'), done, 'good']];
+  $('#main').innerHTML = layH(fsH(T('status'), '<div class="sl">' + siH('data-df=""', !DF, T('dlvAll'), todo.length + wait.length + done.length, 'prog') + G.map(g => siH('data-df="' + g[0] + '"', DF === g[0], g[1], g[2].length, g[3])).join('') + '</div>'),
+    headH(T('dlv') + lvH(), [outM(), ['cal', T('today'), dmy2(today())]], '', T('dlvSub')) +
+    heroH([{i: 'truck', l: T('dlvTodo'), v: nf(todo.length), s: late ? '<span class="warn">' + nf(late) + ' ' + T('lateN') + '</span>' : T('noneLate'), at: 'data-df="todo"', on: DF === 'todo'},
+      {i: 'clock', l: T('dlvWait'), v: nf(wait.length), s: T('invNot'), at: 'data-df="wait"', on: DF === 'wait'},
+      {i: 'ok', l: T('dlvDone'), v: nf(done.length), s: lastD ? T('lastOne') + ': <b>' + esc(lastD.sup || '') + '</b> · ' + at(lastD.upd || lastD.at) : '', at: 'data-df="done"', on: DF === 'done'}]) +
+    G.filter(g => !DF || DF === g[0]).map(g => { const M = g[0] === 'done' ? g[2].slice(0, DF ? 60 : 15) : g[2]; return lhH(g[1], g[2].length) + '<div class="list">' + (M.length ? M.map(o => dlvCard(o, dlvBtn(g[0], o))).join('') : '<div class="emp" style="padding:16px">' + T('nothing') + '</div>') + '</div>' }).join(''));
+}
 function renderDlv() {
+  if (dk()) return renderDlvDk();
   const O = shopOrders(), todo = O.filter(o => !dlvOf(o) && o.st === 'ordered'), wait = O.filter(o => (dlvOf(o) || {}).st === 'wait'), done = O.filter(o => dlvOf(o) && dlvOf(o).st !== 'wait').slice(0, 15);
-  const card = (o, btn) => { const d = dlvOf(o), n = o.lines.filter(l => (l.q || {})[OUT] > 0).length, late = o.exp && o.exp < today() && !d;
-    return '<div class="cd" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b class="n">' + esc(o.sup || '–') + '</b>' + (d ? '<span class="tg ' + DST[d.st][2] + '"><i></i>' + dsTx(d.st) + '</span>' : late ? '<span class="tg now"><i></i>' + T('late') + '</span>' : '') + '</div>' +
-      '<div class="hint">' + esc(o.no) + ' · ' + n + ' ' + T('products') + (o.exp ? ' · ' + T('deliverBy') + ' ' + dmy2(o.exp) : '') + '</div>' + (d ? '<div class="hint">' + T('by') + ' ' + esc(d.by) + ' · ' + at(d.upd || d.at) + '</div>' : '') + (btn ? '<div class="dact">' + btn + '</div>' : '') + '</div>' };
+  const card = dlvCard;
   $('#main').innerHTML = '<h1>' + T('dlv') + '</h1><p class="sub">' + T('dlvSub') + '</p>' +
     '<div class="grp"><span>' + T('dlvTodo') + '</span><span>' + todo.length + '</span></div><div class="list">' + (todo.length ? todo.map(o => card(o, can('sh.dlv') ? '<button type="button" class="btn pri" data-dc="' + o.id + '">' + T('checkDlv') + '</button>' : '')).join('') : '<div class="emp" style="padding:16px">' + T('nothing') + '</div>') + '</div>' +
     (wait.length ? '<div class="grp"><span>' + T('dlvWait') + '</span><span>' + wait.length + '</span></div><div class="list">' + wait.map(o => card(o, '<button type="button" class="btn" data-dv="' + o.id + '">' + T('seeNote') + '</button>' + (can('sh.dlv') ? '<button type="button" class="btn dang" data-dr="' + o.id + '">' + T('returnedAll') + '</button><button type="button" class="btn pri" data-dx="' + o.id + '">' + T('exchanged') + '</button>' : ''))).join('') + '</div>' : '') +
@@ -686,12 +873,28 @@ function expRows() {
     es.filter(e => e.br === OUT).sort((a, b) => a.d < b.d ? -1 : 1).forEach(e => { cum += +e.q || 0; const d = daysTo(e.d); L.push({e, d, it: X.byId.get(pid) || {name: e.name, pid}, un: Math.max(0, Math.round(cum - ads * Math.max(0, d)))}) }) });
   return L.sort((a, b) => a.d - b.d);
 }
+const EXG = [['g_old', x => x.d < 0, 'out'], ['g30', x => x.d >= 0 && x.d <= 30, 'bad'], ['g60', x => x.d > 30 && x.d <= 60, 'warn'], ['g90', x => x.d > 60 && x.d <= 90, 'warn'], ['gLate', x => x.d > 90, 'good']];
+const expCard = x => '<div class="cd">' + picH(x.it) + '<div class="tx"><b class="n">' + esc(x.it.name || '') + '</b><div class="nums"><span>' + T('date') + ' <b class="' + (x.d <= 30 ? 'red' : '') + '">' + dmy2(x.e.d) + '</b></span><span><b>' + nf(x.e.q) + '</b> ' + T('pcs') + '</span></div>' +
+  '<div class="tags">' + (x.d < 0 ? '<span class="tg exg">' + T('expired') + '</span>' : x.d <= 90 ? '<span class="tg ex">' + T('sellFirst') + '</span>' : '') + (x.un > 0 && x.d >= 0 && x.d <= 90 ? '<span class="tg now">' + nf(x.un) + ' ' + T('pcs') + ' ' + T('atRisk') + '</span>' : '') + '</div><div class="hint">' + T('by') + ' ' + esc(x.e.by || '') + ' · ' + at(x.e.at) + '</div></div>' +
+  '<div class="act"><span class="sg"></span><button type="button" class="btn sm" data-ec="' + esc(x.e.id) + '">' + T('change') + '</button><button type="button" class="btn sm dang" data-eg="' + esc(x.e.id) + '">' + T('gone') + '</button></div></div>';
 function renderExp() {
-  const L = expRows(), G = [['g_old', x => x.d < 0], ['g30', x => x.d >= 0 && x.d <= 30], ['g60', x => x.d > 30 && x.d <= 60], ['g90', x => x.d > 60 && x.d <= 90], ['gLate', x => x.d > 90]];
+  if (dk()) return renderExpDk();
+  const L = expRows(), G = EXG;
   $('#main').innerHTML = '<h1>' + T('exp') + '</h1><p class="sub">' + T('expSub') + '</p><button type="button" class="btn pri wide" id="eAdd">' + ic('plus') + T('addExp') + '</button>' +
-    (L.length ? G.map(g => { const M = L.filter(g[1]); return M.length ? '<div class="grp"><span>' + T(g[0]) + '</span><span>' + M.length + '</span></div><div class="list">' + M.map(x => '<div class="cd">' + picH(x.it) + '<div class="tx"><b class="n">' + esc(x.it.name || '') + '</b><div class="nums"><span>' + T('date') + ' <b class="' + (x.d <= 30 ? 'red' : '') + '">' + dmy2(x.e.d) + '</b></span><span><b>' + nf(x.e.q) + '</b> ' + T('pcs') + '</span></div>' +
-      '<div class="tags">' + (x.d < 0 ? '<span class="tg exg">' + T('expired') + '</span>' : x.d <= 90 ? '<span class="tg ex">' + T('sellFirst') + '</span>' : '') + (x.un > 0 && x.d >= 0 && x.d <= 90 ? '<span class="tg now">' + nf(x.un) + ' ' + T('pcs') + ' ' + T('atRisk') + '</span>' : '') + '</div><div class="hint">' + T('by') + ' ' + esc(x.e.by || '') + ' · ' + at(x.e.at) + '</div></div>' +
-      '<div class="act"><span class="sg"></span><button type="button" class="btn sm" data-ec="' + esc(x.e.id) + '">' + T('change') + '</button><button type="button" class="btn sm dang" data-eg="' + esc(x.e.id) + '">' + T('gone') + '</button></div></div>').join('') + '</div>' : '' }).join('') : '<div class="emp">' + ic('clock', 28) + '<b>' + T('nothing') + '</b></div>');
+    (L.length ? G.map(g => { const M = L.filter(g[1]); return M.length ? '<div class="grp"><span>' + T(g[0]) + '</span><span>' + M.length + '</span></div><div class="list">' + M.map(expCard).join('') + '</div>' : '' }).join('') : '<div class="emp">' + ic('clock', 28) + '<b>' + T('nothing') + '</b></div>');
+}
+let EF = {q: '', g: ''};
+function renderExpDk() {
+  const A = expRows(), q = norm(EF.q).trim().split(/\s+/).filter(Boolean), L = q.length ? A.filter(x => q.every(w => norm((x.it.name || x.e.name || '') + ' ' + (x.it.bc || x.e.bc || '') + ' ' + (x.it.bc2 || '')).includes(w))) : A;
+  const sum = (M, k) => M.reduce((t, x) => t + (k ? x.un : +x.e.q || 0), 0), old = A.filter(EXG[0][1]), d30 = A.filter(EXG[1][1]), d90 = A.filter(x => x.d > 30 && x.d <= 90);
+  const sec = EXG.filter(g => !EF.g || EF.g === g[0]).map(g => { const M = L.filter(g[1]); return M.length ? lhH(T(g[0]), M.length) + '<div class="list">' + M.map(expCard).join('') + '</div>' : '' }).join('');
+  $('#main').innerHTML = layH(fsH(T('searchH'), '<label class="qs">' + ic('search') + '<input type="search" id="eQ" autocomplete="off" enterkeyhint="search" placeholder="' + esc(T('search')) + '" value="' + esc(EF.q) + '"></label>') +
+      fsH(T('when'), '<div class="sl">' + siH('data-ef=""', !EF.g, T('all'), L.length, 'prog') + EXG.map(g => siH('data-ef="' + g[0] + '"', EF.g === g[0], T(g[0]), L.filter(g[1]).length, g[2])).join('') + '</div>'),
+    headH(T('exp') + lvH(), [outM(), ['cal', T('today'), dmy2(today())]], '<button type="button" class="btn pri" id="eAdd">' + ic('plus', 18) + T('addExp') + '</button>', T('expSub')) +
+    heroH([{i: 'ban', l: T('g_old'), v: nf(old.length), u: T('products'), s: '<b>' + nf(sum(old)) + '</b> ' + T('pcsN'), at: 'data-ef="g_old"', on: EF.g === 'g_old'},
+      {i: 'warn', l: T('g30'), v: nf(d30.length), u: T('products'), s: sum(d30, 1) > 0 ? '<b>' + nf(sum(d30, 1)) + '</b> ' + T('pcsRisk') : '<b>' + nf(sum(d30)) + '</b> ' + T('pcsN'), at: 'data-ef="g30"', on: EF.g === 'g30'},
+      {i: 'clock', l: T('g31_90'), v: nf(d90.length), u: T('products'), s: T('sellFirst') + ' · <b>' + nf(sum(d90)) + '</b> ' + T('pcsN')}]) +
+    (sec || '<div class="list"><div class="emp">' + ic('clock', 28) + '<b>' + T('nothing') + '</b></div></div>'));
 }
 const expById = id => [...EXP.values()].flat().find(e => e.id === id);
 $('#main').addEventListener('click', async e => {
@@ -724,11 +927,32 @@ function openExp(old) {
 }
 
 /* ---------- customer asked ---------- */
+const askCard = a => '<div class="cd" style="display:block"><b class="n">' + esc(a.txt) + (a.q ? ' · ' + nf(a.q) + ' ' + T('pcs') : '') + '</b><div class="hint">' + T('by') + ' ' + esc(a.by || '') + ' · ' + at(a.at) + '</div>' + (a.note ? '<div class="hint">“' + esc(a.note) + '”</div>' : '') + '<div class="tags"><span class="tg ' + (a.st === 'done' ? 'ok' : 'mut') + '"><i></i>' + T(a.st === 'done' ? 'st_done' : 'st_new') + '</span></div>' + (a.ans ? '<div class="hint"><b>' + T('answer') + ':</b> ' + esc(a.ans) + '</div>' : '') + '</div>';
 function renderAsk() {
+  if (dk()) return renderAskDk();
   const L = ASK.filter(a => a.br === OUT && Date.now() - a.at < 60 * 864e5).sort((a, b) => b.at - a.at);
   $('#main').innerHTML = '<h1>' + T('ask') + '</h1><p class="sub">' + T('askSub') + '</p><form class="cd" id="aF" style="display:block"><label class="fld" style="margin-top:0">' + T('askWhat') + '<input class="in" name="t" required maxlength="120" autocomplete="off"></label><label class="fld">' + T('askQ') + '<input class="in" name="q" type="number" inputmode="numeric" min="1"></label><label class="fld">' + T('note') + '<input class="in" name="n" maxlength="200" autocomplete="off"></label><div class="dact"><button class="btn pri">' + T('askSend') + '</button></div></form>' +
-    '<div class="list" style="margin-top:12px">' + L.map(a => '<div class="cd" style="display:block"><b class="n">' + esc(a.txt) + (a.q ? ' · ' + nf(a.q) + ' ' + T('pcs') : '') + '</b><div class="hint">' + T('by') + ' ' + esc(a.by || '') + ' · ' + at(a.at) + '</div>' + (a.note ? '<div class="hint">“' + esc(a.note) + '”</div>' : '') + '<div class="tags"><span class="tg ' + (a.st === 'done' ? 'ok' : 'mut') + '"><i></i>' + T(a.st === 'done' ? 'st_done' : 'st_new') + '</span></div>' + (a.ans ? '<div class="hint"><b>' + T('answer') + ':</b> ' + esc(a.ans) + '</div>' : '') + '</div>').join('') + '</div>';
+    '<div class="list" style="margin-top:12px">' + L.map(askCard).join('') + '</div>';
 }
+let AF = '';
+function renderAskDk() {
+  const A = ASK.filter(a => a.br === OUT && Date.now() - a.at < 60 * 864e5).sort((a, b) => b.at - a.at), nw = A.filter(a => a.st !== 'done'), dn = A.filter(a => a.st === 'done');
+  const F = [['', T('all'), A, 'prog'], ['new', T('waitA'), nw, 'warn'], ['done', T('st_done'), dn, 'good']], cur = F.find(x => x[0] === AF) || F[0];
+  /* what is being typed stays when the page is drawn again */
+  const kv = ['aT', 'aQ', 'aN'].map(id => $('#' + id) ? $('#' + id).value : '');
+  $('#main').innerHTML = layH(fsH(T('status'), '<div class="sl">' + F.map(x => siH('data-af="' + x[0] + '"', x === cur, x[1], x[2].length, x[3])).join('') + '</div>'),
+    headH(T('ask') + lvH(), [outM()], '', T('askSub')) +
+    heroH([{i: 'user', l: T('askedN'), v: nf(A.length), s: T('last60'), at: 'data-af=""', on: false}, {i: 'clock', l: T('waitA'), v: nf(nw.length), s: T('last60'), at: 'data-af="new"', on: AF === 'new'}, {i: 'ok', l: T('st_done'), v: nf(dn.length), s: T('last60'), at: 'data-af="done"', on: AF === 'done'}]) +
+    '<form class="box2 af" id="aF"><label class="fld">' + T('askWhat') + '<input class="in" id="aT" name="t" required maxlength="120" autocomplete="off" value="' + esc(kv[0]) + '"></label><label class="fld">' + T('askQ') + '<input class="in" id="aQ" name="q" type="number" inputmode="numeric" min="1" value="' + esc(kv[1]) + '"></label><label class="fld">' + T('note') + '<input class="in" id="aN" name="n" maxlength="200" autocomplete="off" value="' + esc(kv[2]) + '"></label><button class="btn pri">' + ic('plus', 18) + T('askSend') + '</button></form>' +
+    lhH(cur[1], cur[2].length) + '<div class="list">' + (cur[2].length ? cur[2].map(askCard).join('') : '<div class="emp" style="padding:16px">' + T('nothing') + '</div>') + '</div>');
+}
+/* the side panel and the summary cards choose what the page shows */
+$('#main').addEventListener('click', e => {
+  const f = e.target.closest('[data-uf],[data-df],[data-ef],[data-af]'); if (!f) return;
+  if (f.dataset.uf != null) UF = f.dataset.uf; else if (f.dataset.df != null) DF = f.dataset.df; else if (f.dataset.ef != null) EF.g = f.dataset.ef; else AF = f.dataset.af;
+  render();
+});
+document.addEventListener('input', e => { if (e.target.id === 'eQ') { EF.q = e.target.value; render() } });
 $('#main').addEventListener('submit', async e => { if (e.target.id !== 'aF') return; e.preventDefault(); const f = e.target, t = f.t.value.trim(); if (!t) return;
   const d = {br: OUT, txt: t, q: Math.max(0, Math.round(+f.q.value || 0)), note: f.n.value.trim(), by: ME.name, byId: mineId, at: Date.now(), st: 'new'};
   f.reset(); try { await fdb.collection('asks').add(d); toast(T('save') + ' ✓') } catch (er) { dErr(er) } });
