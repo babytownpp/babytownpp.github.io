@@ -444,6 +444,12 @@ td.r .btn + .btn{margin-left:4px}
 .mdl-b .fg .s2{grid-column:1/-1}
 .mdl-f{display:flex;justify-content:flex-end;gap:10px;padding:14px 22px;border-top:1px solid var(--rule);background:var(--soft);border-radius:0 0 16px 16px}
 .info{border:1px solid var(--bd);background:var(--bg);border-radius:12px;padding:12px 14px;margin-top:14px;color:var(--ink2)}
+/* the backup reminder on Home: one slim line, with a ✕ that hides it until tomorrow on this device */
+.bk-bar{display:flex;align-items:center;gap:8px;width:fit-content;max-width:100%;margin:0 0 14px;padding:5px 5px 5px 12px;border:1px solid #F8E3B5;border-radius:999px;background:#FFF9EE;color:#86560F;font-size:13px;line-height:1.3}
+.bk-bar>svg{flex:none;color:#B54708}.bk-bar>span{min-width:0}.bk-bar b{color:#B54708;font-weight:700}
+.bk-dl{flex:none;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 12px;border:0;border-radius:999px;background:#B54708;color:#fff;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.bk-dl:hover{background:#93370D}
+.bk-x{flex:none;display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:#B08A4A;cursor:pointer}.bk-x:hover{background:#FCEBD0;color:#86560F}
 .info b{color:var(--c-tx,var(--c)))}
 #toasts{position:fixed;bottom:20px;right:20px;display:flex;flex-direction:column;gap:8px;z-index:60}
 .toast{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;padding:12px 16px;border-radius:12px;font-size:13.5px;box-shadow:0 12px 28px -8px rgba(16,24,40,.35);max-width:380px;animation:tin .18s ease-out}
@@ -1470,10 +1476,12 @@ TABS.home = {
     if (ts.includes('order') && can('od.orders')) loadOrders();
     if (ts.includes('scheme')) loadSchemes();
     const lastBk = +cfg().lastBackupAt || 0, bkDays = Math.floor((Date.now() - lastBk) / 864e5);
-    $('#bkRemind').innerHTML = can('backup') && (S.ng.size || S.good.size || (CYC && CYC.size)) && bkDays >= 7 ? `<div class="info t-sup" style="margin:0 0 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-      <span style="flex:1;min-width:240px">${lastBk ? `The last backup was <b>${plural(bkDays, 'day')} ago</b>.` : '<b>No backup has been downloaded yet.</b>'} Download one every week and keep it on Google Drive.</span>
-      <button class="btn sm solid t-sup" type="button" id="bkNow">${ic('dl',14)} Download backup</button></div>` : '';
+    $('#bkRemind').innerHTML = can('backup') && (S.ng.size || S.good.size || (CYC && CYC.size)) && bkDays >= 7 && lsGet('bk_hide', '') !== today() ? `<div class="bk-bar" role="status">
+      ${ic('alert', 15)}<span>${lastBk ? `Last backup <b>${plural(bkDays, 'day')} ago</b>` : '<b>No backup yet</b>'}</span>
+      <button class="bk-dl" type="button" id="bkNow" title="Download a backup of all apps">${ic('dl', 13)} Back up</button>
+      <button class="bk-x" type="button" id="bkHide" title="Hide until tomorrow" aria-label="Hide until tomorrow">${ic('x', 14)}</button></div>` : '';
     $('#bkNow') && ($('#bkNow').onclick = () => downloadBackup());
+    $('#bkHide') && ($('#bkHide').onclick = () => { lsSet('bk_hide', today()); $('#bkRemind').innerHTML = ''; });
     const card = (tone, icon, href, name, kh, stats, links) => `<section class="app-c ${tone}">
       <a class="ac-h" href="${href}"><span class="ac-ic">${ic(icon, 26)}</span><span class="ac-nm"><b>${name}</b><span class="kh">${kh}</span></span>
         <span class="ac-go"><span>Open</span>${ic('arrow', 16)}</span></a>
