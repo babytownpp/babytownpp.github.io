@@ -30,9 +30,22 @@ button{cursor:pointer}
 .top select{border:1px solid var(--line);border-radius:12px;background:#fff;padding:6px 8px;font-weight:700;font-size:14px;max-width:120px}
 .lg{border:1px solid var(--line);background:#fff;border-radius:12px;height:38px;padding:0 10px;font-weight:800;font-size:14px}
 .mb{border:0;background:#f2f4f7;border-radius:12px;width:40px;height:38px;display:grid;place-items:center}
-.menu{position:fixed;top:60px;right:10px;z-index:40;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(16,24,40,.16);padding:8px;min-width:220px}
-.menu a,.menu button{display:flex;gap:10px;align-items:center;width:100%;padding:11px 12px;border:0;background:none;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:700;text-align:left}
-.menu a:hover,.menu button:hover{background:#f2f4f7}.menu .who{padding:8px 12px 10px;border-bottom:1px solid var(--line);margin-bottom:4px;color:var(--mut);font-size:14px}.menu .who b{display:block;color:var(--ink)}
+/* the menu: the same panel as in Scheme and the other apps (pages on small screens, settings, who is signed in) */
+.hp{position:fixed;z-index:45;width:min(400px,calc(100vw - 20px));max-height:calc(100vh - 88px);overflow:auto;background:#fff;border:1px solid #e4e7ec;border-radius:22px;box-shadow:0 24px 48px -12px rgba(16,24,40,.28);padding:10px}
+.hp-sec{padding:2px 0 6px;border-bottom:1px solid #eef0f3;margin-bottom:6px}
+.hp-lb{padding:6px 10px 4px;font-size:11.5px;font-weight:700;color:#667085}
+.hp-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.hp-i{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;text-align:left;cursor:pointer;text-decoration:none}
+.hp-i>.i{color:#667085;width:16px;height:16px}
+.hp-i:hover{background:#f5f7fa}
+.hp-i.on{background:#EEF6F7;color:#344054}
+.hp-nav{display:none}
+.hp-me{display:flex;align-items:center;gap:10px;padding:8px 8px 2px}
+.hp-me .av{width:30px;height:30px;border-radius:50%;background:#e4e9f2;color:#344054;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.hp-me b{display:block;font-weight:700;line-height:1.25;font-size:13.5px}
+.hp-me small{display:block;font-size:12px;color:#667085}
+.hp-me .lo{margin-left:auto;flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border:1px solid #fcd3cd;border-radius:7px;background:#fff;color:#b42318;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.hp-me .lo:hover{background:#fef3f2}
 /* page */
 main{max-width:760px;margin:0 auto;padding:14px 12px 24px}
 h1{font-size:22px;margin:2px 2px 2px}
@@ -117,10 +130,9 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:4px;z-index:3
 .outb:focus-within{border-color:#84D6D7;box-shadow:0 0 0 3px rgba(111,174,175,.14)}
 .top .outb select{position:absolute;inset:0;width:100%;height:100%;max-width:none;opacity:0;cursor:pointer;border:0}
 .lg{height:40px;border-radius:999px;padding:0 14px}
-.mb{width:44px;height:44px;border-radius:12px;background:transparent;color:var(--ink)}.mb:hover{background:#f2f4f7}
+.mb{width:44px;height:44px;border-radius:12px;background:transparent;color:var(--ink)}.mb:hover{background:#f2f4f7}.mb.on,.mb.on:hover{background:#7FD4D5;color:#0E3637}
 main{max-width:1880px;padding:22px 24px 48px}
 .toast{bottom:28px}
-.menu{top:78px;right:24px}
 @media(max-width:1300px){.tm-b>.i:first-child{display:none}.tm-b{padding:0 10px}.outb{min-width:0}.dkl{margin-right:6px}}
 @media(max-width:1180px){.top{gap:6px;padding:0 16px}.tlive{width:40px;padding:0;justify-content:center}.tlive span{display:none}.outb>.out-t small{display:none}.top .dkl img{height:38px}.lg{padding:0 10px}.tm-b{padding:0 8px;font-size:13px}}
 /* the page: the same layout as Cycle count and Scheme */
@@ -210,8 +222,6 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
 .zoom{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.8);display:grid;place-items:center;padding:20px}.zoom img{max-width:100%;max-height:80vh;border-radius:12px;background:#fff}
 /* phones only: the Filter button and the sheet it opens; on bigger screens category and sort stay in the panel */
 .fbtn,.fmh,.fmf{display:none}.fmw{display:contents}.ml .pho{display:none}
-/* the menu: on small screens the other apps are here, the Shop pages stay in the SHOP menu at the top */
-.menu .ma{display:none}
 /* a narrow table (phone, tablet, zoomed in or a small window): each row becomes a small card, the column names stay above the numbers */
 @container (max-width:840px){
   .pt,.pt tbody{display:block}
@@ -235,12 +245,11 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
 /* small windows, tablets and phones: the top bar keeps the SHOP menu, the other apps go into the menu; the filters go above the products */
 @media(max-width:1023px){
   .tmn:not(.tg-sh){display:none}
-  .menu .ma{display:flex}
+  .hp-nav{display:block}
   .top{height:62px;padding:0 12px;gap:8px}
   .top .dkl img{height:36px}
   .outb{height:44px;border-radius:13px}.outb>.out-av{width:30px;height:30px;border-radius:8px;font-size:11px}
   .mb{width:40px;height:40px}.lg{height:38px}
-  .menu{top:68px;right:10px}
   main{padding:14px 12px 32px}
   .lay{display:flex;flex-direction:column;align-items:stretch;gap:12px}
   .lay.pe>.fp{order:1}
@@ -373,7 +382,7 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
   <span class="tlive" id="tLive"><i></i><span id="tLiveTx">Live</span></span>
   <label class="outb" id="outB"><span class="out-av" id="outAv"></span><span class="out-t"><small id="outL">Outlet</small><b id="outV"></b></span><svg class="i car"><use href="#i-car"/></svg><select id="outSel" aria-label="Shop" hidden></select></label>
   <button type="button" class="lg" id="lgBtn" aria-label="Language">ខ្មែរ</button>
-  <button type="button" class="mb" id="mBtn" aria-label="Menu" aria-haspopup="menu"><svg class="i"><use href="#i-menu"/></svg></button>
+  <button type="button" class="mb" id="mBtn" aria-label="Menu" title="Menu" aria-haspopup="menu" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
 </header>
 <main id="main"></main>
 <div class="ov" id="dlg" role="dialog" aria-modal="true" hidden></div>
@@ -487,15 +496,25 @@ $('#zoom').addEventListener('click', () => { $('#zoom').hidden = true });
 
 /* ---------- top bar, menu, language ---------- */
 let menuEl = null;
-function closeMenu() { if (menuEl) { menuEl.remove(); menuEl = null } }
+const initials = n => String(n || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+function closeMenu() { if (!menuEl) return; menuEl.remove(); menuEl = null; $('#mBtn').classList.remove('on'); $('#mBtn').setAttribute('aria-expanded', 'false') }
 $('#mBtn').addEventListener('click', () => {
-  if (menuEl) return closeMenu();
-  menuEl = document.createElement('div'); menuEl.className = 'menu'; menuEl.setAttribute('role', 'menu');
-  const ap = appMenus().filter(m => m[0] !== 'sh').map(m => '<a class="ma" href="' + m[4][0][0] + '">' + ic(m[1]) + m[2] + '</a>').join('');
-  menuEl.innerHTML = (ME ? '<div class="who"><b>' + esc(ME.name) + '</b>' + esc(ROLE) + '</div>' : '') + ap + '<a href="index.html#home">' + ic('home') + T('home') + '</a><button type="button" id="mOut">' + ic('out') + T('logout') + '</button>';
-  document.body.appendChild(menuEl);
-  menuEl.addEventListener('click', async e => { if (e.target.closest('#mOut')) { try { await firebase.auth().signOut() } catch (x) {} location.replace('index.html') } });
+  if (menuEl) return closeMenu(); if (ddOpen) { ddOpen = ''; renderNav() }
+  const it = x => '<a class="hp-i' + (x[3] ? ' on' : '') + '" href="' + x[0] + '">' + ic(x[1]) + '<span>' + x[2] + '</span></a>';
+  const secs = [['general', 'apps', 'Company', can('set.company') || can('set.branches')], ['users', 'user', 'Users', can('adm.users')], ['roles', 'shield', 'Privileges', can('adm.roles')], ['account', 'key', 'My account', true], ['data', 'db', 'Backup', can('backup') || can('adm.restore')]].filter(x => x[3]).map(x => ['index.html#settings/' + x[0], x[1], x[2]]);
+  /* small screens: the pages of the other apps are here; the Shop pages stay in the SHOP menu at the top */
+  const pages = appMenus().filter(m => m[0] !== 'sh').map(m => m[4].map(x => it([x[0], x[1], m[0] === 'cc' ? 'Count: ' + x[2] : x[2]])).join('')).join('');
+  menuEl = document.createElement('div'); menuEl.className = 'hp'; menuEl.setAttribute('role', 'menu');
+  menuEl.innerHTML = '<div class="hp-sec hp-nav"><div class="hp-lb">Pages</div><div class="hp-grid">' + it(['index.html#home', 'home', 'Home']) + pages + '</div></div><div class="hp-sec"><div class="hp-lb">Settings</div><div class="hp-grid">' + secs.map(it).join('') + '</div></div>' +
+    (ME ? '<div class="hp-me"><span class="av">' + esc(initials(ME.name)) + '</span><span><b>' + esc(ME.name) + '</b><small>' + esc(ROLE) + (ROLE ? ', ' : '') + 'User ID ' + esc(ME.uid || '') + '</small></span><button type="button" class="lo" id="hpOut">' + ic('out', 15) + 'Log out</button></div>' : '');
+  document.body.appendChild(menuEl); const r = $('#mBtn').getBoundingClientRect(); menuEl.style.top = (r.bottom + 10) + 'px'; menuEl.style.right = Math.max(10, document.documentElement.clientWidth - r.right) + 'px'; $('#mBtn').classList.add('on'); $('#mBtn').setAttribute('aria-expanded', 'true');
+  menuEl.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); if (e.target.closest('#hpOut')) { closeMenu(); signOut() } });
 });
+function signOut() {
+  box('<h3>Sign out ' + esc(ME ? ME.uid || ME.name : '') + '?</h3><div class="dact"><button type="button" class="btn dang" id="soOk">Sign out</button><button type="button" class="btn" data-close>Cancel</button></div>');
+  $('#soOk').addEventListener('click', async () => { try { await firebase.auth().signOut() } catch (x) {} location.replace('index.html') });
+}
+window.addEventListener('resize', closeMenu);
 document.addEventListener('mousedown', e => { if (menuEl && !menuEl.contains(e.target) && !e.target.closest('#mBtn')) closeMenu() }, true);
 $('#lgBtn').addEventListener('click', () => { LANG = LANG === 'km' ? 'en' : 'km'; lsS('bt_lang', LANG); render() });
 $('#outSel').addEventListener('change', e => setOut(e.target.value));
