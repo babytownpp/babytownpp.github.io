@@ -87,7 +87,7 @@ button{cursor:pointer}
 @media(max-width:1180px){.tb-nav{display:none}.hp-nav{display:block}.tco{display:block}}
 @media(max-width:959px){.nav button.home{border-bottom:0;margin-bottom:0}.tb-in{height:60px;padding:0 12px}.tb-apps{display:none}.tb-live{width:40px;padding:0;justify-content:center}#xLiveTx{display:none}.out-b{height:44px;max-width:190px}}
 .tb{display:block;position:sticky;top:0;z-index:12;background:#fff;border-bottom:1px solid #e4e7ec;box-shadow:0 1px 3px rgba(16,24,40,.04)}
-.tg-tl{--tc:#7FD4D5;--tc-tx:#1D2939;--tc-on:#0E3637;--tbg:#E6F7F7}.tg-sc{--tc:#7B5EA7;--tc-tx:#7B5EA7;--tc-on:#fff;--tbg:#F5F1FF}
+.tg-tl{--tc:#7FD4D5;--tc-tx:#1D2939;--tc-on:#0E3637;--tbg:#E6F7F7}.tg-sc{--tc:#7B5EA7;--tc-tx:#7B5EA7;--tc-on:#fff;--tbg:#F5F1FF}.tg-sh{--tc:#7A4A00;--tc-tx:#7A4A00;--tc-on:#3D2600;--tbg:#FFF6E6}
 main{max-width:1880px;margin:0 auto;padding:20px 24px 110px}
 h1{font-size:24px;font-weight:800;margin:0;line-height:1.25;letter-spacing:-.015em}
 h1 .km{font-size:15px;font-weight:600;color:var(--mut);letter-spacing:0;margin-left:10px}
@@ -437,7 +437,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:4px;z-index:3
 .app-c.t-od,.tm.t-od{--c:var(--btApO);--c-tx:var(--btApOx);--c-on:var(--btInk);--bg:var(--btApOt);--bd:var(--btApOl)}
 .app-c.t-sc,.tm.t-sc{--c:var(--btApS);--c-tx:var(--btApSx);--c-on:var(--btInk);--bg:var(--btApSt);--bd:var(--btApSl)}
 .tmn.tg-ng{--tpf:var(--btApR);--tc:var(--btApRx);--tbg:var(--btApRt)}.tmn.tg-bl{--tpf:var(--btApC);--tc:var(--btApCx);--tbg:var(--btApCt)}
-.tmn.tg-tl{--tpf:var(--btApO);--tc:var(--btApOx);--tbg:var(--btApOt)}.tmn.tg-sc{--tpf:var(--btApS);--tc:var(--btApSx);--tbg:var(--btApSt)}
+.tmn.tg-tl{--tpf:var(--btApO);--tc:var(--btApOx);--tbg:var(--btApOt)}.tmn.tg-sc{--tpf:var(--btApS);--tc:var(--btApSx);--tbg:var(--btApSt)}.tmn.tg-sh{--tpf:#FBD38D;--tc:#7A4A00;--tbg:#FFF6E6}
 /* main tone of Home/Returns buttons and dialogs -> soft teal with dark text */
 .t-ink{--c:var(--btT);--c-tx:#1D2939;--c-on:var(--btTx);--bg:var(--btTt);--bd:var(--btTl)}
 /* pill buttons, menus and chips */
@@ -1496,7 +1496,8 @@ function nav() {
   const cc = [['scan', 'scan', 'Scan'], ['report', 'chart', 'Report'], ['setup', 'set', 'Setup']].filter(x => can('app.cycle') && can('cc.' + x[0])).map(x => ['cyclecount.html#' + x[0], x[1], x[2]]);
   const od = PAGES.filter(x => ACC.has(x[0])).map(x => ['#' + x[0], x[1], x[2], x[0] === tab]);
   const sc = [['list', 'gift', 'Schemes'], ['rewards', 'receipt', 'Rewards'], ['guide', 'book', 'How it works']].filter(x => can('app.scheme') && (x[0] === 'guide' ? can('sc.list') || can('sc.rewards') : can('sc.' + x[0]))).map(x => ['scheme.html#' + x[0], x[1], x[2]]);
-  return [['rr', 'swap', 'Returns', 'tg-ng', rr], ['cc', 'scan', 'Cycle Count', 'tg-bl', cc], ['od', 'target', 'Order', 'tg-tl', od], ['sc', 'gift', 'Scheme', 'tg-sc', sc]].filter(m => m[4].length);
+  const sh = [['low', 'box', 'Low stock', ['app.shop']], ['week', 'receipt', 'Weekly order', ['sh.approve', 'sh.req']], ['dlv', 'truck', 'Deliveries', ['sh.dlv']], ['exp', 'clock', 'Expiry', ['sh.exp']], ['ask', 'user', 'Customer asked', ['sh.ask']]].filter(x => can('app.shop') && x[3].some(can)).map(x => ['shop.html#' + x[0], x[1], x[0] === 'week' && !can('sh.approve') ? 'Urgent' : x[2]]);
+  return [['rr', 'swap', 'Returns', 'tg-ng', rr], ['cc', 'scan', 'Cycle Count', 'tg-bl', cc], ['od', 'target', 'Order', 'tg-tl', od], ['sc', 'gift', 'Scheme', 'tg-sc', sc], ['sh', 'box', 'Shop', 'tg-sh', sh]].filter(m => m[4].length);
 }
 function renderTop() {
   $('#tbNav').innerHTML = nav().map(m => '<div class="tmn ' + m[3] + (m[0] === 'od' ? ' on' : '') + (ddOpen === m[0] ? ' open' : '') + '"><button type="button" class="tm-b" data-tmo="' + m[0] + '" aria-haspopup="menu" aria-expanded="' + (ddOpen === m[0]) + '">' + ic(m[1], 17) + '<span>' + m[2] + '</span><svg class="i car" style="width:15px;height:15px"><use href="#i-car"/></svg></button><div class="dd" role="menu"' + (ddOpen === m[0] ? '' : ' hidden') + '>' + m[4].map(x => '<a class="dd-i' + (x[3] ? ' on' : '') + '" role="menuitem" href="' + x[0] + '">' + ic(x[1], 17) + '<span>' + x[2] + '</span></a>').join('') + '</div></div>').join('');
@@ -1530,7 +1531,7 @@ $('#hamBtn').addEventListener('click', () => {
   const it = x => '<a class="hp-i' + (x[3] ? ' on' : '') + '" href="' + x[0] + '">' + ic(x[1]) + '<span>' + x[2] + '</span></a>';
   const secs = [['general', 'apps', 'Company', can('set.company') || can('set.branches')], ['users', 'user', 'Users', can('adm.users')], ['roles', 'shield', 'Privileges', can('adm.roles')], ['account', 'key', 'My account', true], ['data', 'db', 'Backup', can('backup') || can('adm.restore')]].filter(x => x[3]).map(x => ['index.html#settings/' + x[0], x[1], x[2]]);
   hpEl = document.createElement('div'); hpEl.className = 'hp'; hpEl.setAttribute('role', 'menu');
-  hpEl.innerHTML = '<div class="hp-sec hp-nav"><div class="hp-lb">Pages</div><div class="hp-grid">' + it(['index.html#home', 'home', 'Home']) + nav().map(m => m[4].map(x => it([x[0], x[1], m[0] === 'cc' ? 'Count: ' + x[2] : x[2], x[3]])).join('')).join('') + '</div></div><div class="hp-sec"><div class="hp-lb">Settings</div><div class="hp-grid">' + secs.map(it).join('') + '</div></div>' +
+  hpEl.innerHTML = '<div class="hp-sec hp-nav"><div class="hp-lb">Pages</div><div class="hp-grid">' + it(['index.html#home', 'home', 'Home']) + nav().map(m => m[4].map(x => it([x[0], x[1], m[0] === 'cc' ? 'Count: ' + x[2] : m[0] === 'sh' ? 'Shop: ' + x[2] : x[2], x[3]])).join('')).join('') + '</div></div><div class="hp-sec"><div class="hp-lb">Settings</div><div class="hp-grid">' + secs.map(it).join('') + '</div></div>' +
     (ME ? '<div class="hp-me"><span class="av">' + esc(initials(ME.name)) + '</span><span><b>' + esc(ME.name) + '</b><small>' + esc(ROLE) + (ROLE ? ', ' : '') + 'User ID ' + esc(ME.uid || '') + '</small></span><button type="button" class="lo" id="hpOut">' + ic('out', 15) + 'Log out</button></div>' : '');
   document.body.appendChild(hpEl); const r = $('#hamBtn').getBoundingClientRect(); hpEl.style.top = (r.bottom + 10) + 'px'; hpEl.style.right = Math.max(10, document.documentElement.clientWidth - r.right) + 'px'; $('#hamBtn').classList.add('on'); $('#hamBtn').setAttribute('aria-expanded', 'true');
   hpEl.addEventListener('click', e => { if (e.target.closest('a')) closeHP(); if (e.target.closest('#hpOut')) { closeHP(); signOut() } });

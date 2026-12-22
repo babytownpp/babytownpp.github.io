@@ -101,6 +101,36 @@ textarea.in{height:auto;min-height:70px;padding:10px 12px}
 .toast.on{opacity:1;transform:translate(-50%,0)}.toast.bad{background:var(--red)}
 .login{position:fixed;inset:0;z-index:70;background:var(--bg);display:grid;place-items:center;text-align:center;padding:24px}
 .login img{width:72px}.login p{color:var(--mut)}
+/* computer screens: the same app menus as the other apps at the top, the Shop pages as tabs under it, two columns of cards */
+.dkl,.tnav,.out1{display:none}
+.tmn{position:relative}
+.tm-b{display:flex;align-items:center;gap:7px;height:42px;padding:0 13px;border:0;border-radius:999px;background:transparent;color:var(--ink2);font-size:13.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+.tm-b>.i{color:var(--mut)}.tm-b .car{color:#98a2b3;margin-left:-3px;transition:transform .15s}
+.tm-b:hover,.tmn.open .tm-b{background:#f5f7fa;color:var(--ink)}.tmn.open .tm-b .car{transform:rotate(180deg)}
+.tmn.on .tm-b{background:var(--tpf);color:#101828}.tmn.on .tm-b>.i{color:#101828}
+.dd{position:absolute;top:calc(100% + 10px);left:0;min-width:248px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 40px -10px rgba(16,24,40,.24),0 4px 8px -4px rgba(16,24,40,.06);padding:8px;z-index:45}
+.dd-i{display:flex;align-items:center;gap:12px;min-height:42px;padding:0 12px;border-radius:9px;color:var(--ink);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.dd-i>.i{color:var(--mut)}.dd-i:hover{background:#f5f7fa}.dd-i.on{background:var(--tbg);color:var(--tc)}.dd-i.on>.i{color:var(--tc)}
+.tg-ng{--tpf:#FFB4BE;--tc:#B42344;--tbg:#FFF0F3}.tg-bl{--tpf:#9DE2E3;--tc:#145456;--tbg:#E6F7F7}.tg-tl{--tpf:#B6D6FA;--tc:#1D4F91;--tbg:#EEF5FF}.tg-sc{--tpf:#DACCFA;--tc:#5A3EAE;--tbg:#F5F1FF}.tg-sh{--tpf:#FBD38D;--tc:#7A4A00;--tbg:#FFF6E6}
+@media(min-width:1024px){
+  body{padding-bottom:0;display:flex;flex-direction:column;min-height:100vh}
+  .top{order:0;height:72px;padding:0 24px;gap:8px;z-index:30}
+  .top .phl,.top .nm{display:none}
+  .dkl{display:flex;align-items:center;flex:none;margin-right:14px}.top .dkl img{width:auto;height:46px}
+  .tnav{display:flex;align-items:center;gap:2px;flex:1;min-width:0}
+  .out1{display:inline-flex;align-items:center;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:14px;font-weight:800;font-size:14px;white-space:nowrap}
+  .top select{height:44px;max-width:200px;font-size:15px;border-radius:14px;padding:0 12px}
+  .lg,.mb{height:44px}
+  .bn{order:1;position:sticky;top:72px;bottom:auto;display:flex;justify-content:center;gap:6px;border-top:0;border-bottom:1px solid var(--line);padding:8px 16px}
+  .bn button{display:flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px}
+  .bn button .i{width:20px;height:20px}.bn button span{font-size:14px}
+  .bn b.bd{position:static}
+  main{order:2;width:100%;max-width:1240px;padding:22px 24px 40px}
+  .list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .list>.emp{grid-column:1/-1}
+  .toast{bottom:28px}
+  .menu{top:78px;right:24px}
+}
 .zoom{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.8);display:grid;place-items:center;padding:20px}.zoom img{max-width:100%;max-height:80vh;border-radius:12px;background:#fff}
 </style>
 </head>
@@ -157,8 +187,11 @@ textarea.in{height:auto;min-height:70px;padding:10px 12px}
 <symbol id="i-free" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M8 8.5v7M11 8.5v7M14 8.5v3M17.5 14.5v6M14.5 17.5h6"/></symbol>
 </svg>
 <header class="top" id="top">
-  <img src="img/bunny.png" alt="">
+  <a class="dkl" href="index.html#home" title="Home"><img src="img/logo-babytown.png" alt="Baby Town"></a>
+  <img class="phl" src="img/bunny.png" alt="">
   <div class="nm"><b id="tName">Baby Town</b><small id="tSub">Shop</small></div>
+  <nav class="tnav" id="tNav" aria-label="Apps"></nav>
+  <span class="out1" id="out1" hidden></span>
   <select id="outSel" aria-label="Shop" hidden></select>
   <button type="button" class="lg" id="lgBtn" aria-label="Language">ខ្មែរ</button>
   <button type="button" class="mb" id="mBtn" aria-label="Menu" aria-haspopup="menu"><svg class="i"><use href="#i-menu"/></svg></button>
@@ -275,11 +308,26 @@ $('#mBtn').addEventListener('click', () => {
 document.addEventListener('mousedown', e => { if (menuEl && !menuEl.contains(e.target) && !e.target.closest('#mBtn')) closeMenu() }, true);
 $('#lgBtn').addEventListener('click', () => { LANG = LANG === 'km' ? 'en' : 'km'; lsS('bt_lang', LANG); render() });
 $('#outSel').addEventListener('change', e => setOut(e.target.value));
+/* the app menus at the top on computer screens, the same as in the other apps */
+let ddOpen = '';
+function appMenus() {
+  const rr = [['dash', 'apps', 'Overview'], ['ng', 'alert', 'Not Good'], ['sup', 'truck', 'Supplier'], ['good', 'cube', 'Good']].filter(x => can('app.returns') && can('rr.' + x[0])).map(x => ['index.html#' + x[0], x[1], x[2]]);
+  const cc = [['scan', 'scan', 'Scan'], ['report', 'chart', 'Report'], ['setup', 'set', 'Setup']].filter(x => can('app.cycle') && can('cc.' + x[0])).map(x => ['cyclecount.html#' + x[0], x[1], x[2]]);
+  const od = [['suggest', 'target', 'Suggest order'], ['orders', 'receipt', 'Orders'], ['req', 'list', 'Shop lists'], ['rules', 'set', 'Order rules']].filter(x => can('app.order') && can('od.' + x[0])).map(x => ['order.html#' + x[0], x[1], x[2]]);
+  const sc = [['list', 'gift', 'Schemes'], ['rewards', 'receipt', 'Rewards'], ['guide', 'book', 'How it works']].filter(x => can('app.scheme') && (x[0] === 'guide' ? can('sc.list') || can('sc.rewards') || can('sc.ok') : x[0] === 'rewards' ? can('sc.rewards') || can('sc.ok') : can('sc.' + x[0]))).map(x => ['scheme.html#' + x[0], x[1], x[2]]);
+  const sh = tabs().map(t => ['#' + t[0], t[1], tabN(t[0]), t[0] === tab]);
+  return [['rr', 'swap', 'Returns', 'tg-ng', rr], ['cc', 'scan', 'Cycle Count', 'tg-bl', cc], ['od', 'target', 'Order', 'tg-tl', od], ['sc', 'gift', 'Scheme', 'tg-sc', sc], ['sh', 'box', 'Shop', 'tg-sh', sh]].filter(m => m[4].length);
+}
+function renderNav() {
+  $('#tNav').innerHTML = appMenus().map(m => '<div class="tmn ' + m[3] + (m[0] === 'sh' ? ' on' : '') + (ddOpen === m[0] ? ' open' : '') + '"><button type="button" class="tm-b" data-tmo="' + m[0] + '" aria-haspopup="menu" aria-expanded="' + (ddOpen === m[0]) + '">' + ic(m[1], 17) + '<span>' + m[2] + '</span><svg class="i car" style="width:15px;height:15px"><use href="#i-car"/></svg></button><div class="dd" role="menu"' + (ddOpen === m[0] ? '' : ' hidden') + '>' + m[4].map(x => '<a class="dd-i' + (x[3] ? ' on' : '') + '" role="menuitem" href="' + x[0] + '">' + ic(x[1], 17) + '<span>' + esc(x[2]) + '</span></a>').join('') + '</div></div>').join('');
+}
+document.addEventListener('click', e => { const t = e.target.closest('[data-tmo]'); if (t) { ddOpen = ddOpen === t.dataset.tmo ? '' : t.dataset.tmo; return renderNav() } if (ddOpen && (!e.target.closest('.tmn') || e.target.closest('.dd-i'))) { ddOpen = ''; renderNav() } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && ddOpen) { ddOpen = ''; renderNav() } });
 function renderTop() {
   document.body.classList.toggle('km', LANG === 'km'); document.documentElement.lang = LANG === 'km' ? 'km' : 'en';
   $('#lgBtn').textContent = LANG === 'km' ? 'EN' : 'ខ្មែរ';
   $('#tSub').textContent = T('shop') + (OUT && OUTS.length < 2 ? ' · ' + OUT : '');
-  const s = $('#outSel'); s.hidden = OUTS.length < 2; s.innerHTML = OUTS.map(b => '<option' + (b === OUT ? ' selected' : '') + '>' + esc(b) + '</option>').join('');
+  const s = $('#outSel'); s.hidden = OUTS.length < 2; $('#out1').hidden = OUTS.length !== 1; $('#out1').textContent = OUT || ''; renderNav(); s.innerHTML = OUTS.map(b => '<option' + (b === OUT ? ' selected' : '') + '>' + esc(b) + '</option>').join('');
   const exN = [...EXP.values()].flat().filter(e => e.br === OUT && daysTo(e.d) <= 30).length, rqN = REQ.filter(q => q.br === OUT && (q.st === 'yes' || q.st === 'no') && (q.upd || 0) > lastReq).length + LISTS.filter(l => l.br === OUT && myTurn(l)).length;
   const dlN = shopOrders().filter(o => o.st === 'ordered' && (!dlvOf(o) ? o.exp && o.exp <= today() : dlvOf(o).st === 'wait')).length;
   const B = tabs(); $('#bn').hidden = B.length < 2;
