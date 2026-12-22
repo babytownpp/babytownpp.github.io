@@ -271,12 +271,12 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
   .fp{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));column-gap:28px}.fs{border-bottom:0}
   .af{grid-template-columns:120px minmax(0,1fr)}.af>:first-child,.af>.btn{grid-column:1/-1}
 }
-/* phones: the same logo, LIVE dot and outlet box as Home; the language switch is in the menu; the main buttons stay at the bottom of the screen */
+/* phones: the same logo and outlet box as Home; the LIVE dot shows only when the internet is lost; the language switch is in the menu; the main buttons stay at the bottom of the screen */
 @media(max-width:600px){
   .top{padding:0 10px;gap:6px}
   .top .dkl img{height:40px}.dkl{margin-right:0}
   .tnav{flex:0 0 auto;margin-right:auto}
-  .tlive{width:34px;height:34px}
+  .tlive{width:34px;height:34px}.tlive:not(.off){display:none}
   .outb{height:44px;border-radius:16px;padding:0 8px 0 4px;gap:8px;max-width:170px}.outb>.out-av{width:30px;height:30px}.outb>.out-t small{display:block}
   .lg{display:none}.hp-lg{display:flex}
   .tm-b{padding:0 12px;gap:6px}
@@ -300,8 +300,8 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
   .pt .pic{width:48px;height:48px}
   .lh h3{font-size:16px}
 }
-/* very narrow phones: the SHOP button keeps only its icon, and the outlet box drops its arrow */
-@media(max-width:400px){.tm-b>span{display:none}.tm-b>.i:first-child{display:block}.tm-b{padding:0 10px;gap:4px}}
+/* very narrow phones: when the offline dot shows, the SHOP button keeps only its icon; the outlet box drops its arrow */
+@media(max-width:400px){.top:has(.tlive.off) .tm-b>span{display:none}.top:has(.tlive.off) .tm-b>.i:first-child{display:block}.top:has(.tlive.off) .tm-b{padding:0 10px;gap:4px}}
 @media(max-width:380px){.outb>.car{display:none}}
 /* phones: no summary tiles; search and a Filter button in one row, then one row of status buttons to slide; category and sort open as a sheet from the bottom */
 @media(max-width:600px){
