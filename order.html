@@ -545,6 +545,12 @@ table.t tbody tr td:first-child{box-shadow:none!important}
 #sTbl b.v.red{color:var(--ink)!important}
 #sTbl td small.am{display:table;margin:4px 0 0 auto;padding:0 5px;border-radius:6px;font-size:11.5px;background:var(--sfNearB);color:var(--sfNearT);font-weight:600}
 @media(max-width:760px){#sTbl td small.am{display:inline-block}}
+/* Suggest order at 90% zoom and on small laptops (tablets already slide the table sideways): a long supplier name is cut with "…" and long tags wrap, so they no longer widen the table and push the Order column out */
+@media(min-width:1101px){#sTbl .sp{contain:inline-size}#sTbl .xt,#sTbl td small.am{white-space:normal}#sTbl .xt{border-radius:10px}}
+/* the four status pills: the number never runs over the edge (the table rule .t{width:100%} also caught the pill's name) */
+#sKp .kc{white-space:nowrap}#sKp .kc>*{flex:none}#sKp .kc .t{width:auto}
+/* if the table still does not fit (a very long word, a big zoom), it slides sideways instead of cutting off the last columns */
+.tw.xs{overflow-x:auto}.tw.xs table.t th{position:static}
 
 /* ================= Soft look, option C ================= */
 /* soft LIVE pill */
@@ -864,8 +870,12 @@ function renderSuggest() {
     show.map(r => rowH(r, tk, multi, dec)).join('') + '</tbody>';
   const tw = $('#sTbl').parentNode; let m = tw.querySelector('.more'); if (m) m.remove();
   if (L.length > show.length) { m = document.createElement('button'); m.type = 'button'; m.className = 'more'; m.textContent = 'Show more (' + nf(L.length - show.length) + ' left)'; m.onclick = () => { F.n += 200; renderSuggest() }; tw.appendChild(m) }
-  renderBar();
+  renderBar(); fitT();
 }
+/* the table slides sideways only when it cannot fit, so the column titles stay at the top while scrolling the rest of the time */
+function fitT() { const t = $('#sTbl'), w = t.parentNode; w.classList.remove('xs'); if (t.offsetWidth && t.scrollWidth > w.clientWidth + 1) w.classList.add('xs') }
+window.addEventListener('resize', () => { clearTimeout(fitT.t); fitT.t = setTimeout(fitT, 150) });
+if (document.fonts) document.fonts.ready.then(fitT);
 /* a column title that sorts: first press = the most useful direction, second press turns it around */
 function sh(k, t, tip) { const on = F.sort === k; return '<th class="n so' + (on ? ' on' : '') + '" aria-sort="' + (on ? (F.dir > 0 ? 'ascending' : 'descending') : 'none') + '"><button type="button" data-so="' + k + '" title="Sort by ' + colOf(k)[1] + (tip ? ' (' + tip + ')' : '') + '"><span>' + t + '</span><i>' + (on ? (F.dir > 0 ? '▲' : '▼') : '↕') + '</i></button></th>' }
 function picH(it, cls) { return it.img ? '<button type="button" class="pic ' + (cls || '') + '" data-zoom="' + it.pid + '" aria-label="Show picture"><img src="' + esc(it.img) + '" alt="" loading="lazy"></button>' : '<span class="pic no ' + (cls || '') + '">' + ic('cube') + '</span>' }
