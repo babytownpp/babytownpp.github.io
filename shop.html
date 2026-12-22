@@ -208,6 +208,8 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
 .af{display:grid;grid-template-columns:minmax(0,2fr) 160px minmax(0,2fr) auto;gap:12px;align-items:end}
 .af .fld{margin:0}.af .in{height:42px;font-size:15px}.af .btn{height:42px}
 .zoom{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.8);display:grid;place-items:center;padding:20px}.zoom img{max-width:100%;max-height:80vh;border-radius:12px;background:#fff}
+/* phones only: the Filter button and the sheet it opens; on bigger screens category and sort stay in the panel */
+.fbtn,.fmh,.fmf{display:none}.fmw{display:contents}.ml .pho{display:none}
 /* the menu: on small screens the other apps are here, the Shop pages stay in the SHOP menu at the top */
 .menu .ma{display:none}
 /* a narrow table (phone, tablet, zoomed in or a small window): each row becomes a small card, the column names stay above the numbers */
@@ -243,6 +245,7 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
   .lay{display:flex;flex-direction:column;align-items:stretch;gap:12px}
   .lay.pe>.fp{order:1}
   .mn{display:contents}
+  .mn>:empty{display:none}
   .mn>:nth-child(-n+2),.mn>.note,.mn>#lN,.mn>.af{order:-1}
   .fp{position:static;max-height:none;overflow:visible;padding:2px 14px;border-radius:16px}
   .fs{padding:10px 0}
@@ -286,6 +289,29 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
   .pt tr{padding:12px}
   .pt .pic{width:48px;height:48px}
   .lh h3{font-size:16px}
+}
+/* phones: no summary tiles; search and a Filter button in one row, then one row of status buttons to slide; category and sort open as a sheet from the bottom */
+@media(max-width:600px){
+  .hero,#lHero{display:none}
+  .ml>span:first-child,.psub{display:none}.ml .pho{display:inline-flex}.ml .red{color:var(--red)}
+  .lay:not(.pe)>.fp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:0;background:none;border:0;box-shadow:none;border-radius:0;overflow:visible}
+  .lay:not(.pe)>.fp>.fs{grid-column:1/-1;padding:0;border:0}
+  .lay:not(.pe)>.fp>.fs.fqb{grid-column:1}
+  .lay:not(.pe)>.fp h4{display:none}
+  .lay:not(.pe)>.fp .qs{height:44px;background:#fff}
+  .lay:not(.pe)>.fp>.fs>.sl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -10px;padding:0 10px}.lay:not(.pe)>.fp>.fs>.sl::-webkit-scrollbar{display:none}
+  .lay:not(.pe)>.fp .si{border-radius:999px;background:#fff}.lay:not(.pe)>.fp .si[aria-pressed=true]{background:#E6F7F7}
+  .fbtn{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 14px;border:1px solid #d0d5dd;border-radius:12px;background:#fff;font-weight:800;font-size:14px;color:var(--ink)}
+  .fbtn em{font-style:normal;min-width:19px;height:19px;line-height:19px;padding:0 5px;border-radius:999px;background:#7FD4D5;color:#0E3637;font-size:11.5px;text-align:center}.fbtn em:empty{display:none}
+  .fmw{display:none}
+  .fp.open::before{content:"";position:fixed;inset:0;z-index:50;background:rgba(16,24,40,.45)}
+  .fp.open .fmw{display:block;position:fixed;left:0;right:0;bottom:0;z-index:51;max-height:85vh;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -12px 32px rgba(16,24,40,.18)}
+  .fp.open .fmh{display:flex;align-items:center;justify-content:space-between}.fmh b{font-size:19px}.fmh .mb{background:#f2f4f7}
+  .fp.open .fmw .fs{padding:12px 0;border:0}
+  .fp.open .fmw h4{display:flex}
+  .fp.open .fmw .sl{flex-wrap:wrap;overflow:visible;max-height:none;margin:0;padding:0;-webkit-mask-image:none;mask-image:none}
+  .fp.open .fmf{display:flex;gap:10px;margin-top:6px}.fmf .btn{flex:1}
+  body:has(.fp.open){overflow:hidden}
 }
 </style>
 </head>
@@ -423,6 +449,7 @@ const W = {
   waitA: ['Waiting for an answer', 'រង់ចាំចម្លើយ'], noneLate: ['Nothing late', 'គ្មានយឺត'], lateN: ['late', 'យឺត'], last60: ['in the last 60 days', 'ក្នុង 60 ថ្ងៃចុងក្រោយ'], lastOne: ['Last', 'ចុងក្រោយ'],
   answered: ['Answered', 'បានឆ្លើយ'], askedN: ['Customers asked', 'អតិថិជនបានសួរ'], when: ['When', 'ពេលណា'], g31_90: ['31 to 90 days', '31 ដល់ 90 ថ្ងៃ'], expProds: ['Expiry dates', 'ថ្ងៃផុតកំណត់'],
   thSells: ['Sells a day', 'លក់ក្នុងមួយថ្ងៃ'], thDays: ['Days left', 'ថ្ងៃនៅសល់'], thQty: ['Quantity', 'ចំនួន'], thSteps: ['Staff → Manager → Lee', 'បុគ្គលិក → អ្នកគ្រប់គ្រង → Lee'], thNote: ['Note', 'កំណត់សម្គាល់'],
+  filterH: ['Filter', 'តម្រង'], showProds: ['Show products', 'បង្ហាញផលិតផល'],
   thBy: ['By', 'ដោយ'], thSup: ['Supplier', 'ក្រុមហ៊ុន'], thPO: ['PO', 'PO'], thDlvBy: ['Deliver by', 'ដឹកមកមុន'], thPcs: ['Pieces', 'ចំនួនដុំ'], thAsk: ['Customer asked for', 'អតិថិជនសួររក'], thAns: ['Answer', 'ចម្លើយ'], thChecked: ['Checked by', 'ពិនិត្យដោយ'],
   pcsRisk: ['pieces may not sell in time', 'ដុំអាចលក់មិនទាន់'], pcsN: ['pieces', 'ដុំ'], newAsk: ['New', 'ថ្មី'], dlvAll: ['All deliveries', 'ការដឹកជញ្ជូនទាំងអស់'], urgAll: ['All requests', 'សំណើទាំងអស់'],
 };
@@ -453,7 +480,7 @@ const tabN = t => T(t === 'urg' ? 'urgentTitle' : t === 'week' && !can('sh.appro
 function box(h) { $('#dlg').innerHTML = '<div class="sh">' + h + '</div>'; $('#dlg').hidden = false; document.body.classList.add('modal') }
 function closeBox() { $('#dlg').hidden = true; $('#dlg').innerHTML = ''; document.body.classList.remove('modal') }
 $('#dlg').addEventListener('click', e => { if (e.target === $('#dlg') || e.target.closest('[data-close]')) closeBox() });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#zoom').hidden) $('#zoom').hidden = true; else if (!$('#dlg').hidden) closeBox(); closeMenu() } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { const fo = $('.fp.open'); if (fo) fo.classList.remove('open'); if (!$('#zoom').hidden) $('#zoom').hidden = true; else if (!$('#dlg').hidden) closeBox(); closeMenu() } });
 function picH(it, cls) { return it && it.img ? '<button type="button" class="pic ' + (cls || '') + '" data-zoom="' + it.pid + '" aria-label="Picture"><img src="' + esc(it.img) + '" alt="" loading="lazy"></button>' : '<span class="pic ' + (cls || '') + '">' + ic('cube', 26) + '</span>' }
 document.addEventListener('click', e => { const z = e.target.closest('[data-zoom]'); if (z) { const it = X.byId.get(+z.dataset.zoom); if (it && it.img) { $('#zImg').src = it.img; $('#zoom').hidden = false } } });
 $('#zoom').addEventListener('click', () => { $('#zoom').hidden = true });
@@ -523,11 +550,11 @@ function render() {
 
 /* ---------- every screen: filters on the left (on top on phones), title and summary cards on top, like Cycle count and Scheme ---------- */
 const layH = (panel, main, cls) => '<div class="lay' + (cls ? ' ' + cls : '') + '"><aside class="fp" aria-label="' + esc(T('status')) + '">' + panel + '</aside><div class="mn">' + main + '</div></div>';
-const fsH = (h, body) => '<div class="fs"><h4>' + h + '</h4>' + body + '</div>';
+const fsH = (h, body, cls) => '<div class="fs' + (cls ? ' ' + cls : '') + '"><h4>' + h + '</h4>' + body + '</div>';
 /* one line of the side panel: a dot, the name, a number on the right; on = chosen */
 const siH = (attr, on, label, n, cls) => '<button type="button" class="si ' + (cls || '') + '" ' + attr + ' aria-pressed="' + !!on + '"><i></i><span>' + label + '</span>' + (n != null ? '<em>' + nf(n) + '</em>' : '') + '</button>';
 const outM = () => ['home', T('outlet'), esc(OUT || '–')];
-const headH = (t, meta, acts, sub) => '<header class="ph"><div class="pt"><h1>' + t + '</h1><div class="ml">' + meta.filter(Boolean).map(m => '<span>' + ic(m[0], 15) + m[1] + (m[2] != null ? ' <b>' + m[2] + '</b>' : '') + '</span>').join('') + '</div>' + (sub ? '<p class="psub">' + sub + '</p>' : '') + '</div>' + (acts ? '<div class="pa">' + acts + '</div>' : '') + '</header>';
+const headH = (t, meta, acts, sub) => '<header class="ph"><div class="pt"><h1>' + t + '</h1><div class="ml">' + meta.filter(Boolean).map(m => '<span' + (m[3] ? ' class="' + m[3] + '"' : '') + '>' + ic(m[0], 15) + m[1] + (m[2] != null ? ' <b>' + m[2] + '</b>' : '') + '</span>').join('') + '</div>' + (sub ? '<p class="psub">' + sub + '</p>' : '') + '</div>' + (acts ? '<div class="pa">' + acts + '</div>' : '') + '</header>';
 const lvH = () => '<span class="lvp"><i></i>' + T('live') + '</span>';
 /* three soft cards on top: {i icon, l label, v value, u unit, s small line, tx value is words, at button attributes, href link, on chosen} */
 const heroH = C => '<div class="hero">' + C.map(c => { const tg = c.href ? 'a' : c.at ? 'button' : 'div';
@@ -565,9 +592,13 @@ function lowList() {
 }
 function renderLow() {
   const R = rows(), L = lowList(), cnt = k => R ? R.filter(r => r.st !== 'skip' && (k === 'out' ? r.s <= 0 && r.q90 > 0 : r.st === k)).length : 0, foc = document.activeElement && document.activeElement.id === 'lQ';
-  if (!$('#lQ')) $('#main').innerHTML = layH(fsH(T('searchH'), '<label class="qs">' + ic('search') + '<input type="search" id="lQ" autocomplete="off" enterkeyhint="search"></label>') + fsH(T('status'), '<div class="sl" id="lC"></div>') + fsH(T('category'), '<div class="sl sc" id="lGl"></div>') + fsH(T('sortBy'), '<div class="sl" id="lOl"></div>'),
+  if (!$('#lQ')) $('#main').innerHTML = layH(fsH(T('searchH'), '<label class="qs">' + ic('search') + '<input type="search" id="lQ" autocomplete="off" enterkeyhint="search"></label>', 'fq fqb') +
+      '<button type="button" class="fbtn" id="fBtn">' + ic('set') + '<span id="fBt"></span><em id="fN"></em></button>' + fsH(T('status'), '<div class="sl" id="lC"></div>') +
+      '<div class="fmw"><div class="fmh"><b id="fHt"></b><button type="button" class="mb" data-fx aria-label="' + esc(T('close')) + '">' + ic('x') + '</button></div>' + fsH(T('category'), '<div class="sl sc" id="lGl"></div>') + fsH(T('sortBy'), '<div class="sl" id="lOl"></div>') +
+      '<div class="fmf"><button type="button" class="btn" id="fClr">' + T('clear') + '</button><button type="button" class="btn pri" data-fx>' + T('showProds') + '</button></div></div>',
       '<div id="lHd"></div><div id="lHero"></div><div id="lN"></div><div id="lCnt"></div><div class="list" id="lL"></div>');
   $('#lQ').placeholder = T('search'); if (!foc) $('#lQ').value = LF.q;
+  const nF = (LF.g ? 1 : 0) + (LF.o === 'cat' ? 1 : 0); $('#fBt').textContent = $('#fHt').textContent = T('filterH'); $('#fN').textContent = nF || '';
   const B = lowList.base || [], cn = {}; B.forEach(r => { const g = grpOf(r); cn[g] = (cn[g] || 0) + 1 }); if (LF.g && !cn[LF.g]) cn[LF.g] = 0;
   const G = Object.keys(cn).sort((a, b) => a.localeCompare(b));
   const Lc = LISTS.find(l => l.id === OUT + '_' + thisMon()) || null, nL = Lc ? lLines(Lc).filter(l => l.q > 0).length : 0;
@@ -597,6 +628,11 @@ $('#main').addEventListener('click', e => {
   const g = e.target.closest('#lGl [data-g]'); if (g) { LF.g = g.dataset.g; lsS('bt_shop_grp', LF.g); LF.n = 40; return renderLow() }
   const so = e.target.closest('#lOl [data-o]'); if (so) { LF.o = so.dataset.o; lsS('bt_shop_sort', LF.o); LF.n = 40; return renderLow() }
   if (e.target.closest('#lMore')) { LF.n += 60; return renderLow() }
+  /* phones: the Filter button opens category and sort as a sheet from the bottom */
+  const fp = e.target.closest('.fp');
+  if (e.target.closest('#fBtn')) return fp.classList.add('open');
+  if (e.target.closest('#fClr')) { LF.g = ''; LF.o = 'urg'; lsS('bt_shop_grp', ''); lsS('bt_shop_sort', 'urg'); LF.n = 40; return renderLow() }
+  if (e.target.closest('[data-fx]') || e.target === fp && fp.classList.contains('open')) return fp.classList.remove('open');
   /* the product screen steps through the products in the order of this list, like Prev and Next on the PDA */
   const r = e.target.closest('[data-rq]'); if (r) { pdaList = (lowList() || []).map(x => x.pid); return openProd(+r.closest('[data-p]').dataset.p, true) }
   const cd = e.target.closest('#lL [data-p]'); if (cd && !e.target.closest('button')) { pdaList = (lowList() || []).map(x => x.pid); return openProd(+cd.dataset.p) }
@@ -774,7 +810,7 @@ function renderWeek() {
   if (L && ['draft', 'back_staff', 'sent', 'back_mgr'].includes(L.st)) A.push('<button type="button" class="btn pri" data-mv="approved">' + ic('ok', 18) + T('approve') + '</button>');
   if (L && canReopen(L)) A.push('<button type="button" class="btn pri" id="wReopen">' + ic('undo', 18) + T('reopen') + '</button>');
   const lateNow = !!k && now > du[k], pcs = Ls.reduce((t, l) => t + (l.q || 0), 0);
-  let h = headH(T('week') + (L ? '<span class="tg ' + (LSTC[st] || 'mut') + '"><i></i>' + lsTx(st) + '</span>' : ''), [outM(), ['cal', T('weekOf'), dmy2(mon)], last ? ['user', T('by'), esc(last.by) + ' · ' + at(last.at)] : null], A.join('')) +
+  let h = headH(T('week') + (L ? '<span class="tg ' + (LSTC[st] || 'mut') + '"><i></i>' + lsTx(st) + '</span>' : ''), [outM(), ['cal', T('weekOf'), dmy2(mon)], last ? ['user', T('by'), esc(last.by) + ' · ' + at(last.at)] : null, k ? ['clock', T(k === 's' ? 'dueStaff' : k === 'm' ? 'dueMgr' : 'dueLee'), (lateNow ? '<span class="red">' : '') + dueTx(du[k], km) + (lateNow ? ' · ' + T('late') + '</span>' : ''), 'pho'] : null], A.join('')) +
     heroH([
       {i: 'list', l: T('inList2'), v: nf(Ls.length), u: T('products'), s: L ? '<b>' + nf(pcs) + '</b> ' + T('pcsTot') : T('noList')},
       {i: 'target', l: T('listSt'), v: L ? lsTx(st) : T('notStarted'), tx: true, s: last ? (last.st === 'draft' && !last.note ? T('listStarted') : lsTx(last.st)) + ' · ' + esc(last.by) + ' · ' + at(last.at) : T('noList')},
@@ -926,7 +962,7 @@ function renderExp() {
   const A = expRows(), q = norm(EF.q).trim().split(/\s+/).filter(Boolean), L = q.length ? A.filter(x => q.every(w => norm((x.it.name || x.e.name || '') + ' ' + (x.it.bc || x.e.bc || '') + ' ' + (x.it.bc2 || '')).includes(w))) : A;
   const sum = (M, k) => M.reduce((t, x) => t + (k ? x.un : +x.e.q || 0), 0), old = A.filter(EXG[0][1]), d30 = A.filter(EXG[1][1]), d90 = A.filter(x => x.d > 30 && x.d <= 90);
   const sec = EXG.filter(g => !EF.g || EF.g === g[0]).map(g => { const M = L.filter(g[1]); return M.length ? lhH(T(g[0]), M.length) + '<div class="list">' + expT(M) + '</div>' : '' }).join('');
-  $('#main').innerHTML = layH(fsH(T('searchH'), '<label class="qs">' + ic('search') + '<input type="search" id="eQ" autocomplete="off" enterkeyhint="search" placeholder="' + esc(T('search')) + '" value="' + esc(EF.q) + '"></label>') +
+  $('#main').innerHTML = layH(fsH(T('searchH'), '<label class="qs">' + ic('search') + '<input type="search" id="eQ" autocomplete="off" enterkeyhint="search" placeholder="' + esc(T('search')) + '" value="' + esc(EF.q) + '"></label>', 'fq') +
       fsH(T('when'), '<div class="sl">' + siH('data-ef=""', !EF.g, T('all'), L.length, 'prog') + EXG.map(g => siH('data-ef="' + g[0] + '"', EF.g === g[0], T(g[0]), L.filter(g[1]).length, g[2])).join('') + '</div>'),
     headH(T('exp') + lvH(), [outM(), ['cal', T('today'), dmy2(today())]], '<button type="button" class="btn pri" id="eAdd">' + ic('plus', 18) + T('addExp') + '</button>', T('expSub')) +
     heroH([{i: 'ban', l: T('g_old'), v: nf(old.length), u: T('products'), s: '<b>' + nf(sum(old)) + '</b> ' + T('pcsN'), at: 'data-ef="g_old"', on: EF.g === 'g_old'},
