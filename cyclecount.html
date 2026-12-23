@@ -1225,6 +1225,8 @@ main{padding:8px 8px 16px}
 .qty input{height:46px;font-size:24px;border-radius:9px}
 #sEq{margin:8px 0 0;font-size:13px;color:#b54708;font-weight:700}
 #sEq[hidden]{display:none}
+#bar2{border-color:var(--loc);background:var(--loc2)}
+#bar2 input::placeholder{color:#98a2b3;opacity:1}
 .tot{padding-top:0}
 .tot b{font-size:24px}
 .tot small{font-size:12px}
@@ -2996,8 +2998,8 @@ input[type=checkbox],input[type=radio]{accent-color:#344054}
       <div class="prod"><div class="pic" id="sPic"></div><div><h3 id="sName"></h3><div class="sub" id="sSub"></div><span class="ppc" id="sPpc"></span></div></div>
       <div class="bar" id="bar1"><div class="bh"><b id="b1n">Backroom · <span class="km">ឃ្លាំងខាងក្រោយ</span></b><span class="bs" id="b1s"></span><span class="bt" id="b1t"></span></div>
         <div class="qty" id="q1"><label id="lc1"><span>Carton · <span class="km">កេស</span></span><input id="c1" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></label><label><span>Pieces · <span class="km">ដុំ</span></span><input id="p1" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></label></div></div>
-      <div class="bar" id="bar2" hidden><div class="bh"><b>Display shelf · <span class="km">ធ្នើតាំងលក់</span></b><span class="bs" id="b2s"></span><span class="bt" id="b2t"></span></div>
-        <div class="qty" id="q2"><label id="lc2"><span>Carton · <span class="km">កេស</span></span><input id="c2" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></label><label><span>Pieces · <span class="km">ដុំ</span></span><input id="p2" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></label></div></div>
+      <div class="bar" id="bar2" hidden><div class="bh"><b>Add more · <span class="km">បន្ថែម</span></b></div>
+        <div class="qty" id="q2"><label id="lc2"><span>Carton · <span class="km">កេស</span></span><input id="c2" type="text" placeholder="0" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></label><label><span>Pieces · <span class="km">ដុំ</span></span><input id="p2" type="text" placeholder="0" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></label></div></div>
       <p class="eq" id="sEq" hidden></p>
       <div class="tot"><div class="tl"><span>Total here · <span class="km">សរុបនៅទីនេះ</span></span><small id="sTotC"></small></div><b id="sTot"></b></div>
       <button class="btn loc big" id="sSave">Save · <span class="km">រក្សាទុក</span></button>
@@ -3625,7 +3627,7 @@ function renderFree(k) {
   $('#plMore').hidden = list.length <= PV.n;
 }
 
-/* ---------- entry sheet: entry 1, then entry 2 on the next scan ---------- */
+/* ---------- entry sheet: bar 1 is the total here; bar 2 (Add more) shows when the place is already counted and is added to it ---------- */
 let SH = null;
 const QF = ['#c1', '#p1', '#c2', '#p2'];
 function openSheet(it, code, free) {
@@ -3654,13 +3656,15 @@ function renderSheet() {
   const v = SH.v1;
   $('#c1').value = v && !one ? String(v.c) : ''; $('#p1').value = v ? String(one ? v.c * p + v.p : v.p) : '';
   $('#c1')._val = $('#c1').value; $('#p1')._val = $('#p1').value;
-  $('#bar2').hidden = true;
+  $('#lc2').hidden = one; $('#q2').className = 'qty' + (one ? ' one' : '');
+  ['#c2', '#p2'].forEach(q => { $(q).value = ''; $(q)._val = '' });
+  $('#bar2').hidden = !v;
   $('#b1n').innerHTML = esc(PL_.en) + ' · <span class="km">' + PL_.km + '</span>';
   $('#bar1').className = 'bar on' + (v ? ' saved' : '');
   $('#b1s').hidden = !v; $('#b1s').className = 'bs'; $('#b1s').textContent = v ? 'Saved ' + hm(Math.max(...l.e.map(e => e.t))) : '';
-  $('#sEq').hidden = !v; $('#sEq').textContent = 'Already counted at ' + PL_.en + '. Change the number to the new total, or press Cancel. · បានរាប់រួចហើយ';
+  $('#sEq').hidden = !v; $('#sEq').textContent = 'Already counted at ' + PL_.en + '. Found more? Type only the extra in Add more. Wrong count? Change the number at the top. · បានរាប់រួចហើយ';
   updTotal();
-  const f = '#' + (one ? 'p' : 'c') + '1';
+  const f = '#' + (one ? 'p' : 'c') + (v ? '2' : '1');
   setTimeout(() => { const el = $(f); el.focus(); el.select() }, 30);
 }
 function readBar(n) {
@@ -3668,12 +3672,19 @@ function readBar(n) {
   if ((one || a === '') && b === '') return null;
   return one ? {c: 0, p: parseInt(b, 10) || 0} : {c: parseInt(a, 10) || 0, p: parseInt(b, 10) || 0};
 }
+/* what will be saved: bar 1 plus Add more. If bar 1 was not changed, add to the newest saved count (another phone may have saved since) */
+function readTotal() {
+  const b = readBar(1), a = SH.v1 ? readBar(2) : null;
+  if (!b || !a || (!a.c && !a.p)) return b;
+  const r = SH.free ? S.free[SH.it.bc] : lastR(SH.it.bc), base = same(b, SH.v1) && slotVal(r && r.loc[SH.k]) || b;
+  return {c: base.c + a.c, p: base.p + a.p, base, a};
+}
 function updTotal() {
   if (!SH) return;
-  const p = ppcOf(SH.it), b = readBar(1), t = b ? b.c * p + b.p : 0;
+  const p = ppcOf(SH.it), b = readTotal(), t = b ? b.c * p + b.p : 0;
   $('#b1t').textContent = '';
   $('#sTot').textContent = t + ' pcs';
-  $('#sTotC').textContent = p > 1 && t >= p ? cp(t, p) : '';
+  $('#sTotC').textContent = [b && b.a ? (b.base.c * p + b.base.p) + ' + ' + (b.a.c * p + b.a.p) + ' pcs' : '', p > 1 && t >= p ? cp(t, p) : ''].filter(Boolean).join(' · ');
 }
 const same = (a, b) => (!a && !b) || (a && b && a.c === b.c && a.p === b.p);
 function saveSheet() {
@@ -3681,9 +3692,9 @@ function saveSheet() {
   const it = SH.it, bc = it.bc, p = ppcOf(it), k = SH.k, PL_ = PLACES[k], fr = SH.free;
   if (fr && !S.free[bc]) S.free[bc] = newFree(it, SH.code);
   const r = fr ? S.free[bc] : lastR(bc);
-  const b = readBar(1), af = '#' + (p <= 1 ? 'p' : 'c') + '1';
+  const b = readTotal(), af = '#' + (p <= 1 ? 'p' : 'c') + '1';
   if (!b) { toast('Enter a quantity. 0 is OK. · សូមបញ្ចូលចំនួន', true); $(af).focus(); return }
-  if (same(b, SH.v1)) { cancelSheet(); toast('No change · ' + PL_.en); return }
+  if (!b.a && same(b, SH.v1)) { cancelSheet(); toast('No change · ' + PL_.en); return }
   if (b.c > 9999 || b.p > 99999) { toast('That quantity looks too large. Check it.', true); return }
   const t = Date.now(), by = S.settings.counter || '';
   const before = SH.created ? null : clone(fr ? S.free[bc] : S.counts[bc]);
