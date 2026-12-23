@@ -823,13 +823,6 @@ body.rmode .app{display:none}
 .ov-gr.g-done .ov-gp{color:#067647}
 .ov-more{display:block;width:100%;padding:14px;border:0;border-top:1px solid var(--ln);background:#fff;font:inherit;font-size:14.5px;font-weight:700;color:var(--brand-tx,var(--brand)));cursor:pointer}
 .ov-more:hover{background:var(--brand2)}
-.sx-dz .ov-di{width:40px;height:40px;border-radius:14px;background:var(--bad2);color:var(--bad);display:grid;place-items:center;flex:none}
-.sx-dz .ov-di .i{width:19px;height:19px}
-.sx-dz{display:flex;align-items:center;flex-wrap:wrap;gap:16px 20px;padding:20px 24px}
-.sx-dzt{flex:1 1 360px;min-width:0}
-.sx-dzt h3{margin:0;font-size:17px;font-weight:650}
-.sx-dzt p{margin:4px 0 0;font-size:14.5px;line-height:1.5;color:var(--mut)}
-.sx-dz .btn{min-height:46px;padding:0 20px;gap:8px}
 /* count list: source switch */
 .sx-seg{display:inline-flex;gap:4px;padding:4px;border-radius:16px;background:#e9ecf1}
 .sx-seg button{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border:0;border-radius:9px;background:none;font:inherit;font-size:15px;font-weight:700;color:var(--ink2);cursor:pointer;white-space:nowrap}
@@ -1012,7 +1005,6 @@ body.rmode .app{display:none}
   .ov-kpi > b{font-size:28px;margin-top:8px}
   .ov-kh{font-size:13.5px}.ov-ki{width:28px;height:28px}
   .ov-gl{padding:4px 16px 8px}
-  .sx-dz{padding:16px}.sx-dz .btn{width:100%;justify-content:center}
   .sx-seg{display:flex;width:100%}.sx-seg button{flex:1;justify-content:center;padding:0 8px;font-size:14px}
   .ls-cfg{padding:14px 16px}
   .files.sx-files{padding:14px 14px 0;gap:12px}
@@ -2193,11 +2185,6 @@ header.top{display:none}
   .ov-lc .ov-dl div{padding:10px 16px}
   #ovBody{gap:12px}
 }
-/* Start a new count: under Excel Import in Count list */
-#sxXlW > .card + .card{margin-top:20px}
-#xlDz{display:flex;align-items:center;flex-wrap:wrap;gap:16px 20px;padding:20px 24px}
-#xlDz .sx-dzt{flex:1 1 320px}
-@media(max-width:600px){#sxXlW > .card + .card{margin-top:12px}#xlDz{padding:16px}#xlDz .ov-di{display:none}#xlDz .btn{width:100%;justify-content:center}}
 
 /* ---------- Count list: cards with stat tiles ---------- */
 .sx-head h1{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
@@ -2346,7 +2333,6 @@ header.top{display:none}
 #v-setup .ov-ah b{color:var(--hp-tx,var(--hp)))}
 #v-setup .ov-meter i{background:var(--hp)}
 #v-setup .ov-ar.a-ok i{background:var(--hp)}
-#v-setup .sx-dz .ov-di{border-radius:8px;background:#fff1f3;color:var(--k-rd)}
 #v-setup .ov-ei{border-radius:12px;background:var(--hp2);color:var(--hp-tx,var(--hp)))}
 /* Count list */
 #v-setup #stList .sx-seg button:hover{border-color:var(--hpb)}
@@ -2864,7 +2850,7 @@ input[type=checkbox],input[type=radio]{accent-color:#344054}
           <div class="sx-main">
             <header class="sx-head">
               <div class="sx-ht"><h1><span id="sxTitle">Count list</span><span class="sx-out" id="sxOut"></span></h1><p id="sxSub"></p></div>
-              <div class="sx-acts"><button type="button" class="btn" data-go="report"><svg class="i"><use href="#i-chart"/></svg>Report</button><button type="button" class="btn pri" data-go="scan"><svg class="i"><use href="#i-scan"/></svg>Go to counting</button></div>
+              <div class="sx-acts" id="sxActs"><button type="button" class="btn dang" id="newCount"><svg class="i"><use href="#i-rec"/></svg>Start new count</button></div>
             </header>
             <!-- Overview -->
             <section class="sx-pane" id="stStatus" role="tabpanel" aria-labelledby="sxT-ov" hidden>
@@ -2956,11 +2942,6 @@ input[type=checkbox],input[type=radio]{accent-color:#344054}
                   </div>
                   <div class="sx-cols"><span class="sx-cl">Columns read</span><span class="sx-c req">BARCODE · needed</span><span class="sx-c">Product name</span><span class="sx-c">Group</span><span class="sx-c">Pcs/ctn</span><span class="sx-c">System stock</span><span class="sx-c">Picture</span><span class="sx-cx">.xlsx · .xls · .csv</span></div>
                   <p class="sx-hint" id="posTip" hidden>With the POS connected, a file with only a BARCODE column is enough: name, picture, pack size and system stock are filled in from the POS.</p>
-                </div>
-                <div class="card sx-card sx-dz" id="xlDz">
-                  <span class="ov-di"><svg class="i"><use href="#i-rec"/></svg></span>
-                  <div class="sx-dzt"><h3>Start a new count</h3><p>Clears all counts, recounts, free counts and wrong scans. The count list stays loaded. You choose: keep the count so far in Report, or delete it if it was only a test.</p></div>
-                  <button class="btn dang" id="newCount"><svg class="i"><use href="#i-rec"/></svg>Start new count</button>
                 </div>
               </div>
             </section>
@@ -4252,6 +4233,7 @@ function sxHead() {
     more: gm ? 'Space used in the cloud, and who is signed in on this device.' : 'Who is signed in on this device.'};
   $('#sxTitle').textContent = PAGE[sxTab] || 'Count list';
   $('#sxOut').textContent = S.settings.branch;
+  $('#sxActs').hidden = sxTab !== 'list';   /* Start new count: Count list only */
   $('#sxSub').innerHTML = sub[sxTab] || '';
 }
 function sxSource(v) {
@@ -5109,7 +5091,7 @@ $('#rmCount').addEventListener('click', async () => {
 $('#rmAll').addEventListener('click', async () => { if (CLOUD) await cloudPutList('all', null); P.all = null; await sset('pAll', null); rebuild(); renderAll() });
 $('#newCount').addEventListener('click', async () => {
   const id = liveId();
-  const v = await ask('Start a new count?', 'All counts, recounts, free counts and wrong scans are cleared. Both files stay loaded.' + (id ? ' Keep this count in Report, or delete it if it was only a test.' : ''),
+  const v = await ask('Start a new count?', 'All counts, recounts, free counts and wrong scans are cleared. The count list stays loaded.' + (id ? ' Keep this count in Report, or delete it if it was only a test.' : ''),
     id ? [{v: 'keep', label: 'Keep in Report and start', cls: 'x'}, {v: 'del', label: 'Delete it (test) and start'}, {v: null, label: 'Cancel'}] : [{v: 'keep', label: 'Clear counts and start', cls: 'x'}, {v: null, label: 'Cancel'}]);
   if (!v) return;
   if (v === 'del') { if (!await askDelLive()) return } else await daySave(true);
