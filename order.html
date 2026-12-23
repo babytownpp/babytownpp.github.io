@@ -929,7 +929,7 @@ function renderBar() {
   let pcs = 0, amt = 0, unk = 0; const sup = new Set();
   SEL.forEach((q, pid) => { const r = rowOf(pid); if (!r) return; pcs += q; if (r.cost) amt += q * r.cost; else unk++; sup.add(r.sup) });
   b.innerHTML = '<span class="s"><b>' + pl(SEL.size, 'product') + '</b> · ' + nf(pcs) + ' pcs' + (can('od.cost') && amt ? ' · ' + (unk ? 'about ' : '') + usd(amt) : '') + (sup.size > 1 ? ' · ' + sup.size + ' suppliers' : '') + '</span><button type="button" class="btn gh2" data-b="clear">Clear</button>' +
-    (can('od.rules') ? '<button type="button" class="btn gh2" data-b="sup">Set supplier</button>' : '') + '<button type="button" class="btn pri" data-b="make">Create order' + (sup.size > 1 ? 's' : '') + '</button>';
+    (can('od.rules') || can('od.sup') ? '<button type="button" class="btn gh2" data-b="sup">Set supplier</button>' : '') + '<button type="button" class="btn pri" data-b="make">Create order' + (sup.size > 1 ? 's' : '') + '</button>';
 }
 $('#bar').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return;
   if (b.dataset.b === 'clear') { clearSel(); if (F.st === 'sel') F.st = 'now'; renderSuggest() } else if (b.dataset.b === 'sup') bulkSup(); else makeOrders() });
