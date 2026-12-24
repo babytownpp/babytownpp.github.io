@@ -301,16 +301,16 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .pib{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pib .btn,.pia .btn{flex:1 1 0;min-width:max-content}
 .pia{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}
 .pix-x{display:none}
-/* on a computer the PO is the same size as on the print page (picture 1000px wide), and the PO number of the picture in view stays on top */
+/* on a computer the picture is 750px wide, and the PO number of the picture in view stays on top */
 @media (min-width:761px) and (min-height:501px){
   .ov:has(>.pix){padding:0}
-  .dbox.pix{align-self:flex-start;max-width:min(1072px,calc(100% - 32px));margin:20px auto}
+  .dbox.pix{align-self:flex-start;max-width:min(822px,calc(100% - 32px));margin:20px auto}
   .pim{gap:26px}
   .pih{position:sticky;top:0;z-index:2;align-items:center;margin:-12px -12px 12px;padding:12px 18px;border-bottom:1px solid var(--ln);border-radius:16px 16px 0 0;background:#FAFBFC;font-size:17px}.pih span{padding:4px 14px;border-radius:99px;background:var(--brand2);color:var(--ink);font-size:15px}
   .piw{align-items:start;max-height:none;aspect-ratio:1810/2560;overflow:hidden}
 }
 @media (min-width:1001px) and (min-height:501px){
-  .dbox.pix{max-width:min(1072px,calc(100% - 240px))}
+  .dbox.pix{max-width:min(822px,calc(100% - 240px))}
   .pix-x{display:inline-flex;position:fixed;top:20px;right:32px;z-index:3}
 }
 .calc{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0 4px}
