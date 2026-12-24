@@ -416,6 +416,9 @@ body.hasbar .toast{bottom:92px}
 .po .poC{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:12px;padding-bottom:8px;border-bottom:3px solid #7FD4D5;font-size:12.5px}
 .po .poC>b{font-size:15px;letter-spacing:.06em}.po .poC span{color:#667085}.po .poC span b{color:#1D2939}
 .po .poPn{position:absolute;right:14mm;bottom:5mm;font-size:10.5px;color:#667085}
+/* in a picture each line between cells is drawn once (a collapsed table border is drawn twice and looks thick) */
+.po .poA4 table.poI{border-collapse:separate;border-spacing:0;border-top:1px solid #98A2B3;border-left:1px solid #98A2B3}
+.po .poA4 table.poI th,.po .poA4 table.poI td{border-width:0 1px 1px 0}
 @media print{
   body{background:#fff}
   body>*:not(#pr){display:none!important}
@@ -1256,7 +1259,7 @@ function printO(o) {
   if (im && !im.complete) { im.onload = im.onerror = go } else go();
 }
 /* Picture: each outlet's PO as A4 pictures (the same look as the printed PO) to copy and paste in Telegram, download or share */
-const A4W = 794, A4H = 1123;   /* A4 (210 × 297 mm) at 96 dots per inch; the pictures are made twice as big */
+const A4W = 794, A4H = 1123, A4S = 2560 / 1123;   /* A4 (210 × 297 mm) at 96 dots per inch; the pictures are 1810 × 2560 pixels, the biggest Telegram keeps when a photo is sent in HD */
 let h2cP = null;
 const h2c = () => h2cP || (h2cP = new Promise((ok, no) => { const add = (src, f) => { const sc = document.createElement('script'); sc.src = src; sc.onload = () => window.html2canvas ? ok(window.html2canvas) : f(); sc.onerror = f; document.head.appendChild(sc) };
   add('lib/html2canvas.min.js', () => add('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js', () => { h2cP = null; no(new Error('no html2canvas')) })) }));
@@ -1287,7 +1290,7 @@ async function poPic(html) {
   const w = poBox(); w.innerHTML = html;
   try {
     await Promise.all([...w.querySelectorAll('img')].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r })));
-    const cv = await (await h2c())(w.firstChild, {scale: 2, width: A4W, height: A4H, backgroundColor: '#ffffff', logging: false, windowWidth: 1200});
+    const cv = await (await h2c())(w.firstChild, {scale: A4S, width: A4W, height: A4H, backgroundColor: '#ffffff', logging: false, windowWidth: 1200});
     return await new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error('no picture')), 'image/png'));
   } finally { w.remove() }
 }
