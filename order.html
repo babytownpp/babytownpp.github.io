@@ -285,9 +285,11 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .dbox h3{margin:0 0 6px;font-size:18px;line-height:1.35}
 .dbox p{margin:0 0 16px;font-size:14px;color:var(--mut)}
 .dact{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
-.dupL{list-style:none;margin:4px 0 12px;padding:0;display:grid;gap:8px;max-height:40vh;overflow:auto}
-.dupL li{border:1px solid var(--ln);border-radius:12px;padding:9px 12px;background:#FAFBFC;font-size:13.5px}
-.dupL li b{display:block}.dupL li span{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+/* warning: products already in the draft order */
+.dbox.dup h3{display:flex;align-items:center;gap:8px;color:#B42318}.dbox.dup h3 .i{width:22px;height:22px;flex:none;color:#D92D20}
+.dupL{list-style:none;margin:10px 0 4px;padding:0;display:grid;gap:8px;max-height:40vh;overflow:auto}
+.dupL li{border:1px solid #FECDCA;border-left:4px solid #F04438;border-radius:10px;padding:9px 12px;background:#FEF3F2;font-size:13.5px;color:#1D2939}
+.dupL li b{display:block;font-weight:700}.dupL li span{display:block;color:#B42318;font-size:13px;margin-top:3px}.dupL li span b{display:inline;font-weight:800}
 /* PO pictures popup */
 .dbox.pix{max-width:760px}
 .pim{display:grid;gap:14px}
@@ -1157,10 +1159,10 @@ async function makeOrders() {
     if (!v) return; if (v === 2) dr.clear() }
   /* products that are already in the draft: warn that their quantities will be added together */
   const D2 = []; dr.forEach((d, sup) => by.get(sup).forEach(n => { const x = d.lines.find(l => l.pid === n.pid); if (x) D2.push([d, x, n]) }));
-  if (D2.length) { const qs = q => O.filter(b => +q[b] > 0).map(b => b + ' ' + nf(+q[b]) + ' pcs').join(', ') || '0 pcs', D1 = [...dr.values()];
-    const v = await askH(pl(D2.length, 'product') + (D2.length > 1 ? ' are' : ' is') + ' already in ' + (D1.length > 1 ? 'the drafts' : D1[0].no),
-      '<ul class="dupL">' + D2.map(([d, x, n]) => '<li><b>' + esc(n.n) + '</b><span>' + (D1.length > 1 ? esc(d.no) + ' · ' : '') + 'In the PO: ' + esc(qs(x.q)) + '</span><span>Ticked now: ' + esc(qs(n.q)) + '</span><span>Added together: ' + esc(qs(Object.fromEntries(O.map(b => [b, (+x.q[b] || 0) + (+n.q[b] || 0)])))) + '</span></li>').join('') + '</ul><p>The quantities will be added together. You can still change them in the PO.</p>',
-      [{v: 1, label: 'Add together', cls: 'pri'}, {v: 0, label: 'Go back'}]);
+  if (D2.length) { const D1 = [...dr.values()], sq = q => Object.values(q || {}).reduce((a, v) => a + (+v || 0), 0);
+    const v = await askH(ic('warn') + 'Already in ' + esc(D1.length > 1 ? 'the draft orders' : D1[0].no),
+      '<ul class="dupL">' + D2.map(([d, x, n]) => { const a = sq(x.q), t = sq(n.q); return '<li><b>' + esc(n.n) + '</b><span>' + (D1.length > 1 ? esc(d.no) + ' · ' : '') + 'In the PO ' + nf(a) + ' pcs + new ' + nf(t) + ' pcs = <b>' + nf(a + t) + ' pcs</b></span></li>' }).join('') + '</ul>',
+      [{v: 1, label: 'Add together', cls: 'pri'}, {v: 0, label: 'Go back'}], 'dup');
     if (!v) return }
   const added = [...dr.entries()].map(([sup, d]) => addToDraft(d, by.get(sup), O)), nAdd = [...dr.keys()].reduce((a, sup) => a + by.get(sup).length, 0);
   const made = newDrafts([...by.entries()].filter(([sup]) => !dr.has(sup)).map(([sup, lines]) => [sup, lines, O.slice()])), all = added.concat(made);
@@ -1679,7 +1681,8 @@ $('#rAdd').addEventListener('click', () => {
 let askDone = null;
 function box(h, cls) { $('#dlg').innerHTML = '<div class="dbox ' + (cls || '') + '"><div class="b">' + h + '</div></div>'; $('#dlg').hidden = false; document.body.classList.add('modal') }
 function closeBox() { $('#dlg').hidden = true; $('#dlg').innerHTML = ''; document.body.classList.remove('modal'); if (askDone) { const f = askDone; askDone = null; f(0) } }
-function askH(t, h, bs) { return new Promise(res => { box('<h3>' + esc(t) + '</h3>' + h + '<div class="dact">' + bs.slice().reverse().map(b => '<button type="button" class="btn ' + (b.cls || '') + '" data-v="' + b.v + '">' + esc(b.label) + '</button>').join('') + '</div>'); askDone = res; $('#dlg .btn:last-child').focus() }) }
+/* like ask(), but the title and body are HTML */
+function askH(t, h, bs, cls) { return new Promise(res => { box('<h3>' + t + '</h3>' + h + '<div class="dact">' + bs.slice().reverse().map(b => '<button type="button" class="btn ' + (b.cls || '') + '" data-v="' + b.v + '">' + esc(b.label) + '</button>').join('') + '</div>', cls); askDone = res; $('#dlg .btn:last-child').focus() }) }
 function ask(t, p, bs) { return new Promise(res => { box('<h3>' + esc(t) + '</h3><p>' + esc(p) + '</p><div class="dact">' + bs.slice().reverse().map(b => '<button type="button" class="btn ' + (b.cls || '') + '" data-v="' + b.v + '">' + esc(b.label) + '</button>').join('') + '</div>'); askDone = res; $('#dlg .btn:last-child').focus() }) }
 $('#dlg').addEventListener('click', e => { if (e.target === $('#dlg') || e.target.closest('[data-close]')) return closeBox(); const v = e.target.closest('[data-v]'); if (v && askDone) { const f = askDone; askDone = null; closeBox(); f(+v.dataset.v) } });
 document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('#zoom').hidden) { $('#zoom').hidden = true; return } if (!$('#dlg').hidden) closeBox(); closeDD(); closeOut(); closeHP() });
