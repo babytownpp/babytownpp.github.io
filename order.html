@@ -293,7 +293,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .piw{display:grid;place-items:center;min-height:140px;max-height:46vh;overflow:auto;border:1px solid var(--ln);border-radius:10px;background:#fff}
 .piw img{display:block;width:100%;height:auto}
 .pil{display:inline-flex;align-items:center;gap:8px;padding:20px;color:var(--mut);font-size:13.5px;text-align:center}.pil .i{width:18px;height:18px}
-.pib{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pib .btn{flex:1 1 auto}
+.pib{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pib .btn{flex:1 1 0}
 .calc{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0 4px}
 .calc th{font-size:12.5px;font-weight:700;color:var(--mut);text-align:right;padding:6px 8px;border-bottom:1px solid var(--ln)}
 .calc th:first-child,.calc td:first-child{text-align:left;padding-left:0}
@@ -404,7 +404,7 @@ body.hasbar .toast{bottom:92px}
 .po thead{display:table-header-group}
 .po .poN{margin-top:12px;border:1px solid #D0D5DD;border-radius:8px;padding:8px 10px;min-height:64px}
 .po .poPg+.poPg{break-before:page}
-.po .poSg{display:flex;justify-content:space-between;margin-top:64px;break-inside:avoid}
+.po .poSg{display:flex;justify-content:space-between;margin-top:112px;break-inside:avoid}
 .po .poSg div{width:55mm;border-top:1px solid #1D2939;padding-top:6px;font-size:11.5px;text-align:center}
 .po .poSg span{display:block;color:#667085}
 .po table.poW{width:100%;border-collapse:collapse}
@@ -1301,7 +1301,7 @@ async function picO(o) {
   const many = P.length > 1, tl = x => poNo(o, x.b) + (x.n > 1 ? ' · page ' + x.k + ' of ' + x.n : '');
   box('<h3>PO picture' + (many ? 's' : '') + '</h3><p>' + (many ? 'A4 pictures, one for each shop' + (P.length > O.length ? ' and page' : '') + '. Copy one, paste it in Telegram with Ctrl+V, then copy the next.' : 'An A4 picture. Copy it, then paste it in Telegram with Ctrl+V.') + '</p>' +
     '<div class="pim">' + P.map((x, i) => '<div class="pi1"><div class="pih"><b>' + esc(tl(x)) + '</b><span>' + esc(x.b) + '</span></div><div class="piw" id="piw' + i + '"><span class="pil">' + ic('clock') + 'Making the picture…</span></div>' +
-      '<div class="pib"><button type="button" class="btn pri" data-pc="' + i + '" disabled>' + ic('file') + 'Copy picture</button><button type="button" class="btn" data-pd="' + i + '" disabled>' + ic('down') + 'Download</button>' + (share ? '<button type="button" class="btn" data-ps="' + i + '" disabled>' + ic('ext') + 'Share</button>' : '') + '</div></div>').join('') + '</div>' +
+      '<div class="pib"><button type="button" class="btn" data-pd="' + i + '" disabled>' + ic('down') + 'Download</button><button type="button" class="btn pri" data-pc="' + i + '" disabled>' + ic('file') + 'Copy picture</button>' + (share ? '<button type="button" class="btn" data-ps="' + i + '" disabled>' + ic('ext') + 'Share</button>' : '') + '</div></div>').join('') + '</div>' +
     '<div class="dact"><button type="button" class="btn" data-close>Close</button></div>', 'w pix');
   const B = [], U = [], dlg = $('#dlg'), me = dlg.querySelector('.pix'), nm = i => poNo(o, P[i].b) + (P[i].n > 1 ? ' page ' + P[i].k : '') + (o.sup ? ' ' + o.sup : '') + '.png';
   /* one after the other, so the first can be copied while the next is still being made */
