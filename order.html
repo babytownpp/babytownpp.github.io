@@ -616,6 +616,7 @@ table.t tbody tr td:first-child{box-shadow:none!important}
 .tb-live[data-mode=slow] .tdot,.tb-live[data-mode=error] .tdot{background:#F4919A}
 .tb-live[data-mode=readonly]{background:#F3F5F8;color:#475467}
 @media(max-width:959px){.tb-live{width:34px;height:34px}}
+.adT{background:#EAF7EF;color:#1F6B40}
 .xt{display:inline-block;margin:4px 4px 0 0;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
 .xt.rq{background:#eef4ff;color:#3538cd}.xt.ex{background:#fff4e5;color:#b54708}.xt.ex.gone{background:#fef3f2;color:#b42318}.xt.cp{background:#f2f4f7;color:#344054}
 .rqL{display:grid;gap:10px;padding:14px 18px 18px}.rqI{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff}
@@ -1171,12 +1172,13 @@ async function makeOrders() {
   go(all.length === 1 ? 'orders/' + all[0].id : 'orders');
   toast(all.length === 1 ? (added.length ? pl(nAdd, 'product') + ' added to ' + added[0].no : 'Draft ' + made[0].no + ' created') : (added.length ? 'Added to ' + pl(added.length, 'draft') + (made.length ? ', ' + pl(made.length, 'new draft') : '') : made.length + ' drafts created, one per supplier'));
 }
-/* adds products to a draft order: a product that is already in it gets the ticked quantity added */
+/* adds products to a draft order: a product that is already in it gets the ticked quantity added.
+   What was just added goes to the top of the list, with the time (ad), so it is easy to see */
 function addToDraft(o, lines, br) {
   const B = o.br.concat(br.filter(b => !o.br.includes(b))), L = o.lines.map(l => Object.assign({}, l, {q: Object.assign({}, l.q)}));
-  lines.forEach(n => { const x = L.find(l => l.pid === n.pid); if (!x) return L.push(n); br.forEach(b => { x.q[b] = (+x.q[b] || 0) + (+n.q[b] || 0) }) });
-  L.forEach(l => B.forEach(b => { if (!(b in l.q)) l.q[b] = 0 }));
-  saveO(o, {lines: L.sort((a, b) => a.n.localeCompare(b.n)), br: B}); return o;
+  const now = Date.now(), top = lines.map(n => { const i = L.findIndex(l => l.pid === n.pid), x = i < 0 ? n : L.splice(i, 1)[0]; if (i >= 0) br.forEach(b => { x.q[b] = (+x.q[b] || 0) + (+n.q[b] || 0) }); x.ad = now; return x }).sort((a, b) => a.n.localeCompare(b.n));
+  const A = top.concat(L); A.forEach(l => B.forEach(b => { if (!(b in l.q)) l.q[b] = 0 }));
+  saveO(o, {lines: A, br: B}); return o;
 }
 async function saveO(o, ch) { Object.assign(o, ch); o.upd = Date.now(); ORD.set(o.id, o); dirty(); render(); try { await fdb.collection('orders').doc(o.id).set(Object.assign({}, ch, {upd: o.upd}), {merge: true}) } catch (e) { dErr(e) } }
 function oRows() { return [...ORD.values()].filter(mayO).sort((a, b) => b.at - a.at) }
@@ -1220,7 +1222,7 @@ function renderDet(o) {
     '<div class="df"><label class="fld">Supplier' + (ed ? '<input class="in" data-f="sup" list="supDl" autocomplete="off" value="' + esc(o.sup) + '" placeholder="Supplier">' : '<div class="tx">' + esc(o.sup || 'No supplier') + '</div>') + '</label><label class="fld">Deliver by' + (mk && (ed || o.st === 'ordered') ? '<input class="in" type="date" data-f="exp" value="' + esc(o.exp || '') + '">' : '<div class="tx">' + (dmy(o.exp) || '–') + '</div>') + '</label><div class="fld">Outlet<div class="tx">' + o.br.map(esc).join(' + ') + '</div></div><label class="fld">Note' + (ed ? '<input class="in" data-f="note" maxlength="200" value="' + esc(o.note || '') + '" placeholder="For the supplier">' : '<div class="tx" style="font-weight:400">' + (esc(o.note) || '–') + '</div>') + '</label></div>' +
     '<div class="tw sc"><table class="t"><thead><tr><th>Product</th>' + (multi ? o.br.map(x => '<th class="n">' + esc(x) + '</th>').join('') : '') + '<th class="n">Pieces</th><th class="n">Cartons</th>' + (recv ? '<th class="n">Received<br>in POS</th>' : '') + (c ? '<th class="n">Last cost</th><th class="n">Amount</th>' : '') + (ed ? '<th></th>' : '') + '</tr></thead><tbody>' +
     o.lines.map((l, i) => { const T = sumQ(l.q), it = X.byId.get(l.pid) || {name: l.n, pid: l.pid}, inp = x => '<input class="ni" type="number" min="0" step="1" inputmode="numeric" data-l="' + i + '" data-br="' + esc(x) + '" data-f="q' + i + esc(x) + '" value="' + (l.q[x] || 0) + '" aria-label="' + esc(x) + ' pieces">';
-      return '<tr><td class="pn"><div class="pc">' + picH(it) + '<div><span class="nm">' + esc(l.n) + '</span><span class="bc"><b>' + esc(l.bc) + '</b>' + (l.k > 1 ? ' · 1 ctn = ' + l.k + ' pcs' : '') + '</span></div></div></td>' + (multi ? o.br.map(x => '<td class="n">' + (ed ? inp(x) : nf(l.q[x])) + '</td>').join('') : '') + '<td class="n">' + (ed && !multi ? inp(o.br[0]) : '<b class="v">' + nf(T) + '</b>') + '</td><td class="n">' + (l.k > 1 ? (T % l.k ? '<b class="v" style="color:var(--wn)">' : '<b class="v">') + (Math.round(T / l.k * 100) / 100) + '</b>' : '–') + '</td>' +
+      return '<tr><td class="pn"><div class="pc">' + picH(it) + '<div><span class="nm">' + esc(l.n) + '</span><span class="bc"><b>' + esc(l.bc) + '</b>' + (l.k > 1 ? ' · 1 ctn = ' + l.k + ' pcs' : '') + '</span>' + (l.ad && o.st === 'draft' ? '<span class="xt adT">Added ' + at(l.ad) + '</span>' : '') + '</div></div></td>' + (multi ? o.br.map(x => '<td class="n">' + (ed ? inp(x) : nf(l.q[x])) + '</td>').join('') : '') + '<td class="n">' + (ed && !multi ? inp(o.br[0]) : '<b class="v">' + nf(T) + '</b>') + '</td><td class="n">' + (l.k > 1 ? (T % l.k ? '<b class="v" style="color:var(--wn)">' : '<b class="v">') + (Math.round(T / l.k * 100) / 100) + '</b>' : '–') + '</td>' +
         (recv ? '<td class="n"><b class="v" style="color:' + ((g[l.pid] || 0) >= T ? 'var(--ok)' : g[l.pid] ? 'var(--wn)' : 'var(--mut)') + '">' + nf(g[l.pid] || 0) + '</b></td>' : '') + (c ? '<td class="n">' + (l.c ? usd(l.c) : '–') + '</td><td class="n"><b class="v">' + (l.c ? usd(T * l.c) : '–') + '</b></td>' : '') + (ed ? '<td class="n"><button type="button" class="x" data-rm="' + i + '" title="Remove" aria-label="Remove">' + ic('x') + '</button></td>' : '') + '</tr>' }).join('') +
     '<tr class="sumr"><td>' + pl(o.lines.length, 'product') + '</td>' + (multi ? o.br.map(x => '<td class="n">' + nf(o.lines.reduce((a, l) => a + (+l.q[x] || 0), 0)) + '</td>').join('') : '') + '<td class="n">' + nf(oPcs(o)) + '</td><td class="n">' + ctnT(o) + '</td>' + (recv ? '<td class="n">' + nf(o.lines.reduce((a, l) => a + (g[l.pid] || 0), 0)) + '</td>' : '') + (c ? '<td></td><td class="n">' + (oAmt(o) ? usd(oAmt(o)) : '–') + '</td>' : '') + (ed ? '<td></td>' : '') + '</tr></tbody></table></div></div>';
   fillDl(); if (fo) { const el = $('#oDet [data-f="' + CSS.escape(fo) + '"]'); if (el) el.focus() }
