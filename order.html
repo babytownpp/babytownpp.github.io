@@ -285,6 +285,11 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .dbox h3{margin:0 0 6px;font-size:18px;line-height:1.35}
 .dbox p{margin:0 0 16px;font-size:14px;color:var(--mut)}
 .dact{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
+/* warning: products already in the draft order */
+.dbox.dup h3{display:flex;align-items:center;gap:8px;color:#B42318}.dbox.dup h3 .i{width:22px;height:22px;flex:none;color:#D92D20}
+.dupL{list-style:none;margin:10px 0 4px;padding:0;display:grid;gap:8px;max-height:40vh;overflow:auto}
+.dupL li{border:1px solid #FECDCA;border-left:4px solid #F04438;border-radius:10px;padding:9px 12px;background:#FEF3F2;font-size:13.5px;color:#1D2939}
+.dupL li b{display:block;font-weight:700}.dupL li span{display:block;color:#B42318;font-size:13px;margin-top:3px}.dupL li span b{display:inline;font-weight:800}
 /* PO pictures popup */
 .dbox.pix{max-width:760px}
 .pim{display:grid;gap:14px}
@@ -1145,10 +1150,33 @@ async function makeOrders() {
   SEL.forEach((q, pid) => { const r = rowOf(pid); if (!r || q <= 0) return; if (!by.has(r.sup)) by.set(r.sup, []); const k = r.pack > 1 && poU(r.sup) === 'ctn' && q % r.pack === 0 ? r.pack : 1, sp = splitQty(q / k, r.parts).map(x => x * k), m = {}; O.forEach((b, i) => { m[b] = sp[i] }); const l = {pid: r.pid, bc: r.it.bc, n: r.it.name, k: r.pack, q: m}; if (r.cost) l.c = r.cost; by.get(r.sup).push(l) });
   if (!by.size) return;
   if (by.has('')) { const v = await ask('No supplier for ' + pl(by.get('').length, 'product'), 'These products go into one order without a supplier name. You can also go back and set their supplier first.', [{v: 1, label: 'Create anyway', cls: 'pri'}, {v: 0, label: 'Go back'}]); if (!v) return }
-  const made = newDrafts([...by.entries()].map(([sup, lines]) => [sup, lines, O.slice()]));
+  /* a supplier that still has a draft order: add the products to it, or make a new order */
+  const dr = new Map(); by.forEach((L, sup) => { const d = [...ORD.values()].filter(o => mayO(o) && eff(o) === 'draft' && (o.sup || '') === sup).sort((a, b) => b.at - a.at)[0]; if (d) dr.set(sup, d) });
+  if (dr.size) { const D = [...dr.values()], one = D.length === 1, nm = d => d.no + ' for ' + (d.sup || 'no supplier');
+    const v = await ask(one ? 'Add to ' + D[0].no + '?' : 'Add to the draft orders?',
+      (one ? nm(D[0]) + ' is still a draft. Add ' + (by.size > 1 ? 'the ' + (D[0].sup || 'no supplier') + ' products' : pl(by.get(D[0].sup || '').length, 'product')) + ' to it' : D.map(nm).join(', ') + ' are still drafts. Add the products to them') + ', or make a new order?',
+      [{v: 1, label: one ? 'Add to ' + D[0].no : 'Add to the drafts', cls: 'pri'}, {v: 2, label: 'New order' + (by.size > 1 ? 's' : '')}, {v: 0, label: 'Go back'}]);
+    if (!v) return; if (v === 2) dr.clear() }
+  /* products that are already in the draft: warn that their quantities will be added together */
+  const D2 = []; dr.forEach((d, sup) => by.get(sup).forEach(n => { const x = d.lines.find(l => l.pid === n.pid); if (x) D2.push([d, x, n]) }));
+  if (D2.length) { const D1 = [...dr.values()], sq = q => Object.values(q || {}).reduce((a, v) => a + (+v || 0), 0);
+    const v = await askH(ic('warn') + 'Already in ' + esc(D1.length > 1 ? 'the draft orders' : D1[0].no),
+      '<ul class="dupL">' + D2.map(([d, x, n]) => { const a = sq(x.q), t = sq(n.q); return '<li><b>' + esc(n.n) + '</b><span>' + (D1.length > 1 ? esc(d.no) + ' · ' : '') + 'In the PO ' + nf(a) + ' pcs + new ' + nf(t) + ' pcs = <b>' + nf(a + t) + ' pcs</b></span></li>' }).join('') + '</ul>',
+      [{v: 1, label: 'Add together', cls: 'pri'}, {v: 0, label: 'Go back'}], 'dup');
+    if (!v) return }
+  const added = [...dr.entries()].map(([sup, d]) => addToDraft(d, by.get(sup), O)), nAdd = [...dr.keys()].reduce((a, sup) => a + by.get(sup).length, 0);
+  const made = newDrafts([...by.entries()].filter(([sup]) => !dr.has(sup)).map(([sup, lines]) => [sup, lines, O.slice()])), all = added.concat(made);
   clearSel(); if (F.st === 'sel') F.st = 'now'; dirty();
   OF.st = 'draft'; OF.sup = ''; OF.q = ''; $('#oQ').value = '';
-  go(made.length === 1 ? 'orders/' + made[0].id : 'orders'); toast(made.length === 1 ? 'Draft ' + made[0].no + ' created' : made.length + ' drafts created, one per supplier');
+  go(all.length === 1 ? 'orders/' + all[0].id : 'orders');
+  toast(all.length === 1 ? (added.length ? pl(nAdd, 'product') + ' added to ' + added[0].no : 'Draft ' + made[0].no + ' created') : (added.length ? 'Added to ' + pl(added.length, 'draft') + (made.length ? ', ' + pl(made.length, 'new draft') : '') : made.length + ' drafts created, one per supplier'));
+}
+/* adds products to a draft order: a product that is already in it gets the ticked quantity added */
+function addToDraft(o, lines, br) {
+  const B = o.br.concat(br.filter(b => !o.br.includes(b))), L = o.lines.map(l => Object.assign({}, l, {q: Object.assign({}, l.q)}));
+  lines.forEach(n => { const x = L.find(l => l.pid === n.pid); if (!x) return L.push(n); br.forEach(b => { x.q[b] = (+x.q[b] || 0) + (+n.q[b] || 0) }) });
+  L.forEach(l => B.forEach(b => { if (!(b in l.q)) l.q[b] = 0 }));
+  saveO(o, {lines: L.sort((a, b) => a.n.localeCompare(b.n)), br: B}); return o;
 }
 async function saveO(o, ch) { Object.assign(o, ch); o.upd = Date.now(); ORD.set(o.id, o); dirty(); render(); try { await fdb.collection('orders').doc(o.id).set(Object.assign({}, ch, {upd: o.upd}), {merge: true}) } catch (e) { dErr(e) } }
 function oRows() { return [...ORD.values()].filter(mayO).sort((a, b) => b.at - a.at) }
@@ -1653,6 +1681,8 @@ $('#rAdd').addEventListener('click', () => {
 let askDone = null;
 function box(h, cls) { $('#dlg').innerHTML = '<div class="dbox ' + (cls || '') + '"><div class="b">' + h + '</div></div>'; $('#dlg').hidden = false; document.body.classList.add('modal') }
 function closeBox() { $('#dlg').hidden = true; $('#dlg').innerHTML = ''; document.body.classList.remove('modal'); if (askDone) { const f = askDone; askDone = null; f(0) } }
+/* like ask(), but the title and body are HTML */
+function askH(t, h, bs, cls) { return new Promise(res => { box('<h3>' + t + '</h3>' + h + '<div class="dact">' + bs.slice().reverse().map(b => '<button type="button" class="btn ' + (b.cls || '') + '" data-v="' + b.v + '">' + esc(b.label) + '</button>').join('') + '</div>', cls); askDone = res; $('#dlg .btn:last-child').focus() }) }
 function ask(t, p, bs) { return new Promise(res => { box('<h3>' + esc(t) + '</h3><p>' + esc(p) + '</p><div class="dact">' + bs.slice().reverse().map(b => '<button type="button" class="btn ' + (b.cls || '') + '" data-v="' + b.v + '">' + esc(b.label) + '</button>').join('') + '</div>'); askDone = res; $('#dlg .btn:last-child').focus() }) }
 $('#dlg').addEventListener('click', e => { if (e.target === $('#dlg') || e.target.closest('[data-close]')) return closeBox(); const v = e.target.closest('[data-v]'); if (v && askDone) { const f = askDone; askDone = null; closeBox(); f(+v.dataset.v) } });
 document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('#zoom').hidden) { $('#zoom').hidden = true; return } if (!$('#dlg').hidden) closeBox(); closeDD(); closeOut(); closeHP() });
