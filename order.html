@@ -285,6 +285,15 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .dbox h3{margin:0 0 6px;font-size:18px;line-height:1.35}
 .dbox p{margin:0 0 16px;font-size:14px;color:var(--mut)}
 .dact{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
+/* PO pictures popup */
+.dbox.pix{max-width:760px}
+.pim{display:grid;gap:14px}
+.pi1{border:1px solid var(--ln);border-radius:16px;padding:12px;background:#FAFBFC}
+.pih{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 8px;font-size:14px}.pih span{color:var(--mut);font-weight:700;font-size:13px}
+.piw{display:grid;place-items:center;min-height:140px;max-height:46vh;overflow:auto;border:1px solid var(--ln);border-radius:10px;background:#fff}
+.piw img{display:block;width:100%;height:auto}
+.pil{display:inline-flex;align-items:center;gap:8px;padding:20px;color:var(--mut);font-size:13.5px;text-align:center}.pil .i{width:18px;height:18px}
+.pib{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pib .btn{flex:1 1 auto}
 .calc{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0 4px}
 .calc th{font-size:12.5px;font-weight:700;color:var(--mut);text-align:right;padding:6px 8px;border-bottom:1px solid var(--ln)}
 .calc th:first-child,.calc td:first-child{text-align:left;padding-left:0}
@@ -371,39 +380,41 @@ body.hasbar .toast{bottom:92px}
   .rl{grid-template-columns:1fr 1fr;padding:14px}
   .g2{grid-template-columns:1fr}
 }
+/* the purchase order: printed (#pr) and made into a picture for Telegram (#poImg) with the same look */
+.po{font-size:12px;color:#1D2939;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.po .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:12px;border-bottom:3px solid #7FD4D5}
+.po .poL img{width:52mm;height:auto;display:block}
+.po .poT{text-align:right}
+.po h1{margin:2px 0 8px;font-size:22px;letter-spacing:.06em;color:#1D2939}
+.po table.poM{margin-left:auto;border-collapse:collapse;width:auto}
+.po table.poM th,.po table.poM td{border:0;padding:2px 0 2px 14px;font-size:12.5px;text-align:right;background:none}
+.po table.poM th{font-weight:600;color:#667085}
+.po .poP{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.po .poP>div{border:1px solid #D0D5DD;border-radius:8px;padding:8px 10px;line-height:1.5}
+.po h5{margin:0 0 2px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#667085}
+.po table.poI{width:100%;border-collapse:collapse}
+.po table.poI th,.po table.poI td{border:1px solid #98A2B3;padding:6px 8px;text-align:left;vertical-align:top}
+.po table.poI th{background:#E6F7F7;font-size:11.5px}
+.po table.poI th small{font-weight:500}
+.po table.poI tr.poTo td{background:#F2F4F7}
+.po td small{display:block;color:#667085;font-size:10.5px;margin-top:1px}
+.po .n{text-align:right!important;white-space:nowrap}
+.po .c{text-align:center!important;white-space:nowrap}
+.po table.poI tr{break-inside:avoid}
+.po thead{display:table-header-group}
+.po .poN{margin-top:12px;border:1px solid #D0D5DD;border-radius:8px;padding:8px 10px;min-height:64px}
+.po .poPg+.poPg{break-before:page}
+.po .poSg{display:flex;justify-content:space-between;margin-top:64px;break-inside:avoid}
+.po .poSg div{width:55mm;border-top:1px solid #1D2939;padding-top:6px;font-size:11.5px;text-align:center}
+.po .poSg span{display:block;color:#667085}
+.po table.poW{width:100%;border-collapse:collapse}
+.po table.poW>thead>tr>td,.po table.poW>tbody>tr>td,.po table.poW>tfoot>tr>td{padding:0 14mm;border:0}
+.po .poSp{height:12mm}
 @media print{
   body{background:#fff}
   body>*:not(#pr){display:none!important}
   body::before,body::after{display:none!important}
-  #pr{display:block;font-size:12px;color:#1D2939;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  #pr .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:12px;border-bottom:3px solid #7FD4D5}
-  #pr .poL img{width:52mm;height:auto;display:block}
-  #pr .poT{text-align:right}
-  #pr h1{margin:2px 0 8px;font-size:22px;letter-spacing:.06em;color:#1D2939}
-  #pr table.poM{margin-left:auto;border-collapse:collapse;width:auto}
-  #pr table.poM th,#pr table.poM td{border:0;padding:2px 0 2px 14px;font-size:12.5px;text-align:right;background:none}
-  #pr table.poM th{font-weight:600;color:#667085}
-  #pr .poP{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
-  #pr .poP>div{border:1px solid #D0D5DD;border-radius:8px;padding:8px 10px;line-height:1.5}
-  #pr h5{margin:0 0 2px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#667085}
-  #pr table.poI{width:100%;border-collapse:collapse}
-  #pr table.poI th,#pr table.poI td{border:1px solid #98A2B3;padding:6px 8px;text-align:left;vertical-align:top}
-  #pr table.poI th{background:#E6F7F7;font-size:11.5px}
-  #pr table.poI th small{font-weight:500}
-  #pr table.poI tr.poTo td{background:#F2F4F7}
-  #pr td small{display:block;color:#667085;font-size:10.5px;margin-top:1px}
-  #pr .n{text-align:right!important;white-space:nowrap}
-  #pr .c{text-align:center!important;white-space:nowrap}
-  #pr table.poI tr{break-inside:avoid}
-  #pr thead{display:table-header-group}
-  #pr .poN{margin-top:12px;border:1px solid #D0D5DD;border-radius:8px;padding:8px 10px;min-height:64px}
-  #pr .poPg+.poPg{break-before:page}
-  #pr .poSg{display:flex;justify-content:space-between;margin-top:64px;break-inside:avoid}
-  #pr .poSg div{width:55mm;border-top:1px solid #1D2939;padding-top:6px;font-size:11.5px;text-align:center}
-  #pr .poSg span{display:block;color:#667085}
-  #pr table.poW{width:100%;border-collapse:collapse}
-  #pr table.poW>thead>tr>td,#pr table.poW>tbody>tr>td,#pr table.poW>tfoot>tr>td{padding:0 14mm;border:0}
-  #pr .poSp{height:12mm}
+  #pr{display:block}
   /* no page margin: the browser then leaves out its header and footer (date, title, web address, page number) */
   @page{size:A4;margin:0}
 }
@@ -707,7 +718,7 @@ table.lsx tr.lsL .sll{border:1px solid var(--ln);border-radius:12px;overflow:hid
 <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></symbol>
 <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
 <symbol id="i-cube" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
-<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="9.5" r="1.6"/><path d="M20.5 15.5l-5-5-9 9"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol>
 <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="19" cy="5" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/><circle cx="5" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-5.5h4V20"/></symbol>
@@ -781,7 +792,7 @@ table.lsx tr.lsL .sll{border:1px solid var(--ln);border-radius:12px;overflow:hid
 <div class="ov zoom" id="zoom" hidden><div><img id="zImg" alt=""><p id="zCap"></p></div></div>
 <div class="login" id="login"><div><h2>Order</h2><p id="lgMsg">Checking your sign-in…</p><button class="btn pri" id="lgHome" type="button" hidden>Back to Home</button><button class="btn" id="lgOut" type="button" hidden>Sign out</button></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div id="pr"></div>
+<div id="pr" class="po"></div>
 
 <!-- libraries: the copies in lib/ first, the internet only if they are missing -->
 <script src="lib/xlsx-js-style.bundle.js"></script>
@@ -1156,7 +1167,7 @@ function renderDet(o) {
   const fo = document.activeElement && $('#oDet').contains(document.activeElement) ? document.activeElement.dataset.f : '';
   $('#oDet').innerHTML = '<div style="margin-bottom:14px"><a class="btn sm" href="#orders">‹ All orders</a></div><div class="card gr"><div class="dh"><div><h2>' + esc(o.no) + oPill(o) + '</h2>' + dlvH(o, 1) + '<div class="meta"><span>Created <b>' + at(o.at) + '</b></span><span>By <b>' + esc(o.by) + '</b></span>' + (o.oat ? '<span>Ordered <b>' + at(o.oat) + '</b></span>' : '') + (o.dat ? '<span>Received <b>' + at(o.dat) + '</b></span>' : '') + '</div></div>' +
     '<div class="r">' + (mk && o.st === 'draft' ? b('del', 'trash', 'Delete', 'dang') : '') + (mk && o.st === 'ordered' ? (isGM() ? b('draft', 'undo', 'Back to draft') : '') + b('cancel', 'ban', 'Cancel order', 'dang') : '') + (mk && (o.st === 'done' || o.st === 'cancel') ? b('reopen', 'undo', 'Reopen') : '') +
-    b('copy', 'file', 'Copy message') + b('xls', 'down', 'Excel') + b('print', 'receipt', 'Print / PDF') + (mk && o.st === 'draft' ? b('order', 'ok', 'Mark as ordered', 'pri') : '') + (mk && o.st === 'ordered' ? b('done', 'ok', 'Mark as received', 'pri') : '') + '</div></div>' +
+    b('copy', 'file', 'Copy message') + b('xls', 'down', 'Excel') + b('print', 'receipt', 'Print / PDF') + b('pic', 'img', 'Picture') + (mk && o.st === 'draft' ? b('order', 'ok', 'Mark as ordered', 'pri') : '') + (mk && o.st === 'ordered' ? b('done', 'ok', 'Mark as received', 'pri') : '') + '</div></div>' +
     '<div class="df"><label class="fld">Supplier' + (ed ? '<input class="in" data-f="sup" list="supDl" autocomplete="off" value="' + esc(o.sup) + '" placeholder="Supplier">' : '<div class="tx">' + esc(o.sup || 'No supplier') + '</div>') + '</label><label class="fld">Deliver by' + (mk && (ed || o.st === 'ordered') ? '<input class="in" type="date" data-f="exp" value="' + esc(o.exp || '') + '">' : '<div class="tx">' + (dmy(o.exp) || '–') + '</div>') + '</label><div class="fld">Outlet<div class="tx">' + o.br.map(esc).join(' + ') + '</div></div><label class="fld">Note' + (ed ? '<input class="in" data-f="note" maxlength="200" value="' + esc(o.note || '') + '" placeholder="For the supplier">' : '<div class="tx" style="font-weight:400">' + (esc(o.note) || '–') + '</div>') + '</label></div>' +
     '<div class="tw sc"><table class="t"><thead><tr><th>Product</th>' + (multi ? o.br.map(x => '<th class="n">' + esc(x) + '</th>').join('') : '') + '<th class="n">Pieces</th><th class="n">Cartons</th>' + (recv ? '<th class="n">Received<br>in POS</th>' : '') + (c ? '<th class="n">Last cost</th><th class="n">Amount</th>' : '') + (ed ? '<th></th>' : '') + '</tr></thead><tbody>' +
     o.lines.map((l, i) => { const T = sumQ(l.q), it = X.byId.get(l.pid) || {name: l.n, pid: l.pid}, inp = x => '<input class="ni" type="number" min="0" step="1" inputmode="numeric" data-l="' + i + '" data-br="' + esc(x) + '" data-f="q' + i + esc(x) + '" value="' + (l.q[x] || 0) + '" aria-label="' + esc(x) + ' pieces">';
@@ -1187,6 +1198,7 @@ $('#oDet').addEventListener('click', async e => {
     case 'copy': copyTx(msgOf(o)); break;
     case 'xls': xlsOrder(o); break;
     case 'print': printO(o); break;
+    case 'pic': picO(o); break;
   }
 });
 /* the PO goes to the supplier in cartons; a supplier set to pieces in Order rules (TBW-Tunsay Baby by default) gets pieces */
@@ -1208,7 +1220,8 @@ async function copyTx(t) {
   try { await navigator.clipboard.writeText(t) } catch (e) { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove() }
   toast('Copied. Paste it in Telegram to the supplier.');
 }
-function printO(o) {
+/* one purchase order page per outlet: [outlet, html] */
+function poPages(o) {
   const u = poU(o.sup), co = $('#bName').textContent, c = can('od.cost') && o.lines.some(l => l.c > 0);
   /* unit price per carton for a carton supplier, per piece for a piece supplier */
   const per = l => u === 'ctn' && l.k > 1 ? l.k : 1, up = l => l.c > 0 ? usd(l.c * per(l)) : '–';
@@ -1220,10 +1233,50 @@ function printO(o) {
       '<tr class="poTo"><td colspan="4"><b>Total</b> · ' + pl(L.length, 'product') + '</td><td class="n"><b>' + poTot(o, b) + '</b></td>' + (c ? '<td></td><td class="n"><b>' + usd(amt) + '</b></td>' : '') + '</tr></tbody></table>' +
       '<div class="poN"><h5>Note</h5>' + esc(o.note || '') + '</div>' +
       '<div class="poSg"><div><span>Prepared by</span></div><div><span>Approved by</span></div></div></td></tr></tbody><tfoot><tr><td><div class="poSp"></div></td></tr></tfoot></table></div>' };
-  $('#pr').innerHTML = o.br.filter(b => o.lines.some(l => +l.q[b] > 0)).map(page).join('');
+  return o.br.filter(b => o.lines.some(l => +l.q[b] > 0)).map(b => [b, page(b)]);
+}
+function printO(o) {
+  $('#pr').innerHTML = poPages(o).map(x => x[1]).join('');
   /* print once the logo has loaded, or it can be missing on the first print */
   const t = document.title, im = $('#pr img'), go = () => { document.title = o.no + (o.sup ? ' ' + o.sup : ''); window.print(); document.title = t };
   if (im && !im.complete) { im.onload = im.onerror = go } else go();
+}
+/* Picture: each outlet's PO as a picture (the same look as the printed PO) to copy and paste in Telegram, download or share */
+let h2cP = null;
+const h2c = () => h2cP || (h2cP = new Promise((ok, no) => { const add = (src, f) => { const sc = document.createElement('script'); sc.src = src; sc.onload = () => window.html2canvas ? ok(window.html2canvas) : f(); sc.onerror = f; document.head.appendChild(sc) };
+  add('lib/html2canvas.min.js', () => add('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js', () => { h2cP = null; no(new Error('no html2canvas')) })) }));
+async function poPic(html) {
+  const w = document.createElement('div'); w.className = 'po'; w.style.cssText = 'position:absolute;left:-10000px;top:0;width:794px'; w.innerHTML = html; document.body.appendChild(w);
+  try {
+    await Promise.all([...w.querySelectorAll('img')].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r })));
+    if (document.fonts) await document.fonts.ready;
+    const cv = await (await h2c())(w.firstChild, {scale: 2, backgroundColor: '#ffffff', logging: false, windowWidth: 1200});
+    return await new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error('no picture')), 'image/png'));
+  } finally { w.remove() }
+}
+function picO(o) {
+  const P = poPages(o), multi = P.length > 1, share = !!(navigator.canShare && navigator.share);
+  if (!P.length) return toast('Every quantity is 0.', true);
+  box('<h3>PO picture' + (multi ? 's' : '') + '</h3><p>' + (multi ? 'One picture for each shop. Copy one, paste it in Telegram with Ctrl+V, then copy the next.' : 'Copy it, then paste it in Telegram with Ctrl+V.') + '</p>' +
+    '<div class="pim">' + P.map(([b], i) => '<div class="pi1"><div class="pih"><b>' + esc(poNo(o, b)) + '</b><span>' + esc(b) + '</span></div><div class="piw" id="piw' + i + '"><span class="pil">' + ic('clock') + 'Making the picture…</span></div>' +
+      '<div class="pib"><button type="button" class="btn pri" data-pc="' + i + '" disabled>' + ic('file') + 'Copy picture</button><button type="button" class="btn" data-pd="' + i + '" disabled>' + ic('down') + 'Download</button>' + (share ? '<button type="button" class="btn" data-ps="' + i + '" disabled>' + ic('ext') + 'Share</button>' : '') + '</div></div>').join('') + '</div>' +
+    '<div class="dact"><button type="button" class="btn" data-close>Close</button></div>', 'w pix');
+  const B = [], U = [], dlg = $('#dlg'), me = dlg.querySelector('.pix'), nm = i => poNo(o, P[i][0]) + (o.sup ? ' ' + o.sup : '') + '.png';
+  /* one after the other, so the first can be copied while the next is still being made */
+  P.reduce((ch, [b, h], i) => ch.then(() => { const p = poPic(h); B[i] = p; return p.then(bl => { const el = $('#piw' + i); if (!el) return; U[i] = URL.createObjectURL(bl); el.innerHTML = '<img src="' + U[i] + '" alt="' + esc(poNo(o, b)) + '">'; el.closest('.pi1').querySelectorAll('[disabled]').forEach(x => x.disabled = false) }, er => { const el = $('#piw' + i); if (el) el.innerHTML = '<span class="pil">' + ic('warn') + 'Could not make the picture. Check the internet, or use Print / PDF.</span>' }) }), Promise.resolve());
+  const off = () => { U.forEach(u => u && URL.revokeObjectURL(u)); dlg.removeEventListener('click', on) };
+  const on = async e => {
+    if (!me.isConnected) return off();
+    const c = e.target.closest('[data-pc]'), d = e.target.closest('[data-pd]'), s = e.target.closest('[data-ps]');
+    if (c) { const i = +c.dataset.pc;
+      try { if (!window.ClipboardItem || !navigator.clipboard || !navigator.clipboard.write) throw 0; await navigator.clipboard.write([new ClipboardItem({'image/png': B[i]})]);
+        c.innerHTML = ic('ok') + 'Copied'; setTimeout(() => { if (c.isConnected) c.innerHTML = ic('file') + 'Copy picture' }, 2500); toast(P[i][0] + ' picture copied. Paste it in Telegram with Ctrl+V.') }
+      catch (er) { toast('This browser cannot copy pictures. Press Download' + (share ? ' or Share' : '') + ' instead.', true) } }
+    if (d) { const i = +d.dataset.pd, a = document.createElement('a'); a.href = U[i]; a.download = nm(i); document.body.appendChild(a); a.click(); a.remove() }
+    if (s) { const i = +s.dataset.ps; try { const f = new File([await B[i]], nm(i), {type: 'image/png'}); if (!navigator.canShare({files: [f]})) throw 0; await navigator.share({files: [f], title: poNo(o, P[i][0])}) } catch (er) { if (er && er.name === 'AbortError') return; toast('Sharing does not work here. Press Download instead.', true) } }
+  };
+  dlg.addEventListener('click', on);
+  new MutationObserver((m, ob) => { if (!me.isConnected) { ob.disconnect(); off() } }).observe(dlg, {childList: true, subtree: true});
 }
 
 /* ============================ Excel ============================ */
