@@ -410,6 +410,15 @@ body.hasbar .toast{bottom:92px}
 .po table.poW{width:100%;border-collapse:collapse}
 .po table.poW>thead>tr>td,.po table.poW>tbody>tr>td,.po table.poW>tfoot>tr>td{padding:0 14mm;border:0}
 .po .poSp{height:12mm}
+/* a picture is one A4 page with the same margins as the print */
+.po .poA4{position:relative;width:794px;height:1123px;padding:12mm 14mm;overflow:hidden;background:#fff}
+.po.meas .poA4{height:auto}
+.po .poC{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:12px;padding-bottom:8px;border-bottom:3px solid #7FD4D5;font-size:12.5px}
+.po .poC>b{font-size:15px;letter-spacing:.06em}.po .poC span{color:#667085}.po .poC span b{color:#1D2939}
+.po .poPn{position:absolute;right:14mm;bottom:5mm;font-size:10.5px;color:#667085}
+/* in a picture each line between cells is drawn once (a collapsed table border is drawn twice and looks thick) */
+.po .poA4 table.poI{border-collapse:separate;border-spacing:0;border-top:1px solid #98A2B3;border-left:1px solid #98A2B3}
+.po .poA4 table.poI th,.po .poA4 table.poI td{border-width:0 1px 1px 0}
 @media print{
   body{background:#fff}
   body>*:not(#pr){display:none!important}
@@ -1220,20 +1229,28 @@ async function copyTx(t) {
   try { await navigator.clipboard.writeText(t) } catch (e) { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove() }
   toast('Copied. Paste it in Telegram to the supplier.');
 }
-/* one purchase order page per outlet: [outlet, html] */
-function poPages(o) {
+/* the parts of one outlet's purchase order, shared by the print and the pictures */
+function poBits(o, b) {
   const u = poU(o.sup), co = $('#bName').textContent, c = can('od.cost') && o.lines.some(l => l.c > 0);
   /* unit price per carton for a carton supplier, per piece for a piece supplier */
   const per = l => u === 'ctn' && l.k > 1 ? l.k : 1, up = l => l.c > 0 ? usd(l.c * per(l)) : '–';
-  const page = b => { const L = o.lines.filter(l => +l.q[b] > 0), amt = L.reduce((a, l) => a + poN(+l.q[b], l.k, u) * per(l) * (l.c || 0), 0);
-    return '<div class="poPg"><table class="poW"><thead><tr><td><div class="poSp"></div></td></tr></thead><tbody><tr><td><div class="ph"><div class="poL"><img src="img/logo-babytown-po.png" alt="' + esc(co) + '"></div><div class="poT"><h1>PURCHASE ORDER</h1><table class="poM"><tr><th>PO No.</th><td><b>' + esc(poNo(o, b)) + '</b></td></tr><tr><th>Date</th><td>' + dmy(ymd(o.oat || o.at)) + '</td></tr></table></div></div>' +
-      '<div class="poP"><div><h5>Supplier</h5><b>' + esc(o.sup || '–') + '</b></div><div><h5>Deliver to</h5><b>' + esc(co) + ' · ' + esc(b) + '</b></div></div>' +
-      '<table class="poI"><thead><tr><th class="c">No.</th><th>Barcode</th><th>Product</th><th class="c">Pack</th><th class="n">Quantity</th>' + (c ? '<th class="n">Unit price<br><small>per ' + (u === 'pcs' ? 'piece' : 'carton') + '</small></th><th class="n">Amount</th>' : '') + '</tr></thead><tbody>' +
-      L.map((l, i) => { const T = +l.q[b]; return '<tr><td class="c">' + (i + 1) + '</td><td>' + esc(l.bc) + '</td><td>' + esc(l.n) + '</td><td class="c">' + (l.k > 1 ? nf(l.k) + ' pcs' : '–') + '</td><td class="n"><b>' + poQ(T, l.k, u) + '</b></td>' + (c ? '<td class="n">' + up(l) + '</td><td class="n">' + (l.c > 0 ? usd(poN(T, l.k, u) * per(l) * l.c) : '–') + '</td>' : '') + '</tr>' }).join('') +
-      '<tr class="poTo"><td colspan="4"><b>Total</b> · ' + pl(L.length, 'product') + '</td><td class="n"><b>' + poTot(o, b) + '</b></td>' + (c ? '<td></td><td class="n"><b>' + usd(amt) + '</b></td>' : '') + '</tr></tbody></table>' +
-      '<div class="poN"><h5>Note</h5>' + esc(o.note || '') + '</div>' +
-      '<div class="poSg"><div><span>Prepared by</span></div><div><span>Approved by</span></div></div></td></tr></tbody><tfoot><tr><td><div class="poSp"></div></td></tr></tfoot></table></div>' };
-  return o.br.filter(b => o.lines.some(l => +l.q[b] > 0)).map(b => [b, page(b)]);
+  const L = o.lines.filter(l => +l.q[b] > 0), amt = L.reduce((a, l) => a + poN(+l.q[b], l.k, u) * per(l) * (l.c || 0), 0);
+  return {L,
+    head: '<div class="ph"><div class="poL"><img src="img/logo-babytown-po.png" alt="' + esc(co) + '"></div><div class="poT"><h1>PURCHASE ORDER</h1><table class="poM"><tr><th>PO No.</th><td><b>' + esc(poNo(o, b)) + '</b></td></tr><tr><th>Date</th><td>' + dmy(ymd(o.oat || o.at)) + '</td></tr></table></div></div>' +
+      '<div class="poP"><div><h5>Supplier</h5><b>' + esc(o.sup || '–') + '</b></div><div><h5>Deliver to</h5><b>' + esc(co) + ' · ' + esc(b) + '</b></div></div>',
+    /* the top of the next pages of a picture */
+    cont: '<div class="poC"><b>PURCHASE ORDER</b><span><b>' + esc(poNo(o, b)) + '</b> · ' + esc(o.sup || '–') + ' · ' + esc(b) + '</span></div>',
+    th: '<table class="poI"><thead><tr><th class="c">No.</th><th>Barcode</th><th>Product</th><th class="c">Pack</th><th class="n">Quantity</th>' + (c ? '<th class="n">Unit price<br><small>per ' + (u === 'pcs' ? 'piece' : 'carton') + '</small></th><th class="n">Amount</th>' : '') + '</tr></thead><tbody>',
+    row: i => { const l = L[i], T = +l.q[b]; return '<tr><td class="c">' + (i + 1) + '</td><td>' + esc(l.bc) + '</td><td>' + esc(l.n) + '</td><td class="c">' + (l.k > 1 ? nf(l.k) + ' pcs' : '–') + '</td><td class="n"><b>' + poQ(T, l.k, u) + '</b></td>' + (c ? '<td class="n">' + up(l) + '</td><td class="n">' + (l.c > 0 ? usd(poN(T, l.k, u) * per(l) * l.c) : '–') + '</td>' : '') + '</tr>' },
+    tot: '<tr class="poTo"><td colspan="4"><b>Total</b> · ' + pl(L.length, 'product') + '</td><td class="n"><b>' + poTot(o, b) + '</b></td>' + (c ? '<td></td><td class="n"><b>' + usd(amt) + '</b></td>' : '') + '</tr>',
+    end: '</tbody></table>',
+    foot: '<div class="poN"><h5>Note</h5>' + esc(o.note || '') + '</div><div class="poSg"><div><span>Prepared by</span></div><div><span>Approved by</span></div></div>'};
+}
+const poOuts = o => o.br.filter(b => o.lines.some(l => +l.q[b] > 0));
+/* one printed purchase order per outlet: [outlet, html] */
+function poPages(o) {
+  return poOuts(o).map(b => { const p = poBits(o, b);
+    return [b, '<div class="poPg"><table class="poW"><thead><tr><td><div class="poSp"></div></td></tr></thead><tbody><tr><td>' + p.head + p.th + p.L.map((l, i) => p.row(i)).join('') + p.tot + p.end + p.foot + '</td></tr></tbody><tfoot><tr><td><div class="poSp"></div></td></tr></tfoot></table></div>'] });
 }
 function printO(o) {
   $('#pr').innerHTML = poPages(o).map(x => x[1]).join('');
@@ -1241,39 +1258,64 @@ function printO(o) {
   const t = document.title, im = $('#pr img'), go = () => { document.title = o.no + (o.sup ? ' ' + o.sup : ''); window.print(); document.title = t };
   if (im && !im.complete) { im.onload = im.onerror = go } else go();
 }
-/* Picture: each outlet's PO as a picture (the same look as the printed PO) to copy and paste in Telegram, download or share */
+/* Picture: each outlet's PO as A4 pictures (the same look as the printed PO) to copy and paste in Telegram, download or share */
+const A4W = 794, A4H = 1123, A4S = 2560 / 1123;   /* A4 (210 × 297 mm) at 96 dots per inch; the pictures are 1810 × 2560 pixels, the biggest Telegram keeps when a photo is sent in HD */
 let h2cP = null;
 const h2c = () => h2cP || (h2cP = new Promise((ok, no) => { const add = (src, f) => { const sc = document.createElement('script'); sc.src = src; sc.onload = () => window.html2canvas ? ok(window.html2canvas) : f(); sc.onerror = f; document.head.appendChild(sc) };
   add('lib/html2canvas.min.js', () => add('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js', () => { h2cP = null; no(new Error('no html2canvas')) })) }));
+const poBox = () => { const w = document.createElement('div'); w.className = 'po'; w.style.cssText = 'position:absolute;left:-10000px;top:0;width:' + A4W + 'px'; document.body.appendChild(w); return w };
+/* one outlet's PO cut into A4 pages: the table titles come again on each page; the total, note and signatures stay together on the last page */
+async function poA4(o, b) {
+  const p = poBits(o, b), N = p.L.length, m = poBox(); m.classList.add('meas');
+  try {
+    m.innerHTML = p.head; await Promise.all([...m.querySelectorAll('img')].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r })));
+    if (document.fonts) await document.fonts.ready;
+    const pg = (first, R, last) => '<div class="poA4">' + (first ? p.head : p.cont) + p.th + R.map(p.row).join('') + (last ? p.tot : '') + p.end + (last ? p.foot : '') + '</div>';
+    const fits = h => { m.innerHTML = h; return m.firstChild.offsetHeight <= A4H };
+    const out = []; let i = 0;
+    for (;;) {
+      const first = !out.length, R = [];
+      while (i + R.length < N && fits(pg(first, R.concat(i + R.length), false))) R.push(i + R.length);
+      if (!R.length && i < N) R.push(i);   /* a row taller than a page still gets its page */
+      if (i + R.length < N) { out.push(pg(first, R, false)); i += R.length; continue }
+      if (fits(pg(first, R, true))) { out.push(pg(first, R, true)); break }
+      /* the end does not fit under the last rows: move up to 2 rows to the next page with it */
+      const k = R.length - Math.min(2, R.length - 1); out.push(pg(first, R.slice(0, k), false)); i += k;
+      if (i >= N) { out.push(pg(false, [], true)); break }
+    }
+    return out.length > 1 ? out.map((h, k) => h.replace('<div class="poA4">', '<div class="poA4"><div class="poPn">Page ' + (k + 1) + ' of ' + out.length + '</div>')) : out;
+  } finally { m.remove() }
+}
 async function poPic(html) {
-  const w = document.createElement('div'); w.className = 'po'; w.style.cssText = 'position:absolute;left:-10000px;top:0;width:794px'; w.innerHTML = html; document.body.appendChild(w);
+  const w = poBox(); w.innerHTML = html;
   try {
     await Promise.all([...w.querySelectorAll('img')].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r })));
-    if (document.fonts) await document.fonts.ready;
-    const cv = await (await h2c())(w.firstChild, {scale: 2, backgroundColor: '#ffffff', logging: false, windowWidth: 1200});
+    const cv = await (await h2c())(w.firstChild, {scale: A4S, width: A4W, height: A4H, backgroundColor: '#ffffff', logging: false, windowWidth: 1200});
     return await new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error('no picture')), 'image/png'));
   } finally { w.remove() }
 }
-function picO(o) {
-  const P = poPages(o), multi = P.length > 1, share = !!(navigator.canShare && navigator.share);
-  if (!P.length) return toast('Every quantity is 0.', true);
-  box('<h3>PO picture' + (multi ? 's' : '') + '</h3><p>' + (multi ? 'One picture for each shop. Copy one, paste it in Telegram with Ctrl+V, then copy the next.' : 'Copy it, then paste it in Telegram with Ctrl+V.') + '</p>' +
-    '<div class="pim">' + P.map(([b], i) => '<div class="pi1"><div class="pih"><b>' + esc(poNo(o, b)) + '</b><span>' + esc(b) + '</span></div><div class="piw" id="piw' + i + '"><span class="pil">' + ic('clock') + 'Making the picture…</span></div>' +
+async function picO(o) {
+  const O = poOuts(o), share = !!(navigator.canShare && navigator.share);
+  if (!O.length) return toast('Every quantity is 0.', true);
+  const P = []; for (const b of O) { const H = await poA4(o, b); H.forEach((h, k) => P.push({b, h, k: k + 1, n: H.length})) }
+  const many = P.length > 1, tl = x => poNo(o, x.b) + (x.n > 1 ? ' · page ' + x.k + ' of ' + x.n : '');
+  box('<h3>PO picture' + (many ? 's' : '') + '</h3><p>' + (many ? 'A4 pictures, one for each shop' + (P.length > O.length ? ' and page' : '') + '. Copy one, paste it in Telegram with Ctrl+V, then copy the next.' : 'An A4 picture. Copy it, then paste it in Telegram with Ctrl+V.') + '</p>' +
+    '<div class="pim">' + P.map((x, i) => '<div class="pi1"><div class="pih"><b>' + esc(tl(x)) + '</b><span>' + esc(x.b) + '</span></div><div class="piw" id="piw' + i + '"><span class="pil">' + ic('clock') + 'Making the picture…</span></div>' +
       '<div class="pib"><button type="button" class="btn pri" data-pc="' + i + '" disabled>' + ic('file') + 'Copy picture</button><button type="button" class="btn" data-pd="' + i + '" disabled>' + ic('down') + 'Download</button>' + (share ? '<button type="button" class="btn" data-ps="' + i + '" disabled>' + ic('ext') + 'Share</button>' : '') + '</div></div>').join('') + '</div>' +
     '<div class="dact"><button type="button" class="btn" data-close>Close</button></div>', 'w pix');
-  const B = [], U = [], dlg = $('#dlg'), me = dlg.querySelector('.pix'), nm = i => poNo(o, P[i][0]) + (o.sup ? ' ' + o.sup : '') + '.png';
+  const B = [], U = [], dlg = $('#dlg'), me = dlg.querySelector('.pix'), nm = i => poNo(o, P[i].b) + (P[i].n > 1 ? ' page ' + P[i].k : '') + (o.sup ? ' ' + o.sup : '') + '.png';
   /* one after the other, so the first can be copied while the next is still being made */
-  P.reduce((ch, [b, h], i) => ch.then(() => { const p = poPic(h); B[i] = p; return p.then(bl => { const el = $('#piw' + i); if (!el) return; U[i] = URL.createObjectURL(bl); el.innerHTML = '<img src="' + U[i] + '" alt="' + esc(poNo(o, b)) + '">'; el.closest('.pi1').querySelectorAll('[disabled]').forEach(x => x.disabled = false) }, er => { const el = $('#piw' + i); if (el) el.innerHTML = '<span class="pil">' + ic('warn') + 'Could not make the picture. Check the internet, or use Print / PDF.</span>' }) }), Promise.resolve());
+  P.reduce((ch, x, i) => ch.then(() => { if (!me.isConnected) return; const p = poPic(x.h); B[i] = p; return p.then(bl => { const el = $('#piw' + i); if (!el) return; U[i] = URL.createObjectURL(bl); el.innerHTML = '<img src="' + U[i] + '" alt="' + esc(tl(x)) + '">'; el.closest('.pi1').querySelectorAll('[disabled]').forEach(y => y.disabled = false) }, er => { const el = $('#piw' + i); if (el) el.innerHTML = '<span class="pil">' + ic('warn') + 'Could not make the picture. Check the internet, or use Print / PDF.</span>' }) }), Promise.resolve());
   const off = () => { U.forEach(u => u && URL.revokeObjectURL(u)); dlg.removeEventListener('click', on) };
   const on = async e => {
     if (!me.isConnected) return off();
     const c = e.target.closest('[data-pc]'), d = e.target.closest('[data-pd]'), s = e.target.closest('[data-ps]');
     if (c) { const i = +c.dataset.pc;
       try { if (!window.ClipboardItem || !navigator.clipboard || !navigator.clipboard.write) throw 0; await navigator.clipboard.write([new ClipboardItem({'image/png': B[i]})]);
-        c.innerHTML = ic('ok') + 'Copied'; setTimeout(() => { if (c.isConnected) c.innerHTML = ic('file') + 'Copy picture' }, 2500); toast(P[i][0] + ' picture copied. Paste it in Telegram with Ctrl+V.') }
+        c.innerHTML = ic('ok') + 'Copied'; setTimeout(() => { if (c.isConnected) c.innerHTML = ic('file') + 'Copy picture' }, 2500); toast(tl(P[i]) + ' copied. Paste it in Telegram with Ctrl+V.') }
       catch (er) { toast('This browser cannot copy pictures. Press Download' + (share ? ' or Share' : '') + ' instead.', true) } }
     if (d) { const i = +d.dataset.pd, a = document.createElement('a'); a.href = U[i]; a.download = nm(i); document.body.appendChild(a); a.click(); a.remove() }
-    if (s) { const i = +s.dataset.ps; try { const f = new File([await B[i]], nm(i), {type: 'image/png'}); if (!navigator.canShare({files: [f]})) throw 0; await navigator.share({files: [f], title: poNo(o, P[i][0])}) } catch (er) { if (er && er.name === 'AbortError') return; toast('Sharing does not work here. Press Download instead.', true) } }
+    if (s) { const i = +s.dataset.ps; try { const f = new File([await B[i]], nm(i), {type: 'image/png'}); if (!navigator.canShare({files: [f]})) throw 0; await navigator.share({files: [f], title: tl(P[i])}) } catch (er) { if (er && er.name === 'AbortError') return; toast('Sharing does not work here. Press Download instead.', true) } }
   };
   dlg.addEventListener('click', on);
   new MutationObserver((m, ob) => { if (!me.isConnected) { ob.disconnect(); off() } }).observe(dlg, {childList: true, subtree: true});
