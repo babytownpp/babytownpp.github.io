@@ -291,15 +291,27 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .dupL li{border:1px solid #FECDCA;border-left:4px solid #F04438;border-radius:10px;padding:9px 12px;background:#FEF3F2;font-size:13.5px;color:#1D2939}
 .dupL li b{display:block;font-weight:700}.dupL li span{display:block;color:#B42318;font-size:13px;margin-top:3px}.dupL li span b{display:inline;font-weight:800}
 /* PO pictures popup */
-.dbox.pix{max-width:760px}
-.pim{display:grid;gap:14px}
-.pi1{border:1px solid var(--ln);border-radius:16px;padding:12px;background:#FAFBFC}
-.pih{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 8px;font-size:14px}.pih span{color:var(--mut);font-weight:700;font-size:13px}
-.piw{display:grid;place-items:center;min-height:140px;max-height:46vh;overflow:auto;border:1px solid var(--ln);border-radius:10px;background:#fff}
-.piw img{display:block;width:100%;height:auto}
+.dbox.pix{position:fixed;inset:0;max-width:none;margin:0;border-radius:0;box-shadow:none}
+.dbox.pix .b{display:grid;grid-template-columns:290px minmax(0,1fr);height:100%;padding:0}
+.pvL{display:flex;flex-direction:column;gap:16px;min-height:0;overflow-y:auto;padding:22px 20px;border-right:1px solid var(--ln)}
+.dbox.pix h3{margin:0;font-size:20px}
+.pvI,.pvA,.pvM{display:grid;gap:8px}.pvM{padding-top:16px;border-top:1px solid var(--ln)}
+.pvB{border:1px solid var(--ln);border-radius:12px;padding:10px 12px;background:#fff;font:inherit;font-size:14px;color:var(--ink);text-align:left;cursor:pointer}
+.pvB b,.pvB span{display:block}.pvB span{margin-top:1px;color:var(--mut);font-size:12.5px}
+.pvB[aria-current="true"]{border-color:var(--brand);background:var(--brand2);box-shadow:inset 0 0 0 1px var(--brand)}
+.pvX{margin-top:auto}
+.pvR{display:grid;gap:22px;justify-items:center;align-content:start;min-height:0;overflow:auto;padding:22px 26px;background:#E4E7EC}
+.pvR:focus-visible{outline-offset:-2px}
+.pvP{display:grid;place-items:center;width:100%;max-width:1100px;aspect-ratio:1810/2560;background:#fff;box-shadow:0 2px 10px rgba(16,24,40,.18)}
+.pvP img{display:block;width:100%;height:auto}
 .pil{display:inline-flex;align-items:center;gap:8px;padding:20px;color:var(--mut);font-size:13.5px;text-align:center}.pil .i{width:18px;height:18px}
-.pib{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pib .btn,.pia .btn{flex:1 1 0;min-width:max-content}
-.pia{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}
+@media(max-width:760px){
+  .dbox.pix .b{grid-template:"h x" auto "i i" auto "r r" minmax(0,1fr) "a a" auto "m m" auto/minmax(0,1fr) auto;gap:10px 8px;padding:12px 0}
+  .pvL{display:contents}.dbox.pix h3{grid-area:h;align-self:center;padding-left:14px;font-size:18px}.pvX{grid-area:x;margin:0 14px 0 0}
+  .pvI{grid-area:i;display:flex;overflow-x:auto;padding:1px 14px}.pvB{flex:1 0 auto;padding:7px 12px;font-size:13px}
+  .pvR{grid-area:r;padding:12px;gap:12px}
+  .pvA,.pvM{display:flex;padding:0 14px;border:0}.pvA{grid-area:a}.pvM{grid-area:m}.pvA .btn,.pvM .btn{flex:1 1 auto;padding-left:8px;padding-right:8px;font-size:13px}
+}
 .calc{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0 4px}
 .calc th{font-size:12.5px;font-weight:700;color:var(--mut);text-align:right;padding:6px 8px;border-bottom:1px solid var(--ln)}
 .calc th:first-child,.calc td:first-child{text-align:left;padding-left:0}
@@ -1341,29 +1353,36 @@ async function picO(o) {
   if (!O.length) return toast('Every quantity is 0.', true);
   const P = []; for (const b of O) { const H = await poA4(o, b); H.forEach((h, k) => P.push({b, h, k: k + 1, n: H.length})) }
   const many = P.length > 1, tl = x => poNo(o, x.b) + (x.n > 1 ? ' · page ' + x.k + ' of ' + x.n : '');
-  box('<h3>PO picture' + (many ? 's' : '') + '</h3>' +
-    (many ? '<div class="pia"><button type="button" class="btn" data-pa="d" disabled>' + ic('down') + 'Download all ' + P.length + '</button>' + (share ? '<button type="button" class="btn" data-pa="s" disabled>' + ic('ext') + 'Share all ' + P.length + '</button>' : '') + '</div>' : '') +
-    '<div class="pim">' + P.map((x, i) => '<div class="pi1"><div class="pih"><b>' + esc(tl(x)) + '</b><span>' + esc(x.b) + '</span></div><div class="piw" id="piw' + i + '"><span class="pil">' + ic('clock') + 'Making the picture…</span></div>' +
-      '<div class="pib"><button type="button" class="btn" data-pd="' + i + '" disabled>' + ic('down') + 'Download</button><button type="button" class="btn pri" data-pc="' + i + '" disabled>' + ic('file') + 'Copy picture</button>' + (share ? '<button type="button" class="btn" data-ps="' + i + '" disabled>' + ic('ext') + 'Share</button>' : '') + '</div></div>').join('') + '</div>' +
-    '<div class="dact"><button type="button" class="btn" data-close>Close</button></div>', 'w pix');
+  /* full screen like a print page: the buttons on the left work on the picture in view, all pictures are on the right */
+  box('<div class="pvL"><h3>PO picture' + (many ? 's' : '') + '</h3><div class="pvI">' + P.map((x, i) => '<button type="button" class="pvB" data-pg="' + i + '" aria-current="' + !i + '"><b>' + esc(poNo(o, x.b)) + '</b><span>' + esc(x.b) + (x.n > 1 ? ' · page ' + x.k + ' of ' + x.n : '') + '</span></button>').join('') + '</div>' +
+    '<div class="pvA"><button type="button" class="btn" data-pd disabled>' + ic('down') + 'Download</button><button type="button" class="btn pri" data-pc disabled>' + ic('file') + 'Copy picture</button>' + (share ? '<button type="button" class="btn" data-ps disabled>' + ic('ext') + 'Share</button>' : '') + '</div>' +
+    (many ? '<div class="pvM"><button type="button" class="btn" data-pa="d" disabled>' + ic('down') + 'Download all ' + P.length + '</button>' + (share ? '<button type="button" class="btn" data-pa="s" disabled>' + ic('ext') + 'Share all ' + P.length + '</button>' : '') + '</div>' : '') +
+    '<button type="button" class="btn pvX" data-close>Close</button></div>' +
+    '<div class="pvR" tabindex="0" aria-label="Pictures">' + P.map((x, i) => '<div class="pvP" id="piw' + i + '"><span class="pil">' + ic('clock') + 'Making the picture…</span></div>').join('') + '</div>', 'pix');
   const B = [], U = [], dlg = $('#dlg'), me = dlg.querySelector('.pix'), nm = i => poNo(o, P[i].b) + (P[i].n > 1 ? ' page ' + P[i].k : '') + (o.sup ? ' ' + o.sup : '') + '.png';
+  /* cur = the picture in view, the one the buttons on the left work on */
+  let cur = 0, hold = 0; const R = me.querySelector('.pvR'), pg = i => me.querySelector('#piw' + i);
+  const show = i => { if (i !== cur) me.querySelector('[data-pc]').innerHTML = ic('file') + 'Copy picture'; cur = i; me.querySelectorAll('.pvB').forEach((y, k) => y.setAttribute('aria-current', String(k === i))); me.querySelectorAll('.pvA .btn').forEach(y => y.disabled = !U[i]) };
+  R.addEventListener('scroll', () => { if (Date.now() < hold) return; const v = R.getBoundingClientRect(), see = i => { const r = pg(i).getBoundingClientRect(); return Math.min(r.bottom, v.bottom) - Math.max(r.top, v.top) }; let m = cur; P.forEach((x, i) => { if (see(i) > see(m) + 1) m = i }); if (m !== cur) show(m) });
+  R.focus({preventScroll: true});
   /* one after the other, so the first can be copied while the next is still being made */
-  const done = P.reduce((ch, x, i) => ch.then(() => { if (!me.isConnected) return; const p = poPic(x.h); B[i] = p; return p.then(bl => { const el = $('#piw' + i); if (!el) return; U[i] = URL.createObjectURL(bl); el.innerHTML = '<img src="' + U[i] + '" alt="' + esc(tl(x)) + '">'; el.closest('.pi1').querySelectorAll('[disabled]').forEach(y => y.disabled = false) }, er => { const el = $('#piw' + i); if (el) el.innerHTML = '<span class="pil">' + ic('warn') + 'Could not make the picture. Check the internet, or use Print / PDF.</span>' }) }), Promise.resolve());
+  const done = P.reduce((ch, x, i) => ch.then(() => { if (!me.isConnected) return; const p = poPic(x.h); B[i] = p; return p.then(bl => { const el = pg(i); if (!me.isConnected) return; U[i] = URL.createObjectURL(bl); el.innerHTML = '<img src="' + U[i] + '" alt="' + esc(tl(x)) + '">'; if (i === cur) show(i) }, er => { pg(i).innerHTML = '<span class="pil">' + ic('warn') + 'Could not make the picture. Check the internet, or use Print / PDF.</span>' }) }), Promise.resolve());
   done.then(() => { if (me.isConnected && U.filter(Boolean).length === P.length) me.querySelectorAll('[data-pa]').forEach(y => y.disabled = false) });
   const off = () => { U.forEach(u => u && URL.revokeObjectURL(u)); dlg.removeEventListener('click', on) };
   const dl = i => { const a = document.createElement('a'); a.href = U[i]; a.download = nm(i); document.body.appendChild(a); a.click(); a.remove() };
   const on = async e => {
     if (!me.isConnected) return off();
-    const c = e.target.closest('[data-pc]'), d = e.target.closest('[data-pd]'), s = e.target.closest('[data-ps]'), a = e.target.closest('[data-pa]');
+    const c = e.target.closest('[data-pc]'), d = e.target.closest('[data-pd]'), s = e.target.closest('[data-ps]'), a = e.target.closest('[data-pa]'), g = e.target.closest('[data-pg]');
+    if (g) { const i = +g.dataset.pg; hold = Date.now() + 200; R.scrollTop += pg(i).getBoundingClientRect().top - R.getBoundingClientRect().top - 12; show(i) }
     /* all pictures at once: a browser can copy only one picture at a time, so these download or share them together */
     if (a && a.dataset.pa === 'd') { P.forEach((x, i) => setTimeout(() => dl(i), i * 400)); toast('Downloading ' + P.length + ' pictures. If the browser asks, allow it to download several files.') }
     if (a && a.dataset.pa === 's') { try { const F = await Promise.all(P.map(async (x, i) => new File([await B[i]], nm(i), {type: 'image/png'}))); if (!navigator.canShare({files: F})) throw 0; await navigator.share({files: F, title: o.no + (o.sup ? ' · ' + o.sup : '')}) } catch (er) { if (er && er.name === 'AbortError') return; toast('Sharing does not work here. Press Download all instead.', true) } }
-    if (c) { const i = +c.dataset.pc;
+    if (c) { const i = cur;
       try { if (!window.ClipboardItem || !navigator.clipboard || !navigator.clipboard.write) throw 0; await navigator.clipboard.write([new ClipboardItem({'image/png': B[i]})]);
         c.innerHTML = ic('ok') + 'Copied'; setTimeout(() => { if (c.isConnected) c.innerHTML = ic('file') + 'Copy picture' }, 2500); toast(tl(P[i]) + ' copied. Paste it in Telegram with Ctrl+V.') }
       catch (er) { toast('This browser cannot copy pictures. Press Download' + (share ? ' or Share' : '') + ' instead.', true) } }
-    if (d) dl(+d.dataset.pd);
-    if (s) { const i = +s.dataset.ps; try { const f = new File([await B[i]], nm(i), {type: 'image/png'}); if (!navigator.canShare({files: [f]})) throw 0; await navigator.share({files: [f], title: tl(P[i])}) } catch (er) { if (er && er.name === 'AbortError') return; toast('Sharing does not work here. Press Download instead.', true) } }
+    if (d) dl(cur);
+    if (s) { const i = cur; try { const f = new File([await B[i]], nm(i), {type: 'image/png'}); if (!navigator.canShare({files: [f]})) throw 0; await navigator.share({files: [f], title: tl(P[i])}) } catch (er) { if (er && er.name === 'AbortError') return; toast('Sharing does not work here. Press Download instead.', true) } }
   };
   dlg.addEventListener('click', on);
   new MutationObserver((m, ob) => { if (!me.isConnected) { ob.disconnect(); off() } }).observe(dlg, {childList: true, subtree: true});
