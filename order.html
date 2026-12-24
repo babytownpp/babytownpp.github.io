@@ -293,7 +293,8 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .piw{display:grid;place-items:center;min-height:140px;max-height:46vh;overflow:auto;border:1px solid var(--ln);border-radius:10px;background:#fff}
 .piw img{display:block;width:100%;height:auto}
 .pil{display:inline-flex;align-items:center;gap:8px;padding:20px;color:var(--mut);font-size:13.5px;text-align:center}.pil .i{width:18px;height:18px}
-.pib{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pib .btn{flex:1 1 0}
+.pib{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pib .btn,.pia .btn{flex:1 1 0;min-width:max-content}
+.pia{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}
 .calc{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0 4px}
 .calc th{font-size:12.5px;font-weight:700;color:var(--mut);text-align:right;padding:6px 8px;border-bottom:1px solid var(--ln)}
 .calc th:first-child,.calc td:first-child{text-align:left;padding-left:0}
@@ -1299,22 +1300,28 @@ async function picO(o) {
   if (!O.length) return toast('Every quantity is 0.', true);
   const P = []; for (const b of O) { const H = await poA4(o, b); H.forEach((h, k) => P.push({b, h, k: k + 1, n: H.length})) }
   const many = P.length > 1, tl = x => poNo(o, x.b) + (x.n > 1 ? ' · page ' + x.k + ' of ' + x.n : '');
-  box('<h3>PO picture' + (many ? 's' : '') + '</h3><p>' + (many ? 'A4 pictures, one for each shop' + (P.length > O.length ? ' and page' : '') + '. Copy one, paste it in Telegram with Ctrl+V, then copy the next.' : 'An A4 picture. Copy it, then paste it in Telegram with Ctrl+V.') + '</p>' +
+  box('<h3>PO picture' + (many ? 's' : '') + '</h3>' +
+    (many ? '<div class="pia"><button type="button" class="btn" data-pa="d" disabled>' + ic('down') + 'Download all ' + P.length + '</button>' + (share ? '<button type="button" class="btn" data-pa="s" disabled>' + ic('ext') + 'Share all ' + P.length + '</button>' : '') + '</div>' : '') +
     '<div class="pim">' + P.map((x, i) => '<div class="pi1"><div class="pih"><b>' + esc(tl(x)) + '</b><span>' + esc(x.b) + '</span></div><div class="piw" id="piw' + i + '"><span class="pil">' + ic('clock') + 'Making the picture…</span></div>' +
       '<div class="pib"><button type="button" class="btn" data-pd="' + i + '" disabled>' + ic('down') + 'Download</button><button type="button" class="btn pri" data-pc="' + i + '" disabled>' + ic('file') + 'Copy picture</button>' + (share ? '<button type="button" class="btn" data-ps="' + i + '" disabled>' + ic('ext') + 'Share</button>' : '') + '</div></div>').join('') + '</div>' +
     '<div class="dact"><button type="button" class="btn" data-close>Close</button></div>', 'w pix');
   const B = [], U = [], dlg = $('#dlg'), me = dlg.querySelector('.pix'), nm = i => poNo(o, P[i].b) + (P[i].n > 1 ? ' page ' + P[i].k : '') + (o.sup ? ' ' + o.sup : '') + '.png';
   /* one after the other, so the first can be copied while the next is still being made */
-  P.reduce((ch, x, i) => ch.then(() => { if (!me.isConnected) return; const p = poPic(x.h); B[i] = p; return p.then(bl => { const el = $('#piw' + i); if (!el) return; U[i] = URL.createObjectURL(bl); el.innerHTML = '<img src="' + U[i] + '" alt="' + esc(tl(x)) + '">'; el.closest('.pi1').querySelectorAll('[disabled]').forEach(y => y.disabled = false) }, er => { const el = $('#piw' + i); if (el) el.innerHTML = '<span class="pil">' + ic('warn') + 'Could not make the picture. Check the internet, or use Print / PDF.</span>' }) }), Promise.resolve());
+  const done = P.reduce((ch, x, i) => ch.then(() => { if (!me.isConnected) return; const p = poPic(x.h); B[i] = p; return p.then(bl => { const el = $('#piw' + i); if (!el) return; U[i] = URL.createObjectURL(bl); el.innerHTML = '<img src="' + U[i] + '" alt="' + esc(tl(x)) + '">'; el.closest('.pi1').querySelectorAll('[disabled]').forEach(y => y.disabled = false) }, er => { const el = $('#piw' + i); if (el) el.innerHTML = '<span class="pil">' + ic('warn') + 'Could not make the picture. Check the internet, or use Print / PDF.</span>' }) }), Promise.resolve());
+  done.then(() => { if (me.isConnected && U.filter(Boolean).length === P.length) me.querySelectorAll('[data-pa]').forEach(y => y.disabled = false) });
   const off = () => { U.forEach(u => u && URL.revokeObjectURL(u)); dlg.removeEventListener('click', on) };
+  const dl = i => { const a = document.createElement('a'); a.href = U[i]; a.download = nm(i); document.body.appendChild(a); a.click(); a.remove() };
   const on = async e => {
     if (!me.isConnected) return off();
-    const c = e.target.closest('[data-pc]'), d = e.target.closest('[data-pd]'), s = e.target.closest('[data-ps]');
+    const c = e.target.closest('[data-pc]'), d = e.target.closest('[data-pd]'), s = e.target.closest('[data-ps]'), a = e.target.closest('[data-pa]');
+    /* all pictures at once: a browser can copy only one picture at a time, so these download or share them together */
+    if (a && a.dataset.pa === 'd') { P.forEach((x, i) => setTimeout(() => dl(i), i * 400)); toast('Downloading ' + P.length + ' pictures. If the browser asks, allow it to download several files.') }
+    if (a && a.dataset.pa === 's') { try { const F = await Promise.all(P.map(async (x, i) => new File([await B[i]], nm(i), {type: 'image/png'}))); if (!navigator.canShare({files: F})) throw 0; await navigator.share({files: F, title: o.no + (o.sup ? ' · ' + o.sup : '')}) } catch (er) { if (er && er.name === 'AbortError') return; toast('Sharing does not work here. Press Download all instead.', true) } }
     if (c) { const i = +c.dataset.pc;
       try { if (!window.ClipboardItem || !navigator.clipboard || !navigator.clipboard.write) throw 0; await navigator.clipboard.write([new ClipboardItem({'image/png': B[i]})]);
         c.innerHTML = ic('ok') + 'Copied'; setTimeout(() => { if (c.isConnected) c.innerHTML = ic('file') + 'Copy picture' }, 2500); toast(tl(P[i]) + ' copied. Paste it in Telegram with Ctrl+V.') }
       catch (er) { toast('This browser cannot copy pictures. Press Download' + (share ? ' or Share' : '') + ' instead.', true) } }
-    if (d) { const i = +d.dataset.pd, a = document.createElement('a'); a.href = U[i]; a.download = nm(i); document.body.appendChild(a); a.click(); a.remove() }
+    if (d) dl(+d.dataset.pd);
     if (s) { const i = +s.dataset.ps; try { const f = new File([await B[i]], nm(i), {type: 'image/png'}); if (!navigator.canShare({files: [f]})) throw 0; await navigator.share({files: [f], title: tl(P[i])}) } catch (er) { if (er && er.name === 'AbortError') return; toast('Sharing does not work here. Press Download instead.', true) } }
   };
   dlg.addEventListener('click', on);
