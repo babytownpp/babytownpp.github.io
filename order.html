@@ -302,8 +302,8 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .pia{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}
 /* on a computer the PO pictures fill the screen, like a print page */
 .dbox.big{position:fixed;inset:0;max-width:none;margin:0;border-radius:0;box-shadow:none}
-.dbox.big .b{display:grid;grid-template-columns:290px minmax(0,1fr);height:100%;padding:0}
-.pvL{display:flex;flex-direction:column;gap:16px;min-height:0;overflow-y:auto;padding:22px 20px;border-right:1px solid var(--ln)}
+.dbox.big .b{display:grid;grid-template-columns:clamp(300px,23.5vw,410px) minmax(0,1fr);height:100%;padding:0}
+.pvL{display:flex;flex-direction:column;gap:16px;min-height:0;overflow-y:auto;padding:24px 26px;border-right:1px solid var(--ln)}
 .dbox.big h3{margin:0;font-size:20px}
 .pvI,.pvA,.pvM{display:grid;gap:8px}.pvM{padding-top:16px;border-top:1px solid var(--ln)}
 .pvB{border:1px solid var(--ln);border-radius:12px;padding:10px 12px;background:#fff;font:inherit;font-size:14px;color:var(--ink);text-align:left;cursor:pointer}
