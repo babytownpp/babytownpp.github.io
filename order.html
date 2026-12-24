@@ -124,6 +124,21 @@ h1 .km{font-size:15px;font-weight:600;color:var(--mut);letter-spacing:0;margin-l
 .sel select{-webkit-appearance:none;appearance:none;width:100%;height:42px;padding:0 34px 0 12px;border:1px solid #d0d5dd;border-radius:12px;background:#fff;font-size:14px;cursor:pointer;text-overflow:ellipsis}
 .sel select:focus{outline:none;border-color:#7FD4D5;box-shadow:0 0 0 3px rgba(111,174,175,.14)}
 .sel.on select{border-color:var(--ac3);background:var(--ac2);font-weight:700;color:#1D2939}
+/* Supplier: a box you can type in; the list under it keeps only the suppliers with those letters */
+.pk input{width:100%;height:42px;padding:0 34px 0 12px;border:1px solid #d0d5dd;border-radius:12px;background:#fff;font:inherit;font-size:14px;color:var(--ink);text-overflow:ellipsis}
+.pk input::placeholder{color:var(--ink);opacity:1}
+.pk input:focus{outline:none;border-color:#7FD4D5;box-shadow:0 0 0 3px rgba(111,174,175,.14)}
+.pk input:focus::placeholder{color:#98a2b3}
+.pk.on input{border-color:var(--ac3);background:var(--ac2);font-weight:700;color:#1D2939}
+.pk.on input:focus{background:#fff;font-weight:400}
+.pk.op::after{transform:rotate(225deg);margin-top:-2px}
+.pk::after{top:21px}
+.pkl{margin-top:6px;max-height:320px;overflow:auto;overscroll-behavior:contain;padding:4px;border:1px solid var(--ln);border-radius:12px;background:#fff;box-shadow:0 10px 24px -12px rgba(16,24,40,.25);scrollbar-width:thin}
+.pko{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:6px 10px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;font-size:13.5px;line-height:1.3;text-align:left;cursor:pointer}
+.pko span{flex:1;min-width:0}.pko mark{background:#FFF1B8;color:inherit;border-radius:3px;padding:0 1px}
+.pko em{flex:none;font-style:normal;font-size:12px;font-weight:700;color:var(--mut)}
+.pko:hover,.pko.hi{background:#F1F8F8}.pko.on{font-weight:800}.pko.on::after{content:"✓";color:#0E7C7E;font-weight:800}
+.pke{padding:10px 10px 12px;color:var(--mut);font-size:13px}
 .sl{display:flex;flex-direction:column;gap:2px}
 .si{display:flex;align-items:center;gap:10px;width:100%;min-height:38px;padding:0 10px;border:0;border-radius:9px;background:none;font-size:14px;color:var(--ink2);text-align:left}
 .si i{width:9px;height:9px;border-radius:50%;background:#98a2b3;flex:none}
@@ -715,7 +730,7 @@ table.lsx tr.lsL .sll{border:1px solid var(--ln);border-radius:12px;overflow:hid
     <div class="lay">
       <aside class="fp" id="sFp" aria-label="Filters">
         <div class="fs fq"><h4>Search<button type="button" class="clr" id="sClr" title="Reset filters" aria-label="Reset filters"><svg class="i"><use href="#i-undo"/></svg></button></h4><div class="qs"><svg class="i"><use href="#i-search"/></svg><input type="search" id="sQ" placeholder="Product or barcode" aria-label="Search product or barcode" autocomplete="off"></div><button type="button" class="btn ftg" id="sFtg">Filters</button></div>
-        <div class="fs"><h4>Supplier</h4><div class="sel" id="sSupW"><select id="sSup" aria-label="Supplier"></select></div></div>
+        <div class="fs"><h4>Supplier</h4><div class="sel pk" id="sSupW"><input id="sSup" type="text" role="combobox" aria-label="Supplier" aria-expanded="false" aria-autocomplete="list" aria-controls="sSupL" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="All suppliers"><div class="pkl" id="sSupL" role="listbox" aria-label="Suppliers" hidden></div></div></div>
         <div class="fs st"><h4>Status</h4><div class="sl" id="sSt" role="radiogroup" aria-label="Status"></div></div>
         <div class="fs"><h4>Group</h4><div class="sel" id="sGrpW"><select id="sGrp" aria-label="Group"></select></div></div>
         <div class="fs"><h4>ABC</h4><div class="sg3" id="sAbc" role="radiogroup" aria-label="ABC class"></div></div>
@@ -735,7 +750,7 @@ table.lsx tr.lsL .sll{border:1px solid var(--ln);border-radius:12px;overflow:hid
       <aside class="fp" id="oFp" aria-label="Filters">
         <div class="fs fq"><h4>Search</h4><div class="qs"><svg class="i"><use href="#i-search"/></svg><input type="search" id="oQ" placeholder="Order no., product, barcode" aria-label="Search orders" autocomplete="off"></div><button type="button" class="btn ftg" id="oFtg">Filters</button></div>
         <div class="fs st"><h4>Status</h4><div class="sl" id="oSt" role="radiogroup" aria-label="Status"></div></div>
-        <div class="fs"><h4>Supplier</h4><div class="sel" id="oSupW"><select id="oSup" aria-label="Supplier"></select></div></div>
+        <div class="fs"><h4>Supplier</h4><div class="sel pk" id="oSupW"><input id="oSup" type="text" role="combobox" aria-label="Supplier" aria-expanded="false" aria-autocomplete="list" aria-controls="oSupL" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="All suppliers"><div class="pkl" id="oSupL" role="listbox" aria-label="Suppliers" hidden></div></div></div>
       </aside>
       <div>
         <header class="hd"><div><h1>Orders<span class="km">បញ្ជីកម្មង់</span></h1></div></header>
@@ -845,7 +860,7 @@ function renderSuggest() {
   all.forEach(r => { if (r.st === 'skip') return; if (!r.sup) { none++; return } seen.set(r.sup, 1); if (r.st === 'now') need.set(r.sup, (need.get(r.sup) || 0) + 1) });
   const sel = (el, v, opts) => { const h = opts.map(o => '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>').join(''); if (el._h !== h) { el.innerHTML = h; el._h = h } el.value = v; el.parentNode.classList.toggle('on', !!v) };
   const names = [...seen.keys()].sort((a, b) => a.localeCompare(b)); if (F.sup && F.sup !== '-' && !seen.has(F.sup)) names.push(F.sup);
-  sel($('#sSup'), F.sup, [['', 'All suppliers']].concat(names.map(n => [n, n + (need.get(n) ? ' (' + need.get(n) + ')' : '')]), none || F.sup === '-' ? [['-', 'No supplier (' + none + ')']] : []));
+  pick($('#sSup'), F.sup, [['', 'All suppliers']].concat(names.map(n => [n, n, need.get(n) || '', need.get(n) ? need.get(n) + ' to order now' : '']), none || F.sup === '-' ? [['-', 'No supplier', none || '', none ? none + ' products without a supplier' : '']] : []));
   sel($('#sGrp'), F.grp, [['', 'All groups']].concat([...new Set(all.map(r => r.it.group || 'No group'))].sort((a, b) => a.localeCompare(b)).map(g => [g, g])));
   $('#sAbc').innerHTML = ['', 'A', 'B', 'C'].map(k => '<button type="button" role="radio" data-abc="' + k + '" aria-checked="' + (F.abc === k) + '"' + (k ? ' title="' + CLS[k] + ' moving"' : '') + '>' + (k || 'All') + '</button>').join('');
   $('#sSort').value = F.sort; const sc = colOf(F.sort), dirT = F.dir > 0 ? 'low to high' : 'high to low';
@@ -947,10 +962,42 @@ $('#sTbl').addEventListener('change', e => {
 });
 $('#sTbl').addEventListener('input', e => { if (!e.target.matches('[data-q]')) return; const r = rowOf(+e.target.closest('tr').dataset.p); setQty(r.pid, (parseFloat(e.target.value) || 0) * r.pack, true) });
 $('#sTbl').addEventListener('focusin', e => { if (e.target.matches('[data-q]')) e.target.select() });
+/* the Supplier box: type a few letters (for example DKSH) and the list keeps only the suppliers that have them; Enter or a tap chooses.
+   options: [value, name, number on the right, tip for the number] */
+function pick(el, v, opts) {
+  el._o = opts; el._v = v; el.parentNode.classList.toggle('on', !!v);
+  if (document.activeElement === el) return pkList(el);
+  const o = opts.find(x => x[0] === v); el.value = v && o ? o[1] : v === '-' ? 'No supplier' : v || '';
+}
+function pkList(el) {
+  const L = el.parentNode.querySelector('.pkl'), q = norm(el._q || '').trim(), W = q.split(/\s+/).filter(Boolean);
+  const M = (el._o || []).filter(o => !W.length ? true : o[0] !== '' && W.every(w => norm(o[1]).includes(w)));
+  el._m = M; if (el._i == null || el._i >= M.length) el._i = W.length && M.length ? 0 : -1;
+  const hl = t => { let h = esc(t); if (q) { const i = norm(t).indexOf(W[0]); if (i >= 0) h = esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + W[0].length)) + '</mark>' + esc(t.slice(i + W[0].length)) } return h };
+  L.innerHTML = M.length ? M.map((o, i) => '<button type="button" role="option" tabindex="-1" id="' + el.id + 'O' + i + '" class="pko' + (o[0] === el._v ? ' on' : '') + (i === el._i ? ' hi' : '') + '" data-v="' + esc(o[0]) + '" aria-selected="' + (o[0] === el._v) + '"><span>' + hl(o[1]) + '</span>' + (o[2] !== '' && o[2] != null ? '<em' + (o[3] ? ' title="' + esc(o[3]) + '"' : '') + '>' + nf(o[2]) + '</em>' : '') + '</button>').join('') : '<div class="pke">No supplier has “' + esc(el._q.trim()) + '”</div>';
+  L.hidden = false; el.parentNode.classList.add('op'); el.setAttribute('aria-expanded', 'true');
+  if (el._i >= 0) { el.setAttribute('aria-activedescendant', el.id + 'O' + el._i); const b = L.children[el._i]; if (b) b.scrollIntoView({block: 'nearest'}) } else el.removeAttribute('aria-activedescendant');
+}
+function pkClose(el) { const L = el.parentNode.querySelector('.pkl'); L.hidden = true; L.innerHTML = ''; el.parentNode.classList.remove('op'); el.setAttribute('aria-expanded', 'false'); el.removeAttribute('aria-activedescendant'); el._q = ''; el._i = null }
+function pickOn(el, cb) {
+  const L = el.parentNode.querySelector('.pkl'), done = v => { pkClose(el); el.blur(); if (v !== el._v) cb(v); else pick(el, el._v, el._o) };
+  el.addEventListener('focus', () => { el._q = ''; el._i = null; el.value = ''; el.placeholder = 'Type a supplier name'; pkList(el) });
+  el.addEventListener('click', () => { if (L.hidden) pkList(el) });
+  el.addEventListener('input', () => { el._q = el.value; el._i = null; pkList(el) });
+  el.addEventListener('blur', () => { pkClose(el); el.placeholder = 'All suppliers'; pick(el, el._v, el._o) });
+  el.addEventListener('keydown', e => {
+    const M = el._m || [];
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (L.hidden) return pkList(el); if (M.length) { el._i = ((el._i == null ? -1 : el._i) + (e.key === 'ArrowDown' ? 1 : -1) + M.length) % M.length; pkList(el) } }
+    else if (e.key === 'Enter') { e.preventDefault(); const o = M[el._i >= 0 ? el._i : 0]; if (o && (el._i >= 0 || el._q.trim())) done(o[0]) }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); done(el._v) }
+  });
+  L.addEventListener('mousedown', e => e.preventDefault());   /* keeps the typing box open while a name is chosen */
+  L.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) done(b.dataset.v) });
+}
 const setF = (k, v) => { F[k] = v; F.n = 100; renderSuggest() };
 $('#sKp').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b) setF('st', b.dataset.st) });
 $('#sSt').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b) setF('st', b.dataset.st) });
-$('#sSup').addEventListener('change', e => setF('sup', e.target.value));
+pickOn($('#sSup'), v => setF('sup', v));
 $('#sGrp').addEventListener('change', e => setF('grp', e.target.value));
 $('#sAbc').addEventListener('click', e => { const b = e.target.closest('[data-abc]'); if (b) setF('abc', b.dataset.abc) });
 $('#sSort').addEventListener('change', e => { const c = colOf(e.target.value); F.dir = c ? c[2] : 1; setF('sort', e.target.value) });
@@ -1084,15 +1131,15 @@ function renderOrders() {
   if (!OF.st && ordOk) OF.st = all.some(x => eff(x) === 'draft') ? 'draft' : 'ordered';
   const nLate = A.filter(isLate).length;
   $('#oSt').innerHTML = OST.map(s => '<button type="button" role="radio" class="si c-' + ({draft: 'x', ordered: 'way', done: 'ok'}[s[0]] || 'dead') + '" data-st="' + s[0] + '" aria-checked="' + (OF.st === s[0]) + '"><i></i><span>' + s[1] + (s[0] === 'ordered' && nLate ? '<b class="slt"> · ' + nf(nLate) + ' late</b>' : '') + '</span><em>' + A.filter(x => oIn(x, s[0])).length + '</em></button>').join('');
-  const h = '<option value="">All suppliers</option>' + [...new Set(all.map(x => x.sup || '-'))].sort().map(n => '<option value="' + esc(n) + '">' + esc(n === '-' ? 'No supplier' : n) + '</option>').join('');
-  if ($('#oSup')._h !== h) { $('#oSup').innerHTML = h; $('#oSup')._h = h } $('#oSup').value = OF.sup; $('#oSupW').classList.toggle('on', !!OF.sup);
+  { const n = new Map(); all.forEach(x => n.set(x.sup || '-', (n.get(x.sup || '-') || 0) + 1));
+    pick($('#oSup'), OF.sup, [['', 'All suppliers']].concat([...n.keys()].sort((a, b) => (a === '-') - (b === '-') || a.localeCompare(b)).map(k => [k, k === '-' ? 'No supplier' : k, n.get(k), pl(n.get(k), 'order')]))) }
   const L = A.filter(x => oIn(x, OF.st)).sort((a, b) => OF.st === 'ordered' ? isLate(b) - isLate(a) : 0), c = can('od.cost'); $('#oCnt').textContent = ordOk ? pl(L.length, 'order') : '';
   if (!L.length) { $('#oTbl').innerHTML = '<tbody><tr style="display:table-row"><td class="emp" style="cursor:default;text-align:center!important">' + (ordOk ? ic('file') + '<b>No orders here</b>Tick products in Suggest order, then press Create order.' : ic('clock') + '<b>Loading…</b>') + '</td></tr></tbody>'; return }
   $('#oTbl').innerHTML = '<thead><tr><th>Order</th><th>Supplier</th><th>Outlet</th><th>Status</th><th>Deliver by</th><th class="n">Products</th><th class="n">Pieces</th>' + (c ? '<th class="n">Amount</th>' : '') + '</tr></thead><tbody>' +
     L.map(x => '<tr data-o="' + x.id + '"><td><span class="ono">' + esc(x.no) + '</span><small>' + at(x.at) + ' · ' + esc(x.by) + '</small></td><td><b class="v">' + esc(x.sup || 'No supplier') + '</b></td><td data-l="Outlet">' + x.br.map(esc).join(', ') + '</td><td>' + oPill(x) + dlvH(x) + '</td><td data-l="Deliver by">' + (dmy(x.exp) || '–') + '</td><td class="n" data-l="Products">' + x.lines.length + '</td><td class="n" data-l="Pieces">' + nf(oPcs(x)) + '</td>' + (c ? '<td class="n" data-l="Amount"><b class="v">' + (oAmt(x) ? usd(oAmt(x)) : '–') + '</b></td>' : '') + '</tr>').join('') + '</tbody>';
 }
 $('#oSt').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b) { OF.st = b.dataset.st; renderOrders() } });
-$('#oSup').addEventListener('change', e => { OF.sup = e.target.value; renderOrders() });
+pickOn($('#oSup'), v => { OF.sup = v; renderOrders() });
 $('#oQ').addEventListener('input', e => { OF.q = e.target.value; if (OF.q && OF.st !== 'all') OF.st = 'all'; renderOrders() });
 $('#oTbl').addEventListener('click', e => { const t = e.target.closest('[data-o]'); if (t) go('orders/' + t.dataset.o) });
 /* what the shops wrote when the goods arrived (Shop app → Deliveries) */
