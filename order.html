@@ -1155,24 +1155,24 @@ async function makeOrders() {
       (one ? nm(D[0]) + ' is still a draft. Add ' + (by.size > 1 ? 'the ' + (D[0].sup || 'no supplier') + ' products' : pl(by.get(D[0].sup || '').length, 'product')) + ' to it' : D.map(nm).join(', ') + ' are still drafts. Add the products to them') + ', or make a new order?',
       [{v: 1, label: one ? 'Add to ' + D[0].no : 'Add to the drafts', cls: 'pri'}, {v: 2, label: 'New order' + (by.size > 1 ? 's' : '')}, {v: 0, label: 'Go back'}]);
     if (!v) return; if (v === 2) dr.clear() }
-  /* products that are already in the draft: warn, and ask what to do with their quantity */
-  let mode = 'add'; const D2 = []; dr.forEach((d, sup) => by.get(sup).forEach(n => { const x = d.lines.find(l => l.pid === n.pid); if (x) D2.push([d, x, n]) }));
+  /* products that are already in the draft: warn that their quantities will be added together */
+  const D2 = []; dr.forEach((d, sup) => by.get(sup).forEach(n => { const x = d.lines.find(l => l.pid === n.pid); if (x) D2.push([d, x, n]) }));
   if (D2.length) { const qs = q => O.filter(b => +q[b] > 0).map(b => b + ' ' + nf(+q[b]) + ' pcs').join(', ') || '0 pcs', D1 = [...dr.values()];
     const v = await askH(pl(D2.length, 'product') + (D2.length > 1 ? ' are' : ' is') + ' already in ' + (D1.length > 1 ? 'the drafts' : D1[0].no),
-      '<ul class="dupL">' + D2.map(([d, x, n]) => '<li><b>' + esc(n.n) + '</b><span>' + (D1.length > 1 ? esc(d.no) + ' · ' : '') + 'In the PO: ' + esc(qs(x.q)) + '</span><span>Ticked now: ' + esc(qs(n.q)) + '</span><span>Added together: ' + esc(qs(Object.fromEntries(O.map(b => [b, (+x.q[b] || 0) + (+n.q[b] || 0)])))) + '</span></li>').join('') + '</ul><p>What should happen to ' + (D2.length > 1 ? 'their' : 'its') + ' quantity?</p>',
-      [{v: 1, label: 'Add together', cls: 'pri'}, {v: 2, label: 'Use the ticked quantity'}, {v: 3, label: 'Keep the PO quantity'}, {v: 0, label: 'Go back'}]);
-    if (!v) return; mode = ['', 'add', 'new', 'keep'][v] }
-  const added = [...dr.entries()].map(([sup, d]) => addToDraft(d, by.get(sup), O, mode)), nAdd = [...dr.keys()].reduce((a, sup) => a + by.get(sup).length, 0);
+      '<ul class="dupL">' + D2.map(([d, x, n]) => '<li><b>' + esc(n.n) + '</b><span>' + (D1.length > 1 ? esc(d.no) + ' · ' : '') + 'In the PO: ' + esc(qs(x.q)) + '</span><span>Ticked now: ' + esc(qs(n.q)) + '</span><span>Added together: ' + esc(qs(Object.fromEntries(O.map(b => [b, (+x.q[b] || 0) + (+n.q[b] || 0)])))) + '</span></li>').join('') + '</ul><p>The quantities will be added together. You can still change them in the PO.</p>',
+      [{v: 1, label: 'Add together', cls: 'pri'}, {v: 0, label: 'Go back'}]);
+    if (!v) return }
+  const added = [...dr.entries()].map(([sup, d]) => addToDraft(d, by.get(sup), O)), nAdd = [...dr.keys()].reduce((a, sup) => a + by.get(sup).length, 0);
   const made = newDrafts([...by.entries()].filter(([sup]) => !dr.has(sup)).map(([sup, lines]) => [sup, lines, O.slice()])), all = added.concat(made);
   clearSel(); if (F.st === 'sel') F.st = 'now'; dirty();
   OF.st = 'draft'; OF.sup = ''; OF.q = ''; $('#oQ').value = '';
   go(all.length === 1 ? 'orders/' + all[0].id : 'orders');
   toast(all.length === 1 ? (added.length ? pl(nAdd, 'product') + ' added to ' + added[0].no : 'Draft ' + made[0].no + ' created') : (added.length ? 'Added to ' + pl(added.length, 'draft') + (made.length ? ', ' + pl(made.length, 'new draft') : '') : made.length + ' drafts created, one per supplier'));
 }
-/* adds products to a draft order. A product that is already in it: mode add = quantities added together, new = the ticked quantity, keep = left as it is */
-function addToDraft(o, lines, br, mode) {
+/* adds products to a draft order: a product that is already in it gets the ticked quantity added */
+function addToDraft(o, lines, br) {
   const B = o.br.concat(br.filter(b => !o.br.includes(b))), L = o.lines.map(l => Object.assign({}, l, {q: Object.assign({}, l.q)}));
-  lines.forEach(n => { const x = L.find(l => l.pid === n.pid); if (!x) return L.push(n); if (mode !== 'keep') br.forEach(b => { x.q[b] = (mode === 'new' ? 0 : +x.q[b] || 0) + (+n.q[b] || 0) }) });
+  lines.forEach(n => { const x = L.find(l => l.pid === n.pid); if (!x) return L.push(n); br.forEach(b => { x.q[b] = (+x.q[b] || 0) + (+n.q[b] || 0) }) });
   L.forEach(l => B.forEach(b => { if (!(b in l.q)) l.q[b] = 0 }));
   saveO(o, {lines: L.sort((a, b) => a.n.localeCompare(b.n)), br: B}); return o;
 }
