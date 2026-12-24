@@ -289,7 +289,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .dbox p{margin:0 0 16px;font-size:14px;color:var(--mut)}
 .dact{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
 /* warning: products already in the draft order */
-.dbox.dup h3{display:flex;align-items:center;gap:8px;color:#B42318}.dbox.dup h3 .i{width:22px;height:22px;flex:none;color:#D92D20}
+.dbox.dup{max-width:500px}.dbox.dup h3{display:flex;align-items:center;gap:8px;color:#B42318}.dbox.dup h3 .i{width:22px;height:22px;flex:none;color:#D92D20}
 .dupL{list-style:none;margin:10px 0 4px;padding:0;display:grid;gap:8px;max-height:40vh;overflow:auto}
 .dupL li{border:1px solid #FECDCA;border-left:4px solid #F04438;border-radius:10px;padding:9px 12px;background:#FEF3F2;font-size:13.5px;color:#1D2939}
 .dupL li b{display:block;font-weight:700}.dupL li span{display:block;color:#B42318;font-size:13px;margin-top:3px}.dupL li span b{display:inline;font-weight:800;white-space:nowrap}
@@ -1162,6 +1162,14 @@ function newDrafts(groups) {
   made.forEach(o => { ORD.set(o.id, o); fdb.collection('orders').doc(o.id).set(o).catch(dErr) });
   dirty(); return made;
 }
+/* a number of pieces that does not break over two lines */
+const pcsN = q => nf(q) + '\u00a0pcs';
+/* the draft and ordered POs that still bring a product to shops B, less what HangPopok received. add = the draft the product is being added to: all its pieces count */
+function openPOs(pid, B, add) {
+  const got = openLines().got;
+  return [...ORD.values()].filter(o => o.st === 'draft' || o.st === 'ordered').sort((a, b) => a.at - b.at).map(o => { const l = (o.lines || []).find(x => x.pid === pid); if (!l) return null;
+    const T = sumQ(l.q), q = o === add ? T : T > 0 ? Math.round(B.reduce((a, b) => a + (+l.q[b] || 0), 0) * Math.max(0, 1 - ((got.get(o.id) || {})[pid] || 0) / T)) : 0; return {add: o === add, q, t: o.no + ' (' + o.st + ')'} }).filter(x => x && (x.add || x.q > 0));
+}
 async function makeOrders() {
   const by = new Map(), O = outs();
   SEL.forEach((q, pid) => { const r = rowOf(pid); if (!r || q <= 0) return; if (!by.has(r.sup)) by.set(r.sup, []); const k = r.pack > 1 && poU(r.sup) === 'ctn' && q % r.pack === 0 ? r.pack : 1, sp = splitQty(q / k, r.parts).map(x => x * k), m = {}; O.forEach((b, i) => { m[b] = sp[i] }); const l = {pid: r.pid, bc: r.it.bc, n: r.it.name, k: r.pack, q: m}; if (r.cost) l.c = r.cost; by.get(r.sup).push(l) });
@@ -1175,15 +1183,13 @@ async function makeOrders() {
       [{v: 1, label: one ? 'Add to ' + D[0].no : 'Add to the drafts', cls: 'pri'}, {v: 2, label: 'New order' + (by.size > 1 ? 's' : '')}, {v: 0, label: 'Go back'}]);
     if (!v) return; if (v === 2) dr.clear() }
   /* products that already come to the same shops: in a draft or ordered PO (less what HangPopok received), or in an approved shop list. Warn before ordering them again */
-  const W = [], got = openLines().got;
-  by.forEach((L, sup) => L.forEach(n => { const B = O.filter(b => +n.q[b] > 0), S = [];
-    [...ORD.values()].filter(o => o.st === 'draft' || o.st === 'ordered').sort((a, b) => a.at - b.at).forEach(o => { const l = (o.lines || []).find(x => x.pid === n.pid); if (!l) return;
-      const T = sumQ(l.q), add = dr.get(sup) === o, q = add ? T : T > 0 ? Math.round(B.reduce((a, b) => a + (+l.q[b] || 0), 0) * Math.max(0, 1 - ((got.get(o.id) || {})[n.pid] || 0) / T)) : 0; if (add || q > 0) S.push({add, q, t: o.no + ' (' + o.st + ')'}) });
+  const W = [];
+  by.forEach((L, sup) => L.forEach(n => { const B = O.filter(b => +n.q[b] > 0), S = openPOs(n.pid, B, dr.get(sup));
     LISTS.filter(x => x.st === 'approved' && B.includes(x.br)).forEach(x => { const l = lLines(x).find(y => y.pid === n.pid); if (l && l.q > 0 && !l.oid) S.push({q: l.q, t: 'Shop list ' + x.br}) });
     if (S.length) W.push({n, S, t: sumQ(n.q)}) }));
   if (W.length) { const D1 = [...dr.values()], same = W.every(w => w.S.every(x => x.add)), in1 = same && D1.length === 1;
     const v = await askH(ic('warn') + (same ? 'Already in ' + esc(in1 ? D1[0].no : 'the draft orders') : 'Already ordered'),
-      '<ul class="dupL">' + W.map(({n, S, t}) => '<li><b>' + esc(n.n) + '</b><span>' + S.map(x => (in1 ? 'In the PO' : esc(x.t)) + ' ' + nf(x.q) + ' pcs').join(' + ') + ' + new ' + nf(t) + ' pcs = <b>' + nf(S.reduce((a, x) => a + x.q, t)) + ' pcs</b></span></li>').join('') + '</ul>',
+      '<ul class="dupL">' + W.map(({n, S, t}) => '<li><b>' + esc(n.n) + '</b><span>' + S.map(x => (in1 ? 'In the PO' : esc(x.t)) + ' ' + pcsN(x.q)).join(' + ') + ' + new ' + pcsN(t) + ' = <b>' + pcsN(S.reduce((a, x) => a + x.q, t)) + '</b></span></li>').join('') + '</ul>',
       [{v: 1, label: same ? 'Add together' : 'Order anyway', cls: 'pri'}, {v: 0, label: 'Go back'}], 'dup');
     if (!v) return }
   const added = [...dr.entries()].map(([sup, d]) => addToDraft(d, by.get(sup), O)), nAdd = [...dr.keys()].reduce((a, sup) => a + by.get(sup).length, 0);
@@ -1611,8 +1617,12 @@ async function makeFromLists(only) {
       const l = {pid: x.pid, bc: x.bc, n: x.n, k: x.k, q}; const c = costOf(x.pid); if (c) l.c = c; lines.push(l) });
     if (lines.length) groups.push([sup, lines, [...brs].sort()]) });
   if (!groups.length) return;
-  const dup = []; groups.forEach(g => g[1].forEach(l => { if (Object.keys(l.q).some(b => wayOf(l.pid, b))) dup.push(l.n) }));
-  if (!await ask('Create ' + pl(groups.length, 'draft order') + '?', 'One draft per supplier. Each shop gets its own PO, so each shop is rounded up to full cartons (suppliers set to Pieces, like TBW-Tunsay Baby, are not rounded). The shop lists become Ordered. You then send each order to the supplier from the Orders page, as usual.' + (dup.length ? ' Check first: ' + pl(dup.length, 'product') + ' (' + dup.slice(0, 3).join(', ') + (dup.length > 3 ? ', …' : '') + ') ' + (dup.length === 1 ? 'is' : 'are') + ' already on the way to the same shop, see the orange "coming" notes. Lower the pieces there if they are not needed twice.' : ''), [{v: 1, label: 'Create', cls: 'pri'}, {v: 0, label: 'Cancel'}])) return;
+  /* products that already come to the same shop in a draft or ordered PO: the red warning of Suggest order, one line for each shop */
+  const W = []; groups.forEach(g => g[1].forEach(l => { const R = Object.keys(l.q).sort().map(b => ({b, S: openPOs(l.pid, [b])})).filter(x => x.S.length); if (R.length) W.push({l, R}) }));
+  if (!await (W.length ? askH(ic('warn') + 'Already ordered',
+    '<ul class="dupL">' + W.map(({l, R}) => '<li><b>' + esc(l.n) + '</b>' + R.map(({b, S}) => '<span>' + esc(b) + ': ' + S.map(x => esc(x.t) + ' ' + pcsN(x.q)).join(' + ') + ' + new ' + pcsN(l.q[b]) + ' = <b>' + pcsN(S.reduce((a, x) => a + x.q, l.q[b])) + '</b></span>').join('') + '</li>').join('') + '</ul>',
+    [{v: 1, label: 'Order anyway', cls: 'pri'}, {v: 0, label: 'Go back'}], 'dup') :
+    ask('Create ' + pl(groups.length, 'draft order') + '?', 'One draft per supplier. Each shop gets its own PO, so each shop is rounded up to full cartons (suppliers set to Pieces, like TBW-Tunsay Baby, are not rounded). The shop lists become Ordered. You then send each order to the supplier from the Orders page, as usual.', [{v: 1, label: 'Create', cls: 'pri'}, {v: 0, label: 'Cancel'}]))) return;
   const made = newDrafts(groups), now = Date.now(), upd = new Map();
   made.forEach(o => o.lines.forEach(l => Object.keys(l.q).forEach(b => { const Ls = LISTS.filter(L => L.br === b && L.st === 'approved' && L.lines[l.pid] && L.lines[l.pid].q > 0 && !L.lines[l.pid].oid);
     /* pieces added to fill this shop's cartons are counted as ordered on its first list */
