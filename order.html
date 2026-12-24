@@ -900,6 +900,8 @@ function sorted(L) {
   return L.slice().sort(o);
 }
 const unit = (r, q) => r.pack > 1 ? n1(q / r.pack) + ' ctn' : nf(q) + ' pcs';
+/* what a shop asked: shops ask in pieces, so 6 of 24 stays 6 pcs; only full cartons are said in cartons */
+const askU = (q, k) => k > 1 && q > 0 && q % k === 0 ? nf(q / k) + ' ctn' : nf(q) + ' pcs';
 const dayTx = d => d == null ? '–' : d >= 999 ? '999+' : d >= 10 ? nf(d) : n1(d);
 function renderSuggest() {
   const R = rows(), O = outs(), mk = can('od.make');
@@ -969,7 +971,7 @@ const abcH = r => { const L = r.parts.map(p => p.cls), one = L.every(c => c === 
 /* "+30%" beside the Top number; "+30/20%" when the outlets differ */
 const exH = r => { const L = r.parts.map(p => p.ex); if (r.st === 'skip' || !L.some(x => x)) return ''; const one = L.every(x => x === L[0]); return '<span class="ex" title="' + (one ? L[0] + '% more safety stock' : 'More safety stock: ' + r.parts.map((p, i) => short(outs()[i]) + ' +' + p.ex + '%').join(' · ')) + '">+' + (one ? L[0] : L.join('/')) + '%</span>' };
 /* small tags from the Shop app and the storage limits */
-const xtH = r => (r.req ? '<span class="xt rq" title="' + pl(r.req.n, 'open request') + ' from the shop">Shop asked ' + unit(r, r.req.q) + '</span>' : '') +
+const xtH = r => (r.req ? '<span class="xt rq" title="' + pl(r.req.n, 'open request') + ' from the shop">Shop asked ' + askU(r.req.q, r.pack) + '</span>' : '') +
   (r.exp ? '<span class="xt ex' + (r.exp.days < 0 ? ' gone' : '') + '" title="Typed by the shop staff' + (r.exp.un ? ': about ' + nf(r.exp.un) + ' pcs may not sell before this date' : '') + '">' + (r.exp.days < 0 ? 'Expired ' : 'Expires ') + dmy(r.exp.d) + (r.exp.un ? ' · ' + nf(r.exp.un) + ' pcs at risk' : '') + '</span>' : '') +
   (r.capped && r.st !== 'skip' ? '<span class="xt cp" title="The storage limit cuts this order">Storage full</span>' : '');
 function rowH(r, mk, multi, dec) {
@@ -977,7 +979,7 @@ function rowH(r, mk, multi, dec) {
   const neg = r.parts.some(p => p.raw < 0);
   return '<tr data-p="' + r.pid + '" class="s-' + r.st + (on ? ' tk' : '') + '">' + (mk ? '<td class="ck"><label><input type="checkbox" data-ck aria-label="Tick ' + esc(it.name) + '"' + (on ? ' checked' : '') + '></label></td>' : '') +
     '<td class="pn"><div class="pc">' + picH(it) + '<div><button type="button" class="nm" data-open title="Show the calculation">' + esc(it.name) + '</button><span class="bc"><b>' + esc(it.bc) + '</b>' + (r.pack > 1 ? ' · 1 ctn = ' + r.pack + ' pcs' : '') + '</span><span class="sp' + (r.sup ? '' : ' none') + '">' + esc(r.sup || 'No supplier') + '</span></div></div></td>' +
-    '<td class="stc"><span class="tp">' + (r.top ? '<b>Top ' + r.top + '</b>' : '') + abcH(r) + exH(r) + '</span><span class="pill p-' + (r.tag === 'Slow NPD' ? 'near' : r.st) + '"><i></i>' + (r.tag || STL[r.st]) + '</span>' + npdH(r) + xtH(r) + (r.lst > 0 ? '<span class="xt rq" title="Approved by the Store Manager and waiting in Shop lists, To order, so it is not suggested again">In shop list ' + unit(r, r.lst) + '</span>' : '') + '</td>' +
+    '<td class="stc"><span class="tp">' + (r.top ? '<b>Top ' + r.top + '</b>' : '') + abcH(r) + exH(r) + '</span><span class="pill p-' + (r.tag === 'Slow NPD' ? 'near' : r.st) + '"><i></i>' + (r.tag || STL[r.st]) + '</span>' + npdH(r) + xtH(r) + (r.lst > 0 ? '<span class="xt rq" title="Approved by the Store Manager and waiting in Shop lists, To order, so it is not suggested again">In shop list ' + askU(r.lst, r.pack) + '</span>' : '') + '</td>' +
     '<td class="n" data-l="Stock"><b class="v' + (r.s <= 0 ? ' red' : '') + '">' + nf(r.s) + '</b>' + (multi ? '<small>' + r.parts.map((p, i) => short(OUTS[i]) + ' ' + nf(p.s)).join(' · ') + '</small>' : '') + (neg ? '<small class="am">POS is negative</small>' : '') + (r.coming > 0 ? '<small class="cm">+' + nf(r.coming) + ' coming</small>' : '') + '</td>' +
     '<td class="n" data-l="Sold 30 days"><b class="v">' + nf(r.q30) + '</b><small>' + n2(r.a30) + ' / day</small></td>' +
     '<td class="n" data-l="Sold 90 days"><b class="v">' + nf(r.q90) + '</b><small>' + n2(r.a90) + ' / day</small></td>' +
@@ -1102,7 +1104,7 @@ function xNote(r) {
   r.parts.forEach((p, i) => { if (p.capMax) L.push('Storage limit at ' + esc(O[i]) + ': ' + nf(p.capMax) + ' ctn for this product' + (p.capped ? ', the order was cut to fit' : '')) });
   O.forEach(b => { const g = r.it.group, c = g && GCAP[b] && GCAP[b][g]; if (c) L.push('Storage limit for ' + esc(g) + ' at ' + esc(b) + ': ' + nf(c.cap) + ' ctn, ' + n1(c.used) + ' ctn in stock or coming' + (r.capped ? ', the order was cut to fit' : '')) });
   (EXP.get(r.pid) || []).filter(e => O.includes(e.br)).sort((x, y) => x.d < y.d ? -1 : 1).forEach(e => L.push('Expiry ' + dmy(e.d) + ' at ' + esc(e.br) + ': ' + nf(e.q) + ' pcs (typed by ' + esc(e.by || 'shop') + ')'));
-  REQ.filter(q => q.pid === r.pid && O.includes(q.br) && q.st !== 'no' && q.st !== 'done').forEach(q => L.push('Shop request from ' + esc(q.br) + ': ' + unit(r, q.q) + ' by ' + esc(q.by || '') + ' on ' + at(q.at) + (q.note ? ' · “' + esc(q.note) + '”' : '')));
+  REQ.filter(q => q.pid === r.pid && O.includes(q.br) && q.st !== 'no' && q.st !== 'done').forEach(q => L.push('Shop request from ' + esc(q.br) + ': ' + askU(q.q, r.pack) + ' by ' + esc(q.by || '') + ' on ' + at(q.at) + (q.note ? ' · “' + esc(q.note) + '”' : '')));
   return L.length ? '<div class="npi" style="display:block;margin-top:12px">' + L.map(x => '<div>' + x + '</div>').join('') + '</div>' : '';
 }
 
@@ -1722,7 +1724,7 @@ function renderReq() {
     return;
   }
   const one = q => { const it = X.byId.get(q.pid) || {name: q.name || 'Product ' + q.pid, bc: q.bc || ''}, k = packOf(it) || 1, stk = X.stock[q.br] ? +X.stock[q.br][q.pid] || 0 : null, S = RQS[q.st] || RQS.new, o = opn(q);
-    return '<div class="rqI">' + (it.pid ? picH(it) : '<span class="pic no">' + ic('cube') + '</span>') + '<div class="tx"><span class="pill lsS ' + S[1] + '"><i></i>' + S[0] + '</span><b>' + esc(it.name) + '</b><small><b style="display:inline">' + esc(q.br) + '</b> asks <b style="display:inline">' + (k > 1 ? n1(q.q / k) + ' ctn (' + nf(q.q) + ' pcs)' : nf(q.q) + ' pcs') + '</b>' + (o && stk != null ? ' · stock now ' + nf(stk) + ' pcs' : '') + '</small><small>' + esc(q.by || '') + ' · ' + at(q.at) + '</small>' + (q.note ? '<small>“' + esc(q.note) + '”</small>' : '') + (q.why ? '<small>Answer: ' + esc(q.why) + '</small>' : '') + (q.st === 'done' && q.ono ? '<small>Ordered in <b style="display:inline">' + esc(q.ono) + '</b></small>' : '') + '</div>' +
+    return '<div class="rqI">' + (it.pid ? picH(it) : '<span class="pic no">' + ic('cube') + '</span>') + '<div class="tx"><span class="pill lsS ' + S[1] + '"><i></i>' + S[0] + '</span><b>' + esc(it.name) + '</b><small><b style="display:inline">' + esc(q.br) + '</b> asks <b style="display:inline">' + askU(q.q, k) + (k > 1 && q.q > 0 && q.q % k === 0 ? ' (' + nf(q.q) + ' pcs)' : '') + '</b>' + (o && stk != null ? ' · stock now ' + nf(stk) + ' pcs' : '') + '</small><small>' + esc(q.by || '') + ' · ' + at(q.at) + '</small>' + (q.note ? '<small>“' + esc(q.note) + '”</small>' : '') + (q.why ? '<small>Answer: ' + esc(q.why) + '</small>' : '') + (q.st === 'done' && q.ono ? '<small>Ordered in <b style="display:inline">' + esc(q.ono) + '</b></small>' : '') + '</div>' +
       ((o || isGM()) ? '<div class="ac">' + (o ? '<button type="button" class="btn sm" data-qs="' + q.id + '" data-v="see">See in Suggest order</button>' + (ed ? (q.st !== 'yes' ? '<button type="button" class="btn sm pri" data-qs="' + q.id + '" data-v="yes">Will order</button>' : '<button type="button" class="btn sm pri" data-qs="' + q.id + '" data-v="done">Done</button>') + '<button type="button" class="btn sm dang" data-qs="' + q.id + '" data-v="no">Not ordered</button>' : '') : '') + delB('r', q.id) + '</div>' : '') + '</div>' };
   /* waiting for an answer first, then the ones you will order */
   const O = R.filter(opn).sort((a, b) => (a.st === 'yes') - (b.st === 'yes') || b.at - a.at), D = R.filter(q => !opn(q)).sort(nw);
