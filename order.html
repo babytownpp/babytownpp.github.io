@@ -301,18 +301,16 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .pib{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pib .btn,.pia .btn{flex:1 1 0;min-width:max-content}
 .pia{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}
 .pix-x{display:none}
-/* on a computer the pictures are big. The PO number and the buttons of the picture in view stay on the screen */
+/* on a computer the PO is the same size as on the print page (picture 1000px wide), and the PO number of the picture in view stays on top */
 @media (min-width:761px) and (min-height:501px){
   .ov:has(>.pix){padding:0}
-  .dbox.pix{align-self:flex-start;max-width:min(1160px,calc(100% - 32px));margin:20px auto}
+  .dbox.pix{align-self:flex-start;max-width:min(1072px,calc(100% - 32px));margin:20px auto}
   .pim{gap:26px}
   .pih{position:sticky;top:0;z-index:2;align-items:center;margin:-12px -12px 12px;padding:12px 18px;border-bottom:1px solid var(--ln);border-radius:16px 16px 0 0;background:#FAFBFC;font-size:17px}.pih span{padding:4px 14px;border-radius:99px;background:var(--brand2);color:var(--ink);font-size:15px}
   .piw{align-items:start;max-height:none;aspect-ratio:1810/2560;overflow:hidden}
-  .pib{position:sticky;bottom:0;z-index:1;margin:12px -12px -12px;padding:12px;border-top:1px solid var(--ln);border-radius:0 0 16px 16px;background:#FAFBFC}
-  body:has(.pix) .toast{bottom:96px}
 }
 @media (min-width:1001px) and (min-height:501px){
-  .dbox.pix{max-width:min(1160px,calc(100% - 240px))}
+  .dbox.pix{max-width:min(1072px,calc(100% - 240px))}
   .pix-x{display:inline-flex;position:fixed;top:20px;right:32px;z-index:3}
 }
 .calc{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0 4px}
@@ -1359,8 +1357,8 @@ async function picO(o) {
   /* each picture has its own buttons, so the copied PO is always the one in front of you. CSS makes the box big on a computer */
   box('<h3>PO picture' + (many ? 's' : '') + '</h3>' +
     (many ? '<div class="pia"><button type="button" class="btn" data-pa="d" disabled>' + ic('down') + 'Download all ' + P.length + '</button>' + (share ? '<button type="button" class="btn" data-pa="s" disabled>' + ic('ext') + 'Share all ' + P.length + '</button>' : '') + '</div>' : '') +
-    '<div class="pim">' + P.map((x, i) => '<div class="pi1"><div class="pih"><b>' + esc(tl(x)) + '</b><span>' + esc(x.b) + '</span></div><div class="pi2"><div class="piw" id="piw' + i + '"><span class="pil">' + ic('clock') + 'Making the picture…</span></div>' +
-      '<div class="pib"><button type="button" class="btn" data-pd="' + i + '" disabled>' + ic('down') + 'Download</button><button type="button" class="btn pri" data-pc="' + i + '" disabled>' + ic('file') + 'Copy picture</button>' + (share ? '<button type="button" class="btn" data-ps="' + i + '" disabled>' + ic('ext') + 'Share</button>' : '') + '</div></div></div>').join('') + '</div>' +
+    '<div class="pim">' + P.map((x, i) => '<div class="pi1"><div class="pih"><b>' + esc(tl(x)) + '</b><span>' + esc(x.b) + '</span></div><div class="piw" id="piw' + i + '"><span class="pil">' + ic('clock') + 'Making the picture…</span></div>' +
+      '<div class="pib"><button type="button" class="btn" data-pd="' + i + '" disabled>' + ic('down') + 'Download</button><button type="button" class="btn pri" data-pc="' + i + '" disabled>' + ic('file') + 'Copy picture</button>' + (share ? '<button type="button" class="btn" data-ps="' + i + '" disabled>' + ic('ext') + 'Share</button>' : '') + '</div></div>').join('') + '</div>' +
     '<div class="dact"><button type="button" class="btn" data-close>Close</button></div><button type="button" class="btn pix-x" data-close>Close</button>', 'w pix');
   const B = [], U = [], dlg = $('#dlg'), me = dlg.querySelector('.pix'), pg = i => me.querySelector('#piw' + i), nm = i => poNo(o, P[i].b) + (P[i].n > 1 ? ' page ' + P[i].k : '') + (o.sup ? ' ' + o.sup : '') + '.png';
   /* one after the other, so the first can be copied while the next is still being made */
