@@ -371,7 +371,18 @@ body.hasbar .toast{bottom:92px}
   .qt{height:44px}.qt button{width:44px}.qt input{width:64px;font-size:17px}
   .bar{width:auto;bottom:12px;max-width:none;padding:10px 12px;gap:8px}
   .bar .s{width:100%;font-size:13.5px}.bar .btn{flex:1;padding:8px}
-  .otb tbody tr{display:grid;grid-template-columns:1fr auto;gap:3px 10px;padding:12px 14px;border-bottom:1px solid var(--ln)}
+  /* order card on phones: order no. and status, supplier on its own line, outlet and deliver by, then products, pieces and amount */
+  .otb tbody tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px 10px;padding:12px 14px;border-bottom:1px solid var(--ln)}
+  .otb tr td:nth-child(1){grid-column:1/5;grid-row:1;min-width:0}
+  .otb tr td:nth-child(4){grid-column:5/7;grid-row:1;text-align:right!important}
+  .otb tr td:nth-child(2){grid-column:1/-1}
+  .otb tr td:nth-child(3){grid-column:1/4}
+  .otb tr td:nth-child(5){grid-column:4/7;text-align:right!important}
+  .otb tr td:nth-child(6){grid-column:1/3;text-align:left!important}
+  .otb tr td:nth-child(7){grid-column:3/5;text-align:center!important}
+  .otb tr td:nth-child(8){grid-column:5/7}
+  .otb tr td:nth-child(7):last-child{grid-column:4/7;text-align:right!important}
+  .otb tr td:nth-child(n+6)[data-l]::before{display:block;font-size:11.5px;line-height:1.3}
   .otb td{display:block;padding:0!important;border:0!important;text-align:left!important;background:none!important}
   .otb td.n{text-align:right!important}
   .otb td[data-l]::before{content:attr(data-l) " ";font-size:12px;color:var(--mut)}
@@ -1157,7 +1168,7 @@ function renderOrders() {
   const L = A.filter(x => oIn(x, OF.st)).sort((a, b) => OF.st === 'ordered' ? isLate(b) - isLate(a) : 0), c = can('od.cost'); $('#oCnt').textContent = ordOk ? pl(L.length, 'order') : '';
   if (!L.length) { $('#oTbl').innerHTML = '<tbody><tr style="display:table-row"><td class="emp" style="cursor:default;text-align:center!important">' + (ordOk ? ic('file') + '<b>No orders here</b>Tick products in Suggest order, then press Create order.' : ic('clock') + '<b>Loading…</b>') + '</td></tr></tbody>'; return }
   $('#oTbl').innerHTML = '<thead><tr><th>Order</th><th>Supplier</th><th>Outlet</th><th>Status</th><th>Deliver by</th><th class="n">Products</th><th class="n">Pieces</th>' + (c ? '<th class="n">Amount</th>' : '') + '</tr></thead><tbody>' +
-    L.map(x => '<tr data-o="' + x.id + '"><td><span class="ono">' + esc(x.no) + '</span><small>' + at(x.at) + ' · ' + esc(x.by) + '</small></td><td><b class="v">' + esc(x.sup || 'No supplier') + '</b></td><td data-l="Outlet">' + x.br.map(esc).join(', ') + '</td><td>' + oPill(x) + dlvH(x) + '</td><td data-l="Deliver by">' + (dmy(x.exp) || '–') + '</td><td class="n" data-l="Products">' + x.lines.length + '</td><td class="n" data-l="Pieces">' + nf(oPcs(x)) + '</td>' + (c ? '<td class="n" data-l="Amount"><b class="v">' + (oAmt(x) ? usd(oAmt(x)) : '–') + '</b></td>' : '') + '</tr>').join('') + '</tbody>';
+    L.map(x => '<tr data-o="' + x.id + '"><td><span class="ono">' + esc(x.no) + '</span><small>' + at(x.at) + ' · ' + esc(x.by) + '</small></td><td><b class="v">' + esc(x.sup || 'No supplier') + '</b></td><td data-l="Outlet">' + x.br.map(b => '<span style="white-space:nowrap">' + esc(b) + '</span>').join(', ') + '</td><td>' + oPill(x) + dlvH(x) + '</td><td data-l="Deliver by">' + (dmy(x.exp) || '–') + '</td><td class="n" data-l="Products">' + x.lines.length + '</td><td class="n" data-l="Pieces">' + nf(oPcs(x)) + '</td>' + (c ? '<td class="n" data-l="Amount"><b class="v">' + (oAmt(x) ? usd(oAmt(x)) : '–') + '</b></td>' : '') + '</tr>').join('') + '</tbody>';
 }
 $('#oSt').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b) { OF.st = b.dataset.st; renderOrders() } });
 pickOn($('#oSup'), v => { OF.sup = v; renderOrders() });
