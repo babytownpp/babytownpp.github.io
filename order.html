@@ -1145,10 +1145,26 @@ async function makeOrders() {
   SEL.forEach((q, pid) => { const r = rowOf(pid); if (!r || q <= 0) return; if (!by.has(r.sup)) by.set(r.sup, []); const k = r.pack > 1 && poU(r.sup) === 'ctn' && q % r.pack === 0 ? r.pack : 1, sp = splitQty(q / k, r.parts).map(x => x * k), m = {}; O.forEach((b, i) => { m[b] = sp[i] }); const l = {pid: r.pid, bc: r.it.bc, n: r.it.name, k: r.pack, q: m}; if (r.cost) l.c = r.cost; by.get(r.sup).push(l) });
   if (!by.size) return;
   if (by.has('')) { const v = await ask('No supplier for ' + pl(by.get('').length, 'product'), 'These products go into one order without a supplier name. You can also go back and set their supplier first.', [{v: 1, label: 'Create anyway', cls: 'pri'}, {v: 0, label: 'Go back'}]); if (!v) return }
-  const made = newDrafts([...by.entries()].map(([sup, lines]) => [sup, lines, O.slice()]));
+  /* a supplier that still has a draft order: add the products to it, or make a new order */
+  const dr = new Map(); by.forEach((L, sup) => { const d = [...ORD.values()].filter(o => mayO(o) && eff(o) === 'draft' && (o.sup || '') === sup).sort((a, b) => b.at - a.at)[0]; if (d) dr.set(sup, d) });
+  if (dr.size) { const D = [...dr.values()], one = D.length === 1, nm = d => d.no + ' for ' + (d.sup || 'no supplier');
+    const v = await ask(one ? 'Add to ' + D[0].no + '?' : 'Add to the draft orders?',
+      (one ? nm(D[0]) + ' is still a draft. Add ' + (by.size > 1 ? 'the ' + (D[0].sup || 'no supplier') + ' products' : pl(by.get(D[0].sup || '').length, 'product')) + ' to it' : D.map(nm).join(', ') + ' are still drafts. Add the products to them') + ', or make a new order?',
+      [{v: 1, label: one ? 'Add to ' + D[0].no : 'Add to the drafts', cls: 'pri'}, {v: 2, label: 'New order' + (by.size > 1 ? 's' : '')}, {v: 0, label: 'Go back'}]);
+    if (!v) return; if (v === 2) dr.clear() }
+  const added = [...dr.entries()].map(([sup, d]) => addToDraft(d, by.get(sup), O)), nAdd = [...dr.keys()].reduce((a, sup) => a + by.get(sup).length, 0);
+  const made = newDrafts([...by.entries()].filter(([sup]) => !dr.has(sup)).map(([sup, lines]) => [sup, lines, O.slice()])), all = added.concat(made);
   clearSel(); if (F.st === 'sel') F.st = 'now'; dirty();
   OF.st = 'draft'; OF.sup = ''; OF.q = ''; $('#oQ').value = '';
-  go(made.length === 1 ? 'orders/' + made[0].id : 'orders'); toast(made.length === 1 ? 'Draft ' + made[0].no + ' created' : made.length + ' drafts created, one per supplier');
+  go(all.length === 1 ? 'orders/' + all[0].id : 'orders');
+  toast(all.length === 1 ? (added.length ? pl(nAdd, 'product') + ' added to ' + added[0].no : 'Draft ' + made[0].no + ' created') : (added.length ? 'Added to ' + pl(added.length, 'draft') + (made.length ? ', ' + pl(made.length, 'new draft') : '') : made.length + ' drafts created, one per supplier'));
+}
+/* adds products to a draft order: a product that is already in it gets the new quantity added */
+function addToDraft(o, lines, br) {
+  const B = o.br.concat(br.filter(b => !o.br.includes(b))), L = o.lines.map(l => Object.assign({}, l, {q: Object.assign({}, l.q)}));
+  lines.forEach(n => { const x = L.find(l => l.pid === n.pid); if (x) br.forEach(b => { x.q[b] = (+x.q[b] || 0) + (+n.q[b] || 0) }); else L.push(n) });
+  L.forEach(l => B.forEach(b => { if (!(b in l.q)) l.q[b] = 0 }));
+  saveO(o, {lines: L.sort((a, b) => a.n.localeCompare(b.n)), br: B}); return o;
 }
 async function saveO(o, ch) { Object.assign(o, ch); o.upd = Date.now(); ORD.set(o.id, o); dirty(); render(); try { await fdb.collection('orders').doc(o.id).set(Object.assign({}, ch, {upd: o.upd}), {merge: true}) } catch (e) { dErr(e) } }
 function oRows() { return [...ORD.values()].filter(mayO).sort((a, b) => b.at - a.at) }
