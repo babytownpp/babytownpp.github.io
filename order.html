@@ -255,6 +255,9 @@ button.nm:hover{color:var(--ac-tx,var(--ac)));text-decoration:underline;text-und
 .dh{display:flex;align-items:flex-start;gap:14px 20px;flex-wrap:wrap;padding:18px 20px;border-bottom:1px solid var(--ln)}
 .dh h2{margin:0;font-size:21px;line-height:1.3;display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
 .dh .r{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+/* Export menu of an order: Copy message, Excel, Print / PDF */
+.exw{position:relative}.exw .car{margin:0 -4px 0 -2px;transition:transform .15s}.exw [aria-expanded="true"] .car{transform:rotate(180deg)}
+.exw .dd{min-width:210px;top:calc(100% + 6px);border-radius:16px}.exw .dd.rt{left:auto;right:0}
 .df{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 18px;padding:16px 20px;border-bottom:1px solid var(--ln);background:var(--hd)}
 .fld{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:var(--ink2)}
 .fld .in,.fld .sel select{font-weight:400}
@@ -406,7 +409,7 @@ body.hasbar .toast{bottom:92px}
   .otb td[data-l]::before{content:attr(data-l) " ";font-size:12px;color:var(--mut)}
   .otb td b.v{display:inline}
   .tw.sc{overflow-x:auto}.tw.sc table.t{display:table}.tw.sc table.t thead{display:table-header-group}.tw.sc table.t tbody{display:table-row-group}.tw.sc table.t th{position:static}
-  .dh .r{margin-left:0;width:100%}.dh .r .btn{flex:1 1 40%}
+  .dh .r{margin-left:0;width:100%}.dh .r .btn,.dh .exw{flex:1 1 40%}.dh .exw .btn{width:100%}
   .rl{grid-template-columns:1fr 1fr;padding:14px}
   .g2{grid-template-columns:1fr}
 }
@@ -1225,19 +1228,23 @@ function dlvH(o, full) {
   return '<div>' + L.map(([b, d]) => { const bad = Object.values(d.lines || {}).filter(x => x.short || x.dmg || x.exp), t = bad.length ? bad.map(x => x.n + ': ' + [x.short ? x.short + ' short' : '', x.dmg ? x.dmg + ' damaged' : '', x.exp ? x.exp + ' expired' : ''].filter(Boolean).join(', ')).join(' · ') : 'Everything arrived in good condition';
     return '<span class="xt ' + (DLS[d.st] || ['', 'cp'])[1] + '" title="' + esc(t) + '">' + esc(short(b)) + ': ' + (DLS[d.st] || [d.st])[0] + '</span>' + (full ? '<small style="display:block;color:var(--mut);margin:2px 0 6px">' + esc(b) + ', checked by ' + esc(d.by) + ' ' + at(d.at) + (d.dn ? ' with ' + esc(d.dn) : '') + '. ' + esc(t) + ((d.log || []).slice(-1)[0].note ? ' · “' + esc(d.log.slice(-1)[0].note) + '”' : '') + '</small>' : '') }).join('') + '</div>';
 }
+/* the Export menu stays open when a sync draws the order again. It opens to the left when there is no room on the right */
+let exO = false;
+function exSet(v) { exO = v; const b = $('#exBtn'), d = $('#exDd'); if (!b) return; b.setAttribute('aria-expanded', v); d.hidden = !v; d.classList.remove('rt'); if (v && d.getBoundingClientRect().right > document.documentElement.clientWidth - 8) d.classList.add('rt') }
 function renderDet(o) {
   const s = eff(o), mk = can('od.make'), ed = mk && o.st === 'draft', c = can('od.cost'), g = (o.st === 'done' && o.got) || openLines().got.get(o.id) || {}, multi = o.br.length > 1, recv = s === 'ordered' || s === 'part' || (s === 'done' && Object.keys(g).length);
   const b = (k, i, l, cls) => '<button type="button" class="btn ' + (cls || '') + '" data-d="' + k + '">' + (i ? ic(i) : '') + l + '</button>';
   const fo = document.activeElement && $('#oDet').contains(document.activeElement) ? document.activeElement.dataset.f : '';
   $('#oDet').innerHTML = '<div style="margin-bottom:14px"><a class="btn sm" href="#orders">‹ All orders</a></div><div class="card gr"><div class="dh"><div><h2>' + esc(o.no) + oPill(o) + '</h2>' + dlvH(o, 1) + '<div class="meta"><span>Created <b>' + at(o.at) + '</b></span><span>By <b>' + esc(o.by) + '</b></span>' + (o.oat ? '<span>Ordered <b>' + at(o.oat) + '</b></span>' : '') + (o.dat ? '<span>Received <b>' + at(o.dat) + '</b></span>' : '') + '</div></div>' +
     '<div class="r">' + (mk && o.st === 'draft' ? b('del', 'trash', 'Delete', 'dang') : '') + (mk && o.st === 'ordered' ? (isGM() ? b('draft', 'undo', 'Back to draft') : '') + b('cancel', 'ban', 'Cancel order', 'dang') : '') + (mk && (o.st === 'done' || o.st === 'cancel') ? b('reopen', 'undo', 'Reopen') : '') +
-    b('copy', 'file', 'Copy message') + b('xls', 'down', 'Excel') + b('print', 'receipt', 'Print / PDF') + b('pic', 'img', 'Picture') + (mk && o.st === 'draft' ? b('order', 'ok', 'Mark as ordered', 'pri') : '') + (mk && o.st === 'ordered' ? b('done', 'ok', 'Mark as received', 'pri') : '') + '</div></div>' +
+    '<div class="exw"><button type="button" class="btn" id="exBtn" aria-expanded="' + exO + '" aria-controls="exDd">' + ic('down') + 'Export<svg class="i car"><use href="#i-car"/></svg></button><div class="dd" id="exDd"' + (exO ? '' : ' hidden') + '>' + [['copy', 'file', 'Copy message'], ['xls', 'tbl', 'Excel'], ['print', 'receipt', 'Print / PDF']].map(x => '<button type="button" class="dd-i" data-d="' + x[0] + '">' + ic(x[1]) + x[2] + '</button>').join('') + '</div></div>' + b('pic', 'img', 'Picture') + (mk && o.st === 'draft' ? b('order', 'ok', 'Mark as ordered', 'pri') : '') + (mk && o.st === 'ordered' ? b('done', 'ok', 'Mark as received', 'pri') : '') + '</div></div>' +
     '<div class="df"><label class="fld">Supplier' + (ed ? '<input class="in" data-f="sup" list="supDl" autocomplete="off" value="' + esc(o.sup) + '" placeholder="Supplier">' : '<div class="tx">' + esc(o.sup || 'No supplier') + '</div>') + '</label><label class="fld">Deliver by' + (mk && (ed || o.st === 'ordered') ? '<input class="in" type="date" data-f="exp" value="' + esc(o.exp || '') + '">' : '<div class="tx">' + (dmy(o.exp) || '–') + '</div>') + '</label><div class="fld">Outlet<div class="tx">' + o.br.map(esc).join(' + ') + '</div></div><label class="fld">Note' + (ed ? '<input class="in" data-f="note" maxlength="200" value="' + esc(o.note || '') + '" placeholder="For the supplier">' : '<div class="tx" style="font-weight:400">' + (esc(o.note) || '–') + '</div>') + '</label></div>' +
     '<div class="tw sc"><table class="t"><thead><tr><th>Product</th>' + (multi ? o.br.map(x => '<th class="n">' + esc(x) + '</th>').join('') : '') + '<th class="n">Pieces</th><th class="n">Cartons</th>' + (recv ? '<th class="n">Received<br>in POS</th>' : '') + (c ? '<th class="n">Last cost</th><th class="n">Amount</th>' : '') + (ed ? '<th></th>' : '') + '</tr></thead><tbody>' +
     o.lines.map((l, i) => { const T = sumQ(l.q), it = X.byId.get(l.pid) || {name: l.n, pid: l.pid}, inp = x => '<input class="ni" type="number" min="0" step="1" inputmode="numeric" data-l="' + i + '" data-br="' + esc(x) + '" data-f="q' + i + esc(x) + '" value="' + (l.q[x] || 0) + '" aria-label="' + esc(x) + ' pieces">';
       return '<tr><td class="pn"><div class="pc">' + picH(it) + '<div><span class="nm">' + esc(l.n) + '</span><span class="bc"><b>' + esc(l.bc) + '</b>' + (l.k > 1 ? ' · 1 ctn = ' + l.k + ' pcs' : '') + '</span>' + (l.ad && o.st === 'draft' ? '<span class="xt adT">Added ' + at(l.ad) + '</span>' : '') + '</div></div></td>' + (multi ? o.br.map(x => '<td class="n">' + (ed ? inp(x) : nf(l.q[x])) + '</td>').join('') : '') + '<td class="n">' + (ed && !multi ? inp(o.br[0]) : '<b class="v">' + nf(T) + '</b>') + '</td><td class="n">' + (l.k > 1 ? (T % l.k ? '<b class="v" style="color:var(--wn)">' : '<b class="v">') + (Math.round(T / l.k * 100) / 100) + '</b>' : '–') + '</td>' +
         (recv ? '<td class="n"><b class="v" style="color:' + ((g[l.pid] || 0) >= T ? 'var(--ok)' : g[l.pid] ? 'var(--wn)' : 'var(--mut)') + '">' + nf(g[l.pid] || 0) + '</b></td>' : '') + (c ? '<td class="n">' + (l.c ? usd(l.c) : '–') + '</td><td class="n"><b class="v">' + (l.c ? usd(T * l.c) : '–') + '</b></td>' : '') + (ed ? '<td class="n"><button type="button" class="x" data-rm="' + i + '" title="Remove" aria-label="Remove">' + ic('x') + '</button></td>' : '') + '</tr>' }).join('') +
     '<tr class="sumr"><td>' + pl(o.lines.length, 'product') + '</td>' + (multi ? o.br.map(x => '<td class="n">' + nf(o.lines.reduce((a, l) => a + (+l.q[x] || 0), 0)) + '</td>').join('') : '') + '<td class="n">' + nf(oPcs(o)) + '</td><td class="n">' + ctnT(o) + '</td>' + (recv ? '<td class="n">' + nf(o.lines.reduce((a, l) => a + (g[l.pid] || 0), 0)) + '</td>' : '') + (c ? '<td></td><td class="n">' + (oAmt(o) ? usd(oAmt(o)) : '–') + '</td>' : '') + (ed ? '<td></td>' : '') + '</tr></tbody></table></div></div>';
+  if (exO) exSet(true);
   fillDl(); if (fo) { const el = $('#oDet [data-f="' + CSS.escape(fo) + '"]'); if (el) el.focus() }
 }
 const ctnT = o => { const t = o.lines.reduce((a, l) => a + (l.k > 1 ? sumQ(l.q) / l.k : 0), 0); return t ? n1(t) : '–' };
@@ -1250,7 +1257,8 @@ $('#oDet').addEventListener('focusin', e => { if (e.target.matches('.ni')) e.tar
 $('#oDet').addEventListener('click', async e => {
   const o = ORD.get(oid); if (!o) return;
   const rm = e.target.closest('[data-rm]'); if (rm) { if (o.lines.length === 1) return toast('The last product cannot be removed. Delete the draft instead.', true); const L = o.lines.slice(); L.splice(+rm.dataset.rm, 1); return saveO(o, {lines: L}) }
-  const d = e.target.closest('[data-d]'); if (!d) return;
+  if (e.target.closest('#exBtn')) return exSet(!exO);
+  const d = e.target.closest('[data-d]'); if (!d) return; if (exO) exSet(false);
   switch (d.dataset.d) {
     case 'order': { const L = o.lines.filter(l => sumQ(l.q) > 0); if (!L.length) return toast('Every quantity is 0.', true); saveO(o, {st: 'ordered', oat: Date.now(), lines: L}); doneReqs(o, L); toast(o.no + ' is ordered. Its pieces now count as coming.'); break }
     case 'done': { const g = openLines().got.get(o.id) || {}, miss = o.lines.filter(l => (g[l.pid] || 0) < sumQ(l.q)).length;
@@ -1701,7 +1709,7 @@ function closeBox() { $('#dlg').hidden = true; $('#dlg').innerHTML = ''; documen
 function askH(t, h, bs, cls) { return new Promise(res => { box('<h3>' + t + '</h3>' + h + '<div class="dact">' + bs.slice().reverse().map(b => '<button type="button" class="btn ' + (b.cls || '') + '" data-v="' + b.v + '">' + esc(b.label) + '</button>').join('') + '</div>', cls); askDone = res; $('#dlg .btn:last-child').focus() }) }
 function ask(t, p, bs) { return new Promise(res => { box('<h3>' + esc(t) + '</h3><p>' + esc(p) + '</p><div class="dact">' + bs.slice().reverse().map(b => '<button type="button" class="btn ' + (b.cls || '') + '" data-v="' + b.v + '">' + esc(b.label) + '</button>').join('') + '</div>'); askDone = res; $('#dlg .btn:last-child').focus() }) }
 $('#dlg').addEventListener('click', e => { if (e.target === $('#dlg') || e.target.closest('[data-close]')) return closeBox(); const v = e.target.closest('[data-v]'); if (v && askDone) { const f = askDone; askDone = null; closeBox(); f(+v.dataset.v) } });
-document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('#zoom').hidden) { $('#zoom').hidden = true; return } if (!$('#dlg').hidden) closeBox(); closeDD(); closeOut(); closeHP() });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('#zoom').hidden) { $('#zoom').hidden = true; return } if (!$('#dlg').hidden) closeBox(); if (exO) { exSet(false); $('#exBtn') && $('#exBtn').focus() } closeDD(); closeOut(); closeHP() });
 
 /* ============================ top bar (same as the other apps) ============================ */
 const PAGES = [['suggest', 'target', 'Suggest order'], ['orders', 'receipt', 'Orders'], ['req', 'list', 'Shop lists'], ['rules', 'set', 'Order rules']];
@@ -1736,7 +1744,7 @@ async function setOut(v) {
   if (SEL.size) { const a = await ask('Change outlet?', 'The ' + pl(SEL.size, 'ticked product') + ' will be unticked, because quantities are different per outlet.', [{v: 1, label: 'Change to ' + (v === 'ALL' ? 'all outlets' : v), cls: 'pri'}, {v: 0, label: 'Stay here'}]); if (!a) return }
   OUT = v; lsS('bt_outlet', v); clearSel(); dirty(); F.n = 100; renderTop(); render(); toast(v === 'ALL' ? 'Showing all outlets' : 'Showing ' + v);
 }
-document.addEventListener('mousedown', e => { if (!e.target.closest('#outW')) closeOut(); if (hpEl && !hpEl.contains(e.target) && !e.target.closest('#hamBtn')) closeHP() }, true);
+document.addEventListener('mousedown', e => { if (exO && !e.target.closest('.exw')) exSet(false); if (!e.target.closest('#outW')) closeOut(); if (hpEl && !hpEl.contains(e.target) && !e.target.closest('#hamBtn')) closeHP() }, true);
 $('#outBtn').addEventListener('click', () => {
   if ($('#outDd')) return closeOut(); closeHP(); $('#outW').classList.add('open'); const d = document.createElement('div'); d.className = 'dd out-dd'; d.id = 'outDd'; d.setAttribute('role', 'listbox');
   d.innerHTML = (OUTS.length > 1 ? ['ALL'] : []).concat(OUTS).map(o => '<button type="button" class="dd-i out-o' + (o === OUT ? ' on' : '') + '" role="option" data-out="' + esc(o) + '">' + outAv(o) + '<span class="out-t"><b>' + (o === 'ALL' ? 'All outlets' : esc(o)) + '</b><small>' + (o === 'ALL' ? 'One order for ' + OUTS.map(esc).join(' + ') : 'Branch') + '</small></span>' + (o === OUT ? '<span class="ok">' + ic('ok') + '</span>' : '') + '</button>').join('');
@@ -1763,6 +1771,7 @@ $('#lgOut').addEventListener('click', async () => { try { await firebase.auth().
 function go(h) { if (location.hash.slice(1) === h) route(); else location.hash = h }
 function route() {
   const [t, sub] = location.hash.slice(1).split('/'); let x = ACC.has(t) ? t : [...ACC][0] || 'suggest';
+  exO = false;
   if (t === 'orders' && sub && OST.some(s => s[0] === sub)) { OF.st = sub; oid = '' } else oid = x === 'orders' && sub ? sub : '';
   if (t === 'suggest' && STS.some(s => s[0] === sub)) { Object.assign(F, {q: '', sup: '', grp: '', abc: '', st: sub, n: 100}); $('#sQ').value = ''; history.replaceState(null, '', '#suggest') }
   tab = x; ddOpen = ''; PAGES.forEach(p => { $('#v-' + p[0]).hidden = p[0] !== tab }); document.title = PAGES.find(p => p[0] === tab)[2] + ' · ' + $('#bName').textContent;
