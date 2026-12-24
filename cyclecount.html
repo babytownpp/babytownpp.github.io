@@ -3664,7 +3664,8 @@ function renderSheet() {
   $('#b1s').hidden = !v; $('#b1s').className = 'bs'; $('#b1s').textContent = v ? 'Saved ' + hm(Math.max(...l.e.map(e => e.t))) : '';
   $('#sEq').hidden = !v; $('#sEq').textContent = 'Already counted at ' + PL_.en + '. Found more? Type only the extra in Add more. Wrong count? Change the number at the top. · បានរាប់រួចហើយ';
   updTotal();
-  const f = '#' + (one ? 'p' : 'c') + (v ? '2' : '1');
+  /* after a scan the cursor goes to Pieces (most counts are loose pieces); Carton is one tap away */
+  const f = '#p' + (v ? '2' : '1');
   setTimeout(() => { const el = $(f); el.focus(); el.select() }, 30);
 }
 function readBar(n) {
