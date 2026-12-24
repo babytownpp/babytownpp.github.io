@@ -234,8 +234,10 @@ button.nm:hover{color:var(--ac-tx,var(--ac)));text-decoration:underline;text-und
 .ub{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border:1px solid #d0d5dd;border-radius:7px;background:#fff;color:var(--ink2);font-size:12.5px;font-weight:700;line-height:1;vertical-align:middle}
 .ub .i{width:12px;height:12px;color:var(--mut)}.ub:hover{background:var(--hd)}
 .ub.on{background:#EEF4FF;border-color:#A4BCFD;color:#3538CD}.ub.on .i{color:#3538CD}
-.qc small .ub,.qc .qp{margin-top:4px}.qc .qp{display:inline-block;vertical-align:middle;margin-left:4px}.qc .qp:empty{display:none}.uq{white-space:nowrap}.uq .v{display:inline!important;margin-right:3px;vertical-align:middle}
-@media(max-width:760px){.ub{height:32px;padding:0 10px;font-size:14px}.ub .i{width:14px;height:14px}}
+.qc small .ub,.qc .qp{margin-top:4px}.qc .qp{display:inline-block;vertical-align:middle;margin-left:4px}.qc .qp:empty{display:none}.uq{white-space:nowrap}.uq .ni{vertical-align:middle;margin-right:5px}.uq .v{display:inline!important;margin-right:3px;vertical-align:middle}
+/* a phone shows only the boxes of the shops: there the button is under the product name */
+.ubP{display:none}
+@media(max-width:760px){.ubC{display:none}.ubP{display:inline}.pc .ubP{display:block;margin-top:5px}.ub{height:32px;padding:0 10px;font-size:14px}.ub .i{width:14px;height:14px}}
 .more{display:block;width:100%;border:0;border-top:1px solid var(--ln2);background:none;padding:14px;font-weight:700;color:var(--ac-tx,var(--ac)));min-height:48px}
 .more:hover{background:var(--ac2)}
 .emp{padding:52px 20px;text-align:center;color:var(--mut);font-size:14px}
@@ -987,10 +989,12 @@ function rowH(r, mk, multi, dec) {
 }
 /* pieces in one step of the quantity: a carton, or 1 when the product is ordered in pieces */
 const stpOf = r => PCS.has(r.pid) ? 1 : r.pack;
+/* what is typed in the box, in pieces: a part of a carton becomes a full carton */
+const typQ = (r, v) => Math.ceil((parseFloat(v) || 0) - 1e-9) * stpOf(r);
 const qtS = (r, q) => stpOf(r) > 1 ? '· ' + nf(q) + ' pcs' : '';
 function qtH(r, q) {
   const v = q / stpOf(r);
-  return '<div class="qt' + (QTY.has(r.pid) && QTY.get(r.pid) !== r.sug ? ' ch' : '') + '"><button type="button" data-stp="-1" aria-label="Less">−</button><input type="number" inputmode="decimal" min="0" step="' + (stpOf(r) > 1 ? 'any' : '1') + '" data-q value="' + (Math.round(v * 100) / 100) + '" aria-label="Order quantity"><button type="button" data-stp="1" aria-label="More">+</button></div><small>' + (r.pack > 1 ? uBtn(PCS.has(r.pid) ? 'pcs' : 'ctn', 'data-un') + '<span class="qp">' + qtS(r, q) + '</span>' : 'pcs') + '</small>';
+  return '<div class="qt' + (QTY.has(r.pid) && QTY.get(r.pid) !== r.sug ? ' ch' : '') + '"><button type="button" data-stp="-1" aria-label="Less">−</button><input type="number" inputmode="numeric" min="0" step="1" data-q value="' + (Math.round(v * 100) / 100) + '" aria-label="Order quantity"><button type="button" data-stp="1" aria-label="More">+</button></div><small>' + (r.pack > 1 ? uBtn(PCS.has(r.pid) ? 'pcs' : 'ctn', 'data-un') + '<span class="qp">' + qtS(r, q) + '</span>' : 'pcs') + '</small>';
 }
 const rowOf = pid => (rows() || []).find(r => r.pid === +pid);
 function setQty(pid, pcs, keep) {
@@ -1030,9 +1034,9 @@ $('#sTbl').addEventListener('change', e => {
   if (e.target.id === 'sAll') { const on = e.target.checked; let es = 0; sorted(baseRows().filter(r => inSt(r, F.st))).forEach(r => { if (!on) SEL.delete(r.pid); else if (r.est) { if (!SEL.has(r.pid)) es++ } else if (qtyOf(r) > 0) SEL.set(r.pid, qtyOf(r)) }); renderSuggest(); if (es) toast(pl(es, 'NPD estimate') + ' not ticked. Tick ' + (es === 1 ? 'it' : 'them') + ' one by one.'); return }
   const tr = e.target.closest('tr[data-p]'); if (!tr) return;
   if (e.target.matches('[data-ck]')) { tick(+tr.dataset.p, e.target.checked); tr.classList.toggle('tk', SEL.has(+tr.dataset.p)); renderBar() }
-  if (e.target.matches('[data-q]')) { const r = rowOf(+tr.dataset.p); setQty(r.pid, (parseFloat(e.target.value) || 0) * stpOf(r)) }
+  if (e.target.matches('[data-q]')) { const r = rowOf(+tr.dataset.p); setQty(r.pid, typQ(r, e.target.value)) }
 });
-$('#sTbl').addEventListener('input', e => { if (!e.target.matches('[data-q]')) return; const r = rowOf(+e.target.closest('tr').dataset.p); setQty(r.pid, (parseFloat(e.target.value) || 0) * stpOf(r), true) });
+$('#sTbl').addEventListener('input', e => { if (!e.target.matches('[data-q]')) return; const r = rowOf(+e.target.closest('tr').dataset.p); setQty(r.pid, typQ(r, e.target.value), true) });
 $('#sTbl').addEventListener('focusin', e => { if (e.target.matches('[data-q]')) e.target.select() });
 /* the Supplier box: type a few letters (for example DKSH) and the list keeps only the suppliers that have them; Enter or a tap chooses.
    options: [value, name, number on the right, tip for the number] */
@@ -1274,6 +1278,7 @@ function dlvH(o, full) {
 let exO = false;
 function exSet(v) { exO = v; const b = $('#exBtn'), d = $('#exDd'); if (!b) return; b.setAttribute('aria-expanded', v); d.hidden = !v; d.classList.remove('rt'); if (v && d.getBoundingClientRect().right > document.documentElement.clientWidth - 8) d.classList.add('rt') }
 function renderDet(o) {
+  if (o.st === 'draft') o = Object.assign({}, o, {lines: o.lines.map(l => fullL(o, l))});
   const s = eff(o), mk = can('od.make'), ed = mk && o.st === 'draft', c = can('od.cost'), g = (o.st === 'done' && o.got) || openLines().got.get(o.id) || {}, multi = o.br.length > 1, recv = s === 'ordered' || s === 'part' || (s === 'done' && Object.keys(g).length);
   const b = (k, i, l, cls) => '<button type="button" class="btn ' + (cls || '') + '" data-d="' + k + '">' + (i ? ic(i) : '') + l + '</button>';
   const fo = document.activeElement && $('#oDet').contains(document.activeElement) ? document.activeElement.dataset.f : '';
@@ -1281,25 +1286,28 @@ function renderDet(o) {
     '<div class="r">' + (mk && o.st === 'draft' ? b('del', 'trash', 'Delete', 'dang') : '') + (mk && o.st === 'ordered' ? (isGM() ? b('draft', 'undo', 'Back to draft') : '') + b('cancel', 'ban', 'Cancel order', 'dang') : '') + (mk && (o.st === 'done' || o.st === 'cancel') ? b('reopen', 'undo', 'Reopen') : '') +
     '<div class="exw"><button type="button" class="btn" id="exBtn" aria-expanded="' + exO + '" aria-controls="exDd">' + ic('down') + 'Export<svg class="i car"><use href="#i-car"/></svg></button><div class="dd" id="exDd"' + (exO ? '' : ' hidden') + '>' + [['copy', 'file', 'Copy message'], ['xls', 'tbl', 'Excel'], ['print', 'receipt', 'Print / PDF']].map(x => '<button type="button" class="dd-i" data-d="' + x[0] + '">' + ic(x[1]) + x[2] + '</button>').join('') + '</div></div>' + b('pic', 'img', 'Picture') + (mk && o.st === 'draft' ? b('order', 'ok', 'Mark as ordered', 'pri') : '') + (mk && o.st === 'ordered' ? b('done', 'ok', 'Mark as received', 'pri') : '') + '</div></div>' +
     '<div class="df"><label class="fld">Supplier' + (ed ? '<input class="in" data-f="sup" list="supDl" autocomplete="off" value="' + esc(o.sup) + '" placeholder="Supplier">' : '<div class="tx">' + esc(o.sup || 'No supplier') + '</div>') + '</label><label class="fld">Deliver by' + (mk && (ed || o.st === 'ordered') ? '<input class="in" type="date" data-f="exp" value="' + esc(o.exp || '') + '">' : '<div class="tx">' + (dmy(o.exp) || '–') + '</div>') + '</label><div class="fld">Outlet<div class="tx">' + o.br.map(esc).join(' + ') + '</div></div><label class="fld">Note' + (ed ? '<input class="in" data-f="note" maxlength="200" value="' + esc(o.note || '') + '" placeholder="For the supplier">' : '<div class="tx" style="font-weight:400">' + (esc(o.note) || '–') + '</div>') + '</label></div>' +
-    '<div class="tw sc"><table class="t"><thead><tr><th>Product</th>' + (multi ? o.br.map(x => '<th class="n">' + esc(x) + '</th>').join('') : '') + '<th class="n">Pieces</th><th class="n">On the PO</th>' + (recv ? '<th class="n">Received<br>in POS</th>' : '') + (c ? '<th class="n">Last cost</th><th class="n">Amount</th>' : '') + (ed ? '<th></th>' : '') + '</tr></thead><tbody>' +
-    o.lines.map((l, i) => { const T = sumQ(l.q), it = X.byId.get(l.pid) || {name: l.n, pid: l.pid}, inp = x => '<input class="ni" type="number" min="0" step="1" inputmode="numeric" data-l="' + i + '" data-br="' + esc(x) + '" data-f="q' + i + esc(x) + '" value="' + (l.q[x] || 0) + '" aria-label="' + esc(x) + ' pieces">';
-      return '<tr><td class="pn"><div class="pc">' + picH(it) + '<div><span class="nm">' + esc(l.n) + '</span><span class="bc"><b>' + esc(l.bc) + '</b>' + (l.k > 1 ? ' · 1 ctn = ' + l.k + ' pcs' : '') + '</span>' + (l.ad && o.st === 'draft' ? '<span class="xt adT">Added ' + at(l.ad) + '</span>' : '') + '</div></div></td>' + (multi ? o.br.map(x => '<td class="n">' + (ed ? inp(x) : nf(l.q[x])) + '</td>').join('') : '') + '<td class="n">' + (ed && !multi ? inp(o.br[0]) : '<b class="v">' + nf(T) + '</b>') + '</td><td class="n">' + poCell(o, l, i, ed) + '</td>' +
+    '<div class="tw sc"><table class="t"><thead><tr><th>Product</th>' + (multi ? o.br.map(x => '<th class="n">' + esc(x) + '</th>').join('') : '') + '<th class="n">On the PO</th><th class="n">Pieces</th>' + (recv ? '<th class="n">Received<br>in POS</th>' : '') + (c ? '<th class="n">Last cost</th><th class="n">Amount</th>' : '') + (ed ? '<th></th>' : '') + '</tr></thead><tbody>' +
+    o.lines.map((l, i) => { const T = sumQ(l.q), it = X.byId.get(l.pid) || {name: l.n, pid: l.pid}, u = l.k > 1 ? lU(o, l) : 'pcs',
+      /* the box counts what the button says: cartons or pieces */
+      inp = x => '<input class="ni" type="number" min="0" step="1" inputmode="numeric" data-l="' + i + '" data-br="' + esc(x) + '" data-f="q' + i + esc(x) + '" value="' + poN(+l.q[x] || 0, l.k, u) + '" aria-label="' + esc(x) + (u === 'ctn' ? ' cartons' : ' pieces') + '">';
+      return '<tr><td class="pn"><div class="pc">' + picH(it) + '<div><span class="nm">' + esc(l.n) + '</span><span class="bc"><b>' + esc(l.bc) + '</b>' + (l.k > 1 ? ' · 1 ctn = ' + l.k + ' pcs' : '') + '</span>' + (ed && multi && l.k > 1 && poU(o.sup) === 'ctn' ? '<span class="ubP">' + uBtn(u, 'data-un="' + i + '"') + '</span>' : '') + (l.ad && o.st === 'draft' ? '<span class="xt adT">Added ' + at(l.ad) + '</span>' : '') + '</div></div></td>' + (multi ? o.br.map(x => '<td class="n">' + (ed ? inp(x) + (u === 'ctn' ? '<small>' + nf(l.q[x]) + ' pcs</small>' : '') : poQ(+l.q[x] || 0, l.k, u)) + '</td>').join('') : '') + '<td class="n">' + poCell(o, l, i, ed, ed && !multi ? inp(o.br[0]) : '', multi) + '</td><td class="n"><b class="v">' + nf(T) + '</b></td>' +
         (recv ? '<td class="n"><b class="v" style="color:' + ((g[l.pid] || 0) >= T ? 'var(--ok)' : g[l.pid] ? 'var(--wn)' : 'var(--mut)') + '">' + nf(g[l.pid] || 0) + '</b></td>' : '') + (c ? '<td class="n">' + (l.c ? usd(l.c) : '–') + '</td><td class="n"><b class="v">' + (l.c ? usd(T * l.c) : '–') + '</b></td>' : '') + (ed ? '<td class="n"><button type="button" class="x" data-rm="' + i + '" title="Remove" aria-label="Remove">' + ic('x') + '</button></td>' : '') + '</tr>' }).join('') +
-    '<tr class="sumr"><td>' + pl(o.lines.length, 'product') + '</td>' + (multi ? o.br.map(x => '<td class="n">' + nf(o.lines.reduce((a, l) => a + (+l.q[x] || 0), 0)) + '</td>').join('') : '') + '<td class="n">' + nf(oPcs(o)) + '</td><td class="n">' + poSum(o, o.br) + '</td>' + (recv ? '<td class="n">' + nf(o.lines.reduce((a, l) => a + (g[l.pid] || 0), 0)) + '</td>' : '') + (c ? '<td></td><td class="n">' + (oAmt(o) ? usd(oAmt(o)) : '–') + '</td>' : '') + (ed ? '<td></td>' : '') + '</tr></tbody></table></div></div>';
+    '<tr class="sumr"><td>' + pl(o.lines.length, 'product') + '</td>' + (multi ? o.br.map(x => '<td class="n">' + poTot(o, x) + '</td>').join('') : '') + '<td class="n">' + poSum(o, o.br) + '</td><td class="n">' + nf(oPcs(o)) + '</td>' + (recv ? '<td class="n">' + nf(o.lines.reduce((a, l) => a + (g[l.pid] || 0), 0)) + '</td>' : '') + (c ? '<td></td><td class="n">' + (oAmt(o) ? usd(oAmt(o)) : '–') + '</td>' : '') + (ed ? '<td></td>' : '') + '</tr></tbody></table></div></div>';
   if (exO) exSet(true);
   fillDl(); if (fo) { const el = $('#oDet [data-f="' + CSS.escape(fo) + '"]'); if (el) el.focus() }
 }
-/* what the supplier reads on the PO: cartons (each shop rounded up) or pieces. In a draft the button changes one product to pieces */
-function poCell(o, l, i, ed) {
+/* what the supplier reads on the PO: cartons (each shop rounded up) or pieces. In a draft the button changes one product to pieces; inp = the box to type in, when the PO is for one shop */
+function poCell(o, l, i, ed, inp, multi) {
   const T = sumQ(l.q), u = l.k > 1 ? lU(o, l) : 'pcs', n = u === 'ctn' ? o.br.reduce((a, b) => a + poN(+l.q[b] || 0, l.k, u), 0) : T, up = u === 'ctn' && n * l.k !== T, sw = ed && l.k > 1 && poU(o.sup) === 'ctn';
-  return '<span class="uq"><b class="v"' + (up ? ' style="color:var(--wn)"' : '') + '>' + nf(n) + '</b>' + (sw ? uBtn(u, 'data-un="' + i + '"') : ' ' + u) + '</span>' + (up ? '<small class="am">rounded up from ' + nf(T) + ' pcs</small>' : u === 'pcs' && l.k > 1 && T && T % l.k === 0 ? '<small>' + nf(T / l.k) + ' ctn</small>' : '');
+  return '<span class="uq">' + (inp || '<b class="v"' + (up ? ' style="color:var(--wn)"' : '') + '>' + nf(n) + '</b>') + (sw && multi ? '<span class="ubC">' + uBtn(u, 'data-un="' + i + '"') + '</span><span class="ubP"> ' + u + '</span>' : sw ? uBtn(u, 'data-un="' + i + '"') : ' ' + u) + '</span>' + (up ? '<small class="am">rounded up from ' + nf(T) + ' pcs</small>' : u === 'pcs' && l.k > 1 && T && T % l.k === 0 ? '<small>' + nf(T / l.k) + ' ctn</small>' : '');
 }
 $('#oDet').addEventListener('change', e => {
   const o = ORD.get(oid), t = e.target; if (!o) return;
-  if (t.dataset.br) { const L = JSON.parse(JSON.stringify(o.lines)); L[+t.dataset.l].q[t.dataset.br] = Math.max(0, Math.round(+t.value || 0)); const nx = e.target; setTimeout(() => saveO(o, {lines: L}), 0); return }
+  if (t.dataset.br) { const L = o.lines.map(l => fullL(o, l)), l = L[+t.dataset.l], k = l.k > 1 && lU(o, l) === 'ctn' ? l.k : 1; l.q[t.dataset.br] = Math.max(0, Math.ceil((+t.value || 0) - 1e-9)) * k; setTimeout(() => saveO(o, {lines: L}), 0); return }
   if (t.dataset.f) saveO(o, {[t.dataset.f]: t.value.trim()});
 });
-function markO(o) { const L = o.lines.filter(l => sumQ(l.q) > 0); if (!L.length) return toast('Every quantity is 0.', true); saveO(o, {st: 'ordered', oat: Date.now(), lines: L}); doneReqs(o, L); toast(o.no + ' is ordered. Its pieces now count as coming.') }
+/* the pieces saved are the pieces on the PO, so the app counts as coming what the supplier will deliver */
+function markO(o) { const L = o.lines.map(l => fullL(o, l)).filter(l => sumQ(l.q) > 0); if (!L.length) return toast('Every quantity is 0.', true); saveO(o, {st: 'ordered', oat: Date.now(), lines: L}); doneReqs(o, L); toast(o.no + ' is ordered. Its pieces now count as coming.') }
 /* a draft was just copied, printed or shared: ask if it went to the supplier, so a sent PO does not stay a draft */
 async function askSent(id) {
   let o = ORD.get(id); if (!o || o.st !== 'draft' || !can('od.make')) return;
@@ -1311,10 +1319,10 @@ $('#oDet').addEventListener('focusin', e => { if (e.target.matches('.ni')) e.tar
 $('#oDet').addEventListener('click', async e => {
   const o = ORD.get(oid); if (!o) return;
   const rm = e.target.closest('[data-rm]'); if (rm) { if (o.lines.length === 1) return toast('The last product cannot be removed. Delete the draft instead.', true); const L = o.lines.slice(); L.splice(+rm.dataset.rm, 1); return saveO(o, {lines: L}) }
-  /* cartons or pieces. A quantity still being typed is saved first; back to cartons: each shop is rounded up to full cartons */
-  const un = e.target.closest('[data-un]'); if (un) { doneTyping(); return setTimeout(() => { const o = ORD.get(oid), i = +un.dataset.un; if (!o || !o.lines[i]) return; const L = JSON.parse(JSON.stringify(o.lines)), l = L[i];
-    if (l.u === 'pcs') { delete l.u; Object.keys(l.q).forEach(b => { l.q[b] = Math.ceil(l.q[b] / l.k - 1e-9) * l.k }) } else l.u = 'pcs';
-    saveO(o, {lines: L}) }, 0) }
+  /* cartons or pieces. A quantity still being typed is saved first. To pieces: the first box is ready to type over; back to cartons: each shop is rounded up to full cartons */
+  const un = e.target.closest('[data-un]'); if (un) { doneTyping(); return setTimeout(() => { const o = ORD.get(oid), i = +un.dataset.un; if (!o || !o.lines[i]) return; const L = o.lines.map(l => fullL(o, l));
+    if (L[i].u === 'pcs') { delete L[i].u; L[i] = fullL(o, L[i]) } else L[i].u = 'pcs';
+    saveO(o, {lines: L}); if (L[i].u) { const x = $('#oDet [data-br][data-l="' + i + '"]'); if (x) x.focus() } }, 0) }
   if (e.target.closest('#exBtn')) return exSet(!exO);
   const d = e.target.closest('[data-d]'); if (!d) return; if (exO) exSet(false);
   switch (d.dataset.d) {
@@ -1341,6 +1349,8 @@ const poN = (T, k, u) => u === 'pcs' || !(k > 1) ? T : Math.ceil(T / k - 1e-9);
 const poQ = (T, k, u) => nf(poN(T, k, u)) + (u === 'pcs' || !(k > 1) ? ' pcs' : ' ctn');
 /* u on a line = 'pcs': this product goes in pieces this time, from a supplier that normally gets cartons */
 const lU = (o, l) => l.u || poU(o.sup);
+/* a copy of a line with the pieces the supplier will deliver: in cartons, each shop is rounded up to full cartons, the same as on the PO */
+const fullL = (o, l) => { const k = l.k > 1 && lU(o, l) === 'ctn' ? l.k : 1, q = {}; Object.keys(l.q).forEach(b => { q[b] = Math.ceil((+l.q[b] || 0) / k - 1e-9) * k }); return Object.assign({}, l, {q}) };
 /* each shop gets its own PO */
 const poNo = (o, b) => o.br.length > 1 ? o.no + '-' + short(b) : o.no;
 const poSum = (o, B) => { let c = 0, p = 0; B.forEach(b => o.lines.forEach(l => { const T = +l.q[b] || 0; if (T > 0) { if (l.k > 1 && lU(o, l) === 'ctn') c += poN(T, l.k, 'ctn'); else p += T } }));
@@ -1484,10 +1494,10 @@ $('#sXls').addEventListener('click', () => {
 });
 function xlsOrder(o) {
   if (!window.XLSX) return toast('The Excel library did not load. Check the internet.', true);
-  const c = can('od.cost'), m = o.br.length > 1, N = '#,##0', L = o.lines.filter(l => sumQ(l.q) > 0);
+  const c = can('od.cost'), m = o.br.length > 1, N = '#,##0', L = o.lines.map(l => fullL(o, l)).filter(l => sumQ(l.q) > 0);
   const cols = [['No.', 6, N], ['Barcode', 17], ['Product', 48]].concat(m ? o.br.map(b => [b, 10, N]) : [], [['Pieces', 10, N], ['Pcs per carton', 10, N], ['Cartons', 10, '#,##0.##']], c ? [['Last cost', 11, '$#,##0.00'], ['Amount', 13, '$#,##0.00']] : []);
   const data = L.map((l, i) => { const T = sumQ(l.q); return [i + 1, l.bc, l.n].concat(m ? o.br.map(b => +l.q[b] || 0) : [], [T, l.k || 1, l.k > 1 && l.u !== 'pcs' ? T / l.k : ''], c ? [l.c || '', l.c ? T * l.c : ''] : []) });
-  const tot = ['', '', 'Total'].concat(m ? o.br.map(b => L.reduce((a, l) => a + (+l.q[b] || 0), 0)) : [], [oPcs(o), '', L.reduce((a, l) => a + (l.k > 1 && l.u !== 'pcs' ? sumQ(l.q) / l.k : 0), 0)], c ? ['', oAmt(o)] : []);
+  const tot = ['', '', 'Total'].concat(m ? o.br.map(b => L.reduce((a, l) => a + (+l.q[b] || 0), 0)) : [], [oPcs({lines: L}), '', L.reduce((a, l) => a + (l.k > 1 && l.u !== 'pcs' ? sumQ(l.q) / l.k : 0), 0)], c ? ['', oAmt({lines: L})] : []);
   const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, sheet('Order ' + o.no + (o.sup ? ' · ' + o.sup : ''), $('#bName').textContent + ' · ' + o.br.join(' + ') + ' · date ' + dmy(ymd(o.oat || o.at)) + (o.exp ? ' · deliver by ' + dmy(o.exp) : '') + (o.note ? ' · ' + o.note : ''), cols, data, tot), 'Order');
   saveX(wb, fname(o.no + '_' + o.sup) + '.xlsx'); return true;
 }
@@ -1762,6 +1772,8 @@ $('#rTbl').addEventListener('change', async e => { const t = e.target, n = t.dat
   if (t.dataset.k === 'u') { RULES.sup[n] = Object.assign({}, RULES.sup[n], {u: t.value}); try { await fdb.collection('order').doc('rules').set({sup: {[n]: {u: t.value}}}, {merge: true}); toast(n + ': PO in ' + (t.value === 'pcs' ? 'pieces' : 'cartons')) } catch (er) { dErr(er) } return }
   const k = t.dataset.k, v = t.value === '' ? null : clampN(+t.value, k === 'cy' ? 1 : 0, 120); if (v != null) t.value = v;
   const s = Object.assign({}, RULES.sup[n]); if (v == null) delete s[k]; else s[k] = v; RULES.sup[n] = s; dirty(); try { await fdb.collection('order').doc('rules').set({sup: {[n]: {[k]: v == null ? DEL() : v}}}, {merge: true}); toast('Saved for ' + n) } catch (er) { dErr(er) } });
+/* a press on a quantity marks the whole number, also when the box already has the cursor, so typing 1 over 1 does not make 11 */
+document.addEventListener('click', e => { const t = e.target; if (t.matches && t.matches('.ni[type=number], .qt input')) setTimeout(() => { if (document.activeElement === t) t.select() }, 0) });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches && e.target.matches('.ni')) { e.preventDefault(); const L = [...document.querySelectorAll('.ni')], i = L.indexOf(e.target); e.target.blur(); if (L[i + 1] && L[i + 1].isConnected) L[i + 1].focus() } });
 $('#rTbl').addEventListener('click', async e => {
   const s = e.target.closest('[data-see]'); if (s) { Object.assign(F, {q: '', sup: s.dataset.see, st: 'all', grp: '', abc: '', n: 100}); $('#sQ').value = ''; return go('suggest') }
