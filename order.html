@@ -292,7 +292,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .dbox.dup h3{display:flex;align-items:center;gap:8px;color:#B42318}.dbox.dup h3 .i{width:22px;height:22px;flex:none;color:#D92D20}
 .dupL{list-style:none;margin:10px 0 4px;padding:0;display:grid;gap:8px;max-height:40vh;overflow:auto}
 .dupL li{border:1px solid #FECDCA;border-left:4px solid #F04438;border-radius:10px;padding:9px 12px;background:#FEF3F2;font-size:13.5px;color:#1D2939}
-.dupL li b{display:block;font-weight:700}.dupL li span{display:block;color:#B42318;font-size:13px;margin-top:3px}.dupL li span b{display:inline;font-weight:800}
+.dupL li b{display:block;font-weight:700}.dupL li span{display:block;color:#B42318;font-size:13px;margin-top:3px}.dupL li span b{display:inline;font-weight:800;white-space:nowrap}
 /* PO pictures popup */
 .dbox.pix{max-width:760px}
 .pim{display:grid;gap:14px}
@@ -1174,12 +1174,17 @@ async function makeOrders() {
       (one ? nm(D[0]) + ' is still a draft. Add ' + (by.size > 1 ? 'the ' + (D[0].sup || 'no supplier') + ' products' : pl(by.get(D[0].sup || '').length, 'product')) + ' to it' : D.map(nm).join(', ') + ' are still drafts. Add the products to them') + ', or make a new order?',
       [{v: 1, label: one ? 'Add to ' + D[0].no : 'Add to the drafts', cls: 'pri'}, {v: 2, label: 'New order' + (by.size > 1 ? 's' : '')}, {v: 0, label: 'Go back'}]);
     if (!v) return; if (v === 2) dr.clear() }
-  /* products that are already in the draft: warn that their quantities will be added together */
-  const D2 = []; dr.forEach((d, sup) => by.get(sup).forEach(n => { const x = d.lines.find(l => l.pid === n.pid); if (x) D2.push([d, x, n]) }));
-  if (D2.length) { const D1 = [...dr.values()], sq = q => Object.values(q || {}).reduce((a, v) => a + (+v || 0), 0);
-    const v = await askH(ic('warn') + 'Already in ' + esc(D1.length > 1 ? 'the draft orders' : D1[0].no),
-      '<ul class="dupL">' + D2.map(([d, x, n]) => { const a = sq(x.q), t = sq(n.q); return '<li><b>' + esc(n.n) + '</b><span>' + (D1.length > 1 ? esc(d.no) + ' · ' : '') + 'In the PO ' + nf(a) + ' pcs + new ' + nf(t) + ' pcs = <b>' + nf(a + t) + ' pcs</b></span></li>' }).join('') + '</ul>',
-      [{v: 1, label: 'Add together', cls: 'pri'}, {v: 0, label: 'Go back'}], 'dup');
+  /* products that already come to the same shops: in a draft or ordered PO (less what HangPopok received), or in an approved shop list. Warn before ordering them again */
+  const W = [], got = openLines().got;
+  by.forEach((L, sup) => L.forEach(n => { const B = O.filter(b => +n.q[b] > 0), S = [];
+    [...ORD.values()].filter(o => o.st === 'draft' || o.st === 'ordered').sort((a, b) => a.at - b.at).forEach(o => { const l = (o.lines || []).find(x => x.pid === n.pid); if (!l) return;
+      const T = sumQ(l.q), add = dr.get(sup) === o, q = add ? T : T > 0 ? Math.round(B.reduce((a, b) => a + (+l.q[b] || 0), 0) * Math.max(0, 1 - ((got.get(o.id) || {})[n.pid] || 0) / T)) : 0; if (add || q > 0) S.push({add, q, t: o.no + ' (' + o.st + ')'}) });
+    LISTS.filter(x => x.st === 'approved' && B.includes(x.br)).forEach(x => { const l = lLines(x).find(y => y.pid === n.pid); if (l && l.q > 0 && !l.oid) S.push({q: l.q, t: 'Shop list ' + x.br}) });
+    if (S.length) W.push({n, S, t: sumQ(n.q)}) }));
+  if (W.length) { const D1 = [...dr.values()], same = W.every(w => w.S.every(x => x.add)), in1 = same && D1.length === 1;
+    const v = await askH(ic('warn') + (same ? 'Already in ' + esc(in1 ? D1[0].no : 'the draft orders') : 'Already ordered'),
+      '<ul class="dupL">' + W.map(({n, S, t}) => '<li><b>' + esc(n.n) + '</b><span>' + S.map(x => (in1 ? 'In the PO' : esc(x.t)) + ' ' + nf(x.q) + ' pcs').join(' + ') + ' + new ' + nf(t) + ' pcs = <b>' + nf(S.reduce((a, x) => a + x.q, t)) + ' pcs</b></span></li>').join('') + '</ul>',
+      [{v: 1, label: same ? 'Add together' : 'Order anyway', cls: 'pri'}, {v: 0, label: 'Go back'}], 'dup');
     if (!v) return }
   const added = [...dr.entries()].map(([sup, d]) => addToDraft(d, by.get(sup), O)), nAdd = [...dr.keys()].reduce((a, sup) => a + by.get(sup).length, 0);
   const made = newDrafts([...by.entries()].filter(([sup]) => !dr.has(sup)).map(([sup, lines]) => [sup, lines, O.slice()])), all = added.concat(made);
