@@ -647,7 +647,7 @@ a.ac-st:hover{background:var(--hover)}
 @media(max-width:1300px){.tm-b>svg:first-child{display:none}.tm-b{padding:0 10px}.out-b{min-width:0}}
 @media(max-width:1180px){
   .tb-nav{display:none}
-  .hp-nav{display:block}
+  .hp-nav{display:block}.hp-flat{display:none}
   .tb-logo .co{display:block}
   main{padding:24px 20px 56px}
   .lay{grid-template-columns:minmax(0,1fr);gap:16px}
@@ -801,6 +801,7 @@ input[type=checkbox],input[type=radio]{accent-color:#344054}
 <div id="print"></div>
 <datalist id="supList"></datalist>
 
+<script src="lib/menu-fold.js?v=1"></script>
 <script>
 /* ================= helpers ================= */
 const $ = s => document.querySelector(s);
@@ -3015,16 +3016,15 @@ const SEC_LABEL = { returns: 'Returns settings' };
 $('#opBtn').onclick = () => {
   if (hpEl) return closeHP(); if (!ME) return;
   closeOut(); if (openMenu) { openMenu = null; shell(); }
-  const M = menus(), it = (attr, i, l, on, n) => `<button type="button" class="hp-i ${on ? 'on' : ''}" ${attr}>${ic(i, 18)}<span>${esc(l)}</span>${n ? `<span class="n">${num(n)}</span>` : ''}</button>`;
-  const pages = [it('data-go="home"', 'home', 'Home', tab === 'home'),
-    ...rrItems().map(([k, i, l, n]) => it(`data-nav="${k}"`, i, l, tab === k, n)),
-    ...(M.find(m => m.k === 'cc')?.sub || []).map(([p, i, l]) => `<a class="hp-i" href="${p.slice(1)}">${ic(i, 18)}<span>Count: ${esc(l)}</span></a>`),
-    ...(M.find(m => m.k === 'od')?.sub || []).map(([p, i, l]) => `<a class="hp-i" href="${p.slice(1)}">${ic(i, 18)}<span>${esc(l)}</span></a>`)];
+  const it = (attr, i, l, on, n) => `<button type="button" class="hp-i ${on ? 'on' : ''}" ${attr}>${ic(i, 18)}<span>${esc(l)}</span>${n ? `<span class="n">${num(n)}</span>` : ''}</button>`;
+  const M = menus(), row = ([p, i, l, n]) => p[0] === '@' ? `<a class="hp-i" href="${p.slice(1)}">${ic(i, 18)}<span>${esc(l)}</span></a>` : it(`data-nav="${p}"`, i, l, tab === p, n);
   const secs = SECS.filter(x => x[3]()).map(([k, l, i]) => it(`data-nav="settings/${k}"`, i, SEC_LABEL[k] || l, tab === 'settings' && setSec === k));
   const role = roleOf(ME)?.name || '';
   hpEl = document.createElement('div'); hpEl.className = 'hp'; hpEl.setAttribute('role', 'menu');
-  hpEl.innerHTML = `<div class="hp-sec hp-nav"><div class="hp-lb">Pages</div><div class="hp-grid">${pages.join('')}</div></div>
-    <div class="hp-sec"><div class="hp-lb">Settings</div><div class="hp-grid">${secs.join('')}</div></div>
+  const pages = [{ html: it('data-go="home"', 'home', 'Home', tab === 'home') }, ...M.map(m => ({ k: m.k, ic: ic(m.i, 18), l: m.l, items: m.sub.map(row).join(''), on: m.on })),
+    { k: 'set', ic: ic('gear', 18), l: 'Settings', items: secs.join(''), on: tab === 'settings' }];
+  hpEl.innerHTML = `<div class="hp-sec hp-nav">${foldMenu(pages)}</div>
+    <div class="hp-sec hp-flat"><div class="hp-lb">Settings</div><div class="hp-grid">${secs.join('')}</div></div>
     <div class="hp-me"><span class="avatar">${esc(initials(ME.name))}</span><span><b>${esc(ME.name)}</b><small>${esc(role)}${role ? ', ' : ''}User ID ${esc(ME.uid)}</small></span>
       <button type="button" class="btn sm" data-hp="out">${ic('out', 15)} Log out</button></div>`;
   document.body.appendChild(hpEl);

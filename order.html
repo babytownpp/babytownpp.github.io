@@ -84,7 +84,7 @@ button{cursor:pointer}
 .hp-me .lo:hover{background:#fef3f2}
 @media(max-width:1480px){.tco{display:none}}
 @media(max-width:1300px){.tm-b>.i:first-child{display:none}.tm-b{padding:0 10px}.out-b{min-width:0}}
-@media(max-width:1180px){.tb-nav{display:none}.hp-nav{display:block}.tco{display:block}}
+@media(max-width:1180px){.tb-nav{display:none}.hp-nav{display:block}.hp-flat{display:none}.tco{display:block}}
 @media(max-width:959px){.nav button.home{border-bottom:0;margin-bottom:0}.tb-in{height:60px;padding:0 12px}.tb-apps{display:none}.tb-live{width:40px;padding:0;justify-content:center}#xLiveTx{display:none}.out-b{height:44px;max-width:190px}}
 .tb{display:block;position:sticky;top:0;z-index:12;background:#fff;border-bottom:1px solid #e4e7ec;box-shadow:0 1px 3px rgba(16,24,40,.04)}
 .tg-tl{--tc:#7FD4D5;--tc-tx:#1D2939;--tc-on:#0E3637;--tbg:#E6F7F7}.tg-sc{--tc:#7B5EA7;--tc-tx:#7B5EA7;--tc-on:#fff;--tbg:#F5F1FF}.tg-sh{--tc:#7A4A00;--tc-tx:#7A4A00;--tc-on:#3D2600;--tbg:#FFF6E6}
@@ -861,6 +861,7 @@ table.lsx tr.lsL .sll{border:1px solid var(--ln);border-radius:12px;overflow:hid
 <div id="pr" class="po"></div>
 
 <!-- libraries: the copies in lib/ first, the internet only if they are missing -->
+<script src="lib/menu-fold.js?v=1"></script>
 <script src="lib/xlsx-js-style.bundle.js"></script>
 <script>window.XLSX || document.write('<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"><\/script>')</script>
 <script src="lib/firebase-app-compat.js"></script>
@@ -1933,7 +1934,8 @@ $('#hamBtn').addEventListener('click', () => {
   const it = x => '<a class="hp-i' + (x[3] ? ' on' : '') + '" href="' + x[0] + '">' + ic(x[1]) + '<span>' + x[2] + '</span></a>';
   const secs = [['general', 'apps', 'Company', can('set.company') || can('set.branches')], ['users', 'user', 'Users', can('adm.users')], ['roles', 'shield', 'Privileges', can('adm.roles')], ['account', 'key', 'My account', true], ['data', 'db', 'Backup', can('backup') || can('adm.restore')]].filter(x => x[3]).map(x => ['index.html#settings/' + x[0], x[1], x[2]]);
   hpEl = document.createElement('div'); hpEl.className = 'hp'; hpEl.setAttribute('role', 'menu');
-  hpEl.innerHTML = '<div class="hp-sec hp-nav"><div class="hp-lb">Pages</div><div class="hp-grid">' + it(['index.html#home', 'home', 'Home']) + nav().map(m => m[4].map(x => it([x[0], x[1], m[0] === 'cc' ? 'Count: ' + x[2] : m[0] === 'sh' ? 'Shop: ' + x[2] : x[2], x[3]])).join('')).join('') + '</div></div><div class="hp-sec"><div class="hp-lb">Settings</div><div class="hp-grid">' + secs.map(it).join('') + '</div></div>' +
+  hpEl.innerHTML = '<div class="hp-sec hp-nav">' + foldMenu([{html: it(['index.html#home', 'home', 'Home'])}].concat(nav().map(m => ({k: m[0], ic: ic(m[1]), l: m[2], items: m[4].map(it).join(''), on: m[0] === 'od'})),
+      [{k: 'set', ic: ic('set'), l: 'Settings', items: secs.map(it).join('')}])) + '</div><div class="hp-sec hp-flat"><div class="hp-lb">Settings</div><div class="hp-grid">' + secs.map(it).join('') + '</div></div>' +
     (ME ? '<div class="hp-me"><span class="av">' + esc(initials(ME.name)) + '</span><span><b>' + esc(ME.name) + '</b><small>' + esc(ROLE) + (ROLE ? ', ' : '') + 'User ID ' + esc(ME.uid || '') + '</small></span><button type="button" class="lo" id="hpOut">' + ic('out', 15) + 'Log out</button></div>' : '');
   document.body.appendChild(hpEl); const r = $('#hamBtn').getBoundingClientRect(); hpEl.style.top = (r.bottom + 10) + 'px'; hpEl.style.right = Math.max(10, document.documentElement.clientWidth - r.right) + 'px'; $('#hamBtn').classList.add('on'); $('#hamBtn').setAttribute('aria-expanded', 'true');
   hpEl.addEventListener('click', e => { if (e.target.closest('a')) closeHP(); if (e.target.closest('#hpOut')) { closeHP(); signOut() } });
