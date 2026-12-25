@@ -495,11 +495,14 @@ body.hasbar .toast{bottom:92px}
 .po .c{text-align:center!important;white-space:nowrap}
 .po table.poI tr{break-inside:avoid}
 .po thead{display:table-header-group}
-.po .poN{margin-top:12px;border:1px solid #D0D5DD;border-radius:8px;padding:8px 10px;min-height:64px}
+/* the end of the PO: the note on the left, the boxes to sign on the right */
+.po .poF{display:grid;grid-template-columns:2fr 3fr;gap:12px;margin-top:14px;break-inside:avoid}
+.po .poN{border:1px solid #98A2B3;border-radius:8px;padding:8px 10px;min-width:0;overflow-wrap:anywhere}
 .po .poPg+.poPg{break-before:page}
-.po .poSg{display:flex;justify-content:space-between;margin-top:88px;break-inside:avoid}
-.po .poSg div{width:55mm;border-top:1px solid #1D2939;padding-top:6px;font-size:11.5px;text-align:center}
-.po .poSg span{display:block;color:#667085}
+.po .poSg{display:grid;grid-template-columns:1fr 1fr;border:1px solid #98A2B3;border-radius:8px;overflow:hidden}
+.po .poSg>div{min-height:136px}
+.po .poSg>div+div{border-left:1px solid #98A2B3}
+.po .poSg b{display:block;padding:6px 8px;border-bottom:1px solid #98A2B3;background:#E6F7F7;font-size:11.5px;text-align:center}
 .po table.poW{width:100%;border-collapse:collapse}
 .po table.poW>thead>tr>td,.po table.poW>tbody>tr>td,.po table.poW>tfoot>tr>td{padding:0 14mm;border:0}
 .po .poSp{height:12mm}
@@ -1484,7 +1487,7 @@ function poBits(o, b) {
     row: i => { const l = L[i], T = +l.q[b]; return '<tr><td class="c">' + (i + 1) + '</td><td>' + esc(l.bc) + '</td><td>' + esc(l.n) + '</td><td class="c">' + (l.k > 1 ? nf(l.k) + ' pcs' : '–') + '</td><td class="n"><b>' + poQ(T, l.k, lU(o, l)) + '</b></td>' + (c ? '<td class="n">' + up(l) + '</td><td class="n">' + (l.c > 0 ? usd(poN(T, l.k, lU(o, l)) * per(l) * l.c) : '–') + '</td>' : '') + '</tr>' },
     tot: '<tr class="poTo"><td colspan="4"><b>Total</b> · ' + pl(L.length, 'product') + '</td><td class="n"><b>' + poTot(o, b) + '</b></td>' + (c ? '<td></td><td class="n"><b>' + usd(amt) + '</b></td>' : '') + '</tr>',
     end: '</tbody></table>',
-    foot: '<div class="poN"><h5>Note</h5>' + esc(o.note || '') + '</div><div class="poSg"><div><span>Prepared by</span></div><div><span>Approved by</span></div></div>'};
+    foot: '<div class="poF"><div class="poN"><h5>Note</h5>' + esc(o.note || '') + '</div><div class="poSg"><div><b>Prepared by</b></div><div><b>Approved by</b></div></div></div>'};
 }
 const poOuts = o => (oneB(o) ? [OUT] : o.br).filter(b => o.lines.some(l => +l.q[b] > 0));
 /* one printed purchase order per outlet: [outlet, html] */
