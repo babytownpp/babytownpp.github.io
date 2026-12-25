@@ -897,8 +897,9 @@ const STS = [['all', 'All products', ''], ['now', 'Order now', 'ត្រូវ�
 const STL = {now: 'Order now', near: 'Order soon', ok: 'Enough', dead: 'Dead stock', way: 'On order', skip: 'Not ordered'};
 const norm = s => String(s || '').toLowerCase();
 function baseRows() {   /* search, supplier, group and ABC, before the status */
+  /* with a supplier chosen, the search looks only at the product: "KLEN" in "Danalac, KLEN" would match every line */
   const R = rows() || [], q = norm(F.q).trim().split(/\s+/).filter(Boolean);
-  return R.filter(r => (!F.sup || (F.sup === '-' ? !r.sup : r.sup === F.sup)) && (!F.grp || (r.it.group || 'No group') === F.grp) && (!F.abc || r.cls === F.abc) && (!q.length || q.every(w => norm(r.it.name + ' ' + r.it.bc + ' ' + r.it.bc2 + ' ' + r.sup).includes(w))));
+  return R.filter(r => (!F.sup || (F.sup === '-' ? !r.sup : r.sup === F.sup)) && (!F.grp || (r.it.group || 'No group') === F.grp) && (!F.abc || r.cls === F.abc) && (!q.length || q.every(w => norm(r.it.name + ' ' + r.it.bc + ' ' + r.it.bc2 + (F.sup ? '' : ' ' + r.sup)).includes(w))));
 }
 const inSt = (r, s) => s === 'all' ? r.st !== 'skip' : s === 'sel' ? SEL.has(r.pid) : s === 'npd' ? !!r.npd : s === 'slow' ? r.tag === 'Slow NPD' : s === 'end' ? !!r.ended : s === 'pro' ? r.promo : s === 'req' ? !!r.req && r.st !== 'skip' : s === 'exp' ? !!r.exp : s === 'cap' ? !!r.capped && r.st !== 'skip' : r.st === s;
 function sorted(L) {
