@@ -651,6 +651,7 @@ table.t tbody tr td:first-child{box-shadow:none!important}
 .lsTb{width:100%;color:#0E7C7D}.lsTr{margin-top:8px;padding:9px 10px;border:1px solid #d0d5dd;border-radius:12px;font-size:13px;color:var(--ink2);text-align:center;white-space:pre-line}
 .lsTm{position:relative}.lsTp{position:absolute;z-index:30;left:calc(100% + 28px);top:-8px;width:min(560px,calc(100vw - 32px));background:#fff;border:1px solid var(--ln);border-radius:16px;box-shadow:0 12px 32px rgba(16,24,40,.18);padding:14px;display:grid;gap:14px}
 @media(min-width:761px){.slt table.t{table-layout:fixed;width:100%}.slt col.cs{width:150px}.slt col.ct{width:190px}}
+.lsOth{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#FFF7E6;color:#7A4A0C;font-size:14px;font-weight:600}.lsOth .btn{margin-left:auto}
 .lsTp[hidden]{display:none}.slt small.lsEx{color:#7A4A0C;font-weight:600;white-space:normal}.lsTp h5{margin:0 0 6px;font-size:12.5px;color:var(--mut)}
 .lsTg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lsTg>div{display:grid;gap:6px;align-content:start}.lsTg .btn{justify-content:flex-start}.lsTg .btn.on{border-color:var(--ac);background:var(--ac2);color:#0E7C7D}
 .lsTc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;border-top:1px solid var(--ln2);padding-top:12px}.lsTc h5{grid-column:1/-1}.lsTc label{font-size:13px;font-weight:600;color:var(--ink2);display:grid;gap:4px}.lsTa{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
@@ -1175,6 +1176,9 @@ function eff(o) {
 const isLate = o => { const s = eff(o); return (s === 'ordered' || s === 'part') && !!o.exp && o.exp < today() };
 const oPcs = o => o.lines.reduce((a, l) => a + sumQ(l.q), 0);
 const oAmt = o => o.lines.reduce((a, l) => a + sumQ(l.q) * (l.c || 0), 0);
+/* the Outlet chosen at the top is used on every page: Suggest order, Orders and Shop lists */
+const inOut = b => OUT === 'ALL' || OUTS.length < 2 || b === OUT;
+const allOut = () => '<button type="button" class="btn sm" data-out="ALL">Show all outlets</button>';
 const mayO = o => (o.br || []).some(b => OUTS.includes(b));
 const oPill = o => { const s = isLate(o) ? 'late' : eff(o); return '<span class="pill p-' + s + '"><i></i>' + OSL[s] + '</span>' };
 /* draft orders, one per supplier: groups = [[supplier, lines, outlets]] */
@@ -1245,7 +1249,7 @@ function addToDraft(o, lines, br) {
 /* the products of a closed PO that other POs or approved shop lists already bring to the same shops */
 const dupO = o => o.lines.map(l => { const B = Object.keys(l.q).filter(b => +l.q[b] > 0); return {l, q: sumQ(l.q), S: B.length ? openPOs(l.pid, B).concat(openLists(l.pid, B)) : []} }).filter(x => x.S.length);
 async function saveO(o, ch) { Object.assign(o, ch); o.upd = Date.now(); ORD.set(o.id, o); dirty(); render(); try { await fdb.collection('orders').doc(o.id).set(Object.assign({}, ch, {upd: o.upd}), {merge: true}) } catch (e) { dErr(e) } }
-function oRows() { return [...ORD.values()].filter(mayO).sort((a, b) => b.at - a.at) }
+function oRows() { return [...ORD.values()].filter(o => mayO(o) && (o.br || []).some(inOut)).sort((a, b) => b.at - a.at) }
 const oIn = (o, k) => { const s = eff(o); return k === 'all' || (k === 'open' ? ['draft', 'ordered', 'part'].includes(s) : k === 'late' ? isLate(o) : k === 'ordered' ? s === 'ordered' || s === 'part' : s === k) };
 function renderOrders() {
   const o = oid && ORD.get(oid);
@@ -1260,7 +1264,7 @@ function renderOrders() {
   { const n = new Map(); all.forEach(x => n.set(x.sup || '-', (n.get(x.sup || '-') || 0) + 1));
     pick($('#oSup'), OF.sup, [['', 'All suppliers']].concat([...n.keys()].sort((a, b) => (a === '-') - (b === '-') || a.localeCompare(b)).map(k => [k, k === '-' ? 'No supplier' : k, n.get(k), pl(n.get(k), 'order')]))) }
   const L = A.filter(x => oIn(x, OF.st)).sort((a, b) => OF.st === 'ordered' ? isLate(b) - isLate(a) : 0), c = can('od.cost'); $('#oCnt').textContent = ordOk ? pl(L.length, 'order') : '';
-  if (!L.length) { $('#oTbl').innerHTML = '<tbody><tr style="display:table-row"><td class="emp" style="cursor:default;text-align:center!important">' + (ordOk ? ic('file') + '<b>No orders here</b>Tick products in Suggest order, then press Create order.' : ic('clock') + '<b>Loading…</b>') + '</td></tr></tbody>'; return }
+  if (!L.length) { $('#oTbl').innerHTML = '<tbody><tr style="display:table-row"><td class="emp" style="cursor:default;text-align:center!important">' + (ordOk ? ic('file') + (OUT !== 'ALL' && OUTS.length > 1 ? '<b>No orders for ' + esc(OUT) + ' here</b>' + allOut() : '<b>No orders here</b>Tick products in Suggest order, then press Create order.') : ic('clock') + '<b>Loading…</b>') + '</td></tr></tbody>'; return }
   $('#oTbl').innerHTML = '<thead><tr><th>Order</th><th>Supplier</th><th>Outlet</th><th>Status</th><th>Deliver by</th><th class="n">Products</th><th class="n">Pieces</th>' + (c ? '<th class="n">Amount</th>' : '') + '</tr></thead><tbody>' +
     L.map(x => '<tr data-o="' + x.id + '"><td><span class="ono">' + esc(x.no) + '</span><small>' + at(x.at) + ' · ' + esc(x.by) + '</small></td><td><b class="v">' + esc(x.sup || 'No supplier') + '</b></td><td data-l="Outlet">' + x.br.map(b => '<span style="white-space:nowrap">' + esc(b) + '</span>').join(', ') + '</td><td>' + oPill(x) + dlvH(x) + '</td><td data-l="Deliver by">' + (dmy(x.exp) || '–') + '</td><td class="n" data-l="Products">' + x.lines.length + '</td><td class="n" data-l="Pieces">' + nf(oPcs(x)) + '</td>' + (c ? '<td class="n" data-l="Amount"><b class="v">' + (oAmt(x) ? usd(oAmt(x)) : '–') + '</b></td>' : '') + '</tr>').join('') + '</tbody>';
 }
@@ -1565,7 +1569,7 @@ const lsName = st => (LSTS[st] || [st])[0];
 let lOpen = '';
 /* approved lines not ordered yet: pid → {per: {outlet: {q, id}}}, grouped by supplier */
 function waitBySup() {
-  const W = LISTS.filter(L => lmine(L) && L.st === 'approved'), by = new Map();
+  const W = LISTS.filter(L => lmine(L) && inOut(L.br) && L.st === 'approved'), by = new Map();
   W.forEach(L => lLines(L).forEach(l => { if (!(l.q > 0) || l.oid) return; const sup = supOf(l.pid); if (!by.has(sup)) by.set(sup, new Map()); const m = by.get(sup);
     if (!m.has(l.pid)) m.set(l.pid, {pid: l.pid, n: l.n, bc: l.bc, k: l.k || 1, per: {}}); const x = m.get(l.pid).per[L.br] = m.get(l.pid).per[L.br] || {q: 0, ids: []}; x.q += l.q; x.ids.push(L.id) }));
   return {W, by};
@@ -1573,29 +1577,32 @@ function waitBySup() {
 /* open orders that already bring this product to this shop (draft or ordered, not received yet) */
 function wayOf(pid, b) { const q = Math.round(((openLines().com.get(pid) || {})[b]) || 0); if (!(q > 0)) return null;
   return {q, nos: [...ORD.values()].filter(o => (o.st === 'draft' || o.st === 'ordered') && (o.lines || []).some(l => l.pid === pid && ((l.q || {})[b] || 0) > 0)).map(o => o.no)} }
-/* the pieces added so that each shop gets full cartons */
-function exTx(x, brs, tot, k) { const ex = brs.reduce((a, b) => a + (x.per[b] ? Math.ceil(x.per[b].q / k - 1e-9) * k - x.per[b].q : 0), 0); return ex > 0 ? '<small class="lsEx">+' + nf(ex) + ' pcs to fill the cartons</small>' : '' }
+/* the pieces added so that each shop gets full cartons: for one shop, and together when two shops need some */
+const fillQ = (q, k) => Math.ceil(q / k - 1e-9) * k - q, fillS = (q, k) => fillQ(q, k) > 0 ? '<small class="lsEx">+' + nf(fillQ(q, k)) + ' pcs to fill</small>' : '';
+function exTx(x, brs, k) { const E = brs.map(b => x.per[b] ? fillQ(x.per[b].q, k) : 0).filter(n => n > 0); return E.length > 1 ? '<small class="lsEx">+' + nf(E.reduce((a, n) => a + n, 0)) + ' pcs to fill the cartons</small>' : '' }
 const LPC = new Set();   /* pid of the products in Shop lists that Lee orders in pieces this time */
 function renderLists() {
   const {W, by} = waitBySup(), mk = can('od.make'), ed = can('od.req'), A = LISTS.filter(lmine).sort((a, b) => a.mon < b.mon ? 1 : a.mon > b.mon ? -1 : a.br.localeCompare(b.br)), brs = [...new Set(W.map(L => L.br))].sort(), R = allRows() || [], rmap = new Map(R.map(r => [r.pid, r]));
   let h = '';
+  /* one outlet is chosen and another shop also waits: say so, it is easy to forget */
+  const oth = [...new Set(LISTS.filter(L => lmine(L) && !inOut(L.br) && L.st === 'approved').map(L => L.br))].sort(), othH = oth.length ? '<p class="lsOth">' + oth.map(esc).join(' and ') + ' also ' + (oth.length > 1 ? 'have' : 'has') + ' a list to order.' + allOut() + '</p>' : '';
   if (by.size) {
-    h += '<div class="sec" style="padding:4px 0 10px"><h3>' + pl(W.length, 'approved list') + ' to order</h3>' + (mk ? '<div class="r"><button type="button" class="btn pri" data-lm="*">Create all draft orders</button></div>' : '') + '</div>';
+    h += othH + '<div class="sec" style="padding:4px 0 10px"><h3>' + pl(W.length, 'approved list') + ' to order' + (OUT !== 'ALL' && OUTS.length > 1 ? ' · ' + esc(OUT) : '') + '</h3>' + (mk ? '<div class="r"><button type="button" class="btn pri" data-lm="*">Create all draft orders</button></div>' : '') + '</div>';
     [...by.entries()].sort((a, b) => (a[0] || '\uffff').localeCompare(b[0] || '\uffff')).forEach(([sup, m]) => {
       h += '<div class="card" style="margin-bottom:12px"><div class="sec"><h3>' + esc(sup || 'No supplier') + ' <small style="font-weight:500;color:var(--mut)">' + pl(m.size, 'product') + '</small></h3>' + (mk ? '<div class="r"><button type="button" class="btn" data-lm="' + esc(sup) + '">Create draft order</button></div>' : '') + '</div><div class="tw sc slt"><table class="t"><colgroup><col>' + brs.map(() => '<col class="cs">').join('') + '<col class="ct"></colgroup><thead><tr><th>Product</th>' + brs.map(b => '<th class="n">' + esc(b) + '<br><small>pcs asked</small></th>').join('') + '<th class="n">Total</th></tr></thead><tbody>' +
         [...m.values()].sort((a, b) => (a.n || '').localeCompare(b.n || '')).map(x => { const r = rmap.get(x.pid), it = X.byId.get(x.pid) || {name: x.n, bc: x.bc}, tot = brs.reduce((a, b) => a + ((x.per[b] || {}).q || 0), 0), cu = x.k > 1 && poU(sup) === 'ctn', k = cu && !LPC.has(x.pid) ? x.k : 1, ub = u => cu && mk ? uBtn(u, 'data-lu="' + x.pid + '"') : ' ' + u, ctn = brs.reduce((a, b) => a + (x.per[b] ? Math.ceil(x.per[b].q / k - 1e-9) : 0), 0);
           return '<tr><td><div class="pc">' + (it.pid ? picH(it) : '') + '<div><b class="v">' + esc(it.name || x.n) + '</b><span class="bc">' + esc(x.bc || '') + (x.k > 1 ? ' · 1 ctn = ' + x.k + ' pcs' : '') + '</span>' + (r ? xtH(r) : '') + '</div></div></td>' +
-            brs.map((b, i) => { const p = x.per[b], st = X.stock[b] ? +X.stock[b][x.pid] || 0 : null; return '<td class="n" data-l="' + esc(b) + '">' + (p ? (ed ? '<input class="ni" type="number" inputmode="numeric" min="0" style="width:70px" data-lc="' + esc(p.ids[0]) + '|' + x.pid + '" value="' + p.q + '" aria-label="Pieces for ' + esc(b) + '">' : '<b class="v">' + nf(p.q) + '</b>') + (k > 1 ? '<small>' + nf(Math.ceil(p.q / k - 1e-9)) + ' ctn</small>' : '') : '–') + (st != null ? '<small>stock ' + nf(st) + '</small>' : '') + (p && wayOf(x.pid, b) ? (w => '<small class="am" title="Already on the way to ' + esc(b) + '">+' + nf(w.q) + ' coming' + (w.nos.length ? '<br>' + w.nos.map(esc).join('<br>') : '') + '</small>')(wayOf(x.pid, b)) : '') + '</td>' }).join('') +
-            '<td class="n tot" data-l="Total">' + (k > 1 ? '<span class="uq"><b class="v">' + nf(ctn) + '</b>' + ub('ctn') + '</span><small>' + nf(tot) + ' pcs asked</small>' + exTx(x, brs, tot, k) : '<span class="uq"><b class="v">' + nf(tot) + '</b>' + ub('pcs') + '</span>') + '</td></tr>' }).join('') + '</tbody></table></div></div>';
+            brs.map((b, i) => { const p = x.per[b], st = X.stock[b] ? +X.stock[b][x.pid] || 0 : null; return '<td class="n" data-l="' + esc(b) + '">' + (p ? (ed ? '<input class="ni" type="number" inputmode="numeric" min="0" style="width:70px" data-lc="' + esc(p.ids[0]) + '|' + x.pid + '" value="' + p.q + '" aria-label="Pieces for ' + esc(b) + '">' : '<b class="v">' + nf(p.q) + '</b>') + (k > 1 ? '<small>' + nf(Math.ceil(p.q / k - 1e-9)) + ' ctn</small>' + fillS(p.q, k) : '') : '–') + (st != null ? '<small>stock ' + nf(st) + '</small>' : '') + (p && wayOf(x.pid, b) ? (w => '<small class="am" title="Already on the way to ' + esc(b) + '">+' + nf(w.q) + ' coming' + (w.nos.length ? '<br>' + w.nos.map(esc).join('<br>') : '') + '</small>')(wayOf(x.pid, b)) : '') + '</td>' }).join('') +
+            '<td class="n tot" data-l="Total">' + (k > 1 ? '<span class="uq"><b class="v">' + nf(ctn) + '</b>' + ub('ctn') + '</span><small>' + nf(tot) + ' pcs asked</small>' + exTx(x, brs, k) : '<span class="uq"><b class="v">' + nf(tot) + '</b>' + ub('pcs') + '</span>') + '</td></tr>' }).join('') + '</tbody></table></div></div>';
     });
   }
   /* the filters and the time stay when a snapshot arrives: only the parts inside are drawn again */
-  if (qTab === 'wait') { $('#qList').innerHTML = h || '<div class="emp"><b>Nothing to order</b>When a Store Manager approves a weekly list, it shows here.<button type="button" class="btn sm" data-qgo="lists" style="margin-top:10px">See all shop lists</button></div>'; return }
+  if (qTab === 'wait') { $('#qList').innerHTML = h || othH + '<div class="emp"><b>Nothing to order' + (OUT !== 'ALL' && OUTS.length > 1 ? ' for ' + esc(OUT) : '') + '</b>When a Store Manager approves a weekly list, it shows here.<button type="button" class="btn sm" data-qgo="lists" style="margin-top:10px">See all shop lists</button></div>'; return }
   if (!$('#lsFp')) $('#qList').innerHTML = lsShell();
   lsRes();
 }
 /* ---- All shop lists: search, status, outlet and time at the left, like the POS; Today by default ---- */
-const LF = {q: '', st: '', br: '', p: 'today', a: 0, b: 0, n: 30, tp: false};
+const LF = {q: '', st: '', p: 'today', a: 0, b: 0, n: 30, tp: false};
 const LSF = [['', 'All'], ['mgr', 'Manager checking'], ['approved', 'Manager approved'], ['back_mgr', 'Sent back to manager'], ['ordered', 'Ordered'], ['received', 'Received'], ['empty', 'Empty, not used']];
 const LTP = [['Date and week', [['today', 'Today'], ['yday', 'Yesterday'], ['week', 'This week'], ['lweek', 'Last week'], ['d7', 'Last 7 days']]],
   ['Month', [['month', 'This month'], ['lmonth', 'Last month'], ['d30', 'Last 30 days'], ['d90', 'Last 90 days'], ['all', 'All (120 days)']]]];
@@ -1616,7 +1623,7 @@ function lsShell() {
   return '<div class="lay lsW"><aside class="fp" id="lsFp" aria-label="Filters">' +
     '<div class="fs fq"><h4>Search</h4><div class="qs"><svg class="i"><use href="#i-search"/></svg><input type="search" id="lsQ" placeholder="Outlet, product, barcode" aria-label="Search shop lists" autocomplete="off" value="' + esc(LF.q) + '"></div><button type="button" class="btn ftg" id="lsFtg">Filters</button></div>' +
     '<div class="fs"><h4>Status</h4><div class="sel"><select id="lsSt" aria-label="Status">' + o(LSF, LF.st) + '</select></div></div>' +
-    '<div class="fs"><h4>Outlet</h4><div class="sel"><select id="lsBr" aria-label="Outlet">' + o([['', 'All outlets']].concat(BRS.map(b => [b, b])), LF.br) + '</select></div></div>' +
+    '<div class="fs"><h4>Outlet</h4><div class="sel"><select id="lsBr" aria-label="Outlet">' + o((OUTS.length > 1 ? [['ALL', 'All outlets']] : []).concat(OUTS.map(b => [b, b])), OUT) + '</select></div></div>' +
     '<div class="fs lsTm"><h4>Time</h4><button type="button" class="btn lsTb" id="lsT" aria-expanded="false">' + lfName() + '</button><div class="lsTr" id="lsTr">' + lfTx() + '</div><div class="lsTp" id="lsTp" hidden></div></div>' +
     '<div class="fs"><h4>Page size</h4><div class="sel"><select id="lsN" aria-label="Page size">' + o([['30', '30'], ['50', '50'], ['100', '100']], String(LF.n)) + '</select></div></div>' +
     '</aside><div class="card lsM"><div class="sec"><h3>All shop lists <small id="lsC"></small></h3></div><div id="lsR"></div></div></div>';
@@ -1634,7 +1641,8 @@ function lsRes() {
   if (!$('#lsR')) return;
   const ed = can('od.req'), cur = monOf(Date.now()), rg = lfRange(), q = LF.q.trim().toLowerCase(), done = L => L.st === 'ordered' || L.st === 'received', empty = L => !lLines(L).some(l => l.q > 0);
   const stOk = L => { const st = listSt(L); return !LF.st || (LF.st === 'empty' ? empty(L) && !done(L) : LF.st === 'mgr' ? /^(draft|sent|back_staff)$/.test(st) && !empty(L) : st === LF.st) };
-  const F = LISTS.filter(lmine).map(L => ({L, a: lAct(L)})).filter(({L, a}) => a.t >= rg[0] && a.t <= rg[1] && (!LF.br || L.br === LF.br) && stOk(L) &&
+  $('#lsBr').value = OUT;
+  const F = LISTS.filter(lmine).map(L => ({L, a: lAct(L)})).filter(({L, a}) => a.t >= rg[0] && a.t <= rg[1] && inOut(L.br) && stOk(L) &&
     (!q || (L.br + ' ' + dmy(L.mon) + ' ' + lLines(L).map(l => l.n + ' ' + (l.bc || '')).join(' ')).toLowerCase().includes(q))).sort((x, y) => y.a.t - x.a.t);
   const row = ({L, a}) => { const st = listSt(L), old = L.mon < cur && empty(L) && !done(L), k = old ? '' : whoDue(L.st), late = !old && lateL(L), Ls = lLines(L), on = Ls.filter(l => l.q > 0), back = (L.log || []).slice().reverse().find(x => x.note), open = lOpen === L.id;
     return '<tr' + (open ? ' class="on"' : '') + '><td data-l="Shop list"><b class="v">' + esc(L.br) + '</b><span class="bc">Week of ' + dmy(L.mon) + '</span></td>' +
@@ -1652,7 +1660,7 @@ function lsRes() {
 /* only the note that staff or the manager wrote; the change history stays saved in the data but is not shown */
 function lnNote(l) { return l.note ? '“' + esc(l.note) + '”' : '' }
 $('#qList').addEventListener('input', e => { if (e.target.id === 'lsQ') { LF.q = e.target.value; LF.n = +($('#lsN') || {}).value || 30; lsRes() } });
-$('#qList').addEventListener('change', e => { const t = e.target; if (t.id === 'lsSt') LF.st = t.value; else if (t.id === 'lsBr') LF.br = t.value; else if (t.id === 'lsN') LF.n = +t.value || 30; else return; lsRes() });
+$('#qList').addEventListener('change', e => { const t = e.target; if (t.id === 'lsSt') LF.st = t.value; else if (t.id === 'lsBr') return setOut(t.value).then(() => { const b = $('#lsBr'); if (b) b.value = OUT }); else if (t.id === 'lsN') LF.n = +t.value || 30; else return; lsRes() });
 $('#qList').addEventListener('click', e => {
   const t = e.target;
   if (t.closest('#lsFtg')) return $('#lsFp').classList.toggle('open');
@@ -1712,8 +1720,8 @@ let qTab = QST.some(x => x[0] === lsG('bt_qtab')) ? lsG('bt_qtab') : 'wait';
 /* open ones first; finished ones fold away at the bottom */
 const rqFold = (n, h) => n ? '<details class="rqF"><summary>Finished · ' + nf(n) + '</summary><div class="rqL">' + h + '</div></details>' : '';
 function renderReq() {
-  const mine = q => OUTS.includes(q.br), R = REQ.filter(mine), A = ASK.filter(mine), ed = can('od.req'), opn = q => q.st !== 'no' && q.st !== 'done';
-  const cnt = k => k === 'lists' ? -1 : k === 'wait' ? LISTS.filter(L => lmine(L) && L.st === 'approved').length : k === 'ask' ? A.filter(a => a.st !== 'done').length : R.filter(opn).length;
+  const mine = q => OUTS.includes(q.br) && inOut(q.br), R = REQ.filter(mine), A = ASK.filter(mine), ed = can('od.req'), opn = q => q.st !== 'no' && q.st !== 'done';
+  const cnt = k => k === 'lists' ? -1 : k === 'wait' ? LISTS.filter(L => lmine(L) && inOut(L.br) && L.st === 'approved').length : k === 'ask' ? A.filter(a => a.st !== 'done').length : R.filter(opn).length;
   $('#qTabs').innerHTML = QST.map(x => { const c = cnt(x[0]); return '<button type="button" role="tab" class="kc k-' + x[2] + '" data-qt="' + x[0] + '" aria-selected="' + (qTab === x[0]) + '"><span class="t">' + x[1] + '</span>' + (c < 0 ? '' : '<b>' + nf(c) + '</b>') + '</button>' }).join('');
   if (qTab === 'wait' || qTab === 'lists') return renderLists();
   const nw = (a, b) => (b.upd || b.at) - (a.upd || a.at);
