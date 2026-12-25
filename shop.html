@@ -228,6 +228,17 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
 .zoom{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.8);display:grid;place-items:center;padding:20px}.zoom img{max-width:100%;max-height:80vh;border-radius:12px;background:#fff}
 /* phones only: the Filter button and the sheet it opens; on bigger screens category and sort stay in the panel */
 .fbtn,.fmh,.fmf{display:none}.fmw{display:contents}.ml .pho{display:none}
+/* Low stock on a computer: rows, pictures and text as big as in Suggest order (Order app); narrow tables stay cards */
+@container (min-width:841px){
+  #lL .pt td{height:84px}#lL .pt th:first-child{width:42%}#lL .pt .pc{gap:12px}#lL .pt .pic{width:56px;height:56px;border-radius:12px}#lL .pt .pc b{font-size:15px}#lL .pt .tg,#lL .pt td.n .blu{white-space:nowrap}
+}
+@container (min-width:1080px){
+  #lL .pt{font-size:15.5px}#lL .pt th{font-size:13.5px;padding:14px 10px}#lL .pt td{height:96px;padding:12px 10px}
+  #lL .pt th:first-child,#lL .pt td:first-child{padding-left:18px}#lL .pt td:last-child{padding-right:18px}
+  #lL .pt .pc{gap:14px}#lL .pt .pic{width:64px;height:64px;border-radius:14px}#lL .pt .pic .i{width:26px;height:26px}
+  #lL .pt .pc b{font-size:16px}#lL .pt .pc small{font-size:13.5px;margin-top:3px}#lL .pt .hint,#lL .pt .blu{font-size:13.5px}
+  #lL .pt td.n b{font-size:16px}#lL .pt .tg{font-size:13px;padding:4px 12px}#lL .pt .btn{height:44px;padding:0 20px;font-size:15px}
+}
 /* a narrow table (phone, tablet, zoomed in or a small window): each row becomes a small card, the column names stay above the numbers */
 @container (max-width:840px){
   .pt,.pt tbody{display:block}
