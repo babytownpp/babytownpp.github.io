@@ -653,6 +653,13 @@ table.t tbody tr td:first-child{box-shadow:none!important}
 .rqL{display:grid;gap:10px;padding:14px 18px 18px}.rqI{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff}
 .rqI{flex-wrap:wrap}.rqI .tx{flex:1 1 220px}.rqI .tx b{display:block}.rqI .tx small{display:block;color:var(--mut)}.rqI .ac{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .rqI .tx .lsS{margin:0 0 4px}
+/* why Lee does not order a product */
+.noW{color:#B42318!important;font-weight:600}.slt col.cn{width:132px}.slt td.nox{text-align:right}.slt td.nox .btn{white-space:nowrap}
+.noP{margin:2px 0 12px;color:var(--ink2)}.noL{display:grid;gap:8px;margin-bottom:12px}
+.noR{display:block;position:relative;cursor:pointer}.noR input,.noB input{position:absolute;opacity:0;pointer-events:none}
+.noR span{display:block;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff}.noR b{display:block;font-weight:700;color:#1D2939;font-size:15px}.noR small{display:block;color:var(--mut);font-size:13px;margin-top:1px}
+.noR span:hover{background:#F8FAFB}.noR input:checked+span{border-color:#17676A;background:#E9F7F7;box-shadow:inset 0 0 0 1px #17676A}.noR input:focus-visible+span,.noB input:focus-visible+span{outline:2px solid #17676A;outline-offset:2px}
+.noB{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.noB label{position:relative;cursor:pointer}.noB span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;color:var(--mut);background:#fff}.noB small{font-weight:500}.noB input:checked+span{background:#17676A;border-color:#17676A;color:#fff}
 .rqF{border-top:1px solid var(--line);margin-top:4px;padding-top:6px}.rqF>summary{cursor:pointer;font-weight:700;color:var(--mut);padding:8px 2px;list-style-position:inside}.rqF>.rqL{padding:6px 0 0}.rqF .rqI{background:#FAFBFC}
 .lsW{margin-top:6px}.lsW .fp{top:88px;overflow:visible;max-height:none}.lsM{overflow:visible}.lsM h3 small{font-weight:500;color:var(--mut)}
 .lsTb{width:100%;color:#0E7C7D}.lsTr{margin-top:8px;padding:9px 10px;border:1px solid #d0d5dd;border-radius:12px;font-size:13px;color:var(--ink2);text-align:center;white-space:pre-line}
@@ -714,7 +721,7 @@ table.lsx tr.lsL .sll{border:1px solid var(--ln);border-radius:12px;overflow:hid
   .slt tbody td[data-l]:not(.tot){display:flex!important;flex-wrap:wrap;align-items:center;gap:2px 8px}.slt tbody td[data-l]:not(.tot)::before{margin:0!important;flex:1 1 100%}
   .slt tbody td[data-l]:not(.tot) small{display:inline!important}
   .slt .ni{width:84px!important;max-width:none}
-  .slt td.tot{margin-left:auto;text-align:right!important}
+  .slt td.tot{margin-left:auto;text-align:right!important}.slt tbody td.nox{flex:1 1 100%;text-align:right!important}.slt td.nox .btn{height:44px;padding:0 18px}
   table.lsx tr.on>td:first-child,table.lsx tr.lsL>td{box-shadow:none!important}
 }
 @media(max-width:400px){main{padding-left:8px;padding-right:8px}.slt tbody tr,.sll tbody tr{padding:10px;grid-template-columns:1fr 1fr}.rqI{padding:10px}.lsg h3{font-size:15px}}
@@ -862,7 +869,7 @@ table.lsx tr.lsL .sll{border:1px solid var(--ln);border-radius:12px;overflow:hid
 <script>(window.firebase && firebase.auth) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"><\/script>')</script>
 <script src="lib/firebase-firestore-compat.js"></script>
 <script>(window.firebase && firebase.firestore) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"><\/script>')</script>
-<script src="lib/order-core.js?v=2"></script>
+<script src="lib/order-core.js?v=3"></script>
 <script>
 'use strict';
 /* Baby Town · Order app
@@ -1346,7 +1353,11 @@ async function askSent(id, btn) {
 $('#oDet').addEventListener('focusin', e => { if (e.target.matches('.ni')) e.target.select() });
 $('#oDet').addEventListener('click', async e => {
   const o = ORD.get(oid); if (!o) return;
-  const rm = e.target.closest('[data-rm]'); if (rm) { const i = +rm.dataset.rm, x = o.lines[i], one = oneB(o);
+  const rm = e.target.closest('[data-rm]'); if (rm) { const i = +rm.dataset.rm, x = o.lines[i], one = oneB(o); if (!x) return;
+    /* a shop asked for this product in its weekly list: ask why it is taken out, the shop reads the answer */
+    const all1 = !(one && sumQ(x.q) > (+x.q[one] || 0)) && o.lines.length === 1, S = all1 ? [] : (one ? [one] : o.br).map(b => { const Ls = LISTS.filter(L => L.br === b && L.lines[x.pid] && L.lines[x.pid].oid === o.id && L.lines[x.pid].q > 0); return {b, q: Ls.reduce((a, L) => a + L.lines[x.pid].q, 0), ids: Ls.map(L => L.id)} }).filter(y => y.ids.length);
+    if (S.length) { const v = await askNo(x.pid, S, o.no); if (!v) return; const o2 = ORD.get(o.id), n = o2 ? o2.lines.findIndex(l => l.pid === x.pid) : -1; if (n < 0 || o2.st !== 'draft') return;
+      const l2 = o2.lines[n], q2 = Object.assign({}, l2.q); (S.length === v.B.length && !one ? Object.keys(q2) : v.B).forEach(b => { q2[b] = 0; Z0.delete(o.id + '|' + b + '|' + x.pid) }); const L2 = o2.lines.slice(); if (sumQ(q2) > 0) L2[n] = Object.assign({}, l2, {q: q2}); else L2.splice(n, 1); saveO(o2, {lines: L2}); return setNo(x.pid, S, v) }
     /* one outlet is chosen: the product is removed for that shop only, the other shop keeps it */
     if (one && x && sumQ(x.q) > (+x.q[one] || 0)) { Z0.delete(o.id + '|' + one + '|' + x.pid); saveO(o, {lines: o.lines.map((l, n) => n === i ? Object.assign({}, l, {q: Object.assign({}, l.q, {[one]: 0})}) : l)}); return toast('Removed for ' + one + ' only') }
     if (o.lines.length === 1) return toast('The last product cannot be removed. Delete the draft instead.', true); const L = o.lines.slice(); L.splice(+rm.dataset.rm, 1); return saveO(o, {lines: L}) }
@@ -1605,6 +1616,47 @@ function wayOf(pid, b) { const q = Math.round(((openLines().com.get(pid) || {})[
   return {q, nos: [...ORD.values()].filter(o => (o.st === 'draft' || o.st === 'ordered') && (o.lines || []).some(l => l.pid === pid && ((l.q || {})[b] || 0) > 0)).map(o => o.no)} }
 /* the pieces added so that each shop gets full cartons */
 const fillQ = (q, k) => Math.ceil(q / k - 1e-9) * k - q, fillS = (q, k) => fillQ(q, k) > 0 ? ' <span class="lsEx">+' + nf(fillQ(q, k)) + ' pcs to fill</span>' : '';
+/* ---- Lee does not order a product a shop asked for: Lee chooses why, and the shop reads it in the Shop app ---- */
+/* S = [{b: outlet, q: pieces asked, ids: [shop lists]}], own = the PO the product is taken out of. Answers {r, f, t, B: [outlets]} or null */
+function askNo(pid, S, own) { return new Promise(res => {
+  const it = X.byId.get(pid) || {}, nm = it.name || ((LISTS.find(l => l.id === S[0].ids[0]) || {lines: {}}).lines[pid] || {}).n || '', st = b => nf(X.stock[b] ? +X.stock[b][pid] || 0 : 0) + ' pcs', wn = b => ((wayOf(pid, b) || {}).nos || []).filter(n => n !== own);
+  const one = (B, v, t, d) => '<label class="noR"><input type="radio" name="r" value="' + esc(v) + '"><span><b>' + esc(t) + '</b>' + (d ? '<small>' + esc(d) + '</small>' : '') + '</span></label>';
+  const rows = B => { const w = B.filter(b => wn(b).length), sh = B.length > 1; return one(B, 'way', 'Already ordered', w.map(b => (sh ? b + ': ' : '') + wn(b).join(', ')).join(' · ')) + one(B, 'out', 'Company has no stock') + one(B, 'enough', 'Shop still has enough', 'Stock now ' + B.map(b => (sh ? b + ' ' : '') + st(b)).join(' · ')) +
+    OUTS.filter(b => !B.includes(b)).map(b => one(B, 'move|' + b, 'Transfer from ' + b, b + ' has ' + st(b))).join('') + one(B, 'oth', 'Other reason') };
+  const all = S.map(x => x.b);
+  box('<h3>Why not order?</h3><p class="noP"><b>' + esc(nm) + '</b></p><form id="noF">' + (all.length > 1 ? '<div class="noB">' + S.map(x => '<label><input type="checkbox" name="b" value="' + esc(x.b) + '" checked><span>' + esc(x.b) + ' <small>' + pcsN(x.q) + '</small></span></label>').join('') + '</div>' : '') + '<div class="noL" role="radiogroup" aria-label="Reason">' + rows(all) + '</div><input class="in" name="t" maxlength="120" autocomplete="off" aria-label="Note for the shop" placeholder="Note for the shop (optional)"><div class="dact"><button type="button" class="btn" data-v="0">Go back</button><button class="btn dang">Don’t order</button></div></form>', 'nob');
+  askDone = () => res(null); const f = $('#noF'), B = () => all.length > 1 ? [...f.querySelectorAll('[name=b]:checked')].map(x => x.value) : all, val = () => (f.querySelector('[name=r]:checked') || {}).value || '';
+  const pick = v => { const x = [...f.querySelectorAll('[name=r]')].find(x => x.value === v); if (x) x.checked = true; f.t.placeholder = val() === 'oth' ? 'Write the reason' : 'Note for the shop (optional)' };
+  if (all.every(b => wn(b).length)) pick('way');
+  f.addEventListener('change', e => { if (e.target.name === 'b') { if (!B().length) { e.target.checked = true; return toast('Choose at least one shop', true) } const v = val(); f.querySelector('.noL').innerHTML = rows(B()); pick(v) } else if (e.target.name === 'r') { pick(val()); if (val() === 'oth') f.t.focus() } });
+  f.addEventListener('submit', e => { e.preventDefault(); const v = val(), t = f.t.value.trim(); if (!v) return toast('Choose a reason', true); if (v === 'oth' && !t) { f.t.focus(); return toast('Write the reason', true) }
+    const a = {r: v.split('|')[0], f: v.split('|')[1] || '', t, B: B(), po: v === 'way' ? Object.fromEntries(B().map(b => [b, wn(b).join(', ')])) : {}}; askDone = null; closeBox(); res(a) });
+}) }
+/* the list is finished when every product is in an order or has its answer */
+const lsEnd = (L, ch, now) => { if (L.st === 'approved' && lLines(L).every(l => !(l.q > 0) || l.oid)) { ch.st = L.st = 'ordered'; ch.log = L.log = (L.log || []).concat([{st: listSt(L) === 'none' ? 'none' : 'ordered', by: uid(), at: now, note: ''}]) } return ch };
+const putL = (L, ch) => fdb.collection('shoplists').doc(L.id).set(ch, {merge: true}).catch(dErr);
+function setNo(pid, S, v) {
+  const now = Date.now(); S.filter(x => v.B.includes(x.b)).forEach(x => x.ids.forEach(id => { const L = LISTS.find(l => l.id === id), l = L && L.lines[pid]; if (!l) return;
+    const no = {r: v.r, q: l.q, by: uid(), at: now}; if (v.f) no.f = v.f; if (v.t) no.t = v.t; if (v.po[x.b]) no.po = v.po[x.b];
+    const c = {q: 0, no, h: (l.h || []).concat([{by: uid(), s: 'lee', at: now, f: l.q, t: 0}])}, was = l.oid; Object.assign(l, c); if (was) { delete l.oid; delete l.q2 }
+    putL(L, lsEnd(L, {lines: {[pid]: Object.assign({}, c, was ? {oid: DEL(), q2: DEL()} : {})}, upd: now}, now)) }));
+  dirty(); renderReq(); toast('Not ordered. ' + v.B.join(' and ') + (v.B.length > 1 ? ' see' : ' sees') + ' why.');
+}
+/* the products not ordered in the last 14 days, with Undo */
+let noO = false;
+function noFold(ed) {
+  const N = []; LISTS.filter(L => lmine(L) && inOut(L.br)).forEach(L => lLines(L).forEach(l => { const n = noL(l); if (n && n.at > Date.now() - 14 * 864e5) N.push({L, l, n}) })); if (!N.length) return '';
+  return '<details class="rqF noD"' + (noO ? ' open' : '') + '><summary>Not ordered · ' + nf(N.length) + '</summary><div class="rqL">' + N.sort((a, b) => b.n.at - a.n.at).map(({L, l, n}) => { const it = X.byId.get(l.pid);
+    return '<div class="rqI">' + (it ? picH(it) : '<span class="pic no">' + ic('cube') + '</span>') + '<div class="tx"><b>' + esc((it && it.name) || l.n) + '</b><small><b style="display:inline">' + esc(L.br) + '</b> asked ' + pcsN(n.q) + '</small><small class="noW">' + esc(noTx(n)) + '</small><small>' + esc(n.by || '') + ' · ' + at(n.at) + '</small></div>' + (ed ? '<div class="ac"><button type="button" class="btn sm" data-nu="' + esc(L.id) + '|' + l.pid + '">Undo</button></div>' : '') + '</div>' }).join('') + '</div></details>';
+}
+$('#qList').addEventListener('toggle', e => { if (e.target.matches('.noD')) noO = e.target.open }, true);
+/* the shops that asked for this product in lists that wait: what askNo and setNo work with */
+const askS = pid => { let x = null; waitBySup().by.forEach(m => { x = m.get(pid) || x }); return x ? Object.keys(x.per).sort().map(b => ({b, q: x.per[b].q, ids: x.per[b].ids})) : [] };
+$('#qList').addEventListener('click', async e => {
+  const b = e.target.closest('[data-no]'); if (b) { const pid = +b.dataset.no, S = askS(pid); if (!S.length) return; const v = await askNo(pid, S); if (v) setNo(pid, S, v); return }
+  const u = e.target.closest('[data-nu]'); if (u) { const [id, p] = u.dataset.nu.split('|'), L = LISTS.find(l => l.id === id), l = L && L.lines[p], n = noL(l); if (!n) return; const now = Date.now(), c = {q: n.q, h: (l.h || []).concat([{by: uid(), s: 'lee', at: now, f: 0, t: n.q}])}, ch = {lines: {[p]: Object.assign({no: DEL()}, c)}, upd: now};
+    Object.assign(l, c); delete l.no; if (L.st === 'ordered') { ch.st = L.st = 'approved'; ch.log = L.log = (L.log || []).concat([{st: 'approved', by: uid(), at: now, note: ''}]) } putL(L, ch); dirty(); renderReq(); toast('Back in the list to order') }
+});
 const LPC = new Set();   /* pid of the products in Shop lists that Lee orders in pieces this time */
 function renderLists() {
   const {W, by} = waitBySup(), mk = can('od.make'), ed = can('od.req'), A = LISTS.filter(lmine).sort((a, b) => a.mon < b.mon ? 1 : a.mon > b.mon ? -1 : a.br.localeCompare(b.br)), brs = [...new Set(W.map(L => L.br))].sort(), R = allRows() || [], rmap = new Map(R.map(r => [r.pid, r]));
@@ -1614,21 +1666,21 @@ function renderLists() {
   if (by.size) {
     h += othH + '<div class="sec" style="padding:4px 0 10px"><h3>' + pl(W.length, 'approved list') + ' to order' + (OUT !== 'ALL' && OUTS.length > 1 ? ' · ' + esc(OUT) : '') + '</h3>' + (mk ? '<div class="r"><button type="button" class="btn pri" data-lm="*">Create all draft orders</button></div>' : '') + '</div>';
     [...by.entries()].sort((a, b) => (a[0] || '\uffff').localeCompare(b[0] || '\uffff')).forEach(([sup, m]) => {
-      h += '<div class="card" style="margin-bottom:12px"><div class="sec"><h3>' + esc(sup || 'No supplier') + ' <small style="font-weight:500;color:var(--mut)">' + pl(m.size, 'product') + '</small></h3>' + (mk ? '<div class="r"><button type="button" class="btn" data-lm="' + esc(sup) + '">Create draft order</button></div>' : '') + '</div><div class="tw sc slt"><table class="t"><colgroup><col>' + brs.map(() => '<col class="cs">').join('') + '<col class="ct"></colgroup><thead><tr><th>Product</th>' + brs.map(b => '<th class="n">' + esc(b) + '<br><small>asked</small></th>').join('') + '<th class="n">To order</th></tr></thead><tbody>' +
+      h += '<div class="card" style="margin-bottom:12px"><div class="sec"><h3>' + esc(sup || 'No supplier') + ' <small style="font-weight:500;color:var(--mut)">' + pl(m.size, 'product') + '</small></h3>' + (mk ? '<div class="r"><button type="button" class="btn" data-lm="' + esc(sup) + '">Create draft order</button></div>' : '') + '</div><div class="tw sc slt"><table class="t"><colgroup><col>' + brs.map(() => '<col class="cs">').join('') + '<col class="ct">' + (ed ? '<col class="cn">' : '') + '</colgroup><thead><tr><th>Product</th>' + brs.map(b => '<th class="n">' + esc(b) + '<br><small>asked</small></th>').join('') + '<th class="n">To order</th>' + (ed ? '<th></th>' : '') + '</tr></thead><tbody>' +
         [...m.values()].sort((a, b) => (a.n || '').localeCompare(b.n || '')).map(x => { const r = rmap.get(x.pid), it = X.byId.get(x.pid) || {name: x.n, bc: x.bc}, tot = brs.reduce((a, b) => a + ((x.per[b] || {}).q || 0), 0), cu = x.k > 1 && poU(sup) === 'ctn', k = cu && !LPC.has(x.pid) ? x.k : 1, ctn = brs.reduce((a, b) => a + (x.per[b] ? Math.ceil(x.per[b].q / k - 1e-9) : 0), 0);
           return '<tr><td><div class="pc">' + (it.pid ? picH(it) : '') + '<div><b class="v">' + esc(it.name || x.n) + '</b><span class="bc">' + esc(x.bc || '') + (x.k > 1 ? ' · 1 ctn = ' + x.k + ' pcs' : '') + '</span>' + (r ? xtH(r) : '') + '</div></div></td>' +
             brs.map((b, i) => { const p = x.per[b], st = X.stock[b] ? +X.stock[b][x.pid] || 0 : null; return '<td class="n" data-l="' + esc(b) + '">' + (p ? (ed ? '<label class="qu"><input class="ni" type="number" inputmode="numeric" min="0" data-lc="' + esc(p.ids[0]) + '|' + x.pid + '" value="' + p.q + '" aria-label="Pieces for ' + esc(b) + '"><em>pcs</em></label>' : '<b class="v">' + nf(p.q) + ' pcs</b>') + (k > 1 ? '<small>' + nf(Math.ceil(p.q / k - 1e-9)) + ' ctn' + fillS(p.q, k) + '</small>' : '') : '–') + (st != null ? '<small>stock ' + nf(st) + '</small>' : '') + (p && wayOf(x.pid, b) ? (w => '<small class="am" title="Already on the way to ' + esc(b) + '">+' + nf(w.q) + ' coming' + (w.nos.length ? '<br>' + w.nos.map(esc).join('<br>') : '') + '</small>')(wayOf(x.pid, b)) : '') + '</td>' }).join('') +
-            '<td class="n tot" data-l="To order">' + '<span class="uq">' + (cu && mk ? uBtn(k > 1 ? 'ctn' : 'pcs', 'data-lu="' + x.pid + '"') : '') + '<b class="v">' + (k > 1 ? nf(ctn) + ' ctn' : nf(tot) + ' pcs') + '</b></span><small>' + othU(k > 1 ? ctn * k : tot, x.k, k > 1 ? 'ctn' : 'pcs') + '</small>' + '</td></tr>' }).join('') + '</tbody></table></div></div>';
+            '<td class="n tot" data-l="To order">' + '<span class="uq">' + (cu && mk ? uBtn(k > 1 ? 'ctn' : 'pcs', 'data-lu="' + x.pid + '"') : '') + '<b class="v">' + (k > 1 ? nf(ctn) + ' ctn' : nf(tot) + ' pcs') + '</b></span><small>' + othU(k > 1 ? ctn * k : tot, x.k, k > 1 ? 'ctn' : 'pcs') + '</small>' + '</td>' + (ed ? '<td class="nox"><button type="button" class="btn sm" data-no="' + x.pid + '">Don’t order</button></td>' : '') + '</tr>' }).join('') + '</tbody></table></div></div>';
     });
   }
   /* the filters and the time stay when a snapshot arrives: only the parts inside are drawn again */
-  if (qTab === 'wait') { $('#qList').innerHTML = h || othH + '<div class="emp"><b>Nothing to order' + (OUT !== 'ALL' && OUTS.length > 1 ? ' for ' + esc(OUT) : '') + '</b>When a Store Manager approves a weekly list, it shows here.<button type="button" class="btn sm" data-qgo="lists" style="margin-top:10px">See all shop lists</button></div>'; return }
+  if (qTab === 'wait') { $('#qList').innerHTML = (h || othH + '<div class="emp"><b>Nothing to order' + (OUT !== 'ALL' && OUTS.length > 1 ? ' for ' + esc(OUT) : '') + '</b>When a Store Manager approves a weekly list, it shows here.<button type="button" class="btn sm" data-qgo="lists" style="margin-top:10px">See all shop lists</button></div>') + noFold(ed); return }
   if (!$('#lsFp')) $('#qList').innerHTML = lsShell();
   lsRes();
 }
 /* ---- All shop lists: search, status, outlet and time at the left, like the POS; Today by default ---- */
 const LF = {q: '', st: '', p: 'today', a: 0, b: 0, n: 30, tp: false};
-const LSF = [['', 'All'], ['mgr', 'Manager checking'], ['approved', 'Manager approved'], ['back_mgr', 'Sent back to manager'], ['ordered', 'Ordered'], ['received', 'Received'], ['empty', 'Empty, not used']];
+const LSF = [['', 'All'], ['mgr', 'Manager checking'], ['approved', 'Manager approved'], ['back_mgr', 'Sent back to manager'], ['ordered', 'Ordered'], ['received', 'Received'], ['none', 'Not ordered'], ['empty', 'Empty, not used']];
 const LTP = [['Date and week', [['today', 'Today'], ['yday', 'Yesterday'], ['week', 'This week'], ['lweek', 'Last week'], ['d7', 'Last 7 days']]],
   ['Month', [['month', 'This month'], ['lmonth', 'Last month'], ['d30', 'Last 30 days'], ['d90', 'Last 90 days'], ['all', 'All (120 days)']]]];
 const d0 = (t, n) => { const d = new Date(t); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + (n || 0)); return d.getTime() };
@@ -1683,7 +1735,7 @@ function lsRes() {
   lsTime();
 }
 /* only the note that staff or the manager wrote; the change history stays saved in the data but is not shown */
-function lnNote(l) { return l.note ? '“' + esc(l.note) + '”' : '' }
+function lnNote(l) { const n = noL(l); return (n ? '<span class="noW">Not ordered: ' + esc(noTx(n)) + '</span>' : '') + (n && l.note ? '<br>' : '') + (l.note ? '“' + esc(l.note) + '”' : '') }
 $('#qList').addEventListener('input', e => { if (e.target.id === 'lsQ') { LF.q = e.target.value; LF.n = +($('#lsN') || {}).value || 30; lsRes() } });
 $('#qList').addEventListener('change', e => { const t = e.target; if (t.id === 'lsSt') LF.st = t.value; else if (t.id === 'lsBr') return setOut(t.value).then(() => { const b = $('#lsBr'); if (b) b.value = OUT }); else if (t.id === 'lsN') LF.n = +t.value || 30; else return; lsRes() });
 $('#qList').addEventListener('click', e => {
@@ -1707,7 +1759,9 @@ $('#qList').addEventListener('click', async e => {
 /* Lee changes a quantity: kept in the line's history */
 $('#qList').addEventListener('change', async e => {
   const t = e.target; if (!t.dataset.lc) return; const [id, p] = t.dataset.lc.split('|'), pid = +p, L = LISTS.find(l => l.id === id); if (!L) return; const l = L.lines[pid]; if (!l) return;
-  const q = Math.max(0, Math.round(+t.value || 0)); if (q === l.q) return; const now = Date.now(), line = Object.assign({}, l, {q, h: (l.h || []).concat([{by: uid(), s: 'lee', at: now, f: l.q, t: q}])});
+  const q = Math.max(0, Math.round(+t.value || 0)); if (q === l.q) return;
+  if (!q) { t.value = l.q; const S = askS(pid).filter(x => x.b === L.br), v = S.length && await askNo(pid, S); if (v) setNo(pid, S, v); return }
+  const now = Date.now(), line = Object.assign({}, l, {q, h: (l.h || []).concat([{by: uid(), s: 'lee', at: now, f: l.q, t: q}])});
   L.lines[pid] = line; try { await fdb.collection('shoplists').doc(id).set({lines: {[pid]: line}, upd: now}, {merge: true}); toast('Saved for ' + L.br) } catch (er) { dErr(er) }
 });
 /* the approved lists become draft orders, one per supplier; each shop's cartons go to that shop */
