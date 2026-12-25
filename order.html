@@ -278,7 +278,7 @@ button.nm:hover{color:var(--ac-tx,var(--ac)));text-decoration:underline;text-und
 .fld .in,.fld .sel select{font-weight:400}
 .fld>div.tx{font-size:15px;font-weight:700;color:var(--ink);min-height:30px;display:flex;align-items:center}
 .sumr td{background:var(--hd)!important;font-weight:800}
-.dh .moW,.mSum{display:none}
+.dh .moW,.mSum,.onPh{display:none}
 .x{width:34px;height:34px;border:0;border-radius:8px;background:none;color:var(--mut);display:grid;place-items:center}
 .x:hover{background:var(--bad2);color:var(--bad)}
 .x .i{width:17px;height:17px}
@@ -381,7 +381,8 @@ body.hasbar .toast{bottom:92px}
   .fp .fq{display:flex;gap:8px;align-items:center}
   .fp .fq h4{display:none}
   .fp .fq .qs{flex:1}
-  .ftg{display:inline-flex}
+  .onPh{display:inline!important;margin:0!important}
+  .ftg{display:inline-flex}.ftg .car{width:15px;height:15px;margin-right:-4px;transition:transform .15s}.fp.open .ftg .car{transform:rotate(180deg)}
   .fp:not(.open) .fs:not(.fq){display:none}
   .fs.st .sl{flex-direction:column}.fs.st .si{width:100%;border:0}
   .kp{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
@@ -869,7 +870,7 @@ table.lsx tr.lsL .sll{border:1px solid var(--ln);border-radius:12px;overflow:hid
   <section id="v-orders" hidden>
     <div id="oList"><div class="lay">
       <aside class="fp" id="oFp" aria-label="Filters">
-        <div class="fs fq"><h4>Search</h4><div class="qs"><svg class="i"><use href="#i-search"/></svg><input type="search" id="oQ" placeholder="Order no., product, barcode" aria-label="Search orders" autocomplete="off"></div><button type="button" class="btn ftg" id="oFtg">Filters</button></div>
+        <div class="fs fq"><h4>Search</h4><div class="qs"><svg class="i"><use href="#i-search"/></svg><input type="search" id="oQ" placeholder="Order no., product, barcode" aria-label="Search orders" autocomplete="off"></div><button type="button" class="btn ftg" id="oFtg" aria-expanded="false" aria-controls="oFp">Filters</button></div>
         <div class="fs st"><h4>Status</h4><div class="sl" id="oSt" role="radiogroup" aria-label="Status"></div></div>
         <div class="fs"><h4>Supplier</h4><div class="sel pk" id="oSupW"><input id="oSup" type="text" role="combobox" aria-label="Supplier" aria-expanded="false" aria-autocomplete="list" aria-controls="oSupL" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="All suppliers"><div class="pkl" id="oSupL" role="listbox" aria-label="Suppliers" hidden></div></div></div>
       </aside>
@@ -1148,7 +1149,7 @@ let qT = 0; $('#sQ').addEventListener('input', e => { clearTimeout(qT); qT = set
 $('#sClr').addEventListener('click', () => { Object.assign(F, {q: '', sup: '', st: 'now', grp: '', abc: '', sort: 'urg', dir: 1, n: 100}); $('#sQ').value = ''; renderSuggest() });
 $('#sChips').addEventListener('click', e => { const b = e.target.closest('[data-x]'); if (!b) return; if (b.dataset.x === 'q') $('#sQ').value = ''; setF(b.dataset.x, '') });
 $('#sFtg').addEventListener('click', () => $('#sFp').classList.toggle('open'));
-$('#oFtg').addEventListener('click', () => $('#oFp').classList.toggle('open'));
+$('#oFtg').addEventListener('click', () => $('#oFtg').setAttribute('aria-expanded', $('#oFp').classList.toggle('open')));
 document.addEventListener('click', e => { const z = e.target.closest('[data-zoom]'); if (z) { const it = X.byId.get(+z.dataset.zoom); if (it && it.img) { $('#zImg').src = it.img; $('#zCap').textContent = it.name; $('#zoom').hidden = false } } });
 $('#zoom').addEventListener('click', () => { $('#zoom').hidden = true });
 
@@ -1330,16 +1331,19 @@ function renderOrders() {
   /* opens on Draft when there are drafts to send, otherwise on Ordered */
   if (!OF.st && ordOk) OF.st = all.some(x => eff(x) === 'draft') ? 'draft' : 'ordered';
   const nLate = A.filter(isLate).length;
+  { const t = (OST.find(x => x[0] === OF.st) || ['', 'Filters'])[1]; $('#oFtg').innerHTML = esc(t) + '<svg class="i car"><use href="#i-car"/></svg>'; $('#oFtg').setAttribute('aria-label', 'Filters: ' + t) }
   $('#oSt').innerHTML = OST.map(s => '<button type="button" role="radio" class="si c-' + ({draft: 'x', ordered: 'way', done: 'ok'}[s[0]] || 'dead') + '" data-st="' + s[0] + '" aria-checked="' + (OF.st === s[0]) + '"><i></i><span>' + s[1] + (s[0] === 'ordered' && nLate ? '<b class="slt"> · ' + nf(nLate) + ' late</b>' : '') + '</span><em>' + A.filter(x => oIn(x, s[0])).length + '</em></button>').join('');
   { const n = new Map(); all.forEach(x => n.set(x.sup || '-', (n.get(x.sup || '-') || 0) + 1));
     pick($('#oSup'), OF.sup, [['', 'All suppliers']].concat([...n.keys()].sort((a, b) => (a === '-') - (b === '-') || a.localeCompare(b)).map(k => [k, k === '-' ? 'No supplier' : k, n.get(k), pl(n.get(k), 'order')]))) }
-  const L = A.filter(x => oIn(x, OF.st)).sort((a, b) => OF.st === 'ordered' ? isLate(b) - isLate(a) : 0), c = can('od.cost'); $('#oCnt').textContent = ordOk ? pl(L.length, 'order') : '';
+  const L = A.filter(x => oIn(x, OF.st)).sort((a, b) => OF.st === 'ordered' ? isLate(b) - isLate(a) : 0), c = can('od.cost'); $('#oCnt').innerHTML = ordOk ? pl(L.length, 'order') + (OF.sup ? '<span class="onPh"> · ' + esc(OF.sup === '-' ? 'No supplier' : OF.sup) + '</span>' : '') : '';
   if (!L.length) { $('#oTbl').innerHTML = '<tbody><tr style="display:table-row"><td class="emp" style="cursor:default;text-align:center!important">' + (ordOk ? ic('file') + (OUT !== 'ALL' && OUTS.length > 1 ? '<b>No orders for ' + esc(OUT) + ' here</b>' + allOut() : '<b>No orders here</b>Tick products in Suggest order, then press Create order.') : ic('clock') + '<b>Loading…</b>') + '</td></tr></tbody>'; return }
   $('#oTbl').innerHTML = '<thead><tr><th>Order</th><th>Supplier</th><th>Outlet</th><th>Status</th><th>Deliver by</th><th class="n">Products</th><th class="n">Pieces</th>' + (c ? '<th class="n">Amount</th>' : '') + '</tr></thead><tbody>' +
     L.map(x => [x, vO(x)]).map(([x, V]) => '<tr data-o="' + x.id + '"><td><span class="ono">' + esc(x.no) + '</span><small>' + at(x.at) + ' · ' + esc(x.by) + '</small></td><td><b class="v">' + esc(x.sup || 'No supplier') + '</b></td><td data-l="Outlet">' + x.br.map(b => '<span style="white-space:nowrap">' + esc(b) + '</span>').join(', ') + '</td><td>' + oPill(x) + dlvH(x) + '</td><td data-l="Deliver by">' + (dmy(x.exp) || '–') + '</td><td class="n" data-l="Products">' + V.lines.length + '</td><td class="n" data-l="Pieces">' + nf(oPcs(V)) + '</td>' + (c ? '<td class="n" data-l="Amount"><b class="v">' + (oAmt(V) ? usd(oAmt(V)) : '–') + '</b></td>' : '') + '</tr>').join('') + '</tbody>';
 }
-$('#oSt').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b) { OF.st = b.dataset.st; renderOrders() } });
-pickOn($('#oSup'), v => { OF.sup = v; renderOrders() });
+$('#oSt').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b) { OF.st = b.dataset.st; renderOrders(); oShut() } });
+pickOn($('#oSup'), v => { OF.sup = v; renderOrders(); oShut() });
+/* phones: a choice closes the filters, so the orders are on the screen at once; the button shows the chosen status */
+function oShut() { const f = $('#oFp'); if (!f.classList.contains('open')) return; f.classList.remove('open'); $('#oFtg').setAttribute('aria-expanded', 'false'); window.scrollTo(0, 0) }
 $('#oQ').addEventListener('input', e => { OF.q = e.target.value; if (OF.q && OF.st !== 'all') OF.st = 'all'; renderOrders() });
 $('#oTbl').addEventListener('click', e => { const t = e.target.closest('[data-o]'); if (t) go('orders/' + t.dataset.o) });
 /* what the shops wrote when the goods arrived (Shop app → Deliveries) */
