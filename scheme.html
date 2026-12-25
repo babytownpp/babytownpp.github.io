@@ -386,6 +386,12 @@ body.hasbar .toast{bottom:92px}
 .stb td{cursor:pointer}
 .stb .sn b{display:block;font-size:15px;font-weight:800;line-height:1.3}
 .stb .sn small{white-space:normal}
+/* the pin of a scheme: grey, and filled when it is pinned */
+.snw{display:flex;align-items:center;gap:8px;margin-left:-8px}.snw>div{min-width:0}
+.pin{flex:none;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:none;color:#98A2B3}
+.pin .i{width:19px;height:19px}@media(hover:hover){.pin:not([aria-pressed=true]):hover{background:#EDF0F4;color:var(--ink2)}}
+.pin[aria-pressed=true]{background:#D9F1F1;color:#17676A}.pin[aria-pressed=true] .i{fill:currentColor}
+.stb tr.pnd td{background:#F6FBFB}
 .stb td.pg{min-width:210px}
 .stb td.pg .pb{margin-top:6px;height:8px}
 .stb td.pg span{font-size:13.5px;font-weight:700;white-space:nowrap}
@@ -741,7 +747,7 @@ h1,.gh h3,.sb b.l{font-weight:700}
   .scl .gh{padding:4px 4px 10px;border:0;min-height:0}
   .stb tbody{display:grid!important;gap:12px}
   .stb tbody tr{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;padding:14px 16px;background:#fff;border:1px solid #EDF0F3!important;border-radius:20px;box-shadow:0 6px 16px -12px rgba(52,64,90,.22)!important}
-  .stb td.sn{grid-column:1/3;grid-row:1}
+  .stb td.sn{grid-column:1/3;grid-row:1}.pin{width:44px;height:44px}.snw{gap:4px;margin-left:-10px}.stb tbody tr.pnd{background:#F6FBFB;border-color:#BFE5E5!important}
   .stb td[data-l="Status"]{grid-column:3;grid-row:1;justify-self:end}
   .stb td[data-l="Status"]::before,.stb td[data-l="Period"]::before{display:none}
   .stb td[data-l="Period"]{grid-column:1/-1;grid-row:2;font-size:13px;color:var(--mut)}
@@ -808,6 +814,7 @@ h1,.gh h3,.sb b.l{font-weight:700}
 <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.500 6.500l4 4"/></symbol>
 <symbol id="i-cam" viewBox="0 0 24 24"><path d="M3.500 8h4l1.500-2.500h6L16.500 8h4v11h-17z"/><circle cx="12" cy="13" r="3.500"/></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.500" y="8.500" width="11.500" height="11.500" rx="2"/><path d="M15.500 8.500V4H4v11.500h4.500"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 16.500V21.500M8.500 3h7M9.500 3v6.300L6.300 13.200V16.500H17.700V13.200L14.500 9.300V3"/></symbol>
 <symbol id="i-q" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M9.500 9.700c.2-1.300 1.200-2 2.500-2s2.500.8 2.500 2.100c0 1.700-2.500 1.900-2.500 3.700M12 16.300v.1"/></symbol>
 </svg>
 <header class="tb" id="tb"><div class="tb-in">
@@ -1148,10 +1155,19 @@ const inSt = (o, k) => k === 'all' || (k === 'run' ? o.st === 'run' : k === 'end
 const hit1 = (s, q) => !q || norm([s.n, s.sup, s.kw, (s.ben || []).map(b => b.n + ' ' + (b.g || '')).join(' ')].join(' ')).includes(q);
 const supOpts = (L, v) => '<option value="">All companies</option>' + [...new Set(L.map(s => s.sup || '-'))].sort().map(n => '<option value="' + esc(n) + '"' + (n === v ? ' selected' : '') + '>' + esc(n === '-' ? 'Not chosen' : n) + '</option>').join('');
 const barH = o => { const p = o.T > 0 ? Math.min(100, o.V / o.T * 100) : 0, e = o.T > 0 ? Math.min(100, o.exp / o.T * 100) : 0; return '<div class="pb b-' + o.tag + '"><i style="width:' + p.toFixed(1) + '%"></i>' + (o.st === 'run' && e > 0 && e < 100 ? '<u style="left:' + e.toFixed(1) + '%" title="Where you should be today"></u>' : '') + '</div>' };
+/* pinned schemes stay on top. A pin belongs to one user: {pin: {user id: time}} in the scheme, so it is the same on every device */
+const pinK = () => (ME && ME.uid) || (user && user.uid) || '', isPin = s => !!(s.pin && s.pin[pinK()]);
+async function setPin(s) {
+  const k = pinK(), was = (s.pin || {})[k], v = was ? 0 : Date.now(); if (!k) return;
+  const put = x => { const c = SCH.get(s.id); if (!c) return; c.pin = Object.assign({}, c.pin); if (x) c.pin[k] = x; else delete c.pin[k]; renderList() };
+  put(v); const b = $('#lTbl [data-pin="' + CSS.escape(s.id) + '"]'); if (b) b.focus({preventScroll: true});
+  toast(s.n + (v ? ' is pinned on top' : ' is not pinned any more'));
+  try { await fdb.collection('schemes').doc(s.id).set({pin: {[k]: v || DEL()}}, {merge: true}) } catch (e) { put(was); dErr(e) }
+}
 function listRows() {
   const q = norm(F.q), A = all().filter(s => hit1(s, q) && (!F.sup || (s.sup || '-') === F.sup)).map(s => ({s, o: calcS(s)}));
   const R = {run: 0, next: 1, end: 2}, T = {slow: 0, nodata: 1, ok: 2, hit: 3, miss: 4, next: 5};
-  return {A, L: A.filter(x => inSt(x.o, F.st)).sort((a, b) => R[a.o.st] - R[b.o.st] || (a.o.st === 'end' ? b.s.to.localeCompare(a.s.to) : T[a.o.tag] - T[b.o.tag] || a.s.to.localeCompare(b.s.to)) || String(a.s.n).localeCompare(b.s.n))};
+  return {A, L: A.filter(x => inSt(x.o, F.st)).sort((a, b) => isPin(b.s) - isPin(a.s) || R[a.o.st] - R[b.o.st] || (a.o.st === 'end' ? b.s.to.localeCompare(a.s.to) : T[a.o.tag] - T[b.o.tag] || a.s.to.localeCompare(b.s.to)) || String(a.s.n).localeCompare(b.s.n))};
 }
 const fullTx = o => { const g = o.L.filter(x => isGoods(x.b) && !(x.full > 0) && (!x.m || x.m.i === 0)).length; return (o.full > 0.004 ? usx(o.full) : g ? '' : '–') + (g ? (o.full > 0.004 ? ' + goods' : 'Goods') : '') };
 /* "the company agrees with our number" is kept with the number: when the number changes, it is asked again. Equal numbers need no question */
@@ -1171,15 +1187,16 @@ function renderList() {
   }
   $('#lTbl').innerHTML = '<thead><tr><th>Scheme</th><th>Period</th><th>Bought / target</th><th class="n">Left to buy</th><th class="n">Reward now</th><th class="n">Reward at target</th><th>Status</th></tr></thead><tbody>' + L.map(({s, o}) => {
     const q = (s.qs || []).filter(x => !x.d).length;
-    return '<tr data-s="' + s.id + '" tabindex="0"><td class="sn"><b>' + esc(s.n) + '</b><small>' + supH(s) + (q ? ' · <span style="color:var(--wn);font-weight:600;white-space:nowrap">' + pl(q, 'question') + ' to ask</span>' : '') + '</small></td><td data-l="Period" style="white-space:nowrap">' + perTx(s) + '<small' + (o.st === 'run' && o.days <= SOON ? ' class="am"' : '') + '>' + dayTx(o) + '</small></td>' +
+    const pn = isPin(s), pt = pn ? 'Take the pin off' : 'Pin on top';
+    return '<tr data-s="' + s.id + '" tabindex="0"' + (pn ? ' class="pnd"' : '') + '><td class="sn"><div class="snw"><button type="button" class="pin" data-pin="' + esc(s.id) + '" aria-pressed="' + pn + '" title="' + pt + '" aria-label="' + pt + ': ' + esc(s.n) + '">' + ic('pin') + '</button><div><b>' + esc(s.n) + '</b><small>' + supH(s) + (q ? ' · <span style="color:var(--wn);font-weight:600;white-space:nowrap">' + pl(q, 'question') + ' to ask</span>' : '') + '</small></div></div></td><td data-l="Period" style="white-space:nowrap">' + perTx(s) + '<small' + (o.st === 'run' && o.days <= SOON ? ' class="am"' : '') + '>' + dayTx(o) + '</small></td>' +
       '<td class="pg"><span>' + (o.known ? vt(o.C, o.V) : '–') + ' <em>/ ' + vt(o.C, o.T) + '</em></span>' + barH(o) + '</td><td class="n" data-l="Left to buy"><b class="v">' + (!o.T ? '–' : o.left ? vt(o.C, o.left) : 'Done') + '</b></td><td class="n" data-l="Reward now"><b class="v">' + (o.known || o.now ? usx(o.now) : '–') + '</b></td><td class="n" data-l="Reward at target"><b class="v">' + fullTx(o) + '</b>' + (o.pct ? '<small>' + r2(o.pct).toFixed(1) + '% of purchases</small>' : '') + '</td><td data-l="Status">' + tagH(o) + '</td></tr>' }).join('') + '</tbody>';
 }
 $('#lSt').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b) { F.st = b.dataset.st; renderList() } });
 $('#lKp').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; if (b.dataset.k === 'due') { if (ACC.has('rewards')) { go('rewards/due') } return } F.st = F.st === b.dataset.k ? 'run' : b.dataset.k; renderList() });
 $('#lSup').addEventListener('change', e => { F.sup = e.target.value; renderList() });
 $('#lQ').addEventListener('input', e => { F.q = e.target.value; if (F.q && F.st !== 'all') F.st = 'all'; renderList() });
-$('#lTbl').addEventListener('click', e => { const t = e.target.closest('[data-s]'); if (t) go('s/' + t.dataset.s) });
-$('#lTbl').addEventListener('keydown', e => { const t = e.target.closest('[data-s]'); if (t && e.key === 'Enter') go('s/' + t.dataset.s) });
+$('#lTbl').addEventListener('click', e => { const p = e.target.closest('[data-pin]'); if (p) { const s = SCH.get(p.dataset.pin); if (s) setPin(s); return } const t = e.target.closest('[data-s]'); if (t) go('s/' + t.dataset.s) });
+$('#lTbl').addEventListener('keydown', e => { const t = e.target.closest('[data-s]'); if (t && e.key === 'Enter' && !e.target.closest('[data-pin]')) go('s/' + t.dataset.s) });
 $('#lFtg').addEventListener('click', () => $('#lFp').classList.toggle('open')); $('#rFtg').addEventListener('click', () => $('#rFp').classList.toggle('open'));
 /* a file with schemes: the examples, or a new scheme prepared outside the app */
 $('#lImp').addEventListener('click', () => $('#lFile').click());
