@@ -230,14 +230,21 @@ button.nm:hover{color:var(--ac-tx,var(--ac)));text-decoration:underline;text-und
 .qt input:focus{outline:none;background:var(--ac2)}
 .qt.ch{border-color:#7FD4D5}
 .qc{white-space:nowrap}
-/* cartons or pieces: the small button by a quantity */
-.ub{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border:1px solid #d0d5dd;border-radius:7px;background:#fff;color:var(--ink2);font-size:12.5px;font-weight:700;line-height:1;vertical-align:middle}
-.ub .i{width:12px;height:12px;color:var(--mut)}.ub:hover{background:var(--hd)}
-.ub.on{background:#EEF4FF;border-color:#A4BCFD;color:#3538CD}.ub.on .i{color:#3538CD}
-.qc small .ub,.qc .qp{margin-top:4px}.qc .qp{display:inline-block;vertical-align:middle;margin-left:4px}.qc .qp:empty{display:none}.uq{white-space:nowrap}.uq .ni{vertical-align:middle;margin-right:5px}.uq .v{display:inline!important;margin-right:3px;vertical-align:middle}
-/* a phone shows only the boxes of the shops: there the button is under the product name */
+/* cartons or pieces: two buttons, the dark one is the choice */
+.us{display:inline-flex;vertical-align:middle;padding:2px;border-radius:9px;background:#EDF0F4}
+.us button{height:26px;min-width:38px;padding:0 9px;border:0;border-radius:7px;background:none;color:#475467;font-size:13px;font-weight:700;line-height:1}
+.us button:hover{color:var(--ink)}.us button[aria-pressed=true]{background:#17676A;color:#fff}
+/* Suggest order has many rows, nearly all in cartons: only pieces stand out there */
+.qc .us button[aria-pressed=true]:first-child{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.18)}
+/* a quantity box with its unit inside; a press on the unit is a press on the box */
+.qu{display:inline-flex;align-items:center;height:40px;border:1px solid #d0d5dd;border-radius:9px;background:#fff;overflow:hidden;vertical-align:middle}
+.qu:focus-within{border-color:#7FD4D5;box-shadow:0 0 0 3px var(--ac2)}
+.qu .ni{width:52px!important;height:100%!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:none;padding:0 2px 0 6px;text-align:right;background:none!important}
+.qu em{padding:0 10px 0 4px;font-style:normal;font-size:13px;font-weight:600;color:var(--mut)}
+.qc small .us{margin-top:5px}.qc .qp{display:inline-block;vertical-align:middle;margin:5px 0 0 6px}.qc .qp:empty{display:none}.uq{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}.uq .v{display:inline!important}
+/* a phone shows only the boxes of the shops: there the two buttons are under the product name */
 .ubP{display:none}
-@media(max-width:760px){.ubC{display:none}.ubP{display:inline}.pc .ubP{display:block;margin-top:5px}.ub{height:32px;padding:0 10px;font-size:14px}.ub .i{width:14px;height:14px}}
+@media(max-width:760px){.ubC{display:none}.pc .ubP{display:block;margin-top:6px}.us button{height:36px;min-width:48px;font-size:14px}.qu{height:44px}.qu .ni{font-size:17px}#oDet .qu .ni{width:40px!important;padding:0 1px 0 3px}#oDet .qu em{padding:0 7px 0 2px}#oDet .t td.n,#oDet .t th.n{padding-left:5px;padding-right:7px}}
 .more{display:block;width:100%;border:0;border-top:1px solid var(--ln2);background:none;padding:14px;font-weight:700;color:var(--ac-tx,var(--ac)));min-height:48px}
 .more:hover{background:var(--ac2)}
 .emp{padding:52px 20px;text-align:center;color:var(--mut);font-size:14px}
@@ -650,9 +657,9 @@ table.t tbody tr td:first-child{box-shadow:none!important}
 .lsW{margin-top:6px}.lsW .fp{top:88px;overflow:visible;max-height:none}.lsM{overflow:visible}.lsM h3 small{font-weight:500;color:var(--mut)}
 .lsTb{width:100%;color:#0E7C7D}.lsTr{margin-top:8px;padding:9px 10px;border:1px solid #d0d5dd;border-radius:12px;font-size:13px;color:var(--ink2);text-align:center;white-space:pre-line}
 .lsTm{position:relative}.lsTp{position:absolute;z-index:30;left:calc(100% + 28px);top:-8px;width:min(560px,calc(100vw - 32px));background:#fff;border:1px solid var(--ln);border-radius:16px;box-shadow:0 12px 32px rgba(16,24,40,.18);padding:14px;display:grid;gap:14px}
-@media(min-width:761px){.slt table.t{table-layout:fixed;width:100%}.slt col.cs{width:150px}.slt col.ct{width:190px}}
+@media(min-width:761px){.slt table.t{table-layout:fixed;width:100%}.slt col.cs{width:176px}.slt col.ct{width:200px}}
 .lsOth{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#FFF7E6;color:#7A4A0C;font-size:14px;font-weight:600}.lsOth .btn{margin-left:auto}
-.lsTp[hidden]{display:none}.slt small.lsEx{color:#7A4A0C;font-weight:600;white-space:normal}.lsTp h5{margin:0 0 6px;font-size:12.5px;color:var(--mut)}
+.lsTp[hidden]{display:none}.slt .lsEx{color:#7A4A0C;font-weight:600;white-space:nowrap}.lsTp h5{margin:0 0 6px;font-size:12.5px;color:var(--mut)}
 .lsTg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lsTg>div{display:grid;gap:6px;align-content:start}.lsTg .btn{justify-content:flex-start}.lsTg .btn.on{border-color:var(--ac);background:var(--ac2);color:#0E7C7D}
 .lsTc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;border-top:1px solid var(--ln2);padding-top:12px}.lsTc h5{grid-column:1/-1}.lsTc label{font-size:13px;font-weight:600;color:var(--ink2);display:grid;gap:4px}.lsTa{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
 table.lsx td{vertical-align:top}table.lsx td small{display:block;color:var(--mut)}table.lsx td.ac{text-align:right;white-space:nowrap}table.lsx td.ac .btn{margin-left:6px}.lsN{max-width:260px}
@@ -870,9 +877,11 @@ const qtyOf = r => QTY.has(r.pid) ? QTY.get(r.pid) : r.sug;
 const PCS = new Set();   /* pid of the products ordered in pieces this time, not in cartons */
 function clearSel() { SEL.clear(); QTY.clear(); PCS.clear() }
 /* cartons are normal; the button by the quantity changes one product to pieces, when only a few are needed */
-const uBtn = (u, at) => '<button type="button" class="ub' + (u === 'pcs' ? ' on' : '') + '" ' + at + ' title="' + (u === 'pcs' ? 'Ordered in pieces. Press to order in cartons' : 'Ordered in cartons. Press to order in pieces') + '">' + u + ic('swap') + '</button>';
+const uBtn = (u, at) => '<span class="us" role="group" aria-label="Order in cartons or in pieces">' + [['ctn', 'cartons'], ['pcs', 'pieces']].map(x => '<button type="button" ' + at + ' aria-pressed="' + (u === x[0]) + '" title="Order in ' + x[1] + '">' + x[0] + '</button>').join('') + '</span>';
+/* the same quantity in the other unit, small under it: 2 ctn is 24 pcs, 24 pcs is 2 ctn. A few pieces are no full carton: nothing */
+const othU = (T, k, u) => !(k > 1) || !T ? '' : u === 'ctn' ? nf(T) + ' pcs' : T % k === 0 ? nf(T / k) + ' ctn' : '';
 /* the quantity box keeps the cursor while this button, −, + or the bar below is pressed: leaving the box draws them again, and the press was lost */
-document.addEventListener('mousedown', e => { if (e.target.closest && e.target.closest('.ub, .qt button, #bar button')) e.preventDefault() });
+document.addEventListener('mousedown', e => { if (e.target.closest && e.target.closest('.us button, .qt button, #bar button')) e.preventDefault() });
 /* saves the quantity in the box that has the cursor */
 const doneTyping = () => { const a = document.activeElement; if (a && a.matches('input[type=number]')) a.blur() };
 
@@ -994,7 +1003,7 @@ function rowH(r, mk, multi, dec) {
 const stpOf = r => PCS.has(r.pid) ? 1 : r.pack;
 /* what is typed in the box, in pieces: a part of a carton becomes a full carton */
 const typQ = (r, v) => Math.ceil((parseFloat(v) || 0) - 1e-9) * stpOf(r);
-const qtS = (r, q) => stpOf(r) > 1 ? '· ' + nf(q) + ' pcs' : '';
+const qtS = (r, q) => othU(q, r.pack, PCS.has(r.pid) ? 'pcs' : 'ctn');
 function qtH(r, q) {
   const v = q / stpOf(r);
   return '<div class="qt' + (QTY.has(r.pid) && QTY.get(r.pid) !== r.sug ? ' ch' : '') + '"><button type="button" data-stp="-1" aria-label="Less">−</button><input type="number" inputmode="numeric" min="0" step="1" data-q value="' + (Math.round(v * 100) / 100) + '" aria-label="Order quantity"><button type="button" data-stp="1" aria-label="More">+</button></div><small>' + (r.pack > 1 ? uBtn(PCS.has(r.pid) ? 'pcs' : 'ctn', 'data-un') + '<span class="qp">' + qtS(r, q) + '</span>' : 'pcs') + '</small>';
@@ -1031,7 +1040,7 @@ $('#sTbl').addEventListener('click', e => {
   const nd = e.target.closest('[data-nd]'); if (nd) return decide90(pid, nd.dataset.nd);
   const s = e.target.closest('[data-stp]'); if (s) { doneTyping(); const r = rowOf(pid), q = qtyOf(r), k = stpOf(r); setQty(pid, +s.dataset.stp > 0 ? (Math.floor(q / k + 1e-9) + 1) * k : (Math.ceil(q / k - 1e-9) - 1) * k) }
   /* cartons to pieces: the pieces are ready to type over; back to cartons: rounded up to full cartons */
-  if (e.target.closest('[data-un]')) { doneTyping(); const r = rowOf(pid), q = qtyOf(r); if (PCS.has(pid)) { PCS.delete(pid); if (QTY.has(pid) || SEL.has(pid)) return setQty(pid, Math.ceil(q / r.pack - 1e-9) * r.pack) } else PCS.add(pid); tr.querySelector('.qc').innerHTML = qtH(r, q); if (PCS.has(pid)) tr.querySelector('[data-q]').focus() }
+  if (e.target.closest('[data-un][aria-pressed=false]')) { doneTyping(); const r = rowOf(pid), q = qtyOf(r); if (PCS.has(pid)) { PCS.delete(pid); if (QTY.has(pid) || SEL.has(pid)) return setQty(pid, Math.ceil(q / r.pack - 1e-9) * r.pack) } else PCS.add(pid); tr.querySelector('.qc').innerHTML = qtH(r, q); if (PCS.has(pid)) tr.querySelector('[data-q]').focus() }
 });
 $('#sTbl').addEventListener('change', e => {
   if (e.target.id === 'sAll') { const on = e.target.checked; let es = 0; sorted(baseRows().filter(r => inSt(r, F.st))).forEach(r => { if (!on) SEL.delete(r.pid); else if (r.est) { if (!SEL.has(r.pid)) es++ } else if (qtyOf(r) > 0) SEL.set(r.pid, qtyOf(r)) }); renderSuggest(); if (es) toast(pl(es, 'NPD estimate') + ' not ticked. Tick ' + (es === 1 ? 'it' : 'them') + ' one by one.'); return }
@@ -1293,27 +1302,29 @@ let exO = false;
 function exSet(v) { exO = v; const b = $('#exBtn'), d = $('#exDd'); if (!b) return; b.setAttribute('aria-expanded', v); d.hidden = !v; d.classList.remove('rt'); if (v && d.getBoundingClientRect().right > document.documentElement.clientWidth - 8) d.classList.add('rt') }
 function renderDet(o) {
   if (o.st === 'draft') o = Object.assign({}, o, {lines: o.lines.map(l => fullL(o, l))});
-  const s = eff(o), mk = can('od.make'), ed = mk && o.st === 'draft', c = can('od.cost'), g = (o.st === 'done' && o.got) || openLines().got.get(o.id) || {}, V = vO(o), rest = restB(o), multi = V.br.length > 1, recv = s === 'ordered' || s === 'part' || (s === 'done' && Object.keys(g).length);
+  const s = eff(o), mk = can('od.make'), ed = mk && o.st === 'draft', c = can('od.cost'), g = (o.st === 'done' && o.got) || openLines().got.get(o.id) || {}, V = vO(o), rest = restB(o), multi = V.br.length > 1, recv = s === 'ordered' || s === 'part' || (s === 'done' && Object.keys(g).length),
+    /* a choice of cartons or pieces: only in a draft, and only when a product has cartons */
+    sw = ed && poU(o.sup) === 'ctn' && V.lines.some(l => l.k > 1), sumP = V.lines.some(l => l.k > 1 && lU(o, l) === 'ctn') ? '<small>= ' + nf(oPcs(V)) + ' pcs</small>' : '';
   const b = (k, i, l, cls) => '<button type="button" class="btn ' + (cls || '') + '" data-d="' + k + '">' + (i ? ic(i) : '') + l + '</button>';
   const fo = document.activeElement && $('#oDet').contains(document.activeElement) ? document.activeElement.dataset.f : '';
   $('#oDet').innerHTML = '<div style="margin-bottom:14px"><a class="btn sm" href="#orders">‹ All orders</a></div>' + (rest.length ? '<p class="lsOth">' + rest.map(esc).join(' and ') + (rest.length > 1 ? ' are' : ' is') + ' also in this PO.' + allOut() + '</p>' : '') + '<div class="card gr"><div class="dh"><div><h2>' + esc(o.no) + oPill(o) + '</h2>' + dlvH(o, 1) + '<div class="meta"><span>Created <b>' + at(o.at) + '</b></span><span>By <b>' + esc(o.by) + '</b></span>' + (o.oat ? '<span>Ordered <b>' + at(o.oat) + '</b></span>' : '') + (o.dat ? '<span>Received <b>' + at(o.dat) + '</b></span>' : '') + '</div></div>' +
     '<div class="r">' + (mk && o.st === 'draft' ? b('del', 'trash', 'Delete', 'dang') : '') + (mk && o.st === 'ordered' ? (isGM() ? b('draft', 'undo', 'Back to draft') : '') + b('cancel', 'ban', 'Cancel order', 'dang') : '') + (mk && (o.st === 'done' || o.st === 'cancel') ? b('reopen', 'undo', 'Reopen') : '') +
     '<div class="exw"><button type="button" class="btn" id="exBtn" aria-expanded="' + exO + '" aria-controls="exDd">' + ic('down') + 'Export<svg class="i car"><use href="#i-car"/></svg></button><div class="dd" id="exDd"' + (exO ? '' : ' hidden') + '>' + [['copy', 'file', 'Copy message'], ['xls', 'tbl', 'Excel'], ['print', 'receipt', 'Print / PDF']].map(x => '<button type="button" class="dd-i" data-d="' + x[0] + '">' + ic(x[1]) + x[2] + '</button>').join('') + '</div></div>' + b('pic', 'img', 'Picture') + (mk && o.st === 'draft' ? b('order', 'ok', 'Mark as ordered', 'pri') : '') + (mk && o.st === 'ordered' ? b('done', 'ok', 'Mark as received', 'pri') : '') + '</div></div>' +
     '<div class="df"><label class="fld">Supplier' + (ed ? '<input class="in" data-f="sup" list="supDl" autocomplete="off" value="' + esc(o.sup) + '" placeholder="Supplier">' : '<div class="tx">' + esc(o.sup || 'No supplier') + '</div>') + '</label><label class="fld">Deliver by' + (mk && (ed || o.st === 'ordered') ? '<input class="in" type="date" data-f="exp" value="' + esc(o.exp || '') + '">' : '<div class="tx">' + (dmy(o.exp) || '–') + '</div>') + '</label><div class="fld">Outlet<div class="tx">' + V.br.map(esc).join(' + ') + '</div></div><label class="fld">Note' + (ed ? '<input class="in" data-f="note" maxlength="200" value="' + esc(o.note || '') + '" placeholder="For the supplier">' : '<div class="tx" style="font-weight:400">' + (esc(o.note) || '–') + '</div>') + '</label></div>' +
-    '<div class="tw sc"><table class="t"><thead><tr><th>Product</th>' + (multi ? V.br.map(x => '<th class="n">' + esc(x) + '</th>').join('') : '') + '<th class="n">On the PO</th><th class="n">Pieces</th>' + (recv ? '<th class="n">Received<br>in POS' + (rest.length ? '<br><small>all shops</small>' : '') + '</th>' : '') + (c ? '<th class="n">Last cost</th><th class="n">Amount</th>' : '') + (ed ? '<th></th>' : '') + '</tr></thead><tbody>' +
-    V.lines.map((l, n) => { const i = l.ix == null ? n : l.ix, T = sumQ(l.q), TA = sumQ(o.lines[i].q), it = X.byId.get(l.pid) || {name: l.n, pid: l.pid}, u = l.k > 1 ? lU(o, l) : 'pcs',
-      /* the box counts what the button says: cartons or pieces */
-      inp = x => '<input class="ni" type="number" min="0" step="1" inputmode="numeric" data-l="' + i + '" data-br="' + esc(x) + '" data-f="q' + i + esc(x) + '" value="' + poN(+l.q[x] || 0, l.k, u) + '" aria-label="' + esc(x) + (u === 'ctn' ? ' cartons' : ' pieces') + '">';
-      return '<tr><td class="pn"><div class="pc">' + picH(it) + '<div><span class="nm">' + esc(l.n) + '</span><span class="bc"><b>' + esc(l.bc) + '</b>' + (l.k > 1 ? ' · 1 ctn = ' + l.k + ' pcs' : '') + '</span>' + (ed && multi && l.k > 1 && poU(o.sup) === 'ctn' ? '<span class="ubP">' + uBtn(u, 'data-un="' + i + '"') + '</span>' : '') + (l.ad && o.st === 'draft' ? '<span class="xt adT">Added ' + at(l.ad) + '</span>' : '') + '</div></div></td>' + (multi ? V.br.map(x => '<td class="n">' + (ed ? inp(x) + (u === 'ctn' ? '<small>' + nf(l.q[x]) + ' pcs</small>' : '') : poQ(+l.q[x] || 0, l.k, u)) + '</td>').join('') : '') + '<td class="n">' + poCell(V, l, i, ed, ed && !multi ? inp(V.br[0]) : '', multi) + '</td><td class="n"><b class="v">' + nf(T) + '</b></td>' +
-        (recv ? '<td class="n"><b class="v" style="color:' + ((g[l.pid] || 0) >= TA ? 'var(--ok)' : g[l.pid] ? 'var(--wn)' : 'var(--mut)') + '">' + nf(g[l.pid] || 0) + '</b></td>' : '') + (c ? '<td class="n">' + (l.c ? usd(l.c) : '–') + '</td><td class="n"><b class="v">' + (l.c ? usd(T * l.c) : '–') + '</b></td>' : '') + (ed ? '<td class="n"><button type="button" class="x" data-rm="' + i + '" title="Remove" aria-label="Remove">' + ic('x') + '</button></td>' : '') + '</tr>' }).join('') +
-    '<tr class="sumr"><td>' + pl(V.lines.length, 'product') + '</td>' + (multi ? V.br.map(x => '<td class="n">' + poTot(V, x) + '</td>').join('') : '') + '<td class="n">' + poSum(V, V.br) + '</td><td class="n">' + nf(oPcs(V)) + '</td>' + (recv ? '<td class="n">' + nf(V.lines.reduce((a, l) => a + (g[l.pid] || 0), 0)) + '</td>' : '') + (c ? '<td></td><td class="n">' + (oAmt(V) ? usd(oAmt(V)) : '–') + '</td>' : '') + (ed ? '<td></td>' : '') + '</tr></tbody></table></div></div>';
+    '<div class="tw sc"><table class="t"><thead><tr><th>Product</th>' + (sw ? '<th class="ubC">Order in</th>' : '') + V.br.map(x => '<th class="n">' + esc(x) + '</th>').join('') + (multi ? '<th class="n">Total</th>' : '') + (recv ? '<th class="n">Received<br>in POS' + (rest.length ? '<br><small>all shops</small>' : '') + '</th>' : '') + (c ? '<th class="n">Last cost</th><th class="n">Amount</th>' : '') + (ed ? '<th></th>' : '') + '</tr></thead><tbody>' +
+    V.lines.map((l, n) => { const i = l.ix == null ? n : l.ix, T = sumQ(l.q), TA = sumQ(o.lines[i].q), it = X.byId.get(l.pid) || {name: l.n, pid: l.pid}, u = l.k > 1 ? lU(o, l) : 'pcs', two = sw && l.k > 1;
+      /* one shop's quantity: the unit is in the box, the same in the other unit is under it */
+      const cell = x => { const q = +l.q[x] || 0; return '<td class="n">' + (ed ? '<label class="qu"><input class="ni" type="number" min="0" step="1" inputmode="numeric" data-l="' + i + '" data-br="' + esc(x) + '" data-f="q' + i + esc(x) + '" value="' + poN(q, l.k, u) + '" aria-label="' + esc(x) + (u === 'ctn' ? ' cartons' : ' pieces') + '"><em>' + u + '</em></label>' + '<small>' + (othU(q, l.k, u) || '&nbsp;') + '</small>' : poCell(V, l, [x])) + '</td>' };
+      return '<tr><td class="pn"><div class="pc">' + picH(it) + '<div><span class="nm">' + esc(l.n) + '</span><span class="bc"><b>' + esc(l.bc) + '</b>' + (l.k > 1 ? ' · 1 ctn = ' + l.k + ' pcs' : '') + '</span>' + (two ? '<span class="ubP">' + uBtn(u, 'data-un="' + i + '"') + '</span>' : '') + (l.ad && o.st === 'draft' ? '<span class="xt adT">Added ' + at(l.ad) + '</span>' : '') + '</div></div></td>' + (sw ? '<td class="ubC">' + (two ? uBtn(u, 'data-un="' + i + '"') : 'pcs') + '</td>' : '') + V.br.map(cell).join('') + (multi ? '<td class="n">' + poCell(V, l, V.br) + '</td>' : '') +
+        (recv ? '<td class="n"><b class="v" style="color:' + ((g[l.pid] || 0) >= TA ? 'var(--ok)' : g[l.pid] ? 'var(--wn)' : 'var(--mut)') + '">' + nf(g[l.pid] || 0) + ' pcs</b></td>' : '') + (c ? '<td class="n">' + (l.c ? usd(l.c) : '–') + '</td><td class="n"><b class="v">' + (l.c ? usd(T * l.c) : '–') + '</b></td>' : '') + (ed ? '<td class="n"><button type="button" class="x" data-rm="' + i + '" title="Remove" aria-label="Remove">' + ic('x') + '</button></td>' : '') + '</tr>' }).join('') +
+    '<tr class="sumr"><td>' + pl(V.lines.length, 'product') + '</td>' + (sw ? '<td class="ubC"></td>' : '') + V.br.map(x => '<td class="n">' + poTot(V, x) + (multi ? '' : sumP) + '</td>').join('') + (multi ? '<td class="n">' + poSum(V, V.br) + sumP + '</td>' : '') + (recv ? '<td class="n">' + nf(V.lines.reduce((a, l) => a + (g[l.pid] || 0), 0)) + ' pcs</td>' : '') + (c ? '<td></td><td class="n">' + (oAmt(V) ? usd(oAmt(V)) : '–') + '</td>' : '') + (ed ? '<td></td>' : '') + '</tr></tbody></table></div></div>';
   if (exO) exSet(true);
   fillDl(); if (fo) { const el = $('#oDet [data-f="' + CSS.escape(fo) + '"]'); if (el) el.focus() }
 }
-/* what the supplier reads on the PO: cartons (each shop rounded up) or pieces. In a draft the button changes one product to pieces; inp = the box to type in, when the PO is for one shop */
-function poCell(o, l, i, ed, inp, multi) {
-  const T = sumQ(l.q), u = l.k > 1 ? lU(o, l) : 'pcs', n = u === 'ctn' ? o.br.reduce((a, b) => a + poN(+l.q[b] || 0, l.k, u), 0) : T, up = u === 'ctn' && n * l.k !== T, sw = ed && l.k > 1 && poU(o.sup) === 'ctn';
-  return '<span class="uq">' + (inp || '<b class="v"' + (up ? ' style="color:var(--wn)"' : '') + '>' + nf(n) + '</b>') + (sw && multi ? '<span class="ubC">' + uBtn(u, 'data-un="' + i + '"') + '</span><span class="ubP"> ' + u + '</span>' : sw ? uBtn(u, 'data-un="' + i + '"') : ' ' + u) + '</span>' + (up ? '<small class="am">rounded up from ' + nf(T) + ' pcs</small>' : u === 'pcs' && l.k > 1 && T && T % l.k === 0 ? '<small>' + nf(T / l.k) + ' ctn</small>' : '');
+/* what the supplier reads on the PO for these shops: cartons (each shop rounded up) or pieces, and the same in the other unit under it */
+function poCell(o, l, B) {
+  const T = B.reduce((a, b) => a + (+l.q[b] || 0), 0), u = l.k > 1 ? lU(o, l) : 'pcs', n = B.reduce((a, b) => a + poN(+l.q[b] || 0, l.k, u), 0), up = u === 'ctn' && n * l.k !== T;
+  return '<b class="v"' + (up ? ' style="color:var(--wn)"' : '') + '>' + nf(n) + ' ' + u + '</b>' + (up ? '<small class="am">' + (o.br.length > 1 && B.length < 2 ? 'from ' : 'rounded up from ') + nf(T) + ' pcs</small>' : '<small>' + othU(T, l.k, u) + '</small>');
 }
 $('#oDet').addEventListener('change', e => {
   const o = ORD.get(oid), t = e.target; if (!o) return;
@@ -1339,7 +1350,7 @@ $('#oDet').addEventListener('click', async e => {
     if (one && x && sumQ(x.q) > (+x.q[one] || 0)) { Z0.delete(o.id + '|' + one + '|' + x.pid); saveO(o, {lines: o.lines.map((l, n) => n === i ? Object.assign({}, l, {q: Object.assign({}, l.q, {[one]: 0})}) : l)}); return toast('Removed for ' + one + ' only') }
     if (o.lines.length === 1) return toast('The last product cannot be removed. Delete the draft instead.', true); const L = o.lines.slice(); L.splice(+rm.dataset.rm, 1); return saveO(o, {lines: L}) }
   /* cartons or pieces. A quantity still being typed is saved first. To pieces: the first box is ready to type over; back to cartons: each shop is rounded up to full cartons */
-  const un = e.target.closest('[data-un]'); if (un) { doneTyping(); return setTimeout(() => { const o = ORD.get(oid), i = +un.dataset.un; if (!o || !o.lines[i]) return; const L = o.lines.map(l => fullL(o, l));
+  const un = e.target.closest('[data-un][aria-pressed=false]'); if (un) { doneTyping(); return setTimeout(() => { const o = ORD.get(oid), i = +un.dataset.un; if (!o || !o.lines[i]) return; const L = o.lines.map(l => fullL(o, l));
     if (L[i].u === 'pcs') { delete L[i].u; L[i] = fullL(o, L[i]) } else L[i].u = 'pcs';
     saveO(o, {lines: L}); if (oneB(o) && sumQ(L[i].q) > (+L[i].q[OUT] || 0)) toast('Changed for ' + o.br.join(' and ')); if (L[i].u) { const x = $('#oDet [data-br][data-l="' + i + '"]'); if (x) x.focus() } }, 0) }
   if (e.target.closest('#exBtn')) return exSet(!exO);
@@ -1591,9 +1602,8 @@ function waitBySup() {
 /* open orders that already bring this product to this shop (draft or ordered, not received yet) */
 function wayOf(pid, b) { const q = Math.round(((openLines().com.get(pid) || {})[b]) || 0); if (!(q > 0)) return null;
   return {q, nos: [...ORD.values()].filter(o => (o.st === 'draft' || o.st === 'ordered') && (o.lines || []).some(l => l.pid === pid && ((l.q || {})[b] || 0) > 0)).map(o => o.no)} }
-/* the pieces added so that each shop gets full cartons: for one shop, and together when two shops need some */
-const fillQ = (q, k) => Math.ceil(q / k - 1e-9) * k - q, fillS = (q, k) => fillQ(q, k) > 0 ? '<small class="lsEx">+' + nf(fillQ(q, k)) + ' pcs to fill</small>' : '';
-function exTx(x, brs, k) { const E = brs.map(b => x.per[b] ? fillQ(x.per[b].q, k) : 0).filter(n => n > 0); return E.length > 1 ? '<small class="lsEx">+' + nf(E.reduce((a, n) => a + n, 0)) + ' pcs to fill the cartons</small>' : '' }
+/* the pieces added so that each shop gets full cartons */
+const fillQ = (q, k) => Math.ceil(q / k - 1e-9) * k - q, fillS = (q, k) => fillQ(q, k) > 0 ? ' <span class="lsEx">+' + nf(fillQ(q, k)) + ' pcs to fill</span>' : '';
 const LPC = new Set();   /* pid of the products in Shop lists that Lee orders in pieces this time */
 function renderLists() {
   const {W, by} = waitBySup(), mk = can('od.make'), ed = can('od.req'), A = LISTS.filter(lmine).sort((a, b) => a.mon < b.mon ? 1 : a.mon > b.mon ? -1 : a.br.localeCompare(b.br)), brs = [...new Set(W.map(L => L.br))].sort(), R = allRows() || [], rmap = new Map(R.map(r => [r.pid, r]));
@@ -1603,11 +1613,11 @@ function renderLists() {
   if (by.size) {
     h += othH + '<div class="sec" style="padding:4px 0 10px"><h3>' + pl(W.length, 'approved list') + ' to order' + (OUT !== 'ALL' && OUTS.length > 1 ? ' · ' + esc(OUT) : '') + '</h3>' + (mk ? '<div class="r"><button type="button" class="btn pri" data-lm="*">Create all draft orders</button></div>' : '') + '</div>';
     [...by.entries()].sort((a, b) => (a[0] || '\uffff').localeCompare(b[0] || '\uffff')).forEach(([sup, m]) => {
-      h += '<div class="card" style="margin-bottom:12px"><div class="sec"><h3>' + esc(sup || 'No supplier') + ' <small style="font-weight:500;color:var(--mut)">' + pl(m.size, 'product') + '</small></h3>' + (mk ? '<div class="r"><button type="button" class="btn" data-lm="' + esc(sup) + '">Create draft order</button></div>' : '') + '</div><div class="tw sc slt"><table class="t"><colgroup><col>' + brs.map(() => '<col class="cs">').join('') + '<col class="ct"></colgroup><thead><tr><th>Product</th>' + brs.map(b => '<th class="n">' + esc(b) + '<br><small>pcs asked</small></th>').join('') + '<th class="n">Total</th></tr></thead><tbody>' +
-        [...m.values()].sort((a, b) => (a.n || '').localeCompare(b.n || '')).map(x => { const r = rmap.get(x.pid), it = X.byId.get(x.pid) || {name: x.n, bc: x.bc}, tot = brs.reduce((a, b) => a + ((x.per[b] || {}).q || 0), 0), cu = x.k > 1 && poU(sup) === 'ctn', k = cu && !LPC.has(x.pid) ? x.k : 1, ub = u => cu && mk ? uBtn(u, 'data-lu="' + x.pid + '"') : ' ' + u, ctn = brs.reduce((a, b) => a + (x.per[b] ? Math.ceil(x.per[b].q / k - 1e-9) : 0), 0);
+      h += '<div class="card" style="margin-bottom:12px"><div class="sec"><h3>' + esc(sup || 'No supplier') + ' <small style="font-weight:500;color:var(--mut)">' + pl(m.size, 'product') + '</small></h3>' + (mk ? '<div class="r"><button type="button" class="btn" data-lm="' + esc(sup) + '">Create draft order</button></div>' : '') + '</div><div class="tw sc slt"><table class="t"><colgroup><col>' + brs.map(() => '<col class="cs">').join('') + '<col class="ct"></colgroup><thead><tr><th>Product</th>' + brs.map(b => '<th class="n">' + esc(b) + '<br><small>asked</small></th>').join('') + '<th class="n">To order</th></tr></thead><tbody>' +
+        [...m.values()].sort((a, b) => (a.n || '').localeCompare(b.n || '')).map(x => { const r = rmap.get(x.pid), it = X.byId.get(x.pid) || {name: x.n, bc: x.bc}, tot = brs.reduce((a, b) => a + ((x.per[b] || {}).q || 0), 0), cu = x.k > 1 && poU(sup) === 'ctn', k = cu && !LPC.has(x.pid) ? x.k : 1, ctn = brs.reduce((a, b) => a + (x.per[b] ? Math.ceil(x.per[b].q / k - 1e-9) : 0), 0);
           return '<tr><td><div class="pc">' + (it.pid ? picH(it) : '') + '<div><b class="v">' + esc(it.name || x.n) + '</b><span class="bc">' + esc(x.bc || '') + (x.k > 1 ? ' · 1 ctn = ' + x.k + ' pcs' : '') + '</span>' + (r ? xtH(r) : '') + '</div></div></td>' +
-            brs.map((b, i) => { const p = x.per[b], st = X.stock[b] ? +X.stock[b][x.pid] || 0 : null; return '<td class="n" data-l="' + esc(b) + '">' + (p ? (ed ? '<input class="ni" type="number" inputmode="numeric" min="0" style="width:70px" data-lc="' + esc(p.ids[0]) + '|' + x.pid + '" value="' + p.q + '" aria-label="Pieces for ' + esc(b) + '">' : '<b class="v">' + nf(p.q) + '</b>') + (k > 1 ? '<small>' + nf(Math.ceil(p.q / k - 1e-9)) + ' ctn</small>' + fillS(p.q, k) : '') : '–') + (st != null ? '<small>stock ' + nf(st) + '</small>' : '') + (p && wayOf(x.pid, b) ? (w => '<small class="am" title="Already on the way to ' + esc(b) + '">+' + nf(w.q) + ' coming' + (w.nos.length ? '<br>' + w.nos.map(esc).join('<br>') : '') + '</small>')(wayOf(x.pid, b)) : '') + '</td>' }).join('') +
-            '<td class="n tot" data-l="Total">' + (k > 1 ? '<span class="uq"><b class="v">' + nf(ctn) + '</b>' + ub('ctn') + '</span><small>' + nf(tot) + ' pcs asked</small>' + exTx(x, brs, k) : '<span class="uq"><b class="v">' + nf(tot) + '</b>' + ub('pcs') + '</span>') + '</td></tr>' }).join('') + '</tbody></table></div></div>';
+            brs.map((b, i) => { const p = x.per[b], st = X.stock[b] ? +X.stock[b][x.pid] || 0 : null; return '<td class="n" data-l="' + esc(b) + '">' + (p ? (ed ? '<label class="qu"><input class="ni" type="number" inputmode="numeric" min="0" data-lc="' + esc(p.ids[0]) + '|' + x.pid + '" value="' + p.q + '" aria-label="Pieces for ' + esc(b) + '"><em>pcs</em></label>' : '<b class="v">' + nf(p.q) + ' pcs</b>') + (k > 1 ? '<small>' + nf(Math.ceil(p.q / k - 1e-9)) + ' ctn' + fillS(p.q, k) + '</small>' : '') : '–') + (st != null ? '<small>stock ' + nf(st) + '</small>' : '') + (p && wayOf(x.pid, b) ? (w => '<small class="am" title="Already on the way to ' + esc(b) + '">+' + nf(w.q) + ' coming' + (w.nos.length ? '<br>' + w.nos.map(esc).join('<br>') : '') + '</small>')(wayOf(x.pid, b)) : '') + '</td>' }).join('') +
+            '<td class="n tot" data-l="To order">' + '<span class="uq">' + (cu && mk ? uBtn(k > 1 ? 'ctn' : 'pcs', 'data-lu="' + x.pid + '"') : '') + '<b class="v">' + (k > 1 ? nf(ctn) + ' ctn' : nf(tot) + ' pcs') + '</b></span><small>' + othU(k > 1 ? ctn * k : tot, x.k, k > 1 ? 'ctn' : 'pcs') + '</small>' + '</td></tr>' }).join('') + '</tbody></table></div></div>';
     });
   }
   /* the filters and the time stay when a snapshot arrives: only the parts inside are drawn again */
@@ -1690,7 +1700,7 @@ $('#qList').addEventListener('click', async e => {
   const x = e.target.closest('[data-lx]'); if (x) { lOpen = lOpen === x.dataset.lx ? '' : x.dataset.lx; return lsRes() }
   const b = e.target.closest('[data-lb]'); if (b) { const L = LISTS.find(l => l.id === b.dataset.lb); if (!L) return; const note = await askText('Send back to ' + L.br + ' manager', 'What should the Store Manager change? (they see this note)'); if (!note) { if (note === '') toast('Write a note for the manager', true); return }
     const now = Date.now(); try { await fdb.collection('shoplists').doc(L.id).set({st: 'back_mgr', upd: now, log: (L.log || []).concat([{st: 'back_mgr', by: uid(), at: now, note}])}, {merge: true}); toast('Sent back to ' + L.br) } catch (er) { dErr(er) } return }
-  const lu = e.target.closest('[data-lu]'); if (lu) { const pid = +lu.dataset.lu; doneTyping(); LPC.has(pid) ? LPC.delete(pid) : LPC.add(pid); return renderReq() }
+  const lu = e.target.closest('[data-lu][aria-pressed=false]'); if (lu) { const pid = +lu.dataset.lu; doneTyping(); LPC.has(pid) ? LPC.delete(pid) : LPC.add(pid); return renderReq() }
   const m = e.target.closest('[data-lm]'); if (m) makeFromLists(m.dataset.lm === '*' ? null : m.dataset.lm);
 });
 /* Lee changes a quantity: kept in the line's history */
@@ -1715,7 +1725,7 @@ async function makeFromLists(only) {
   if (!await (W.length ? askH(ic('warn') + 'Already ordered',
     '<ul class="dupL">' + W.map(({l, R}) => '<li><b>' + esc(l.n) + '</b>' + R.map(({b, S}) => '<span>' + esc(b) + ': ' + S.map(x => esc(x.t) + ' ' + pcsN(x.q)).join(' + ') + ' + new ' + pcsN(l.q[b]) + ' = <b>' + pcsN(S.reduce((a, x) => a + x.q, l.q[b])) + '</b></span>').join('') + '</li>').join('') + '</ul>',
     [{v: 1, label: 'Order anyway', cls: 'pri'}, {v: 0, label: 'Go back'}], 'dup') :
-    ask('Create ' + pl(groups.length, 'draft order') + '?', 'One draft per supplier. Each shop gets its own PO, so each shop is rounded up to full cartons (products and suppliers in pieces, like TBW-Tunsay Baby, are not rounded). The shop lists become Ordered. You then send each order to the supplier from the Orders page, as usual.', [{v: 1, label: 'Create', cls: 'pri'}, {v: 0, label: 'Cancel'}]))) return;
+    ask('Create ' + pl(groups.length, 'draft order') + '?', (groups.length > 1 ? 'One for each supplier. ' : '') + 'You can still change the quantities before you send it.', [{v: 1, label: 'Create', cls: 'pri'}, {v: 0, label: 'Cancel'}]))) return;
   const made = newDrafts(groups), now = Date.now(), upd = new Map(); groups.forEach(g => g[1].forEach(l => LPC.delete(l.pid)));
   made.forEach(o => o.lines.forEach(l => Object.keys(l.q).forEach(b => { const Ls = LISTS.filter(L => L.br === b && L.st === 'approved' && L.lines[l.pid] && L.lines[l.pid].q > 0 && !L.lines[l.pid].oid);
     /* pieces added to fill this shop's cartons are counted as ordered on its first list */
