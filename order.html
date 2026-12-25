@@ -278,6 +278,7 @@ button.nm:hover{color:var(--ac-tx,var(--ac)));text-decoration:underline;text-und
 .fld .in,.fld .sel select{font-weight:400}
 .fld>div.tx{font-size:15px;font-weight:700;color:var(--ink);min-height:30px;display:flex;align-items:center}
 .sumr td{background:var(--hd)!important;font-weight:800}
+.dh .moW,.mSum{display:none}
 .x{width:34px;height:34px;border:0;border-radius:8px;background:none;color:var(--mut);display:grid;place-items:center}
 .x:hover{background:var(--bad2);color:var(--bad)}
 .x .i{width:17px;height:17px}
@@ -427,6 +428,49 @@ body.hasbar .toast{bottom:92px}
   .dh .r{margin-left:0;width:100%}.dh .r .btn,.dh .exw{flex:1 1 40%}.dh .exw .btn{width:100%}
   .rl{grid-template-columns:1fr 1fr;padding:14px}
   .g2{grid-template-columns:1fr}
+}
+/* one order on phones: short facts, a card per product instead of a sideways table, and the main buttons always at the bottom; everything else is under More */
+@media(max-width:760px){
+  #oDet .bk{margin-bottom:10px!important}
+  #oDet .dh{padding:14px 16px 12px}
+  #oDet .dh h2{font-size:20px}
+  #oDet .meta{gap:0 12px;font-size:12.5px}
+  #oDet .mSum{display:flex;flex-wrap:wrap;gap:2px 8px;width:100%;font-size:15px;font-weight:800}
+  #oDet .mSum span+span::before{content:"·";margin-right:8px;color:var(--mut)}
+  #oDet .df{display:block;padding:4px 16px}
+  #oDet .df .fld{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:10px;min-height:44px;font-weight:600;color:var(--mut)}
+  #oDet .df .fld+.fld{border-top:1px solid var(--ln)}
+  #oDet .df .fld>.tx{justify-content:flex-end;text-align:right}
+  #oDet .df .fld>.in{height:40px;margin:5px 0;min-width:0;width:100%}
+  #oDet .df .no{display:none}
+  #oDet .dh .onPc{display:none}
+  #oDet .dh .r{position:fixed;left:0;right:0;bottom:0;z-index:11;margin:0;width:auto;flex-wrap:nowrap;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--ln);box-shadow:0 -6px 18px -8px rgba(16,24,40,.18)}
+  #oDet .dh .r .btn{flex:0 0 auto;height:48px;padding:0 14px;font-size:15px;white-space:nowrap}
+  #oDet .dh .r .btn.pri,#oDet .dh .r .btn.pic1{flex:1 1 auto;min-width:0}
+  /* More and Picture: the icon above its name, so the main button has room for its words */
+  #oDet .dh .r #moBtn,#oDet .dh .r .btn[data-d=pic]:not(.pic1){flex-direction:column;gap:1px;width:62px;padding:0;font-size:12px;line-height:1.2;border-radius:16px}
+  #oDet .dh .r .btn.pri{padding:0 10px}
+  #oDet .dh .moW{display:block;position:relative;flex:none}
+  #oDet .moW .dd{top:auto;bottom:calc(100% + 12px);left:0;min-width:230px;border-radius:16px}
+  #oDet .moW .dd-i{min-height:46px;font-size:15px}
+  #oDet .moW .red>.i{color:inherit}
+  #oDet .moW hr{border:0;border-top:1px solid var(--ln);margin:6px 4px}
+  #oDet .tw.sc{overflow:visible}
+  #oDet .tw.sc table.t,#oDet .tw.sc table.t tbody{display:block}
+  #oDet .tw.sc table.t thead{display:none}
+  #oDet .tw.sc tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;padding:14px 16px;border-top:1px solid var(--ln);position:relative}
+  #oDet .tw.sc tr:first-child{border-top:0}
+  #oDet .tw.sc tr.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #oDet .tw.sc td{display:block;padding:0!important;border:0;background:none!important;box-shadow:none!important;text-align:left!important;min-width:0}
+  #oDet .tw.sc td.ubC{display:none}
+  #oDet .tw.sc td.pn,#oDet .tw.sc .sumr td:first-child{grid-column:1/-1}
+  #oDet .tw.sc td.rmC{position:absolute;right:8px;top:10px}
+  #oDet .tw.sc tr:has(.rmC) td.pn{padding-right:36px!important}
+  #oDet .tw.sc td[data-l]::before{content:attr(data-l);display:block;margin-bottom:2px;font-size:12px;font-weight:500;color:var(--mut);line-height:1.3}
+  #oDet .tw.sc td:empty{display:none}
+  #oDet .tw.sc td small{white-space:normal}
+  #oDet .tw.sc .sumr{background:var(--hd);border-radius:0 0 20px 20px}
+  body:has(#oDet:not([hidden]) .dh) .toast{bottom:92px}
 }
 /* the purchase order: printed (#pr) and made into a picture for Telegram (#poImg) with the same look */
 .po{font-size:12px;color:#1D2939;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -1309,24 +1353,34 @@ function dlvH(o, full) {
 /* the Export menu stays open when a sync draws the order again. It opens to the left when there is no room on the right */
 let exO = false;
 function exSet(v) { exO = v; const b = $('#exBtn'), d = $('#exDd'); if (!b) return; b.setAttribute('aria-expanded', v); d.hidden = !v; d.classList.remove('rt'); if (v && d.getBoundingClientRect().right > document.documentElement.clientWidth - 8) d.classList.add('rt') }
+/* More, on phones */
+let moO = false;
+function moSet(v) { moO = v; const b = $('#moBtn'); if (!b) return; b.setAttribute('aria-expanded', v); $('#moDd').hidden = !v }
+const EXP3 = [['copy', 'file', 'Copy message'], ['xls', 'tbl', 'Excel'], ['print', 'receipt', 'Print / PDF']];
 function renderDet(o) {
   if (o.st === 'draft') o = Object.assign({}, o, {lines: o.lines.map(l => fullL(o, l))});
   const s = eff(o), mk = can('od.make'), ed = mk && o.st === 'draft', c = can('od.cost'), g = (o.st === 'done' && o.got) || openLines().got.get(o.id) || {}, V = vO(o), rest = restB(o), multi = V.br.length > 1, recv = s === 'ordered' || s === 'part' || (s === 'done' && Object.keys(g).length),
     /* a choice of cartons or pieces: only in a draft, and only when a product has cartons */
     sw = ed && poU(o.sup) === 'ctn' && V.lines.some(l => l.k > 1), sumP = V.lines.some(l => l.k > 1 && lU(o, l) === 'ctn') ? '<small>= ' + nf(oPcs(V)) + ' pcs</small>' : '';
   const b = (k, i, l, cls) => '<button type="button" class="btn ' + (cls || '') + '" data-d="' + k + '">' + (i ? ic(i) : '') + l + '</button>';
+  /* the other buttons of this order: side by side on a computer, under More on a phone */
+  const acts = !mk ? [] : o.st === 'draft' ? [['del', 'trash', 'Delete', 1]] : o.st === 'ordered' ? (isGM() ? [['draft', 'undo', 'Back to draft']] : []).concat([['cancel', 'ban', 'Cancel order', 1]]) : [['reopen', 'undo', 'Reopen']];
+  const mi = x => '<button type="button" class="dd-i' + (x[3] ? ' red' : '') + '" data-d="' + x[0] + '">' + ic(x[1]) + x[2] + '</button>';
+  /* boxes under a product on a phone: two or three beside each other */
+  const nc = V.br.length + (multi ? 1 : 0) + (recv ? 1 : 0) + (c ? 2 : 0), c2 = nc === 2 || nc === 4 ? 'c2' : '', recT = rest.length ? 'In POS, all shops' : 'In POS';
   const fo = document.activeElement && $('#oDet').contains(document.activeElement) ? document.activeElement.dataset.f : '';
-  $('#oDet').innerHTML = '<div style="margin-bottom:14px"><a class="btn sm" href="#orders">‹ All orders</a></div>' + (rest.length ? '<p class="lsOth">' + rest.map(esc).join(' and ') + (rest.length > 1 ? ' are' : ' is') + ' also in this PO.' + allOut() + '</p>' : '') + '<div class="card gr"><div class="dh"><div><h2>' + esc(o.no) + oPill(o) + '</h2>' + dlvH(o, 1) + '<div class="meta"><span>Created <b>' + at(o.at) + '</b></span><span>By <b>' + esc(o.by) + '</b></span>' + (o.oat ? '<span>Ordered <b>' + at(o.oat) + '</b></span>' : '') + (o.dat ? '<span>Received <b>' + at(o.dat) + '</b></span>' : '') + '</div></div>' +
-    '<div class="r">' + (mk && o.st === 'draft' ? b('del', 'trash', 'Delete', 'dang') : '') + (mk && o.st === 'ordered' ? (isGM() ? b('draft', 'undo', 'Back to draft') : '') + b('cancel', 'ban', 'Cancel order', 'dang') : '') + (mk && (o.st === 'done' || o.st === 'cancel') ? b('reopen', 'undo', 'Reopen') : '') +
-    '<div class="exw"><button type="button" class="btn" id="exBtn" aria-expanded="' + exO + '" aria-controls="exDd">' + ic('down') + 'Export<svg class="i car"><use href="#i-car"/></svg></button><div class="dd" id="exDd"' + (exO ? '' : ' hidden') + '>' + [['copy', 'file', 'Copy message'], ['xls', 'tbl', 'Excel'], ['print', 'receipt', 'Print / PDF']].map(x => '<button type="button" class="dd-i" data-d="' + x[0] + '">' + ic(x[1]) + x[2] + '</button>').join('') + '</div></div>' + b('pic', 'img', 'Picture') + (mk && o.st === 'draft' ? b('order', 'ok', 'Mark as ordered', 'pri') : '') + (mk && o.st === 'ordered' ? b('done', 'ok', 'Mark as received', 'pri') : '') + '</div></div>' +
-    '<div class="df"><label class="fld">Supplier' + (ed ? '<input class="in" data-f="sup" list="supDl" autocomplete="off" value="' + esc(o.sup) + '" placeholder="Supplier">' : '<div class="tx">' + esc(o.sup || 'No supplier') + '</div>') + '</label><label class="fld">Deliver by' + (mk && (ed || o.st === 'ordered') ? '<input class="in" type="date" data-f="exp" value="' + esc(o.exp || '') + '">' : '<div class="tx">' + (dmy(o.exp) || '–') + '</div>') + '</label><div class="fld">Outlet<div class="tx">' + V.br.map(esc).join(' + ') + '</div></div><label class="fld">Note' + (ed ? '<input class="in" data-f="note" maxlength="200" value="' + esc(o.note || '') + '" placeholder="For the supplier">' : '<div class="tx" style="font-weight:400">' + (esc(o.note) || '–') + '</div>') + '</label></div>' +
+  $('#oDet').innerHTML = '<div class="bk" style="margin-bottom:14px"><a class="btn sm" href="#orders">‹ All orders</a></div>' + (rest.length ? '<p class="lsOth">' + rest.map(esc).join(' and ') + (rest.length > 1 ? ' are' : ' is') + ' also in this PO.' + allOut() + '</p>' : '') + '<div class="card gr"><div class="dh"><div><h2>' + esc(o.no) + oPill(o) + '</h2>' + dlvH(o, 1) + '<div class="meta"><span>Created <b>' + at(o.at) + '</b></span><span>By <b>' + esc(o.by) + '</b></span>' + (o.oat ? '<span>Ordered <b>' + at(o.oat) + '</b></span>' : '') + (o.dat ? '<span>Received <b>' + at(o.dat) + '</b></span>' : '') + '</div></div>' +
+    '<div class="mSum"><span>' + pl(V.lines.length, 'product') + '</span><span>' + poSum(V, V.br) + '</span>' + (c && oAmt(V) ? '<span>' + usd(oAmt(V)) + '</span>' : '') + '</div>' +
+    '<div class="r"><div class="moW"><button type="button" class="btn" id="moBtn" aria-expanded="' + moO + '" aria-controls="moDd">' + ic('dots') + 'More</button><div class="dd" id="moDd"' + (moO ? '' : ' hidden') + '>' + EXP3.map(mi).join('') + (acts.length ? '<hr>' + acts.map(mi).join('') : '') + '</div></div>' + acts.map(x => b(x[0], x[1], x[2], 'onPc ' + (x[3] ? 'dang' : ''))).join('') +
+    '<div class="exw onPc"><button type="button" class="btn" id="exBtn" aria-expanded="' + exO + '" aria-controls="exDd">' + ic('down') + 'Export<svg class="i car"><use href="#i-car"/></svg></button><div class="dd" id="exDd"' + (exO ? '' : ' hidden') + '>' + EXP3.map(mi).join('') + '</div></div>' + b('pic', 'img', 'Picture', mk && (o.st === 'draft' || o.st === 'ordered') ? '' : 'pic1') + (mk && o.st === 'draft' ? b('order', 'ok', 'Mark as ordered', 'pri') : '') + (mk && o.st === 'ordered' ? b('done', 'ok', 'Mark as received', 'pri') : '') + '</div></div>' +
+    '<div class="df"><label class="fld">Supplier' + (ed ? '<input class="in" data-f="sup" list="supDl" autocomplete="off" value="' + esc(o.sup) + '" placeholder="Supplier">' : '<div class="tx">' + esc(o.sup || 'No supplier') + '</div>') + '</label><label class="fld">Deliver by' + (mk && (ed || o.st === 'ordered') ? '<input class="in" type="date" data-f="exp" value="' + esc(o.exp || '') + '">' : '<div class="tx">' + (dmy(o.exp) || '–') + '</div>') + '</label><div class="fld">Outlet<div class="tx">' + V.br.map(esc).join(' + ') + '</div></div><label class="fld' + (ed || o.note ? '' : ' no') + '">Note' + (ed ? '<input class="in" data-f="note" maxlength="200" value="' + esc(o.note || '') + '" placeholder="For the supplier">' : '<div class="tx" style="font-weight:400">' + (esc(o.note) || '–') + '</div>') + '</label></div>' +
     '<div class="tw sc"><table class="t"><thead><tr><th>Product</th>' + (sw ? '<th class="ubC">Order in</th>' : '') + V.br.map(x => '<th class="n">' + esc(x) + '</th>').join('') + (multi ? '<th class="n">Total</th>' : '') + (recv ? '<th class="n">Received<br>in POS' + (rest.length ? '<br><small>all shops</small>' : '') + '</th>' : '') + (c ? '<th class="n">Last cost</th><th class="n">Amount</th>' : '') + (ed ? '<th></th>' : '') + '</tr></thead><tbody>' +
     V.lines.map((l, n) => { const i = l.ix == null ? n : l.ix, T = sumQ(l.q), TA = sumQ(o.lines[i].q), it = X.byId.get(l.pid) || {name: l.n, pid: l.pid}, u = l.k > 1 ? lU(o, l) : 'pcs', two = sw && l.k > 1;
       /* one shop's quantity: the unit is in the box, the same in the other unit is under it */
-      const cell = x => { const q = +l.q[x] || 0; return '<td class="n">' + (ed ? '<label class="qu"><input class="ni" type="number" min="0" step="1" inputmode="numeric" data-l="' + i + '" data-br="' + esc(x) + '" data-f="q' + i + esc(x) + '" value="' + poN(q, l.k, u) + '" aria-label="' + esc(x) + (u === 'ctn' ? ' cartons' : ' pieces') + '"><em>' + u + '</em></label>' + '<small>' + (othU(q, l.k, u) || '&nbsp;') + '</small>' : poCell(V, l, [x])) + '</td>' };
-      return '<tr><td class="pn"><div class="pc">' + picH(it) + '<div><span class="nm">' + esc(l.n) + '</span><span class="bc"><b>' + esc(l.bc) + '</b>' + (l.k > 1 ? ' · 1 ctn = ' + l.k + ' pcs' : '') + '</span>' + (two ? '<span class="ubP">' + uBtn(u, 'data-un="' + i + '"') + '</span>' : '') + (l.ad && o.st === 'draft' ? '<span class="xt adT">Added ' + at(l.ad) + '</span>' : '') + '</div></div></td>' + (sw ? '<td class="ubC">' + (two ? uBtn(u, 'data-un="' + i + '"') : 'pcs') + '</td>' : '') + V.br.map(cell).join('') + (multi ? '<td class="n">' + poCell(V, l, V.br) + '</td>' : '') +
-        (recv ? '<td class="n"><b class="v" style="color:' + ((g[l.pid] || 0) >= TA ? 'var(--ok)' : g[l.pid] ? 'var(--wn)' : 'var(--mut)') + '">' + nf(g[l.pid] || 0) + ' pcs</b></td>' : '') + (c ? '<td class="n">' + (l.c ? usd(l.c) : '–') + '</td><td class="n"><b class="v">' + (l.c ? usd(T * l.c) : '–') + '</b></td>' : '') + (ed ? '<td class="n"><button type="button" class="x" data-rm="' + i + '" title="Remove" aria-label="Remove">' + ic('x') + '</button></td>' : '') + '</tr>' }).join('') +
-    '<tr class="sumr"><td>' + pl(V.lines.length, 'product') + '</td>' + (sw ? '<td class="ubC"></td>' : '') + V.br.map(x => '<td class="n">' + poTot(V, x) + (multi ? '' : sumP) + '</td>').join('') + (multi ? '<td class="n">' + poSum(V, V.br) + sumP + '</td>' : '') + (recv ? '<td class="n">' + nf(V.lines.reduce((a, l) => a + (g[l.pid] || 0), 0)) + ' pcs</td>' : '') + (c ? '<td></td><td class="n">' + (oAmt(V) ? usd(oAmt(V)) : '–') + '</td>' : '') + (ed ? '<td></td>' : '') + '</tr></tbody></table></div></div>';
+      const cell = x => { const q = +l.q[x] || 0; return '<td class="n" data-l="' + esc(x) + '">' + (ed ? '<label class="qu"><input class="ni" type="number" min="0" step="1" inputmode="numeric" data-l="' + i + '" data-br="' + esc(x) + '" data-f="q' + i + esc(x) + '" value="' + poN(q, l.k, u) + '" aria-label="' + esc(x) + (u === 'ctn' ? ' cartons' : ' pieces') + '"><em>' + u + '</em></label>' + '<small>' + (othU(q, l.k, u) || '&nbsp;') + '</small>' : poCell(V, l, [x])) + '</td>' };
+      return '<tr class="' + c2 + '"><td class="pn"><div class="pc">' + picH(it) + '<div><span class="nm">' + esc(l.n) + '</span><span class="bc"><b>' + esc(l.bc) + '</b>' + (l.k > 1 ? ' · 1 ctn = ' + l.k + ' pcs' : '') + '</span>' + (two ? '<span class="ubP">' + uBtn(u, 'data-un="' + i + '"') + '</span>' : '') + (l.ad && o.st === 'draft' ? '<span class="xt adT">Added ' + at(l.ad) + '</span>' : '') + '</div></div></td>' + (sw ? '<td class="ubC">' + (two ? uBtn(u, 'data-un="' + i + '"') : 'pcs') + '</td>' : '') + V.br.map(cell).join('') + (multi ? '<td class="n" data-l="Total">' + poCell(V, l, V.br) + '</td>' : '') +
+        (recv ? '<td class="n" data-l="' + recT + '"><b class="v" style="color:' + ((g[l.pid] || 0) >= TA ? 'var(--ok)' : g[l.pid] ? 'var(--wn)' : 'var(--mut)') + '">' + nf(g[l.pid] || 0) + ' pcs</b></td>' : '') + (c ? '<td class="n" data-l="Last cost">' + (l.c ? usd(l.c) : '–') + '</td><td class="n" data-l="Amount"><b class="v">' + (l.c ? usd(T * l.c) : '–') + '</b></td>' : '') + (ed ? '<td class="n rmC"><button type="button" class="x" data-rm="' + i + '" title="Remove" aria-label="Remove">' + ic('x') + '</button></td>' : '') + '</tr>' }).join('') +
+    '<tr class="sumr ' + c2 + '"><td>' + pl(V.lines.length, 'product') + '</td>' + (sw ? '<td class="ubC"></td>' : '') + V.br.map(x => '<td class="n" data-l="' + esc(x) + '">' + poTot(V, x) + (multi ? '' : sumP) + '</td>').join('') + (multi ? '<td class="n" data-l="Total">' + poSum(V, V.br) + sumP + '</td>' : '') + (recv ? '<td class="n" data-l="' + recT + '">' + nf(V.lines.reduce((a, l) => a + (g[l.pid] || 0), 0)) + ' pcs</td>' : '') + (c ? '<td></td><td class="n" data-l="Amount">' + (oAmt(V) ? usd(oAmt(V)) : '–') + '</td>' : '') + (ed ? '<td></td>' : '') + '</tr></tbody></table></div></div>';
   if (exO) exSet(true);
   fillDl(); if (fo) { const el = $('#oDet [data-f="' + CSS.escape(fo) + '"]'); if (el) el.focus() }
 }
@@ -1366,8 +1420,8 @@ $('#oDet').addEventListener('click', async e => {
   const un = e.target.closest('[data-un][aria-pressed=false]'); if (un) { doneTyping(); return setTimeout(() => { const o = ORD.get(oid), i = +un.dataset.un; if (!o || !o.lines[i]) return; const L = o.lines.map(l => fullL(o, l));
     if (L[i].u === 'pcs') { delete L[i].u; L[i] = fullL(o, L[i]) } else L[i].u = 'pcs';
     saveO(o, {lines: L}); if (oneB(o) && sumQ(L[i].q) > (+L[i].q[OUT] || 0)) toast('Changed for ' + o.br.join(' and ')); if (L[i].u) { const x = $('#oDet [data-br][data-l="' + i + '"]'); if (x) x.focus() } }, 0) }
-  if (e.target.closest('#exBtn')) return exSet(!exO);
-  const d = e.target.closest('[data-d]'); if (!d) return; if (exO) exSet(false);
+  if (e.target.closest('#exBtn')) return exSet(!exO); if (e.target.closest('#moBtn')) return moSet(!moO);
+  const d = e.target.closest('[data-d]'); if (!d) return; if (exO) exSet(false); if (moO) moSet(false);
   switch (d.dataset.d) {
     case 'order': if (restB(o).length) askSent(o.id, 1); else markO(o); break;
     case 'done': { const g = openLines().got.get(o.id) || {}, miss = o.lines.filter(l => (g[l.pid] || 0) < sumQ(l.q));
@@ -1885,7 +1939,7 @@ function closeBox() { $('#dlg').hidden = true; $('#dlg').innerHTML = ''; documen
 function askH(t, h, bs, cls) { return new Promise(res => { box('<h3>' + t + '</h3>' + h + '<div class="dact">' + bs.slice().reverse().map(b => '<button type="button" class="btn ' + (b.cls || '') + '" data-v="' + b.v + '">' + esc(b.label) + '</button>').join('') + '</div>', cls); askDone = res; $('#dlg .btn:last-child').focus() }) }
 function ask(t, p, bs) { return new Promise(res => { box('<h3>' + esc(t) + '</h3><p>' + esc(p) + '</p><div class="dact">' + bs.slice().reverse().map(b => '<button type="button" class="btn ' + (b.cls || '') + '" data-v="' + b.v + '">' + esc(b.label) + '</button>').join('') + '</div>'); askDone = res; $('#dlg .btn:last-child').focus() }) }
 $('#dlg').addEventListener('click', e => { if (e.target === $('#dlg') || e.target.closest('[data-close]')) return closeBox(); const v = e.target.closest('[data-v]'); if (v && askDone) { const f = askDone; askDone = null; closeBox(); f(+v.dataset.v) } });
-document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('#zoom').hidden) { $('#zoom').hidden = true; return } if (!$('#dlg').hidden) closeBox(); if (exO) { exSet(false); $('#exBtn') && $('#exBtn').focus() } closeDD(); closeOut(); closeHP() });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('#zoom').hidden) { $('#zoom').hidden = true; return } if (!$('#dlg').hidden) closeBox(); if (exO) { exSet(false); $('#exBtn') && $('#exBtn').focus() } if (moO) { moSet(false); $('#moBtn') && $('#moBtn').focus() } closeDD(); closeOut(); closeHP() });
 
 /* ============================ top bar (same as the other apps) ============================ */
 const PAGES = [['suggest', 'target', 'Suggest order'], ['orders', 'receipt', 'Orders'], ['req', 'list', 'Shop lists'], ['rules', 'set', 'Order rules']];
@@ -1923,7 +1977,7 @@ async function setOut(v) {
   const o = tab === 'orders' && oid && v !== 'ALL' && ORD.get(oid); if (o && !forB(o, v)) { go('orders'); return toast(o.no + ' is only for ' + o.br.filter(b => b !== v).join(' + ') + '. Here are the orders for ' + v + '.') }
   render(); toast(v === 'ALL' ? 'Showing all outlets' : 'Showing ' + v);
 }
-document.addEventListener('mousedown', e => { if (exO && !e.target.closest('.exw')) exSet(false); if (!e.target.closest('#outW')) closeOut(); if (hpEl && !hpEl.contains(e.target) && !e.target.closest('#hamBtn')) closeHP() }, true);
+document.addEventListener('mousedown', e => { if (exO && !e.target.closest('.exw')) exSet(false); if (moO && !e.target.closest('.moW')) moSet(false); if (!e.target.closest('#outW')) closeOut(); if (hpEl && !hpEl.contains(e.target) && !e.target.closest('#hamBtn')) closeHP() }, true);
 $('#outBtn').addEventListener('click', () => {
   if ($('#outDd')) return closeOut(); closeHP(); $('#outW').classList.add('open'); const d = document.createElement('div'); d.className = 'dd out-dd'; d.id = 'outDd'; d.setAttribute('role', 'listbox');
   d.innerHTML = (OUTS.length > 1 ? ['ALL'] : []).concat(OUTS).map(o => '<button type="button" class="dd-i out-o' + (o === OUT ? ' on' : '') + '" role="option" data-out="' + esc(o) + '">' + outAv(o) + '<span class="out-t"><b>' + (o === 'ALL' ? 'All outlets' : esc(o)) + '</b><small>' + (o === 'ALL' ? 'One order for ' + OUTS.map(esc).join(' + ') : 'Branch') + '</small></span>' + (o === OUT ? '<span class="ok">' + ic('ok') + '</span>' : '') + '</button>').join('');
