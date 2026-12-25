@@ -1179,6 +1179,14 @@ const oAmt = o => o.lines.reduce((a, l) => a + sumQ(l.q) * (l.c || 0), 0);
 /* the Outlet chosen at the top is used on every page: Suggest order, Orders and Shop lists */
 const inOut = b => OUT === 'ALL' || OUTS.length < 2 || b === OUT;
 const allOut = () => '<button type="button" class="btn sm" data-out="ALL">Show all outlets</button>';
+/* a PO for two shops while one outlet is chosen: only that shop is shown, copied and printed. The PO itself stays one PO */
+const oneB = o => OUT !== 'ALL' && OUTS.length > 1 && o.br.length > 1 && o.br.includes(OUT) ? OUT : '';
+const forB = (o, b) => (o.br || []).includes(b) && (o.lines.some(l => +l.q[b] > 0) || !o.lines.some(l => sumQ(l.q) > 0));
+/* the other shops with goods in this PO */
+const restB = o => oneB(o) ? o.br.filter(b => b !== OUT && o.lines.some(l => +l.q[b] > 0)) : [];
+const restTx = (o, w) => { const R = restB(o); const v = R.length > 1 ? ' are ' : ' is '; return R.length ? R.join(' and ') + v + 'also in this PO and' + v + w + ' too. ' : '' };
+const Z0 = new Set();   /* order|outlet|pid just typed to 0: the line stays on the screen */
+const vO = o => { const b = oneB(o); return b ? Object.assign({}, o, {br: [b], lines: o.lines.map((l, ix) => Object.assign({}, l, {ix, q: {[b]: +l.q[b] || 0}})).filter(l => l.q[b] > 0 || Z0.has(o.id + '|' + b + '|' + l.pid))}) : o };
 const mayO = o => (o.br || []).some(b => OUTS.includes(b));
 const oPill = o => { const s = isLate(o) ? 'late' : eff(o); return '<span class="pill p-' + s + '"><i></i>' + OSL[s] + '</span>' };
 /* draft orders, one per supplier: groups = [[supplier, lines, outlets]] */
@@ -1249,7 +1257,7 @@ function addToDraft(o, lines, br) {
 /* the products of a closed PO that other POs or approved shop lists already bring to the same shops */
 const dupO = o => o.lines.map(l => { const B = Object.keys(l.q).filter(b => +l.q[b] > 0); return {l, q: sumQ(l.q), S: B.length ? openPOs(l.pid, B).concat(openLists(l.pid, B)) : []} }).filter(x => x.S.length);
 async function saveO(o, ch) { Object.assign(o, ch); o.upd = Date.now(); ORD.set(o.id, o); dirty(); render(); try { await fdb.collection('orders').doc(o.id).set(Object.assign({}, ch, {upd: o.upd}), {merge: true}) } catch (e) { dErr(e) } }
-function oRows() { return [...ORD.values()].filter(o => mayO(o) && (o.br || []).some(inOut)).sort((a, b) => b.at - a.at) }
+function oRows() { return [...ORD.values()].filter(o => mayO(o) && (OUT === 'ALL' || OUTS.length < 2 || forB(o, OUT))).sort((a, b) => b.at - a.at) }
 const oIn = (o, k) => { const s = eff(o); return k === 'all' || (k === 'open' ? ['draft', 'ordered', 'part'].includes(s) : k === 'late' ? isLate(o) : k === 'ordered' ? s === 'ordered' || s === 'part' : s === k) };
 function renderOrders() {
   const o = oid && ORD.get(oid);
@@ -1266,7 +1274,7 @@ function renderOrders() {
   const L = A.filter(x => oIn(x, OF.st)).sort((a, b) => OF.st === 'ordered' ? isLate(b) - isLate(a) : 0), c = can('od.cost'); $('#oCnt').textContent = ordOk ? pl(L.length, 'order') : '';
   if (!L.length) { $('#oTbl').innerHTML = '<tbody><tr style="display:table-row"><td class="emp" style="cursor:default;text-align:center!important">' + (ordOk ? ic('file') + (OUT !== 'ALL' && OUTS.length > 1 ? '<b>No orders for ' + esc(OUT) + ' here</b>' + allOut() : '<b>No orders here</b>Tick products in Suggest order, then press Create order.') : ic('clock') + '<b>Loading…</b>') + '</td></tr></tbody>'; return }
   $('#oTbl').innerHTML = '<thead><tr><th>Order</th><th>Supplier</th><th>Outlet</th><th>Status</th><th>Deliver by</th><th class="n">Products</th><th class="n">Pieces</th>' + (c ? '<th class="n">Amount</th>' : '') + '</tr></thead><tbody>' +
-    L.map(x => '<tr data-o="' + x.id + '"><td><span class="ono">' + esc(x.no) + '</span><small>' + at(x.at) + ' · ' + esc(x.by) + '</small></td><td><b class="v">' + esc(x.sup || 'No supplier') + '</b></td><td data-l="Outlet">' + x.br.map(b => '<span style="white-space:nowrap">' + esc(b) + '</span>').join(', ') + '</td><td>' + oPill(x) + dlvH(x) + '</td><td data-l="Deliver by">' + (dmy(x.exp) || '–') + '</td><td class="n" data-l="Products">' + x.lines.length + '</td><td class="n" data-l="Pieces">' + nf(oPcs(x)) + '</td>' + (c ? '<td class="n" data-l="Amount"><b class="v">' + (oAmt(x) ? usd(oAmt(x)) : '–') + '</b></td>' : '') + '</tr>').join('') + '</tbody>';
+    L.map(x => [x, vO(x)]).map(([x, V]) => '<tr data-o="' + x.id + '"><td><span class="ono">' + esc(x.no) + '</span><small>' + at(x.at) + ' · ' + esc(x.by) + '</small></td><td><b class="v">' + esc(x.sup || 'No supplier') + '</b></td><td data-l="Outlet">' + x.br.map(b => '<span style="white-space:nowrap">' + esc(b) + '</span>').join(', ') + '</td><td>' + oPill(x) + dlvH(x) + '</td><td data-l="Deliver by">' + (dmy(x.exp) || '–') + '</td><td class="n" data-l="Products">' + V.lines.length + '</td><td class="n" data-l="Pieces">' + nf(oPcs(V)) + '</td>' + (c ? '<td class="n" data-l="Amount"><b class="v">' + (oAmt(V) ? usd(oAmt(V)) : '–') + '</b></td>' : '') + '</tr>').join('') + '</tbody>';
 }
 $('#oSt').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b) { OF.st = b.dataset.st; renderOrders() } });
 pickOn($('#oSup'), v => { OF.sup = v; renderOrders() });
@@ -1285,20 +1293,20 @@ let exO = false;
 function exSet(v) { exO = v; const b = $('#exBtn'), d = $('#exDd'); if (!b) return; b.setAttribute('aria-expanded', v); d.hidden = !v; d.classList.remove('rt'); if (v && d.getBoundingClientRect().right > document.documentElement.clientWidth - 8) d.classList.add('rt') }
 function renderDet(o) {
   if (o.st === 'draft') o = Object.assign({}, o, {lines: o.lines.map(l => fullL(o, l))});
-  const s = eff(o), mk = can('od.make'), ed = mk && o.st === 'draft', c = can('od.cost'), g = (o.st === 'done' && o.got) || openLines().got.get(o.id) || {}, multi = o.br.length > 1, recv = s === 'ordered' || s === 'part' || (s === 'done' && Object.keys(g).length);
+  const s = eff(o), mk = can('od.make'), ed = mk && o.st === 'draft', c = can('od.cost'), g = (o.st === 'done' && o.got) || openLines().got.get(o.id) || {}, V = vO(o), rest = restB(o), multi = V.br.length > 1, recv = s === 'ordered' || s === 'part' || (s === 'done' && Object.keys(g).length);
   const b = (k, i, l, cls) => '<button type="button" class="btn ' + (cls || '') + '" data-d="' + k + '">' + (i ? ic(i) : '') + l + '</button>';
   const fo = document.activeElement && $('#oDet').contains(document.activeElement) ? document.activeElement.dataset.f : '';
-  $('#oDet').innerHTML = '<div style="margin-bottom:14px"><a class="btn sm" href="#orders">‹ All orders</a></div><div class="card gr"><div class="dh"><div><h2>' + esc(o.no) + oPill(o) + '</h2>' + dlvH(o, 1) + '<div class="meta"><span>Created <b>' + at(o.at) + '</b></span><span>By <b>' + esc(o.by) + '</b></span>' + (o.oat ? '<span>Ordered <b>' + at(o.oat) + '</b></span>' : '') + (o.dat ? '<span>Received <b>' + at(o.dat) + '</b></span>' : '') + '</div></div>' +
+  $('#oDet').innerHTML = '<div style="margin-bottom:14px"><a class="btn sm" href="#orders">‹ All orders</a></div>' + (rest.length ? '<p class="lsOth">' + rest.map(esc).join(' and ') + (rest.length > 1 ? ' are' : ' is') + ' also in this PO.' + allOut() + '</p>' : '') + '<div class="card gr"><div class="dh"><div><h2>' + esc(o.no) + oPill(o) + '</h2>' + dlvH(o, 1) + '<div class="meta"><span>Created <b>' + at(o.at) + '</b></span><span>By <b>' + esc(o.by) + '</b></span>' + (o.oat ? '<span>Ordered <b>' + at(o.oat) + '</b></span>' : '') + (o.dat ? '<span>Received <b>' + at(o.dat) + '</b></span>' : '') + '</div></div>' +
     '<div class="r">' + (mk && o.st === 'draft' ? b('del', 'trash', 'Delete', 'dang') : '') + (mk && o.st === 'ordered' ? (isGM() ? b('draft', 'undo', 'Back to draft') : '') + b('cancel', 'ban', 'Cancel order', 'dang') : '') + (mk && (o.st === 'done' || o.st === 'cancel') ? b('reopen', 'undo', 'Reopen') : '') +
     '<div class="exw"><button type="button" class="btn" id="exBtn" aria-expanded="' + exO + '" aria-controls="exDd">' + ic('down') + 'Export<svg class="i car"><use href="#i-car"/></svg></button><div class="dd" id="exDd"' + (exO ? '' : ' hidden') + '>' + [['copy', 'file', 'Copy message'], ['xls', 'tbl', 'Excel'], ['print', 'receipt', 'Print / PDF']].map(x => '<button type="button" class="dd-i" data-d="' + x[0] + '">' + ic(x[1]) + x[2] + '</button>').join('') + '</div></div>' + b('pic', 'img', 'Picture') + (mk && o.st === 'draft' ? b('order', 'ok', 'Mark as ordered', 'pri') : '') + (mk && o.st === 'ordered' ? b('done', 'ok', 'Mark as received', 'pri') : '') + '</div></div>' +
-    '<div class="df"><label class="fld">Supplier' + (ed ? '<input class="in" data-f="sup" list="supDl" autocomplete="off" value="' + esc(o.sup) + '" placeholder="Supplier">' : '<div class="tx">' + esc(o.sup || 'No supplier') + '</div>') + '</label><label class="fld">Deliver by' + (mk && (ed || o.st === 'ordered') ? '<input class="in" type="date" data-f="exp" value="' + esc(o.exp || '') + '">' : '<div class="tx">' + (dmy(o.exp) || '–') + '</div>') + '</label><div class="fld">Outlet<div class="tx">' + o.br.map(esc).join(' + ') + '</div></div><label class="fld">Note' + (ed ? '<input class="in" data-f="note" maxlength="200" value="' + esc(o.note || '') + '" placeholder="For the supplier">' : '<div class="tx" style="font-weight:400">' + (esc(o.note) || '–') + '</div>') + '</label></div>' +
-    '<div class="tw sc"><table class="t"><thead><tr><th>Product</th>' + (multi ? o.br.map(x => '<th class="n">' + esc(x) + '</th>').join('') : '') + '<th class="n">On the PO</th><th class="n">Pieces</th>' + (recv ? '<th class="n">Received<br>in POS</th>' : '') + (c ? '<th class="n">Last cost</th><th class="n">Amount</th>' : '') + (ed ? '<th></th>' : '') + '</tr></thead><tbody>' +
-    o.lines.map((l, i) => { const T = sumQ(l.q), it = X.byId.get(l.pid) || {name: l.n, pid: l.pid}, u = l.k > 1 ? lU(o, l) : 'pcs',
+    '<div class="df"><label class="fld">Supplier' + (ed ? '<input class="in" data-f="sup" list="supDl" autocomplete="off" value="' + esc(o.sup) + '" placeholder="Supplier">' : '<div class="tx">' + esc(o.sup || 'No supplier') + '</div>') + '</label><label class="fld">Deliver by' + (mk && (ed || o.st === 'ordered') ? '<input class="in" type="date" data-f="exp" value="' + esc(o.exp || '') + '">' : '<div class="tx">' + (dmy(o.exp) || '–') + '</div>') + '</label><div class="fld">Outlet<div class="tx">' + V.br.map(esc).join(' + ') + '</div></div><label class="fld">Note' + (ed ? '<input class="in" data-f="note" maxlength="200" value="' + esc(o.note || '') + '" placeholder="For the supplier">' : '<div class="tx" style="font-weight:400">' + (esc(o.note) || '–') + '</div>') + '</label></div>' +
+    '<div class="tw sc"><table class="t"><thead><tr><th>Product</th>' + (multi ? V.br.map(x => '<th class="n">' + esc(x) + '</th>').join('') : '') + '<th class="n">On the PO</th><th class="n">Pieces</th>' + (recv ? '<th class="n">Received<br>in POS' + (rest.length ? '<br><small>all shops</small>' : '') + '</th>' : '') + (c ? '<th class="n">Last cost</th><th class="n">Amount</th>' : '') + (ed ? '<th></th>' : '') + '</tr></thead><tbody>' +
+    V.lines.map((l, n) => { const i = l.ix == null ? n : l.ix, T = sumQ(l.q), TA = sumQ(o.lines[i].q), it = X.byId.get(l.pid) || {name: l.n, pid: l.pid}, u = l.k > 1 ? lU(o, l) : 'pcs',
       /* the box counts what the button says: cartons or pieces */
       inp = x => '<input class="ni" type="number" min="0" step="1" inputmode="numeric" data-l="' + i + '" data-br="' + esc(x) + '" data-f="q' + i + esc(x) + '" value="' + poN(+l.q[x] || 0, l.k, u) + '" aria-label="' + esc(x) + (u === 'ctn' ? ' cartons' : ' pieces') + '">';
-      return '<tr><td class="pn"><div class="pc">' + picH(it) + '<div><span class="nm">' + esc(l.n) + '</span><span class="bc"><b>' + esc(l.bc) + '</b>' + (l.k > 1 ? ' · 1 ctn = ' + l.k + ' pcs' : '') + '</span>' + (ed && multi && l.k > 1 && poU(o.sup) === 'ctn' ? '<span class="ubP">' + uBtn(u, 'data-un="' + i + '"') + '</span>' : '') + (l.ad && o.st === 'draft' ? '<span class="xt adT">Added ' + at(l.ad) + '</span>' : '') + '</div></div></td>' + (multi ? o.br.map(x => '<td class="n">' + (ed ? inp(x) + (u === 'ctn' ? '<small>' + nf(l.q[x]) + ' pcs</small>' : '') : poQ(+l.q[x] || 0, l.k, u)) + '</td>').join('') : '') + '<td class="n">' + poCell(o, l, i, ed, ed && !multi ? inp(o.br[0]) : '', multi) + '</td><td class="n"><b class="v">' + nf(T) + '</b></td>' +
-        (recv ? '<td class="n"><b class="v" style="color:' + ((g[l.pid] || 0) >= T ? 'var(--ok)' : g[l.pid] ? 'var(--wn)' : 'var(--mut)') + '">' + nf(g[l.pid] || 0) + '</b></td>' : '') + (c ? '<td class="n">' + (l.c ? usd(l.c) : '–') + '</td><td class="n"><b class="v">' + (l.c ? usd(T * l.c) : '–') + '</b></td>' : '') + (ed ? '<td class="n"><button type="button" class="x" data-rm="' + i + '" title="Remove" aria-label="Remove">' + ic('x') + '</button></td>' : '') + '</tr>' }).join('') +
-    '<tr class="sumr"><td>' + pl(o.lines.length, 'product') + '</td>' + (multi ? o.br.map(x => '<td class="n">' + poTot(o, x) + '</td>').join('') : '') + '<td class="n">' + poSum(o, o.br) + '</td><td class="n">' + nf(oPcs(o)) + '</td>' + (recv ? '<td class="n">' + nf(o.lines.reduce((a, l) => a + (g[l.pid] || 0), 0)) + '</td>' : '') + (c ? '<td></td><td class="n">' + (oAmt(o) ? usd(oAmt(o)) : '–') + '</td>' : '') + (ed ? '<td></td>' : '') + '</tr></tbody></table></div></div>';
+      return '<tr><td class="pn"><div class="pc">' + picH(it) + '<div><span class="nm">' + esc(l.n) + '</span><span class="bc"><b>' + esc(l.bc) + '</b>' + (l.k > 1 ? ' · 1 ctn = ' + l.k + ' pcs' : '') + '</span>' + (ed && multi && l.k > 1 && poU(o.sup) === 'ctn' ? '<span class="ubP">' + uBtn(u, 'data-un="' + i + '"') + '</span>' : '') + (l.ad && o.st === 'draft' ? '<span class="xt adT">Added ' + at(l.ad) + '</span>' : '') + '</div></div></td>' + (multi ? V.br.map(x => '<td class="n">' + (ed ? inp(x) + (u === 'ctn' ? '<small>' + nf(l.q[x]) + ' pcs</small>' : '') : poQ(+l.q[x] || 0, l.k, u)) + '</td>').join('') : '') + '<td class="n">' + poCell(V, l, i, ed, ed && !multi ? inp(V.br[0]) : '', multi) + '</td><td class="n"><b class="v">' + nf(T) + '</b></td>' +
+        (recv ? '<td class="n"><b class="v" style="color:' + ((g[l.pid] || 0) >= TA ? 'var(--ok)' : g[l.pid] ? 'var(--wn)' : 'var(--mut)') + '">' + nf(g[l.pid] || 0) + '</b></td>' : '') + (c ? '<td class="n">' + (l.c ? usd(l.c) : '–') + '</td><td class="n"><b class="v">' + (l.c ? usd(T * l.c) : '–') + '</b></td>' : '') + (ed ? '<td class="n"><button type="button" class="x" data-rm="' + i + '" title="Remove" aria-label="Remove">' + ic('x') + '</button></td>' : '') + '</tr>' }).join('') +
+    '<tr class="sumr"><td>' + pl(V.lines.length, 'product') + '</td>' + (multi ? V.br.map(x => '<td class="n">' + poTot(V, x) + '</td>').join('') : '') + '<td class="n">' + poSum(V, V.br) + '</td><td class="n">' + nf(oPcs(V)) + '</td>' + (recv ? '<td class="n">' + nf(V.lines.reduce((a, l) => a + (g[l.pid] || 0), 0)) + '</td>' : '') + (c ? '<td></td><td class="n">' + (oAmt(V) ? usd(oAmt(V)) : '–') + '</td>' : '') + (ed ? '<td></td>' : '') + '</tr></tbody></table></div></div>';
   if (exO) exSet(true);
   fillDl(); if (fo) { const el = $('#oDet [data-f="' + CSS.escape(fo) + '"]'); if (el) el.focus() }
 }
@@ -1309,39 +1317,44 @@ function poCell(o, l, i, ed, inp, multi) {
 }
 $('#oDet').addEventListener('change', e => {
   const o = ORD.get(oid), t = e.target; if (!o) return;
-  if (t.dataset.br) { const L = o.lines.map(l => fullL(o, l)), l = L[+t.dataset.l], k = l.k > 1 && lU(o, l) === 'ctn' ? l.k : 1; l.q[t.dataset.br] = Math.max(0, Math.ceil((+t.value || 0) - 1e-9)) * k; setTimeout(() => saveO(o, {lines: L}), 0); return }
+  if (t.dataset.br) { const L = o.lines.map(l => fullL(o, l)), l = L[+t.dataset.l], k = l.k > 1 && lU(o, l) === 'ctn' ? l.k : 1; l.q[t.dataset.br] = Math.max(0, Math.ceil((+t.value || 0) - 1e-9)) * k; if (oneB(o) && !l.q[OUT]) Z0.add(o.id + '|' + OUT + '|' + l.pid); setTimeout(() => saveO(o, {lines: L}), 0); return }
   if (t.dataset.f) saveO(o, {[t.dataset.f]: t.value.trim()});
 });
 /* the pieces saved are the pieces on the PO, so the app counts as coming what the supplier will deliver */
 function markO(o) { const L = o.lines.map(l => fullL(o, l)).filter(l => sumQ(l.q) > 0); if (!L.length) return toast('Every quantity is 0.', true); saveO(o, {st: 'ordered', oat: Date.now(), lines: L}); doneReqs(o, L); toast(o.no + ' is ordered. Its pieces now count as coming.') }
-/* a draft was just copied, printed or shared: ask if it went to the supplier, so a sent PO does not stay a draft */
-async function askSent(id) {
+/* a draft was just copied, printed or shared (or Mark as ordered was pressed while only one of its shops is shown): ask if it went to the supplier, so a sent PO does not stay a draft */
+async function askSent(id, btn) {
   let o = ORD.get(id); if (!o || o.st !== 'draft' || !can('od.make')) return;
-  const v = await ask('Did you send ' + o.no + ' to ' + (o.sup || 'the supplier') + '?', 'If yes, mark it as ordered, so nobody orders it again.', [{v: 1, label: 'Yes, mark as ordered', cls: 'pri'}, {v: 0, label: 'Not yet'}]);
+  const R = restB(o), al = R.length > 1 ? 'all' : 'both';
+  const v = R.length ? await askH(ic('warn') + 'Did you send ' + al + ' shops?', '<ul class="dupL"><li><b>' + esc(o.no) + '</b><span>' + esc(OUT) + ' and <b>' + R.map(esc).join(', ') + '</b> are in this PO.</span></li></ul>', [{v: 1, label: 'Yes, ' + al + ' are sent', cls: 'pri'}, {v: 0, label: 'Not yet'}], 'dup')
+    : await ask('Did you send ' + o.no + ' to ' + (o.sup || 'the supplier') + '?', 'If yes, mark it as ordered, so nobody orders it again.', [{v: 1, label: 'Yes, mark as ordered', cls: 'pri'}, {v: 0, label: 'Not yet'}]);
   o = ORD.get(id); if (!o || o.st !== 'draft') return;
-  if (v) markO(o); else saveO(o, {cp: Date.now()});
+  if (v) markO(o); else if (!btn) saveO(o, {cp: Date.now()});
 }
 $('#oDet').addEventListener('focusin', e => { if (e.target.matches('.ni')) e.target.select() });
 $('#oDet').addEventListener('click', async e => {
   const o = ORD.get(oid); if (!o) return;
-  const rm = e.target.closest('[data-rm]'); if (rm) { if (o.lines.length === 1) return toast('The last product cannot be removed. Delete the draft instead.', true); const L = o.lines.slice(); L.splice(+rm.dataset.rm, 1); return saveO(o, {lines: L}) }
+  const rm = e.target.closest('[data-rm]'); if (rm) { const i = +rm.dataset.rm, x = o.lines[i], one = oneB(o);
+    /* one outlet is chosen: the product is removed for that shop only, the other shop keeps it */
+    if (one && x && sumQ(x.q) > (+x.q[one] || 0)) { Z0.delete(o.id + '|' + one + '|' + x.pid); saveO(o, {lines: o.lines.map((l, n) => n === i ? Object.assign({}, l, {q: Object.assign({}, l.q, {[one]: 0})}) : l)}); return toast('Removed for ' + one + ' only') }
+    if (o.lines.length === 1) return toast('The last product cannot be removed. Delete the draft instead.', true); const L = o.lines.slice(); L.splice(+rm.dataset.rm, 1); return saveO(o, {lines: L}) }
   /* cartons or pieces. A quantity still being typed is saved first. To pieces: the first box is ready to type over; back to cartons: each shop is rounded up to full cartons */
   const un = e.target.closest('[data-un]'); if (un) { doneTyping(); return setTimeout(() => { const o = ORD.get(oid), i = +un.dataset.un; if (!o || !o.lines[i]) return; const L = o.lines.map(l => fullL(o, l));
     if (L[i].u === 'pcs') { delete L[i].u; L[i] = fullL(o, L[i]) } else L[i].u = 'pcs';
-    saveO(o, {lines: L}); if (L[i].u) { const x = $('#oDet [data-br][data-l="' + i + '"]'); if (x) x.focus() } }, 0) }
+    saveO(o, {lines: L}); if (oneB(o) && sumQ(L[i].q) > (+L[i].q[OUT] || 0)) toast('Changed for ' + o.br.join(' and ')); if (L[i].u) { const x = $('#oDet [data-br][data-l="' + i + '"]'); if (x) x.focus() } }, 0) }
   if (e.target.closest('#exBtn')) return exSet(!exO);
   const d = e.target.closest('[data-d]'); if (!d) return; if (exO) exSet(false);
   switch (d.dataset.d) {
-    case 'order': markO(o); break;
+    case 'order': if (restB(o).length) askSent(o.id, 1); else markO(o); break;
     case 'done': { const g = openLines().got.get(o.id) || {}, miss = o.lines.filter(l => (g[l.pid] || 0) < sumQ(l.q));
       const v = miss.length ? await askH(ic('warn') + 'Not in HangPopok yet', '<ul class="dupL">' + miss.map(l => '<li><b>' + esc(l.n) + '</b><span>Ordered ' + pcsN(sumQ(l.q)) + ', in HangPopok <b>' + pcsN(g[l.pid] || 0) + '</b></span></li>').join('') + '</ul><p>If you mark it now, Suggest order can suggest these products again. When the goods are entered in HangPopok, the PO becomes Received by itself.</p>', [{v: 1, label: 'Mark anyway'}, {v: 0, label: 'Go back', cls: 'pri'}], 'dup')
         : await ask('Mark ' + o.no + ' as received?', 'All products are already in HangPopok.', [{v: 1, label: 'Mark as received', cls: 'pri'}, {v: 0, label: 'Cancel'}]); if (v) saveO(o, {st: 'done', dat: Date.now(), got: g}); break }
-    case 'cancel': { const v = await ask('Cancel ' + o.no + '?', 'Its products are no longer counted as coming.', [{v: 1, label: 'Cancel this order', cls: 'dang'}, {v: 0, label: 'Keep it'}]); if (v) saveO(o, {st: 'cancel'}); break }
+    case 'cancel': { const v = await ask('Cancel ' + o.no + '?', restTx(o, 'cancelled') + 'Its products are no longer counted as coming.', [{v: 1, label: 'Cancel this order', cls: 'dang'}, {v: 0, label: 'Keep it'}]); if (v) saveO(o, {st: 'cancel'}); break }
     case 'draft': if (!isGM()) return toast('Only the General Manager can move an ordered PO back to draft.', true); saveO(o, {st: 'draft'}); break;
     case 'reopen': { if (notYet()) return; const W = dupO(o);
       if (W.length) { const v = await askH(ic('warn') + 'Already ordered', '<ul class="dupL">' + W.map(({l, q, S}) => '<li><b>' + esc(l.n) + '</b><span>' + S.map(x => esc(x.t) + ' ' + pcsN(x.q)).join(' + ') + ' + ' + esc(o.no) + ' ' + pcsN(q) + ' = <b>' + pcsN(S.reduce((a, x) => a + x.q, q)) + '</b></span></li>').join('') + '</ul>', [{v: 1, label: 'Reopen anyway'}, {v: 0, label: 'Go back', cls: 'pri'}], 'dup'); if (!v) return }
       saveO(o, {st: 'ordered', oat: o.oat || Date.now(), keep: 1}); break }
-    case 'del': { const v = await ask('Delete draft ' + o.no + '?', 'It is removed for everyone.', [{v: 1, label: 'Delete', cls: 'dang'}, {v: 0, label: 'Cancel'}]); if (v) { ORD.delete(o.id); dirty(); fdb.collection('orders').doc(o.id).delete().catch(dErr); go('orders'); toast(o.no + ' deleted') } break }
+    case 'del': { const v = await ask('Delete draft ' + o.no + '?', restTx(o, 'deleted') + 'It is removed for everyone.', [{v: 1, label: 'Delete', cls: 'dang'}, {v: 0, label: 'Cancel'}]); if (v) { ORD.delete(o.id); dirty(); fdb.collection('orders').doc(o.id).delete().catch(dErr); go('orders'); toast(o.no + ' deleted') } break }
     case 'copy': if (await copyTx(msgOf(o))) askSent(o.id); break;
     case 'xls': if (xlsOrder(o)) askSent(o.id); break;
     case 'print': printO(o, () => askSent(o.id)); break;
@@ -1364,7 +1377,7 @@ const poSum = (o, B) => { let c = 0, p = 0; B.forEach(b => o.lines.forEach(l => 
 const poTot = (o, b) => poSum(o, [b]);
 function msgOf(o) {
   const co = $('#bName').textContent;
-  return o.br.filter(b => o.lines.some(l => +l.q[b] > 0)).map(b => { const L = o.lines.filter(l => +l.q[b] > 0);
+  return poOuts(o).map(b => { const L = o.lines.filter(l => +l.q[b] > 0);
     return [co + ' · ' + b + ' · Order ' + poNo(o, b), o.sup ? 'To: ' + o.sup : '', 'Date: ' + dmy(ymd(o.oat || o.at)), ''].filter((x, i) => x || i === 3).join('\n') + '\n' +
       L.map((l, i) => (i + 1) + '. ' + l.n + '\n   ' + l.bc + ' : ' + poQ(+l.q[b], l.k, lU(o, l))).join('\n') + '\n\nTotal: ' + pl(L.length, 'product') + ' · ' + poTot(o, b) + (o.note ? '\nNote: ' + o.note : '') }).join('\n\n----------\n\n');
 }
@@ -1391,7 +1404,7 @@ function poBits(o, b) {
     end: '</tbody></table>',
     foot: '<div class="poN"><h5>Note</h5>' + esc(o.note || '') + '</div><div class="poSg"><div><span>Prepared by</span></div><div><span>Approved by</span></div></div>'};
 }
-const poOuts = o => o.br.filter(b => o.lines.some(l => +l.q[b] > 0));
+const poOuts = o => (oneB(o) ? [OUT] : o.br).filter(b => o.lines.some(l => +l.q[b] > 0));
 /* one printed purchase order per outlet: [outlet, html] */
 function poPages(o) {
   return poOuts(o).map(b => { const p = poBits(o, b);
@@ -1500,12 +1513,13 @@ $('#sXls').addEventListener('click', () => {
 });
 function xlsOrder(o) {
   if (!window.XLSX) return toast('The Excel library did not load. Check the internet.', true);
+  const no = oneB(o) ? poNo(o, OUT) : o.no; o = vO(o);
   const c = can('od.cost'), m = o.br.length > 1, N = '#,##0', L = o.lines.map(l => fullL(o, l)).filter(l => sumQ(l.q) > 0);
   const cols = [['No.', 6, N], ['Barcode', 17], ['Product', 48]].concat(m ? o.br.map(b => [b, 10, N]) : [], [['Pieces', 10, N], ['Pcs per carton', 10, N], ['Cartons', 10, '#,##0.##']], c ? [['Last cost', 11, '$#,##0.00'], ['Amount', 13, '$#,##0.00']] : []);
   const data = L.map((l, i) => { const T = sumQ(l.q); return [i + 1, l.bc, l.n].concat(m ? o.br.map(b => +l.q[b] || 0) : [], [T, l.k || 1, l.k > 1 && l.u !== 'pcs' ? T / l.k : ''], c ? [l.c || '', l.c ? T * l.c : ''] : []) });
   const tot = ['', '', 'Total'].concat(m ? o.br.map(b => L.reduce((a, l) => a + (+l.q[b] || 0), 0)) : [], [oPcs({lines: L}), '', L.reduce((a, l) => a + (l.k > 1 && l.u !== 'pcs' ? sumQ(l.q) / l.k : 0), 0)], c ? ['', oAmt({lines: L})] : []);
-  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, sheet('Order ' + o.no + (o.sup ? ' · ' + o.sup : ''), $('#bName').textContent + ' · ' + o.br.join(' + ') + ' · date ' + dmy(ymd(o.oat || o.at)) + (o.exp ? ' · deliver by ' + dmy(o.exp) : '') + (o.note ? ' · ' + o.note : ''), cols, data, tot), 'Order');
-  saveX(wb, fname(o.no + '_' + o.sup) + '.xlsx'); return true;
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, sheet('Order ' + no + (o.sup ? ' · ' + o.sup : ''), $('#bName').textContent + ' · ' + o.br.join(' + ') + ' · date ' + dmy(ymd(o.oat || o.at)) + (o.exp ? ' · deliver by ' + dmy(o.exp) : '') + (o.note ? ' · ' + o.note : ''), cols, data, tot), 'Order');
+  saveX(wb, fname(no + '_' + o.sup) + '.xlsx'); return true;
 }
 
 /* ============================ order rules ============================ */
@@ -1838,7 +1852,10 @@ document.addEventListener('click', e => {
 async function setOut(v) {
   if (v === OUT) return;
   if (SEL.size) { const a = await ask('Change outlet?', 'The ' + pl(SEL.size, 'ticked product') + ' will be unticked, because quantities are different per outlet.', [{v: 1, label: 'Change to ' + (v === 'ALL' ? 'all outlets' : v), cls: 'pri'}, {v: 0, label: 'Stay here'}]); if (!a) return }
-  OUT = v; lsS('bt_outlet', v); clearSel(); dirty(); F.n = 100; renderTop(); render(); toast(v === 'ALL' ? 'Showing all outlets' : 'Showing ' + v);
+  OUT = v; lsS('bt_outlet', v); clearSel(); dirty(); F.n = 100; renderTop();
+  /* a PO that has nothing for this shop is open: back to the list, with this shop's orders */
+  const o = tab === 'orders' && oid && v !== 'ALL' && ORD.get(oid); if (o && !forB(o, v)) { go('orders'); return toast(o.no + ' is only for ' + o.br.filter(b => b !== v).join(' + ') + '. Here are the orders for ' + v + '.') }
+  render(); toast(v === 'ALL' ? 'Showing all outlets' : 'Showing ' + v);
 }
 document.addEventListener('mousedown', e => { if (exO && !e.target.closest('.exw')) exSet(false); if (!e.target.closest('#outW')) closeOut(); if (hpEl && !hpEl.contains(e.target) && !e.target.closest('#hamBtn')) closeHP() }, true);
 $('#outBtn').addEventListener('click', () => {
