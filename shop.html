@@ -262,7 +262,7 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
 /* small windows, tablets and phones: the top bar keeps the SHOP menu, the other apps go into the menu; the filters go above the products */
 @media(max-width:1023px){
   .tmn:not(.tg-sh){display:none}
-  .hp-nav{display:block}
+  .hp-nav{display:block}.hp-flat{display:none}
   .top{height:62px;padding:0 12px;gap:8px}
   .top .dkl img{height:36px}
   .outb{height:44px;border-radius:13px}.outb>.out-av{width:30px;height:30px;border-radius:8px;font-size:11px}
@@ -410,6 +410,7 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
 <div class="zoom" id="zoom" hidden><img id="zImg" alt=""></div>
 <div class="login" id="login"><div><img src="img/bunny.png" alt=""><h2>Shop · Baby Town</h2><p id="lgMsg">Checking your sign-in…</p><a class="btn pri" id="lgHome" href="index.html" hidden>Back to Home</a></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="lib/menu-fold.js?v=1"></script>
 <script src="lib/firebase-app-compat.js"></script>
 <script>window.firebase || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"><\/script>')</script>
 <script src="lib/firebase-auth-compat.js"></script>
@@ -543,10 +544,9 @@ $('#mBtn').addEventListener('click', () => {
   if (menuEl) return closeMenu(); if (ddOpen) { ddOpen = ''; renderNav() }
   const it = x => '<a class="hp-i' + (x[3] ? ' on' : '') + '" href="' + x[0] + '">' + ic(x[1]) + '<span>' + x[2] + '</span></a>';
   const secs = [['general', 'apps', 'Company', can('set.company') || can('set.branches')], ['users', 'user', 'Users', can('adm.users')], ['roles', 'shield', 'Privileges', can('adm.roles')], ['account', 'key', 'My account', true], ['data', 'db', 'Backup', can('backup') || can('adm.restore')]].filter(x => x[3]).map(x => ['index.html#settings/' + x[0], x[1], x[2]]);
-  /* small screens: the pages of the other apps are here; the Shop pages stay in the SHOP menu at the top */
-  const pages = appMenus().filter(m => m[0] !== 'sh').map(m => m[4].map(x => it([x[0], x[1], m[0] === 'cc' ? 'Count: ' + x[2] : x[2]])).join('')).join('');
   menuEl = document.createElement('div'); menuEl.className = 'hp'; menuEl.setAttribute('role', 'menu');
-  menuEl.innerHTML = '<div class="hp-sec hp-nav"><div class="hp-lb">Pages</div><div class="hp-grid">' + it(['index.html#home', 'home', 'Home']) + pages + '</div></div><div class="hp-sec"><div class="hp-lb">Settings</div><div class="hp-grid"><button type="button" class="hp-i hp-lg" id="hpLg">' + ic('swap') + '<span>' + (LANG === 'km' ? 'English' : 'ខ្មែរ') + '</span></button>' + secs.map(it).join('') + '</div></div>' +
+  menuEl.innerHTML = '<div class="hp-sec hp-nav">' + foldMenu([{html: it(['index.html#home', 'home', 'Home'])}].concat(appMenus().map(m => ({k: m[0], ic: ic(m[1]), l: m[2], items: m[4].map(it).join(''), on: m[0] === 'sh'})),
+      [{html: '<button type="button" class="hp-i hp-lg" id="hpLg">' + ic('swap') + '<span>' + (LANG === 'km' ? 'English' : 'ខ្មែរ') + '</span></button>'}, {k: 'set', ic: ic('set'), l: 'Settings', items: secs.map(it).join('')}])) + '</div><div class="hp-sec hp-flat"><div class="hp-lb">Settings</div><div class="hp-grid">' + secs.map(it).join('') + '</div></div>' +
     (ME ? '<div class="hp-me"><span class="av">' + esc(initials(ME.name)) + '</span><span><b>' + esc(ME.name) + '</b><small>' + esc(ROLE) + (ROLE ? ', ' : '') + 'User ID ' + esc(ME.uid || '') + '</small></span><button type="button" class="lo" id="hpOut">' + ic('out', 15) + 'Log out</button></div>' : '');
   document.body.appendChild(menuEl); const r = $('#mBtn').getBoundingClientRect(); menuEl.style.top = (r.bottom + 10) + 'px'; menuEl.style.right = Math.max(10, document.documentElement.clientWidth - r.right) + 'px'; $('#mBtn').classList.add('on'); $('#mBtn').setAttribute('aria-expanded', 'true');
   menuEl.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); if (e.target.closest('#hpLg')) { closeMenu(); $('#lgBtn').click() } if (e.target.closest('#hpOut')) { closeMenu(); signOut() } });
