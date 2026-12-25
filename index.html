@@ -674,7 +674,6 @@ a.ac-st:hover{background:var(--hover)}
   .btn.fp-tg{display:inline-flex;height:40px}
   .fp:not(.open) .fp-s:not(.fp-q){display:none}
   .fp.open .fp-s[data-for]:not(.show){display:none}
-  .hp-grid{grid-template-columns:1fr}
   .kpis{gap:10px}.kpi{padding:14px 14px 0}.kpi-f{margin:12px -14px 0;padding:9px 14px}.kpi-v{font-size:24px}.kpi-h{margin-bottom:10px;gap:9px}.kpi-ic{width:32px;height:32px}.kpi-h .kh{display:none}
   .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:35;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--rule);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
   .bn{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 2px;border:0;background:transparent;color:var(--ink3);font-size:11px;font-weight:600;cursor:pointer;border-radius:12px}
@@ -3019,7 +3018,7 @@ $('#opBtn').onclick = () => {
   const M = menus(), it = (attr, i, l, on, n) => `<button type="button" class="hp-i ${on ? 'on' : ''}" ${attr}>${ic(i, 18)}<span>${esc(l)}</span>${n ? `<span class="n">${num(n)}</span>` : ''}</button>`;
   const pages = [it('data-go="home"', 'home', 'Home', tab === 'home'),
     ...rrItems().map(([k, i, l, n]) => it(`data-nav="${k}"`, i, l, tab === k, n)),
-    ...(M.find(m => m.k === 'cc')?.sub || []).map(([p, i, l]) => `<a class="hp-i" href="${p.slice(1)}">${ic(i, 18)}<span>Cycle Count: ${esc(l)}</span></a>`),
+    ...(M.find(m => m.k === 'cc')?.sub || []).map(([p, i, l]) => `<a class="hp-i" href="${p.slice(1)}">${ic(i, 18)}<span>Count: ${esc(l)}</span></a>`),
     ...(M.find(m => m.k === 'od')?.sub || []).map(([p, i, l]) => `<a class="hp-i" href="${p.slice(1)}">${ic(i, 18)}<span>${esc(l)}</span></a>`)];
   const secs = SECS.filter(x => x[3]()).map(([k, l, i]) => it(`data-nav="settings/${k}"`, i, SEC_LABEL[k] || l, tab === 'settings' && setSec === k));
   const role = roleOf(ME)?.name || '';
