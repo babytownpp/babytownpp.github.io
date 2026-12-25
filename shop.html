@@ -124,14 +124,17 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:4px;z-index:3
 .tlive{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:#EEF9F2;color:#2C7A4B;box-shadow:inset 0 0 0 1px #CDEEDA;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;flex:none}
 .tlive i{width:8px;height:8px;border-radius:50%;background:#3FBF77;box-shadow:0 0 0 3px #D3F0DE}
 .tlive.off{background:#FFF7E8;color:#86560F;box-shadow:inset 0 0 0 1px #F8E3B5}.tlive.off i{background:#F7C86B;box-shadow:none}
-.outb{display:flex;position:relative;align-items:center;gap:10px;height:50px;min-width:206px;padding:0 12px 0 6px;border:1px solid #E3E8EC;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05);flex:none}
-.outb>.out-av{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:#E6F4EE;color:#067647;font-size:11.5px;font-weight:800;letter-spacing:.02em;flex:none}
-.outb>.out-t{display:block;flex:1;min-width:0;line-height:1.15}
+.outw{position:relative;flex:none;min-width:0}.outw[hidden]{display:none}
+.outb{display:flex;width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer;align-items:center;gap:10px;height:50px;min-width:206px;padding:0 12px 0 6px;border:1px solid #E3E8EC;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05);flex:none}
+.out-av{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:#E6F4EE;color:#067647;font-size:11.5px;font-weight:800;letter-spacing:.02em;flex:none}
+.out-t{display:block;flex:1;min-width:0;line-height:1.15}
 .out-t small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .out-t b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .outb>.car{display:block;color:#98a2b3}.outb.one>.car{display:none}
-.outb:focus-within{border-color:#84D6D7;box-shadow:0 0 0 3px rgba(111,174,175,.14)}
-.top .outb select{position:absolute;inset:0;width:100%;height:100%;max-width:none;opacity:0;cursor:pointer;border:0}
+.outb.one{cursor:default}.outb:focus-visible,.outw.open .outb{border-color:#84D6D7;box-shadow:0 0 0 3px rgba(111,174,175,.14);outline:none}.outw.open .car{transform:rotate(180deg)}
+.dd.out-dd{left:auto;right:0;min-width:min(300px,calc(100vw - 16px))}
+.dd-i.out-o{width:100%;min-height:58px;border:0;background:transparent;font:inherit;text-align:left;cursor:pointer}.dd-i.out-o:hover,.dd-i.out-o:focus-visible{background:#f5f7fa;outline:none}.dd-i.out-o.on{background:#f1f8f4;color:var(--ink)}
+.dd-i.out-o .out-av{flex:none}.dd-i.out-o small{text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:400}.dd-i.out-o .ok{flex:none;margin-left:auto;color:#079455}
 .lg{height:40px;border-radius:999px;padding:0 14px}
 .mb{width:44px;height:44px;border-radius:12px;background:transparent;color:var(--ink)}.mb:hover{background:#f2f4f7}.mb.on,.mb.on:hover{background:#7FD4D5;color:#0E3637}
 main{max-width:1880px;padding:22px 24px 48px}
@@ -387,7 +390,7 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
   <a class="dkl" href="index.html#home" title="Home"><img src="img/logo-babytown.png" alt="Baby Town"></a>
   <nav class="tnav" id="tNav" aria-label="Apps"></nav>
   <span class="tlive" id="tLive"><i></i><span id="tLiveTx">Live</span></span>
-  <label class="outb" id="outB"><span class="out-av" id="outAv"></span><span class="out-t"><small id="outL">Outlet</small><b id="outV"></b></span><svg class="i car"><use href="#i-car"/></svg><select id="outSel" aria-label="Shop" hidden></select></label>
+  <div class="outw" id="outW" hidden><button type="button" class="outb" id="outB" aria-haspopup="listbox" aria-expanded="false"><span class="out-av" id="outAv"></span><span class="out-t"><small id="outL">Outlet</small><b id="outV"></b></span><svg class="i car"><use href="#i-car"/></svg></button></div>
   <button type="button" class="lg" id="lgBtn" aria-label="Language">ខ្មែរ</button>
   <button type="button" class="mb" id="mBtn" aria-label="Menu" title="Menu" aria-haspopup="menu" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
 </header>
@@ -444,7 +447,7 @@ const W = {
   inOrder: ['Already in order', 'មានក្នុងការកម្មង់រួចហើយ'], onWay: ['Already on the way', 'កំពុងមកហើយ'], allOrdered: ['Everything is already in an order', 'ទំនិញទាំងអស់មានក្នុងការកម្មង់រួចហើយ'],
   reopenKeep: ['Still in an order, so they stay there and are not ordered twice:', 'នៅក្នុងការកម្មង់នៅឡើយ ដូច្នេះនៅដដែល ហើយមិនកម្មង់ពីរដងទេ៖'],
   reopenNone: ['Every product in this list is still in an order. To order again, first delete or cancel that order in the Order app.', 'ទំនិញទាំងអស់ក្នុងបញ្ជីនេះ នៅក្នុងការកម្មង់នៅឡើយ។ ដើម្បីកម្មង់ម្តងទៀត សូមលុប ឬបោះបង់ការកម្មង់នោះក្នុងកម្មវិធី Order ជាមុនសិន។'], thisWeek: ['This week', 'សប្តាហ៍នេះ'],
-  waitLee: ['Waiting for Lee', 'រង់ចាំ Lee'], leeDraft: ['Lee is preparing the order', 'Lee កំពុងរៀបចំការកម្មង់'], poCan: ['Lee cancelled the order', 'Lee បានបោះបង់ការកម្មង់'], notCame: ['Did not arrive', 'មិនបានមកដល់'], poOut: ['Lee took it out of the order', 'Lee បានដកវាចេញពីការកម្មង់'],
+  branch: ['Branch', 'សាខា'], waitLee: ['Waiting for Lee', 'រង់ចាំ Lee'], leeDraft: ['Lee is preparing the order', 'Lee កំពុងរៀបចំការកម្មង់'], poCan: ['Lee cancelled the order', 'Lee បានបោះបង់ការកម្មង់'], notCame: ['Did not arrive', 'មិនបានមកដល់'], poOut: ['Lee took it out of the order', 'Lee បានដកវាចេញពីការកម្មង់'],
   stepStaff: ['Staff', 'បុគ្គលិក'], stepMgr: ['Manager', 'អ្នកគ្រប់គ្រង'], stepLee: ['Lee', 'Lee'], changedBy: ['Changed by', 'កែដោយ'], top: ['Top', 'លំដាប់'], orderO: ['Order', 'កម្មង់'], prev: ['PREV', 'PREV'], nextP: ['NEXT', 'NEXT'], ent: ['ENT', 'ENT'], perDayS: ['/day', '/ថ្ងៃ'], listS: ['List', 'បញ្ជី'], ctnUp: ['Rounded up to full cartons:', 'បង្គត់ជាកេសពេញ:'], expS: ['Exp', 'ផុតកំណត់'], sugS: ['Sug', 'ណែនាំ'], needO: ['Type O first', 'សូមបញ្ចូល O សិន'], daily: ['Sold each day', 'លក់ប្រចាំថ្ងៃ'], weeks: ['Last 4 weeks', '៤ សប្តាហ៍ចុងក្រោយ'], sale: ['Sold', 'លក់'], pOut: ['%OUT', '%អស់'], noRecent: ['Daily sales are not ready yet.', 'ទិន្នន័យលក់ប្រចាំថ្ងៃមិនទាន់មាន។'], sug2: ['Suggested', 'ណែនាំ'], allCat: ['All categories', 'ប្រភេទទាំងអស់'], noGroup: ['No category', 'គ្មានប្រភេទ'], sortUrg: ['Most urgent first', 'បន្ទាន់មុន'], sortCat: ['By category', 'តាមប្រភេទ'], addedBy: ['Added by', 'បន្ថែមដោយ'], notYours: ['Only {n} or the Store Manager can change this product', 'មានតែ {n} ឬអ្នកគ្រប់គ្រងហាងទេ ដែលអាចកែទំនិញនេះ'], someone: ['someone else', 'អ្នកផ្សេង'], removed: ['Removed', 'បានដកចេញ'],
   urgentTitle: ['Urgent requests', 'សំណើបន្ទាន់'], urgentSub: ['For one item that cannot wait for the weekly list. It goes straight to Lee.', 'សម្រាប់ទំនិញដែលមិនអាចរង់ចាំបញ្ជីប្រចាំសប្តាហ៍។ វាទៅដល់ Lee ភ្លាម។'],
   add: ['Add', 'បន្ថែម'], addToList: ['Add to weekly list', 'បន្ថែមទៅបញ្ជីប្រចាំសប្តាហ៍'], urgent: ['Urgent to Lee', 'បន្ទាន់ទៅ Lee'], inList: ['In list', 'ក្នុងបញ្ជី'], listLocked: ['The weekly list is already with the manager or Lee.', 'បញ្ជីប្រចាំសប្តាហ៍នៅអ្នកគ្រប់គ្រង ឬ Lee រួចហើយ។'], added: ['Added to the weekly list', 'បានបន្ថែមទៅបញ្ជី'],
@@ -544,7 +547,20 @@ function signOut() {
 window.addEventListener('resize', closeMenu);
 document.addEventListener('mousedown', e => { if (menuEl && !menuEl.contains(e.target) && !e.target.closest('#mBtn')) closeMenu() }, true);
 $('#lgBtn').addEventListener('click', () => { LANG = LANG === 'km' ? 'en' : 'km'; lsS('bt_lang', LANG); render() });
-$('#outSel').addEventListener('change', e => setOut(e.target.value));
+/* the outlet menu, the same as in the other apps (no "All outlets": every shop has its own list) */
+const outCode = b => String(b || '').split('-').pop().slice(0, 4);
+function closeOut() { const d = $('#outDd'); if (!d) return; d.remove(); $('#outW').classList.remove('open'); $('#outB').setAttribute('aria-expanded', 'false') }
+$('#outB').addEventListener('click', () => {
+  if ($('#outDd')) return closeOut(); if (OUTS.length < 2) return; closeMenu(); const d = document.createElement('div'); d.className = 'dd out-dd'; d.id = 'outDd'; d.setAttribute('role', 'listbox'); d.setAttribute('aria-label', T('outlet'));
+  d.innerHTML = OUTS.map(b => '<button type="button" class="dd-i out-o' + (b === OUT ? ' on' : '') + '" role="option" aria-selected="' + (b === OUT) + '" data-out="' + esc(b) + '"><span class="out-av">' + esc(outCode(b)) + '</span><span class="out-t"><b>' + esc(b) + '</b><small>' + T('branch') + '</small></span>' + (b === OUT ? '<span class="ok">' + ic('ok', 18) + '</span>' : '') + '</button>').join('');
+  $('#outW').appendChild(d); $('#outW').classList.add('open'); $('#outB').setAttribute('aria-expanded', 'true');
+  /* the whole menu stays on the screen of a phone */
+  const vw = document.documentElement.clientWidth, x = d.getBoundingClientRect(); if (x.left < 8) d.style.right = (x.left - 8) + 'px'; else if (x.right > vw - 8) d.style.right = (x.right - vw + 8) + 'px';
+});
+$('#outW').addEventListener('click', e => { const o = e.target.closest('[data-out]'); if (o) { closeOut(); $('#outB').focus(); setOut(o.dataset.out) } });
+$('#outW').addEventListener('keydown', e => { const d = $('#outDd'); if (!d) return; if (e.key === 'Escape') { closeOut(); return $('#outB').focus() }
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const L = [...d.children], i = L.indexOf(document.activeElement); L[i < 0 ? 0 : (i + (e.key === 'ArrowDown' ? 1 : -1) + L.length) % L.length].focus() } });
+document.addEventListener('mousedown', e => { if (!e.target.closest('#outW')) closeOut() }, true); window.addEventListener('resize', closeOut);
 /* the app menus at the top on computer screens, the same as in the other apps */
 let ddOpen = '';
 function appMenus() {
@@ -575,8 +591,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && ddOpen) { 
 function renderTop() {
   document.body.classList.toggle('km', LANG === 'km'); document.documentElement.lang = LANG === 'km' ? 'km' : 'en';
   $('#lgBtn').textContent = LANG === 'km' ? 'EN' : 'ខ្មែរ';
-  const s = $('#outSel'); s.hidden = OUTS.length < 2; s.innerHTML = OUTS.map(b => '<option' + (b === OUT ? ' selected' : '') + '>' + esc(b) + '</option>').join('');
-  $('#outB').hidden = !OUT; $('#outB').classList.toggle('one', OUTS.length < 2); $('#outV').textContent = OUT || ''; $('#outAv').textContent = String(OUT || '').split('-').pop().slice(0, 4); $('#outL').textContent = T('outlet');
+  $('#outW').hidden = !OUT; $('#outB').classList.toggle('one', OUTS.length < 2); $('#outB').disabled = OUTS.length < 2; $('#outV').textContent = OUT || ''; $('#outAv').textContent = outCode(OUT); $('#outL').textContent = T('outlet');
   renderNav(); renderLive();
 }
 function route() {
