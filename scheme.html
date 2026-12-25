@@ -386,6 +386,12 @@ body.hasbar .toast{bottom:92px}
 .stb td{cursor:pointer}
 .stb .sn b{display:block;font-size:15px;font-weight:800;line-height:1.3}
 .stb .sn small{white-space:normal}
+/* the pin of a scheme: grey, and filled when it is pinned */
+.snw{display:flex;align-items:center;gap:8px;margin-left:-8px}.snw>div{min-width:0}
+.pin{flex:none;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:none;color:#98A2B3}
+.pin .i{width:19px;height:19px}@media(hover:hover){.pin:not([aria-pressed=true]):hover{background:#EDF0F4;color:var(--ink2)}}
+.pin[aria-pressed=true]{background:#D9F1F1;color:#17676A}.pin[aria-pressed=true] .i{fill:currentColor}
+.stb tr.pnd td{background:#F6FBFB}
 .stb td.pg{min-width:210px}
 .stb td.pg .pb{margin-top:6px;height:8px}
 .stb td.pg span{font-size:13.5px;font-weight:700;white-space:nowrap}
@@ -649,20 +655,12 @@ input[type=checkbox],input[type=radio]{accent-color:#344054}
 .k-cl{--k:#DACCFA;--k-tx:#5A3EAE;--k-on:#101828;--kt:#5A3EAE;--kt-tx:#5A3EAE;--kt-on:#fff}
 #rKp .kc b{font-size:28px}
 #rKp .kc small.red{color:#b42318;font-weight:700}
-/* to do */
-.td0{margin-bottom:18px}
-.td0 .sec h3 .km,.gd .sec h3 .km{margin-left:8px;font-size:13.5px;font-weight:600;color:var(--mut)}
-.td1{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:2px 14px;padding:10px 20px;border-top:1px solid var(--ln2);color:inherit;text-decoration:none}
-.td1:hover{background:#FAFBFC}
-.td1>.i:not(.go){width:34px;height:34px;padding:8px;border-radius:50%;background:var(--ac2);color:#1D2939}
-.td1.r>.i:not(.go){background:#fee4e2;color:#b42318}.td1.y>.i:not(.go){background:#fef0c7;color:#93370d}
-.td1 b{display:block;font-size:14.5px;font-weight:700;line-height:1.4}.td1 small{display:block;font-size:13px;color:var(--mut);line-height:1.5}
-.td1 .go{width:18px;height:18px;padding:0;background:none;color:#98a2b3}
+.gd .sec h3 .km{margin-left:8px;font-size:13.5px;font-weight:600;color:var(--mut)}
 .agb{display:inline-flex;align-items:center;gap:5px;min-height:26px;margin-top:4px;padding:0 10px;border:1px solid #d0d5dd;border-radius:999px;background:#fff;font-size:12px;font-weight:700;color:var(--ink2);white-space:nowrap}
 .agb:hover{background:#f9fafb}.agb .i{width:13px;height:13px}
 .agb[aria-pressed=true]{border-color:#abefc6;background:var(--ok2);color:var(--ok)}
 td small.okc{color:var(--ok);font-weight:700}
-@media(max-width:760px){.dv{grid-template-columns:minmax(0,1fr)}.dvp img{max-height:260px}.td1{padding:12px 16px}.dbox .dact .btn{flex:1 1 auto}.hst em{padding-left:0}}
+@media(max-width:760px){.dv{grid-template-columns:minmax(0,1fr)}.dvp img{max-height:260px}.dbox .dact .btn{flex:1 1 auto}.hst em{padding-left:0}}
 
 /* page background: cool light grey so the white cards stand out (was cream) */
 .tb{background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.05)}
@@ -703,9 +701,7 @@ td small.okc{color:var(--ok);font-weight:700}
 .p-nodata,.p-near,.p-part{background:var(--sfNearB);color:var(--sfNearT)}.p-nodata i,.p-near i,.p-part i{background:var(--sfNear)}
 .p-next,.p-way{background:var(--sfTlB);color:var(--sfTlT)}.p-next i,.p-way i{background:var(--sfTl)}
 .p-miss{background:var(--sfDeadB);color:var(--sfDeadT)}.p-miss i{background:var(--sfDead)}
-/* simple view: To do with one button, a short scheme page, the rest folded */
-.tdb{display:inline-flex;align-items:center;height:32px;padding:0 15px;border-radius:999px;background:var(--ac);color:#0E3637;font-size:13px;font-weight:700;white-space:nowrap}
-.td1.r .tdb{background:#FFE4E8;color:#A23A50}.td1.y .tdb{background:#FFF1D6;color:#86560F}
+/* simple view: a short scheme page, the rest folded */
 .hero .lsub{margin-top:2px;font-size:14px;font-weight:600;color:var(--mut)}.hero .lsub.am{color:var(--sfNowT)}.hero .lsub.ok{color:var(--sfOkT)}
 .hero h4 .km{margin-left:8px;font-weight:500}
 .rwl2{padding:2px 20px 8px}.rwr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--ln2)}.rwr:first-child{border-top:0}
@@ -714,15 +710,7 @@ td small.okc{color:var(--ok);font-weight:700}
 .fdh .fdt{display:flex;align-items:center;gap:10px;font-size:15.5px;font-weight:700}.fdh .fdt small{font-size:13px;font-weight:500;color:var(--mut)}.fdh .fdt .km{font-size:13px;font-weight:500;color:var(--mut)}
 .fdh>.i{color:var(--mut);transition:transform .15s}.fdh[aria-expanded=true]>.i{transform:rotate(180deg)}.fdh:hover{background:#FAFBFC}
 .fdb{margin-top:18px;display:grid;gap:18px}.fdb>.dg{margin-top:0}.mact{display:flex;flex-wrap:wrap;gap:8px}
-@media(max-width:760px){#lKp{display:none!important}.stb td[data-l="Reward now"]{display:none}.stb td[data-l="Reward at target"]{grid-column:2/-1}.rwl2{padding:2px 16px 8px}.fdh{padding:14px 16px}.tdb{height:30px;padding:0 13px}}
-/* To do: compare rows in one row, Show all / Show less */
-button.td1{width:100%;border:0;border-top:1px solid var(--ln2);background:none;font:inherit;text-align:left;cursor:pointer}
-.tdb.off{background:var(--line2);color:var(--ink2)}.tdb .i{width:15px;height:15px;margin-left:4px}.i.up{transform:rotate(180deg)}
-.more .i{width:16px;height:16px;margin-left:6px;vertical-align:-3px}
-.tdg{margin:0 20px 12px 68px;border:1px solid var(--ln);border-radius:16px;overflow:hidden}
-.tdr{display:flex;align-items:center;gap:10px;padding:9px 14px;border-top:1px solid var(--ln2);color:inherit;text-decoration:none}.tdr:first-child{border-top:0}.tdr:hover{background:#FAFBFC}
-.tdr div{flex:1;min-width:0}.tdr b{display:block;font-size:14px;font-weight:700;line-height:1.35}.tdr small{display:block;font-size:12.5px;color:var(--mut);line-height:1.4}.tdr .tdb{height:28px;padding:0 12px;font-size:12.5px}
-@media(max-width:760px){.tdg{margin:0 16px 12px 16px}}
+@media(max-width:760px){#lKp{display:none!important}.stb td[data-l="Reward now"]{display:none}.stb td[data-l="Reward at target"]{grid-column:2/-1}.rwl2{padding:2px 16px 8px}.fdh{padding:14px 16px}}
 /* a stock order counted in another month */
 .pill.sm{height:21px;padding:0 8px;gap:5px;margin-left:6px;font-size:11.5px;vertical-align:1px}.pill.sm i{width:6px;height:6px}
 #mF .wf{grid-column:1/-1}@media(max-width:560px){#mF .fr{grid-template-columns:minmax(0,1fr)}}#mF .dact{position:sticky;bottom:-16px;margin:18px -22px -22px;padding:14px 22px 16px;background:#fff;border-top:1px solid var(--ln);border-radius:0 0 22px 22px}
@@ -759,7 +747,7 @@ h1,.gh h3,.sb b.l{font-weight:700}
   .scl .gh{padding:4px 4px 10px;border:0;min-height:0}
   .stb tbody{display:grid!important;gap:12px}
   .stb tbody tr{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;padding:14px 16px;background:#fff;border:1px solid #EDF0F3!important;border-radius:20px;box-shadow:0 6px 16px -12px rgba(52,64,90,.22)!important}
-  .stb td.sn{grid-column:1/3;grid-row:1}
+  .stb td.sn{grid-column:1/3;grid-row:1}.pin{width:44px;height:44px}.snw{gap:4px;margin-left:-10px}.stb tbody tr.pnd{background:#F6FBFB;border-color:#BFE5E5!important}
   .stb td[data-l="Status"]{grid-column:3;grid-row:1;justify-self:end}
   .stb td[data-l="Status"]::before,.stb td[data-l="Period"]::before{display:none}
   .stb td[data-l="Period"]{grid-column:1/-1;grid-row:2;font-size:13px;color:var(--mut)}
@@ -826,6 +814,7 @@ h1,.gh h3,.sb b.l{font-weight:700}
 <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.500 6.500l4 4"/></symbol>
 <symbol id="i-cam" viewBox="0 0 24 24"><path d="M3.500 8h4l1.500-2.500h6L16.500 8h4v11h-17z"/><circle cx="12" cy="13" r="3.500"/></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.500" y="8.500" width="11.500" height="11.500" rx="2"/><path d="M15.500 8.500V4H4v11.500h4.500"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 16.500V21.500M8.500 3h7M9.500 3v6.300L6.300 13.200V16.500H17.700V13.200L14.500 9.300V3"/></symbol>
 <symbol id="i-q" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M9.500 9.700c.2-1.300 1.200-2 2.500-2s2.500.8 2.500 2.100c0 1.700-2.500 1.900-2.500 3.700M12 16.300v.1"/></symbol>
 </svg>
 <header class="tb" id="tb"><div class="tb-in">
@@ -842,7 +831,6 @@ h1,.gh h3,.sb b.l{font-weight:700}
         <header class="hd"><div><h1>Schemes<span class="km">កម្មវិធី Scheme របស់ក្រុមហ៊ុន</span></h1></div>
           <div class="r"><button type="button" class="btn" id="lImp" hidden><svg class="i"><use href="#i-file"/></svg>Add from file</button><input type="file" id="lFile" accept=".json,application/json" hidden><button type="button" class="btn" id="lXls"><svg class="i"><use href="#i-down"/></svg>Excel</button><a class="btn pri" id="lNew" href="#new" hidden><svg class="i"><use href="#i-plus"/></svg>New scheme</a></div></header>
         <div class="note" id="lNote" hidden></div>
-        <div id="lDo"></div>
       <div class="lay">
       <aside class="fp" id="lFp" aria-label="Filters">
         <div class="fs fq"><h4>Search</h4><div class="qs"><svg class="i"><use href="#i-search"/></svg><input type="search" id="lQ" placeholder="Scheme or company" aria-label="Search schemes" autocomplete="off"></div><button type="button" class="btn ftg" id="lFtg">Filters</button></div>
@@ -1167,48 +1155,24 @@ const inSt = (o, k) => k === 'all' || (k === 'run' ? o.st === 'run' : k === 'end
 const hit1 = (s, q) => !q || norm([s.n, s.sup, s.kw, (s.ben || []).map(b => b.n + ' ' + (b.g || '')).join(' ')].join(' ')).includes(q);
 const supOpts = (L, v) => '<option value="">All companies</option>' + [...new Set(L.map(s => s.sup || '-'))].sort().map(n => '<option value="' + esc(n) + '"' + (n === v ? ' selected' : '') + '>' + esc(n === '-' ? 'Not chosen' : n) + '</option>').join('');
 const barH = o => { const p = o.T > 0 ? Math.min(100, o.V / o.T * 100) : 0, e = o.T > 0 ? Math.min(100, o.exp / o.T * 100) : 0; return '<div class="pb b-' + o.tag + '"><i style="width:' + p.toFixed(1) + '%"></i>' + (o.st === 'run' && e > 0 && e < 100 ? '<u style="left:' + e.toFixed(1) + '%" title="Where you should be today"></u>' : '') + '</div>' };
+/* pinned schemes stay on top. A pin belongs to one user: {pin: {user id: time}} in the scheme, so it is the same on every device */
+const pinK = () => (ME && ME.uid) || (user && user.uid) || '', isPin = s => !!(s.pin && s.pin[pinK()]);
+async function setPin(s) {
+  const k = pinK(), was = (s.pin || {})[k], v = was ? 0 : Date.now(); if (!k) return;
+  const put = x => { const c = SCH.get(s.id); if (!c) return; c.pin = Object.assign({}, c.pin); if (x) c.pin[k] = x; else delete c.pin[k]; renderList() };
+  put(v); const b = $('#lTbl [data-pin="' + CSS.escape(s.id) + '"]'); if (b) b.focus({preventScroll: true});
+  toast(s.n + (v ? ' is pinned on top' : ' is not pinned any more'));
+  try { await fdb.collection('schemes').doc(s.id).set({pin: {[k]: v || DEL()}}, {merge: true}) } catch (e) { put(was); dErr(e) }
+}
 function listRows() {
   const q = norm(F.q), A = all().filter(s => hit1(s, q) && (!F.sup || (s.sup || '-') === F.sup)).map(s => ({s, o: calcS(s)}));
   const R = {run: 0, next: 1, end: 2}, T = {slow: 0, nodata: 1, ok: 2, hit: 3, miss: 4, next: 5};
-  return {A, L: A.filter(x => inSt(x.o, F.st)).sort((a, b) => R[a.o.st] - R[b.o.st] || (a.o.st === 'end' ? b.s.to.localeCompare(a.s.to) : T[a.o.tag] - T[b.o.tag] || a.s.to.localeCompare(b.s.to)) || String(a.s.n).localeCompare(b.s.n))};
+  return {A, L: A.filter(x => inSt(x.o, F.st)).sort((a, b) => isPin(b.s) - isPin(a.s) || R[a.o.st] - R[b.o.st] || (a.o.st === 'end' ? b.s.to.localeCompare(a.s.to) : T[a.o.tag] - T[b.o.tag] || a.s.to.localeCompare(b.s.to)) || String(a.s.n).localeCompare(b.s.n))};
 }
 const fullTx = o => { const g = o.L.filter(x => isGoods(x.b) && !(x.full > 0) && (!x.m || x.m.i === 0)).length; return (o.full > 0.004 ? usx(o.full) : g ? '' : '–') + (g ? (o.full > 0.004 ? ' + goods' : 'Goods') : '') };
 /* "the company agrees with our number" is kept with the number: when the number changes, it is asked again. Equal numbers need no question */
 function agOf(s, m, o) { const tol = o.C ? .05 : 1, a = (s.ag || {})[m.i], c = (s.co || {})[m.i] || {}, h = o.h && o.h.M[m.i], cv = o.C ? c.q : c.a, hv = h ? (o.C ? h.q : h.a) : null; return a && Math.abs(a.v - m.v) <= tol ? a : cv != null && hv != null && Math.abs(cv - hv) <= tol ? {same: 1} : null }
-const cmpL = (s, o) => o.M.filter(m => { if (m.st !== 'past' || !m.known || daysBetween(m.b, today()) > 60 || agOf(s, m, o)) return false; let L = o.L.filter(x => x.m && x.m.i === m.i); if (!L.length) L = o.L.filter(x => !x.m && x.b.when !== 'i'); return !L.length || L.some(x => !x.got && !x.cl) });
-const REM = 10;   /* days before a month or a scheme ends */
-let doAll = false, doGrp = false;
-function todoL() {
-  const R = [], A = all().map(s => ({s, o: calcS(s)})), S = A.flatMap(({s, o}) => slots(o).map(x => ({s, x}))), rw = ACC.has('rewards'), get = can('sc.get') && rw, sum = L => usx(sumA(L, y => y.x.amt)), nm = L => [...new Set(L.map(y => y.s.n))].slice(0, 3).map(esc).join(', ');
-  const add = (f, c, i, h, t, k, b) => { const L = S.filter(y => f(y.x)); if (L.length) R.push({c, i, h, b, t: t(L.length) + (L.some(y => y.x.amt > .004) ? ': ' + sum(L) : ''), sm: k + ' · ' + nm(L)}) };
-  if (rw) add(isMine, 'r', 'ok', '#rewards/mine', n => pl(n, 'reward') + (n === 1 ? ' waits' : ' wait') + ' for you to confirm', 'រង់ចាំអ្នកបញ្ជាក់', 'Check');
-  if (get) add(x => x.st === 'back', 'r', 'undo', '#rewards/back', n => pl(n, 'reward') + (n === 1 ? ' was' : ' were') + ' sent back', 'ត្រូវកែ', 'Fix');
-  if (rw) add(x => x.late, 'r', 'clock', '#rewards/claim', n => pl(n, 'payment') + (n === 1 ? ' is' : ' are') + ' late', 'ក្រុមហ៊ុនបង់យឺត', 'Open');
-  if (get) add(x => x.st === 'wait' && x.miss, 'y', 'cam', '#rewards/wait', n => pl(n, 'reward') + (n === 1 ? ' needs' : ' need') + ' a photo or an invoice', 'ត្រូវបន្ថែមឯកសារ', 'Add');
-  if (get) add(x => x.st === 'due', '', 'gift', '#rewards/due', n => pl(n, 'reward') + ' to collect', 'ត្រូវទារពីក្រុមហ៊ុន', 'Claim');
-  if (isGM()) { const W = A.flatMap(({s}) => Object.keys(s.mv || {}).filter(c => s.mv[c] && s.mv[c].st === 'w').map(c => ({s, c}))); if (W.length) R.push({c: 'r', i: 'ok', h: '#s/' + W[0].s.id, b: 'Check', t: pl(W.length, 'stock order') + (W.length === 1 ? ' waits' : ' wait') + ' for you: count in another month', sm: 'រង់ចាំអ្នកអនុម័ត · ' + [...new Set(W.map(y => esc(y.s.n)))].slice(0, 3).join(', ')}) }
-  if (mayMv()) A.forEach(({s, o}) => { const M = s.mv || {}, b = Object.keys(M).filter(c => M[c] && M[c].st === 'back'), P = mvMs(o), lt = o.h && P.length && today() <= addD(o.end, LATE + 7) ? (o.h.LT || []).filter(v => !v.g) : [];
-    if (b.length) R.push({c: 'r', i: 'undo', h: '#s/' + s.id, b: 'Fix', t: esc(s.n) + ': ' + b.map(esc).join(', ') + ' sent back', sm: 'ត្រូវកែ · count in another month'});
-    if (lt.length) R.push({c: 'y', i: 'truck', h: '#s/' + s.id, b: 'Count', t: esc(s.n) + ': ' + pl(lt.length, 'stock order') + ' arrived after the end', sm: 'មកដល់ក្រោយថ្ងៃបញ្ចប់ · count in ' + mLab(P[P.length - 1]) + '?'}) });
-  A.forEach(({s, o}) => o.steps.filter(x => x.days <= REM).forEach(x => R.push({c: 'y', i: 'target', h: '#s/' + s.id, b: 'Open', t: esc(s.n) + ': buy ' + vt(o.C, x.gap) + ' more by ' + dmy(x.by), sm: 'នៅសល់ ' + x.days + ' ថ្ងៃ · ' + (x.days ? pl(x.days, 'day') + ' left' : 'last day') + (x.gain > .004 ? ' · reward +' + usx(x.gain) : '')})));
-  if (can('sc.buy')) { const G = A.map(({s, o}) => ({s, L: cmpL(s, o)})).filter(y => y.L.length).map(y => ({h: '#s/' + y.s.id + '/more', n: esc(y.s.n), m: y.L.map(m => mLab(m)).join(', ')}));
-    /* one scheme: its own row. More: one row that opens a short list */
-    if (G.length === 1) R.push({c: '', i: 'swap', h: G[0].h, b: 'Compare', t: G[0].n + ': compare ' + G[0].m + ' with the company', sm: 'ផ្ទៀងផ្ទាត់លេខទិញជាមួយក្រុមហ៊ុន'});
-    else if (G.length) R.push({c: '', i: 'swap', grp: G, b: 'Compare', t: G.length + ' schemes to compare with the company', sm: 'ផ្ទៀងផ្ទាត់លេខទិញជាមួយក្រុមហ៊ុន'}) }
-  return R;
-}
-function renderTodo() {
-  const R = todoL(), N = 3, many = R.length > N + 1, L = doAll || !many ? R : R.slice(0, N);
-  const row = r => r.grp ? '<button type="button" class="td1 ' + r.c + '" id="doG" aria-expanded="' + doGrp + '">' + ic(r.i) + '<div><b>' + r.t + '</b><small>' + r.sm + '</small></div><span class="tdb' + (doGrp ? ' off' : '') + '">' + (doGrp ? 'Hide' + ic('car', 15).replace('class="i"', 'class="i up"') : r.b) + '</span></button>' +
-      (doGrp ? '<div class="tdg">' + r.grp.map(g => '<a class="tdr" href="' + g.h + '"><div><b>' + g.n + '</b><small>' + g.m + '</small></div><span class="tdb">Compare</span></a>').join('') + '</div>' : '')
-    : '<a class="td1 ' + r.c + '" href="' + r.h + '">' + ic(r.i) + '<div><b>' + r.t + '</b><small>' + r.sm + '</small></div>' + (r.b ? '<span class="tdb">' + r.b + '</span>' : '<svg class="i go"><use href="#i-arr"/></svg>') + '</a>';
-  $('#lDo').innerHTML = !R.length ? '' : '<div class="card gr td0"><div class="sec"><h3>To do<span class="km">ត្រូវធ្វើ</span></h3></div>' + L.map(row).join('') +
-    (many ? '<button type="button" class="more" id="doM">' + (doAll ? 'Show less' + ic('car', 16).replace('class="i"', 'class="i up"') : 'Show all ' + R.length + ic('car', 16)) + '</button>' : '') + '</div>';
-  if ($('#doM')) $('#doM').addEventListener('click', () => { doAll = !doAll; renderTodo(); if (!doAll) { const t = $('#lDo').getBoundingClientRect().top; if (t < 70) window.scrollTo(0, t + window.scrollY - 84) } });
-  if ($('#doG')) $('#doG').addEventListener('click', () => { doGrp = !doGrp; renderTodo() });
-}
 function renderList() {
-  renderTodo();
   const A0 = all().map(s => ({s, o: calcS(s)})), {A, L} = listRows(), N = k => A0.filter(x => inSt(x.o, k)).length, due = sumA(A0, x => x.o.due), nd = sumA(A0, x => x.o.nDue), nl = sumA(A0, x => x.o.nLate), nc = sumA(A0, x => x.o.nCheck);
   $('#lNew').hidden = $('#lImp').hidden = !can('sc.edit'); $('#lXls').hidden = !SCH.size;
   const kc = (k, t, km, v, sm) => '<button type="button" class="kc k-' + {slow: 'now', ok: 'ok', soon: 'near', due: 'sc'}[k] + '" data-k="' + k + '" aria-pressed="' + (F.st === k) + '"><span class="t"><span class="ki">' + ic({slow: 'alert', ok: 'ok', soon: 'clock', due: 'gift'}[k]) + '</span>' + t + '<span class="km">' + km + '</span></span><b>' + v + '</b><small>' + sm + '</small></button>';
@@ -1223,15 +1187,16 @@ function renderList() {
   }
   $('#lTbl').innerHTML = '<thead><tr><th>Scheme</th><th>Period</th><th>Bought / target</th><th class="n">Left to buy</th><th class="n">Reward now</th><th class="n">Reward at target</th><th>Status</th></tr></thead><tbody>' + L.map(({s, o}) => {
     const q = (s.qs || []).filter(x => !x.d).length;
-    return '<tr data-s="' + s.id + '" tabindex="0"><td class="sn"><b>' + esc(s.n) + '</b><small>' + supH(s) + (q ? ' · <span style="color:var(--wn);font-weight:600;white-space:nowrap">' + pl(q, 'question') + ' to ask</span>' : '') + '</small></td><td data-l="Period" style="white-space:nowrap">' + perTx(s) + '<small' + (o.st === 'run' && o.days <= SOON ? ' class="am"' : '') + '>' + dayTx(o) + '</small></td>' +
+    const pn = isPin(s), pt = pn ? 'Take the pin off' : 'Pin on top';
+    return '<tr data-s="' + s.id + '" tabindex="0"' + (pn ? ' class="pnd"' : '') + '><td class="sn"><div class="snw"><button type="button" class="pin" data-pin="' + esc(s.id) + '" aria-pressed="' + pn + '" title="' + pt + '" aria-label="' + pt + ': ' + esc(s.n) + '">' + ic('pin') + '</button><div><b>' + esc(s.n) + '</b><small>' + supH(s) + (q ? ' · <span style="color:var(--wn);font-weight:600;white-space:nowrap">' + pl(q, 'question') + ' to ask</span>' : '') + '</small></div></div></td><td data-l="Period" style="white-space:nowrap">' + perTx(s) + '<small' + (o.st === 'run' && o.days <= SOON ? ' class="am"' : '') + '>' + dayTx(o) + '</small></td>' +
       '<td class="pg"><span>' + (o.known ? vt(o.C, o.V) : '–') + ' <em>/ ' + vt(o.C, o.T) + '</em></span>' + barH(o) + '</td><td class="n" data-l="Left to buy"><b class="v">' + (!o.T ? '–' : o.left ? vt(o.C, o.left) : 'Done') + '</b></td><td class="n" data-l="Reward now"><b class="v">' + (o.known || o.now ? usx(o.now) : '–') + '</b></td><td class="n" data-l="Reward at target"><b class="v">' + fullTx(o) + '</b>' + (o.pct ? '<small>' + r2(o.pct).toFixed(1) + '% of purchases</small>' : '') + '</td><td data-l="Status">' + tagH(o) + '</td></tr>' }).join('') + '</tbody>';
 }
 $('#lSt').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b) { F.st = b.dataset.st; renderList() } });
 $('#lKp').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; if (b.dataset.k === 'due') { if (ACC.has('rewards')) { go('rewards/due') } return } F.st = F.st === b.dataset.k ? 'run' : b.dataset.k; renderList() });
 $('#lSup').addEventListener('change', e => { F.sup = e.target.value; renderList() });
 $('#lQ').addEventListener('input', e => { F.q = e.target.value; if (F.q && F.st !== 'all') F.st = 'all'; renderList() });
-$('#lTbl').addEventListener('click', e => { const t = e.target.closest('[data-s]'); if (t) go('s/' + t.dataset.s) });
-$('#lTbl').addEventListener('keydown', e => { const t = e.target.closest('[data-s]'); if (t && e.key === 'Enter') go('s/' + t.dataset.s) });
+$('#lTbl').addEventListener('click', e => { const p = e.target.closest('[data-pin]'); if (p) { const s = SCH.get(p.dataset.pin); if (s) setPin(s); return } const t = e.target.closest('[data-s]'); if (t) go('s/' + t.dataset.s) });
+$('#lTbl').addEventListener('keydown', e => { const t = e.target.closest('[data-s]'); if (t && e.key === 'Enter' && !e.target.closest('[data-pin]')) go('s/' + t.dataset.s) });
 $('#lFtg').addEventListener('click', () => $('#lFp').classList.toggle('open')); $('#rFtg').addEventListener('click', () => $('#rFp').classList.toggle('open'));
 /* a file with schemes: the examples, or a new scheme prepared outside the app */
 $('#lImp').addEventListener('click', () => $('#lFile').click());
