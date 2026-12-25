@@ -1255,12 +1255,15 @@ const Z0 = new Set();   /* order|outlet|pid just typed to 0: the line stays on t
 const vO = o => { const b = oneB(o); return b ? Object.assign({}, o, {br: [b], lines: o.lines.map((l, ix) => Object.assign({}, l, {ix, q: {[b]: +l.q[b] || 0}})).filter(l => l.q[b] > 0 || Z0.has(o.id + '|' + b + '|' + l.pid))}) : o };
 const mayO = o => (o.br || []).some(b => OUTS.includes(b));
 const oPill = o => { const s = isLate(o) ? 'late' : eff(o); return '<span class="pill p-' + s + '"><i></i>' + OSL[s] + '</span>' };
+/* a number of the new kind; the older orders keep theirs, PO-261225-03 */
+const newN = no => /^\d{6,}$/.test(no);
 /* draft orders, one per supplier: groups = [[supplier, lines, outlets]] */
 function newDrafts(groups) {
-  const day = today(), pre = 'PO-' + day.slice(2).replace(/-/g, ''); let no = [...ORD.values()].filter(o => String(o.no).startsWith(pre)).reduce((a, o) => Math.max(a, +String(o.no).split('-')[2] || 0), 0);
+  /* only digits, easy to type on a PDA: the year and a running number, 260001. The last 4 digits do not come back in the same year */
+  const day = today(), yy = day.slice(2, 4); let no = [...ORD.values()].filter(o => newN(o.no) && o.no.startsWith(yy)).reduce((a, o) => Math.max(a, +o.no.slice(2)), 0);
   const made = [], now = Date.now();
   groups.sort((a, b) => (a[0] || '\uffff').localeCompare(b[0] || '\uffff')).forEach(([sup, lines, br], i) => { no++; const id = now.toString(36) + i + Math.random().toString(36).slice(2, 6);
-    made.push({id, no: pre + '-' + pad(no), sup, br, st: 'draft', at: now + i, by: uid(), exp: addD(day, ruleOf(sup).lt), note: '', lines: lines.sort((a, b) => a.n.localeCompare(b.n))}) });
+    made.push({id, no: yy + String(no).padStart(4, '0'), sup, br, st: 'draft', at: now + i, by: uid(), exp: addD(day, ruleOf(sup).lt), note: '', lines: lines.sort((a, b) => a.n.localeCompare(b.n))}) });
   made.forEach(o => { ORD.set(o.id, o); fdb.collection('orders').doc(o.id).set(o).catch(dErr) });
   dirty(); return made;
 }
@@ -1330,7 +1333,10 @@ function renderOrders() {
   if (oid && !o && ordOk) { oid = ''; history.replaceState(null, '', '#orders') }
   $('#oList').hidden = !!oid; $('#oDet').hidden = !oid;
   if (oid) { if (o) renderDet(o); else $('#oDet').innerHTML = ''; return }
-  const q = norm(OF.q).trim(), all = oRows(), A = all.filter(x => (!OF.sup || (x.sup || '-') === OF.sup) && (!q || norm(x.no + ' ' + x.sup + ' ' + x.lines.map(l => l.n + ' ' + l.bc).join(' ')).includes(q)));
+  const q = norm(OF.q).trim(), all = oRows();
+  /* the last 4 digits of a PO number, or more of them: only that PO, not the products with these digits in the barcode */
+  const isNo = x => newN(x.no) && [x.no].concat((x.br || []).map(b => poNo(x, b))).some(n => n.endsWith(q)), byNo = /^\d{4,}$/.test(q) && all.some(isNo);
+  const A = all.filter(x => (!OF.sup || (x.sup || '-') === OF.sup) && (!q || (byNo ? isNo(x) : norm(x.no + ' ' + (x.br || []).map(b => poNo(x, b)).join(' ') + ' ' + x.sup + ' ' + x.lines.map(l => l.n + ' ' + l.bc).join(' ')).includes(q))));
   /* opens on Draft when there are drafts to send, otherwise on Ordered */
   if (!OF.st && ordOk) OF.st = all.some(x => eff(x) === 'draft') ? 'draft' : 'ordered';
   const nLate = A.filter(isLate).length;
@@ -1455,8 +1461,8 @@ const poQ = (T, k, u) => nf(poN(T, k, u)) + (u === 'pcs' || !(k > 1) ? ' pcs' : 
 const lU = (o, l) => l.u || poU(o.sup);
 /* a copy of a line with the pieces the supplier will deliver: in cartons, each shop is rounded up to full cartons, the same as on the PO */
 const fullL = (o, l) => { const k = l.k > 1 && lU(o, l) === 'ctn' ? l.k : 1, q = {}; Object.keys(l.q).forEach(b => { q[b] = Math.ceil((+l.q[b] || 0) / k - 1e-9) * k }); return Object.assign({}, l, {q}) };
-/* each shop gets its own PO */
-const poNo = (o, b) => o.br.length > 1 ? o.no + '-' + short(b) : o.no;
+/* each shop gets its own PO: the number of the shop goes in front, 1260001 for BT1 and 2260001 for BT2. Older orders have the shop's letters at the end */
+const poNo = (o, b) => { const d = newN(o.no) && (/^BT(\d)\b/.exec(b) || [])[1]; return d ? d + o.no : o.br.length > 1 ? o.no + '-' + short(b) : o.no };
 const poSum = (o, B) => { let c = 0, p = 0; B.forEach(b => o.lines.forEach(l => { const T = +l.q[b] || 0; if (T > 0) { if (l.k > 1 && lU(o, l) === 'ctn') c += poN(T, l.k, 'ctn'); else p += T } }));
   return [c ? nf(c) + ' ctn' : '', p ? nf(p) + ' pcs' : ''].filter(Boolean).join(' + ') || '0' };
 const poTot = (o, b) => poSum(o, [b]);
