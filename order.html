@@ -912,7 +912,7 @@ table.lsx tr.lsL .sll{border:1px solid var(--ln);border-radius:12px;overflow:hid
       <p style="margin:0 18px;color:var(--mut);font-size:14px">The most cartons an outlet can hold, for a product group (for example diapers) or one product. Stock + coming + the new order must fit, so a suggestion is cut when there is no room.</p>
       <div class="tw sc"><table class="t cpT" id="cTbl"></table></div></div>
     <div class="card mt" id="sgCard" hidden><div class="sec"><h3>PO signatures<span class="km" style="font-weight:500;font-size:14px;color:var(--mut);margin-left:8px">ហត្ថលេខា</span></h3><div class="r"><button type="button" class="btn" id="sgAdd"><svg class="i"><use href="#i-plus"/></svg>Add signature</button></div></div>
-      <p style="margin:0 18px;color:var(--mut);font-size:14px">The PO shows Issued by with the person who created it. After a General Manager presses Approve, it shows Prepared by and Approved by.</p>
+      <p style="margin:0 18px;color:var(--mut);font-size:14px">The PO shows Issued by with the person who created it. After a General Manager presses Approve, it shows Prepared by and Approved by, or only Approved by when the same person did both.</p>
       <div class="tw sc"><table class="t" id="sgTbl"></table></div></div>
     <div class="card gr mt"><div class="sec"><h3>Suppliers</h3><div class="qs"><svg class="i"><use href="#i-search"/></svg><input type="search" id="rQ" placeholder="Search supplier" aria-label="Search supplier" autocomplete="off"></div><div class="r"><button type="button" class="btn" id="rAdd"><svg class="i"><use href="#i-plus"/></svg>Add supplier</button></div></div>
       <div class="tw sc"><table class="t" id="rTbl"></table></div></div>
@@ -1529,12 +1529,13 @@ function signH(o) {
   if (!P && !A) return '<div class="poSg"><div><span>Prepared by</span></div><div><span>Approved by</span></div></div>';
   const one = (l, s, t) => '<div><h5>' + l + '</h5><div class="sgT">' + (s ? '<b>' + esc(s.n) + '</b><span>' + esc(s.r || '') + '</span><span>Date: <b>' + dmy(ymd(t)) + '</b></span>' : '') + '</div><div class="sgI"><div>' + (s ? '<img src="' + esc(s.d) + '" alt="">' : '') + '</div><span>Signature</span></div></div>';
   /* one signature alone: the PO is simply issued by that person. "Prepared by" would look as if an approval is missing */
-  return '<div class="poSg sg">' + (A ? one('Prepared by', P, o.at) + one('Approved by', A, o.ap.t) : one('Issued by', P, o.at)) + '</div>';
+  /* the same person created and approved it: one box, not the same name twice */
+  return '<div class="poSg sg">' + (A && prepOf(o) === o.ap.i ? one('Approved by', A, o.ap.t) : A ? one('Prepared by', P, o.at) + one('Approved by', A, o.ap.t) : one('Issued by', P, o.at)) + '</div>';
 }
 /* one signature stands beside the note, so there is no empty half; two signatures stand under the note */
 function footH(o) {
   const n = '<div class="poN"><h5>Note</h5>' + esc(o.note || '') + '</div>', s = signH(o);
-  return !(o.ap && SIGNS.has(o.ap.i)) && SIGNS.has(prepOf(o)) ? '<div class="poF1">' + n + s + '</div>' : n + s;
+  return SIGNS.has(prepOf(o)) && !(o.ap && SIGNS.has(o.ap.i) && o.ap.i !== prepOf(o)) ? '<div class="poF1">' + n + s + '</div>' : n + s;
 }
 async function approveO(o) {
   if (!isGM()) return;
