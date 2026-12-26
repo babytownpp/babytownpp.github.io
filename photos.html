@@ -66,7 +66,6 @@ h1{font-size:22px;margin:2px 2px 2px}
 .btn.pri{background:var(--t);border-color:var(--t);color:var(--tx)}
 .btn.dang{color:var(--red);border-color:#fecdca}
 .btn.sm{height:36px;padding:0 12px;font-size:14px;border-radius:12px}
-.btn.wide{width:100%}
 .btn:disabled{opacity:.5;cursor:default}
 .emp{text-align:center;color:var(--mut);padding:36px 12px}.emp b{display:block;color:var(--ink);font-size:17px;margin:8px 0 4px}
 .more{display:block;margin:12px auto 0}
@@ -81,7 +80,7 @@ h1{font-size:22px;margin:2px 2px 2px}
 .fld{display:grid;gap:5px;font-weight:700;font-size:14px;margin-top:12px}
 .in{height:48px;border:1px solid #d0d5dd;border-radius:14px;padding:0 12px;font-size:16px;background:#fff;width:100%}
 textarea.in{height:auto;min-height:70px;padding:10px 12px}
-.hint{font-size:13px;color:var(--mut);margin-top:4px}.hint.red{color:#B42318;font-weight:600}.si small .red{color:#B42318}
+.si small .red{color:#B42318}
 .warn{color:var(--amb)}
 .dact{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.dact .btn{flex:1 1 40%;white-space:normal;line-height:1.2;min-height:44px;height:auto;padding:8px 10px}.dact .btn:nth-child(3){flex-basis:100%}
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#101828;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:60;max-width:92vw;text-align:center}
@@ -174,7 +173,6 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
 .pt .pic{width:40px;height:40px;border-radius:10px;flex:none}.pt .pic .i{width:20px;height:20px}
 .pt .red{color:var(--red)}
 .pt .tags{margin:0;gap:4px}.pt .tg{font-size:11.5px;padding:1px 8px}
-.pt .hint{font-size:12px;margin-top:2px}
 .pt .btn{height:34px;padding:0 12px;font-size:13.5px;border-radius:999px}
 .pt .in{height:36px;font-size:13px;border-radius:10px;min-width:100px}
 .lh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px -6px}
@@ -296,7 +294,7 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
 .crumb{display:flex;align-items:center;gap:12px}.crumb b{font-size:17px;flex:1}.crumb span{color:var(--mut);font-weight:700}.crumb .btn .i{transform:rotate(180deg)}
 .pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .pcd,.ucd{background:#fff;border:1px solid #E3E8EC;border-radius:18px;padding:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-content:space-between}
-.pcd>.btn,.ucd>.ua{grid-column:1/-1}
+.pcd>.ua,.ucd>.ua{grid-column:1/-1}
 .tx b.n{display:block;font-size:15px;line-height:1.3;overflow-wrap:anywhere}.tx .bc,.pvn .bc{display:block;font-size:14px;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums}
 .stx{display:block;font-size:13px;color:var(--mut)}.stx b{color:var(--ink)}.stx.red{color:var(--red);font-weight:700}
 .shot{width:132px;height:132px;border-radius:14px;border:0;padding:0;background:#f2f4f7;color:#98a2b3;overflow:hidden;display:grid;grid-template:100%/100%;place-items:center}.shot img{width:100%;height:100%;object-fit:contain;background:#fff}.shot.sm{width:64px;height:64px}
@@ -322,6 +320,9 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
 .my{display:grid;gap:8px;width:100%;text-align:left;padding:12px 16px;border:1px solid #CBE9D7;border-radius:16px;background:#ECF8F1}
 .myh{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:#1F5F3B}.myh b{margin-left:auto;font-size:24px;line-height:1;color:var(--ink)}
 .mg{display:flex;flex-wrap:wrap;gap:6px}.mg>span{padding:3px 10px;border-radius:999px;background:#fff;font-size:13.5px;color:var(--ink2)}.mg b{color:var(--ink)}
+/* piece, half carton, carton: another colour for each */
+.kd{display:block;width:fit-content;margin-bottom:4px;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:800;background:#E6F7F7;color:#145456}.kd.half{background:#FFF4E5;color:#93500B}.kd.ctn{background:#F1ECFF;color:#5A3EAE}.kd.pack{background:#EEF5FF;color:#1D4F91}.kd.dup{background:#FEF3F2;color:#B42318}
+body.modal .toast:not(.on){transition:none}
 </style>
 </head>
 <body>
@@ -375,6 +376,7 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
 <div class="zoom" id="zoom" hidden><img id="zImg" alt=""></div>
 <div class="login" id="login"><div><img src="img/bunny.png" alt=""><h2>Photos · Baby Town</h2><p id="lgMsg">Checking your sign-in…</p><a class="btn pri" id="lgHome" href="index.html" hidden>Back to Home</a></div></div>
 <input type="file" id="cam" accept="image/*" capture="environment" hidden>
+<input type="file" id="file" accept="image/*" hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="lib/menu-fold.js?v=1"></script>
 <script src="lib/firebase-app-compat.js"></script>
@@ -403,10 +405,11 @@ const W = {
   upSub: ['Download the photo, add it to the product in HangPopok, then press Uploaded.', 'ទាញយករូប បញ្ចូលវាទៅទំនិញក្នុង HangPopok រួចចុច «បានបញ្ចូល»។'],
   repSub: ['A product is done when its picture is seen in HangPopok. HangPopok is checked every hour.', 'ទំនិញរួចរាល់ នៅពេលឃើញរូបភាពរបស់វាក្នុង HangPopok។ ពិនិត្យរៀងរាល់ម៉ោង។'],
   search: ['Search name or barcode', 'ស្វែងរកឈ្មោះ ឬបាកូដ'], scan: ['Scan', 'ស្កេន'], scanT: ['Scan the barcode', 'ស្កេនបាកូដ'], noCam: ['The camera could not be opened. Allow the camera for this page.', 'មិនអាចបើកកាមេរ៉ាបានទេ។ សូមអនុញ្ញាតកាមេរ៉ាសម្រាប់ទំព័រនេះ។'],
-  status: ['Status', 'ស្ថានភាព'], stock: ['Stock', 'ស្តុក'], group: ['Product group', 'ក្រុមទំនិញ'], groups: ['Product groups', 'ក្រុមទំនិញ'], allG: ['All groups', 'ក្រុមទាំងអស់'], noGroup: ['No group', 'គ្មានក្រុម'],
+  status: ['Status', 'ស្ថានភាព'], group: ['Product group', 'ក្រុមទំនិញ'], groups: ['Product groups', 'ក្រុមទំនិញ'], allG: ['All groups', 'ក្រុមទាំងអស់'], noGroup: ['No group', 'គ្មានក្រុម'],
   todo: ['To take', 'ត្រូវថត'], again: ['Take again', 'ថតម្តងទៀត'], taken: ['Ready to upload', 'រង់ចាំបញ្ចូល'], upd: ['Waiting for HangPopok', 'រង់ចាំ HangPopok'], done: ['Done', 'រួចរាល់'],
-  inS: ['In stock', 'មានស្តុក'], allS: ['All products', 'ទំនិញទាំងអស់'], noS: ['not in stock', 'អស់ស្តុក'],
-  takeB: ['Take photo', 'ថតរូប'], use: ['Use this photo', 'ប្រើរូបនេះ'], retake: ['Take again', 'ថតម្តងទៀត'], preH: ['Is the photo clear?', 'តើរូបច្បាស់ទេ?'], saved: ['Photo saved', 'បានរក្សាទុករូប'], preparing: ['Preparing the photo…', 'កំពុងរៀបចំរូប…'],
+  piece: ['Piece', 'ដុំ · Piece'], half: ['1/2 Ctn', 'កន្លះកេស · 1/2 Ctn'], ctn: ['Ctn', 'កេស · Ctn'], pack: ['Pack', 'កញ្ចប់ · Pack'], dup: ['Same name, other code', 'ឈ្មោះដូចគ្នា កូដផ្សេង'],
+  noS: ['not in stock', 'អស់ស្តុក'],
+  takeB: ['Take photo', 'ថតរូប'], fileB: ['Upload', 'បញ្ចូលរូប'], fileA: ['Choose another', 'ជ្រើសរូបផ្សេង'], use: ['Use this photo', 'ប្រើរូបនេះ'], retake: ['Take again', 'ថតម្តងទៀត'], preH: ['Is the photo clear?', 'តើរូបច្បាស់ទេ?'], saved: ['Photo saved', 'បានរក្សាទុករូប'], preparing: ['Preparing the photo…', 'កំពុងរៀបចំរូប…'],
   back: ['All groups', 'ក្រុមទាំងអស់'], left: ['left', 'នៅសល់'], toTake: ['to take', 'ត្រូវថត'],
   againN: ['photos to take again', 'រូបត្រូវថតម្តងទៀត'], show: ['Show', 'បង្ហាញ'], reason: ['Reason', 'មូលហេតុ'],
   myDay: ['My photos today', 'រូបខ្ញុំថ្ងៃនេះ'], mine: ['My photos', 'រូបរបស់ខ្ញុំ'], total: ['All days', 'គ្រប់ថ្ងៃ'], photosN: ['photos', 'រូប'], noMine: ['No photos yet today.', 'មិនទាន់មានរូបនៅថ្ងៃនេះទេ។'], inHp: ['In HangPopok', 'ក្នុង HangPopok'], waitUp: ['Waiting for upload', 'រង់ចាំបញ្ចូល'],
@@ -416,7 +419,7 @@ const W = {
   day: ['Day', 'ថ្ងៃ'], tookD: ['Photos taken', 'រូបបានថត'], upD: ['Uploaded', 'បានបញ្ចូល'], leftA: ['Still to take', 'នៅត្រូវថត'], person: ['Person', 'ឈ្មោះ'], byG: ['By group', 'តាមក្រុម'], noDay: ['No photos on this day.', 'គ្មានរូបនៅថ្ងៃនេះទេ។'],
   days7: ['Last 7 days', '៧ ថ្ងៃចុងក្រោយ'], prog: ['Done', 'រួចរាល់'], run: ['Not finished', 'មិនទាន់ចប់'], fin: ['Finished', 'ចប់ហើយ'], all: ['All', 'ទាំងអស់'], of: ['of', 'ក្នុងចំណោម'],
   allDone: ['Every product has a picture', 'ទំនិញទាំងអស់មានរូបភាពហើយ'], groupDone: ['Finished', 'ចប់ហើយ'],
-  nothing: ['Nothing here', 'មិនមានទេ'], loading: ['Loading products…', 'កំពុងផ្ទុកទំនិញ…'], more: ['Show more', 'បង្ហាញបន្ថែម'], hasPic: ['already has a picture in HangPopok', 'មានរូបភាពក្នុង HangPopok រួចហើយ'], notFound: ['No product has this barcode', 'គ្មានទំនិញដែលមានបាកូដនេះទេ'], other2: ['Not in stock. Choose All products to see', 'អស់ស្តុក។ ជ្រើស «ទំនិញទាំងអស់» ដើម្បីមើល'],
+  nothing: ['Nothing here', 'មិនមានទេ'], loading: ['Loading products…', 'កំពុងផ្ទុកទំនិញ…'], more: ['Show more', 'បង្ហាញបន្ថែម'], hasPic: ['already has a picture in HangPopok', 'មានរូបភាពក្នុង HangPopok រួចហើយ'], notFound: ['No product has this barcode', 'គ្មានទំនិញដែលមានបាកូដនេះទេ'],
   sending: ['Sending photos. Keep this page open.', 'កំពុងផ្ញើរូប។ កុំបិទទំព័រនេះ។'], fullT: ['Too many photos are waiting. The uploader must upload some first.', 'មានរូបរង់ចាំច្រើនពេក។ អ្នកបញ្ចូលរូបត្រូវបញ្ចូលខ្លះជាមុនសិន។'],
   badF: ['This file is not a photo.', 'ឯកសារនេះមិនមែនជារូបទេ។'], close: ['Close', 'បិទ'], cancel: ['Cancel', 'បោះបង់'], live: ['Live', 'ផ្ទាល់'], offline: ['Offline', 'គ្មានអ៊ីនធឺណិត'], checked: ['HangPopok checked', 'ពិនិត្យ HangPopok'], kept: ['Photos kept here', 'រូបរក្សាទុកនៅទីនេះ'], by: ['by', 'ដោយ'], products: ['products', 'មុខទំនិញ'], prevD: ['Day before', 'ថ្ងៃមុន'], nextD: ['Day after', 'ថ្ងៃបន្ទាប់'],
 };
@@ -427,7 +430,7 @@ const norm = s => String(s || '').toLowerCase();
 /* ---------- state ---------- */
 const SHARDS = 16, KEEP_MB = 250, LATE_H = 3;   /* KEEP_MB: the free database (1 GB) is shared with every app, so photos may use only this much */
 let tab = 'take', mineId = '', JOBS = new Map(), jobsOk = false, prodLive = false, pend = 0;
-const TF = {g: '', q: '', st: 'todo', stk: 'in', d: today(), n: 30}, UF = {st: 'taken', g: '', q: '', n: 12}, RF = {d: today(), st: 'run'};
+const TF = {g: '', q: '', st: 'todo', d: today(), n: 30}, UF = {st: 'taken', g: '', q: '', n: 12}, RF = {d: today(), st: 'run'};
 const TABS = [['take', 'cam', 'ph.take'], ['up', 'up', 'ph.up'], ['rep', 'chart', 'ph.rep']];
 const tabs = () => TABS.filter(t => can('app.photo') && can(t[2]));
 let rT = 0; const later = () => { clearTimeout(rT); rT = setTimeout(render, 90) };
@@ -441,14 +444,14 @@ let CACHE = null; const dirty = () => { CACHE = null };
 function data() {
   if (CACHE) return CACHE; const L = [], G = new Map(), N = {todo: 0, again: 0, taken: 0, upd: 0, done: 0};
   (X.prods || []).forEach(p => { const s = stOf(p); if (!s) return; const q = stk(p), o = {p, s, q, j: JOBS.get(p.pid) || {}}; L.push(o); N[s]++;
-    const k = p.group || ''; let g = G.get(k); if (!g) G.set(k, g = {k, todo: 0, again: 0, taken: 0, upd: 0, done: 0, n: 0, out: 0, inS: 0}); g[s]++; g.n++;
-    if (s === 'todo') { if (q > 0) g.inS++; else g.out++ } });
-  L.sort((a, b) => a.p.name.localeCompare(b.p.name));
+    const k = p.group || ''; let g = G.get(k); if (!g) G.set(k, g = {k, todo: 0, again: 0, taken: 0, upd: 0, done: 0, n: 0, out: 0}); g[s]++; g.n++;
+    if (s === 'todo' && !(q > 0)) g.out++ });
+  /* products in stock first, because they can be found in the shop; the piece and carton codes of a product stay together */
+  L.sort((a, b) => (b.q > 0) - (a.q > 0) || a.p.fam.localeCompare(b.p.fam) || (a.p.bp || a.p.pid) - (b.p.bp || b.p.pid) || a.p.x - b.p.x);
   return CACHE = {L, N, G: [...G.values()].sort((a, b) => a.k === '' ? 1 : b.k === '' ? -1 : a.k.localeCompare(b.k))};
 }
 const gN = k => k || T('noGroup');
-const stk = p => OUTS.reduce((n, b) => n + Math.max(0, (X.stock[b] || {})[p.pid] || 0), 0);
-const stkTx = p => OUTS.map(b => esc(b) + ' <b>' + nf((X.stock[b] || {})[p.pid] || 0) + '</b>').join(' · ');
+const stk = p => OUTS.reduce((n, b) => n + Math.max(0, (X.stock[b] || {})[p.bp || p.pid] || 0), 0);   /* the POS keeps the stock of a carton code on its piece */
 const match = (p, q) => { const w = norm(q).split(/\s+/).filter(Boolean), s = norm(p.name + ' ' + p.bc + ' ' + p.bc2); return w.every(x => s.includes(x)) };
 const byCode = c => (X.prods || []).find(p => p.bc === c || p.bc2 === c);
 const isLate = j => j.st === 'up' && prodAt - (j.ua || 0) > LATE_H * 36e5;
@@ -560,7 +563,9 @@ const moreH = (n, left) => left > 0 ? '<button type="button" class="btn more" da
 const canScan = () => 'BarcodeDetector' in window && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
 const qH = (v, scan) => '<div class="fs fqb"><h4>' + T('product') + '</h4><div class="qrow"><label class="qs">' + ic('search', 18) + '<input type="text" id="q" value="' + esc(v) + '" placeholder="' + esc(T('search')) + '" autocomplete="off" aria-label="' + esc(T('search')) + '"></label>' + (scan && canScan() ? '<button type="button" class="btn scb" data-scan>' + ic('scan', 18) + T('scan') + '</button>' : '') + '</div></div>';
 const barH = (a, n) => '<span class="bar" role="img" aria-label="' + a + ' / ' + n + '"><i style="width:' + (n ? Math.floor(a / n * 100) : 0) + '%"></i></span>';
-const nameH = p => '<b class="n">' + esc(p.name) + '</b><span class="bc">' + esc(p.bc || '–') + '</span>';
+/* which code this is: the piece, half a carton or a full carton, with the number of pieces */
+const kindH = p => '<span class="kd ' + p.kind + '">' + T(p.kind) + (p.x > 1 ? ' × ' + p.x : '') + '</span>';
+const nameH = p => kindH(p) + '<b class="n">' + esc(p.name) + '</b><span class="bc">' + esc(p.bc || '–') + '</span>';
 W.product = ['Product', 'ទំនិញ'];
 
 /* ============================ Take photos ============================ */
@@ -570,48 +575,50 @@ function mineG(L) { const M = new Map(); L.forEach(o => { const g = gN(o.p.group
 const mgH = L => '<span class="mg">' + mineG(L).map(x => '<span>' + esc(x[0]) + ' <b>' + nf(x[1]) + '</b></span>').join('') + '</span>';
 function takeList() {
   const D = data(), q = TF.q.trim();
-  return D.L.filter(o => (TF.st === 'todo' ? o.s === 'todo' && (TF.stk === 'all' || o.q > 0) : TF.st === 'again' ? o.s === 'again' : o.j.f && o.j.fb === mineId && ymd(o.j.f) === TF.d) && (!TF.g || gN(o.p.group) === TF.g) && (!q || match(o.p, q)));
+  return D.L.filter(o => (TF.st === 'todo' ? o.s === 'todo' : TF.st === 'again' ? o.s === 'again' : o.j.f && o.j.fb === mineId && ymd(o.j.f) === TF.d) && (!TF.g || gN(o.p.group) === TF.g) && (!q || match(o.p, q)));
 }
 function renderTake() {
-  const D = data(), N = D.N, inS = D.G.reduce((n, g) => n + g.inS, 0), my = mineL(today()), mine = my.length;
-  const panel = qH(TF.q, true) + fsH(T('status'), '<div class="sl">' + siH('data-ts="todo"', TF.st === 'todo', T('todo'), TF.stk === 'all' ? N.todo : inS, 'prog') + siH('data-ts="again"', TF.st === 'again', T('again'), N.again, 'bad') + siH('data-ts="mine"', TF.st === 'mine', T('mine'), mine, 'good') + '</div>') +
-    (TF.st === 'mine' ? fsH(T('day'), '<div class="sl">' + Array.from({length: 7}, (_, i) => addD(today(), -i)).map(d => { const n = mineL(d).length; return siH('data-td="' + d + '"', TF.d === d, dmy(d).slice(0, 5), n, n ? 'good' : 'idle') }).join('') + '</div>') : '') +
-    (TF.st === 'todo' ? fsH(T('stock'), '<div class="sl">' + siH('data-tk="in"', TF.stk === 'in', T('inS'), inS, 'rad') + siH('data-tk="all"', TF.stk === 'all', T('allS'), N.todo, 'rad') + '</div>') : '');
+  const D = data(), N = D.N, my = mineL(today()), mine = my.length;
+  const panel = qH(TF.q, true) + fsH(T('status'), '<div class="sl">' + siH('data-ts="todo"', TF.st === 'todo', T('todo'), N.todo, 'prog') + siH('data-ts="again"', TF.st === 'again', T('again'), N.again, 'bad') + siH('data-ts="mine"', TF.st === 'mine', T('mine'), mine, 'good') + '</div>') +
+    (TF.st === 'mine' ? fsH(T('day'), '<div class="sl">' + Array.from({length: 7}, (_, i) => addD(today(), -i)).map(d => { const n = mineL(d).length; return siH('data-td="' + d + '"', TF.d === d, dmy(d).slice(0, 5), n, n ? 'good' : 'idle') }).join('') + '</div>') : '');
   let body = '';
   /* how many photos this user took today and in which group, always on top */
   if (TF.st === 'todo' && !TF.g && !TF.q.trim()) body += '<button type="button" class="my" data-ts="mine"><span class="myh">' + ic('cam', 18) + T('myDay') + '<b>' + nf(mine) + '</b></span>' + (mine ? mgH(my) : '<span class="stx">' + T('noMine') + '</span>') + '</button>';
   if (TF.st === 'mine') { const L = mineL(TF.d), A = mineL(); body += '<div class="my"><span class="myh">' + ic('cam', 18) + (TF.d === today() ? T('myDay') : T('mine') + ' · ' + dmy(TF.d)) + '<b>' + nf(L.length) + '</b></span>' + (L.length ? mgH(L) : '') + '<span class="stx">' + T('total') + ': <b>' + nf(A.length) + '</b> ' + T('photosN') + ' · ' + T('inHp') + ': <b>' + nf(A.filter(o => o.s === 'done').length) + '</b></span></div>' }
   if (N.again && TF.st !== 'again') body += '<div class="note agn">' + ic('undo') + '<span><b>' + nf(N.again) + '</b> ' + T('againN') + '</span><button type="button" class="btn sm" data-ts="again">' + T('show') + '</button></div>';
   if (TF.st === 'todo' && !TF.g && !TF.q.trim()) {
-    const G = D.G.filter(g => TF.stk === 'all' ? g.todo : g.inS);
-    body += G.length ? '<div class="gg">' + G.map(g => '<button type="button" class="gc" data-g="' + esc(gN(g.k)) + '"><span class="gt"><b>' + esc(gN(g.k)) + '</b><em>' + nf(TF.stk === 'all' ? g.todo : g.inS) + ' <small>' + T('toTake') + '</small></em></span>' + barH(g.n - g.todo - g.again, g.n) + '</button>').join('') + '</div>'
-      : N.todo ? empH('ok', T('other2') + ' ' + nf(N.todo) + '.') : empH('ok', T('allDone'));
+    const G = D.G.filter(g => g.todo);
+    body += G.length ? '<div class="gg">' + G.map(g => '<button type="button" class="gc" data-g="' + esc(gN(g.k)) + '"><span class="gt"><b>' + esc(gN(g.k)) + '</b><em>' + nf(g.todo) + ' <small>' + T('toTake') + '</small></em></span>' + barH(g.n - g.todo - g.again, g.n) + '</button>').join('') + '</div>'
+      : empH('ok', T('allDone'));
   } else {
     const L = takeList();
     if (TF.g) body += '<div class="crumb"><button type="button" class="btn sm" data-g="">' + ic('arr', 16) + T('back') + '</button><b>' + esc(TF.g) + '</b><span>' + nf(L.length) + '</span></div>';
     body += L.length ? '<div class="pg">' + L.slice(0, TF.n).map(takeCard).join('') + '</div>' + moreH(TF.n, L.length - TF.n) : empH(TF.st === 'todo' ? 'ok' : 'cam', T('nothing'));
   }
-  $('#main').innerHTML = layH(panel, headH(T('take'), [['clock', T('checked'), prodAt ? hm(prodAt) : '–']], '', T('takeSub')) + heroH([{i: 'cam', l: T('todo'), v: nf(N.todo), s: nf(inS) + ' ' + norm(T('inS'))}, {i: 'undo', l: T('again'), v: nf(N.again), red: N.again}, {i: 'ok', l: T('myDay'), v: nf(mine)}]) + '<div class="bd">' + body + '</div>');
+  $('#main').innerHTML = layH(panel, headH(T('take'), [['clock', T('checked'), prodAt ? hm(prodAt) : '–']], '', T('takeSub')) + heroH([{i: 'cam', l: T('todo'), v: nf(N.todo)}, {i: 'undo', l: T('again'), v: nf(N.again), red: N.again}, {i: 'ok', l: T('myDay'), v: nf(mine)}]) + '<div class="bd">' + body + '</div>');
   loadPics();
 }
 function takeCard(o) {
   const p = o.p, j = o.j, shot = o.s !== 'todo';
-  return '<article class="pcd">' + (shot && o.s !== 'done' ? shotH(p, j, 'sm') : '<span class="pic">' + ic(o.s === 'done' ? 'ok' : 'cam', 26) + '</span>') + '<div class="tx">' + nameH(p) + (OUTS.length ? '<span class="stx">' + T('stock') + ': ' + stkTx(p) + '</span>' : '') +
+  return '<article class="pcd">' + (shot && o.s !== 'done' ? shotH(p, j, 'sm') : '<span class="pic">' + ic(o.s === 'done' ? 'ok' : 'cam', 26) + '</span>') + '<div class="tx">' + nameH(p) +
     (o.s === 'again' ? '<span class="tags"><span class="tg exg">' + esc(j.why || T('again')) + '</span></span>' : shot ? '<span class="tags">' + tagH(o) + '</span>' : '') + '</div>' +
-    (o.s === 'todo' || o.s === 'again' || o.s === 'taken' ? '<button type="button" class="btn wide' + (o.s === 'taken' ? '' : ' pri') + '" data-cam="' + p.pid + '">' + ic('cam') + T(o.s === 'todo' ? 'takeB' : 'retake') + '</button>' : '') + '</article>';
+    (o.s === 'todo' || o.s === 'again' || o.s === 'taken' ? shotB(p, o.s) : '') + '</article>';
 }
+/* two ways to give a photo: the camera, or a photo that is already on the phone or computer */
+const shotB = (p, s) => '<div class="ua"><button type="button" class="btn' + (s === 'taken' ? '' : ' pri') + '" data-cam="' + p.pid + '">' + ic('cam') + T(s === 'todo' ? 'takeB' : 'retake') + '</button><button type="button" class="btn" data-file="' + p.pid + '">' + ic('up') + T('fileB') + '</button></div>';
 const tagH = o => '<span class="tg ' + ({taken: 'way', upd: isLate(o.j) ? 'now' : 'near', done: 'ok', again: 'exg'})[o.s] + '"><i></i>' + T(o.s === 'taken' ? 'waitUp' : o.s) + '</span>';
 
 /* the camera: the phone's own camera opens, then the photo is shown before it is saved */
 let camPid = 0, SHOT = null;
-function openCam(pid) { if (keptMB() > KEEP_MB) return toast(T('fullT'), true); camPid = pid; const c = $('#cam'); c.value = ''; c.click() }
-$('#cam').addEventListener('change', async e => {
+function openCam(pid, file) { if (keptMB() > KEEP_MB) return toast(T('fullT'), true); camPid = pid; const c = $(file ? '#file' : '#cam'); c.value = ''; c.click() }
+['#cam', '#file'].forEach(s => $(s).addEventListener('change', async e => {
+  const file = s === '#file';
   const f = e.target.files[0], p = X.byId.get(camPid); if (!f || !p) return; toast(T('preparing'));
   try { SHOT = {pid: p.pid, d: await shrink(f)} } catch (er) { return toast(er.message, true) }
   $('#toast').className = 'toast';
-  box('<h3>' + T('preH') + '</h3><div class="pvn">' + nameH(p) + '</div><img class="pv" src="' + SHOT.d + '" alt=""><div class="dact"><button type="button" class="btn" data-cam="' + p.pid + '">' + ic('cam') + T('retake') + '</button><button type="button" class="btn pri" id="useIt">' + ic('ok') + T('use') + '</button></div>');
+  box('<h3>' + T('preH') + '</h3><div class="pvn">' + nameH(p) + '</div><img class="pv" src="' + SHOT.d + '" alt=""><div class="dact"><button type="button" class="btn" ' + (file ? 'data-file' : 'data-cam') + '="' + p.pid + '">' + ic(file ? 'up' : 'cam') + T(file ? 'fileA' : 'retake') + '</button><button type="button" class="btn pri" id="useIt">' + ic('ok') + T('use') + '</button></div>');
   $('#useIt').addEventListener('click', () => { const s = SHOT; SHOT = null; closeBox(); if (s) savePhoto(s.pid, s.d) });
-});
+}));
 /* photos are made smaller: at most 1,400 pixels, about 150–400 KB (one Firestore document can hold 1 MB) */
 function shrink(f) { return new Promise((ok, no) => { const u = URL.createObjectURL(f), im = new Image(); im.onload = () => { URL.revokeObjectURL(u); let w = 1400, q = .82, d = ''; for (let i = 0; i < 7; i++) { const k = Math.min(1, w / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); d = c.toDataURL('image/jpeg', q); if (d.length < 550000) break; w *= .85; q -= .04 } d.length < 900000 ? ok(d) : no(new Error(T('badF'))) }; im.onerror = () => { URL.revokeObjectURL(u); no(new Error(T('badF'))) }; im.src = u }) }
 
@@ -706,9 +713,10 @@ function renderRep() {
 /* ============================ taps and typing ============================ */
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-cam]'); if (c) return openCam(+c.dataset.cam);
+  const f = e.target.closest('[data-file]'); if (f) return openCam(+f.dataset.file, true);
   const a = e.target.closest('[data-a]'); if (a) { const id = +a.dataset.pid, p = X.byId.get(id); if (!p) return; return void ({copy: () => copyTx(p.bc), dl: () => dlOne(id), again: () => askAgain(id), up: () => markUp(id), un: () => unUp(id)})[a.dataset.a]() }
   const b = e.target.closest('#main button'); if (!b) return; const d = b.dataset;
-  if (d.ts != null) { TF.st = d.ts; TF.g = ''; TF.d = today(); TF.n = 30 } else if (d.td != null) { TF.d = d.td; TF.n = 30 } else if (d.tk != null) { TF.stk = d.tk; TF.n = 30 } else if (d.g != null) { TF.g = d.g; TF.n = 30; render(); return window.scrollTo(0, 0) }
+  if (d.ts != null) { TF.st = d.ts; TF.g = ''; TF.d = today(); TF.n = 30 } else if (d.td != null) { TF.d = d.td; TF.n = 30 } else if (d.g != null) { TF.g = d.g; TF.n = 30; render(); return window.scrollTo(0, 0) }
   else if (d.us != null) { UF.st = d.us; UF.g = ''; UF.n = 12 } else if (d.ug != null) { UF.g = d.ug; UF.n = 12 } else if (d.rs != null) RF.st = d.rs; else if (d.day != null) RF.d = d.day; else if (d.d != null) RF.d = addD(RF.d, +d.d)
   else if (d.more != null) { TF.n += 30; UF.n += 12 } else if (d.scan != null) return openScan(); else if (b.id === 'zipB') return void dlZip(); else return;
   render();
@@ -720,7 +728,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id
 function gotCode(c) {
   const p = byCode(c); if (!p) return toast(T('notFound') + ': ' + c, true); if (p.img) { TF.q = ''; render(); return toast(p.name + ' ' + T('hasPic')) }
   const s = stOf(p); TF.q = ''; TF.g = ''; render();
-  box('<h3>' + esc(p.name) + '</h3><div class="hint">' + esc(p.bc) + ' · ' + esc(gN(p.group)) + '</div><div class="tags">' + (s === 'todo' ? '' : tagH({s, j: JOBS.get(p.pid)})) + '</div><div class="dact">' + (s === 'upd' ? '<button type="button" class="btn" data-close>' + T('close') + '</button>' : '<button type="button" class="btn pri" data-cam="' + p.pid + '">' + ic('cam') + T(s === 'todo' ? 'takeB' : 'retake') + '</button>') + '</div>');
+  box('<div class="pvn">' + nameH(p) + '<span class="stx">' + esc(gN(p.group)) + '</span></div><div class="tags">' + (s === 'todo' ? '' : tagH({s, j: JOBS.get(p.pid)})) + '</div>' + (s === 'upd' ? '<div class="dact"><button type="button" class="btn" data-close>' + T('close') + '</button></div>' : shotB(p, s)));
 }
 /* scan with the phone's camera, on phones whose browser can read barcodes (Chrome on Android) */
 async function openScan() {
@@ -740,16 +748,20 @@ const kSet = async (k, v) => { try { const d = await idb(); d.transaction('kv', 
 const J = (s, d) => { try { return JSON.parse(s) } catch (e) { return d } };
 function setProds(L, t) { const seen = new Set(); L = L.filter(i => !seen.has(i.pid) && seen.add(i.pid)); X.prods = L; X.byId = new Map(L.map(i => [i.pid, i])); prodAt = t; dirty() }
 async function loadProds(m) {
-  const base = m.imgBase || POS_IMG, ds = await Promise.all(Array.from({length: m.prodChunks || 0}, (_, i) => fdb.collection('pos').doc('prod_' + pad4(i)).get())), L = [];
+  const base = m.imgBase || POS_IMG, ds = await Promise.all(Array.from({length: m.prodChunks || 0}, (_, i) => fdb.collection('pos').doc('prod_' + pad4(i)).get())), L = [], seen = new Set();
+  const A = ds.flatMap(d => J(d.exists ? d.data().j : '[]', [])).filter(p => p && p.i != null && p.n && !seen.has(p.i) && seen.add(p.i)), by = new Map(A.map(p => [p.i, p])), big = {}, same = {};
+  /* a carton code points to its piece (bp) and says how many pieces it holds (x); the biggest one is the full carton, unless the name says more, like (1x12) */
+  A.forEach(p => { if (p.bp) big[p.bp] = Math.max(big[p.bp] || 1, p.x || 1); else if (!p.off) { const k = norm(p.n); same[k] = (same[k] || 0) + 1 } });
+  const kind = p => { if (!p.bp) return same[norm(p.n)] > 1 ? 'dup' : 'piece'; const x = p.x || 1, k = (by.get(p.bp) || {}).k || p.k || 0, full = k >= big[p.bp] ? k : big[p.bp]; return x < 2 ? 'piece' : x === full ? 'ctn' : x * 2 === full ? 'half' : 'pack' };
   /* promos and delivery are only buttons in the POS, and products that are not sold any more need no picture */
-  ds.forEach(d => J(d.exists ? d.data().j : '[]', []).forEach(p => { if (!p || p.i == null || !p.n || p.off || /^\s*(promo|delivery)/i.test(p.n)) return;
-    L.push({pid: p.i, bc: String(p.c || ''), bc2: p.b ? String(p.b) : '', name: p.n, group: p.g || '', img: p.m ? (/^https?:/i.test(p.m) ? p.m : base + p.m) : ''}) }));
-  setProds(L, m.prodAt); prodLive = true; kSet('phprods', {at: m.prodAt, L});
+  A.forEach(p => { if (p.off || /^\s*(promo|delivery)/i.test(p.n)) return;
+    L.push({pid: p.i, bc: String(p.c || ''), bc2: p.b ? String(p.b) : '', name: p.n, group: p.g || '', bp: p.bp || 0, x: p.bp ? p.x || 1 : 1, kind: kind(p), fam: (by.get(p.bp) || p).n, img: p.m ? (/^https?:/i.test(p.m) ? p.m : base + p.m) : ''}) });
+  setProds(L, m.prodAt); prodLive = true; kSet('phprods2', {at: m.prodAt, L});
 }
 const pad4 = i => String(i).padStart(4, '0');
 const pErr = e => { X.err = e && e.code === 'permission-denied' ? 'This user cannot read the POS data. Ask a General Manager.' : (e && e.message) || 'Unknown error'; later() };
 async function start() {
-  const p = await kGet('phprods'); if (p && p.L && p.L.length) setProds(p.L, p.at); later();
+  const p = await kGet('phprods2'); if (p && p.L && p.L.length) setProds(p.L, p.at); later();
   un.push(fdb.collection('pos').doc('meta').onSnapshot(async d => {
     const m = X.meta = d.exists ? d.data() : {}; X.err = d.exists ? '' : 'The POS sync has not run yet.'; setOuts();
     try { if (m.prodAt && m.prodAt !== prodAt) await loadProds(m); else if (m.prodAt) prodLive = true } catch (e) { if (!X.prods) return pErr(e) }
