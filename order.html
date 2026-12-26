@@ -222,6 +222,8 @@ button.nm:hover{color:var(--ac-tx,var(--ac)));text-decoration:underline;text-und
 .nbP{display:flex;align-items:center;gap:12px;margin:12px 0}.nbL{display:grid;gap:8px}.nbL+p{margin-top:12px}
 .nbO{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 14px;border:1.5px solid var(--ln);border-radius:14px;background:#fff;font:inherit;font-size:16px;color:var(--ink);text-align:left;cursor:pointer}.nbO b{flex:1;font-variant-numeric:tabular-nums}.nbO i{width:18px;height:18px;border:2px solid #98A2B3;border-radius:50%;flex:none}.nbO em{display:none;font-style:normal;padding:0 10px;border-radius:999px;background:#EAF7EF;color:#1F6B40;font-size:12.5px;font-weight:700;line-height:24px}
 .nbO[aria-checked=true]{border-color:#2A9D9F;background:#F0FAFA}.nbO[aria-checked=true] i{border:6px solid #2A9D9F}.nbO[aria-checked=true] em{display:block}
+.sgPv{display:flex;align-items:center;justify-content:center;height:110px;margin-top:10px;border:1.5px dashed var(--ln);border-radius:14px;background:#fff;color:var(--mut);font-size:14px}.sgPv img{max-height:80px;max-width:85%}
+#sgTbl img{display:block;height:38px;max-width:140px;object-fit:contain}
 .sp{display:block;font-size:12.5px;color:#1D2939;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:280px}
 .sp.none{color:var(--wn)}
 .pill{display:inline-flex;align-items:center;gap:6px;height:25px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap;background:var(--line2);color:#475467}
@@ -453,7 +455,7 @@ body.hasbar .toast{bottom:92px}
   #oDet .dh .r .btn{flex:0 0 auto;height:48px;padding:0 14px;font-size:15px;white-space:nowrap}
   #oDet .dh .r .btn.pri,#oDet .dh .r .btn.pic1{flex:1 1 auto;min-width:0}
   /* More and Picture: the icon above its name, so the main button has room for its words */
-  #oDet .dh .r #moBtn,#oDet .dh .r .btn[data-d=pic]:not(.pic1){flex-direction:column;gap:1px;width:62px;padding:0;font-size:12px;line-height:1.2;border-radius:16px}
+  #oDet .dh .r #moBtn,#oDet .dh .r .btn[data-d=pic]:not(.pic1),#oDet .dh .r .btn[data-d=appr]{flex-direction:column;gap:1px;width:62px;padding:0;font-size:12px;line-height:1.2;border-radius:16px}
   #oDet .dh .r .btn.pri{padding:0 10px}
   #oDet .dh .moW{display:block;position:relative;flex:none}
   #oDet .moW .dd{top:auto;bottom:calc(100% + 12px);left:0;min-width:230px;border-radius:16px}
@@ -504,6 +506,12 @@ body.hasbar .toast{bottom:92px}
 .po .poSg{display:flex;justify-content:space-between;margin-top:88px;break-inside:avoid}
 .po .poSg div{width:55mm;border-top:1px solid #1D2939;padding-top:6px;font-size:11.5px;text-align:center}
 .po .poSg span{display:block;color:#667085}
+.po .poSg.sg{margin-top:22px}
+.po .poSg.sg>div{border-top:0;padding-top:0}
+.po .poSg.sg .sgI{display:flex;align-items:flex-end;justify-content:center;width:auto;height:62px;padding:0 0 7px;border-top:0;border-bottom:1px solid #1D2939;margin-bottom:6px}
+.po .poSg.sg img{display:block;height:49px;width:auto;max-width:50mm;object-fit:contain}
+.po .poSg.sg b{display:block;font-size:12.5px;color:#1D2939}.po .poSg.sg .sgI+b{font-size:13px}
+.po .poSg.sg span{margin-top:1px}.po .poSg.sg .sgD{margin-top:3px;color:#1D2939}
 .po table.poW{width:100%;border-collapse:collapse}
 .po table.poW>thead>tr>td,.po table.poW>tbody>tr>td,.po table.poW>tfoot>tr>td{padding:0 14mm;border:0}
 .po .poSp{height:12mm}
@@ -898,6 +906,9 @@ table.lsx tr.lsL .sll{border:1px solid var(--ln);border-radius:12px;overflow:hid
     <div class="card mt"><div class="sec"><h3>Storage limits<span class="km" style="font-weight:500;font-size:14px;color:var(--mut);margin-left:8px">ទំហំឃ្លាំង</span></h3><div class="r"><button type="button" class="btn" id="cAdd"><svg class="i"><use href="#i-plus"/></svg>Add limit</button></div></div>
       <p style="margin:0 18px;color:var(--mut);font-size:14px">The most cartons an outlet can hold, for a product group (for example diapers) or one product. Stock + coming + the new order must fit, so a suggestion is cut when there is no room.</p>
       <div class="tw sc"><table class="t cpT" id="cTbl"></table></div></div>
+    <div class="card mt" id="sgCard" hidden><div class="sec"><h3>PO signatures<span class="km" style="font-weight:500;font-size:14px;color:var(--mut);margin-left:8px">ហត្ថលេខា</span></h3><div class="r"><button type="button" class="btn" id="sgAdd"><svg class="i"><use href="#i-plus"/></svg>Add signature</button></div></div>
+      <p style="margin:0 18px;color:var(--mut);font-size:14px">Prepared by is the person who created the PO. Approved by appears after a General Manager presses Approve on the PO.</p>
+      <div class="tw sc"><table class="t" id="sgTbl"></table></div></div>
     <div class="card gr mt"><div class="sec"><h3>Suppliers</h3><div class="qs"><svg class="i"><use href="#i-search"/></svg><input type="search" id="rQ" placeholder="Search supplier" aria-label="Search supplier" autocomplete="off"></div><div class="r"><button type="button" class="btn" id="rAdd"><svg class="i"><use href="#i-plus"/></svg>Add supplier</button></div></div>
       <div class="tw sc"><table class="t" id="rTbl"></table></div></div>
   </section>
@@ -1265,7 +1276,7 @@ function newDrafts(groups) {
   const day = today(), yy = day.slice(2, 4); let no = [...ORD.values()].filter(o => newN(o.no) && o.no.startsWith(yy)).reduce((a, o) => Math.max(a, +o.no.slice(2)), 0);
   const made = [], now = Date.now();
   groups.sort((a, b) => (a[0] || '\uffff').localeCompare(b[0] || '\uffff')).forEach(([sup, lines, br], i) => { no++; const id = now.toString(36) + i + Math.random().toString(36).slice(2, 6);
-    made.push({id, no: yy + String(no).padStart(4, '0'), sup, br, st: 'draft', at: now + i, by: uid(), exp: addD(day, ruleOf(sup).lt), note: '', lines: lines.sort((a, b) => a.n.localeCompare(b.n))}) });
+    made.push({id, no: yy + String(no).padStart(4, '0'), sup, br, st: 'draft', at: now + i, by: uid(), bi: (ME && ME.id) || '', exp: addD(day, ruleOf(sup).lt), note: '', lines: lines.sort((a, b) => a.n.localeCompare(b.n))}) });
   made.forEach(o => { ORD.set(o.id, o); fdb.collection('orders').doc(o.id).set(o).catch(dErr) });
   dirty(); return made;
 }
@@ -1327,7 +1338,9 @@ function addToDraft(o, lines, br) {
 }
 /* the products of a closed PO that other POs or approved shop lists already bring to the same shops */
 const dupO = o => o.lines.map(l => { const B = Object.keys(l.q).filter(b => +l.q[b] > 0); return {l, q: sumQ(l.q), S: B.length ? openPOs(l.pid, B).concat(openLists(l.pid, B)) : []} }).filter(x => x.S.length);
-async function saveO(o, ch) { Object.assign(o, ch); o.upd = Date.now(); ORD.set(o.id, o); dirty(); render(); try { await fdb.collection('orders').doc(o.id).set(Object.assign({}, ch, {upd: o.upd}), {merge: true}) } catch (e) { dErr(e) } }
+/* an approved PO that is changed afterwards must be approved again */
+async function saveO(o, ch) { const re = o.ap && !('ap' in ch) && !ch.st && ('lines' in ch || 'sup' in ch || 'note' in ch); if (re) { ch = Object.assign({}, ch, {ap: DEL()}); setTimeout(() => toast('The PO changed, so it must be approved again'), 50) }
+  Object.assign(o, ch); if (re || ch.ap === null) delete o.ap; if (ch.ap === null) ch = Object.assign({}, ch, {ap: DEL()}); o.upd = Date.now(); ORD.set(o.id, o); dirty(); render(); try { await fdb.collection('orders').doc(o.id).set(Object.assign({}, ch, {upd: o.upd}), {merge: true}) } catch (e) { dErr(e) } }
 function oRows() { return [...ORD.values()].filter(o => mayO(o) && (OUT === 'ALL' || OUTS.length < 2 || forB(o, OUT))).sort((a, b) => b.at - a.at) }
 const oIn = (o, k) => { const s = eff(o); return k === 'all' || (k === 'open' ? ['draft', 'ordered', 'part'].includes(s) : k === 'late' ? isLate(o) : k === 'ordered' ? s === 'ordered' || s === 'part' : s === k) };
 function renderOrders() {
@@ -1349,7 +1362,7 @@ function renderOrders() {
   const L = A.filter(x => oIn(x, OF.st)).sort((a, b) => OF.st === 'ordered' ? isLate(b) - isLate(a) : 0), c = can('od.cost'); $('#oCnt').innerHTML = ordOk ? pl(L.length, 'order') + (OF.sup ? '<span class="onPh"> · ' + esc(OF.sup === '-' ? 'No supplier' : OF.sup) + '</span>' : '') : '';
   if (!L.length) { $('#oTbl').innerHTML = '<tbody><tr style="display:table-row"><td class="emp" style="cursor:default;text-align:center!important">' + (ordOk ? ic('file') + (OUT !== 'ALL' && OUTS.length > 1 ? '<b>No orders for ' + esc(OUT) + ' here</b>' + allOut() : '<b>No orders here</b>Tick products in Suggest order, then press Create order.') : ic('clock') + '<b>Loading…</b>') + '</td></tr></tbody>'; return }
   $('#oTbl').innerHTML = '<thead><tr><th>Order</th><th>Supplier</th><th>Outlet</th><th>Status</th><th>Deliver by</th><th class="n">Products</th><th class="n">Pieces</th>' + (c ? '<th class="n">Amount</th>' : '') + '</tr></thead><tbody>' +
-    L.map(x => [x, vO(x)]).map(([x, V]) => '<tr data-o="' + x.id + '"><td><span class="ono">' + esc(x.no) + '</span><small>' + at(x.at) + ' · ' + esc(x.by) + '</small></td><td><b class="v">' + esc(x.sup || 'No supplier') + '</b></td><td data-l="Outlet">' + x.br.map(b => '<span style="white-space:nowrap">' + esc(b) + '</span>').join(', ') + '</td><td>' + oPill(x) + dlvH(x) + '</td><td data-l="Deliver by">' + (dmy(x.exp) || '–') + '</td><td class="n" data-l="Products">' + V.lines.length + '</td><td class="n" data-l="Pieces">' + nf(oPcs(V)) + '</td>' + (c ? '<td class="n" data-l="Amount"><b class="v">' + (oAmt(V) ? usd(oAmt(V)) : '–') + '</b></td>' : '') + '</tr>').join('') + '</tbody>';
+    L.map(x => [x, vO(x)]).map(([x, V]) => '<tr data-o="' + x.id + '"><td><span class="ono">' + esc(x.no) + '</span><small>' + at(x.at) + ' · ' + esc(x.by) + '</small>' + (x.ap ? '<span class="xt adT">Approved</span>' : '') + '</td><td><b class="v">' + esc(x.sup || 'No supplier') + '</b></td><td data-l="Outlet">' + x.br.map(b => '<span style="white-space:nowrap">' + esc(b) + '</span>').join(', ') + '</td><td>' + oPill(x) + dlvH(x) + '</td><td data-l="Deliver by">' + (dmy(x.exp) || '–') + '</td><td class="n" data-l="Products">' + V.lines.length + '</td><td class="n" data-l="Pieces">' + nf(oPcs(V)) + '</td>' + (c ? '<td class="n" data-l="Amount"><b class="v">' + (oAmt(V) ? usd(oAmt(V)) : '–') + '</b></td>' : '') + '</tr>').join('') + '</tbody>';
 }
 $('#oSt').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b) { OF.st = b.dataset.st; renderOrders(); oShut() } });
 pickOn($('#oSup'), v => { OF.sup = v; renderOrders(); oShut() });
@@ -1380,14 +1393,15 @@ function renderDet(o) {
   const b = (k, i, l, cls) => '<button type="button" class="btn ' + (cls || '') + '" data-d="' + k + '">' + (i ? ic(i) : '') + l + '</button>';
   /* the other buttons of this order: side by side on a computer, under More on a phone */
   const acts = !mk ? [] : o.st === 'draft' ? [['del', 'trash', 'Delete', 1]] : o.st === 'ordered' ? (isGM() ? [['draft', 'undo', 'Back to draft']] : []).concat([['cancel', 'ban', 'Cancel order', 1]]) : [['reopen', 'undo', 'Reopen']];
+  const apv = isGM() && (o.st === 'draft' || o.st === 'ordered'); if (apv && o.ap) acts.unshift(['unap', 'undo', 'Remove approval']);
   const mi = x => '<button type="button" class="dd-i' + (x[3] ? ' red' : '') + '" data-d="' + x[0] + '">' + ic(x[1]) + x[2] + '</button>';
   /* boxes under a product on a phone: two or three beside each other */
   const nc = V.br.length + (multi ? 1 : 0) + (recv ? 1 : 0) + (c ? 2 : 0), c2 = nc === 2 || nc === 4 ? 'c2' : '', recT = rest.length ? 'In POS, all shops' : 'In POS';
   const fo = document.activeElement && $('#oDet').contains(document.activeElement) ? document.activeElement.dataset.f : '';
-  $('#oDet').innerHTML = '<div class="bk" style="margin-bottom:14px"><a class="btn sm" href="#orders">‹ All orders</a></div>' + (rest.length ? '<p class="lsOth">' + rest.map(esc).join(' and ') + (rest.length > 1 ? ' are' : ' is') + ' also in this PO.' + allOut() + '</p>' : '') + '<div class="card gr"><div class="dh"><div><h2>' + esc(o.no) + oPill(o) + '</h2>' + dlvH(o, 1) + '<div class="meta"><span>Created <b>' + at(o.at) + '</b></span><span>By <b>' + esc(o.by) + '</b></span>' + (o.oat ? '<span>Ordered <b>' + at(o.oat) + '</b></span>' : '') + (o.dat ? '<span>Received <b>' + at(o.dat) + '</b></span>' : '') + '</div></div>' +
+  $('#oDet').innerHTML = '<div class="bk" style="margin-bottom:14px"><a class="btn sm" href="#orders">‹ All orders</a></div>' + (rest.length ? '<p class="lsOth">' + rest.map(esc).join(' and ') + (rest.length > 1 ? ' are' : ' is') + ' also in this PO.' + allOut() + '</p>' : '') + '<div class="card gr"><div class="dh"><div><h2>' + esc(o.no) + oPill(o) + '</h2>' + dlvH(o, 1) + '<div class="meta"><span>Created <b>' + at(o.at) + '</b></span><span>By <b>' + esc(o.by) + '</b></span>' + (o.oat ? '<span>Ordered <b>' + at(o.oat) + '</b></span>' : '') + (o.dat ? '<span>Received <b>' + at(o.dat) + '</b></span>' : '') + (o.ap ? '<span>Approved <b>' + at(o.ap.t) + '</b> by <b>' + esc(o.ap.n || '') + '</b></span>' : '') + '</div></div>' +
     '<div class="mSum"><span>' + pl(V.lines.length, 'product') + '</span><span>' + poSum(V, V.br) + '</span>' + (c && oAmt(V) ? '<span>' + usd(oAmt(V)) + '</span>' : '') + '</div>' +
     '<div class="r"><div class="moW"><button type="button" class="btn" id="moBtn" aria-expanded="' + moO + '" aria-controls="moDd">' + ic('dots') + 'More</button><div class="dd" id="moDd"' + (moO ? '' : ' hidden') + '>' + EXP3.map(mi).join('') + (acts.length ? '<hr>' + acts.map(mi).join('') : '') + '</div></div>' + acts.map(x => b(x[0], x[1], x[2], 'onPc ' + (x[3] ? 'dang' : ''))).join('') +
-    '<div class="exw onPc"><button type="button" class="btn" id="exBtn" aria-expanded="' + exO + '" aria-controls="exDd">' + ic('down') + 'Export<svg class="i car"><use href="#i-car"/></svg></button><div class="dd" id="exDd"' + (exO ? '' : ' hidden') + '>' + EXP3.map(mi).join('') + '</div></div>' + b('pic', 'img', 'Picture', mk && (o.st === 'draft' || o.st === 'ordered') ? '' : 'pic1') + (mk && o.st === 'draft' ? b('order', 'ok', 'Mark as ordered', 'pri') : '') + (mk && o.st === 'ordered' ? b('done', 'ok', 'Mark as received', 'pri') : '') + '</div></div>' +
+    '<div class="exw onPc"><button type="button" class="btn" id="exBtn" aria-expanded="' + exO + '" aria-controls="exDd">' + ic('down') + 'Export<svg class="i car"><use href="#i-car"/></svg></button><div class="dd" id="exDd"' + (exO ? '' : ' hidden') + '>' + EXP3.map(mi).join('') + '</div></div>' + b('pic', 'img', 'Picture', mk && (o.st === 'draft' || o.st === 'ordered') ? '' : 'pic1') + (apv && !o.ap ? b('appr', 'ok', 'Approve') : '') + (mk && o.st === 'draft' ? b('order', 'ok', 'Mark as ordered', 'pri') : '') + (mk && o.st === 'ordered' ? b('done', 'ok', 'Mark as received', 'pri') : '') + '</div></div>' +
     '<div class="df"><label class="fld">Supplier' + (ed ? '<input class="in" data-f="sup" list="supDl" autocomplete="off" value="' + esc(o.sup) + '" placeholder="Supplier">' : '<div class="tx">' + esc(o.sup || 'No supplier') + '</div>') + '</label><label class="fld">Deliver by' + (mk && (ed || o.st === 'ordered') ? '<input class="in" type="date" data-f="exp" value="' + esc(o.exp || '') + '">' : '<div class="tx">' + (dmy(o.exp) || '–') + '</div>') + '</label><div class="fld">Outlet<div class="tx">' + V.br.map(esc).join(' + ') + '</div></div><label class="fld' + (ed || o.note ? '' : ' no') + '">Note' + (ed ? '<input class="in" data-f="note" maxlength="200" value="' + esc(o.note || '') + '" placeholder="For the supplier">' : '<div class="tx" style="font-weight:400">' + (esc(o.note) || '–') + '</div>') + '</label></div>' +
     '<div class="tw sc"><table class="t"><thead><tr><th>Product</th>' + (sw ? '<th class="ubC">Order in</th>' : '') + V.br.map(x => '<th class="n">' + esc(x) + '</th>').join('') + (multi ? '<th class="n">Total</th>' : '') + (recv ? '<th class="n">Received<br>in POS' + (rest.length ? '<br><small>all shops</small>' : '') + '</th>' : '') + (c ? '<th class="n">Last cost</th><th class="n">Amount</th>' : '') + (ed ? '<th></th>' : '') + '</tr></thead><tbody>' +
     V.lines.map((l, n) => { const i = l.ix == null ? n : l.ix, T = sumQ(l.q), TA = sumQ(o.lines[i].q), it = X.byId.get(l.pid) || {name: l.n, pid: l.pid}, u = l.k > 1 ? lU(o, l) : 'pcs', two = sw && l.k > 1;
@@ -1450,6 +1464,8 @@ $('#oDet').addEventListener('click', async e => {
     case 'del': { const v = await ask('Delete draft ' + o.no + '?', restTx(o, 'deleted') + 'It is removed for everyone.', [{v: 1, label: 'Delete', cls: 'dang'}, {v: 0, label: 'Cancel'}]); if (v) { ORD.delete(o.id); dirty(); fdb.collection('orders').doc(o.id).delete().catch(dErr); go('orders'); toast(o.no + ' deleted') } break }
     case 'copy': if (await copyTx(msgOf(o))) askSent(o.id); break;
     case 'xls': if (xlsOrder(o)) askSent(o.id); break;
+    case 'appr': approveO(o); break;
+    case 'unap': if (isGM()) { saveO(o, {ap: null}); toast('Approval removed') } break;
     case 'print': printO(o, () => askSent(o.id)); break;
     case 'pic': picO(o); break;
   }
@@ -1498,6 +1514,46 @@ async function copyTx(t) {
   try { await navigator.clipboard.writeText(t) } catch (e) { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove() }
   toast('Copied. Paste it in Telegram to the supplier.'); return true;
 }
+/* ---- signatures on the PO ----
+   Kept in Firestore (posigns/<user id>: n name, r position, d picture), never in this public repository.
+   Prepared by = who created the order (bi); Approved by = the General Manager who pressed Approve (ap: i user, t time). Without an approval nothing about the approver is shown */
+let SIGNS = new Map(), USERS = [];
+const prepOf = o => { if (o.bi) return o.bi; const U = o.st === 'draft' ? USERS.filter(u => u.name === o.by) : []; return U.length === 1 ? U[0].id : '' };
+function signH(o) {
+  const P = SIGNS.get(prepOf(o)), A = o.ap && SIGNS.get(o.ap.i);
+  if (!P && !A) return '<div class="poSg"><div><span>Prepared by</span></div><div><span>Approved by</span></div></div>';
+  const one = (l, s, t) => '<div><b>' + l + '</b><div class="sgI">' + (s ? '<img src="' + esc(s.d) + '" alt="">' : '') + '</div>' + (s ? '<b>' + esc(s.n) + '</b><span>' + esc(s.r || '') + '</span><span class="sgD">Date: ' + dmy(ymd(t)) + '</span>' : '') + '</div>';
+  return '<div class="poSg sg">' + one('Prepared by', P, o.at) + (A ? one('Approved by', A, o.ap.t) : '') + '</div>';
+}
+async function approveO(o) {
+  if (!isGM()) return;
+  if (!SIGNS.has(ME.id)) { if (await ask('Add your signature first', 'It is saved once in Order rules, under PO signatures. Then you can approve POs.', [{v: 1, label: 'Open Order rules', cls: 'pri'}, {v: 0, label: 'Cancel'}])) go('rules'); return }
+  saveO(o, {ap: {i: ME.id, n: uid(), t: Date.now()}}); toast(o.no + ' approved. Your signature is on the PO') }
+/* a photo or picture of a signature: the paper becomes transparent, the ink dark blue, and the empty edges are cut off */
+function signPic(f) { return new Promise((ok, no) => { const u = URL.createObjectURL(f), im = new Image(), bad = m => { URL.revokeObjectURL(u); no(new Error(m)) };
+  im.onerror = () => bad('This file is not a picture. Use a PNG or JPG.');
+  im.onload = () => { const k = Math.min(1, 1200 / Math.max(im.width, im.height)), c = document.createElement('canvas'), w = c.width = Math.max(1, Math.round(im.width * k)), h = c.height = Math.max(1, Math.round(im.height * k)), g = c.getContext('2d', {willReadFrequently: true});
+    g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.drawImage(im, 0, 0, w, h); const D = g.getImageData(0, 0, w, h), p = D.data; let x0 = w, y0 = h, x1 = -1, y1 = -1;
+    for (let i = 0; i < p.length; i += 4) { const v = p[i] * .3 + p[i + 1] * .59 + p[i + 2] * .11, al = Math.max(0, Math.min(255, (215 - v) * 1.7)); p[i] = 18; p[i + 1] = 52; p[i + 2] = 71; p[i + 3] = al; if (al > 60) { const n = i / 4, x = n % w, y = (n - x) / w; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y } }
+    if (x1 < 0) return bad('No signature was found in this picture.'); g.putImageData(D, 0, 0);
+    const cw = x1 - x0 + 1, ch = y1 - y0 + 1, s = Math.min(1, 640 / cw, 320 / ch), o = document.createElement('canvas'); o.width = Math.max(1, Math.round(cw * s)); o.height = Math.max(1, Math.round(ch * s)); o.getContext('2d').drawImage(c, x0, y0, cw, ch, 0, 0, o.width, o.height);
+    const d = o.toDataURL('image/png'); if (d.length > 400000) return bad('This picture is too big. Cut it close to the signature.'); URL.revokeObjectURL(u); ok(d) };
+  im.src = u }) }
+function renderSigns() {
+  const c = $('#sgCard'); c.hidden = !isGM(); if (c.hidden) return;
+  const L = [...SIGNS.entries()]; $('#sgTbl').innerHTML = L.length ? '<thead><tr><th>Name on the PO</th><th>Signature</th><th>Login</th><th></th></tr></thead><tbody>' + L.map(([id, s]) => { const u = USERS.find(x => x.id === id); return '<tr><td><b class="v">' + esc(s.n) + '</b><small>' + esc(s.r || '') + '</small></td><td><img src="' + esc(s.d) + '" alt="Signature of ' + esc(s.n) + '"></td><td>' + esc(u ? u.name : 'Deleted user') + '</td><td class="n"><button type="button" class="btn sm" data-sg="' + esc(id) + '">Edit</button></td></tr>' }).join('') + '</tbody>' : '<tbody><tr><td><small>No signatures yet. The PO has empty lines to sign by hand.</small></td></tr></tbody>';
+}
+function openSign(id) {
+  if (!isGM()) return; const s = SIGNS.get(id) || {}, U = USERS.filter(u => u.id === id || (u.status !== 'inactive' && !SIGNS.has(u.id))).sort((a, b) => a.name.localeCompare(b.name)); let d = s.d || '';
+  box('<h3>' + (id ? 'Edit signature' : 'Add signature') + '</h3><form id="sgF"><label class="fld">Login of this person<select class="in" name="u" required' + (id ? ' disabled' : '') + '><option value="">Choose</option>' + U.map(u => '<option value="' + esc(u.id) + '"' + (u.id === id ? ' selected' : '') + '>' + esc(u.name) + '</option>').join('') + '</select></label><div class="g2"><label class="fld">Name on the PO<input class="in" name="n" maxlength="60" required autocomplete="off" value="' + esc(s.n || '') + '"></label><label class="fld">Position<input class="in" name="r" maxlength="60" autocomplete="off" value="' + esc(s.r || '') + '"></label></div><label class="fld" style="margin-top:12px">Picture of the signature (PNG or JPG)<input class="in" name="f" type="file" accept="image/*" style="padding-top:8px"></label><div class="sgPv" id="sgPv">' + (d ? '<img src="' + esc(d) + '" alt="">' : 'The signature shows here') + '</div><div class="dact">' + (id ? '<button type="button" class="btn dang" id="sgDel">Delete</button>' : '') + '<button type="button" class="btn" data-close>Cancel</button><button class="btn pri">Save</button></div></form>');
+  const F = $('#sgF');
+  F.u.addEventListener('change', () => { const u = USERS.find(x => x.id === F.u.value); if (u && !F.n.value) F.n.value = u.name });
+  F.f.addEventListener('change', async () => { const f = F.f.files[0]; if (!f) return; try { d = await signPic(f); if (F.isConnected) $('#sgPv').innerHTML = '<img src="' + d + '" alt="">' } catch (e) { F.f.value = ''; toast(e.message, true) } });
+  if (id) $('#sgDel').addEventListener('click', async () => { if (!await ask('Delete this signature?', 'It no longer shows on any PO picture or print you make.', [{v: 1, label: 'Delete', cls: 'dang'}, {v: 0, label: 'Cancel'}])) return; try { await fdb.collection('posigns').doc(id).delete(); toast('Signature deleted') } catch (e) { dErr(e) } });
+  F.addEventListener('submit', async e => { e.preventDefault(); const k = id || F.u.value, n = F.n.value.trim(); if (!k || !n) return; if (!d) return toast('Choose the picture of the signature', true); const v = {n, r: F.r.value.trim(), d, at: Date.now()}; closeBox(); try { await fdb.collection('posigns').doc(k).set(v); toast('Signature of ' + n + ' saved') } catch (er) { dErr(er) } });
+}
+$('#sgAdd').addEventListener('click', () => openSign(''));
+$('#sgTbl').addEventListener('click', e => { const b = e.target.closest('[data-sg]'); if (b) openSign(b.dataset.sg) });
 /* the parts of one outlet's purchase order, shared by the print and the pictures */
 function poBits(o, b) {
   const u = poU(o.sup), co = $('#bName').textContent, c = can('od.cost') && o.lines.some(l => l.c > 0);
@@ -1515,7 +1571,7 @@ function poBits(o, b) {
     row: i => { const l = L[i], T = +l.q[b]; return '<tr><td class="c">' + (i + 1) + '</td><td>' + esc(poBc(o, l)) + '</td><td>' + esc(l.n) + '</td><td class="c">' + (l.k > 1 ? nf(l.k) + ' pcs' : '–') + '</td><td class="n"><b>' + poQ(T, l.k, lU(o, l)) + '</b></td>' + (c ? '<td class="n">' + up(l) + '</td><td class="n">' + (l.c > 0 ? usd(poN(T, l.k, lU(o, l)) * per(l) * l.c) : '–') + '</td>' : '') + '</tr>' },
     tot: '<tr class="poTo"><td colspan="4"><b>Total</b> · ' + pl(L.length, 'product') + '</td><td class="n"><b>' + poTot(o, b) + '</b></td>' + (c ? '<td></td><td class="n"><b>' + usd(amt) + '</b></td>' : '') + '</tr>',
     end: '</tbody></table>',
-    foot: '<div class="poN"><h5>Note</h5>' + esc(o.note || '') + '</div><div class="poSg"><div><span>Prepared by</span></div><div><span>Approved by</span></div></div>'};
+    foot: '<div class="poN"><h5>Note</h5>' + esc(o.note || '') + '</div>' + signH(o)};
 }
 const poOuts = o => (oneB(o) ? [OUT] : o.br).filter(b => o.lines.some(l => +l.q[b] > 0));
 /* one printed purchase order per outlet: [outlet, html] */
@@ -1525,9 +1581,10 @@ function poPages(o) {
 }
 function printO(o, after) {
   $('#pr').innerHTML = poPages(o).map(x => x[1]).join('');
-  /* print once the logo has loaded, or it can be missing on the first print */
-  const t = document.title, im = $('#pr img'), go = () => { document.title = o.no + (o.sup ? ' ' + o.sup : ''); window.print(); document.title = t; if (after) setTimeout(after, 300) };
-  if (im && !im.complete) { im.onload = im.onerror = go } else go();
+  /* print once the logo and the signatures have loaded, or they can be missing on the first print */
+  const t = document.title, go = () => { document.title = o.no + (o.sup ? ' ' + o.sup : ''); window.print(); document.title = t; if (after) setTimeout(after, 300) };
+  const W = [...$('#pr').querySelectorAll('img')].filter(i => !i.complete); if (!W.length) return go();
+  Promise.all(W.map(i => new Promise(r => { i.onload = i.onerror = r }))).then(go);
 }
 /* Picture: each outlet's PO as A4 pictures (the same look as the printed PO) to copy and paste in Telegram, download or share */
 const A4W = 794, A4H = 1123, A4S = 2560 / 1123;   /* A4 (210 × 297 mm) at 96 dots per inch; the pictures are 1810 × 2560 pixels, the biggest Telegram keeps when a photo is sent in HD */
@@ -1649,7 +1706,7 @@ function renderRules() {
   if (!$('#rTop').contains(document.activeElement)) { const bx = (k, l) => '<input class="ni" type="number" inputmode="numeric" min="' + RT[k][0] + '" max="' + RT[k][1] + '" data-def="' + k + '" value="' + d[k] + '" aria-label="' + l + '">';
     const ln = (n, f, t, x) => '<div><b>Top <span' + (n > 1 ? ' id="rT2"' : '') + '>' + f + '</span> to</b> ' + bx(t, 'Last Top number, range ' + n) + ' <b>get</b> <span class="pc">+ ' + bx(x, 'Extra percent, range ' + n) + ' %</span></div>';
     $('#rTop').innerHTML = ln(1, 1, 't1', 'x1') + ln(2, d.t1 + 1, 't2', 'x2') + '<p>Uses the Top number of each outlet. New products (NPD) and products with their own safety days get no extra.</p>' }
-  renderCaps();
+  renderCaps(); renderSigns();
   if (!$('#rWk').contains(document.activeElement)) { const w = wkDef(), dsel = (k, l, s) => '<label>' + l + '<small>' + s + '</small><span class="u"><select class="ni" style="width:auto" data-wk="' + k + '">' + [1, 2, 3, 4, 5, 6, 0].map(d => '<option value="' + d + '"' + (w[k] === d ? ' selected' : '') + '>' + ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d] + '</option>').join('') + '</select></span></label>';
     $('#rWk').innerHTML = dsel('s', 'Staff send by', 'The shop staff send the list to the Store Manager') + dsel('m', 'Store Manager approves by', 'Then it goes to Lee') + dsel('l', 'Lee orders by', 'Lee, or the General Manager, creates the orders') +
       '<label>Time of day<small>For all three deadlines</small><span class="u"><select class="ni" style="width:auto" data-wk="h">' + Array.from({length: 25}, (_, h) => h).map(h => '<option value="' + h + '"' + ((w.h < 24 ? w.h : 24) === h ? ' selected' : '') + '>' + (h === 24 ? 'End of day (23:59)' : pad(h) + ':00') + '</option>').join('') + '</select></span></label>' }
@@ -2094,6 +2151,7 @@ async function start() {
   un.push(fdb.collection('asks').where('at', '>=', Date.now() - 90 * 864e5).onSnapshot(q => { ASK = q.docs.map(d => Object.assign({id: d.id}, d.data())); later(); renderTop() }, qErr));
   un.push(fdb.collection('deliveries').where('at', '>=', Date.now() - 180 * 864e5).onSnapshot(q => { DLV = q.docs.map(d => Object.assign({id: d.id}, d.data())); later() }, qErr));
   un.push(fdb.collection('shoplists').where('at', '>=', Date.now() - 120 * 864e5).onSnapshot({includeMetadataChanges: true}, q => { const first = !listLd; if (!q.metadata.fromCache) listLd = true; if (!q.docChanges().length && !first) return; LISTS = q.docs.map(d => Object.assign({id: d.id}, d.data())); dirty(); later() }, () => { listLd = true }));
+  un.push(fdb.collection('posigns').onSnapshot(q => { SIGNS = new Map(q.docs.map(d => [d.id, d.data()])); later() }, dErr));
   un.push(R.doc('products').onSnapshot(d => { const x = d.exists ? d.data().p || {} : {}; PR = x; dirty(); later() }, dErr));
   un.push(fdb.collection('orders').where('at', '>=', Date.now() - 180 * 864e5).onSnapshot({includeMetadataChanges: true}, q => { if (!q.metadata.fromCache) ordLd = true; if (ordOk && !q.docChanges().length) return; ORD = new Map(q.docs.map(d => [d.id, d.data()])); ordOk = true; dirty(); autoDone(); later() }, dErr));
   fdb.collection('suppliers').get().then(q => { RSUP = q.docs.map(d => (d.data() || {}).name).filter(Boolean); if (tab === 'rules') later() }).catch(() => {});
@@ -2124,7 +2182,7 @@ function boot() {
       if (!user || seen.size < 3) return;
       const L = [...users.values()], me = L.find(x => x.fbUid === user.uid) || (user.email === OWNER ? L.find(x => x.uid === 'babytown') : null);
       if (!me || me.status === 'inactive') { try { sessionStorage.setItem('fb_note', me ? 'This user is inactive. Ask a General Manager.' : 'This user is not set up yet. Ask a General Manager.') } catch (e) {} firebase.auth().signOut(); return }
-      ME = me; const r = roles.get(me.role), perms = me.role === 'gm' ? null : (r && r.perms) || []; HAS = p => !perms || perms.includes(p); ROLE = me.role === 'gm' ? 'General Manager' : r ? r.name || '' : '';
+      USERS = L; ME = me; const r = roles.get(me.role), perms = me.role === 'gm' ? null : (r && r.perms) || []; HAS = p => !perms || perms.includes(p); ROLE = me.role === 'gm' ? 'General Manager' : r ? r.name || '' : '';
       ACC = new Set(PAGES.map(p => p[0]).filter(t => can('app.order') && can('od.' + t)));
       $('#bName').textContent = cfg.company || 'Baby Town'; $('#bMark').textContent = initials(cfg.company || 'Baby Town');
       if (!ACC.size) { un.forEach(f => f()); un = []; started = false; $('#login').hidden = false; $('#lgMsg').textContent = 'Your privilege does not open Order. Ask a General Manager.'; $('#lgHome').hidden = false; $('#lgOut').hidden = false; return }
