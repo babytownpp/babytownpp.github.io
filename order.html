@@ -218,6 +218,10 @@ th input[type=checkbox]{accent-color:#344054}
 button.nm:hover{color:var(--ac-tx,var(--ac)));text-decoration:underline;text-underline-offset:3px}
 .bc{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
 .bc b{font-weight:600;color:var(--ink2)}.bc b,.bc .nw{white-space:nowrap}
+.nbT{display:inline-block;margin:0 0 0 2px;padding:0 8px;border:0;border-radius:999px;background:#EAF7EF;color:#1F6B40;font:inherit;font-size:11.5px;font-weight:700;line-height:20px;white-space:nowrap}.nbT.ask{background:#FFF4E5;color:#9A4B00}button.nbT{cursor:pointer}button.nbT:hover{filter:brightness(.96)}
+.nbP{display:flex;align-items:center;gap:12px;margin:12px 0}.nbL{display:grid;gap:8px}.nbL+p{margin-top:12px}
+.nbO{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 14px;border:1.5px solid var(--ln);border-radius:14px;background:#fff;font:inherit;font-size:16px;color:var(--ink);text-align:left;cursor:pointer}.nbO b{flex:1;font-variant-numeric:tabular-nums}.nbO i{width:18px;height:18px;border:2px solid #98A2B3;border-radius:50%;flex:none}.nbO em{display:none;font-style:normal;padding:0 10px;border-radius:999px;background:#EAF7EF;color:#1F6B40;font-size:12.5px;font-weight:700;line-height:24px}
+.nbO[aria-checked=true]{border-color:#2A9D9F;background:#F0FAFA}.nbO[aria-checked=true] i{border:6px solid #2A9D9F}.nbO[aria-checked=true] em{display:block}
 .sp{display:block;font-size:12.5px;color:#1D2939;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:280px}
 .sp.none{color:var(--wn)}
 .pill{display:inline-flex;align-items:center;gap:6px;height:25px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap;background:var(--line2);color:#475467}
@@ -1043,7 +1047,7 @@ function rowH(r, mk, multi, dec) {
   const it = r.it, q = qtyOf(r), on = SEL.has(r.pid), lasts = r.sug > 0 && r.ads > 0 ? (r.s + r.coming + r.lst + r.sug) / r.ads : 0;
   const neg = r.parts.some(p => p.raw < 0);
   return '<tr data-p="' + r.pid + '" class="s-' + r.st + (on ? ' tk' : '') + '">' + (mk ? '<td class="ck"><label><input type="checkbox" data-ck aria-label="Tick ' + esc(it.name) + '"' + (on ? ' checked' : '') + '></label></td>' : '') +
-    '<td class="pn"><div class="pc">' + picH(it) + '<div><button type="button" class="nm" data-open title="Show the calculation">' + esc(it.name) + '</button><span class="bc"><b>' + esc(it.bc) + '</b>' + bc2H(r.pid) + (r.pack > 1 ? ' · <span class="nw">1 ctn = ' + r.pack + ' pcs</span>' : '') + '</span><span class="sp' + (r.sup ? '' : ' none') + '">' + esc(r.sup || 'No supplier') + '</span></div></div></td>' +
+    '<td class="pn"><div class="pc">' + picH(it) + '<div><button type="button" class="nm" data-open title="Show the calculation">' + esc(it.name) + '</button><span class="bc">' + bcsH(r.pid, it.bc, true) + (r.pack > 1 ? ' · <span class="nw">1 ctn = ' + r.pack + ' pcs</span>' : '') + '</span><span class="sp' + (r.sup ? '' : ' none') + '">' + esc(r.sup || 'No supplier') + '</span></div></div></td>' +
     '<td class="stc"><span class="tp">' + (r.top ? '<b>Top ' + r.top + '</b>' : '') + abcH(r) + exH(r) + '</span><span class="pill p-' + (r.tag === 'Slow NPD' ? 'near' : r.st) + '"><i></i>' + (r.tag || STL[r.st]) + '</span>' + npdH(r) + xtH(r) + (r.lst > 0 ? '<span class="xt rq" title="Approved by the Store Manager and waiting in Shop lists, To order, so it is not suggested again">In shop list ' + askU(r.lst, r.pack) + '</span>' : '') + '</td>' +
     '<td class="n" data-l="Stock"><b class="v' + (r.s <= 0 ? ' red' : '') + '">' + nf(r.s) + '</b>' + (multi ? '<small>' + r.parts.map((p, i) => short(OUTS[i]) + ' ' + nf(p.s)).join(' · ') + '</small>' : '') + (neg ? '<small class="am">POS is negative</small>' : '') + (r.coming > 0 ? '<small class="cm">+' + nf(r.coming) + ' coming</small>' : '') + '</td>' +
     '<td class="n" data-l="Sold 30 days"><b class="v">' + nf(r.q30) + '</b><small>' + n2(r.a30) + ' / day</small></td>' +
@@ -1177,7 +1181,7 @@ function xNote(r) {
 function openProd(pid) {
   const r = rowOf(pid); if (!r) return; const O = outs(), P = r.parts, d = r.r, n30 = r.u30, n90 = r.u90, N = r.npd || r.ended, wk = r.npd && r.npd.day <= NPD.min ? ', first week' : '', pl0 = posLaunch(pid), ld = (PR[pid] || {}).ld || '', ed = can('od.rules'), m = P.length > 1, own = (PR[pid] || {}).sd;
   const tr = (l, f, c) => '<tr class="' + (c || '') + '"><td>' + l + '</td>' + P.map(p => '<td>' + f(p) + '</td>').join('') + '</tr>';
-  box('<div style="display:flex;gap:14px;align-items:center">' + picH(r.it) + '<div><h3 style="margin:0">' + esc(r.it.name) + '</h3><span class="bc"><b>' + esc(r.it.bc) + '</b>' + bc2H(r.pid) + '</span></div></div>' +
+  box('<div style="display:flex;gap:14px;align-items:center">' + picH(r.it) + '<div><h3 style="margin:0">' + esc(r.it.name) + '</h3><span class="bc">' + bcsH(r.pid, r.it.bc) + '</span></div></div>' +
     (N ? '<div class="npi"><b>' + (r.npd ? 'NPD · day ' + N.day + ' of ' + NPD.days : 'NPD ended') + '</b><span>Launched ' + dmy(N.d) + ' · ' + (r.npd ? 'ends ' : 'ended ') + dmy(N.end) + '</span></div>' : '') +
     '<table class="calc"><thead><tr><th>Calculation</th>' + O.map(b => '<th>' + esc(b) + '</th>').join('') + '</tr></thead><tbody>' +
     tr('Top and ABC class', p => '<b>' + (p.top ? 'Top ' + p.top : '–') + '</b> <span class="abc c' + p.cls + '">' + p.cls + '</span>') +
@@ -1199,7 +1203,7 @@ function openProd(pid) {
     const loc = {}; if (s && s !== posSup) loc.s = s; if (k !== (r.it.k || 1)) loc.k = k; if (on !== au) loc.x = on ? 1 : 0;
     const o0 = PR[pid] || {}, nl = f.no && f.no.checked ? 'no' : f.ld.value && f.ld.value !== pl0 ? f.ld.value : ''; if (nl) loc.ld = nl; v.ld = nl || DEL();
     if (f.sd.value !== '') v.sd = loc.sd = clampN(+f.sd.value, 0, 120); else v.sd = DEL();
-    if (nl === (o0.ld || '') && o0.nd && !(o0.nd === 'stop' && !on)) loc.nd = o0.nd; else if (o0.nd) v.nd = DEL();   /* a new launch date, or ordering again: the old decision is over */
+    if (nl === (o0.ld || '') && o0.nd && !(o0.nd === 'stop' && !on)) loc.nd = o0.nd; else if (o0.nd) v.nd = DEL(); if (o0.nb) loc.nb = o0.nb;   /* a new launch date, or ordering again: the old decision is over */
     QTY.delete(pid); SEL.delete(pid); if (Object.keys(loc).length) PR[pid] = loc; else delete PR[pid];
     closeBox(); dirty(); renderSuggest();
     try { await fdb.collection('order').doc('products').set({p: {[pid]: v}}, {merge: true}); toast('Saved') } catch (er) { dErr(er) }
@@ -1389,7 +1393,7 @@ function renderDet(o) {
     V.lines.map((l, n) => { const i = l.ix == null ? n : l.ix, T = sumQ(l.q), TA = sumQ(o.lines[i].q), it = X.byId.get(l.pid) || {name: l.n, pid: l.pid}, u = l.k > 1 ? lU(o, l) : 'pcs', two = sw && l.k > 1;
       /* one shop's quantity: the unit is in the box, the same in the other unit is under it */
       const cell = x => { const q = +l.q[x] || 0; return '<td class="n" data-l="' + esc(x) + '">' + (ed ? '<label class="qu"><input class="ni" type="number" min="0" step="1" inputmode="numeric" data-l="' + i + '" data-br="' + esc(x) + '" data-f="q' + i + esc(x) + '" value="' + poN(q, l.k, u) + '" aria-label="' + esc(x) + (u === 'ctn' ? ' cartons' : ' pieces') + '"><em>' + u + '</em></label>' + '<small>' + (othU(q, l.k, u) || '&nbsp;') + '</small>' : poCell(V, l, [x])) + '</td>' };
-      return '<tr class="' + c2 + '"><td class="pn"><div class="pc">' + picH(it) + '<div><span class="nm">' + esc(l.n) + '</span><span class="bc"><b>' + esc(l.bc) + '</b>' + bc2H(l.pid) + (l.k > 1 ? ' · <span class="nw">1 ctn = ' + l.k + ' pcs</span>' : '') + '</span>' + (two ? '<span class="ubP">' + uBtn(u, 'data-un="' + i + '"') + '</span>' : '') + (l.ad && o.st === 'draft' ? '<span class="xt adT">Added ' + at(l.ad) + '</span>' : '') + '</div></div></td>' + (sw ? '<td class="ubC">' + (two ? uBtn(u, 'data-un="' + i + '"') : 'pcs') + '</td>' : '') + V.br.map(cell).join('') + (multi ? '<td class="n" data-l="Total">' + poCell(V, l, V.br) + '</td>' : '') +
+      return '<tr class="' + c2 + '"><td class="pn"><div class="pc">' + picH(it) + '<div><span class="nm">' + esc(l.n) + '</span><span class="bc">' + bcsH(l.pid, l.bc, o.st === 'draft') + (l.k > 1 ? ' · <span class="nw">1 ctn = ' + l.k + ' pcs</span>' : '') + '</span>' + (two ? '<span class="ubP">' + uBtn(u, 'data-un="' + i + '"') + '</span>' : '') + (l.ad && o.st === 'draft' ? '<span class="xt adT">Added ' + at(l.ad) + '</span>' : '') + '</div></div></td>' + (sw ? '<td class="ubC">' + (two ? uBtn(u, 'data-un="' + i + '"') : 'pcs') + '</td>' : '') + V.br.map(cell).join('') + (multi ? '<td class="n" data-l="Total">' + poCell(V, l, V.br) + '</td>' : '') +
         (recv ? '<td class="n" data-l="' + recT + '"><b class="v" style="color:' + ((g[l.pid] || 0) >= TA ? 'var(--ok)' : g[l.pid] ? 'var(--wn)' : 'var(--mut)') + '">' + nf(g[l.pid] || 0) + ' pcs</b></td>' : '') + (c ? '<td class="n" data-l="Last cost">' + (l.c ? usd(l.c) : '–') + '</td><td class="n" data-l="Amount"><b class="v">' + (l.c ? usd(T * l.c) : '–') + '</b></td>' : '') + (ed ? '<td class="n rmC"><button type="button" class="x" data-rm="' + i + '" title="Remove" aria-label="Remove">' + ic('x') + '</button></td>' : '') + '</tr>' }).join('') +
     '<tr class="sumr ' + c2 + '"><td>' + pl(V.lines.length, 'product') + '</td>' + (sw ? '<td class="ubC"></td>' : '') + V.br.map(x => '<td class="n" data-l="' + esc(x) + '">' + poTot(V, x) + (multi ? '' : sumP) + '</td>').join('') + (multi ? '<td class="n" data-l="Total">' + poSum(V, V.br) + sumP + '</td>' : '') + (recv ? '<td class="n" data-l="' + recT + '">' + nf(V.lines.reduce((a, l) => a + (g[l.pid] || 0), 0)) + ' pcs</td>' : '') + (c ? '<td></td><td class="n" data-l="Amount">' + (oAmt(V) ? usd(oAmt(V)) : '–') + '</td>' : '') + (ed ? '<td></td>' : '') + '</tr></tbody></table></div></div>';
   if (exO) exSet(true);
@@ -1406,7 +1410,7 @@ $('#oDet').addEventListener('change', e => {
   if (t.dataset.f) saveO(o, {[t.dataset.f]: t.value.trim()});
 });
 /* the pieces saved are the pieces on the PO, so the app counts as coming what the supplier will deliver */
-function markO(o) { const L = o.lines.map(l => fullL(o, l)).filter(l => sumQ(l.q) > 0); if (!L.length) return toast('Every quantity is 0.', true); saveO(o, {st: 'ordered', oat: Date.now(), lines: L}); doneReqs(o, L); toast(o.no + ' is ordered. Its pieces now count as coming.') }
+function markO(o) { const L = o.lines.map(l => fullL(o, l)).filter(l => sumQ(l.q) > 0).map(l => { const c = nbOf(l.pid); l = Object.assign({}, l); if (c && c !== l.bc) l.pb = c; else delete l.pb; return l }); if (!L.length) return toast('Every quantity is 0.', true); saveO(o, {st: 'ordered', oat: Date.now(), lines: L}); doneReqs(o, L); toast(o.no + ' is ordered. Its pieces now count as coming.') }
 /* a draft was just copied, printed or shared (or Mark as ordered was pressed while only one of its shops is shown): ask if it went to the supplier, so a sent PO does not stay a draft */
 async function askSent(id, btn) {
   let o = ORD.get(id); if (!o || o.st !== 'draft' || !can('od.make')) return;
@@ -1452,9 +1456,26 @@ $('#oDet').addEventListener('click', async e => {
 });
 /* the PO goes to the supplier in cartons; a supplier set to pieces in Order rules (TBW-Tunsay Baby by default) gets pieces */
 const poU = sup => { const u = (RULES.sup[sup] || {}).u; return u === 'pcs' || u === 'ctn' ? u : /^TBW\b/i.test(sup || '') ? 'pcs' : 'ctn' };
-/* HangPopok keeps two codes for some products, a Code and a Barcode: the second one, when it is different. Saved orders hold only the first, so it is read from the product list. The app shows both; the PO for the supplier shows only the first, because the other is often the barcode of an old or new packaging */
+/* HangPopok keeps two codes for some products, a Code and a Barcode, often because the supplier changed the packaging. The app shows both.
+   nb in the product's rules = the barcode of the new pack, chosen by hand: the PO for the supplier shows only that one, or the Code while nothing is chosen */
 const bc2Of = pid => ((X.byId && X.byId.get(pid)) || {}).bc2 || '';
-const bc2H = pid => { const c = bc2Of(pid); return c ? ' · <b>' + esc(c) + '</b>' : '' };
+const nbOf = pid => { const it = X.byId && X.byId.get(pid), n = (PR[pid] || {}).nb; return n && it && it.bc2 && (n === it.bc || n === it.bc2) ? n : '' };
+/* a PO that was sent keeps the barcode it was sent with (pb) */
+const poBc = (o, l) => o.st === 'draft' ? nbOf(l.pid) || l.bc : l.pb || l.bc;
+/* the barcodes under a product's name; btn: with the button to choose the new one */
+const bcsH = (pid, bc, btn) => { const it = X.byId && X.byId.get(pid), n = nbOf(pid); if (!it || !it.bc2) return '<b>' + esc(bc) + '</b>'; btn = btn && (can('od.make') || can('od.rules'));
+  const tag = n || btn ? (btn ? '<button type="button" class="nbT' + (n ? '' : ' ask') + '" data-nb="' + pid + '" title="Choose the barcode of the new pack">' : '<span class="nbT">') + (n ? 'New' : 'Which is new?') + (btn ? '</button>' : '</span>') : '';
+  return n ? '<span class="nw"><b>' + esc(n) + '</b> ' + tag + '</span> · <span class="nw">' + esc(n === it.bc ? it.bc2 : it.bc) + ' old</span>' : '<b>' + esc(it.bc) + '</b> · <b>' + esc(it.bc2) + '</b>' + (tag ? ' ' + tag : '') };
+function askNew(pid) {
+  const it = X.byId.get(pid); if (!it || !it.bc2) return; let v = nbOf(pid); const was = v;
+  box('<h3>Which barcode is on the new pack?</h3><div class="nbP">' + picH(it) + '<b>' + esc(it.name) + '</b></div><div class="nbL" role="radiogroup" aria-label="New barcode">' + [it.bc, it.bc2].map(c => '<button type="button" role="radio" class="nbO" data-c="' + esc(c) + '" aria-checked="' + (v === c) + '"><i></i><b>' + esc(c) + '</b><em>New</em></button>').join('') +
+    '</div><p>The PO for the supplier shows the new barcode. Search still finds both.</p><div class="dact">' + (was ? '<button type="button" class="btn" id="nbNo">Clear choice</button>' : '') + '<button type="button" class="btn" data-close>Cancel</button><button type="button" class="btn pri" id="nbOk"' + (v ? '' : ' disabled') + '>Save</button></div>');
+  const save = async c => { closeBox(); if (c === was) return; const p = Object.assign({}, PR[pid]); if (c) p.nb = c; else delete p.nb; PR[pid] = p; dirty(); render();
+    try { await fdb.collection('order').doc('products').set({p: {[pid]: {nb: c || DEL()}}}, {merge: true}); toast(c ? 'Saved. The PO shows ' + c : 'Choice cleared') } catch (er) { dErr(er) } };
+  $('#dlg .nbL').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; v = b.dataset.c; $('#dlg').querySelectorAll('.nbO').forEach(x => x.setAttribute('aria-checked', x === b)); $('#nbOk').disabled = false });
+  $('#nbOk').addEventListener('click', () => save(v)); if (was) $('#nbNo').addEventListener('click', () => save(''));
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-nb]'); if (!b) return; e.stopPropagation(); e.preventDefault(); doneTyping(); askNew(+b.dataset.nb) }, true);
 /* one shop's quantity of one product as the supplier gets it: full cartons (rounded up), or pieces */
 const poN = (T, k, u) => u === 'pcs' || !(k > 1) ? T : Math.ceil(T / k - 1e-9);
 const poQ = (T, k, u) => nf(poN(T, k, u)) + (u === 'pcs' || !(k > 1) ? ' pcs' : ' ctn');
@@ -1471,7 +1492,7 @@ function msgOf(o) {
   const co = $('#bName').textContent;
   return poOuts(o).map(b => { const L = o.lines.filter(l => +l.q[b] > 0);
     return [co + ' · ' + b + ' · Order ' + poNo(o, b), o.sup ? 'To: ' + o.sup : '', 'Date: ' + dmy(ymd(o.oat || o.at)), ''].filter((x, i) => x || i === 3).join('\n') + '\n' +
-      L.map((l, i) => (i + 1) + '. ' + l.n + '\n   ' + l.bc + ' : ' + poQ(+l.q[b], l.k, lU(o, l))).join('\n') + '\n\nTotal: ' + pl(L.length, 'product') + ' · ' + poTot(o, b) + (o.note ? '\nNote: ' + o.note : '') }).join('\n\n----------\n\n');
+      L.map((l, i) => (i + 1) + '. ' + l.n + '\n   ' + poBc(o, l) + ' : ' + poQ(+l.q[b], l.k, lU(o, l))).join('\n') + '\n\nTotal: ' + pl(L.length, 'product') + ' · ' + poTot(o, b) + (o.note ? '\nNote: ' + o.note : '') }).join('\n\n----------\n\n');
 }
 async function copyTx(t) {
   try { await navigator.clipboard.writeText(t) } catch (e) { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove() }
@@ -1491,7 +1512,7 @@ function poBits(o, b) {
     /* the top of the next pages of a picture */
     cont: '<div class="poC"><b>PURCHASE ORDER</b><span><b>' + esc(poNo(o, b)) + '</b> · ' + esc(o.sup || '–') + ' · ' + esc(b) + '</span></div>',
     th: '<table class="poI"><thead><tr><th class="c">No.</th><th>Barcode</th><th>Product</th><th class="c">Pack</th><th class="n">Quantity</th>' + (c ? '<th class="n">Unit price' + (mix ? '' : '<br><small>per ' + (allP || u === 'pcs' ? 'piece' : 'carton') + '</small>') + '</th><th class="n">Amount</th>' : '') + '</tr></thead><tbody>',
-    row: i => { const l = L[i], T = +l.q[b]; return '<tr><td class="c">' + (i + 1) + '</td><td>' + esc(l.bc) + '</td><td>' + esc(l.n) + '</td><td class="c">' + (l.k > 1 ? nf(l.k) + ' pcs' : '–') + '</td><td class="n"><b>' + poQ(T, l.k, lU(o, l)) + '</b></td>' + (c ? '<td class="n">' + up(l) + '</td><td class="n">' + (l.c > 0 ? usd(poN(T, l.k, lU(o, l)) * per(l) * l.c) : '–') + '</td>' : '') + '</tr>' },
+    row: i => { const l = L[i], T = +l.q[b]; return '<tr><td class="c">' + (i + 1) + '</td><td>' + esc(poBc(o, l)) + '</td><td>' + esc(l.n) + '</td><td class="c">' + (l.k > 1 ? nf(l.k) + ' pcs' : '–') + '</td><td class="n"><b>' + poQ(T, l.k, lU(o, l)) + '</b></td>' + (c ? '<td class="n">' + up(l) + '</td><td class="n">' + (l.c > 0 ? usd(poN(T, l.k, lU(o, l)) * per(l) * l.c) : '–') + '</td>' : '') + '</tr>' },
     tot: '<tr class="poTo"><td colspan="4"><b>Total</b> · ' + pl(L.length, 'product') + '</td><td class="n"><b>' + poTot(o, b) + '</b></td>' + (c ? '<td></td><td class="n"><b>' + usd(amt) + '</b></td>' : '') + '</tr>',
     end: '</tbody></table>',
     foot: '<div class="poN"><h5>Note</h5>' + esc(o.note || '') + '</div><div class="poSg"><div><span>Prepared by</span></div><div><span>Approved by</span></div></div>'};
@@ -1608,7 +1629,7 @@ function xlsOrder(o) {
   const no = oneB(o) ? poNo(o, OUT) : o.no; o = vO(o);
   const c = can('od.cost'), m = o.br.length > 1, N = '#,##0', L = o.lines.map(l => fullL(o, l)).filter(l => sumQ(l.q) > 0);
   const cols = [['No.', 6, N], ['Barcode', 17], ['Product', 48]].concat(m ? o.br.map(b => [b, 10, N]) : [], [['Pieces', 10, N], ['Pcs per carton', 10, N], ['Cartons', 10, '#,##0.##']], c ? [['Last cost', 11, '$#,##0.00'], ['Amount', 13, '$#,##0.00']] : []);
-  const data = L.map((l, i) => { const T = sumQ(l.q); return [i + 1, l.bc, l.n].concat(m ? o.br.map(b => +l.q[b] || 0) : [], [T, l.k || 1, l.k > 1 && l.u !== 'pcs' ? T / l.k : ''], c ? [l.c || '', l.c ? T * l.c : ''] : []) });
+  const data = L.map((l, i) => { const T = sumQ(l.q); return [i + 1, poBc(o, l), l.n].concat(m ? o.br.map(b => +l.q[b] || 0) : [], [T, l.k || 1, l.k > 1 && l.u !== 'pcs' ? T / l.k : ''], c ? [l.c || '', l.c ? T * l.c : ''] : []) });
   const tot = ['', '', 'Total'].concat(m ? o.br.map(b => L.reduce((a, l) => a + (+l.q[b] || 0), 0)) : [], [oPcs({lines: L}), '', L.reduce((a, l) => a + (l.k > 1 && l.u !== 'pcs' ? sumQ(l.q) / l.k : 0), 0)], c ? ['', oAmt({lines: L})] : []);
   const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, sheet('Order ' + no + (o.sup ? ' · ' + o.sup : ''), $('#bName').textContent + ' · ' + o.br.join(' + ') + ' · date ' + dmy(ymd(o.oat || o.at)) + (o.exp ? ' · deliver by ' + dmy(o.exp) : '') + (o.note ? ' · ' + o.note : ''), cols, data, tot), 'Order');
   saveX(wb, fname(no + '_' + o.sup) + '.xlsx'); return true;
