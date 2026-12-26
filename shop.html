@@ -115,7 +115,7 @@ textarea.in{height:auto;min-height:70px;padding:10px 12px}
 .dd-i{display:flex;align-items:center;gap:12px;min-height:42px;padding:0 12px;border-radius:9px;color:var(--ink);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
 .dd-i>.i{color:var(--mut)}.dd-i:hover{background:#f5f7fa}.dd-i.on{background:var(--tbg);color:var(--tc)}.dd-i.on>.i{color:var(--tc)}
 .dd-i span{flex:1}.dd-i em{font-style:normal;min-width:20px;height:20px;line-height:20px;padding:0 6px;border-radius:999px;background:var(--red);color:#fff;font-size:11.5px;font-weight:800;text-align:center}
-.tg-ng{--tpf:#FFB4BE;--tc:#B42344;--tbg:#FFF0F3}.tg-bl{--tpf:#9DE2E3;--tc:#145456;--tbg:#E6F7F7}.tg-tl{--tpf:#B6D6FA;--tc:#1D4F91;--tbg:#EEF5FF}.tg-sc{--tpf:#DACCFA;--tc:#5A3EAE;--tbg:#F5F1FF}.tg-sh{--tpf:#FBD38D;--tc:#7A4A00;--tbg:#FFF6E6}
+.tg-ng{--tpf:#FFB4BE;--tc:#B42344;--tbg:#FFF0F3}.tg-bl{--tpf:#9DE2E3;--tc:#145456;--tbg:#E6F7F7}.tg-tl{--tpf:#B6D6FA;--tc:#1D4F91;--tbg:#EEF5FF}.tg-sc{--tpf:#DACCFA;--tc:#5A3EAE;--tbg:#F5F1FF}.tg-ph{--tpf:#A9DDBD;--tc:#1F5F3B;--tbg:#ECF8F1}.tg-sh{--tpf:#FBD38D;--tc:#7A4A00;--tbg:#FFF6E6}
 body{background:#F6F8F9}
 body::before{content:"";position:fixed;left:0;right:0;top:0;height:4px;z-index:39;pointer-events:none;background:linear-gradient(90deg,#7FD4D5,#C3EDED 45%,#F8C3C8 55%,#F4919A)}
 .top{height:72px;padding:0 24px;gap:10px;z-index:30;border-bottom-color:#E3E8EC;box-shadow:0 1px 3px rgba(16,24,40,.05)}
@@ -347,6 +347,7 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M4.500 7.500h3L9 5h6l1.500 2.500h3A1.500 1.500 0 0 1 21 9v9a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18V9a1.500 1.500 0 0 1 1.500-1.500z"/><circle cx="12" cy="13" r="3.500"/></symbol>
 <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M8 8.5v7M11 8.5v7M13.5 8.5v7M16 8.5v7"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.5M4.5 12h.5M4.5 17.5h.5"/></symbol>
 <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16.5V11M12 16.5V6.5M17 16.5V9"/></symbol>
@@ -580,7 +581,8 @@ function appMenus() {
   const od = [['suggest', 'target', 'Suggest order'], ['orders', 'receipt', 'Orders'], ['req', 'list', 'Shop lists'], ['rules', 'set', 'Order rules']].filter(x => can('app.order') && can('od.' + x[0])).map(x => ['order.html#' + x[0], x[1], x[2]]);
   const sc = [['list', 'gift', 'Schemes'], ['rewards', 'receipt', 'Rewards'], ['guide', 'book', 'How it works']].filter(x => can('app.scheme') && (x[0] === 'guide' ? can('sc.list') || can('sc.rewards') || can('sc.ok') : x[0] === 'rewards' ? can('sc.rewards') || can('sc.ok') : can('sc.' + x[0]))).map(x => ['scheme.html#' + x[0], x[1], x[2]]);
   const C = tabCnt(), sh = tabs().map(t => ['#' + t[0], t[1], tabN(t[0]), t[0] === tab, C[t[0]] || 0]);
-  return [['rr', 'swap', 'Returns', 'tg-ng', rr], ['cc', 'scan', 'Cycle Count', 'tg-bl', cc], ['od', 'target', 'Order', 'tg-tl', od], ['sc', 'gift', 'Scheme', 'tg-sc', sc], ['sh', 'box', 'Shop', 'tg-sh', sh]].filter(m => m[4].length);
+  const ph = [['take', 'cam', 'Take photos'], ['up', 'up', 'Upload'], ['rep', 'chart', 'Progress']].filter(x => can('app.photo') && can('ph.' + x[0])).map(x => ['photos.html#' + x[0], x[1], x[2]]);
+  return [['rr', 'swap', 'Returns', 'tg-ng', rr], ['cc', 'scan', 'Cycle Count', 'tg-bl', cc], ['od', 'target', 'Order', 'tg-tl', od], ['sc', 'gift', 'Scheme', 'tg-sc', sc], ['sh', 'box', 'Shop', 'tg-sh', sh], ['ph', 'cam', 'Photos', 'tg-ph', ph]].filter(m => m[4].length);
 }
 function renderNav() {
   const bd = n => n > 99 ? '99+' : n;

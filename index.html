@@ -710,6 +710,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:4px;z-index:3
 .app-c.t-ng,.tm.t-ng{--c:var(--btApR);--c-tx:var(--btApRx);--c-on:var(--btInk);--bg:var(--btApRt);--bd:var(--btApRl)}
 .app-c.t-bl,.tm.t-bl{--c:var(--btApC);--c-tx:var(--btApCx);--c-on:var(--btInk);--bg:var(--btApCt);--bd:var(--btApCl)}
 .app-c.t-od,.tm.t-od{--c:var(--btApO);--c-tx:var(--btApOx);--c-on:var(--btInk);--bg:var(--btApOt);--bd:var(--btApOl)}
+.t-ph,.app-c.t-ph,.tm.t-ph{--c:#A9DDBD;--c-tx:#1F5F3B;--c-on:#12402A;--bg:#ECF8F1;--bd:#CBE9D7}
 .t-sh,.app-c.t-sh,.tm.t-sh{--c:#FBD38D;--c-tx:#7A4A00;--c-on:#3D2600;--bg:#FFF6E6;--bd:#F7DDAE}
 .app-c.t-sc,.tm.t-sc{--c:var(--btApS);--c-tx:var(--btApSx);--c-on:var(--btInk);--bg:var(--btApSt);--bd:var(--btApSl)}
 .tmn.tg-ng{--tpf:var(--btApR);--tc:var(--btApRx);--tbg:var(--btApRt)}.tmn.tg-bl{--tpf:var(--btApC);--tc:var(--btApCx);--tbg:var(--btApCt)}
@@ -819,6 +820,8 @@ const sum = (a, f) => a.reduce((s, r) => s + (+f(r) || 0), 0);
 const plural = (n, w) => `${num(n)} ${w}${n === 1 ? '' : 's'}`;
 
 const IC = {
+  up:'<path d="M12 15.5V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/>',
+  cam:'<path d="M4.500 7.500h3L9 5h6l1.500 2.500h3A1.500 1.500 0 0 1 21 9v9a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18V9a1.500 1.500 0 0 1 1.500-1.500z"/><circle cx="12" cy="13" r="3.500"/>',
   gift:'<rect x="3.5" y="8" width="17" height="4.5" rx="1"/><path d="M5 12.500V20.500h14v-8M12 8v12.500M12 8C9.500 8 7 7.400 7 5.400 7 4 8 3.200 9.200 3.200 11 3.200 12 5.500 12 8zM12 8c2.500 0 5-.6 5-2.600 0-1.400-1-2.200-2.200-2.200C13 3.200 12 5.500 12 8z"/>',
   book:'<path d="M12 6.500C10.500 5 8 4.500 3.500 4.500v13.500c4.500 0 7 .5 8.500 2 1.500-1.500 4-2 8.500-2V4.500C16 4.500 13.500 5 12 6.500zM12 6.500V20"/>',
   target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 11.9v.2"/>',
@@ -901,6 +904,7 @@ const PERMS = [
   ['app.order',    'Open Order', 'Show the Order app on the Home page'],
   ['app.scheme',   'Open Scheme', 'Show the Scheme app on the Home page'],
   ['app.shop',     'Open Shop app', 'Show the Shop app for shop staff on the Home page: low stock at their shop'],
+  ['app.photo',    'Open Photos', 'Show the Photos app on the Home page: products without a picture in HangPopok'],
   ['rr.dash',      'Overview page', 'Flow, status and items that need attention'],
   ['rr.ng',        'Not Good page', 'Not Good stock lines from the branches'],
   ['rr.sup',       'Supplier page', 'Returns at suppliers, credit notes and rejected product'],
@@ -944,6 +948,9 @@ const PERMS = [
   ['sh.req',       'Send urgent requests', 'Shop app: send one item that cannot wait straight to Lee'],
   ['sh.exp',       'Enter expiry dates', 'Shop app: type the nearest expiry date of products on the shelf'],
   ['sh.ask',       'Customer asked', 'Shop app: note products customers asked for that the shop did not have'],
+  ['ph.take',      'Take photos', 'Photos app: see the products without a picture by group and take their photos'],
+  ['ph.up',        'Upload photos', 'Photos app: download the photos, mark them as uploaded to HangPopok or send them back to be taken again'],
+  ['ph.rep',       'Progress page', 'Photos app: photos of each day by person, and what is left in each product group'],
   ['sc.list',      'Schemes page', 'See every scheme with its target, purchases and rewards'],
   ['sc.rewards',   'Rewards page', 'See what each company still has to give and what was received'],
   ['sc.edit',      'Create and change schemes', 'Add, edit and delete schemes'],
@@ -960,6 +967,8 @@ const DEFAULT_ROLES = [
   { id: 'cc',   name: 'Cycle Counter',     v: 4, perms: ['app.cycle','cc.scan'] },
   { id: 'view', name: 'Viewer',            v: 4, perms: ['app.returns',...RR_PAGES] },
   { id: 'shop', name: 'Shop Staff',        v: 4, perms: ['app.shop','sh.list','sh.dlv','sh.req','sh.exp','sh.ask'] },
+  { id: 'phtake', name: 'Photo Taker',     v: 4, perms: ['app.photo','ph.take'] },
+  { id: 'phup', name: 'Photo Uploader',    v: 4, perms: ['app.photo','ph.up'] },
 ];
 let ME = null;
 /* older saved privileges had one 'settings' permission: it becomes the four separate ones */
@@ -1270,8 +1279,10 @@ const shItems = () => can('app.shop') ? SH_SUB.filter(x => x[3].some(can)).map(x
 const odItems = () => OD_SUB.filter(x => can('app.order') && can('od.' + x[0]));
 const SC_SUB = [['list', 'gift', 'Schemes'], ['rewards', 'receipt', 'Rewards'], ['guide', 'book', 'How it works']];   /* scheme.html */
 const scItems = () => SC_SUB.filter(x => can('app.scheme') && (x[0] === 'guide' ? can('sc.list') || can('sc.rewards') || can('sc.ok') : x[0] === 'rewards' ? can('sc.rewards') || can('sc.ok') : can('sc.' + x[0])));
+const PH_SUB = [['take', 'cam', 'Take photos'], ['up', 'up', 'Upload'], ['rep', 'chart', 'Progress']];   /* photos.html */
+const phItems = () => PH_SUB.filter(x => can('app.photo') && can('ph.' + x[0]));
 let openMenu = null;
-const BN_APP = { rr: ['returns', 'Returns'], cc: ['cycle', 'Count'], od: ['order', 'Order'], sc: ['scheme', 'Scheme'], sh: ['shop', 'Shop'] };
+const BN_APP = { rr: ['returns', 'Returns'], cc: ['cycle', 'Count'], od: ['order', 'Order'], sc: ['scheme', 'Scheme'], sh: ['shop', 'Shop'], ph: ['photo', 'Photos'] };
 /* the Returns pages with their waiting counts (top menu, ☰ panel and phone tabs) */
 function rrItems() {
   const ng = NG(), good = GOOD();
@@ -1288,6 +1299,7 @@ function menus() {
     { k: 'od', l: 'Order', i: 'target', t: 't-od', on: false, ok: odItems().length > 0, sub: odItems().map(([k, i, l]) => ['@order.html#' + k, i, l]) },
     { k: 'sc', l: 'Scheme', i: 'gift', t: 't-sc', on: false, ok: scItems().length > 0, sub: scItems().map(([k, i, l]) => ['@scheme.html#' + k, i, l]) },
     { k: 'sh', l: 'Shop', i: 'box', t: 't-sh', on: false, ok: shItems().length > 0, sub: shItems().map(([k, i, l]) => ['@shop.html#' + k, i, l]) },
+    { k: 'ph', l: 'Photos', i: 'cam', t: 't-ph', on: false, ok: phItems().length > 0, sub: phItems().map(([k, i, l]) => ['@photos.html#' + k, i, l]) },
   ].filter(m => m.ok && !!ME);
 }
 const ddItem = ([p, i, l, n]) => p[0] === '@' ? `<a class="dd-i" role="menuitem" href="${p.slice(1)}">${ic(i, 17)}<span>${esc(l)}</span></a>`
@@ -1430,9 +1442,10 @@ function homeTiles() {
   if (odItems().length) t.push('order');
   if (scItems().length) t.push('scheme');
   if (shItems().length) t.push('shop');
+  if (phItems().length) t.push('photo');
   return t;
 }
-function openTile(k) { if (k === 'returns') go(firstRR()); else if (k === 'cycle') location.href = 'cyclecount.html'; else if (k === 'order') location.href = 'order.html'; else if (k === 'scheme') location.href = 'scheme.html'; else if (k === 'shop') location.href = 'shop.html'; }
+function openTile(k) { if (k === 'returns') go(firstRR()); else if (k === 'cycle') location.href = 'cyclecount.html'; else if (k === 'order') location.href = 'order.html'; else if (k === 'scheme') location.href = 'scheme.html'; else if (k === 'shop') location.href = 'shop.html'; else if (k === 'photo') location.href = 'photos.html'; }
 /* Cycle Count: the count list of each branch (one small read per branch, at most once a minute) */
 let CYC = null, cycAt = 0;
 function loadCycle(force) {
@@ -1527,6 +1540,12 @@ TABS.home = {
       out.push(card('t-sh', 'box', 'shop.html', 'Shop', 'កម្មវិធីសម្រាប់បុគ្គលិកហាង',
         st(ic('box', 22), 'Low stock at my shop', 'shop.html#low') + (can('sh.approve') ? st(ic('receipt', 22), 'Weekly order list', 'shop.html#week') : can('sh.req') ? st(ic('receipt', 22), 'Urgent requests', 'shop.html#week') : '') + (can('sh.exp') ? st(ic('clock', 22), 'Expiry dates', 'shop.html#exp') : ''),
         shItems().map(x => lk('shop.html#' + x[0], x[1], x[2])).join('')));
+    }
+    if (ts.includes('photo')) {
+      const tx = { take: 'Products without a picture', up: 'Photos to upload', rep: 'Photos by day and group' };
+      out.push(card('t-ph', 'cam', 'photos.html', 'Photos', 'រូបភាពទំនិញ',
+        phItems().map(x => st(ic(x[1], 22), tx[x[0]], 'photos.html#' + x[0])).join(''),
+        phItems().map(x => lk('photos.html#' + x[0], x[1], x[2])).join('')));
     }
     $('#appTiles').innerHTML = out.join('') || `<div class="home-none">${ic('lock', 28)}<p style="margin:8px 0 0"><b style="color:var(--ink)">No apps yet</b><br>Your privilege does not open any app. Ask a General Manager.</p></div>`;
   }
@@ -2830,6 +2849,11 @@ function signIn(u) {
     const r = DEFAULT_ROLES.find(x => x.id === 'shop');
     put('roles', { ...clone(r), order: S.roles.size }); putCfg({ shopRole: true });
   }
+  /* the two privileges of the Photos app are added once; a General Manager can change or delete them after */
+  if (ME.role === 'gm' && !readOnly && S.roles.size && !cfg().photoRoles) {
+    ['phtake', 'phup'].forEach((id, i) => { if (!S.roles.has(id)) put('roles', { ...clone(DEFAULT_ROLES.find(x => x.id === id)), order: S.roles.size + i }); });
+    putCfg({ photoRoles: true });
+  }
   if (LANDING && tab === 'home') { const ts = homeTiles(); if (ts.length === 1) openTile(ts[0]); }
   LANDING = false;
 }
@@ -2872,7 +2896,7 @@ function changeMyPin() {
 const gmCount = () => [...S.users.values()].filter(u => u.role === 'gm' && u.status !== 'inactive').length;
 const initials = n => String(n || '?').split(/\s+/).filter(Boolean).slice(0,2).map(w => w[0]).join('').toUpperCase();
 const PGROUPS = [
-  ['Apps on the Home page', 't-ink', ['app.returns','app.cycle','app.order','app.scheme','app.shop']],
+  ['Apps on the Home page', 't-ink', ['app.returns','app.cycle','app.order','app.scheme','app.shop','app.photo']],
   ['Returns: pages', 't-tl', RR_PAGES],
   ['Returns: Not Good stock', 't-ng', ['ng.add','ng.edit','ng.return']],
   ['Returns: supplier settlement', 't-sup', ['sup.settle','cn.deduct','disp.mark']],
@@ -2884,6 +2908,7 @@ const PGROUPS = [
   ['Order: orders and prices', 't-od', ['od.make','od.sup','od.cost']],
   ['Order: shop requests', 't-od', ['od.req']],
   ['Shop app (shop staff)', 't-good', ['sh.list','sh.approve','sh.dlv','sh.req','sh.exp','sh.ask']],
+  ['Photos app', 't-ph', ['ph.take','ph.up','ph.rep']],
   ['Scheme: menus', 't-sc', ['sc.list','sc.rewards']],
   ['Scheme: changes', 't-sc', ['sc.edit','sc.buy','sc.get','sc.ok']],
   ['Settings', 't-disp', SET_KEYS],

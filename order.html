@@ -565,7 +565,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:4px;z-index:3
 .app-c.t-od,.tm.t-od{--c:var(--btApO);--c-tx:var(--btApOx);--c-on:var(--btInk);--bg:var(--btApOt);--bd:var(--btApOl)}
 .app-c.t-sc,.tm.t-sc{--c:var(--btApS);--c-tx:var(--btApSx);--c-on:var(--btInk);--bg:var(--btApSt);--bd:var(--btApSl)}
 .tmn.tg-ng{--tpf:var(--btApR);--tc:var(--btApRx);--tbg:var(--btApRt)}.tmn.tg-bl{--tpf:var(--btApC);--tc:var(--btApCx);--tbg:var(--btApCt)}
-.tmn.tg-tl{--tpf:var(--btApO);--tc:var(--btApOx);--tbg:var(--btApOt)}.tmn.tg-sc{--tpf:var(--btApS);--tc:var(--btApSx);--tbg:var(--btApSt)}.tmn.tg-sh{--tpf:#FBD38D;--tc:#7A4A00;--tbg:#FFF6E6}
+.tmn.tg-tl{--tpf:var(--btApO);--tc:var(--btApOx);--tbg:var(--btApOt)}.tmn.tg-sc{--tpf:var(--btApS);--tc:var(--btApSx);--tbg:var(--btApSt)}.tmn.tg-ph{--tpf:#A9DDBD;--tc:#1F5F3B;--tbg:#ECF8F1}.tmn.tg-sh{--tpf:#FBD38D;--tc:#7A4A00;--tbg:#FFF6E6}
 /* main tone of Home/Returns buttons and dialogs -> soft teal with dark text */
 .t-ink{--c:var(--btT);--c-tx:#1D2939;--c-on:var(--btTx);--bg:var(--btTt);--bd:var(--btTl)}
 /* pill buttons, menus and chips */
@@ -815,6 +815,7 @@ table.lsx tr.lsL .sll{border:1px solid var(--ln);border-radius:12px;overflow:hid
 <symbol id="i-tdn" viewBox="0 0 24 24"><path d="M3 7l6 6 4-4 8 8M21 11v6h-6"/></symbol>
 <symbol id="i-tup" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M21 13V7h-6"/></symbol>
 <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M13 6h8M13 11h6M13 16h4"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M4.500 7.500h3L9 5h6l1.500 2.500h3A1.500 1.500 0 0 1 21 9v9a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18V9a1.500 1.500 0 0 1 1.500-1.500z"/><circle cx="12" cy="13" r="3.500"/></symbol>
 <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4.5" rx="1"/><path d="M5 12.500V20.500h14v-8M12 8v12.500M12 8C9.500 8 7 7.400 7 5.400 7 4 8 3.200 9.200 3.200 11 3.200 12 5.500 12 8zM12 8c2.500 0 5-.6 5-2.600 0-1.400-1-2.200-2.200-2.200C13 3.200 12 5.500 12 8z"/></symbol>
 <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.500C10.500 5 8 4.500 3.500 4.500v13.500c4.500 0 7 .5 8.500 2 1.500-1.500 4-2 8.500-2V4.500C16 4.500 13.500 5 12 6.500zM12 6.500V20"/></symbol>
 <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 11.9v.2"/></symbol>
@@ -1961,7 +1962,8 @@ function nav() {
   const od = PAGES.filter(x => ACC.has(x[0])).map(x => ['#' + x[0], x[1], x[2], x[0] === tab]);
   const sc = [['list', 'gift', 'Schemes'], ['rewards', 'receipt', 'Rewards'], ['guide', 'book', 'How it works']].filter(x => can('app.scheme') && (x[0] === 'guide' ? can('sc.list') || can('sc.rewards') : can('sc.' + x[0]))).map(x => ['scheme.html#' + x[0], x[1], x[2]]);
   const sh = [['low', 'box', 'Low stock', ['app.shop']], ['week', 'receipt', 'Weekly order', ['sh.approve', 'sh.req']], ['dlv', 'truck', 'Deliveries', ['sh.dlv']], ['exp', 'clock', 'Expiry', ['sh.exp']], ['ask', 'user', 'Customer asked', ['sh.ask']]].filter(x => can('app.shop') && x[3].some(can)).map(x => ['shop.html#' + x[0], x[1], x[0] === 'week' && !can('sh.approve') ? 'Urgent' : x[2]]);
-  return [['rr', 'swap', 'Returns', 'tg-ng', rr], ['cc', 'scan', 'Cycle Count', 'tg-bl', cc], ['od', 'target', 'Order', 'tg-tl', od], ['sc', 'gift', 'Scheme', 'tg-sc', sc], ['sh', 'box', 'Shop', 'tg-sh', sh]].filter(m => m[4].length);
+  const ph = [['take', 'cam', 'Take photos'], ['up', 'up', 'Upload'], ['rep', 'chart', 'Progress']].filter(x => can('app.photo') && can('ph.' + x[0])).map(x => ['photos.html#' + x[0], x[1], x[2]]);
+  return [['rr', 'swap', 'Returns', 'tg-ng', rr], ['cc', 'scan', 'Cycle Count', 'tg-bl', cc], ['od', 'target', 'Order', 'tg-tl', od], ['sc', 'gift', 'Scheme', 'tg-sc', sc], ['sh', 'box', 'Shop', 'tg-sh', sh], ['ph', 'cam', 'Photos', 'tg-ph', ph]].filter(m => m[4].length);
 }
 function renderTop() {
   $('#tbNav').innerHTML = nav().map(m => '<div class="tmn ' + m[3] + (m[0] === 'od' ? ' on' : '') + (ddOpen === m[0] ? ' open' : '') + '"><button type="button" class="tm-b" data-tmo="' + m[0] + '" aria-haspopup="menu" aria-expanded="' + (ddOpen === m[0]) + '">' + ic(m[1], 17) + '<span>' + m[2] + '</span><svg class="i car" style="width:15px;height:15px"><use href="#i-car"/></svg></button><div class="dd" role="menu"' + (ddOpen === m[0] ? '' : ' hidden') + '>' + m[4].map(x => '<a class="dd-i' + (x[3] ? ' on' : '') + '" role="menuitem" href="' + x[0] + '">' + ic(x[1], 17) + '<span>' + x[2] + '</span></a>').join('') + '</div></div>').join('');
