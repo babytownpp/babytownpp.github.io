@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#7FD4D5">
+<title>Photos · Baby Town</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="img/bunny.png">
+<style>
+/* Baby Town · Photos app. The same style, top bar and filters as the other apps. English or Khmer. */
+:root{color-scheme:light;--bg:#f6f7f9;--card:#fff;--ink:#101828;--ink2:#344054;--mut:#667085;--line:#e4e7ec;--t:#7FD4D5;--td:#2B8A8B;--tt:#E6F7F7;--tx:#0E3637;--p:#F4919A;--pt:#FFF0F3;
+  --red:#b42318;--redt:#fef3f2;--amb:#b54708;--ambt:#fff4e5;--grn:#067647;--grnt:#ecfdf3;--blu:#3538cd;--blut:#eef4ff;--r:18px}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 'Nunito',"Kantumruy Pro","Noto Sans Khmer",system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body.km{font-family:"Kantumruy Pro","Noto Sans Khmer",'Nunito',sans-serif}
+body.modal{overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--td);outline-offset:2px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* top */
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 14px 8px;display:flex;align-items:center;gap:10px}
+.top img{width:36px;height:36px;object-fit:contain}
+.top select{border:1px solid var(--line);border-radius:12px;background:#fff;padding:6px 8px;font-weight:700;font-size:14px;max-width:120px}
+.lg{border:1px solid var(--line);background:#fff;border-radius:12px;height:38px;padding:0 10px;font-weight:800;font-size:14px}
+.mb{border:0;background:#f2f4f7;border-radius:12px;width:40px;height:38px;display:grid;place-items:center}
+/* the menu: the same panel as in Scheme and the other apps (pages on small screens, settings, who is signed in) */
+.hp{position:fixed;z-index:45;width:min(400px,calc(100vw - 20px));max-height:calc(100vh - 88px);overflow:auto;background:#fff;border:1px solid #e4e7ec;border-radius:22px;box-shadow:0 24px 48px -12px rgba(16,24,40,.28);padding:10px}
+.hp-sec{padding:2px 0 6px;border-bottom:1px solid #eef0f3;margin-bottom:6px}
+.hp-lb{padding:6px 10px 4px;font-size:11.5px;font-weight:700;color:#667085}
+.hp-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.hp-i{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;text-align:left;cursor:pointer;text-decoration:none}
+.hp-i>.i{color:#667085;width:16px;height:16px}
+.hp-i:hover{background:#f5f7fa}
+.hp-i.on{background:#EEF6F7;color:#344054}
+.hp-nav{display:none}
+.hp-me{display:flex;align-items:center;gap:10px;padding:8px 8px 2px}
+.hp-me .av{width:30px;height:30px;border-radius:50%;background:#e4e9f2;color:#344054;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.hp-me b{display:block;font-weight:700;line-height:1.25;font-size:13.5px}
+.hp-me small{display:block;font-size:12px;color:#667085}
+.hp-me .lo{margin-left:auto;flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border:1px solid #fcd3cd;border-radius:7px;background:#fff;color:#b42318;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.hp-me .lo:hover{background:#fef3f2}
+/* page */
+main{max-width:760px;margin:0 auto;padding:14px 12px 24px}
+h1{font-size:22px;margin:2px 2px 2px}
+.sub{color:var(--mut);font-size:14px;margin:0 2px 12px}
+.qs{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 12px;height:48px;margin-bottom:10px}
+.qs input{flex:1;border:0;outline:0;background:none;font-size:16px;height:100%}
+.note{display:flex;gap:10px;background:var(--ambt);color:#7a2e0e;border-radius:14px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+/* cards */
+.list{display:grid;gap:10px}
+.pic{width:64px;height:64px;border-radius:14px;background:#f2f4f7;overflow:hidden;display:grid;place-items:center;color:#98a2b3;border:0;padding:0}
+.pic img{width:100%;height:100%;object-fit:cover}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tg{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:800}
+.tg i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.tg.now{background:var(--redt);color:var(--red)}.tg.near{background:var(--ambt);color:var(--amb)}.tg.ok{background:var(--grnt);color:var(--grn)}.tg.way{background:var(--blut);color:var(--blu)}
+.tg.exg{background:var(--redt);color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:#fff;font-weight:800;font-size:15px;white-space:nowrap}
+.btn.pri{background:var(--t);border-color:var(--t);color:var(--tx)}
+.btn.dang{color:var(--red);border-color:#fecdca}
+.btn.sm{height:36px;padding:0 12px;font-size:14px;border-radius:12px}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.5;cursor:default}
+.emp{text-align:center;color:var(--mut);padding:36px 12px}.emp b{display:block;color:var(--ink);font-size:17px;margin:8px 0 4px}
+.more{display:block;margin:12px auto 0}
+/* sheet (dialog from the bottom on phones) */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(16,24,40,.45);display:flex;align-items:flex-end;justify-content:center}
+.sh{position:relative;background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+@media(min-width:620px){.ov{align-items:center}.sh{border-radius:22px}}
+/* the ✕ at the top right of every popup */
+.shx{position:absolute;top:10px;right:10px;z-index:1;width:36px;height:36px;border:0;border-radius:50%;background:#F2F4F7;color:#475467;display:grid;place-items:center;cursor:pointer}.shx:hover{background:#E4E7EC;color:var(--ink)}
+.sh>h3:first-child{padding-right:40px}
+.sh h3{margin:0 0 4px;font-size:19px}
+.fld{display:grid;gap:5px;font-weight:700;font-size:14px;margin-top:12px}
+.in{height:48px;border:1px solid #d0d5dd;border-radius:14px;padding:0 12px;font-size:16px;background:#fff;width:100%}
+textarea.in{height:auto;min-height:70px;padding:10px 12px}
+.hint{font-size:13px;color:var(--mut);margin-top:4px}.hint.red{color:#B42318;font-weight:600}.si small .red{color:#B42318}
+.warn{color:var(--amb)}
+.dact{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.dact .btn{flex:1 1 40%;white-space:normal;line-height:1.2;min-height:44px;height:auto;padding:8px 10px}.dact .btn:nth-child(3){flex-basis:100%}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#101828;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:60;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}.toast.bad{background:var(--red)}
+.login{position:fixed;inset:0;z-index:70;background:var(--bg);display:grid;place-items:center;text-align:center;padding:24px}
+.login img{width:72px}.login p{color:var(--mut)}
+/* the same top bar as the other apps on every screen: the Photos pages are in its PHOTOS menu */
+.hp-lg{display:none}
+.tmn{position:relative}
+.tm-b{display:flex;align-items:center;gap:7px;height:42px;padding:0 13px;border:0;border-radius:999px;background:transparent;color:var(--ink2);font-size:13.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+.tm-b>.i{color:var(--mut)}.tm-b .car{color:#98a2b3;margin-left:-3px;transition:transform .15s}
+.tm-b:hover,.tmn.open .tm-b{background:#f5f7fa;color:var(--ink)}.tmn.open .tm-b .car{transform:rotate(180deg)}
+.tmn.on .tm-b{background:var(--tpf);color:#101828}.tmn.on .tm-b>.i{color:#101828}
+.dd{position:absolute;top:calc(100% + 10px);left:0;min-width:248px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 40px -10px rgba(16,24,40,.24),0 4px 8px -4px rgba(16,24,40,.06);padding:8px;z-index:45}
+.dd-i{display:flex;align-items:center;gap:12px;min-height:42px;padding:0 12px;border-radius:9px;color:var(--ink);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.dd-i>.i{color:var(--mut)}.dd-i:hover{background:#f5f7fa}.dd-i.on{background:var(--tbg);color:var(--tc)}.dd-i.on>.i{color:var(--tc)}
+.dd-i span{flex:1}.dd-i em{font-style:normal;min-width:20px;height:20px;line-height:20px;padding:0 6px;border-radius:999px;background:var(--red);color:#fff;font-size:11.5px;font-weight:800;text-align:center}
+.tg-ng{--tpf:#FFB4BE;--tc:#B42344;--tbg:#FFF0F3}.tg-bl{--tpf:#9DE2E3;--tc:#145456;--tbg:#E6F7F7}.tg-tl{--tpf:#B6D6FA;--tc:#1D4F91;--tbg:#EEF5FF}.tg-sc{--tpf:#DACCFA;--tc:#5A3EAE;--tbg:#F5F1FF}.tg-ph{--tpf:#A9DDBD;--tc:#1F5F3B;--tbg:#ECF8F1}.tg-ph{--tpf:#A9DDBD;--tc:#1F5F3B;--tbg:#ECF8F1}.tg-sh{--tpf:#FBD38D;--tc:#7A4A00;--tbg:#FFF6E6}
+body{background:#F6F8F9}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:4px;z-index:39;pointer-events:none;background:linear-gradient(90deg,#7FD4D5,#C3EDED 45%,#F8C3C8 55%,#F4919A)}
+.top{height:72px;padding:0 24px;gap:10px;z-index:30;border-bottom-color:#E3E8EC;box-shadow:0 1px 3px rgba(16,24,40,.05)}
+.dkl{display:flex;align-items:center;flex:none;margin-right:14px}.top .dkl img{width:auto;height:46px}
+.tnav{display:flex;align-items:center;gap:2px;flex:1;min-width:0}
+.tlive{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:#EEF9F2;color:#2C7A4B;box-shadow:inset 0 0 0 1px #CDEEDA;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;flex:none}
+.tlive i{width:8px;height:8px;border-radius:50%;background:#3FBF77;box-shadow:0 0 0 3px #D3F0DE}
+.tlive.off{background:#FFF7E8;color:#86560F;box-shadow:inset 0 0 0 1px #F8E3B5}.tlive.off i{background:#F7C86B;box-shadow:none}
+.lg{height:40px;border-radius:999px;padding:0 14px}
+.mb{width:44px;height:44px;border-radius:12px;background:transparent;color:var(--ink)}.mb:hover{background:#f2f4f7}.mb.on,.mb.on:hover{background:#7FD4D5;color:#0E3637}
+main{max-width:1880px;padding:22px 24px 48px}
+.toast{bottom:28px}
+@media(max-width:1300px){.tm-b>.i:first-child{display:none}.tm-b{padding:0 10px}.dkl{margin-right:6px}}
+@media(max-width:1180px){.top{gap:6px;padding:0 16px}.tlive{width:40px;padding:0;justify-content:center}.tlive span{display:none}.top .dkl img{height:38px}.lg{padding:0 10px}.tm-b{padding:0 8px;font-size:13px}}
+/* the page: the same layout as Cycle count and Scheme */
+.lay{display:grid;grid-template-columns:248px minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:1300px){.lay{grid-template-columns:224px minmax(0,1fr);gap:16px}main{padding-left:16px;padding-right:16px}}
+.fp{position:sticky;top:92px;background:#fff;border:1px solid #E3E8EC;border-radius:18px;box-shadow:0 1px 2px rgba(16,24,40,.04);padding:4px 14px 8px;max-height:calc(100vh - 112px);overflow:auto;scrollbar-width:thin}
+.fs{padding:16px 0;border-bottom:1px solid #EEF2F5}.fs:last-child{border-bottom:0}
+.fp h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.fp h4::before{content:"";width:3px;height:14px;border-radius:2px;background:#F4919A;flex:none}
+body.km .fp h4{letter-spacing:0;font-size:13px}
+.fp .qs{height:42px;border-radius:12px;margin:0;border-color:#d0d5dd;padding:0 10px;gap:8px}.fp .qs .i{width:16px;height:16px;color:var(--mut)}.fp .qs input{font-size:14px}
+.fp .qs:focus-within{border-color:#84D6D7;box-shadow:0 0 0 3px rgba(111,174,175,.14)}
+.sl{display:flex;flex-direction:column;gap:2px}
+.si{display:flex;align-items:center;gap:10px;width:100%;min-height:38px;padding:6px 10px;border:0;border-radius:9px;background:none;font-size:14px;color:var(--ink2);text-align:left;line-height:1.3}
+.si>i{width:8px;height:8px;border-radius:50%;background:#98a2b3;flex:none}
+.si.bad>i{background:#F4919A}.si.out>i{background:#D92D20}.si.warn>i{background:#F7C86B}.si.good>i{background:#8FD6AB}.si.prog>i{background:#7FD4D5}.si.idle>i{background:#d0d5dd}
+.si.rad>i{width:14px;height:14px;background:none;box-shadow:inset 0 0 0 2px #d0d5dd}.si.rad[aria-pressed=true]>i{box-shadow:inset 0 0 0 4px #7FD4D5}
+.si>span{flex:1;min-width:0}.si>span small{display:block;font-size:12.5px;color:var(--mut);font-weight:600}
+.si em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}
+.si:hover{background:#F2F6F8;color:var(--ink)}
+.si[aria-pressed=true]{background:#E6F7F7;color:var(--ink);font-weight:800}.si[aria-pressed=true] em{color:var(--ink)}
+.sl.sc{max-height:330px;overflow:auto;scrollbar-width:thin}
+.dl{display:grid;gap:4px;font-size:13.5px}.dl div{display:grid;gap:1px;padding:7px 10px;border-radius:9px;color:var(--mut);line-height:1.35}.dl b{color:var(--ink);white-space:nowrap}.dl .on{background:#FFF7E8;color:#86560F}.dl .on b{color:#86560F}.dl .late{background:#FFF3F5;color:#A23A50}.dl .late b{color:#A23A50}
+.mn{min-width:0;display:flex;flex-direction:column;gap:16px}
+.ph{display:flex;align-items:flex-start;flex-wrap:wrap;gap:14px 20px}
+.ph .pt{flex:1 1 420px;min-width:0}
+.ph h1{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:0;font-size:23px;font-weight:800;letter-spacing:-.015em;line-height:1.2}
+.ph h1 .tg{font-size:13px;padding:3px 10px;letter-spacing:0}
+.ml{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:10px}
+.ml>span{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--mut);white-space:nowrap}.ml .i{width:15px;height:15px}.ml b{color:var(--ink);font-weight:700}
+.psub{margin:8px 0 0;font-size:13.5px;color:var(--mut);max-width:860px}
+.pa{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto;align-items:center}
+.pa .btn{height:44px;border-radius:999px;padding:0 18px}
+.hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+/* slim summary cards: icon, name and a small line on the left, the number on the right */
+.hc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px;align-items:center;min-width:0;padding:12px 18px;border:1px solid #E3E8EC;border-radius:16px;background:#fff;text-align:left;color:inherit;text-decoration:none;font:inherit;transition:box-shadow .2s}
+.hero>.hc:nth-child(1){background:#F1F8F8;border-color:#D2F1F1}
+.hero>.hc:nth-child(2){background:#FEF5F6;border-color:#F8DCE0}
+.hero>.hc:nth-child(3){background:#FBF6EA;border-color:#EFE3C8}
+a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -8px rgba(16,24,40,.18)}
+.hc.on{box-shadow:inset 0 0 0 2px #7FD4D5}
+.hh{display:contents}
+.hi{grid-row:1/3;width:36px;height:36px;border-radius:50%;background:#fff;color:var(--ink2);display:grid;place-items:center}.hi .i{width:17px;height:17px}
+.hl{grid-column:2;grid-row:1;font-size:14px;font-weight:700;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hv{grid-column:3;grid-row:1/3;font-size:30px;font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hv small{display:none}
+.hv.tx{grid-column:2;grid-row:2;font-size:17px;letter-spacing:0;margin-top:2px;white-space:normal}
+.hv.red{color:#B42318}
+.hs{grid-column:2;grid-row:2;font-size:12.5px;line-height:1.45;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hs b{color:var(--ink)}.hs .warn{color:#B42318;font-weight:700}
+.hv.tx+.hs{grid-row:3}.hc:has(.hv.tx) .hi{grid-row:1/4}
+/* tables, like the Cycle count report */
+.tw{background:#fff;border:1px solid #E3E8EC;border-radius:16px;overflow:auto;container-type:inline-size}
+.pt{width:100%;border-collapse:collapse;font-size:13.5px}
+.pt th{background:#F1F8F8;color:#1D2939;text-align:left;font-size:12.5px;font-weight:800;padding:10px 8px;border-bottom:1px solid #DDEDED;line-height:1.3;position:sticky;top:0}
+.pt td{padding:8px;border-bottom:1px solid #EEF2F5;vertical-align:middle}
+.pt tr:last-child td{border-bottom:0}
+.pt tbody tr:hover td{background:#FAFBFC}
+.pt tr[data-p]{cursor:pointer}
+.pt .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pt .pic{width:40px;height:40px;border-radius:10px;flex:none}.pt .pic .i{width:20px;height:20px}
+.pt .red{color:var(--red)}
+.pt .tags{margin:0;gap:4px}.pt .tg{font-size:11.5px;padding:1px 8px}
+.pt .hint{font-size:12px;margin-top:2px}
+.pt .btn{height:34px;padding:0 12px;font-size:13.5px;border-radius:999px}
+.pt .in{height:36px;font-size:13px;border-radius:10px;min-width:100px}
+.lh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px -6px}
+.lh h3{margin:0;font-size:17px;font-weight:800}.lh h3 em{font-style:normal;color:var(--mut);font-weight:700;margin-left:8px;font-size:14px}
+.mn .list{grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+.mn .list>.tw,.mn .list>.more{grid-column:1/-1}
+.mn .list>.emp{grid-column:1/-1;background:#fff;border:1px dashed #d0d5dd;border-radius:18px}
+.mn .note{margin:0}
+.mn .more{margin:0 auto}
+.zoom{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.8);display:grid;place-items:center;padding:20px}.zoom img{max-width:100%;max-height:80vh;border-radius:12px;background:#fff}
+/* phones only: the Filter button and the sheet it opens; on bigger screens category and sort stay in the panel */
+/* Low stock on a computer: rows, pictures and text as big as in Suggest order (Order app); narrow tables stay cards */
+@container (min-width:841px){
+  #lL .pt td{height:84px}#lL .pt th:first-child{width:42%}#lL .pt .pc{gap:12px}#lL .pt .pic{width:56px;height:56px;border-radius:12px}#lL .pt .pc b{font-size:15px}#lL .pt .tg,#lL .pt td.n .blu{white-space:nowrap}
+}
+@container (min-width:1080px){
+  #lL .pt{font-size:15.5px}#lL .pt th{font-size:13.5px;padding:14px 10px}#lL .pt td{height:96px;padding:12px 10px}
+  #lL .pt th:first-child,#lL .pt td:first-child{padding-left:18px}#lL .pt td:last-child{padding-right:18px}
+  #lL .pt .pc{gap:14px}#lL .pt .pic{width:64px;height:64px;border-radius:14px}#lL .pt .pic .i{width:26px;height:26px}
+  #lL .pt .pc b{font-size:16px}#lL .pt .pc small{font-size:13.5px;margin-top:3px}#lL .pt .hint,#lL .pt .blu{font-size:13.5px}
+  #lL .pt td.n b{font-size:16px}#lL .pt .tg{font-size:13px;padding:4px 12px}#lL .pt .btn{height:44px;padding:0 20px;font-size:15px}
+}
+/* a narrow table (phone, tablet, zoomed in or a small window): each row becomes a small card, the column names stay above the numbers */
+@container (max-width:840px){
+  .pt,.pt tbody{display:block}
+  .pt thead{display:none}
+  .pt tr{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 18px;padding:12px 14px;border-bottom:1px solid #EEF2F5}
+  .pt tbody tr:last-child{border-bottom:0}
+  .pt tbody tr:hover td{background:none}
+  .pt td{display:block;padding:0;border:0;min-width:0;text-align:left}
+  .pt td:empty,.pt td[data-nil]{display:none}
+  .pt td:first-child{flex:1 1 100%}
+  .pt td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;margin-bottom:1px;font-size:11.5px;font-weight:700;color:var(--mut);white-space:nowrap}
+  .pt td.n{text-align:left}
+  .pt td.wr{flex:1 1 200px;min-width:0;max-width:none}
+  .pt td:has(>.in){flex:1 1 100%}
+  .pt .in{min-width:0;width:100%;height:40px;font-size:14px}
+  .pt .pc{min-width:0}
+  .pt td.ac{flex:1 1 auto;align-self:flex-end;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:6px}.pt td.ac .btn+.btn{margin-left:0}
+  .pt .btn{height:38px;padding:0 16px}
+  .pt .stp{grid-template-columns:40px 64px 40px;gap:6px}.pt .stp button{height:40px;font-size:20px}.pt .stp input{height:40px;width:64px;font-size:16px}
+}
+/* small windows, tablets and phones: the top bar keeps the PHOTOS menu, the other apps go into the menu; the filters go above the products */
+@media(max-width:1023px){
+  .tmn:not(.tg-ph){display:none}
+  .hp-nav{display:block}.hp-flat{display:none}
+  .top{height:62px;padding:0 12px;gap:8px}
+  .top .dkl img{height:36px}
+  .mb{width:40px;height:40px}.lg{height:38px}
+  main{padding:14px 12px 32px}
+  .lay{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+  .mn{display:contents}
+  .mn>:empty{display:none}
+  .mn>:nth-child(-n+2),.mn>.note{order:-1}
+  .fp{position:static;max-height:none;overflow:visible;padding:2px 14px;border-radius:16px}
+  .fs{padding:10px 0}
+  .fp h4{margin-bottom:7px;font-size:11px}
+  .fp .sl{flex-direction:row;flex-wrap:wrap;gap:6px}
+  .fp .sl.sc{flex-wrap:nowrap;overflow-x:auto;max-height:none;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
+  .fp .sl.sc::-webkit-scrollbar{display:none}
+  .fp .si{flex:none;width:auto;min-height:36px;padding:5px 12px;border:1px solid #E3E8EC;border-radius:12px;white-space:nowrap}
+  .fp .si[aria-pressed=true]{border-color:#B8EAEB}
+  .fp .dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:6px 10px}
+  .ph h1{font-size:21px}
+  .ml{gap:4px 16px;margin-top:6px}
+  .fp{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));column-gap:28px}.fs{border-bottom:0}
+}
+/* phones: the same logo and outlet box as Home; the LIVE dot shows only when the internet is lost; the language switch is in the menu; the main buttons stay at the bottom of the screen */
+@media(max-width:600px){
+  .top{padding:0 10px;gap:6px}
+  .top .dkl img{height:40px}.dkl{margin-right:0}
+  .tnav{flex:0 0 auto;margin-right:auto}
+  .tlive{width:34px;height:34px}.tlive:not(.off){display:none}
+  .lg{display:none}.hp-lg{display:flex}
+  .tm-b{padding:0 12px;gap:6px}
+  .fp{display:block}.fs{border-bottom:1px solid #EEF2F5}.fs:last-child{border-bottom:0}
+  main{padding:12px 10px 28px}
+  .ph{gap:10px}
+  .ph h1{font-size:19px}
+  .ml>span{font-size:12.5px}
+  .psub{font-size:13px;margin-top:6px}
+  .hero{gap:8px}
+  .hc{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:10px 11px;border-radius:14px}
+  .hi,.hs{display:none}
+  .hl{font-size:12px;line-height:1.25;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .hv{font-size:22px}
+  .hv.tx{font-size:13.5px;line-height:1.25;margin:0}
+  .pa{position:fixed;left:0;right:0;bottom:0;z-index:25;margin:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #E3E8EC;box-shadow:0 -4px 14px rgba(16,24,40,.08);flex-wrap:nowrap}
+  .pa .btn{flex:1;height:46px;padding:0 12px}
+  body:has(.pa) main{padding-bottom:88px}
+  body:has(.pa) .toast{bottom:84px}
+  .pt tr{padding:12px}
+  .pt .pic{width:48px;height:48px}
+  .lh h3{font-size:16px}
+}
+/* very narrow phones: when the offline dot shows, the SHOP button keeps only its icon; the outlet box drops its arrow */
+@media(max-width:400px){.top:has(.tlive.off) .tm-b>span{display:none}.top:has(.tlive.off) .tm-b>.i:first-child{display:block}.top:has(.tlive.off) .tm-b{padding:0 10px;gap:4px}}
+/* phones: no summary tiles; search and a Filter button in one row, then one row of status buttons to slide; category and sort open as a sheet from the bottom */
+@media(max-width:600px){
+  .hero{display:none}
+  .ml>span:first-child,.psub{display:none}.ml .red{color:var(--red)}
+  .lay:not(.pe)>.fp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:0;background:none;border:0;box-shadow:none;border-radius:0;overflow:visible}
+  .lay:not(.pe)>.fp>.fs{grid-column:1/-1;padding:0;border:0}
+  .lay:not(.pe)>.fp>.fs.fqb{grid-column:1}
+  .lay:not(.pe)>.fp h4{display:none}
+  .lay:not(.pe)>.fp .qs{height:44px;background:#fff}
+  .lay:not(.pe)>.fp>.fs>.sl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -10px;padding:0 10px}.lay:not(.pe)>.fp>.fs>.sl::-webkit-scrollbar{display:none}
+  .lay:not(.pe)>.fp .si{border-radius:999px;background:#fff}.lay:not(.pe)>.fp .si[aria-pressed=true]{background:#E6F7F7}
+  .fp.open::before{content:"";position:fixed;inset:0;z-index:50;background:rgba(16,24,40,.45)}
+  body:has(.fp.open){overflow:hidden}
+}
+/* Photos app */
+.bd{min-width:0;display:flex;flex-direction:column;gap:14px}
+.qrow{display:flex;gap:8px}.qrow .qs{flex:1;min-width:0}.scb{height:42px;padding:0 12px;font-size:14px;border-radius:12px}
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.gc{display:grid;gap:10px;text-align:left;padding:14px 16px;border:1px solid #E3E8EC;border-radius:16px;background:#fff}.gc:hover{box-shadow:0 6px 16px -8px rgba(16,24,40,.18)}
+.gt{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.gt b{font-size:15px;line-height:1.3}.gt em{font-style:normal;font-size:20px;font-weight:800;white-space:nowrap}.gt small{font-size:12.5px;font-weight:600;color:var(--mut)}
+.bar{display:block;height:8px;border-radius:99px;background:#EEF2F5;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:#5DB986}
+.crumb{display:flex;align-items:center;gap:12px}.crumb b{font-size:17px;flex:1}.crumb span{color:var(--mut);font-weight:700}.crumb .btn .i{transform:rotate(180deg)}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.pcd,.ucd{background:#fff;border:1px solid #E3E8EC;border-radius:18px;padding:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-content:space-between}
+.pcd>.btn,.ucd>.ua{grid-column:1/-1}
+.tx b.n{display:block;font-size:15px;line-height:1.3;overflow-wrap:anywhere}.tx .bc,.pvn .bc{display:block;font-size:14px;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums}
+.stx{display:block;font-size:13px;color:var(--mut)}.stx b{color:var(--ink)}.stx.red{color:var(--red);font-weight:700}
+.shot{width:132px;height:132px;border-radius:14px;border:0;padding:0;background:#f2f4f7;color:#98a2b3;overflow:hidden;display:grid;grid-template:100%/100%;place-items:center}.shot img{width:100%;height:100%;object-fit:contain;background:#fff}.shot.sm{width:64px;height:64px}
+.upg{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+.ua{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ua .btn{height:42px;padding:0 8px}
+.pv{display:block;width:100%;max-height:58vh;object-fit:contain;border-radius:14px;background:#f2f4f7}.pvn{margin:2px 0 10px}
+.agn{align-items:center;margin:0}.agn span{flex:1}.okn{background:var(--grnt);color:var(--grn);margin:0;align-items:center;font-size:16px}
+.rs{margin:4px 0}.dn{display:grid;grid-template-columns:auto 1fr auto;gap:6px}.dn .in{height:40px;font-size:14px;padding:0 8px;border-radius:12px}.dn .btn{height:40px;font-size:18px}
+.tot{background:#fff;border:1px solid #E3E8EC;border-radius:16px;padding:14px 16px;display:grid;gap:8px;font-size:14px;color:var(--ink2)}.tot b{font-size:20px;color:var(--ink)}
+.pgc{display:grid;grid-template-columns:minmax(70px,160px) auto;gap:10px;align-items:center;justify-content:start}.oos{display:block;font-size:12px;color:var(--mut);white-space:normal}
+.gfl{flex-direction:row}.gfl .si{width:auto;white-space:nowrap}
+.pend{position:sticky;top:0;z-index:25;background:var(--ambt);color:#7a2e0e;font-size:14px;font-weight:700;text-align:center;padding:8px 12px}
+@media(pointer:fine){.scb{display:none}}
+@media(max-width:600px){
+  .lay.rp .hero{display:grid}
+  .lay:not(.pe)>.fp>.fs.fqb{grid-column:1/-1}
+  .qrow .scb{height:44px}
+  .upg,.pg,.gg{grid-template-columns:minmax(0,1fr)}
+  .shot:not(.sm){width:112px;height:112px}
+  .lh:has(.gfl){flex-wrap:wrap}
+}
+/* my photos: the count of today and the groups */
+.my{display:grid;gap:8px;width:100%;text-align:left;padding:12px 16px;border:1px solid #CBE9D7;border-radius:16px;background:#ECF8F1}
+.myh{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:#1F5F3B}.myh b{margin-left:auto;font-size:24px;line-height:1;color:var(--ink)}
+.mg{display:flex;flex-wrap:wrap;gap:6px}.mg>span{padding:3px 10px;border-radius:999px;background:#fff;font-size:13.5px;color:var(--ink2)}.mg b{color:var(--ink)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M4.500 7.500h3L9 5h6l1.500 2.500h3A1.500 1.500 0 0 1 21 9v9a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18V9a1.500 1.500 0 0 1 1.500-1.500z"/><circle cx="12" cy="13" r="3.500"/></symbol>
+<symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M8 8.5v7M11 8.5v7M13.5 8.5v7M16 8.5v7"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.5M4.5 12h.5M4.5 17.5h.5"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16.5V11M12 16.5V6.5M17 16.5V9"/></symbol>
+<symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5 12 11.5l8.5-4M12 11.5v9M7.8 5.5l8.4 4"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4.5 9.5 9 5M4.5 9.5H14a5.5 5.5 0 0 1 0 11h-3"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15.5V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11.5M7.5 11 12 15.5l4.5-4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M10.3 4.3 2.8 17.5a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0zM12 9.5V14M12 17.2v.1"/></symbol>
+<symbol id="i-rec" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9M19.5 4.5V9H15"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+<symbol id="i-arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4.5" rx="1"/><path d="M5 12.500V20.500h14v-8M12 8v12.500M12 8C9.500 8 7 7.400 7 5.400 7 4 8 3.200 9.200 3.200 11 3.200 12 5.500 12 8zM12 8c2.500 0 5-.6 5-2.600 0-1.400-1-2.200-2.200-2.200C13 3.200 12 5.500 12 8z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.500C10.500 5 8 4.500 3.500 4.500v13.500c4.500 0 7 .5 8.500 2 1.500-1.500 4-2 8.500-2V4.500C16 4.500 13.500 5 12 6.500zM12 6.500V20"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 11.9v.2"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M10 4H6.5A1.5 1.5 0 0 0 5 5.5v13A1.5 1.5 0 0 0 6.5 20H10M15 8l4 4-4 4M19 12H9.5"/></symbol>
+<symbol id="i-apps" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-5.5h4V20"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M4.500 7.500h3L9 5h6l1.500 2.500h3A1.500 1.500 0 0 1 21 9v9a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18V9a1.500 1.500 0 0 1 1.500-1.500z"/><circle cx="12" cy="13" r="3.500"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.500" width="14" height="10" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></symbol>
+</svg>
+<header class="top" id="top">
+  <a class="dkl" href="index.html#home" title="Home"><img src="img/logo-babytown.png" alt="Baby Town"></a>
+  <nav class="tnav" id="tNav" aria-label="Apps"></nav>
+  <span class="tlive" id="tLive"><i></i><span id="tLiveTx">Live</span></span>
+  <button type="button" class="lg" id="lgBtn" aria-label="Language">ខ្មែរ</button>
+  <button type="button" class="mb" id="mBtn" aria-label="Menu" title="Menu" aria-haspopup="menu" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
+</header>
+<div class="pend" id="pend" role="status" hidden><span id="pendTx"></span></div>
+<main id="main"></main>
+<div class="ov" id="dlg" role="dialog" aria-modal="true" hidden></div>
+<div class="zoom" id="zoom" hidden><img id="zImg" alt=""></div>
+<div class="login" id="login"><div><img src="img/bunny.png" alt=""><h2>Photos · Baby Town</h2><p id="lgMsg">Checking your sign-in…</p><a class="btn pri" id="lgHome" href="index.html" hidden>Back to Home</a></div></div>
+<input type="file" id="cam" accept="image/*" capture="environment" hidden>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="lib/menu-fold.js?v=1"></script>
+<script src="lib/firebase-app-compat.js"></script>
+<script>window.firebase || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"><\/script>')</script>
+<script src="lib/firebase-auth-compat.js"></script>
+<script>(window.firebase && firebase.auth) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"><\/script>')</script>
+<script src="lib/firebase-firestore-compat.js"></script>
+<script>(window.firebase && firebase.firestore) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"><\/script>')</script>
+<script src="lib/order-core.js?v=3"></script>
+<script>
+'use strict';
+/* Baby Town · Photos app: the products without a picture in HangPopok.
+   Take photos: the photo taker sees the products without a picture by group, takes each photo and it goes to the uploader.
+   Upload: the uploader downloads the photo, adds it in HangPopok by hand and presses Uploaded, or sends it back to be taken again.
+   Progress: photos of each day by person, and what is left in each product group.
+   A product is done only when the POS sync (every hour) sees its picture in HangPopok. Then our copy of the photo is deleted.
+   Firestore: photojobs/s00…s15 {j: {product id: job}} (16 documents, so opening the app costs 16 reads and not one per product),
+              photopics/<product id> {d: the photo as a data URL} · reads pos/*
+   A job: st taken | up | again · f, fb, fn first taken (time, user, name; the day counts use these, so a retake is not counted twice)
+          at, by, byN last taken · sz size · ua, ub, un uploaded · why, wb sent back · done when the picture was seen in HangPopok */
+
+/* ---------- words: English and Khmer (a staff member should check the Khmer) ---------- */
+const W = {
+  take: ['Take photos', 'ថតរូប'], up: ['Upload', 'បញ្ចូលរូប'], rep: ['Progress', 'វឌ្ឍនភាព'],
+  takeSub: ['Products without a picture in HangPopok. Choose a group, then take the photos.', 'ទំនិញដែលគ្មានរូបភាពក្នុង HangPopok។ ជ្រើសរើសក្រុម រួចថតរូប។'],
+  upSub: ['Download the photo, add it to the product in HangPopok, then press Uploaded.', 'ទាញយករូប បញ្ចូលវាទៅទំនិញក្នុង HangPopok រួចចុច «បានបញ្ចូល»។'],
+  repSub: ['A product is done when its picture is seen in HangPopok. HangPopok is checked every hour.', 'ទំនិញរួចរាល់ នៅពេលឃើញរូបភាពរបស់វាក្នុង HangPopok។ ពិនិត្យរៀងរាល់ម៉ោង។'],
+  search: ['Search name or barcode', 'ស្វែងរកឈ្មោះ ឬបាកូដ'], scan: ['Scan', 'ស្កេន'], scanT: ['Scan the barcode', 'ស្កេនបាកូដ'], noCam: ['The camera could not be opened. Allow the camera for this page.', 'មិនអាចបើកកាមេរ៉ាបានទេ។ សូមអនុញ្ញាតកាមេរ៉ាសម្រាប់ទំព័រនេះ។'],
+  status: ['Status', 'ស្ថានភាព'], stock: ['Stock', 'ស្តុក'], group: ['Product group', 'ក្រុមទំនិញ'], groups: ['Product groups', 'ក្រុមទំនិញ'], allG: ['All groups', 'ក្រុមទាំងអស់'], noGroup: ['No group', 'គ្មានក្រុម'],
+  todo: ['To take', 'ត្រូវថត'], again: ['Take again', 'ថតម្តងទៀត'], taken: ['Ready to upload', 'រង់ចាំបញ្ចូល'], upd: ['Waiting for HangPopok', 'រង់ចាំ HangPopok'], done: ['Done', 'រួចរាល់'],
+  inS: ['In stock', 'មានស្តុក'], allS: ['All products', 'ទំនិញទាំងអស់'], noS: ['not in stock', 'អស់ស្តុក'],
+  takeB: ['Take photo', 'ថតរូប'], use: ['Use this photo', 'ប្រើរូបនេះ'], retake: ['Take again', 'ថតម្តងទៀត'], preH: ['Is the photo clear?', 'តើរូបច្បាស់ទេ?'], saved: ['Photo saved', 'បានរក្សាទុករូប'], preparing: ['Preparing the photo…', 'កំពុងរៀបចំរូប…'],
+  back: ['All groups', 'ក្រុមទាំងអស់'], left: ['left', 'នៅសល់'], toTake: ['to take', 'ត្រូវថត'],
+  againN: ['photos to take again', 'រូបត្រូវថតម្តងទៀត'], show: ['Show', 'បង្ហាញ'], reason: ['Reason', 'មូលហេតុ'],
+  myDay: ['My photos today', 'រូបខ្ញុំថ្ងៃនេះ'], mine: ['My photos', 'រូបរបស់ខ្ញុំ'], total: ['All days', 'គ្រប់ថ្ងៃ'], photosN: ['photos', 'រូប'], noMine: ['No photos yet today.', 'មិនទាន់មានរូបនៅថ្ងៃនេះទេ។'], inHp: ['In HangPopok', 'ក្នុង HangPopok'], waitUp: ['Waiting for upload', 'រង់ចាំបញ្ចូល'],
+  dl: ['Download', 'ទាញយក'], upB: ['Uploaded', 'បានបញ្ចូល'], copy: ['Copy barcode', 'ចម្លងបាកូដ'], copied: ['Barcode copied', 'បានចម្លងបាកូដ'], putBack: ['Not uploaded yet', 'មិនទាន់បញ្ចូល'], zip: ['Download all', 'ទាញយកទាំងអស់'], zipping: ['Preparing the photos…', 'កំពុងរៀបចំរូប…'],
+  markUp: ['Marked as uploaded', 'បានកត់ត្រាថាបានបញ្ចូល'], late: ['HangPopok still has no picture. Check that it was saved there.', 'HangPopok នៅតែគ្មានរូប។ សូមពិនិត្យថាបានរក្សាទុកហើយ។'], noPic: ['The photo could not be loaded', 'មិនអាចផ្ទុករូបបានទេ'],
+  why: ['Why take it again?', 'ហេតុអ្វីត្រូវថតម្តងទៀត?'], w1: ['Not clear', 'មិនច្បាស់'], w2: ['Too dark', 'ងងឹតពេក'], w3: ['Wrong product', 'ខុសទំនិញ'], w4: ['Product is cut off', 'ឃើញទំនិញមិនពេញ'], other: ['Other reason (optional)', 'មូលហេតុផ្សេង (មិនចាំបាច់)'], sendBack: ['Send back', 'ផ្ញើត្រឡប់'], sentBack: ['Sent back to be taken again', 'បានផ្ញើត្រឡប់ឱ្យថតម្តងទៀត'],
+  day: ['Day', 'ថ្ងៃ'], tookD: ['Photos taken', 'រូបបានថត'], upD: ['Uploaded', 'បានបញ្ចូល'], leftA: ['Still to take', 'នៅត្រូវថត'], person: ['Person', 'ឈ្មោះ'], byG: ['By group', 'តាមក្រុម'], noDay: ['No photos on this day.', 'គ្មានរូបនៅថ្ងៃនេះទេ។'],
+  days7: ['Last 7 days', '៧ ថ្ងៃចុងក្រោយ'], prog: ['Done', 'រួចរាល់'], run: ['Not finished', 'មិនទាន់ចប់'], fin: ['Finished', 'ចប់ហើយ'], all: ['All', 'ទាំងអស់'], of: ['of', 'ក្នុងចំណោម'],
+  allDone: ['Every product has a picture', 'ទំនិញទាំងអស់មានរូបភាពហើយ'], groupDone: ['Finished', 'ចប់ហើយ'],
+  nothing: ['Nothing here', 'មិនមានទេ'], loading: ['Loading products…', 'កំពុងផ្ទុកទំនិញ…'], more: ['Show more', 'បង្ហាញបន្ថែម'], hasPic: ['already has a picture in HangPopok', 'មានរូបភាពក្នុង HangPopok រួចហើយ'], notFound: ['No product has this barcode', 'គ្មានទំនិញដែលមានបាកូដនេះទេ'], other2: ['Not in stock. Choose All products to see', 'អស់ស្តុក។ ជ្រើស «ទំនិញទាំងអស់» ដើម្បីមើល'],
+  sending: ['Sending photos. Keep this page open.', 'កំពុងផ្ញើរូប។ កុំបិទទំព័រនេះ។'], fullT: ['Too many photos are waiting. The uploader must upload some first.', 'មានរូបរង់ចាំច្រើនពេក។ អ្នកបញ្ចូលរូបត្រូវបញ្ចូលខ្លះជាមុនសិន។'],
+  badF: ['This file is not a photo.', 'ឯកសារនេះមិនមែនជារូបទេ។'], close: ['Close', 'បិទ'], cancel: ['Cancel', 'បោះបង់'], live: ['Live', 'ផ្ទាល់'], offline: ['Offline', 'គ្មានអ៊ីនធឺណិត'], checked: ['HangPopok checked', 'ពិនិត្យ HangPopok'], kept: ['Photos kept here', 'រូបរក្សាទុកនៅទីនេះ'], by: ['by', 'ដោយ'], products: ['products', 'មុខទំនិញ'], prevD: ['Day before', 'ថ្ងៃមុន'], nextD: ['Day after', 'ថ្ងៃបន្ទាប់'],
+};
+let LANG = lsG('bt_lang') === 'km' ? 'km' : 'en';
+const T = k => { const w = W[k]; return w ? w[LANG === 'km' ? 1 : 0] : k };
+const norm = s => String(s || '').toLowerCase();
+
+/* ---------- state ---------- */
+const SHARDS = 16, KEEP_MB = 250, LATE_H = 3;   /* KEEP_MB: the free database (1 GB) is shared with every app, so photos may use only this much */
+let tab = 'take', mineId = '', JOBS = new Map(), jobsOk = false, prodLive = false, pend = 0;
+const TF = {g: '', q: '', st: 'todo', stk: 'in', d: today(), n: 30}, UF = {st: 'taken', g: '', q: '', n: 12}, RF = {d: today(), st: 'run'};
+const TABS = [['take', 'cam', 'ph.take'], ['up', 'up', 'ph.up'], ['rep', 'chart', 'ph.rep']];
+const tabs = () => TABS.filter(t => can('app.photo') && can(t[2]));
+let rT = 0; const later = () => { clearTimeout(rT); rT = setTimeout(render, 90) };
+const shard = pid => 's' + String(Math.abs(+pid || 0) % SHARDS).padStart(2, '0');
+
+/* ---------- the status of a product ---------- */
+/* '' = it had a picture already and is not part of this work */
+function stOf(p) { const j = JOBS.get(p.pid); if (p.img) return j ? 'done' : ''; if (!j || j.done) return 'todo'; return j.st === 'taken' ? 'taken' : j.st === 'up' ? 'upd' : 'again' }
+let CACHE = null; const dirty = () => { CACHE = null };
+/* every product of this work with its status, and the products of each group */
+function data() {
+  if (CACHE) return CACHE; const L = [], G = new Map(), N = {todo: 0, again: 0, taken: 0, upd: 0, done: 0};
+  (X.prods || []).forEach(p => { const s = stOf(p); if (!s) return; const q = stk(p), o = {p, s, q, j: JOBS.get(p.pid) || {}}; L.push(o); N[s]++;
+    const k = p.group || ''; let g = G.get(k); if (!g) G.set(k, g = {k, todo: 0, again: 0, taken: 0, upd: 0, done: 0, n: 0, out: 0, inS: 0}); g[s]++; g.n++;
+    if (s === 'todo') { if (q > 0) g.inS++; else g.out++ } });
+  L.sort((a, b) => a.p.name.localeCompare(b.p.name));
+  return CACHE = {L, N, G: [...G.values()].sort((a, b) => a.k === '' ? 1 : b.k === '' ? -1 : a.k.localeCompare(b.k))};
+}
+const gN = k => k || T('noGroup');
+const stk = p => OUTS.reduce((n, b) => n + Math.max(0, (X.stock[b] || {})[p.pid] || 0), 0);
+const stkTx = p => OUTS.map(b => esc(b) + ' <b>' + nf((X.stock[b] || {})[p.pid] || 0) + '</b>').join(' · ');
+const match = (p, q) => { const w = norm(q).split(/\s+/).filter(Boolean), s = norm(p.name + ' ' + p.bc + ' ' + p.bc2); return w.every(x => s.includes(x)) };
+const byCode = c => (X.prods || []).find(p => p.bc === c || p.bc2 === c);
+const isLate = j => j.st === 'up' && prodAt - (j.ua || 0) > LATE_H * 36e5;
+/* MB of the photos that are kept in the database now (a data URL is counted as one byte per letter) */
+const keptMB = () => { let n = 0; JOBS.forEach(j => { if (!j.done) n += j.sz || 0 }); return n / 1048576 };
+
+/* ---------- dialogs ---------- */
+/* popups: a ✕ button closes them, and so does the phone's Back button (a history step is added while a popup is open) */
+let bxBack = false;
+const bxPush = () => { try { history.pushState({bx: 1}, '') } catch (e) {} };   /* some embedded views do not allow history steps: then only Back is skipped */
+function box(h) {
+  const was = !$('#dlg').hidden;
+  $('#dlg').innerHTML = '<div class="sh">' + h + '<button type="button" class="shx" data-close aria-label="' + esc(T('close')) + '" title="' + esc(T('close')) + '">' + ic('x') + '</button></div>';
+  $('#dlg').hidden = false; document.body.classList.add('modal');
+  if (!was && !(history.state && history.state.bx)) bxPush();
+}
+function closeBox(fromBack) {
+  const was = !$('#dlg').hidden;
+  $('#dlg').hidden = true; $('#dlg').innerHTML = ''; document.body.classList.remove('modal');
+  if (was && !fromBack && history.state && history.state.bx) { bxBack = true; history.back() }
+}
+window.addEventListener('popstate', () => {
+  if (bxBack) { bxBack = false; if (!$('#dlg').hidden) bxPush(); return }
+  if (!$('#dlg').hidden) closeBox(true);
+});
+$('#dlg').addEventListener('click', e => { if (e.target === $('#dlg') || e.target.closest('[data-close]')) closeBox() });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { const fo = $('.fp.open'); if (fo) fo.classList.remove('open'); if (!$('#zoom').hidden) $('#zoom').hidden = true; else if (!$('#dlg').hidden) closeBox(); closeMenu() } });
+document.addEventListener('click', e => { const z = e.target.closest('[data-zoom]'); if (z) { const d = PIC.get(z.dataset.zoom); if (d) { $('#zImg').src = d; $('#zoom').hidden = false } } });
+$('#zoom').addEventListener('click', () => { $('#zoom').hidden = true });
+
+/* ---------- top bar, menu, language ---------- */
+let menuEl = null;
+const initials = n => String(n || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+function closeMenu() { if (!menuEl) return; menuEl.remove(); menuEl = null; $('#mBtn').classList.remove('on'); $('#mBtn').setAttribute('aria-expanded', 'false') }
+$('#mBtn').addEventListener('click', () => {
+  if (menuEl) return closeMenu(); if (ddOpen) { ddOpen = ''; renderNav() }
+  const it = x => '<a class="hp-i' + (x[3] ? ' on' : '') + '" href="' + x[0] + '">' + ic(x[1]) + '<span>' + x[2] + '</span></a>';
+  const secs = [['general', 'apps', 'Company', can('set.company') || can('set.branches')], ['users', 'user', 'Users', can('adm.users')], ['roles', 'shield', 'Privileges', can('adm.roles')], ['account', 'key', 'My account', true], ['data', 'db', 'Backup', can('backup') || can('adm.restore')]].filter(x => x[3]).map(x => ['index.html#settings/' + x[0], x[1], x[2]]);
+  menuEl = document.createElement('div'); menuEl.className = 'hp'; menuEl.setAttribute('role', 'menu');
+  menuEl.innerHTML = '<div class="hp-sec hp-nav">' + foldMenu([{html: it(['index.html#home', 'home', 'Home'])}].concat(appMenus().map(m => ({k: m[0], ic: ic(m[1]), l: m[2], items: m[4].map(it).join(''), on: m[0] === 'ph'})),
+      [{html: '<button type="button" class="hp-i hp-lg" id="hpLg">' + ic('swap') + '<span>' + (LANG === 'km' ? 'English' : 'ខ្មែរ') + '</span></button>'}, {k: 'set', ic: ic('set'), l: 'Settings', items: secs.map(it).join('')}])) + '</div><div class="hp-sec hp-flat"><div class="hp-lb">Settings</div><div class="hp-grid">' + secs.map(it).join('') + '</div></div>' +
+    (ME ? '<div class="hp-me"><span class="av">' + esc(initials(ME.name)) + '</span><span><b>' + esc(ME.name) + '</b><small>' + esc(ROLE) + (ROLE ? ', ' : '') + 'User ID ' + esc(ME.uid || '') + '</small></span><button type="button" class="lo" id="hpOut">' + ic('out', 15) + 'Log out</button></div>' : '');
+  document.body.appendChild(menuEl); const r = $('#mBtn').getBoundingClientRect(); menuEl.style.top = (r.bottom + 10) + 'px'; menuEl.style.right = Math.max(10, document.documentElement.clientWidth - r.right) + 'px'; $('#mBtn').classList.add('on'); $('#mBtn').setAttribute('aria-expanded', 'true');
+  menuEl.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); if (e.target.closest('#hpLg')) { closeMenu(); $('#lgBtn').click() } if (e.target.closest('#hpOut')) { closeMenu(); signOut() } });
+});
+function signOut() {
+  box('<h3>Sign out ' + esc(ME ? ME.uid || ME.name : '') + '?</h3><div class="dact"><button type="button" class="btn dang" id="soOk">Sign out</button><button type="button" class="btn" data-close>Cancel</button></div>');
+  $('#soOk').addEventListener('click', async () => { try { await firebase.auth().signOut() } catch (x) {} location.replace('index.html') });
+}
+window.addEventListener('resize', closeMenu);
+document.addEventListener('mousedown', e => { if (menuEl && !menuEl.contains(e.target) && !e.target.closest('#mBtn')) closeMenu() }, true);
+$('#lgBtn').addEventListener('click', () => { LANG = LANG === 'km' ? 'en' : 'km'; lsS('bt_lang', LANG); render() });
+let ddOpen = '';
+function appMenus() {
+  const rr = [['dash', 'apps', 'Overview'], ['ng', 'alert', 'Not Good'], ['sup', 'truck', 'Supplier'], ['good', 'cube', 'Good']].filter(x => can('app.returns') && can('rr.' + x[0])).map(x => ['index.html#' + x[0], x[1], x[2]]);
+  const cc = [['scan', 'scan', 'Scan'], ['report', 'chart', 'Report'], ['setup', 'set', 'Setup']].filter(x => can('app.cycle') && can('cc.' + x[0])).map(x => ['cyclecount.html#' + x[0], x[1], x[2]]);
+  const od = [['suggest', 'target', 'Suggest order'], ['orders', 'receipt', 'Orders'], ['req', 'list', 'Shop lists'], ['rules', 'set', 'Order rules']].filter(x => can('app.order') && can('od.' + x[0])).map(x => ['order.html#' + x[0], x[1], x[2]]);
+  const sc = [['list', 'gift', 'Schemes'], ['rewards', 'receipt', 'Rewards'], ['guide', 'book', 'How it works']].filter(x => can('app.scheme') && (x[0] === 'guide' ? can('sc.list') || can('sc.rewards') || can('sc.ok') : x[0] === 'rewards' ? can('sc.rewards') || can('sc.ok') : can('sc.' + x[0]))).map(x => ['scheme.html#' + x[0], x[1], x[2]]);
+  const sh = [['low', 'box', 'Low stock', ['app.shop']], ['week', 'receipt', 'Weekly order', ['sh.approve', 'sh.req']], ['dlv', 'truck', 'Deliveries', ['sh.dlv']], ['exp', 'clock', 'Expiry', ['sh.exp']], ['ask', 'user', 'Customer asked', ['sh.ask']]].filter(x => can('app.shop') && x[3].some(can)).map(x => ['shop.html#' + x[0], x[1], x[0] === 'week' && !can('sh.approve') ? 'Urgent' : x[2]]);
+  const N = X.prods && jobsOk ? data().N : {}, ph = tabs().map(t => ['#' + t[0], t[1], T(t[0]), t[0] === tab, t[0] === 'take' ? N.again || 0 : t[0] === 'up' ? N.taken || 0 : 0]);
+  return [['rr', 'swap', 'Returns', 'tg-ng', rr], ['cc', 'scan', 'Cycle Count', 'tg-bl', cc], ['od', 'target', 'Order', 'tg-tl', od], ['sc', 'gift', 'Scheme', 'tg-sc', sc], ['sh', 'box', 'Shop', 'tg-sh', sh], ['ph', 'cam', 'Photos', 'tg-ph', ph]].filter(m => m[4].length);
+}
+function renderNav() {
+  const bd = n => n > 99 ? '99+' : n;
+  $('#tNav').innerHTML = appMenus().map(m => {
+    return '<div class="tmn ' + m[3] + (m[0] === 'ph' ? ' on' : '') + (ddOpen === m[0] ? ' open' : '') + '"><button type="button" class="tm-b" data-tmo="' + m[0] + '" aria-haspopup="menu" aria-expanded="' + (ddOpen === m[0]) + '">' + ic(m[1], 17) + '<span>' + m[2] + '</span><svg class="i car" style="width:15px;height:15px"><use href="#i-car"/></svg></button><div class="dd" role="menu"' + (ddOpen === m[0] ? '' : ' hidden') + '>' + m[4].map(x => '<a class="dd-i' + (x[3] ? ' on' : '') + '" role="menuitem" href="' + x[0] + '">' + ic(x[1], 17) + '<span>' + esc(x[2]) + '</span>' + (x[4] ? '<em>' + bd(x[4]) + '</em>' : '') + '</a>').join('') + '</div></div>' }).join('');
+}
+/* the LIVE pill on computers: green while the internet works */
+function renderLive() { const on = navigator.onLine !== false; $('#tLive').classList.toggle('off', !on); $('#tLiveTx').textContent = on ? T('live') : T('offline') }
+window.addEventListener('online', renderLive); window.addEventListener('offline', renderLive);
+document.addEventListener('click', e => { const t = e.target.closest('[data-tmo]'); if (t) { ddOpen = ddOpen === t.dataset.tmo ? '' : t.dataset.tmo; return renderNav() } if (ddOpen && (!e.target.closest('.tmn') || e.target.closest('.dd-i'))) { ddOpen = ''; renderNav() } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && ddOpen) { ddOpen = ''; renderNav() } });
+function renderTop() {
+  document.body.classList.toggle('km', LANG === 'km'); document.documentElement.lang = LANG === 'km' ? 'km' : 'en';
+  $('#lgBtn').textContent = LANG === 'km' ? 'EN' : 'ខ្មែរ'; $('#pend').hidden = !pend; $('#pendTx').textContent = T('sending');
+  renderNav(); renderLive();
+}
+function route() {
+  const t = location.hash.slice(1).split('/')[0], ok = tabs().map(x => x[0]); tab = ok.includes(t) ? t : ok[0] || 'take';
+  if (tab === 'take') { TF.g = ''; TF.q = ''; TF.st = 'todo' }
+  render(); window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+function render() {
+  if (!ME) return; renderTop(); document.title = T(tab) + ' · Photos · Baby Town';
+  const fo = document.activeElement, fid = fo && fo.id && $('#main').contains(fo) && fo.tagName === 'INPUT' ? fo.id : '', fs = fid && fo.type === 'text' ? fo.selectionStart : 0;
+  if (!tabs().length) $('#main').innerHTML = empH('lock', 'Your privilege does not open any page here. Ask a General Manager.');
+  else if (X.err && !X.prods) $('#main').innerHTML = empH('warn', esc(X.err));
+  else if (!X.prods || !jobsOk) $('#main').innerHTML = empH('rec', T('loading'));
+  else if (tab === 'take') renderTake(); else if (tab === 'up') renderUp(); else renderRep();
+  /* typing in a search box keeps going after the page is drawn again */
+  const f2 = fid && $('#' + fid); if (f2 && f2 !== document.activeElement) { f2.focus(); if (f2.type === 'text') try { f2.setSelectionRange(fs, fs) } catch (e) {} }
+}
+
+/* ---------- every screen: filters on the left (on top on phones), title and summary cards on top, like Cycle count and Scheme ---------- */
+const layH = (panel, main, cls) => '<div class="lay' + (cls ? ' ' + cls : '') + '"><aside class="fp" aria-label="' + esc(T('status')) + '">' + panel + '</aside><div class="mn">' + main + '</div></div>';
+const fsH = (h, body, cls) => '<div class="fs' + (cls ? ' ' + cls : '') + '"><h4>' + h + '</h4>' + body + '</div>';
+/* one line of the side panel: a dot, the name, a number on the right; on = chosen */
+const siH = (attr, on, label, n, cls) => '<button type="button" class="si ' + (cls || '') + '" ' + attr + ' aria-pressed="' + !!on + '"><i></i><span>' + label + '</span>' + (n != null ? '<em>' + nf(n) + '</em>' : '') + '</button>';
+const headH = (t, meta, acts, sub) => '<header class="ph"><div class="pt"><h1>' + t + '</h1><div class="ml">' + meta.filter(Boolean).map(m => '<span' + (m[3] ? ' class="' + m[3] + '"' : '') + '>' + ic(m[0], 15) + m[1] + (m[2] != null ? ' <b>' + m[2] + '</b>' : '') + '</span>').join('') + '</div>' + (sub ? '<p class="psub">' + sub + '</p>' : '') + '</div>' + (acts ? '<div class="pa">' + acts + '</div>' : '') + '</header>';
+/* three soft cards on top: {i icon, l label, v value, u unit, s small line, tx value is words, at button attributes, href link, on chosen} */
+const heroH = C => '<div class="hero">' + C.map(c => { const tg = c.href ? 'a' : c.at ? 'button' : 'div';
+  return '<' + tg + (c.href ? ' href="' + c.href + '"' : '') + (c.at ? ' type="button" ' + c.at : '') + ' class="hc' + (c.on ? ' on' : '') + '"><div class="hh"><span class="hi">' + ic(c.i, 17) + '</span><span class="hl">' + c.l + '</span></div><div class="hv' + (c.tx ? ' tx' : '') + (c.red ? ' red' : '') + '">' + c.v + (c.u ? '<small>' + c.u + '</small>' : '') + '</div><div class="hs">' + (c.s || '&nbsp;') + '</div></' + tg + '>' }).join('') + '</div>';
+/* each cell keeps its column name, so on a phone a row shows as a small card with the names above the numbers */
+const tblH = (head, rows) => '<div class="tw"><table class="pt"><thead><tr>' + head.map(h => '<th' + (h[1] ? ' class="' + h[1] + '"' : '') + '>' + h[0] + '</th>').join('') + '</tr></thead><tbody>' +
+  rows.map(r => { let i = 0; return r.replace(/<td(?=[ >])/g, () => { const h = head[i++]; return h && h[0] ? '<td data-l="' + esc(h[0]) + '"' : '<td' }).replace(/(<td[^>]*)>–<\/td>/g, '$1 data-nil>–</td>') }).join('') + '</tbody></table></div>';
+const empH = (i, t, s) => '<div class="emp">' + ic(i, 34) + '<b>' + t + '</b>' + (s || '') + '</div>';
+const moreH = (n, left) => left > 0 ? '<button type="button" class="btn more" data-more>' + T('more') + ' (' + nf(left) + ')</button>' : '';
+const canScan = () => 'BarcodeDetector' in window && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+const qH = (v, scan) => '<div class="fs fqb"><h4>' + T('product') + '</h4><div class="qrow"><label class="qs">' + ic('search', 18) + '<input type="text" id="q" value="' + esc(v) + '" placeholder="' + esc(T('search')) + '" autocomplete="off" aria-label="' + esc(T('search')) + '"></label>' + (scan && canScan() ? '<button type="button" class="btn scb" data-scan>' + ic('scan', 18) + T('scan') + '</button>' : '') + '</div></div>';
+const barH = (a, n) => '<span class="bar" role="img" aria-label="' + a + ' / ' + n + '"><i style="width:' + (n ? Math.floor(a / n * 100) : 0) + '%"></i></span>';
+const nameH = p => '<b class="n">' + esc(p.name) + '</b><span class="bc">' + esc(p.bc || '–') + '</span>';
+W.product = ['Product', 'ទំនិញ'];
+
+/* ============================ Take photos ============================ */
+/* the photos this user took first, with their day and group: the same numbers as the Progress page */
+const mineL = d => data().L.filter(o => o.j.f && o.j.fb === mineId && (!d || ymd(o.j.f) === d));
+function mineG(L) { const M = new Map(); L.forEach(o => { const g = gN(o.p.group); M.set(g, (M.get(g) || 0) + 1) }); return [...M.entries()].sort((a, b) => b[1] - a[1]) }
+const mgH = L => '<span class="mg">' + mineG(L).map(x => '<span>' + esc(x[0]) + ' <b>' + nf(x[1]) + '</b></span>').join('') + '</span>';
+function takeList() {
+  const D = data(), q = TF.q.trim();
+  return D.L.filter(o => (TF.st === 'todo' ? o.s === 'todo' && (TF.stk === 'all' || o.q > 0) : TF.st === 'again' ? o.s === 'again' : o.j.f && o.j.fb === mineId && ymd(o.j.f) === TF.d) && (!TF.g || gN(o.p.group) === TF.g) && (!q || match(o.p, q)));
+}
+function renderTake() {
+  const D = data(), N = D.N, inS = D.G.reduce((n, g) => n + g.inS, 0), my = mineL(today()), mine = my.length;
+  const panel = qH(TF.q, true) + fsH(T('status'), '<div class="sl">' + siH('data-ts="todo"', TF.st === 'todo', T('todo'), TF.stk === 'all' ? N.todo : inS, 'prog') + siH('data-ts="again"', TF.st === 'again', T('again'), N.again, 'bad') + siH('data-ts="mine"', TF.st === 'mine', T('mine'), mine, 'good') + '</div>') +
+    (TF.st === 'mine' ? fsH(T('day'), '<div class="sl">' + Array.from({length: 7}, (_, i) => addD(today(), -i)).map(d => { const n = mineL(d).length; return siH('data-td="' + d + '"', TF.d === d, dmy(d).slice(0, 5), n, n ? 'good' : 'idle') }).join('') + '</div>') : '') +
+    (TF.st === 'todo' ? fsH(T('stock'), '<div class="sl">' + siH('data-tk="in"', TF.stk === 'in', T('inS'), inS, 'rad') + siH('data-tk="all"', TF.stk === 'all', T('allS'), N.todo, 'rad') + '</div>') : '');
+  let body = '';
+  /* how many photos this user took today and in which group, always on top */
+  if (TF.st === 'todo' && !TF.g && !TF.q.trim()) body += '<button type="button" class="my" data-ts="mine"><span class="myh">' + ic('cam', 18) + T('myDay') + '<b>' + nf(mine) + '</b></span>' + (mine ? mgH(my) : '<span class="stx">' + T('noMine') + '</span>') + '</button>';
+  if (TF.st === 'mine') { const L = mineL(TF.d), A = mineL(); body += '<div class="my"><span class="myh">' + ic('cam', 18) + (TF.d === today() ? T('myDay') : T('mine') + ' · ' + dmy(TF.d)) + '<b>' + nf(L.length) + '</b></span>' + (L.length ? mgH(L) : '') + '<span class="stx">' + T('total') + ': <b>' + nf(A.length) + '</b> ' + T('photosN') + ' · ' + T('inHp') + ': <b>' + nf(A.filter(o => o.s === 'done').length) + '</b></span></div>' }
+  if (N.again && TF.st !== 'again') body += '<div class="note agn">' + ic('undo') + '<span><b>' + nf(N.again) + '</b> ' + T('againN') + '</span><button type="button" class="btn sm" data-ts="again">' + T('show') + '</button></div>';
+  if (TF.st === 'todo' && !TF.g && !TF.q.trim()) {
+    const G = D.G.filter(g => TF.stk === 'all' ? g.todo : g.inS);
+    body += G.length ? '<div class="gg">' + G.map(g => '<button type="button" class="gc" data-g="' + esc(gN(g.k)) + '"><span class="gt"><b>' + esc(gN(g.k)) + '</b><em>' + nf(TF.stk === 'all' ? g.todo : g.inS) + ' <small>' + T('toTake') + '</small></em></span>' + barH(g.n - g.todo - g.again, g.n) + '</button>').join('') + '</div>'
+      : N.todo ? empH('ok', T('other2') + ' ' + nf(N.todo) + '.') : empH('ok', T('allDone'));
+  } else {
+    const L = takeList();
+    if (TF.g) body += '<div class="crumb"><button type="button" class="btn sm" data-g="">' + ic('arr', 16) + T('back') + '</button><b>' + esc(TF.g) + '</b><span>' + nf(L.length) + '</span></div>';
+    body += L.length ? '<div class="pg">' + L.slice(0, TF.n).map(takeCard).join('') + '</div>' + moreH(TF.n, L.length - TF.n) : empH(TF.st === 'todo' ? 'ok' : 'cam', T('nothing'));
+  }
+  $('#main').innerHTML = layH(panel, headH(T('take'), [['clock', T('checked'), prodAt ? hm(prodAt) : '–']], '', T('takeSub')) + heroH([{i: 'cam', l: T('todo'), v: nf(N.todo), s: nf(inS) + ' ' + norm(T('inS'))}, {i: 'undo', l: T('again'), v: nf(N.again), red: N.again}, {i: 'ok', l: T('myDay'), v: nf(mine)}]) + '<div class="bd">' + body + '</div>');
+  loadPics();
+}
+function takeCard(o) {
+  const p = o.p, j = o.j, shot = o.s !== 'todo';
+  return '<article class="pcd">' + (shot && o.s !== 'done' ? shotH(p, j, 'sm') : '<span class="pic">' + ic(o.s === 'done' ? 'ok' : 'cam', 26) + '</span>') + '<div class="tx">' + nameH(p) + (OUTS.length ? '<span class="stx">' + T('stock') + ': ' + stkTx(p) + '</span>' : '') +
+    (o.s === 'again' ? '<span class="tags"><span class="tg exg">' + esc(j.why || T('again')) + '</span></span>' : shot ? '<span class="tags">' + tagH(o) + '</span>' : '') + '</div>' +
+    (o.s === 'todo' || o.s === 'again' || o.s === 'taken' ? '<button type="button" class="btn wide' + (o.s === 'taken' ? '' : ' pri') + '" data-cam="' + p.pid + '">' + ic('cam') + T(o.s === 'todo' ? 'takeB' : 'retake') + '</button>' : '') + '</article>';
+}
+const tagH = o => '<span class="tg ' + ({taken: 'way', upd: isLate(o.j) ? 'now' : 'near', done: 'ok', again: 'exg'})[o.s] + '"><i></i>' + T(o.s === 'taken' ? 'waitUp' : o.s) + '</span>';
+
+/* the camera: the phone's own camera opens, then the photo is shown before it is saved */
+let camPid = 0, SHOT = null;
+function openCam(pid) { if (keptMB() > KEEP_MB) return toast(T('fullT'), true); camPid = pid; const c = $('#cam'); c.value = ''; c.click() }
+$('#cam').addEventListener('change', async e => {
+  const f = e.target.files[0], p = X.byId.get(camPid); if (!f || !p) return; toast(T('preparing'));
+  try { SHOT = {pid: p.pid, d: await shrink(f)} } catch (er) { return toast(er.message, true) }
+  $('#toast').className = 'toast';
+  box('<h3>' + T('preH') + '</h3><div class="pvn">' + nameH(p) + '</div><img class="pv" src="' + SHOT.d + '" alt=""><div class="dact"><button type="button" class="btn" data-cam="' + p.pid + '">' + ic('cam') + T('retake') + '</button><button type="button" class="btn pri" id="useIt">' + ic('ok') + T('use') + '</button></div>');
+  $('#useIt').addEventListener('click', () => { const s = SHOT; SHOT = null; closeBox(); if (s) savePhoto(s.pid, s.d) });
+});
+/* photos are made smaller: at most 1,400 pixels, about 150–400 KB (one Firestore document can hold 1 MB) */
+function shrink(f) { return new Promise((ok, no) => { const u = URL.createObjectURL(f), im = new Image(); im.onload = () => { URL.revokeObjectURL(u); let w = 1400, q = .82, d = ''; for (let i = 0; i < 7; i++) { const k = Math.min(1, w / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); d = c.toDataURL('image/jpeg', q); if (d.length < 550000) break; w *= .85; q -= .04 } d.length < 900000 ? ok(d) : no(new Error(T('badF'))) }; im.onerror = () => { URL.revokeObjectURL(u); no(new Error(T('badF'))) }; im.src = u }) }
+
+/* ---------- saving: nothing waits for the internet; Firestore keeps the change on the phone and sends it later ---------- */
+function commit(b) { pend++; renderTop(); return b.commit().catch(e => { dErr(e); throw e }).finally(() => { pend--; renderTop() }) }
+const jobRef = pid => fdb.collection('photojobs').doc(shard(pid)), picRef = pid => fdb.collection('photopics').doc(String(pid));
+const setJob = (b, pid, v) => b.set(jobRef(pid), {j: {[pid]: v}}, {merge: true});
+function savePhoto(pid, d) {
+  const j = JOBS.get(pid), t = Date.now(), v = {st: 'taken', at: t, by: mineId, byN: ME.name || '', sz: d.length, why: DEL(), wb: DEL(), ua: DEL(), ub: DEL(), un: DEL(), done: DEL()};
+  if (!j || j.done || !j.f) Object.assign(v, {f: t, fb: mineId, fn: ME.name || ''});
+  const b = fdb.batch(); b.set(picRef(pid), {d, at: t}); setJob(b, pid, v); PIC.set(pid + '_' + t, d); commit(b).catch(() => {}); toast(T('saved') + ' ✓');
+}
+function markUp(pid) { const b = fdb.batch(); setJob(b, pid, {st: 'up', ua: Date.now(), ub: mineId, un: ME.name || ''}); commit(b).catch(() => {}); toast(T('markUp') + ' ✓') }
+function unUp(pid) { const b = fdb.batch(); setJob(b, pid, {st: 'taken', ua: DEL(), ub: DEL(), un: DEL()}); commit(b).catch(() => {}) }
+function askAgain(pid) {
+  const p = X.byId.get(pid); if (!p) return;
+  box('<h3>' + T('why') + '</h3><div class="pvn">' + nameH(p) + '</div><div class="sl rs">' + ['w1', 'w2', 'w3', 'w4'].map((w, i) => siH('data-w="' + w + '"', !i, T(w), null, 'rad')).join('') + '</div><label class="fld">' + T('other') + '<input class="in" id="whyT" maxlength="120" autocomplete="off"></label><div class="dact"><button type="button" class="btn" data-close>' + T('cancel') + '</button><button type="button" class="btn dang" id="whyOk">' + ic('undo') + T('sendBack') + '</button></div>');
+  let w = 'w1'; $('#dlg .rs').addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (!b) return; w = b.dataset.w; $('#dlg').querySelectorAll('[data-w]').forEach(x => x.setAttribute('aria-pressed', x === b)) });
+  $('#whyOk').addEventListener('click', () => { const t = $('#whyT').value.trim() || T(w), b = fdb.batch(); setJob(b, pid, {st: 'again', why: t, wb: ME.name || '', ua: DEL(), ub: DEL(), un: DEL()}); closeBox(); commit(b).catch(() => {}); toast(T('sentBack')) });
+}
+/* the picture is in HangPopok now: write it down and delete our copy, so the free database stays small */
+let cleanOff = false;
+function cleanUp() {
+  if (cleanOff || !prodLive || !jobsOk || !(can('ph.up') || can('ph.rep'))) return;
+  /* a product that left the list more than a week after its photo needs no picture any more */
+  const L = [...JOBS.entries()].filter(([pid, j]) => { const p = X.byId.get(pid); return !j.done && (p ? p.img : Date.now() - j.at > 7 * 864e5) }).slice(0, 50); if (!L.length) return;
+  const b = fdb.batch(), t = Date.now(); L.forEach(([pid]) => { setJob(b, pid, {done: t}); b.delete(picRef(pid)) }); commit(b).catch(() => { cleanOff = true });
+}
+
+/* ---------- the photos: loaded one by one, only for the cards on the screen ---------- */
+const PIC = new Map(); let picBusy = false;
+const picK = (p, j) => p.pid + '_' + j.at;
+const shotH = (p, j, cls) => { const k = picK(p, j), d = PIC.get(k); return '<button type="button" class="shot ' + (cls || '') + '" data-zoom="' + k + '" data-pk="' + k + '" aria-label="' + esc(p.name) + '">' + (d ? '<img src="' + d + '" alt="">' : ic(d === null ? 'warn' : 'cam', 26)) + '</button>' };
+async function getPic(p, j) {
+  const k = picK(p, j); if (PIC.get(k)) return PIC.get(k);
+  try { const s = await picRef(p.pid).get(), d = s.exists ? s.data().d : null; if (PIC.size > 150) PIC.delete(PIC.keys().next().value); PIC.set(k, d); return d } catch (e) { PIC.set(k, null); return null }
+}
+async function loadPics() {
+  if (picBusy) return; picBusy = true;
+  try { let el; while ((el = [...document.querySelectorAll('[data-pk]')].find(x => !PIC.has(x.dataset.pk)))) { const pid = +el.dataset.pk.split('_')[0], p = X.byId.get(pid), j = JOBS.get(pid), k = el.dataset.pk; if (!p || !j || picK(p, j) !== k) { PIC.set(k, null); continue }
+    const d = await getPic(p, j); document.querySelectorAll('[data-pk="' + k + '"]').forEach(x => { x.innerHTML = d ? '<img src="' + d + '" alt="">' : ic('warn', 26) }) } } finally { picBusy = false }
+}
+
+/* ============================ Upload ============================ */
+function upList() { const q = UF.q.trim(), L = data().L.filter(o => o.s === UF.st && (!UF.g || gN(o.p.group) === UF.g) && (!q || match(o.p, q))); return L.sort((a, b) => UF.st === 'done' ? (b.j.done || 9e15) - (a.j.done || 9e15) : UF.st === 'upd' ? isLate(b.j) - isLate(a.j) || a.j.ua - b.j.ua : a.j.at - b.j.at) }
+function renderUp() {
+  const D = data(), N = D.N, L = upList(), late = D.L.filter(o => o.s === 'upd' && isLate(o.j)).length, td = D.L.filter(o => o.j.ua && ymd(o.j.ua) === today()).length, G = D.G.filter(g => g[UF.st]);
+  const panel = qH(UF.q) + fsH(T('status'), '<div class="sl">' + [['taken', 'prog'], ['upd', late ? 'out' : 'warn'], ['again', 'bad'], ['done', 'good']].map(x => siH('data-us="' + x[0] + '"', UF.st === x[0], T(x[0]), N[x[0]], x[1])).join('') + '</div>') +
+    fsH(T('group'), '<div class="sl sc">' + siH('data-ug=""', !UF.g, T('allG'), N[UF.st]) + G.map(g => siH('data-ug="' + esc(gN(g.k)) + '"', UF.g === gN(g.k), esc(gN(g.k)), g[UF.st])).join('') + '</div>');
+  const acts = UF.st === 'taken' && L.length > 1 ? '<button type="button" class="btn" id="zipB">' + ic('down') + T('zip') + ' (' + Math.min(50, L.length) + ')</button>' : '';
+  $('#main').innerHTML = layH(panel, headH(T('up'), [['clock', T('checked'), prodAt ? hm(prodAt) : '–']], acts, T('upSub')) + heroH([{i: 'up', l: T('taken'), v: nf(N.taken)}, {i: 'clock', l: T('upd'), v: nf(N.upd)}, {i: 'ok', l: T('upD') + ' · ' + norm(LANG === 'km' ? 'ថ្ងៃនេះ' : 'today'), v: nf(td)}]) +
+    '<div class="bd">' + (L.length ? '<div class="pg upg">' + L.slice(0, UF.n).map(upCard).join('') + '</div>' + moreH(UF.n, L.length - UF.n) : empH('ok', T('nothing'))) + '</div>');
+  loadPics();
+}
+function upCard(o) {
+  const p = o.p, j = o.j, a = (x, c, i, t) => '<button type="button" class="btn sm ' + c + '" data-a="' + x + '" data-pid="' + p.pid + '">' + ic(i, 17) + t + '</button>';
+  return '<article class="ucd">' + (o.s === 'done' ? (p.img ? '<span class="shot"><img src="' + esc(p.img) + '" alt="" loading="lazy"></span>' : '') : shotH(p, j)) + '<div class="tx">' + nameH(p) + '<span class="stx">' + esc(gN(p.group)) + '</span><span class="stx">' + esc(j.byN || '') + ' · ' + at(j.at) + '</span>' +
+    (o.s === 'again' ? '<span class="tags"><span class="tg exg">' + esc(j.why || '') + '</span></span>' : o.s === 'upd' ? '<span class="stx">' + T('upD') + ': ' + esc(j.un || '') + ' · ' + at(j.ua) + '</span>' + (isLate(j) ? '<span class="stx red">' + T('late') + '</span>' : '') : '') + '</div>' +
+    (o.s === 'taken' ? '<div class="ua">' + (p.bc ? a('copy', '', 'receipt', T('copy')) : '') + a('dl', '', 'down', T('dl')) + a('again', 'dang', 'undo', T('again')) + a('up', 'pri', 'ok', T('upB')) + '</div>' : o.s === 'upd' ? '<div class="ua">' + a('dl', '', 'down', T('dl')) + a('un', '', 'undo', T('putBack')) + '</div>' : '') + '</article>';
+}
+const fName = p => (p.bc || 'product-' + p.pid).replace(/[^\w.-]+/g, '_');
+function saveFile(name, url) { const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove() }
+async function dlOne(pid) { const p = X.byId.get(pid), d = await getPic(p, JOBS.get(pid) || {}); if (!d) return toast(T('noPic'), true); saveFile(fName(p) + '.jpg', d) }
+async function dlZip() {
+  const b = $('#zipB'); if (b) b.disabled = true; toast(T('zipping'));
+  try {
+    if (!window.JSZip) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'lib/jszip.min.js'; s.onload = ok; s.onerror = () => no(new Error(T('offline'))); document.head.appendChild(s) });
+    const z = new JSZip(), used = new Set(); let miss = 0;
+    for (const o of upList().slice(0, 50)) { const d = await getPic(o.p, o.j); if (!d) { miss++; continue } let n = fName(o.p); if (used.has(n)) n += '-' + o.p.pid; used.add(n); z.file(n + '.jpg', d.split(',')[1], {base64: true}) }
+    const u = URL.createObjectURL(await z.generateAsync({type: 'blob'})); saveFile('photos-' + today() + '.zip', u); setTimeout(() => URL.revokeObjectURL(u), 60000); if (miss) toast(T('noPic') + ': ' + miss, true);
+  } catch (e) { toast(e.message, true) }
+  later();
+}
+async function copyTx(t) { try { await navigator.clipboard.writeText(t) } catch (e) { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove() } toast(T('copied') + ' ✓') }
+
+/* ============================ Progress ============================ */
+function renderRep() {
+  const D = data(), N = D.N, all = D.L.length, left = all - N.done, J = [...JOBS.entries()].map(([pid, j]) => ({pid, j, g: gN((X.byId.get(pid) || {}).group)}));
+  const on = d => { const M = new Map(), m = (id, n) => { const k = id || n; if (!M.has(k)) M.set(k, {n: n || '–', t: 0, u: 0, g: new Map()}); return M.get(k) };
+    J.forEach(({j, g}) => { if (j.f && ymd(j.f) === d) { const x = m(j.fb, j.fn); x.t++; x.g.set(g, (x.g.get(g) || 0) + 1) } if (j.ua && ymd(j.ua) === d) m(j.ub, j.un).u++ }); return [...M.values()].sort((a, b) => b.t - a.t || b.u - a.u) };
+  const P = on(RF.d), t = P.reduce((n, x) => n + x.t, 0), u = P.reduce((n, x) => n + x.u, 0), W7 = Array.from({length: 7}, (_, i) => addD(today(), -i)).map(d => { const L = on(d); return [d, L.reduce((n, x) => n + x.t, 0), L.reduce((n, x) => n + x.u, 0)] });
+  const fin = g => g.done === g.n, G = D.G.filter(g => RF.st === 'all' || fin(g) === (RF.st === 'fin')), nF = D.G.filter(fin).length;
+  const panel = fsH(T('day'), '<div class="dn"><button type="button" class="btn sm" data-d="-1" aria-label="' + T('prevD') + '">‹</button><input type="date" class="in" id="dIn" value="' + RF.d + '" max="' + today() + '" aria-label="' + T('day') + '"><button type="button" class="btn sm" data-d="1" aria-label="' + T('nextD') + '"' + (RF.d >= today() ? ' disabled' : '') + '>›</button></div>') +
+    fsH(T('days7'), '<div class="sl">' + W7.map(x => siH('data-day="' + x[0] + '"', RF.d === x[0], dmy(x[0]).slice(0, 5), x[1], x[1] ? 'good' : 'idle')).join('') + '</div>');
+  const pT = P.length ? tblH([[T('person')], [T('tookD'), 'n'], [T('upD'), 'n'], [T('byG')]], P.map(x => '<tr><td><b>' + esc(x.n) + '</b></td><td class="n"><b>' + nf(x.t) + '</b></td><td class="n">' + nf(x.u) + '</td><td>' + ([...x.g.entries()].sort((a, b) => b[1] - a[1]).map(y => esc(y[0]) + ' <b>' + y[1] + '</b>').join(', ') || '–') + '</td></tr>')) : empH('cam', T('noDay'));
+  const gT = G.length ? tblH([[T('group')], [T('prog')], [T('todo'), 'n'], [T('again'), 'n'], [T('taken'), 'n'], [T('upd'), 'n']], G.map(g => '<tr><td><b>' + esc(gN(g.k)) + '</b></td><td><div class="pgc">' + barH(g.done, g.n) + '<span>' + (fin(g) ? '<span class="tg ok"><i></i>' + T('groupDone') + '</span>' : '<b>' + nf(g.done) + '</b> ' + T('of') + ' ' + nf(g.n)) + '</span></div></td><td class="n">' + nf(g.todo) + (g.out ? '<small class="oos">' + nf(g.out) + ' ' + T('noS') + '</small>' : '') + '</td><td class="n' + (g.again ? ' red' : '') + '">' + nf(g.again) + '</td><td class="n">' + nf(g.taken) + '</td><td class="n">' + nf(g.upd) + '</td></tr>')) : empH('ok', T('nothing'));
+  $('#main').innerHTML = layH(panel, headH(T('rep'), [['clock', T('checked'), prodAt ? hm(prodAt) : '–'], ['db', T('kept'), n1(keptMB()) + ' MB']], '', T('repSub')) + heroH([{i: 'cam', l: T('tookD') + ' · ' + dmy(RF.d).slice(0, 5), v: nf(t)}, {i: 'up', l: T('upD') + ' · ' + dmy(RF.d).slice(0, 5), v: nf(u)}, {i: 'ok', l: T('done'), v: nf(N.done) + ' / ' + nf(all)}]) +
+    '<div class="bd">' + (all && !left ? '<div class="note okn">' + ic('ok') + '<b>' + T('allDone') + '</b></div>' : '<div class="tot"><span><b>' + nf(N.done) + '</b> ' + T('of') + ' ' + nf(all) + ' ' + T('products') + ' · ' + norm(T('done')) + '</span>' + barH(N.done, all) + '</div>') +
+    '<div class="lh"><h3>' + dmy(RF.d) + '</h3></div>' + pT + '<div class="lh"><h3>' + T('groups') + '</h3><div class="sl gfl">' + [['run', D.G.length - nF], ['fin', nF], ['all', D.G.length]].map(x => siH('data-rs="' + x[0] + '"', RF.st === x[0], T(x[0]), x[1])).join('') + '</div></div>' + gT + '</div>', 'rp');
+}
+
+/* ============================ taps and typing ============================ */
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-cam]'); if (c) return openCam(+c.dataset.cam);
+  const a = e.target.closest('[data-a]'); if (a) { const id = +a.dataset.pid, p = X.byId.get(id); if (!p) return; return void ({copy: () => copyTx(p.bc), dl: () => dlOne(id), again: () => askAgain(id), up: () => markUp(id), un: () => unUp(id)})[a.dataset.a]() }
+  const b = e.target.closest('#main button'); if (!b) return; const d = b.dataset;
+  if (d.ts != null) { TF.st = d.ts; TF.g = ''; TF.d = today(); TF.n = 30 } else if (d.td != null) { TF.d = d.td; TF.n = 30 } else if (d.tk != null) { TF.stk = d.tk; TF.n = 30 } else if (d.g != null) { TF.g = d.g; TF.n = 30; render(); return window.scrollTo(0, 0) }
+  else if (d.us != null) { UF.st = d.us; UF.g = ''; UF.n = 12 } else if (d.ug != null) { UF.g = d.ug; UF.n = 12 } else if (d.rs != null) RF.st = d.rs; else if (d.day != null) RF.d = d.day; else if (d.d != null) RF.d = addD(RF.d, +d.d)
+  else if (d.more != null) { TF.n += 30; UF.n += 12 } else if (d.scan != null) return openScan(); else if (b.id === 'zipB') return void dlZip(); else return;
+  render();
+});
+document.addEventListener('input', e => { if (e.target.id !== 'q') return; const v = e.target.value; if (tab === 'up') { UF.q = v; UF.n = 12 } else { TF.q = v; TF.n = 30 } later() });
+document.addEventListener('change', e => { if (e.target.id === 'dIn' && e.target.value) { RF.d = e.target.value > today() ? today() : e.target.value; render() } });
+/* a barcode scanner types the code and presses Enter */
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'q' && tab === 'take') { const v = e.target.value.trim(); if (/^\S{4,}$/.test(v) && (byCode(v) || /^\d{8,}$/.test(v))) { e.preventDefault(); gotCode(v) } else e.target.blur() } });
+function gotCode(c) {
+  const p = byCode(c); if (!p) return toast(T('notFound') + ': ' + c, true); if (p.img) { TF.q = ''; render(); return toast(p.name + ' ' + T('hasPic')) }
+  const s = stOf(p); TF.q = ''; TF.g = ''; render();
+  box('<h3>' + esc(p.name) + '</h3><div class="hint">' + esc(p.bc) + ' · ' + esc(gN(p.group)) + '</div><div class="tags">' + (s === 'todo' ? '' : tagH({s, j: JOBS.get(p.pid)})) + '</div><div class="dact">' + (s === 'upd' ? '<button type="button" class="btn" data-close>' + T('close') + '</button>' : '<button type="button" class="btn pri" data-cam="' + p.pid + '">' + ic('cam') + T(s === 'todo' ? 'takeB' : 'retake') + '</button>') + '</div>');
+}
+/* scan with the phone's camera, on phones whose browser can read barcodes (Chrome on Android) */
+async function openScan() {
+  let st = null, stop = false; box('<h3>' + T('scanT') + '</h3><video class="pv" id="vid" playsinline muted></video>');
+  const v = $('#vid'), end = () => { stop = true; if (st) st.getTracks().forEach(t => t.stop()) };
+  try { st = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'environment'}}); if (!v.isConnected) return end(); v.srcObject = st; await v.play();
+    const bd = new BarcodeDetector();
+    while (!stop && v.isConnected && !$('#dlg').hidden) { let r = []; try { r = await bd.detect(v) } catch (e) {} if (r[0] && r[0].rawValue && v.isConnected) { end(); closeBox(); setTimeout(() => gotCode(r[0].rawValue), 120); return } await new Promise(k => setTimeout(k, 180)) }
+  } catch (e) { if (v.isConnected) { closeBox(); toast(T('noCam'), true) } } end();
+}
+
+/* ============================ Firebase ============================ */
+let idbP = null;
+const idb = () => idbP || (idbP = new Promise((ok, no) => { const r = indexedDB.open('bt-order', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error) }));
+const kGet = async k => { try { const d = await idb(); return await new Promise((ok, no) => { const q = d.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error) }) } catch (e) { return null } };
+const kSet = async (k, v) => { try { const d = await idb(); d.transaction('kv', 'readwrite').objectStore('kv').put(v, k) } catch (e) {} };
+const J = (s, d) => { try { return JSON.parse(s) } catch (e) { return d } };
+function setProds(L, t) { const seen = new Set(); L = L.filter(i => !seen.has(i.pid) && seen.add(i.pid)); X.prods = L; X.byId = new Map(L.map(i => [i.pid, i])); prodAt = t; dirty() }
+async function loadProds(m) {
+  const base = m.imgBase || POS_IMG, ds = await Promise.all(Array.from({length: m.prodChunks || 0}, (_, i) => fdb.collection('pos').doc('prod_' + pad4(i)).get())), L = [];
+  /* promos and delivery are only buttons in the POS, and products that are not sold any more need no picture */
+  ds.forEach(d => J(d.exists ? d.data().j : '[]', []).forEach(p => { if (!p || p.i == null || !p.n || p.off || /^\s*(promo|delivery)/i.test(p.n)) return;
+    L.push({pid: p.i, bc: String(p.c || ''), bc2: p.b ? String(p.b) : '', name: p.n, group: p.g || '', img: p.m ? (/^https?:/i.test(p.m) ? p.m : base + p.m) : ''}) }));
+  setProds(L, m.prodAt); prodLive = true; kSet('phprods', {at: m.prodAt, L});
+}
+const pad4 = i => String(i).padStart(4, '0');
+const pErr = e => { X.err = e && e.code === 'permission-denied' ? 'This user cannot read the POS data. Ask a General Manager.' : (e && e.message) || 'Unknown error'; later() };
+async function start() {
+  const p = await kGet('phprods'); if (p && p.L && p.L.length) setProds(p.L, p.at); later();
+  un.push(fdb.collection('pos').doc('meta').onSnapshot(async d => {
+    const m = X.meta = d.exists ? d.data() : {}; X.err = d.exists ? '' : 'The POS sync has not run yet.'; setOuts();
+    try { if (m.prodAt && m.prodAt !== prodAt) await loadProds(m); else if (m.prodAt) prodLive = true } catch (e) { if (!X.prods) return pErr(e) }
+    cleanUp(); later();
+  }, pErr));
+  un.push(fdb.collection('photojobs').onSnapshot(q => { JOBS = new Map(); q.docs.forEach(d => Object.entries((d.data() || {}).j || {}).forEach(([k, j]) => JOBS.set(+k, j))); jobsOk = true; dirty(); cleanUp(); later() }, pErr));
+}
+/* the stock of the shops this user works at: products in stock can be found in the shop, so they come first */
+function setOuts() {
+  const c = (X.meta && X.meta.stockCols) || ['BT1-TPR', 'BT2-PS'], L = c.filter(b => BRS.includes(b)); OUTS = L.length ? L : c;
+  OUTS.forEach(b => { if (stUn[b]) return; stUn[b] = fdb.collection('pos').doc('stock_' + b).onSnapshot(d => { X.stock[b] = J(d.exists ? d.data().j : '{}', {}); dirty(); later() }, () => {}) });
+}
+window.addEventListener('beforeunload', e => { if (pend) { e.preventDefault(); e.returnValue = '' } });
+const OWNER = 'babytown@babytown.app';
+function boot() {
+  if (!window.firebase || !firebase.firestore) { $('#lgMsg').textContent = 'Could not load. Check the internet and open the page again.'; return }
+  firebase.initializeApp(FB_CONFIG); fdb = firebase.firestore();
+  (async () => {
+    try { await fdb.enablePersistence({synchronizeTabs: true}) } catch (e) {}
+    let users = new Map(), roles = new Map(), cfg = {}, seen = new Set(), watching = false, started = false;
+    const decide = () => {
+      if (!user || seen.size < 3) return;
+      const L = [...users.entries()], hit = L.find(x => x[1].fbUid === user.uid) || (user.email === OWNER ? L.find(x => x[1].uid === 'babytown') : null), me = hit ? hit[1] : null;
+      if (!me || me.status === 'inactive') { try { sessionStorage.setItem('fb_note', me ? 'This user is inactive. Ask a General Manager.' : 'This user is not set up yet. Ask a General Manager.') } catch (e) {} firebase.auth().signOut(); return }
+      ME = me; mineId = hit[0]; const r = roles.get(me.role), perms = me.role === 'gm' ? null : (r && r.perms) || []; HAS = p => !perms || perms.includes(p); ROLE = me.role === 'gm' ? 'General Manager' : r ? r.name || '' : '';
+      if (!can('app.photo')) { un.forEach(f => f()); un = []; started = false; $('#login').hidden = false; $('#lgMsg').textContent = 'Your privilege does not open the Photos app. Ask a General Manager.'; $('#lgHome').hidden = false; return }
+      const brs = Array.isArray(cfg.branches) && cfg.branches.length ? cfg.branches : ['BT1-TPR', 'BT2-PS'];
+      BRS = me.role === 'gm' || (me.outlets || []).includes('ALL') ? brs : brs.filter(b => (me.outlets || []).includes(b));
+      $('#login').hidden = true; if (X.meta) setOuts(); if (!started) { started = true; start() } if (!route.on) { route.on = 1; route() } else later();
+    };
+    const watch = () => { if (watching) return; watching = true; const no = e => { if (e && e.code === 'permission-denied') { try { sessionStorage.setItem('fb_note', 'This user cannot open the data. Ask a General Manager.') } catch (x) {} firebase.auth().signOut() } else dErr(e) };
+      fdb.collection('users').onSnapshot(q => { users = new Map(q.docs.map(d => [d.id, d.data()])); seen.add('u'); decide() }, no);
+      fdb.collection('roles').onSnapshot(q => { roles = new Map(q.docs.map(d => [d.id, d.data()])); seen.add('r'); decide() }, no);
+      fdb.collection('settings').doc('app').onSnapshot(d => { cfg = d.exists ? d.data() : {}; seen.add('s'); decide() }, no) };
+    firebase.auth().onAuthStateChanged(u => { user = u; if (!u) { location.replace('index.html'); return } watch(); decide() });
+  })();
+}
+boot();
+</script>
+</body>
+</html>
