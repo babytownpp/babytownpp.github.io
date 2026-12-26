@@ -173,6 +173,7 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
 .pt .pic{width:40px;height:40px;border-radius:10px;flex:none}.pt .pic .i{width:20px;height:20px}
 .pt .red{color:var(--red)}
 .pt .tags{margin:0;gap:4px}.pt .tg{font-size:11.5px;padding:1px 8px}
+.pt td.ac{text-align:right}.pt td.ac .btn{margin:2px 0 2px 6px}
 .pt .btn{height:34px;padding:0 12px;font-size:13.5px;border-radius:999px}
 .pt .in{height:36px;font-size:13px;border-radius:10px;min-width:100px}
 .lh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px -6px}
@@ -323,6 +324,10 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
 /* piece, half carton, carton: another colour for each */
 .kd{display:block;width:fit-content;margin-bottom:4px;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:800;background:#E6F7F7;color:#145456}.kd.half{background:#FFF4E5;color:#93500B}.kd.ctn{background:#F1ECFF;color:#5A3EAE}.kd.pack{background:#EEF5FF;color:#1D4F91}.kd.dup{background:#FEF3F2;color:#B42318}
 body.modal .toast:not(.on){transition:none}
+/* Refresh, next to the title */
+.ph h1 .rf{height:36px;border-radius:999px;font-size:13.5px;letter-spacing:0}.rf.on .i{animation:rf 1s linear infinite}@keyframes rf{to{transform:rotate(360deg)}}
+@media(max-width:600px){.ph h1 .rf{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){.rf.on .i{animation:none}}
 </style>
 </head>
 <body>
@@ -403,7 +408,8 @@ const W = {
   take: ['Take photos', 'ថតរូប'], up: ['Upload', 'បញ្ចូលរូប'], rep: ['Progress', 'វឌ្ឍនភាព'],
   takeSub: ['Products without a picture in HangPopok. Choose a group, then take the photos.', 'ទំនិញដែលគ្មានរូបភាពក្នុង HangPopok។ ជ្រើសរើសក្រុម រួចថតរូប។'],
   upSub: ['Download the photo, add it to the product in HangPopok, then press Uploaded.', 'ទាញយករូប បញ្ចូលវាទៅទំនិញក្នុង HangPopok រួចចុច «បានបញ្ចូល»។'],
-  repSub: ['A product is done when its picture is seen in HangPopok. HangPopok is checked every hour.', 'ទំនិញរួចរាល់ នៅពេលឃើញរូបភាពរបស់វាក្នុង HangPopok។ ពិនិត្យរៀងរាល់ម៉ោង។'],
+  repSub: ['A product is done when its picture is seen in HangPopok. HangPopok is checked every hour, or now with Refresh.', 'ទំនិញរួចរាល់ នៅពេលឃើញរូបភាពរបស់វាក្នុង HangPopok។ ពិនិត្យរៀងរាល់ម៉ោង ឬចុច «ពិនិត្យឥឡូវ»។'],
+  rf: ['Refresh', 'ពិនិត្យឥឡូវ'], rfB: ['Checking…', 'កំពុងពិនិត្យ…'], rfBusy: ['HangPopok is being checked already. Try again in a minute.', 'កំពុងពិនិត្យ HangPopok រួចហើយ។ សូមសាកម្តងទៀតក្នុងមួយនាទី។'], rfNow: ['Already checked less than a minute ago', 'ទើបពិនិត្យមិនដល់មួយនាទី'], rfOk: ['HangPopok checked', 'បានពិនិត្យ HangPopok'], rfNew: ['new pictures found', 'រូបថ្មីបានឃើញ'], rfWait: ['still waiting', 'នៅរង់ចាំ'], rfErr: ['Could not check HangPopok. Check the internet and try again.', 'មិនអាចពិនិត្យ HangPopok បានទេ។ សូមពិនិត្យអ៊ីនធឺណិត រួចសាកម្តងទៀត។'],
   search: ['Search name or barcode', 'ស្វែងរកឈ្មោះ ឬបាកូដ'], scan: ['Scan', 'ស្កេន'], scanT: ['Scan the barcode', 'ស្កេនបាកូដ'], noCam: ['The camera could not be opened. Allow the camera for this page.', 'មិនអាចបើកកាមេរ៉ាបានទេ។ សូមអនុញ្ញាតកាមេរ៉ាសម្រាប់ទំព័រនេះ។'],
   status: ['Status', 'ស្ថានភាព'], group: ['Product group', 'ក្រុមទំនិញ'], groups: ['Product groups', 'ក្រុមទំនិញ'], allG: ['All groups', 'ក្រុមទាំងអស់'], noGroup: ['No group', 'គ្មានក្រុម'],
   todo: ['To take', 'ត្រូវថត'], again: ['Take again', 'ថតម្តងទៀត'], taken: ['Ready to upload', 'រង់ចាំបញ្ចូល'], upd: ['Waiting for HangPopok', 'រង់ចាំ HangPopok'], done: ['Done', 'រួចរាល់'],
@@ -568,6 +574,25 @@ const kindH = p => '<span class="kd ' + p.kind + '">' + T(p.kind) + (p.x > 1 ? '
 const nameH = p => kindH(p) + '<b class="n">' + esc(p.name) + '</b><span class="bc">' + esc(p.bc || '–') + '</span>';
 W.product = ['Product', 'ទំនិញ'];
 
+/* ---------- Refresh: asks the POS sync to read the product list of HangPopok now (the same sync that runs every hour) ---------- */
+let rfOn = false;
+const rfH = () => '<button type="button" class="btn sm rf' + (rfOn ? ' on' : '') + '" data-rf' + (rfOn ? ' disabled' : '') + '>' + ic('rec', 16) + T(rfOn ? 'rfB' : 'rf') + '</button>';
+const waitN = () => data().L.filter(o => o.s === 'upd').map(o => o.p.pid);
+async function refresh() {
+  if (rfOn) return; if (navigator.onLine === false) return toast(T('rfErr'), true);
+  rfOn = true; render(); const at0 = prodAt, W0 = waitN(), ac = new AbortController(), tm = setTimeout(() => ac.abort(), 180000);
+  try {
+    const idToken = await user.getIdToken(), r = await (await fetch(POS_SYNC_URL, {method: 'POST', body: JSON.stringify({idToken, branch: OUTS[0], what: 'all'}), signal: ac.signal})).json();
+    if (!r.ok) toast(r.busy ? T('rfBusy') : r.error || T('rfErr'), true);
+    else {
+      /* the new list comes in by itself (pos/meta); wait for it, so the answer says what was found */
+      for (let i = 0; i < 60 && r.fresh && prodAt === at0; i++) await new Promise(k => setTimeout(k, 250));
+      const W1 = new Set(waitN()), n = W0.filter(x => !W1.has(x)).length;
+      toast(!r.fresh ? T('rfNow') : T('rfOk') + ' ✓' + (W0.length ? ' ' + nf(n) + ' ' + T('rfNew') + ', ' + nf(W1.size) + ' ' + T('rfWait') : ''));
+    }
+  } catch (e) { toast(T('rfErr'), true) } finally { clearTimeout(tm); rfOn = false; render() }
+}
+
 /* ============================ Take photos ============================ */
 /* the photos this user took first, with their day and group: the same numbers as the Progress page */
 const mineL = d => data().L.filter(o => o.j.f && o.j.fb === mineId && (!d || ymd(o.j.f) === d));
@@ -595,7 +620,7 @@ function renderTake() {
     if (TF.g) body += '<div class="crumb"><button type="button" class="btn sm" data-g="">' + ic('arr', 16) + T('back') + '</button><b>' + esc(TF.g) + '</b><span>' + nf(L.length) + '</span></div>';
     body += L.length ? '<div class="pg">' + L.slice(0, TF.n).map(takeCard).join('') + '</div>' + moreH(TF.n, L.length - TF.n) : empH(TF.st === 'todo' ? 'ok' : 'cam', T('nothing'));
   }
-  $('#main').innerHTML = layH(panel, headH(T('take'), [['clock', T('checked'), prodAt ? hm(prodAt) : '–']], '', T('takeSub')) + heroH([{i: 'cam', l: T('todo'), v: nf(N.todo)}, {i: 'undo', l: T('again'), v: nf(N.again), red: N.again}, {i: 'ok', l: T('myDay'), v: nf(mine)}]) + '<div class="bd">' + body + '</div>');
+  $('#main').innerHTML = layH(panel, headH(T('take') + rfH(), [['clock', T('checked'), prodAt ? hm(prodAt) : '–']], '', T('takeSub')) + heroH([{i: 'cam', l: T('todo'), v: nf(N.todo)}, {i: 'undo', l: T('again'), v: nf(N.again), red: N.again}, {i: 'ok', l: T('myDay'), v: nf(mine)}]) + '<div class="bd">' + body + '</div>');
   loadPics();
 }
 function takeCard(o) {
@@ -669,7 +694,7 @@ function renderUp() {
   const panel = qH(UF.q) + fsH(T('status'), '<div class="sl">' + [['taken', 'prog'], ['upd', late ? 'out' : 'warn'], ['again', 'bad'], ['done', 'good']].map(x => siH('data-us="' + x[0] + '"', UF.st === x[0], T(x[0]), N[x[0]], x[1])).join('') + '</div>') +
     fsH(T('group'), '<div class="sl sc">' + siH('data-ug=""', !UF.g, T('allG'), N[UF.st]) + G.map(g => siH('data-ug="' + esc(gN(g.k)) + '"', UF.g === gN(g.k), esc(gN(g.k)), g[UF.st])).join('') + '</div>');
   const acts = UF.st === 'taken' && L.length > 1 ? '<button type="button" class="btn" id="zipB">' + ic('down') + T('zip') + ' (' + Math.min(50, L.length) + ')</button>' : '';
-  $('#main').innerHTML = layH(panel, headH(T('up'), [['clock', T('checked'), prodAt ? hm(prodAt) : '–']], acts, T('upSub')) + heroH([{i: 'up', l: T('taken'), v: nf(N.taken)}, {i: 'clock', l: T('upd'), v: nf(N.upd)}, {i: 'ok', l: T('upD') + ' · ' + norm(LANG === 'km' ? 'ថ្ងៃនេះ' : 'today'), v: nf(td)}]) +
+  $('#main').innerHTML = layH(panel, headH(T('up') + rfH(), [['clock', T('checked'), prodAt ? hm(prodAt) : '–']], acts, T('upSub')) + heroH([{i: 'up', l: T('taken'), v: nf(N.taken)}, {i: 'clock', l: T('upd'), v: nf(N.upd)}, {i: 'ok', l: T('upD') + ' · ' + norm(LANG === 'km' ? 'ថ្ងៃនេះ' : 'today'), v: nf(td)}]) +
     '<div class="bd">' + (L.length ? '<div class="pg upg">' + L.slice(0, UF.n).map(upCard).join('') + '</div>' + moreH(UF.n, L.length - UF.n) : empH('ok', T('nothing'))) + '</div>');
   loadPics();
 }
@@ -705,7 +730,7 @@ function renderRep() {
     fsH(T('days7'), '<div class="sl">' + W7.map(x => siH('data-day="' + x[0] + '"', RF.d === x[0], dmy(x[0]).slice(0, 5), x[1], x[1] ? 'good' : 'idle')).join('') + '</div>');
   const pT = P.length ? tblH([[T('person')], [T('tookD'), 'n'], [T('upD'), 'n'], [T('byG')]], P.map(x => '<tr><td><b>' + esc(x.n) + '</b></td><td class="n"><b>' + nf(x.t) + '</b></td><td class="n">' + nf(x.u) + '</td><td>' + ([...x.g.entries()].sort((a, b) => b[1] - a[1]).map(y => esc(y[0]) + ' <b>' + y[1] + '</b>').join(', ') || '–') + '</td></tr>')) : empH('cam', T('noDay'));
   const gT = G.length ? tblH([[T('group')], [T('prog')], [T('todo'), 'n'], [T('again'), 'n'], [T('taken'), 'n'], [T('upd'), 'n']], G.map(g => '<tr><td><b>' + esc(gN(g.k)) + '</b></td><td><div class="pgc">' + barH(g.done, g.n) + '<span>' + (fin(g) ? '<span class="tg ok"><i></i>' + T('groupDone') + '</span>' : '<b>' + nf(g.done) + '</b> ' + T('of') + ' ' + nf(g.n)) + '</span></div></td><td class="n">' + nf(g.todo) + (g.out ? '<small class="oos">' + nf(g.out) + ' ' + T('noS') + '</small>' : '') + '</td><td class="n' + (g.again ? ' red' : '') + '">' + nf(g.again) + '</td><td class="n">' + nf(g.taken) + '</td><td class="n">' + nf(g.upd) + '</td></tr>')) : empH('ok', T('nothing'));
-  $('#main').innerHTML = layH(panel, headH(T('rep'), [['clock', T('checked'), prodAt ? hm(prodAt) : '–'], ['db', T('kept'), n1(keptMB()) + ' MB']], '', T('repSub')) + heroH([{i: 'cam', l: T('tookD') + ' · ' + dmy(RF.d).slice(0, 5), v: nf(t)}, {i: 'up', l: T('upD') + ' · ' + dmy(RF.d).slice(0, 5), v: nf(u)}, {i: 'ok', l: T('done'), v: nf(N.done) + ' / ' + nf(all)}]) +
+  $('#main').innerHTML = layH(panel, headH(T('rep') + rfH(), [['clock', T('checked'), prodAt ? hm(prodAt) : '–'], ['db', T('kept'), n1(keptMB()) + ' MB']], '', T('repSub')) + heroH([{i: 'cam', l: T('tookD') + ' · ' + dmy(RF.d).slice(0, 5), v: nf(t)}, {i: 'up', l: T('upD') + ' · ' + dmy(RF.d).slice(0, 5), v: nf(u)}, {i: 'ok', l: T('done'), v: nf(N.done) + ' / ' + nf(all)}]) +
     '<div class="bd">' + (all && !left ? '<div class="note okn">' + ic('ok') + '<b>' + T('allDone') + '</b></div>' : '<div class="tot"><span><b>' + nf(N.done) + '</b> ' + T('of') + ' ' + nf(all) + ' ' + T('products') + ' · ' + norm(T('done')) + '</span>' + barH(N.done, all) + '</div>') +
     '<div class="lh"><h3>' + dmy(RF.d) + '</h3></div>' + pT + '<div class="lh"><h3>' + T('groups') + '</h3><div class="sl gfl">' + [['run', D.G.length - nF], ['fin', nF], ['all', D.G.length]].map(x => siH('data-rs="' + x[0] + '"', RF.st === x[0], T(x[0]), x[1])).join('') + '</div></div>' + gT + '</div>', 'rp');
 }
@@ -718,7 +743,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('#main button'); if (!b) return; const d = b.dataset;
   if (d.ts != null) { TF.st = d.ts; TF.g = ''; TF.d = today(); TF.n = 30 } else if (d.td != null) { TF.d = d.td; TF.n = 30 } else if (d.g != null) { TF.g = d.g; TF.n = 30; render(); return window.scrollTo(0, 0) }
   else if (d.us != null) { UF.st = d.us; UF.g = ''; UF.n = 12 } else if (d.ug != null) { UF.g = d.ug; UF.n = 12 } else if (d.rs != null) RF.st = d.rs; else if (d.day != null) RF.d = d.day; else if (d.d != null) RF.d = addD(RF.d, +d.d)
-  else if (d.more != null) { TF.n += 30; UF.n += 12 } else if (d.scan != null) return openScan(); else if (b.id === 'zipB') return void dlZip(); else return;
+  else if (d.more != null) { TF.n += 30; UF.n += 12 } else if (d.rf != null) return void refresh(); else if (d.scan != null) return openScan(); else if (b.id === 'zipB') return void dlZip(); else return;
   render();
 });
 document.addEventListener('input', e => { if (e.target.id !== 'q') return; const v = e.target.value; if (tab === 'up') { UF.q = v; UF.n = 12 } else { TF.q = v; TF.n = 30 } later() });
