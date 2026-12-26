@@ -506,12 +506,16 @@ body.hasbar .toast{bottom:92px}
 .po .poSg{display:flex;justify-content:space-between;margin-top:88px;break-inside:avoid}
 .po .poSg div{width:55mm;border-top:1px solid #1D2939;padding-top:6px;font-size:11.5px;text-align:center}
 .po .poSg span{display:block;color:#667085}
-.po .poSg.sg{margin-top:22px}
-.po .poSg.sg>div{border-top:0;padding-top:0}
-.po .poSg.sg .sgI{display:flex;align-items:flex-end;justify-content:center;width:auto;height:62px;padding:0 0 7px;border-top:0;border-bottom:1px solid #1D2939;margin-bottom:6px}
-.po .poSg.sg img{display:block;height:49px;width:auto;max-width:50mm;object-fit:contain}
-.po .poSg.sg b{display:block;font-size:12.5px;color:#1D2939}.po .poSg.sg .sgI+b{font-size:13px}
-.po .poSg.sg span{margin-top:1px}.po .poSg.sg .sgD{margin-top:3px;color:#1D2939}
+.po .poSg.sg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.po .poSg.sg>div{display:grid;grid-template-columns:1fr 40mm;gap:2px 12px;width:auto;border:1px solid #D0D5DD;border-radius:8px;padding:8px 12px 10px;text-align:left}
+.po .poSg.sg>div:only-child{grid-column:2}
+.po .poSg.sg h5{grid-column:1/-1}
+.po .poSg.sg .sgT{align-self:end;width:auto;border:0;padding:0;text-align:left;line-height:1.5}
+.po .poSg.sg .sgT b{display:block;font-size:13px;color:#1D2939}.po .poSg.sg .sgT span{font-size:11.5px}.po .poSg.sg .sgT span b{display:inline;font-size:11.5px;font-weight:600}
+.po .poSg.sg .sgI{width:auto;border:0;padding:0;text-align:center}
+.po .poSg.sg .sgI>div{display:flex;align-items:flex-end;justify-content:center;width:auto;height:56px;padding:0 0 5px;border-top:0;border-bottom:1px solid #98A2B3}
+.po .poSg.sg .sgI span{margin-top:3px;font-size:10.5px}
+.po .poSg.sg img{display:block;height:48px;width:auto;max-width:38mm;object-fit:contain}
 .po table.poW{width:100%;border-collapse:collapse}
 .po table.poW>thead>tr>td,.po table.poW>tbody>tr>td,.po table.poW>tfoot>tr>td{padding:0 14mm;border:0}
 .po .poSp{height:12mm}
@@ -907,7 +911,7 @@ table.lsx tr.lsL .sll{border:1px solid var(--ln);border-radius:12px;overflow:hid
       <p style="margin:0 18px;color:var(--mut);font-size:14px">The most cartons an outlet can hold, for a product group (for example diapers) or one product. Stock + coming + the new order must fit, so a suggestion is cut when there is no room.</p>
       <div class="tw sc"><table class="t cpT" id="cTbl"></table></div></div>
     <div class="card mt" id="sgCard" hidden><div class="sec"><h3>PO signatures<span class="km" style="font-weight:500;font-size:14px;color:var(--mut);margin-left:8px">ហត្ថលេខា</span></h3><div class="r"><button type="button" class="btn" id="sgAdd"><svg class="i"><use href="#i-plus"/></svg>Add signature</button></div></div>
-      <p style="margin:0 18px;color:var(--mut);font-size:14px">Prepared by is the person who created the PO. Approved by appears after a General Manager presses Approve on the PO.</p>
+      <p style="margin:0 18px;color:var(--mut);font-size:14px">The PO shows Issued by with the person who created it. After a General Manager presses Approve, it shows Prepared by and Approved by.</p>
       <div class="tw sc"><table class="t" id="sgTbl"></table></div></div>
     <div class="card gr mt"><div class="sec"><h3>Suppliers</h3><div class="qs"><svg class="i"><use href="#i-search"/></svg><input type="search" id="rQ" placeholder="Search supplier" aria-label="Search supplier" autocomplete="off"></div><div class="r"><button type="button" class="btn" id="rAdd"><svg class="i"><use href="#i-plus"/></svg>Add supplier</button></div></div>
       <div class="tw sc"><table class="t" id="rTbl"></table></div></div>
@@ -1522,8 +1526,9 @@ const prepOf = o => { if (o.bi) return o.bi; const U = o.st === 'draft' ? USERS.
 function signH(o) {
   const P = SIGNS.get(prepOf(o)), A = o.ap && SIGNS.get(o.ap.i);
   if (!P && !A) return '<div class="poSg"><div><span>Prepared by</span></div><div><span>Approved by</span></div></div>';
-  const one = (l, s, t) => '<div><b>' + l + '</b><div class="sgI">' + (s ? '<img src="' + esc(s.d) + '" alt="">' : '') + '</div>' + (s ? '<b>' + esc(s.n) + '</b><span>' + esc(s.r || '') + '</span><span class="sgD">Date: ' + dmy(ymd(t)) + '</span>' : '') + '</div>';
-  return '<div class="poSg sg">' + one('Prepared by', P, o.at) + (A ? one('Approved by', A, o.ap.t) : '') + '</div>';
+  const one = (l, s, t) => '<div><h5>' + l + '</h5><div class="sgT">' + (s ? '<b>' + esc(s.n) + '</b><span>' + esc(s.r || '') + '</span><span>Date: <b>' + dmy(ymd(t)) + '</b></span>' : '') + '</div><div class="sgI"><div>' + (s ? '<img src="' + esc(s.d) + '" alt="">' : '') + '</div><span>Signature</span></div></div>';
+  /* one signature alone: the PO is simply issued by that person. "Prepared by" would look as if an approval is missing */
+  return '<div class="poSg sg">' + (A ? one('Prepared by', P, o.at) + one('Approved by', A, o.ap.t) : one('Issued by', P, o.at)) + '</div>';
 }
 async function approveO(o) {
   if (!isGM()) return;
