@@ -80,7 +80,7 @@ h1{font-size:22px;margin:2px 2px 2px}
 .fld{display:grid;gap:5px;font-weight:700;font-size:14px;margin-top:12px}
 .in{height:48px;border:1px solid #d0d5dd;border-radius:14px;padding:0 12px;font-size:16px;background:#fff;width:100%}
 textarea.in{height:auto;min-height:70px;padding:10px 12px}
-.si small .red{color:#B42318}
+.hint{font-size:13px;color:var(--mut);margin-top:4px}.hint.red{color:#B42318;font-weight:600}.si small .red{color:#B42318}
 .warn{color:var(--amb)}
 .dact{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.dact .btn{flex:1 1 40%;white-space:normal;line-height:1.2;min-height:44px;height:auto;padding:8px 10px}.dact .btn:nth-child(3){flex-basis:100%}
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#101828;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:60;max-width:92vw;text-align:center}
@@ -173,6 +173,7 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
 .pt .pic{width:40px;height:40px;border-radius:10px;flex:none}.pt .pic .i{width:20px;height:20px}
 .pt .red{color:var(--red)}
 .pt .tags{margin:0;gap:4px}.pt .tg{font-size:11.5px;padding:1px 8px}
+.pt .hint{font-size:12px;margin-top:2px}
 .pt td.ac{text-align:right}.pt td.ac .btn{margin:2px 0 2px 6px}
 .pt .btn{height:34px;padding:0 12px;font-size:13.5px;border-radius:999px}
 .pt .in{height:36px;font-size:13px;border-radius:10px;min-width:100px}
@@ -330,6 +331,8 @@ body.modal .toast:not(.on){transition:none}
 @media(prefers-reduced-motion:reduce){.rf.on .i{animation:none}}
 /* iPhones zoom in on a box with letters smaller than 16px */
 @media(pointer:coarse){.fp .qs input,.dn .in{font-size:16px}}
+/* the scan window with a frame for the barcode */
+.vw{position:relative;margin-top:8px}.vw .pv{min-height:200px;background:#101828}.vw>i{position:absolute;left:12%;right:12%;top:32%;bottom:32%;border:3px solid #7FD4D5;border-radius:14px;pointer-events:none}
 </style>
 </head>
 <body>
@@ -413,6 +416,7 @@ const W = {
   repSub: ['A product is done when its picture is seen in HangPopok. HangPopok is checked every hour, or now with Refresh.', 'ទំនិញរួចរាល់ នៅពេលឃើញរូបភាពរបស់វាក្នុង HangPopok។ ពិនិត្យរៀងរាល់ម៉ោង ឬចុច «ពិនិត្យឥឡូវ»។'],
   rf: ['Refresh', 'ពិនិត្យឥឡូវ'], rfB: ['Checking…', 'កំពុងពិនិត្យ…'], rfBusy: ['HangPopok is being checked already. Try again in a minute.', 'កំពុងពិនិត្យ HangPopok រួចហើយ។ សូមសាកម្តងទៀតក្នុងមួយនាទី។'], rfNow: ['Already checked less than a minute ago', 'ទើបពិនិត្យមិនដល់មួយនាទី'], rfOk: ['HangPopok checked', 'បានពិនិត្យ HangPopok'], rfNew: ['new pictures found', 'រូបថ្មីបានឃើញ'], rfWait: ['still waiting', 'នៅរង់ចាំ'], rfErr: ['Could not check HangPopok. Check the internet and try again.', 'មិនអាចពិនិត្យ HangPopok បានទេ។ សូមពិនិត្យអ៊ីនធឺណិត រួចសាកម្តងទៀត។'],
   search: ['Search name or barcode', 'ស្វែងរកឈ្មោះ ឬបាកូដ'], scan: ['Scan', 'ស្កេន'], scanT: ['Scan the barcode', 'ស្កេនបាកូដ'], noCam: ['The camera could not be opened. Allow the camera for this page.', 'មិនអាចបើកកាមេរ៉ាបានទេ។ សូមអនុញ្ញាតកាមេរ៉ាសម្រាប់ទំព័រនេះ។'],
+  rdLoad: ['Preparing the scanner…', 'កំពុងរៀបចំម៉ាស៊ីនស្កេន…'], rdHint: ['Hold the phone close and straight, so the barcode fills the frame', 'ដាក់ទូរស័ព្ទឱ្យជិត និងត្រង់ ដើម្បីឱ្យបាកូដពេញស៊ុម'], rdErr: ['The scanner could not load. Check the internet and try again.', 'មិនអាចបើកម៉ាស៊ីនស្កេនបានទេ។ សូមពិនិត្យអ៊ីនធឺណិត រួចសាកម្តងទៀត។'],
   status: ['Status', 'ស្ថានភាព'], group: ['Product group', 'ក្រុមទំនិញ'], groups: ['Product groups', 'ក្រុមទំនិញ'], allG: ['All groups', 'ក្រុមទាំងអស់'], noGroup: ['No group', 'គ្មានក្រុម'],
   todo: ['To take', 'ត្រូវថត'], again: ['Take again', 'ថតម្តងទៀត'], taken: ['Ready to upload', 'រង់ចាំបញ្ចូល'], upd: ['Waiting for HangPopok', 'រង់ចាំ HangPopok'], done: ['Done', 'រួចរាល់'],
   piece: ['Piece', 'ដុំ · Piece'], half: ['1/2 Ctn', 'កន្លះកេស · 1/2 Ctn'], ctn: ['Ctn', 'កេស · Ctn'], pack: ['Pack', 'កញ្ចប់ · Pack'], dup: ['Same name, other code', 'ឈ្មោះដូចគ្នា កូដផ្សេង'],
@@ -461,7 +465,7 @@ function data() {
 const gN = k => k || T('noGroup');
 const stk = p => OUTS.reduce((n, b) => n + Math.max(0, (X.stock[b] || {})[p.bp || p.pid] || 0), 0);   /* the POS keeps the stock of a carton code on its piece */
 const match = (p, q) => { const w = norm(q).split(/\s+/).filter(Boolean), s = norm(p.name + ' ' + p.bc + ' ' + p.bc2); return w.every(x => s.includes(x)) };
-const byCode = c => (X.prods || []).find(p => p.bc === c || p.bc2 === c);
+const byCode = c => { const z = s => bcKey(s).replace(/^0+/, ''), k = z(c); return (X.prods || []).find(p => p.bc === c || p.bc2 === c) || (X.prods || []).find(p => k && (z(p.bc) === k || z(p.bc2) === k)) };
 const isLate = j => j.st === 'up' && prodAt - (j.ua || 0) > LATE_H * 36e5;
 /* MB of the photos that are kept in the database now (a data URL is counted as one byte per letter) */
 const keptMB = () => { let n = 0; JOBS.forEach(j => { if (!j.done) n += j.sz || 0 }); return n / 1048576 };
@@ -568,7 +572,7 @@ const tblH = (head, rows) => '<div class="tw"><table class="pt"><thead><tr>' + h
   rows.map(r => { let i = 0; return r.replace(/<td(?=[ >])/g, () => { const h = head[i++]; return h && h[0] ? '<td data-l="' + esc(h[0]) + '"' : '<td' }).replace(/(<td[^>]*)>–<\/td>/g, '$1 data-nil>–</td>') }).join('') + '</tbody></table></div>';
 const empH = (i, t, s) => '<div class="emp">' + ic(i, 34) + '<b>' + t + '</b>' + (s || '') + '</div>';
 const moreH = (n, left) => left > 0 ? '<button type="button" class="btn more" data-more>' + T('more') + ' (' + nf(left) + ')</button>' : '';
-const canScan = () => 'BarcodeDetector' in window && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+const canScan = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
 const qH = (v, scan) => '<div class="fs fqb"><h4>' + T('product') + '</h4><div class="qrow"><label class="qs">' + ic('search', 18) + '<input type="text" id="q" value="' + esc(v) + '" placeholder="' + esc(T('search')) + '" autocomplete="off" aria-label="' + esc(T('search')) + '"></label>' + (scan && canScan() ? '<button type="button" class="btn scb" data-scan>' + ic('scan', 18) + T('scan') + '</button>' : '') + '</div></div>';
 const barH = (a, n) => '<span class="bar" role="img" aria-label="' + a + ' / ' + n + '"><i style="width:' + (n ? Math.floor(a / n * 100) : 0) + '%"></i></span>';
 /* which code this is: the piece, half a carton or a full carton, with the number of pieces */
@@ -757,14 +761,26 @@ function gotCode(c) {
   const s = stOf(p); TF.q = ''; TF.g = ''; render();
   box('<div class="pvn">' + nameH(p) + '<span class="stx">' + esc(gN(p.group)) + '</span></div><div class="tags">' + (s === 'todo' ? '' : tagH({s, j: JOBS.get(p.pid)})) + '</div>' + (s === 'upd' ? '<div class="dact"><button type="button" class="btn" data-close>' + T('close') + '</button></div>' : shotB(p, s)));
 }
-/* scan with the phone's camera, on phones whose browser can read barcodes (Chrome on Android) */
+/* scan with the phone's camera. Chrome on Android reads barcodes by itself; iPhones cannot, so they load a reader (lib/barcode-reader.js, 1 MB, only at the first scan) */
+let RD = null;
+const barReader = () => RD || (RD = (async () => {
+  const F = ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'itf'];
+  try { const s = await window.BarcodeDetector.getSupportedFormats(); if (s.includes('ean_13')) return new BarcodeDetector({formats: F.filter(f => s.includes(f))}) } catch (e) {}
+  if (!window.BarcodeDetectionAPI) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'lib/barcode-reader.js?v=1'; s.onload = ok; s.onerror = () => { s.remove(); no(new Error('reader')) }; document.head.appendChild(s) });
+  await BarcodeDetectionAPI.prepareZXingModule({overrides: {locateFile: f => 'lib/' + f + '?v=1'}, fireImmediately: true});
+  return new BarcodeDetectionAPI.BarcodeDetector({formats: F});
+})().catch(e => { RD = null; throw e }));
 async function openScan() {
-  let st = null, stop = false; box('<h3>' + T('scanT') + '</h3><video class="pv" id="vid" playsinline muted></video>');
-  const v = $('#vid'), end = () => { stop = true; if (st) st.getTracks().forEach(t => t.stop()) };
-  try { st = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'environment'}}); if (!v.isConnected) return end(); v.srcObject = st; await v.play();
-    const bd = new BarcodeDetector();
-    while (!stop && v.isConnected && !$('#dlg').hidden) { let r = []; try { r = await bd.detect(v) } catch (e) {} if (r[0] && r[0].rawValue && v.isConnected) { end(); closeBox(); setTimeout(() => gotCode(r[0].rawValue), 120); return } await new Promise(k => setTimeout(k, 180)) }
-  } catch (e) { if (v.isConnected) { closeBox(); toast(T('noCam'), true) } } end();
+  let st = null; box('<h3>' + T('scanT') + '</h3><div class="vw"><video class="pv" id="vid" playsinline muted autoplay></video><i></i></div><p class="hint" id="vHint">' + T('rdLoad') + '</p>');
+  const v = $('#vid'), end = () => { if (st) st.getTracks().forEach(t => t.stop()) }, rd = barReader(); rd.catch(() => {});
+  try { st = await navigator.mediaDevices.getUserMedia({audio: false, video: {facingMode: 'environment', width: {ideal: 1920}, height: {ideal: 1080}}}); if (!v.isConnected) return end(); v.srcObject = st; await v.play() }
+  catch (e) { end(); if (v.isConnected) { closeBox(); toast(T('noCam'), true) } return }
+  try {
+    const bd = await rd; if (v.isConnected) $('#vHint').textContent = T('rdHint');
+    /* one look at the whole picture, one at the middle of it, in turns: together they read more barcodes that are tilted or not sharp */
+    const c = document.createElement('canvas'), mid = () => { const w = v.videoWidth, h = v.videoHeight; c.width = Math.round(w * .8); c.height = Math.round(h * .6); c.getContext('2d').drawImage(v, w * .1, h * .2, c.width, c.height, 0, 0, c.width, c.height); return c };
+    for (let n = 0; v.isConnected; n++) { let r = []; try { r = await bd.detect(n % 2 ? mid() : v) } catch (e) {} if (r[0] && r[0].rawValue && v.isConnected) { closeBox(); setTimeout(() => gotCode(r[0].rawValue), 120); break } await new Promise(k => setTimeout(k, 150)) }
+  } catch (e) { if (v.isConnected) { closeBox(); toast(T('rdErr'), true) } } finally { end() }
 }
 
 /* ============================ Firebase ============================ */
