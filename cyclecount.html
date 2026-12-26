@@ -1274,6 +1274,23 @@ main{padding:8px 8px 16px}
 .out-b .car{color:var(--i4);transition:transform .15s}
 .tb-out.open .out-b .car{transform:rotate(180deg)}
 .dd.out-dd{left:auto;right:0;min-width:300px}
+.out-nt{margin:6px 4px 0;padding:9px 8px 4px;border-top:1px solid #eef0f3;font-size:12.5px;line-height:1.45;color:#667085;white-space:normal}
+/* phone: the outlet is always on the top bar, above the progress. Tap it to change the outlet */
+.pbo{position:relative;flex:none}
+.pbob{display:grid;justify-items:center;align-content:center;gap:1px;height:42px;min-width:64px;padding:0 7px;border:1px solid #cfe9dc;border-radius:12px;background:#f1f8f4;color:var(--ink);font:inherit;cursor:pointer}
+.pbob:disabled{cursor:default}
+.pbob:focus-visible,.pbo.open .pbob{outline:none;border-color:#84D6D7;box-shadow:0 0 0 3px rgba(111,174,175,.18)}
+.pbon{display:flex;align-items:center;gap:1px;color:#067647;font-size:12px;line-height:1.2;white-space:nowrap}
+.pbon b{font-weight:800}
+.pbon .car{width:13px;height:13px;stroke-width:2.6;margin-right:-3px;transition:transform .15s}
+.pbo.open .car{transform:rotate(180deg)}
+.pbob .pbp{font-size:13px;line-height:1.2;padding:0}
+.pbo .dd-i{font-family:inherit}
+.pmenu .pm-ol{gap:10px;padding:8px 10px;margin-bottom:6px;background:#f1f8f4;border-radius:12px;color:var(--ink)}
+.pmenu .pm-ol small{color:#667085}
+.pmenu .pm-ol .out-t b{font-size:15px}
+.pm-ch{flex:none;margin-left:10px;padding:5px 11px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px #cfe9dc;color:#067647;font-size:13px;font-weight:800}
+.pm-ch[hidden]{display:none}
 .out-o{min-height:58px}
 .out-o .out-t small{text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:400}
 .out-o.on{background:#f1f8f4;color:var(--ink)}
@@ -2754,11 +2771,12 @@ input[type=checkbox],input[type=radio]{accent-color:#344054}
     <div class="pbar" id="pbar">
       <div class="pbm"><button id="pmC" aria-pressed="true">Count</button><button id="pmR" aria-pressed="false">Recount<em id="pmRN"></em></button><button id="pmF" aria-pressed="false">Free</button></div>
       <div class="pbt"><button id="pbBack">‹ Scan</button><b id="pbT"></b></div>
-      <span class="pbp" id="pbP"></span>
+      <div class="pbo" id="pbOut"><button type="button" class="pbob" id="pbOutB" aria-haspopup="listbox" aria-expanded="false" title="Choose outlet"><span class="pbon"><b id="pbOutN"></b><svg class="i car"><use href="#i-car"/></svg></span><span class="pbp" id="pbP"></span></button></div>
       <button class="pbmenu" id="pbMenu" aria-label="Menu"><svg class="i"><use href="#i-list"/></svg></button>
       <div class="pbtrack"><div id="pbBar"></div></div>
     </div>
     <div class="pmenu" id="pmenu" hidden>
+      <button type="button" id="pmOutlet" class="pm-ol"><span class="out-av"></span><span class="out-t"><small>Outlet · <span class="km">សាខា</span></small><b></b></span><span class="pm-ch">Change</span></button>
       <button id="pmHome"><svg class="i"><use href="#i-apps"/></svg>Apps · <span class="km">កម្មវិធី</span></button>
       <button data-tab="scan"><svg class="i"><use href="#i-scan"/></svg>Scan · <span class="km">ស្កេន</span></button>
       <button data-tab="report"><svg class="i"><use href="#i-chart"/></svg>Report · <span class="km">របាយការណ៍</span></button>
@@ -2777,8 +2795,8 @@ input[type=checkbox],input[type=radio]{accent-color:#344054}
       <section id="v-scan">
         <div id="scanEmpty" class="card empty" hidden>
           <div class="eic"><svg class="i"><use href="#i-file"/></svg></div>
-          <b>No count list yet</b><p id="noListTx">Upload the list of products to count, then start scanning. Or use Free count: every product you scan is counted.</p>
-          <div class="acts"><button class="btn pri" id="goSetup">Go to Setup</button><button class="btn" id="goFree"><svg class="i"><use href="#i-free"/></svg>Free count · <span class="km">រាប់សេរី</span></button></div>
+          <b id="noListT">No count list yet</b><p id="noListTx">Upload the list of products to count, then start scanning. Or use Free count: every product you scan is counted.</p>
+          <div class="acts" id="noListA"><button class="btn pri" id="goSetup">Go to Setup</button><button class="btn" id="goFree"><svg class="i"><use href="#i-free"/></svg>Free count · <span class="km">រាប់សេរី</span></button></div>
         </div>
         <div id="scanMain" class="sgrid">
           <div class="colA">
@@ -3528,6 +3546,8 @@ function startRecount(it, scope) {
 function onScan(raw, manual) {
   const code = String(raw).trim().replace(/\s+/g, '');
   if (!code) return;
+  closeOut();
+  if (OPENING) { beepBad(); toast('Still opening ' + S.settings.branch + '. Scan again in a moment. · សូមរង់ចាំ', true); return }
   if (S.settings.scanOnly && manual) { showAlert('typed', code, null); return }
   if (modeFree()) { scanFree(code); return }
   if (!items().length) { showAlert('nolist', code, mLook(code)); return }
@@ -3851,13 +3871,14 @@ scanEl.addEventListener('focus', () => $('#scanCard').classList.add('ready'));
 /* ---------- access: which menus this user may open (privileges are set in Settings on the Home page) ---------- */
 let ME = null, ACC = null;   // ACC: null = no check (this device only), otherwise the set of allowed menus
 const canTab = t => !ACC || ACC.has(t);
+const noListTx = () => canTab('setup') ? 'Upload the list of products to count, then start scanning. Or use Free count: every product you scan is counted.' : 'Ask a manager to upload the list of products to count. Or use Free count: every product you scan is counted.';
 function applyMenus() {
   ['scan', 'report', 'setup'].forEach(t => {
     $('#t-' + t).hidden = !canTab(t); document.querySelector('[data-ccm="' + t + '"]').hidden = !canTab(t);
     document.querySelectorAll('#pmenu [data-tab="' + t + '"]').forEach(b => { b.hidden = !canTab(t) });
   });
   $('#goSetup').hidden = !canTab('setup');
-  $('#noListTx').textContent = canTab('setup') ? 'Upload the list of products to count, then start scanning. Or use Free count: every product you scan is counted.' : 'Ask a manager to upload the list of products to count. Or use Free count: every product you scan is counted.';
+  $('#noListTx').textContent = noListTx();
   $('#pbBack').hidden = !canTab('scan');
   if (!canTab(tab)) showTab(tab);
 }
@@ -3916,17 +3937,18 @@ function renderPbar() {
   const c = counts(), R_ = modeRec(), FM = modeFree(), V = placeView(), tot = V.tot, done = V.done;
   if (FM) { $('#pbP').textContent = freeList().filter(f => own(f.loc[actK()])).length + ' here'; $('#pbBar').style.width = '0%' }
   else { $('#pbP').textContent = done + '/' + tot; $('#pbBar').style.width = (tot ? done / tot * 100 : 0) + '%' }
+  if (OPENING) $('#pbP').textContent = '…';
   $('#pmC').setAttribute('aria-pressed', String(!R_ && !FM)); $('#pmR').setAttribute('aria-pressed', String(R_)); $('#pmF').setAttribute('aria-pressed', String(FM));
   $('#pmRN').textContent = c.recount || '';
   $('#pbT').textContent = TITLES[tab][0];
-  $('#pmSess').textContent = S.settings.branch + ' · ' + dmy(S.session.date) + (S.settings.counter ? ' · ' + S.settings.counter : '');
+  $('#pmSess').textContent = dmy(S.session.date) + (S.settings.counter ? ' · ' + S.settings.counter : '');
   Array.prototype.forEach.call(document.querySelectorAll('#pmenu button'), b => b.classList.toggle('on', b.dataset.tab === tab));
 }
 $('#pmC').addEventListener('click', () => { $('#pmenu').hidden = true; setMode('count') });
 $('#pmR').addEventListener('click', () => { $('#pmenu').hidden = true; setMode('recount') });
 $('#pmF').addEventListener('click', () => { $('#pmenu').hidden = true; setMode('free') });
 $('#pbBack').addEventListener('click', () => showTab('scan'));
-$('#pbMenu').addEventListener('click', e => { e.stopPropagation(); $('#pmenu').hidden = !$('#pmenu').hidden; renderPbar() });
+$('#pbMenu').addEventListener('click', e => { e.stopPropagation(); closeOut(); $('#pmenu').hidden = !$('#pmenu').hidden; renderPbar() });
 $('#pmenu').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.tab) showTab(b.dataset.tab) });
 async function logOut() {
   $('#pmenu').hidden = true;
@@ -3947,9 +3969,12 @@ function renderOut() {
   const o = S.settings.branch;
   $('#outBtn').innerHTML = '<span class="out-av">' + esc(outCode(o)) + '</span><span class="out-t"><small>Outlet</small><b>' + esc(o) + '</b></span>' + (BRS.length > 1 ? '<svg class="i car" style="width:15px;height:15px"><use href="#i-car"/></svg>' : '');
   $('#outBtn').disabled = BRS.length < 2;
+  /* phone: the top bar and the ☰ menu */
+  $('#pbOutN').textContent = o; $('#pbOutB').disabled = BRS.length < 2; $('#pbOutB .car').style.display = BRS.length < 2 ? 'none' : '';
+  $('#pmOutlet .out-av').textContent = outCode(o); $('#pmOutlet .out-t b').textContent = o; $('#pmOutlet').disabled = BRS.length < 2; $('#pmOutlet .pm-ch').hidden = BRS.length < 2;
 }
 function closeDD() { document.querySelectorAll('.tmn.open').forEach(m => { m.classList.remove('open'); m.querySelector('.dd').hidden = true; m.querySelector('[data-tmo]').setAttribute('aria-expanded', 'false') }) }
-function closeOut() { $('#outW').classList.remove('open'); const d = document.getElementById('outDd'); if (d) d.remove() }
+function closeOut() { $('#outW').classList.remove('open'); $('#pbOut').classList.remove('open'); $('#pbOutB').setAttribute('aria-expanded', 'false'); const d = document.getElementById('outDd'); if (d) d.remove() }
 let hpEl = null;
 function closeHP() { if (!hpEl) return; hpEl.remove(); hpEl = null; $('#hamBtn').classList.remove('on'); $('#hamBtn').setAttribute('aria-expanded', 'false') }
 document.addEventListener('click', e => {
@@ -3959,20 +3984,24 @@ document.addEventListener('click', e => {
   if (c) { closeDD(); closeHP(); if (c.dataset.ccm === 'dash') { sxTab = 'ov'; showTab('setup') } else showTab(c.dataset.ccm); return }
   if (!e.target.closest('.tmn')) closeDD();
   const o = e.target.closest('[data-out]');
-  if (o) { closeOut(); const v = o.dataset.out; if (v === S.settings.branch) return; lsS('bt_outlet', v); $('#setBranch').value = v; $('#setBranch').dispatchEvent(new Event('change')); renderHead(); toast('Counting at ' + v); return }
+  if (o) { closeOut(); const v = o.dataset.out; pickOutlet(v); focusScan(); return }
 });
-document.addEventListener('mousedown', e => { if (!e.target.closest('#outW')) closeOut(); if (hpEl && !hpEl.contains(e.target) && !e.target.closest('#hamBtn')) closeHP() }, true);
+document.addEventListener('mousedown', e => { if (!e.target.closest('#outW,#pbOut')) closeOut(); if (hpEl && !hpEl.contains(e.target) && !e.target.closest('#hamBtn')) closeHP() }, true);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDD(); closeOut(); closeHP() } });
-$('#outBtn').addEventListener('click', () => {
-  if (document.getElementById('outDd')) return closeOut(); closeDD(); closeHP();
-  $('#outW').classList.add('open');
+/* the outlet menu, under the outlet button of the computer (#outW) or of the phone (#pbOut) */
+function openOut(w) {
+  if (document.getElementById('outDd')) return closeOut(); closeDD(); closeHP(); $('#pmenu').hidden = true;
+  if (BRS.length < 2) return;
+  w.classList.add('open'); if (w.id === 'pbOut') $('#pbOutB').setAttribute('aria-expanded', 'true');
   const d = document.createElement('div'); d.className = 'dd out-dd'; d.id = 'outDd'; d.setAttribute('role', 'listbox');
-  d.innerHTML = BRS.map(o => '<button type="button" class="dd-i out-o' + (o === S.settings.branch ? ' on' : '') + '" role="option" data-out="' + esc(o) + '"><span class="out-av">' + esc(outCode(o)) + '</span><span class="out-t"><b>' + esc(o) + '</b><small>' + (o === 'Warehouse' ? 'Main warehouse' : 'Branch') + '</small></span>' + (o === S.settings.branch ? '<span class="ok"><svg class="i"><use href="#i-ok"/></svg></span>' : '') + '</button>').join('');
-  $('#outW').appendChild(d); fitDd(d);
-});
+  d.innerHTML = BRS.map(o => '<button type="button" class="dd-i out-o' + (o === S.settings.branch ? ' on' : '') + '" role="option" data-out="' + esc(o) + '"><span class="out-av">' + esc(outCode(o)) + '</span><span class="out-t"><b>' + esc(o) + '</b><small>' + (o === 'Warehouse' ? 'Main warehouse' : 'Branch') + '</small></span>' + (o === S.settings.branch ? '<span class="ok"><svg class="i"><use href="#i-ok"/></svg></span>' : '') + '</button>').join('') + (CLOUD ? '<p class="out-nt">Each outlet keeps its own counts. Nothing is lost when you change.</p>' : '');
+  w.appendChild(d); fitDd(d);
+}
+$('#outBtn').addEventListener('click', () => openOut($('#outW')));
+$('#pbOutB').addEventListener('click', () => openOut($('#pbOut')));
+$('#pmOutlet').addEventListener('click', () => openOut($('#pbOut')));
 function fitDd(d) { const vw = document.documentElement.clientWidth; d.style.minWidth = Math.min(300, vw - 16) + 'px'; d.style.maxWidth = (vw - 16) + 'px'; const r = d.getBoundingClientRect(); const cur = parseFloat(getComputedStyle(d).right) || 0; if (r.left < 8) d.style.right = (cur - (8 - r.left)) + 'px'; else if (r.right > vw - 8) d.style.right = (cur + (r.right - (vw - 8))) + 'px' }
 
-$('#setBranch').addEventListener('change', e => { lsS('bt_outlet', e.target.value); renderOut() });
 $('#xLive').addEventListener('click', () => toast(CLOUD ? (navigator.onLine ? 'Counts are shared live with every PDA and computer.' : 'No internet. Counts are kept here and sync when the internet is back.') : 'Counts are kept on this device only.'));
 $('#hamBtn').addEventListener('click', () => {
   if (hpEl) return closeHP(); closeDD(); closeOut();
@@ -4074,7 +4103,10 @@ $('#pFin').addEventListener('click', toggleFinish);
 function renderScan() {
   const k = actK();
   LK.forEach(x => $('#pl' + x).setAttribute('aria-pressed', String(x === k)));
-  const FM = modeFree(), has = items().length > 0 || FM;
+  const FM = modeFree(), has = !OPENING && (items().length > 0 || FM);
+  $('#noListA').hidden = OPENING;
+  $('#noListT').textContent = OPENING ? 'Opening ' + S.settings.branch + '…' : LISTFAIL ? 'Could not open the count list' : 'No count list yet';
+  $('#noListTx').textContent = OPENING ? 'Getting the count list and the counts of this outlet.' : LISTFAIL ? 'The count list of ' + S.settings.branch + ' is not on this device. It opens when the internet is back.' : noListTx();
   $('#scanEmpty').hidden = has; $('#scanMain').hidden = !has;
   $('#kbd').hidden = S.settings.scanOnly;
   scanEl.setAttribute('inputmode', 'none');
@@ -5049,10 +5081,38 @@ function renderAll() { if (RP) { rpRender(); return } renderHead(); if (tab === 
 function fillBranches(list) {
   const sel = $('#setBranch'), cur = S.settings.branch;
   sel.innerHTML = list.map(b => '<option>' + esc(b) + '</option>').join('');
-  if (list.length && !list.includes(cur)) { if (dayT) daySave(); S.settings.branch = list[0]; S.counts = {}; S.free = {}; save(); if (fdb && user) attach() }
+  if (list.length && !list.includes(cur)) { setOutlet(list[0]); if (fdb && user) attach() }
   sel.value = S.settings.branch;
 }
-$('#setBranch').addEventListener('change', e => { if (dayT) daySave(); S.settings.branch = e.target.value; if (CLOUD && user) { S.counts = {}; S.free = {}; attach() } save(); renderAll() });
+/* Change the outlet of this device. Every outlet has its own list and counts in the cloud. Nothing of the old outlet
+   may stay on screen: a scan made before the new outlet is open would be saved to the wrong one. */
+let OPENING = false, LISTFAIL = false, listBusy = 0;
+function setOutlet(v) {
+  const old = S.settings.branch;
+  if (dayT) daySave();
+  S.settings.branch = v;
+  if (!CLOUD) { DAY = null; save(); return }
+  /* skipped products and the scan log are kept on this device only: each outlet keeps its own */
+  S.byOut = S.byOut || {}; S.byOut[old] = {skip: S.skip || [], log: S.log || [], date: S.session.date};
+  const mine = S.byOut[v] || {}; delete S.byOut[v];
+  S.skip = mine.skip || []; S.log = mine.date === today() ? mine.log : [];
+  S.counts = {}; S.free = {}; S.fin = {c: {}, r: {}};
+  P.count = null; P.all = null; sset('pCount', null); sset('pAll', null); rebuild();
+  posBr = {plans: [], cycle: null, never: []}; posCache = null; DAY = null; mvSet(null); mvTried = false; PV.n = 100; PV.f = '';
+  OPENING = true; LISTFAIL = false; save();
+}
+/* the person chose another outlet */
+function pickOutlet(v) {
+  const sel = $('#setBranch'), stay = m => { sel.value = S.settings.branch; if (m) toast(m, true) };
+  if (v === S.settings.branch) return stay();
+  if (SH) return stay('Save or cancel this product first. · សូមរក្សាទុក ឬបោះបង់សិន');
+  if (listBusy || busy.count || busy.all || posBusy) return stay('Still saving the count list. Try again in a moment.');
+  setOutlet(v); sel.value = v; lsS('bt_outlet', v);
+  if (CLOUD && fdb && user) attach();
+  renderAll(); window.scrollTo(0, 0); toast('Counting at ' + v);
+}
+$('#setBranch').addEventListener('change', e => pickOutlet(e.target.value));
+window.addEventListener('online', () => { if (LISTFAIL && CLOUD && fdb && user) { OPENING = true; attach(); renderAll() } });
 $('#setCounter').addEventListener('input', e => { S.settings.counter = e.target.value.trim(); save(); renderHead() });
 $('#setDate').addEventListener('change', e => { S.session.date = e.target.value || today(); if (CLOUD && user) bRef().set({date: S.session.date}, {merge: true}); save(); renderHead() });
 $('#setScanOnly').addEventListener('change', e => { S.settings.scanOnly = e.target.checked; save() });
@@ -5278,26 +5338,32 @@ async function delColl(col) {
 }
 async function cloudClearCounts() {
   if (!CLOUD || !user) return;
-  try { await delColl(bRef().collection('counts')); const nf = {}; ['c', 'r'].forEach(sc => LK.forEach(k => { nf['fin_' + sc + k] = null })); await bRef().set(Object.assign({date: S.session.date, started: S.session.started}, nf), {merge: true}) } catch (e) { cloudErr(e) }
+  const ref = bRef(); listBusy++;
+  try { await delColl(ref.collection('counts')); const nf = {}; ['c', 'r'].forEach(sc => LK.forEach(k => { nf['fin_' + sc + k] = null })); await ref.set(Object.assign({date: S.session.date, started: S.session.started}, nf), {merge: true}) } catch (e) { cloudErr(e) }
+  listBusy--;
 }
 async function cloudPutList(kind, res) {
   if (!CLOUD || !user) return;
+  const ref = bRef(); listBusy++;
   try {
-    const col = bRef().collection(kind === 'count' ? 'countItems' : 'allItems');
+    const col = ref.collection(kind === 'count' ? 'countItems' : 'allItems');
     await delColl(col);
-    if (!res) { await bRef().set({[kind + 'Meta']: null}, {merge: true}); return }
+    if (!res) { await ref.set({[kind + 'Meta']: null}, {merge: true}); return }
     const chunks = []; let cur = [], size = 0;
     res.items.forEach(it => { const n = JSON.stringify(it).length; if (cur.length && size + n > 700000) { chunks.push(cur); cur = []; size = 0 } cur.push(it); size += n });
     if (cur.length) chunks.push(cur);
     for (let i = 0; i < chunks.length; i++) await col.doc(String(i).padStart(4, '0')).set({items: chunks[i]});
-    await bRef().set({[kind + 'Meta']: {file: res.file, at: res.at, n: res.items.length, pics: res.pics || 0, dup: res.dup || 0, hasSys: !!res.hasSys, chunks: chunks.length, src: res.src || null, posSys: res.posSys || null, posAt: res.posAt || 0}}, {merge: true});
+    await ref.set({[kind + 'Meta']: {file: res.file, at: res.at, n: res.items.length, pics: res.pics || 0, dup: res.dup || 0, hasSys: !!res.hasSys, chunks: chunks.length, src: res.src || null, posSys: res.posSys || null, posAt: res.posAt || 0}}, {merge: true});
   } catch (e) { cloudErr(e) }
+  finally { listBusy-- }
 }
-async function syncList(kind, meta) {
+/* live: false once the device has moved to another outlet; then nothing is kept */
+async function syncList(ref, live, kind, meta) {
   const key = kind === 'count' ? 'pCount' : 'pAll', cur = P[kind];
   if (!meta) { if (cur) { P[kind] = null; await sset(key, null); return true } return false }
   if (cur && !cur.demo && cur.at === meta.at && cur.file === meta.file && cur.items && cur.items.length === meta.n) return false;
-  const qs = await bRef().collection(kind === 'count' ? 'countItems' : 'allItems').get();
+  const qs = await ref.collection(kind === 'count' ? 'countItems' : 'allItems').get();
+  if (!live()) return false;
   const docs = qs.docs.slice().sort((a, b) => a.id < b.id ? -1 : 1);
   if (docs.length < meta.chunks) return false;
   let list = [];
@@ -5306,11 +5372,17 @@ async function syncList(kind, meta) {
   await sset(key, P[kind]);
   return true;
 }
-function detach() { unsubs.forEach(f => { try { f() } catch (e) {} }); unsubs = [] }
+let attN = 0;
+function detach() { attN++; unsubs.forEach(f => { try { f() } catch (e) {} }); unsubs = [] }
 function attach() {
   detach(); DAY = null; DAYS = {}; STARTED_OK = false; startW = false; startPend = 0; rpRdy = {br: false, cnt: false};
-  const ref = bRef();
+  const ref = bRef(), me = attN, live = () => me === attN;
   posWatch();
+  /* after a change of outlet, counting starts when its list and its counts have arrived (without internet: what this device has) */
+  let gotB = false, gotC = false, fresh = !OPENING || !navigator.onLine, run = 0;
+  const opened = () => { if (OPENING && live() && gotB && gotC && fresh && !run) { OPENING = false; renderAll(); focusScan() } };
+  if (!fresh) tmo(Promise.all([ref.get({source: 'server'}), ref.collection('counts').get({source: 'server'})]), 10000).catch(() => {}).then(() => { fresh = true; opened() });
+  const failed = e => { cloudErr(e); if (live()) { gotB = gotC = fresh = true; opened() } };
   unsubs.push(ref.collection('days').doc('_index').onSnapshot(x => { DAYS = x.exists ? x.data() || {} : {}; if (tab === 'report') renderDaySel() }, cloudErr));
   unsubs.push(ref.onSnapshot(async snap => {
     const d = snap.exists ? snap.data() : {};
@@ -5321,17 +5393,20 @@ function attach() {
     if (S.session.date < today()) { S.session.date = today(); bRef().set({date: S.session.date}, {merge: true}).catch(cloudErr) }
     S.fin = {c: {}, r: {}}; ['c', 'r'].forEach(sc => LK.forEach(k => { const v = d['fin_' + sc + k]; if (v) S.fin[sc][k] = v }));
     posBr = {plans: Array.isArray(d.posPlans) ? d.posPlans : [], cycle: d.posCycle || null, never: Array.isArray(d.posNever) ? d.posNever : []}; rpRdy.br = true;
-    try { await syncList('count', d.countMeta || null); await syncList('all', d.allMeta || null) } catch (e) { cloudErr(e) }
-    rebuild(); save(); renderAll();
-  }, cloudErr));
+    run++;
+    try { await syncList(ref, live, 'count', d.countMeta || null); if (live()) await syncList(ref, live, 'all', d.allMeta || null) } catch (e) { cloudErr(e) }
+    run--; if (!live()) return;
+    LISTFAIL = !!d.countMeta && !P.count; gotB = true;
+    rebuild(); save(); renderAll(); opened();
+  }, failed));
   let first = true;
   unsubs.push(ref.collection('counts').onSnapshot(qs => {
     const isF = (id, x) => !!(x && (x.free || /^free_/.test(id)));
     const putF = x => { if (x && x.fbc) S.free[x.fbc] = Object.assign({fbc: x.fbc, code: x.code || x.fbc, name: x.name || '', ppc: x.ppc || null, first: x.first || x.at || 0, at: x.at || 0, loc: Object.assign({U: null, D: null, B: null}, x.loc || {})}, x.ps ? {ps: x.ps} : {}, x.tk ? {tk: x.tk} : {}) };
-    if (first) { first = false; const fresh = {}; S.free = {}; qs.docs.forEach(d => { const x = d.data(); if (isF(d.id, x)) putF(x); else fresh[x.bc || d.id] = {rounds: x.rounds || []} }); S.counts = fresh; rpRdy.cnt = true; save(); renderAll(); return }
+    if (first) { first = false; const got = {}; S.free = {}; qs.docs.forEach(d => { const x = d.data(); if (isF(d.id, x)) putF(x); else got[x.bc || d.id] = {rounds: x.rounds || []} }); S.counts = got; rpRdy.cnt = true; gotC = true; save(); renderAll(); opened(); return }
     qs.docChanges().forEach(c => { const d = c.doc.data(), bc = d.bc || c.doc.id; if (isF(c.doc.id, d)) { if (c.type === 'removed') { if (d.fbc) delete S.free[d.fbc] } else putF(d) } else if (c.type === 'removed') delete S.counts[bc]; else S.counts[bc] = {rounds: d.rounds || []} });
     save(); renderAll();
-  }, cloudErr));
+  }, failed));
 }
 async function cloudStart() {
   firebase.initializeApp(FB_CONFIG);
@@ -5359,7 +5434,7 @@ async function cloudStart() {
     const mine = me.role === 'gm' || (me.outlets || []).includes('ALL') ? brs : brs.filter(b => (me.outlets || []).includes(b));
     BRS = mine.length ? mine : brs.slice(0, 1); fillBranches(BRS);
     /* the outlet chosen at the top of the Returns app (or last time here) is the branch to count */
-    if (!outDone) { outDone = true; const o0 = RP && RP.br ? RP.br : lsG('bt_outlet'); if (o0 && BRS.includes(o0) && o0 !== S.settings.branch) { S.settings.branch = o0; S.counts = {}; S.free = {}; save(); $('#setBranch').value = o0; if (attached) attach() } }
+    if (!outDone) { outDone = true; const o0 = RP && RP.br ? RP.br : lsG('bt_outlet'); if (o0 && BRS.includes(o0) && o0 !== S.settings.branch) { setOutlet(o0); $('#setBranch').value = o0; if (attached) attach() } }
     HAS = has; ROLE = me.role === 'gm' ? 'General Manager' : (r ? r.name || '' : '');
     const nm = appCfg.company || 'Baby Town'; $('#bName').textContent = nm; $('#bMark').textContent = initials(nm) || 'BT';
     let anyRR = false; document.querySelectorAll('#tmRR [data-rr]').forEach(m => { m.hidden = !(has('app.returns') && has('rr.' + m.dataset.rr)); anyRR = anyRR || !m.hidden }); $('#tmRR').hidden = !anyRR;
