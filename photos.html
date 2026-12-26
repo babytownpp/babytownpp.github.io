@@ -333,6 +333,8 @@ body.modal .toast:not(.on){transition:none}
 @media(pointer:coarse){.fp .qs input,.dn .in{font-size:16px}}
 /* the scan window with a frame for the barcode */
 .vw{position:relative;margin-top:8px}.vw .pv{min-height:200px;background:#101828}.vw>i{position:absolute;left:12%;right:12%;top:32%;bottom:32%;border:3px solid #7FD4D5;border-radius:14px;pointer-events:none}
+.ua.dl{grid-template-columns:1fr 1fr 46px}.ua.dl .btn.dang{padding:0}
+.ua .dlb{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -350,6 +352,7 @@ body.modal .toast:not(.on){transition:none}
 <symbol id="i-rec" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9M19.5 4.5V9H15"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
 <symbol id="i-arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10 11v5.5M14 11v5.5"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
 <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4.5" rx="1"/><path d="M5 12.500V20.500h14v-8M12 8v12.500M12 8C9.500 8 7 7.400 7 5.400 7 4 8 3.200 9.200 3.200 11 3.200 12 5.500 12 8zM12 8c2.500 0 5-.6 5-2.600 0-1.400-1-2.200-2.200-2.200C13 3.200 12 5.500 12 8z"/></symbol>
@@ -428,6 +431,7 @@ const W = {
   dl: ['Download', 'ទាញយក'], upB: ['Uploaded', 'បានបញ្ចូល'], copy: ['Copy barcode', 'ចម្លងបាកូដ'], copied: ['Barcode copied', 'បានចម្លងបាកូដ'], putBack: ['Not uploaded yet', 'មិនទាន់បញ្ចូល'], zip: ['Download all', 'ទាញយកទាំងអស់'], zipping: ['Preparing the photos…', 'កំពុងរៀបចំរូប…'],
   markUp: ['Marked as uploaded', 'បានកត់ត្រាថាបានបញ្ចូល'], late: ['HangPopok still has no picture. Check that it was saved there.', 'HangPopok នៅតែគ្មានរូប។ សូមពិនិត្យថាបានរក្សាទុកហើយ។'], noPic: ['The photo could not be loaded', 'មិនអាចផ្ទុករូបបានទេ'],
   why: ['Why take it again?', 'ហេតុអ្វីត្រូវថតម្តងទៀត?'], w1: ['Not clear', 'មិនច្បាស់'], w2: ['Too dark', 'ងងឹតពេក'], w3: ['Wrong product', 'ខុសទំនិញ'], w4: ['Product is cut off', 'ឃើញទំនិញមិនពេញ'], other: ['Other reason (optional)', 'មូលហេតុផ្សេង (មិនចាំបាច់)'], sendBack: ['Send back', 'ផ្ញើត្រឡប់'], sentBack: ['Sent back to be taken again', 'បានផ្ញើត្រឡប់ឱ្យថតម្តងទៀត'],
+  delP: ['Delete photo', 'លុបរូប'], delH: ['Delete this photo?', 'លុបរូបនេះ?'], delS: ['The product goes back to “To take” and the photo is no longer counted.', 'ទំនិញនឹងត្រឡប់ទៅ «ត្រូវថត» ហើយរូបនេះមិនរាប់ទៀតទេ។'], delD: ['Photo deleted', 'បានលុបរូប'],
   day: ['Day', 'ថ្ងៃ'], tookD: ['Photos taken', 'រូបបានថត'], upD: ['Uploaded', 'បានបញ្ចូល'], leftA: ['Still to take', 'នៅត្រូវថត'], person: ['Person', 'ឈ្មោះ'], byG: ['By group', 'តាមក្រុម'], noDay: ['No photos on this day.', 'គ្មានរូបនៅថ្ងៃនេះទេ។'],
   days7: ['Last 7 days', '៧ ថ្ងៃចុងក្រោយ'], prog: ['Done', 'រួចរាល់'], run: ['Not finished', 'មិនទាន់ចប់'], fin: ['Finished', 'ចប់ហើយ'], all: ['All', 'ទាំងអស់'], of: ['of', 'ក្នុងចំណោម'],
   allDone: ['Every product has a picture', 'ទំនិញទាំងអស់មានរូបភាពហើយ'], groupDone: ['Finished', 'ចប់ហើយ'],
@@ -633,10 +637,10 @@ function takeCard(o) {
   const p = o.p, j = o.j, shot = o.s !== 'todo';
   return '<article class="pcd">' + (shot && o.s !== 'done' ? shotH(p, j, 'sm') : '<span class="pic">' + ic(o.s === 'done' ? 'ok' : 'cam', 26) + '</span>') + '<div class="tx">' + nameH(p) +
     (o.s === 'again' ? '<span class="tags"><span class="tg exg">' + esc(j.why || T('again')) + '</span></span>' : shot ? '<span class="tags">' + tagH(o) + '</span>' : '') + '</div>' +
-    (o.s === 'todo' || o.s === 'again' || o.s === 'taken' ? shotB(p, o.s) : '') + '</article>';
+    (o.s === 'todo' || o.s === 'again' || o.s === 'taken' ? shotB(p, o.s, mayDel(j)) : '') + '</article>';
 }
 /* two ways to give a photo: the camera, or a photo that is already on the phone or computer */
-const shotB = (p, s) => '<div class="ua"><button type="button" class="btn' + (s === 'taken' ? '' : ' pri') + '" data-cam="' + p.pid + '">' + ic('cam') + T(s === 'todo' ? 'takeB' : 'retake') + '</button><button type="button" class="btn" data-file="' + p.pid + '">' + ic('up') + T('fileB') + '</button></div>';
+const shotB = (p, s, del) => '<div class="ua' + (del ? ' dl' : '') + '"><button type="button" class="btn' + (s === 'taken' ? '' : ' pri') + '" data-cam="' + p.pid + '">' + ic('cam') + T(s === 'todo' ? 'takeB' : 'retake') + '</button><button type="button" class="btn" data-file="' + p.pid + '">' + ic('up') + T('fileB') + '</button>' + (del ? '<button type="button" class="btn dang" data-a="del" data-pid="' + p.pid + '" aria-label="' + T('delP') + '" title="' + T('delP') + '">' + ic('trash') + '</button>' : '') + '</div>';
 const tagH = o => '<span class="tg ' + ({taken: 'way', upd: isLate(o.j) ? 'now' : 'near', done: 'ok', again: 'exg'})[o.s] + '"><i></i>' + T(o.s === 'taken' ? 'waitUp' : o.s) + '</span>';
 
 /* the camera: the phone's own camera opens, then the photo is shown before it is saved */
@@ -664,6 +668,13 @@ function savePhoto(pid, d) {
 }
 function markUp(pid) { const b = fdb.batch(); setJob(b, pid, {st: 'up', ua: Date.now(), ub: mineId, un: ME.name || ''}); commit(b).catch(() => {}); toast(T('markUp') + ' ✓') }
 function unUp(pid) { const b = fdb.batch(); setJob(b, pid, {st: 'taken', ua: DEL(), ub: DEL(), un: DEL()}); commit(b).catch(() => {}) }
+/* a test or a mistake: the photo and its count go away, as if nobody took it. Only the General Manager can do it; never once it is uploaded */
+const mayDel = j => !!j && !j.done && (j.st === 'taken' || j.st === 'again') && !!ME && ME.role === 'gm';
+function askDel(pid) {
+  const p = X.byId.get(pid); if (!p || !mayDel(JOBS.get(pid))) return;
+  box('<h3>' + T('delH') + '</h3><div class="pvn">' + nameH(p) + '</div><p class="hint">' + T('delS') + '</p><div class="dact"><button type="button" class="btn" data-close>' + T('cancel') + '</button><button type="button" class="btn dang" id="delOk">' + ic('trash') + T('delP') + '</button></div>');
+  $('#delOk').addEventListener('click', () => { closeBox(); const j = JOBS.get(pid); if (!mayDel(j)) return; const b = fdb.batch(); setJob(b, pid, DEL()); b.delete(picRef(pid)); PIC.delete(picK(p, j)); commit(b).catch(() => {}); toast(T('delD') + ' ✓') });
+}
 function askAgain(pid) {
   const p = X.byId.get(pid); if (!p) return;
   box('<h3>' + T('why') + '</h3><div class="pvn">' + nameH(p) + '</div><div class="sl rs">' + ['w1', 'w2', 'w3', 'w4'].map((w, i) => siH('data-w="' + w + '"', !i, T(w), null, 'rad')).join('') + '</div><label class="fld">' + T('other') + '<input class="in" id="whyT" maxlength="120" autocomplete="off"></label><div class="dact"><button type="button" class="btn" data-close>' + T('cancel') + '</button><button type="button" class="btn dang" id="whyOk">' + ic('undo') + T('sendBack') + '</button></div>');
@@ -705,10 +716,10 @@ function renderUp() {
   loadPics();
 }
 function upCard(o) {
-  const p = o.p, j = o.j, a = (x, c, i, t) => '<button type="button" class="btn sm ' + c + '" data-a="' + x + '" data-pid="' + p.pid + '">' + ic(i, 17) + t + '</button>';
+  const p = o.p, j = o.j, a = (x, c, i, t) => '<button type="button" class="btn sm ' + c + '" data-a="' + x + '" data-pid="' + p.pid + '">' + ic(i, 17) + t + '</button>', dl = mayDel(j) ? a('del', 'dang dlb', 'trash', T('delP')) : '';
   return '<article class="ucd">' + (o.s === 'done' ? (p.img ? '<span class="shot"><img src="' + esc(p.img) + '" alt="" loading="lazy"></span>' : '') : shotH(p, j)) + '<div class="tx">' + nameH(p) + '<span class="stx">' + esc(gN(p.group)) + '</span><span class="stx">' + esc(j.byN || '') + ' · ' + at(j.at) + '</span>' +
     (o.s === 'again' ? '<span class="tags"><span class="tg exg">' + esc(j.why || '') + '</span></span>' : o.s === 'upd' ? '<span class="stx">' + T('upD') + ': ' + esc(j.un || '') + ' · ' + at(j.ua) + '</span>' + (isLate(j) ? '<span class="stx red">' + T('late') + '</span>' : '') : '') + '</div>' +
-    (o.s === 'taken' ? '<div class="ua">' + (p.bc ? a('copy', '', 'receipt', T('copy')) : '') + a('dl', '', 'down', T('dl')) + a('again', 'dang', 'undo', T('again')) + a('up', 'pri', 'ok', T('upB')) + '</div>' : o.s === 'upd' ? '<div class="ua">' + a('dl', '', 'down', T('dl')) + a('un', '', 'undo', T('putBack')) + '</div>' : '') + '</article>';
+    (o.s === 'taken' ? '<div class="ua">' + (p.bc ? a('copy', '', 'receipt', T('copy')) : '') + a('dl', '', 'down', T('dl')) + a('again', 'dang', 'undo', T('again')) + a('up', 'pri', 'ok', T('upB')) + dl + '</div>' : o.s === 'upd' ? '<div class="ua">' + a('dl', '', 'down', T('dl')) + a('un', '', 'undo', T('putBack')) + '</div>' : dl ? '<div class="ua">' + dl + '</div>' : '') + '</article>';
 }
 const fName = p => (p.bc || 'product-' + p.pid).replace(/[^\w.-]+/g, '_');
 function saveFile(name, url) { const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove() }
@@ -745,7 +756,7 @@ function renderRep() {
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-cam]'); if (c) return openCam(+c.dataset.cam);
   const f = e.target.closest('[data-file]'); if (f) return openCam(+f.dataset.file, true);
-  const a = e.target.closest('[data-a]'); if (a) { const id = +a.dataset.pid, p = X.byId.get(id); if (!p) return; return void ({copy: () => copyTx(p.bc), dl: () => dlOne(id), again: () => askAgain(id), up: () => markUp(id), un: () => unUp(id)})[a.dataset.a]() }
+  const a = e.target.closest('[data-a]'); if (a) { const id = +a.dataset.pid, p = X.byId.get(id); if (!p) return; return void ({copy: () => copyTx(p.bc), dl: () => dlOne(id), again: () => askAgain(id), up: () => markUp(id), un: () => unUp(id), del: () => askDel(id)})[a.dataset.a]() }
   const b = e.target.closest('#main button'); if (!b) return; const d = b.dataset;
   if (d.ts != null) { TF.st = d.ts; TF.g = ''; TF.d = today(); TF.n = 30 } else if (d.td != null) { TF.d = d.td; TF.n = 30 } else if (d.g != null) { TF.g = d.g; TF.n = 30; render(); return window.scrollTo(0, 0) }
   else if (d.us != null) { UF.st = d.us; UF.g = ''; UF.n = 12 } else if (d.ug != null) { UF.g = d.ug; UF.n = 12 } else if (d.rs != null) RF.st = d.rs; else if (d.day != null) RF.d = d.day; else if (d.d != null) RF.d = addD(RF.d, +d.d)
