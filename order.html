@@ -1452,7 +1452,7 @@ $('#oDet').addEventListener('click', async e => {
 });
 /* the PO goes to the supplier in cartons; a supplier set to pieces in Order rules (TBW-Tunsay Baby by default) gets pieces */
 const poU = sup => { const u = (RULES.sup[sup] || {}).u; return u === 'pcs' || u === 'ctn' ? u : /^TBW\b/i.test(sup || '') ? 'pcs' : 'ctn' };
-/* HangPopok keeps two codes for some products, a Code and a Barcode: the second one, when it is different. Saved orders hold only the first, so it is read from the product list */
+/* HangPopok keeps two codes for some products, a Code and a Barcode: the second one, when it is different. Saved orders hold only the first, so it is read from the product list. The app shows both; the PO for the supplier shows only the first, because the other is often the barcode of an old or new packaging */
 const bc2Of = pid => ((X.byId && X.byId.get(pid)) || {}).bc2 || '';
 const bc2H = pid => { const c = bc2Of(pid); return c ? ' · <b>' + esc(c) + '</b>' : '' };
 /* one shop's quantity of one product as the supplier gets it: full cartons (rounded up), or pieces */
@@ -1471,7 +1471,7 @@ function msgOf(o) {
   const co = $('#bName').textContent;
   return poOuts(o).map(b => { const L = o.lines.filter(l => +l.q[b] > 0);
     return [co + ' · ' + b + ' · Order ' + poNo(o, b), o.sup ? 'To: ' + o.sup : '', 'Date: ' + dmy(ymd(o.oat || o.at)), ''].filter((x, i) => x || i === 3).join('\n') + '\n' +
-      L.map((l, i) => (i + 1) + '. ' + l.n + '\n   ' + l.bc + (bc2Of(l.pid) ? ' / ' + bc2Of(l.pid) : '') + ' : ' + poQ(+l.q[b], l.k, lU(o, l))).join('\n') + '\n\nTotal: ' + pl(L.length, 'product') + ' · ' + poTot(o, b) + (o.note ? '\nNote: ' + o.note : '') }).join('\n\n----------\n\n');
+      L.map((l, i) => (i + 1) + '. ' + l.n + '\n   ' + l.bc + ' : ' + poQ(+l.q[b], l.k, lU(o, l))).join('\n') + '\n\nTotal: ' + pl(L.length, 'product') + ' · ' + poTot(o, b) + (o.note ? '\nNote: ' + o.note : '') }).join('\n\n----------\n\n');
 }
 async function copyTx(t) {
   try { await navigator.clipboard.writeText(t) } catch (e) { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove() }
@@ -1491,7 +1491,7 @@ function poBits(o, b) {
     /* the top of the next pages of a picture */
     cont: '<div class="poC"><b>PURCHASE ORDER</b><span><b>' + esc(poNo(o, b)) + '</b> · ' + esc(o.sup || '–') + ' · ' + esc(b) + '</span></div>',
     th: '<table class="poI"><thead><tr><th class="c">No.</th><th>Barcode</th><th>Product</th><th class="c">Pack</th><th class="n">Quantity</th>' + (c ? '<th class="n">Unit price' + (mix ? '' : '<br><small>per ' + (allP || u === 'pcs' ? 'piece' : 'carton') + '</small>') + '</th><th class="n">Amount</th>' : '') + '</tr></thead><tbody>',
-    row: i => { const l = L[i], T = +l.q[b]; return '<tr><td class="c">' + (i + 1) + '</td><td>' + esc(l.bc) + (bc2Of(l.pid) ? '<br>' + esc(bc2Of(l.pid)) : '') + '</td><td>' + esc(l.n) + '</td><td class="c">' + (l.k > 1 ? nf(l.k) + ' pcs' : '–') + '</td><td class="n"><b>' + poQ(T, l.k, lU(o, l)) + '</b></td>' + (c ? '<td class="n">' + up(l) + '</td><td class="n">' + (l.c > 0 ? usd(poN(T, l.k, lU(o, l)) * per(l) * l.c) : '–') + '</td>' : '') + '</tr>' },
+    row: i => { const l = L[i], T = +l.q[b]; return '<tr><td class="c">' + (i + 1) + '</td><td>' + esc(l.bc) + '</td><td>' + esc(l.n) + '</td><td class="c">' + (l.k > 1 ? nf(l.k) + ' pcs' : '–') + '</td><td class="n"><b>' + poQ(T, l.k, lU(o, l)) + '</b></td>' + (c ? '<td class="n">' + up(l) + '</td><td class="n">' + (l.c > 0 ? usd(poN(T, l.k, lU(o, l)) * per(l) * l.c) : '–') + '</td>' : '') + '</tr>' },
     tot: '<tr class="poTo"><td colspan="4"><b>Total</b> · ' + pl(L.length, 'product') + '</td><td class="n"><b>' + poTot(o, b) + '</b></td>' + (c ? '<td></td><td class="n"><b>' + usd(amt) + '</b></td>' : '') + '</tr>',
     end: '</tbody></table>',
     foot: '<div class="poN"><h5>Note</h5>' + esc(o.note || '') + '</div><div class="poSg"><div><span>Prepared by</span></div><div><span>Approved by</span></div></div>'};
