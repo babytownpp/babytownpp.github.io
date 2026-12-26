@@ -217,7 +217,7 @@ th input[type=checkbox]{accent-color:#344054}
 .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;border:0;background:none;padding:0;text-align:left;font-size:14.5px;font-weight:700;line-height:1.35;color:var(--ink)}
 button.nm:hover{color:var(--ac-tx,var(--ac)));text-decoration:underline;text-underline-offset:3px}
 .bc{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
-.bc b{font-weight:600;color:var(--ink2)}
+.bc b{font-weight:600;color:var(--ink2)}.bc b,.bc .nw{white-space:nowrap}
 .sp{display:block;font-size:12.5px;color:#1D2939;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:280px}
 .sp.none{color:var(--wn)}
 .pill{display:inline-flex;align-items:center;gap:6px;height:25px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap;background:var(--line2);color:#475467}
@@ -1043,7 +1043,7 @@ function rowH(r, mk, multi, dec) {
   const it = r.it, q = qtyOf(r), on = SEL.has(r.pid), lasts = r.sug > 0 && r.ads > 0 ? (r.s + r.coming + r.lst + r.sug) / r.ads : 0;
   const neg = r.parts.some(p => p.raw < 0);
   return '<tr data-p="' + r.pid + '" class="s-' + r.st + (on ? ' tk' : '') + '">' + (mk ? '<td class="ck"><label><input type="checkbox" data-ck aria-label="Tick ' + esc(it.name) + '"' + (on ? ' checked' : '') + '></label></td>' : '') +
-    '<td class="pn"><div class="pc">' + picH(it) + '<div><button type="button" class="nm" data-open title="Show the calculation">' + esc(it.name) + '</button><span class="bc"><b>' + esc(it.bc) + '</b>' + (r.pack > 1 ? ' · 1 ctn = ' + r.pack + ' pcs' : '') + '</span><span class="sp' + (r.sup ? '' : ' none') + '">' + esc(r.sup || 'No supplier') + '</span></div></div></td>' +
+    '<td class="pn"><div class="pc">' + picH(it) + '<div><button type="button" class="nm" data-open title="Show the calculation">' + esc(it.name) + '</button><span class="bc"><b>' + esc(it.bc) + '</b>' + bc2H(r.pid) + (r.pack > 1 ? ' · <span class="nw">1 ctn = ' + r.pack + ' pcs</span>' : '') + '</span><span class="sp' + (r.sup ? '' : ' none') + '">' + esc(r.sup || 'No supplier') + '</span></div></div></td>' +
     '<td class="stc"><span class="tp">' + (r.top ? '<b>Top ' + r.top + '</b>' : '') + abcH(r) + exH(r) + '</span><span class="pill p-' + (r.tag === 'Slow NPD' ? 'near' : r.st) + '"><i></i>' + (r.tag || STL[r.st]) + '</span>' + npdH(r) + xtH(r) + (r.lst > 0 ? '<span class="xt rq" title="Approved by the Store Manager and waiting in Shop lists, To order, so it is not suggested again">In shop list ' + askU(r.lst, r.pack) + '</span>' : '') + '</td>' +
     '<td class="n" data-l="Stock"><b class="v' + (r.s <= 0 ? ' red' : '') + '">' + nf(r.s) + '</b>' + (multi ? '<small>' + r.parts.map((p, i) => short(OUTS[i]) + ' ' + nf(p.s)).join(' · ') + '</small>' : '') + (neg ? '<small class="am">POS is negative</small>' : '') + (r.coming > 0 ? '<small class="cm">+' + nf(r.coming) + ' coming</small>' : '') + '</td>' +
     '<td class="n" data-l="Sold 30 days"><b class="v">' + nf(r.q30) + '</b><small>' + n2(r.a30) + ' / day</small></td>' +
@@ -1177,7 +1177,7 @@ function xNote(r) {
 function openProd(pid) {
   const r = rowOf(pid); if (!r) return; const O = outs(), P = r.parts, d = r.r, n30 = r.u30, n90 = r.u90, N = r.npd || r.ended, wk = r.npd && r.npd.day <= NPD.min ? ', first week' : '', pl0 = posLaunch(pid), ld = (PR[pid] || {}).ld || '', ed = can('od.rules'), m = P.length > 1, own = (PR[pid] || {}).sd;
   const tr = (l, f, c) => '<tr class="' + (c || '') + '"><td>' + l + '</td>' + P.map(p => '<td>' + f(p) + '</td>').join('') + '</tr>';
-  box('<div style="display:flex;gap:14px;align-items:center">' + picH(r.it) + '<div><h3 style="margin:0">' + esc(r.it.name) + '</h3><span class="bc">' + esc(r.it.bc) + '</span></div></div>' +
+  box('<div style="display:flex;gap:14px;align-items:center">' + picH(r.it) + '<div><h3 style="margin:0">' + esc(r.it.name) + '</h3><span class="bc"><b>' + esc(r.it.bc) + '</b>' + bc2H(r.pid) + '</span></div></div>' +
     (N ? '<div class="npi"><b>' + (r.npd ? 'NPD · day ' + N.day + ' of ' + NPD.days : 'NPD ended') + '</b><span>Launched ' + dmy(N.d) + ' · ' + (r.npd ? 'ends ' : 'ended ') + dmy(N.end) + '</span></div>' : '') +
     '<table class="calc"><thead><tr><th>Calculation</th>' + O.map(b => '<th>' + esc(b) + '</th>').join('') + '</tr></thead><tbody>' +
     tr('Top and ABC class', p => '<b>' + (p.top ? 'Top ' + p.top : '–') + '</b> <span class="abc c' + p.cls + '">' + p.cls + '</span>') +
@@ -1334,7 +1334,7 @@ function renderOrders() {
   const q = norm(OF.q).trim(), all = oRows();
   /* the last 4 digits of a PO number, or more of them: only that PO, not the products with these digits in the barcode */
   const isNo = x => newN(x.no) && [x.no].concat((x.br || []).map(b => poNo(x, b))).some(n => n.endsWith(q)), byNo = /^\d{4,}$/.test(q) && all.some(isNo);
-  const A = all.filter(x => (!OF.sup || (x.sup || '-') === OF.sup) && (!q || (byNo ? isNo(x) : norm(x.no + ' ' + (x.br || []).map(b => poNo(x, b)).join(' ') + ' ' + x.sup + ' ' + x.lines.map(l => l.n + ' ' + l.bc).join(' ')).includes(q))));
+  const A = all.filter(x => (!OF.sup || (x.sup || '-') === OF.sup) && (!q || (byNo ? isNo(x) : norm(x.no + ' ' + (x.br || []).map(b => poNo(x, b)).join(' ') + ' ' + x.sup + ' ' + x.lines.map(l => l.n + ' ' + l.bc + ' ' + bc2Of(l.pid)).join(' ')).includes(q))));
   /* opens on Draft when there are drafts to send, otherwise on Ordered */
   if (!OF.st && ordOk) OF.st = all.some(x => eff(x) === 'draft') ? 'draft' : 'ordered';
   const nLate = A.filter(isLate).length;
@@ -1389,7 +1389,7 @@ function renderDet(o) {
     V.lines.map((l, n) => { const i = l.ix == null ? n : l.ix, T = sumQ(l.q), TA = sumQ(o.lines[i].q), it = X.byId.get(l.pid) || {name: l.n, pid: l.pid}, u = l.k > 1 ? lU(o, l) : 'pcs', two = sw && l.k > 1;
       /* one shop's quantity: the unit is in the box, the same in the other unit is under it */
       const cell = x => { const q = +l.q[x] || 0; return '<td class="n" data-l="' + esc(x) + '">' + (ed ? '<label class="qu"><input class="ni" type="number" min="0" step="1" inputmode="numeric" data-l="' + i + '" data-br="' + esc(x) + '" data-f="q' + i + esc(x) + '" value="' + poN(q, l.k, u) + '" aria-label="' + esc(x) + (u === 'ctn' ? ' cartons' : ' pieces') + '"><em>' + u + '</em></label>' + '<small>' + (othU(q, l.k, u) || '&nbsp;') + '</small>' : poCell(V, l, [x])) + '</td>' };
-      return '<tr class="' + c2 + '"><td class="pn"><div class="pc">' + picH(it) + '<div><span class="nm">' + esc(l.n) + '</span><span class="bc"><b>' + esc(l.bc) + '</b>' + (l.k > 1 ? ' · 1 ctn = ' + l.k + ' pcs' : '') + '</span>' + (two ? '<span class="ubP">' + uBtn(u, 'data-un="' + i + '"') + '</span>' : '') + (l.ad && o.st === 'draft' ? '<span class="xt adT">Added ' + at(l.ad) + '</span>' : '') + '</div></div></td>' + (sw ? '<td class="ubC">' + (two ? uBtn(u, 'data-un="' + i + '"') : 'pcs') + '</td>' : '') + V.br.map(cell).join('') + (multi ? '<td class="n" data-l="Total">' + poCell(V, l, V.br) + '</td>' : '') +
+      return '<tr class="' + c2 + '"><td class="pn"><div class="pc">' + picH(it) + '<div><span class="nm">' + esc(l.n) + '</span><span class="bc"><b>' + esc(l.bc) + '</b>' + bc2H(l.pid) + (l.k > 1 ? ' · <span class="nw">1 ctn = ' + l.k + ' pcs</span>' : '') + '</span>' + (two ? '<span class="ubP">' + uBtn(u, 'data-un="' + i + '"') + '</span>' : '') + (l.ad && o.st === 'draft' ? '<span class="xt adT">Added ' + at(l.ad) + '</span>' : '') + '</div></div></td>' + (sw ? '<td class="ubC">' + (two ? uBtn(u, 'data-un="' + i + '"') : 'pcs') + '</td>' : '') + V.br.map(cell).join('') + (multi ? '<td class="n" data-l="Total">' + poCell(V, l, V.br) + '</td>' : '') +
         (recv ? '<td class="n" data-l="' + recT + '"><b class="v" style="color:' + ((g[l.pid] || 0) >= TA ? 'var(--ok)' : g[l.pid] ? 'var(--wn)' : 'var(--mut)') + '">' + nf(g[l.pid] || 0) + ' pcs</b></td>' : '') + (c ? '<td class="n" data-l="Last cost">' + (l.c ? usd(l.c) : '–') + '</td><td class="n" data-l="Amount"><b class="v">' + (l.c ? usd(T * l.c) : '–') + '</b></td>' : '') + (ed ? '<td class="n rmC"><button type="button" class="x" data-rm="' + i + '" title="Remove" aria-label="Remove">' + ic('x') + '</button></td>' : '') + '</tr>' }).join('') +
     '<tr class="sumr ' + c2 + '"><td>' + pl(V.lines.length, 'product') + '</td>' + (sw ? '<td class="ubC"></td>' : '') + V.br.map(x => '<td class="n" data-l="' + esc(x) + '">' + poTot(V, x) + (multi ? '' : sumP) + '</td>').join('') + (multi ? '<td class="n" data-l="Total">' + poSum(V, V.br) + sumP + '</td>' : '') + (recv ? '<td class="n" data-l="' + recT + '">' + nf(V.lines.reduce((a, l) => a + (g[l.pid] || 0), 0)) + ' pcs</td>' : '') + (c ? '<td></td><td class="n" data-l="Amount">' + (oAmt(V) ? usd(oAmt(V)) : '–') + '</td>' : '') + (ed ? '<td></td>' : '') + '</tr></tbody></table></div></div>';
   if (exO) exSet(true);
@@ -1452,6 +1452,9 @@ $('#oDet').addEventListener('click', async e => {
 });
 /* the PO goes to the supplier in cartons; a supplier set to pieces in Order rules (TBW-Tunsay Baby by default) gets pieces */
 const poU = sup => { const u = (RULES.sup[sup] || {}).u; return u === 'pcs' || u === 'ctn' ? u : /^TBW\b/i.test(sup || '') ? 'pcs' : 'ctn' };
+/* HangPopok keeps two codes for some products, a Code and a Barcode: the second one, when it is different. Saved orders hold only the first, so it is read from the product list. The app shows both; the PO for the supplier shows only the first, because the other is often the barcode of an old or new packaging */
+const bc2Of = pid => ((X.byId && X.byId.get(pid)) || {}).bc2 || '';
+const bc2H = pid => { const c = bc2Of(pid); return c ? ' · <b>' + esc(c) + '</b>' : '' };
 /* one shop's quantity of one product as the supplier gets it: full cartons (rounded up), or pieces */
 const poN = (T, k, u) => u === 'pcs' || !(k > 1) ? T : Math.ceil(T / k - 1e-9);
 const poQ = (T, k, u) => nf(poN(T, k, u)) + (u === 'pcs' || !(k > 1) ? ' pcs' : ' ctn');
