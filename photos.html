@@ -328,6 +328,8 @@ body.modal .toast:not(.on){transition:none}
 .ph h1 .rf{height:36px;border-radius:999px;font-size:13.5px;letter-spacing:0}.rf.on .i{animation:rf 1s linear infinite}@keyframes rf{to{transform:rotate(360deg)}}
 @media(max-width:600px){.ph h1 .rf{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){.rf.on .i{animation:none}}
+/* iPhones zoom in on a box with letters smaller than 16px */
+@media(pointer:coarse){.fp .qs input,.dn .in{font-size:16px}}
 </style>
 </head>
 <body>
