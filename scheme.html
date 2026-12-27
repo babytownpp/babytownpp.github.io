@@ -713,7 +713,7 @@ h1,.gh h3,.sb b.l{font-weight:700}
 }
 
 /* ================= Clean look: the pages Schemes and Rewards (design of December 2026) ================= */
-.nx,.nx-tabs{--nI:#1F2A3D;--nM:#5B677B;--nL:#E4E9EF;--nT:#EBEFF4;--nTl:#7FD4D5;--nTs:#E8F6F6;--nTi:#0E5559;--nRd:#F47C88;--nRs:#FFF0F2;--nRi:#A32743;--nG:#22A565;--nGs:#E9F7EF;--nGi:#1B6B41;--nA:#F2A93B;--nAs:#FFF5E1;--nAi:#8F5208}
+.nx,.nx-tabs,.nxd{--nI:#1F2A3D;--nM:#5B677B;--nL:#E4E9EF;--nT:#EBEFF4;--nTl:#7FD4D5;--nTs:#E8F6F6;--nTi:#0E5559;--nRd:#F47C88;--nRs:#FFF0F2;--nRi:#A32743;--nG:#22A565;--nGs:#E9F7EF;--nGi:#1B6B41;--nA:#F2A93B;--nAs:#FFF5E1;--nAi:#8F5208}
 .nx{max-width:1440px;margin:0 auto;color:var(--nI)}
 .nx .hd{align-items:center;margin:8px 0 18px}
 .nx h1{font-size:28px;line-height:1.28;color:var(--nI)}
@@ -916,7 +916,7 @@ h1,.gh h3,.sb b.l{font-weight:700}
 .nx-ms3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));overflow:hidden}.nx-ms3 .nx-mo{margin-left:-1px;border-left:1px solid var(--nL)}
 .nx-mo .nx-fg{margin-bottom:8px}.nx-mo .nx-fg em{color:var(--nI)}
 .nx-mo small{display:block;margin-top:7px;font-size:13px;color:var(--nM)}.nx-mo small.ok{color:var(--nGi);font-weight:600}.nx-mo small.r{color:var(--nRi);font-weight:600}
-.nx-dt .fdh{margin-top:20px;padding:16px 24px;color:var(--nI)}
+.nx-dt .fdh em{font-style:normal;font-weight:600;color:var(--nRi)}.nx-dt .fdh{margin-top:20px;padding:16px 24px;color:var(--nI)}
 .nx-dt .fdh+.fdh{margin-top:12px}
 .nx-dt .fdb{gap:20px;margin-top:12px}.nx-dt .fdb .dg{gap:20px}.nx-dt .fdb .dg>div{gap:20px}
 .nx-dt .sec{padding:14px 24px;border-bottom-color:var(--nL)}.nx-dt .sec h3{font-weight:700}
@@ -1028,6 +1028,89 @@ b.v:has(+.cc){display:inline!important}.cc span{user-select:text}.nx-ol .cc,.sod
   .nx-ol .fld{font-size:12.5px}.nx-ol .in{padding:0 10px}
   .nx-eo .nx-rw .btn.sm{padding:4px 14px}
   .nx-ak span{flex-basis:100%}.nx-ak .btn{flex:1!important}.nx-ak{padding:12px 14px}
+}
+/* bought each month: one line for each month, its orders under it */
+.nx-mc{margin:20px 0}
+.nx-mg{border-top:1px solid var(--nL)}
+.nx-mh{display:grid;grid-template-columns:170px minmax(0,1fr) auto 20px;gap:6px 28px;align-items:center;width:100%;padding:15px 24px;border:0;background:none;text-align:left;color:var(--nI);font-variant-numeric:tabular-nums}
+.nx-mh:hover{background:#FAFCFD}.nx-mh:focus-visible{outline:2px solid var(--nTl);outline-offset:-3px}
+.nx-mh b,.nx-mh small,.nx-mh .p{display:block}.nx-mh b{font-size:16px;font-weight:700}
+.nx-mh small{font-size:13px;color:var(--nM)}.nx-mh small.ok{color:var(--nGi);font-weight:600}.nx-mh small.r,.nx-mh em{color:var(--nRi);font-weight:600;font-style:normal}
+.nx-mh .p small{margin-top:7px}.nx-mh .pb{display:block}.nx-mh .pb i{display:block}
+.nx-mh .v{min-width:112px;text-align:right}.nx-mh .v b{font-size:17px}
+.nx-mh>.i{color:var(--nM);transition:transform .15s}.nx-mh[aria-expanded=true]>.i{transform:rotate(180deg)}
+.nx-mb{padding:2px 24px 14px;background:#FAFCFD;border-top:1px solid var(--nL)}
+.nx-mn{margin:0;padding:13px 24px;font-size:14px;font-weight:700;color:var(--sfNearT)}
+.nx-or{display:grid;grid-template-columns:58px minmax(0,1fr) auto 104px 24px;gap:4px 16px;align-items:center;padding:10px 0;border-top:1px solid var(--nL);font-variant-numeric:tabular-nums}
+.nx-mb>.nx-or:first-child{border-top:0}.nx-or.go{cursor:pointer}.nx-or.go:hover .m>b{color:var(--nTi)}.nx-or.go:focus-visible{outline:2px solid var(--nTl);border-radius:8px}
+.nx-or .d{font-size:13.5px;color:var(--nM)}.nx-or .m>b{font-size:15px;font-weight:700}.nx-or small{display:block;font-size:13px;color:var(--nM)}
+.nx-or b.n{text-align:right;font-size:15.5px;font-weight:700}.nx-or.off{opacity:.6}
+.nx-or .ch{display:grid;place-items:center;width:32px;height:32px;margin:0 -8px 0 0;color:var(--nM);transform:rotate(-90deg)}.nx-or .ch.dn{transform:none}.nx-or[aria-expanded=true] .ch.dn{transform:rotate(180deg)}
+.nx-or .nx-ak{grid-column:1/-1;margin-top:4px}
+.nx-or.po{grid-template-columns:58px minmax(0,1fr) auto 104px auto;padding:12px 24px;background:var(--sfNearB)}.nx-or a.btn{text-decoration:none;color:var(--nI)}
+.nx-od{margin:0 0 10px 74px;padding:2px 14px 12px;border:1px solid var(--nL);border-radius:12px;background:#fff;font-size:14px;font-variant-numeric:tabular-nums}
+.nx-od>div{display:grid;grid-template-columns:minmax(0,1fr) 70px 90px;gap:12px;padding:8px 0;border-bottom:1px solid var(--nL)}.nx-od>div.off{color:var(--nM)}
+.nx-od>div>span:nth-child(2),.nx-od>div>b{text-align:right}.nx-od small{display:block;font-weight:500;font-size:12.5px;color:var(--nM)}.nx-od .cc{margin-left:-7px}
+.nx-od p{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.nx-od a.btn{text-decoration:none;color:var(--nI)}
+.nx-ln{padding:9px 0;border:0;background:none;font-size:13.5px;color:var(--nM);text-decoration:underline;text-underline-offset:3px}
+.nx-cn{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:6px;padding:12px 16px;border:1px solid var(--nL);border-radius:12px;background:#fff}
+.nx-cn>span{flex:1 1 220px}.nx-cn b{display:block;font-size:14.5px;font-weight:700}.nx-cn small{font-size:13px;color:var(--nM)}.nx-cn small.okc{color:var(--nGi);font-weight:600}.nx-cn small.red{color:var(--nRi);font-weight:600}
+.nx-cn .num{width:130px;height:42px;border-color:var(--nL);border-radius:12px}.nx-cn .agb{min-height:42px;margin:0;padding:0 16px;border-color:var(--nL);font-size:14px;color:var(--nI)}.nx-cn .agb .i{width:15px;height:15px}.nx-cn .agb[aria-pressed=true]{border-color:transparent;background:var(--nGs);color:var(--nGi)}
+/* the rewards: a line for each reward, a box for each month */
+.nx-rx{margin-top:12px}
+.nx-rl{display:grid;grid-template-columns:250px minmax(0,1fr);gap:12px 24px;align-items:center;padding:16px 24px;border-top:1px solid var(--nL)}.nx-rl:first-child{border-top:0}
+.nx-rl .t b{display:block;font-size:15.5px;font-weight:700}.nx-rl .t small{display:block;margin-top:2px;font-size:13px;line-height:1.5;color:var(--nM)}
+.nx-rl .cs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px}
+.nx-ce{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:66px;padding:9px 12px 9px 16px;border:1px solid var(--nL);border-radius:12px;font-variant-numeric:tabular-nums}
+.nx-ce b{display:block;font-size:17px;font-weight:700;line-height:1.35}.nx-ce small{display:block;font-size:13px;color:var(--nM)}
+.nx-ce small.ok{color:var(--nGi);font-weight:600}.nx-ce small.r{color:var(--nRi);font-weight:600}.nx-ce small.a{color:var(--sfNearT);font-weight:600}
+.nx-ce.s-run,.nx-ce.s-next,.nx-ce.s-nodata,.nx-ce.s-lost,.nx-ce.s-no{background:#FAFBFC}.nx-ce.s-run b,.nx-ce.s-next b,.nx-ce.s-nodata b{color:var(--nM)}.nx-ce.s-lost b,.nx-ce.s-no b{color:#98A2B3;text-decoration:line-through}
+.nx-dt .nx-ce .btn.sm{flex:none}
+.nx-dt .nx-mr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;align-items:start}
+/* the reward windows */
+.nxd{color:var(--nI)}.nxd .b{padding:24px 26px}.nxd .btn{min-height:44px;padding:8px 20px;font-size:15px;box-shadow:none;border-color:var(--nL);color:var(--nI)}.nxd .btn.pri{border-color:var(--btT)}.nxd .btn.sm{min-height:38px;padding:4px 16px;font-size:14px}
+.nxd-h{display:flex;align-items:flex-start;gap:12px}.nxd-h>div{flex:1;min-width:0}.nxd .nxd-h h3{margin:0;font-size:21px;font-weight:700;line-height:1.35}.nxd .nxd-h p{margin:0;font-size:14.5px;color:var(--nM)}
+.nxd-h>b{padding-top:1px;font-size:24px;font-weight:800;line-height:1.3;letter-spacing:-.01em;text-align:right;font-variant-numeric:tabular-nums}
+.nxd-x{display:grid;place-items:center;flex:none;width:40px;height:40px;margin:-4px -10px 0 0;border:0;border-radius:12px;background:none;color:var(--nM)}.nxd-x:hover{background:var(--nT);color:var(--nI)}
+.nxd-st{display:flex;gap:4px;margin:16px 0 20px;padding:4px;border-radius:14px;background:#F3F6F9;list-style:none}
+.nxd-st li{display:flex;align-items:center;justify-content:center;flex:1 1 0;gap:7px;min-height:38px;padding:3px 8px;border-radius:11px;font-size:14px;font-weight:600;color:var(--nM);white-space:nowrap}
+.nxd-st i{display:grid;place-items:center;flex:none;width:21px;height:21px;border-radius:50%;background:#fff;font-size:12px;font-weight:700;font-style:normal}
+.nxd-st .on{background:#fff;color:var(--nI);box-shadow:0 1px 3px rgba(16,24,40,.12)}.nxd-st .on i{background:var(--nTl);color:var(--nI)}.nxd-st .ok{color:var(--nGi)}.nxd-st .ok i{background:var(--nGs);color:var(--nGi)}
+.nxd-st .km{font-size:12px;font-weight:500;color:var(--nM)}
+.nxd section{padding:18px 0;border-top:1px solid var(--nL)}.nxd form>section:first-child{padding-top:0;border-top:0}
+.nxd h4{margin:0 0 12px;font-size:15.5px;font-weight:700;line-height:1.5}.nxd h4 .km{margin-left:8px;font-size:13px;font-weight:500;color:var(--nM)}
+.nxd .fr{gap:14px 16px}.nxd .fld{gap:6px;font-size:14px;font-weight:600;color:var(--nI)}.nxd .fld small{font-size:13px;color:var(--nM)}.nxd .fld small.w{color:var(--sfNearT);font-weight:600}.nxd .fr+.fld,.nxd .fld+.fld,.nxd .fld+.fr{margin-top:14px}.nxd .fr .fld{margin-top:0}
+.nxd .in,.nxd .sel select{height:46px;border-color:var(--nL);border-radius:12px;font-size:15px;color:var(--nI)}.nxd textarea.in{height:auto}
+.nxd-r{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.nxd-r label{position:relative;cursor:pointer}.nxd-r input{position:absolute;opacity:0}
+.nxd-r span{display:grid;place-items:center;min-height:46px;padding:4px 8px;border:1px solid var(--nL);border-radius:12px;font-size:14px;font-weight:600;text-align:center;line-height:1.25}.nxd-r label:hover span{background:#FAFCFD}
+.nxd-r input:checked+span{border-color:var(--nTl);background:var(--nTs);color:var(--nTi)}.nxd-r input:focus-visible+span{outline:2px solid var(--nTl);outline-offset:2px}
+.nxd-m{display:flex;align-items:flex-start;gap:14px;padding:14px 14px 14px 18px;border-radius:14px;background:#F3F6F9}.nxd .nxd-m p{flex:1;min-width:0;margin:0;font-size:14px;line-height:1.65;color:var(--nI);white-space:pre-line;overflow-wrap:anywhere}.nxd-m .btn{flex:none;background:#fff}
+.nxd-n{display:block;margin-top:9px;font-size:13px;line-height:1.5;color:var(--nM)}
+.nxd-d{margin-top:16px;font-size:14px}.nxd-d summary{width:fit-content;padding:6px 0;color:var(--nM);font-weight:600;cursor:pointer}.nxd-d summary:hover{color:var(--nI)}.nxd-d[open] summary{margin-bottom:8px}
+.nxd .pz{margin:0;padding:18px 0;border:0;border-top:1px solid var(--nL);border-radius:0;background:none}.nxd .pz h4{font-size:15.5px;font-weight:700;color:var(--nI)}.nxd .pz h4 .km{font-weight:500}.nxd .pz p.mut{color:var(--nM)}
+.nxd .phs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.nxd .pa{border-color:var(--nTl);background:var(--nTs);color:var(--nTi);font-size:14px}.nxd .phs:not(:has(.ph1)) .pa{grid-column:1/-1;flex-direction:row;gap:10px;height:84px;aspect-ratio:auto;font-size:15px}
+.nxd-f{position:sticky;bottom:-16px;z-index:2;display:flex;align-items:center;gap:10px;margin:0 -26px -24px;padding:14px 26px 18px;border-top:1px solid var(--nL);border-radius:0 0 22px 22px;background:#fff}.nxd-f>div{display:flex;flex-wrap:wrap;gap:2px 16px;margin-right:auto}
+.nxd-q{min-height:40px;padding:0;border:0;background:none;font-size:14px;font-weight:600;color:var(--nM);text-decoration:underline;text-decoration-color:var(--nL);text-underline-offset:4px}.nxd-q:hover{color:var(--nRi);text-decoration-color:currentColor}
+.nxd .er{margin:0 0 14px}
+.nxd-qn{margin-bottom:18px;padding:15px 18px;border-radius:14px;background:var(--sfNearB)}.nxd-qn b{display:block;font-size:17px;font-weight:700;line-height:1.45}.nxd-qn .km{display:block;font-size:14px;line-height:1.7}.nxd-qn small{display:block;margin-top:3px;font-size:13.5px;color:var(--sfNearT)}
+.nxd .sb{border-color:transparent}.nxd .dv{gap:26px;margin:0 0 20px}.nxd .dvp button{border-color:var(--nL)}.nxd .dvp img{max-height:420px}
+.nxd-k{margin:0}.nxd-k>div{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid var(--nL);font-size:14.5px}.nxd-k dt{color:var(--nM)}.nxd-k dd{margin:0;font-weight:700;text-align:right;overflow-wrap:anywhere}.nxd-k dd small{display:block;font-size:12.5px;font-weight:500;color:var(--nM)}
+.nxd-df{margin:0 0 6px!important;font-size:14.5px!important;font-weight:700;color:var(--nGi)!important}.nxd-df.red{color:var(--nRi)!important}
+.nxd .hst{margin-top:14px;padding-top:0;border-top:0}
+@media(max-width:1240px){.nx-rl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.nx-rl .cs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:761px){#gF section>.fr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+  .nx-mh{grid-template-columns:minmax(0,1fr) auto 20px;gap:9px 12px;padding:14px 16px}.nx-mh .p{grid-column:1/-1;grid-row:2}
+  .nx-mb{padding:2px 16px 14px}.nx-mn{padding:13px 16px}
+  .nx-or,.nx-or.po{grid-template-columns:minmax(0,1fr) auto 20px;grid-template-areas:"m n c" "d s s";gap:3px 10px;padding:11px 0}.nx-or .d{grid-area:d}.nx-or .m{grid-area:m}.nx-or b.n{grid-area:n}.nx-or .pill{grid-area:s;justify-self:end}.nx-or .ch{grid-area:c}.nx-or .m small{white-space:normal}
+  .nx-or.po{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"m n" "d s" "b b";padding:13px 16px}.nx-or.po .btn{grid-area:b;margin-top:7px}
+  .nx-od{margin-left:0;padding:2px 12px 12px}.nx-od .btn{flex:1 1 auto}
+  .nx-cn{padding:12px 14px}.nx-cn .num{flex:1 1 110px;min-width:0}.nx-cn .agb{flex:1 1 auto;justify-content:center}
+  .nx-rl{padding:15px 16px}.nx-rl .cs{grid-template-columns:minmax(0,1fr);gap:8px}.nx-ce{min-height:62px}.nx-dt .nx-ce .btn.sm{min-height:44px}
+  .nxd .b{padding:18px 16px}.nxd-h>b{font-size:21px}.nxd .nxd-h h3{font-size:19px}.nxd-st{margin:14px 0 16px}.nxd-st li{gap:5px;padding:3px 4px;font-size:13px}.nxd-st .km{display:none}
+  .nxd-r{grid-template-columns:1fr 1fr}.nxd-f{flex-wrap:wrap;margin:0 -16px -18px;padding:12px 16px 14px}.nxd-f>.btn{flex:1 1 34%;padding:8px 12px}.nxd-f>.btn.pri{flex-grow:1.35}.nxd-f>.btn .i{display:none}.nxd-f>div{order:9;flex:1 1 100%;justify-content:center;margin:0}.nxd-f>div:empty{display:none}
+  .nxd-m{flex-direction:column}.nxd-m .btn{width:100%}.nxd h4 .km{display:block;margin:0}.nxd .dvp img{max-height:300px}
 }
 </style>
 <link rel="icon" type="image/png" href="img/bunny.png">
@@ -1512,11 +1595,11 @@ function stepH(s, o) {
   if (o.st === 'next') return '';
   if (o.fin && o.st === 'end') H.push(bx('n', 'ok', 'Finished early on ' + dmy(o.fin) + '. Purchases after this day are not counted here.', 'បញ្ចប់មុនកំណត់ថ្ងៃ ' + dmy(o.fin) + '។ ការទិញក្រោយថ្ងៃនេះ មិនរាប់ក្នុង Scheme នេះទេ។', 'They count in the next scheme. Press Start next scheme if it is not in the app yet.'));
   mvBx(s, o, bx).forEach(h => H.push(h));
-  if (!o.known && o.T) H.push(bx('y', 'alert', 'No purchases yet. Type what you bought in the table below.', 'មិនទាន់មានលេខទិញទេ។ សូមបញ្ចូលលេខទិញក្នុងតារាងខាងក្រោម។'));
+  if (!o.known && o.T) H.push(bx('y', 'alert', 'No purchases yet. Type what you bought in the month below.', 'មិនទាន់មានលេខទិញទេ។ សូមបញ្ចូលលេខទិញក្នុងតារាងខាងក្រោម។'));
   if (o.st === 'end' && !o.pend) return H.join('');
   if (o.st === 'end') H.push(o.hit ? bx('g', 'ok', 'The target is reached, if the company counts everything.', 'ទិញដល់គោលដៅ ប្រសិនបើក្រុមហ៊ុនរាប់ទាំងអស់។') : bx('n', 'info', 'Ended ' + vt(o.C, o.left) + ' below the target.', 'ផុតកំណត់ ហើយនៅខ្វះ ' + vt(o.C, o.left) + '។'));
   if (o.pend) { const ms = o.pm.map(m => mLab(m)).join(' and '), lf = Math.max(0, o.T - o.V + o.pend);
-    H.push('<div class="sb y">' + ic('truck') + '<div style="flex:1"><b class="l">' + vt(o.C, o.pend) + ' is in HangPopok but not in the company’s number yet (' + ms + ').</b>' + km('មាន ' + vt(o.C, o.pend) + ' ក្នុង HangPopok ប៉ុន្តែមិនទាន់មានក្នុងលេខរបស់ក្រុមហ៊ុនទេ។ សូមផ្ញើបញ្ជីទំនិញនេះឱ្យក្រុមហ៊ុនពិនិត្យ។') + '<small>Send them the stock orders. Their number goes in More details. ' + (o.T && lf > EPS ? 'If they do not count it, ' + vt(o.C, lf) + ' is left to buy, not ' + vt(o.C, o.left) + '.' : '') + '</small>' + (s.sup && o.h && o.h.L.length ? '<button type="button" class="btn sm" data-d="copyo" style="margin-top:10px">' + ic('copy', 15) + 'Copy stock orders</button>' : '') + '</div></div>') }
+    H.push('<div class="sb y">' + ic('truck') + '<div style="flex:1"><b class="l">' + vt(o.C, o.pend) + ' is in HangPopok but not in the company’s number yet (' + ms + ').</b>' + km('មាន ' + vt(o.C, o.pend) + ' ក្នុង HangPopok ប៉ុន្តែមិនទាន់មានក្នុងលេខរបស់ក្រុមហ៊ុនទេ។ សូមផ្ញើបញ្ជីទំនិញនេះឱ្យក្រុមហ៊ុនពិនិត្យ។') + '<small>Send them the stock orders. Type their number in the month below. ' + (o.T && lf > EPS ? 'If they do not count it, ' + vt(o.C, lf) + ' is left to buy, not ' + vt(o.C, o.left) + '.' : '') + '</small>' + (s.sup && o.h && o.h.L.length ? '<button type="button" class="btn sm" data-d="copyo" style="margin-top:10px">' + ic('copy', 15) + 'Copy stock orders</button>' : '') + '</div></div>') }
   /* steps: how much more to the next step */
   let tOpen = false;
   if (o.st === 'run') o.L.filter(x => x.b.t === 'tier' && x.b.when !== 'i' && x.tr && x.tr.nx && !x.done && !x.next && (!x.m || x.m.st === 'now')).forEach(x => {
@@ -1525,85 +1608,107 @@ function stepH(s, o) {
     if (gap > EPS) H.push(bx('', 'stairs', esc(b.n || 'Steps') + ': buy ' + gt + ' more by ' + dmy(by) + ' to reach the next step, ' + esc(tierV(b, r.nx)) + (b.k === 'pct' ? ' of purchases' : '') + '.', 'ជំហានបន្ទាប់៖ ទិញបន្ថែម ' + gt + ' មុនថ្ងៃ ' + dmy(by) + ' ដើម្បីបាន ' + esc(tierV(b, r.nx)) + '។', r.on ? 'Now: ' + esc(tierV(b, r.on)) + '.' : 'No step reached yet.'));
   });
   const low = o.missed.map(m => mLab(m));
-  if (o.st === 'run' && !o.steps.length && o.known) { const lost = o.L.some(x => x.need === 'm' && x.st === 'lost'); H.push(o.hit ? bx('g', 'ok', tOpen ? 'The target is reached. Buy more only if the next step above is worth it.' : 'The target is reached. You can stop buying for this scheme.', 'ទិញដល់គោលដៅហើយ។') : lost ? bx('y', 'alert', low.join(' and ') + (low.length > 1 ? ' were' : ' was') + ' below the target, so the reward is lost. Do not buy more only for this scheme.', 'មានខែមិនដល់គោលដៅ ដូច្នេះមិនបានរង្វាន់ទេ។ កុំទិញបន្ថែមដើម្បីតែ Scheme នេះ។') : '') }
+  if (o.st === 'run' && !o.steps.length && o.known) { const lost = o.L.some(x => x.need === 'm' && x.st === 'lost'); if (o.hit ? tOpen : 1) H.push(o.hit ? bx('g', 'ok', 'The target is reached. Buy more only if the next step above is worth it.', 'ទិញដល់គោលដៅហើយ។') : lost ? bx('y', 'alert', low.join(' and ') + (low.length > 1 ? ' were' : ' was') + ' below the target, so the reward is lost. Do not buy more only for this scheme.', 'មានខែមិនដល់គោលដៅ ដូច្នេះមិនបានរង្វាន់ទេ។ កុំទិញបន្ថែមដើម្បីតែ Scheme នេះ។') : '') }
   return H.join('');
 }
 const CST = {due: 'To collect', claim: 'Claimed', wait: 'Waiting to confirm', back: 'Sent back', got: 'Completed', no: 'Closed', check: 'Check', won: 'Reached', lost: 'Lost', inv: 'Off invoice', nodata: 'No purchases'};
 const stTx = x => x.st === 'run' ? 'Not reached yet' : x.st === 'next' ? 'Not started' : x.late ? 'Late' : x.miss ? MISS[x.miss] : CST[x.st];
-function cellH(x, o) {
-  const b = x.b, gift = isGift(b), g = goodsTx(b, x), rec = ['claim', 'wait', 'back', 'got'].includes(x.st), amt = v => gift ? esc(g) : usx(v);
-  const t = rec ? gotTx(x) : x.st === 'no' || x.st === 'lost' || x.st === 'next' || x.st === 'nodata' ? amt(x.full) : x.st === 'check' ? amt(x.full) : x.st === 'run' && gift ? esc(g) : amt(x.now);
-  const sm = x.st === 'run' ? (x.cond ? 'if: ' + esc((b.c || 'condition').slice(0, 22)) : gift ? 'at target' : 'of ' + usx(x.best > x.now + .004 ? x.best : x.full)) : x.st === 'next' ? 'not started' : x.st === 'claim' ? (x.late ? 'Late · ' : 'Pays ') + dm(x.cl.d) : x.st === 'wait' && !x.miss ? 'Waiting' : stTx(x) + (x.rest && x.st === 'due' ? ' (rest)' : '');
-  const act = rec || x.st === 'no' ? ACC.has('rewards') || can('sc.get') : can('sc.get') && (x.st === 'due' || x.st === 'check' || ((b.need === 'x' || b.need === 'y') && ['run', 'won', 'next'].includes(x.st)));
-  return (act ? '<button type="button" class="cell x-' + x.st + (x.late ? ' late' : '') + '" data-cell="' + x.key + '">' : '<span class="cell x-' + x.st + (x.late ? ' late' : '') + '">') + '<b>' + t + '</b><small>' + sm + '</small>' + (act ? '</button>' : '</span>');
-}
 function renderDet() {
   const s = SCH.get(sid); if (!s) { if (schOk) { sid = ''; history.replaceState(null, '', '#list'); view = 'list'; render() } return }
-  const o = calcS(s), C = o.C, ed = can('sc.edit'), by = can('sc.buy'), hpOn = !!(X.recv || (s.hp && Object.keys(s.hp).length) || eoL(s).length), hp = hpOn && !!o.h, eoN = !!(hp && (o.h.E || []).length), uq = C && o.L.some(x => x.b.t === 'pct');
+  const o = calcS(s), C = o.C, ed = can('sc.edit'), by = can('sc.buy');
   const ae = document.activeElement, fo = ae && $('#lDet').contains(ae) ? ae.dataset.f : ''; if (fo && ae.matches('textarea')) return;
   const b = (k, i, l, c) => '<button type="button" class="btn ' + (c || '') + '" data-d="' + k + '">' + ic(i) + l + '</button>';
-  const num = (i, k, v, ph, lb) => '<input class="num' + (v != null ? ' sv' : '') + '" type="number" inputmode="decimal" step="any" min="0" data-m="' + i + '" data-k="' + k + '" data-f="' + k + i + '" value="' + (v == null ? '' : v) + '" placeholder="' + ph + '" aria-label="' + esc(lb) + '">';
-  const agH = m => { const a = agOf(s, m, o); return a && a.same ? '<small class="okc">Same number</small>' : by ? '<button type="button" class="agb" data-ag="' + m.i + '" aria-pressed="' + !!a + '" title="' + (a ? esc(a.by || '') + ' · ' + at(a.at) : 'Press when the company says the number is right') + '">' + (a ? ic('ok') + 'Agreed ' + dm(ymd(a.at)) : 'Company agrees?') + '</button>' : a ? '<small class="okc">Agreed ' + dm(ymd(a.at)) + '</small>' : '' };
-  const mrow = m => { const c = (s.co || {})[m.i] || {}, h = hp && o.h.M[m.i], cv = C ? c.q : c.a, hv = h ? (C ? h.q : h.a) : null, df = cv != null && hv != null ? cv - hv : null, gap = m.t - m.v;
-    return '<tr><td><b class="v">' + mLab(m) + '</b>' + (m.st === 'now' ? '<small class="am">now</small>' : m.st === 'past' && m.known ? agH(m) : '') + '</td><td class="n">' + vt(C, m.t) + '</td>' + (hp ? '<td class="n">' + (hv == null ? '–' : vt(C, hv) + (C && h.a ? '<small>' + usx(h.a) + '</small>' : '') + (h.o > .004 ? '<small>+' + usx(h.o) + ' other</small>' : '') + (h.own > .004 ? '<small class="okc">incl. ' + vt(C, C ? h.oq : h.own) + ' our orders</small>' : '') + (h.mi > .004 ? '<small class="okc">incl. ' + vt(C, C ? h.mq : h.mi) + ' moved in</small>' : '')) + '</td>' : '') +
-      '<td class="n">' + (by ? num(m.i, C ? 'q' : 'a', cv, m.st === 'next' ? '' : hp && hv != null ? '' : 'type here', mLab(m) + (hp ? ' company number' : ' bought')) : cv == null ? '–' : vt(C, cv)) + '</td>' + (uq ? '<td class="n">' + (by ? num(m.i, 'a', c.a, h && h.a ? r2(h.a) : '$', mLab(m) + ' dollars') : c.a == null ? '–' : usx(c.a)) + '</td>' : '') +
-      (hp ? '<td class="n">' + (df == null ? '–' : Math.abs(df) < .01 ? '<span style="color:var(--ok)">Same</span>' : '<b class="v ' + (Math.abs(df) > m.t * .01 ? 'red' : 'mut') + '">' + (df > 0 ? '+' : '−') + vt(C, Math.abs(df)) + '</b>') + '</td>' : '') +
-      '<td class="n">' + (m.st === 'next' && !m.v ? '–' : !m.known ? '–' : m.hit ? '<span class="pill p-hit"><i></i>Reached</span>' : '<b class="v" style="color:' + (m.st === 'past' ? 'var(--bad)' : 'var(--ink)') + '">' + vt(C, gap) + '</b><small>' + (m.st === 'past' ? 'missed' : 'left') + '</small>') + '</td></tr>' };
-  /* total of all months, and months that differ only because one delivery is counted in another month */
-  const sumC = f => o.M.reduce((x, m) => { const v = f(m); return v == null ? x : (x || 0) + v }, null), cOf = m => { const c = (s.co || {})[m.i] || {}, v = C ? c.q : c.a; return v == null ? null : +v }, hOf = m => { const h = hp && o.h.M[m.i]; return h ? (C ? h.q : h.a) : null };
-  const tc = sumC(cOf), th = sumC(hOf), both = o.M.filter(m => cOf(m) != null && hOf(m) != null), td = both.length ? sumA(both, m => cOf(m) - hOf(m)) : null;
-  const trow = o.n > 1 ? '<tr class="sumr"><td>Total</td><td class="n">' + vt(C, o.T) + '</td>' + (hp ? '<td class="n">' + (th == null ? '–' : vt(C, th)) + '</td>' : '') + '<td class="n">' + (tc == null ? '–' : vt(C, tc)) + '</td>' + (uq ? '<td class="n">' + (o.A ? usx(o.A) : '–') + '</td>' : '') + (hp ? '<td class="n">' + (td == null ? '–' : Math.abs(td) < (C ? .05 : 2) ? 'Same' : (td > 0 ? '+' : '−') + vt(C, Math.abs(td))) + '</td>' : '') + '<td class="n">' + (!o.known ? '–' : o.left ? vt(C, o.left) : 'Done') + '</td></tr>' : '';
-  let shift = ''; both.forEach((m, i) => { const n = both[i + 1]; if (!n || shift) return; const x = cOf(m) - hOf(m), y = cOf(n) - hOf(n); if (Math.abs(x) > m.t * .01 && Math.abs(x + y) <= (C ? .05 : 2)) shift = mLab(m) + ' and ' + mLab(n) + ' differ by the same amount, so the company counts ' + vt(C, C ? Math.abs(x) : Math.round(Math.abs(x))) + ' in the other month. The total is the same.' });
-  const anyM = (s.ben || []).some(x => x.when === 'm'), anyE = (s.ben || []).some(x => x.when !== 'm'), cell = (bn, m) => { const L = slots(o).filter(y => y.b === bn && (m ? y.m && y.m.i === m.i : !y.m)); return L.length ? L.map(x => cellH(x, o)).join('<br>') : '<span class="mut">–</span>' }, xv = x => x.cond && !x.got && !x.cl ? 0 : x.got || x.cl ? x.amt : x.now;
-  const fl = bn => sumA(o.L.filter(y => y.b === bn), y => y.full), nr = o.nr, per = nr ? (C ? nr.ctn : nr.usd) : 0, tm = o.n ? o.T / o.n : 0, rt = per > 0 ? tm / per : 0;
+  const nr = o.nr, per = nr ? (C ? nr.ctn : nr.usd) : 0, tm = o.n ? o.T / o.n : 0, rt = per > 0 ? tm / per : 0;
   const pics = PICS.get(s.id);
-  const fo1 = FO[s.id] || (FO[s.id] = {}), mon = monL(s, o), lt = hp && o.h.LT ? o.h.LT.length : 0, nSo = hp ? o.h.L.length + lt : 0;
+  const fo1 = FO[s.id] || (FO[s.id] = {}), LT = o.h && o.h.LT || [], rw = [o.nDue ? usx(o.due) + ' to collect' : o.now > .004 ? usx(o.now) + ' now' : '', o.nLate ? '<em>' + o.nLate + ' late</em>' : ''].filter(Boolean).join(' · ');
   const fold = (k, i, t, sm) => '<button type="button" class="card fdh" data-part="' + k + '" aria-expanded="' + !!fo1[k] + '"><span class="fdt">' + ic(i) + t + '<small>' + sm + '</small></span>' + ic('car', 20) + '</button>';
-  const ms = stepH(s, o), rwC = '<div class="card gr"><div class="sec"><h3>Rewards</h3></div><div class="tw sc"><table class="t rwt"><thead><tr><th>Reward</th>' + (anyM ? o.M.filter(m => !m.cut).map(m => '<th class="c">' + mLab(m) + '</th>').join('') : '') + (anyE ? '<th class="c">' + (anyM ? 'At the end' : 'Now') + '</th>' : '') + '<th class="n">At target</th></tr></thead><tbody>' +
-    (s.ben || []).map(bn => '<tr><td class="rn"><b>' + esc(bn.n || 'Reward') + '</b><small>' + esc(ruleTx(bn)) + '</small></td>' + (anyM ? o.M.filter(m => !m.cut).map(m => '<td class="c">' + (bn.when === 'm' ? cell(bn, m) : '<span class="mut">–</span>') + '</td>').join('') : '') + (anyE ? '<td class="c">' + (bn.when !== 'm' ? cell(bn) : '<span class="mut">–</span>') + '</td>' : '') + '<td class="n"><b class="v">' + (fl(bn) > .004 ? usx(fl(bn)) : isGoods(bn) ? 'Goods' : '–') + '</b></td></tr>').join('') +
-    '<tr class="sumr"><td>Total</td>' + (anyM ? o.M.filter(m => !m.cut).map(m => '<td class="c">' + usx(sumA(slots(o).filter(x => x.m && x.m.i === m.i), xv)) + '</td>').join('') : '') + (anyE ? '<td class="c">' + usx(sumA(slots(o).filter(x => !x.m), xv)) + '</td>' : '') + '<td class="n">' + usx(o.full) + '</td></tr></tbody></table></div>' +
-    (o.extra > .004 ? '<div class="hlp">' + usx(o.extra) + ' more needs another condition. Press it in the list when you did it.</div>' : '') + '</div>';
+  const ms = stepH(s, o);
   $('#lDet').innerHTML = '<a class="nx-bk" href="#list">' + ic('car') + 'All schemes</a><header class="hd"><div><h1>' + esc(s.n) + tagH(o) + '</h1><p>' + supH(s) + ' · <span class="nx-nw">' + perTx(s) + '</span>' + (o.st === 'run' ? '' : ' · ' + dayTx(o)) + ((s.br || []).length ? ' · ' + s.br.map(esc).join(' + ') : '') + '</p></div><div class="r">' + (ed ? b('edit', 'edit', 'Edit') : '') + (by || isGM() ? b('ord', 'plus', 'Enter order', 'pri') : '') + '</div></header>' +
     (!chose(s) && s.sup && ed ? '<div class="nx-ms"><div class="sb y">' + ic('alert') + '<div style="flex:1"><b class="l">Every product of this company counts now. Is that right?</b><span class="km">ឥឡូវនេះ រាប់ទំនិញទាំងអស់របស់ក្រុមហ៊ុន។ តើត្រឹមត្រូវទេ?</span><a class="btn sm pri" style="margin-top:10px" href="#edit/' + s.id + '/products">Choose products</a></div></div></div>' : '') + heroS(s, o) +
-    (ms ? '<div class="nx-ms">' + ms + '</div>' : '') + eoCard(s, o) + mon +
-    (nSo ? fold('so', 'tbl', 'Stock orders', pl(nSo, 'stock order') + (lt ? ' · ' + lt + ' arrived late' : '')) + (fo1.so ? '<div class="fdb">' + (hp && o.h.LT && o.h.LT.length ? ltCard(s, o) : '') + (hp && o.h.L.length ? '<div class="card gr"><div class="sec"><h3>Stock orders in HangPopok</h3><div class="r"><span class="mut" style="font-size:13.5px">' + pl(o.h.L.length, 'stock order') + '</span></div></div><div class="tw sc"><table class="t"><thead><tr><th>Date</th><th>Code</th><th class="n">Products</th><th class="n">Cartons</th><th class="n">Counted</th>' + (o.h.L.some(v => v.on) ? '<th class="n">Other</th>' : '') + '</tr></thead><tbody>' + o.h.L.slice(0, soN).map(v => soH(v, o.h.L.some(y => y.on), s, mayMv() && mvMs(o).length > 1)).join('') + '</tbody></table></div>' + (o.h.L.length > soN ? '<button type="button" class="more" data-d="more">Show all ' + o.h.L.length + '</button>' : '') + '</div>' : '') + '</div>' : '') : '') +
-    (ed || by || can('sc.get') ? fold('more', 'dots', 'More details', 'ព័ត៌មានបន្ថែម') + (fo1.more && !ed && !by ? '<div class="fdb">' + rwC + '</div>' : fo1.more ? '<div class="fdb">' + (ed ? '<div class="card"><div class="cb mact">' + (o.fin ? b('unfin', 'undo', 'Undo finish') : o.st === 'run' ? b('fin', 'ok', 'Finish early') : '') + b('again', 'copy', o.fin ? 'Start next scheme' : 'Use again') + b('del', 'trash', 'Delete', 'dang') + '</div></div>' : '') +
-      '<div class="dg"><div>' + '<div class="card gr"><div class="sec"><h3>Purchases by month</h3>' + (o.fin ? '<div class="r"><span class="mut" style="font-size:13.5px">Counted until ' + dmy(o.fin) + '</span></div>' : '') + '</div><div class="tw sc"><table class="t"><thead><tr><th>Month</th><th class="n">Target</th>' + (hp ? '<th class="n">' + (eoN ? 'Our orders and HangPopok' : 'HangPopok') + '</th>' : '') + '<th class="n">' + (hp ? 'Company’s number' : 'Bought' + (C ? ' (ctn)' : ' ($)')) + '</th>' + (uq ? '<th class="n">Bought ($)</th>' : '') + (hp ? '<th class="n">Difference</th>' : '') + '<th class="n">Left</th></tr></thead><tbody>' + o.M.filter(m => !m.cut).map(mrow).join('') + trow + '</tbody></table></div>' +
-    (hp || by ? '<div class="hlp">' + (hp ? (shift ? '<b style="font-weight:600;color:var(--ink2)">' + esc(shift) + '</b><br>' : '') + (eoN ? 'The app uses the company’s number. While a month is running, it uses our orders and HangPopok when that is higher.' : 'The app uses the company’s number. While a month is running, it uses HangPopok when that is higher.') : s.sup && hpOn ? 'HangPopok has no stock order from this company name. Check the company in Edit.' : !s.sup ? 'Choose the company in Edit, so HangPopok can fill in the purchases.' : 'Type the number from the company’s app, or add up your invoices.') + (hp && C && o.h.np.length ? ' ' + pl(o.h.np.length, 'product') + ' without a carton size ' + (o.h.np.length === 1 ? 'is' : 'are') + ' not counted. Set it in the Order app.' : '') + '</div>' : '') + '</div>' + rwC + '</div><div>' +
-    (per > 0 && tm > 0 ? '<div class="card"><div class="sec"><h3>Is the target realistic?</h3></div><div class="cb"><dl class="kv"><dt>You normally sell</dt><dd>' + vt(C, C ? per : Math.round(per)) + ' a month</dd><dt>The target is</dt><dd>' + vt(C, C ? tm : Math.round(tm)) + ' a month</dd></dl><div class="sb ' + (rt <= 1.02 ? 'g' : 'y') + '" style="margin-top:12px">' + ic(rt <= 1.02 ? 'ok' : 'alert') + '<div style="font-size:14px;line-height:1.5">' + (rt <= 1.02 ? 'Your normal sales cover the target.' : 'The target is ' + Math.round((rt - 1) * 100) + '% more than you sell. The rest stays in stock.') + '</div></div><small class="mut" style="display:block;margin-top:9px;font-size:12.5px">Average of 30 and 90 days' + (C ? '' : ', at cost') + '.</small></div></div>' : '') +
-    '<div class="card"><div class="sec"><h3>Agreement photos</h3>' + (by ? '<div class="r"><button type="button" class="btn sm" data-d="pic">' + ic('cam', 15) + 'Add</button></div>' : '') + '</div><div class="cb">' + (!pics ? '<span class="mut" style="font-size:14px">Loading…</span>' : pics.length ? '<div class="phs">' + pics.map(p => '<div class="ph1"><button type="button" data-pz="' + p.id + '" aria-label="Open photo"><img src="' + p.d + '" alt=""></button>' + (by ? '<button type="button" class="x" data-px="' + p.id + '" aria-label="Delete photo">' + ic('x') + '</button>' : '') + '</div>').join('') + '</div>' : '<span class="mut" style="font-size:14px">No photos.</span>') + '</div></div>' +
-    '</div></div></div>' : '') : '');
+    (ms ? '<div class="nx-ms">' + ms + '</div>' : '') + mcCard(s, o) + (LT.length ? ltCard(s, o) : '') +
+    ((s.ben || []).length ? fold('rw', 'gift', 'Rewards', rw) + (fo1.rw ? rwCard(s, o) : '') : '') +
+    (ed || by ? fold('more', 'dots', 'More details', 'ព័ត៌មានបន្ថែម') + (fo1.more ? '<div class="fdb"><div class="nx-mr"><div class="card"><div class="sec"><h3>Agreement photos</h3>' + (by ? '<div class="r"><button type="button" class="btn sm" data-d="pic">' + ic('cam', 15) + 'Add</button></div>' : '') + '</div><div class="cb">' + (!pics ? '<span class="mut" style="font-size:14px">Loading…</span>' : pics.length ? '<div class="phs">' + pics.map(p => '<div class="ph1"><button type="button" data-pz="' + p.id + '" aria-label="Open photo"><img src="' + p.d + '" alt=""></button>' + (by ? '<button type="button" class="x" data-px="' + p.id + '" aria-label="Delete photo">' + ic('x') + '</button>' : '') + '</div>').join('') + '</div>' : '<span class="mut" style="font-size:14px">No photos.</span>') + '</div></div>' +
+      (per > 0 && tm > 0 ? '<div class="card"><div class="sec"><h3>Is the target realistic?</h3></div><div class="cb"><dl class="kv"><dt>You normally sell</dt><dd>' + vt(C, C ? per : Math.round(per)) + ' a month</dd><dt>The target is</dt><dd>' + vt(C, C ? tm : Math.round(tm)) + ' a month</dd></dl><p class="mut" style="margin:12px 0 0;font-size:14px;line-height:1.55">' + (rt <= 1.02 ? 'Your normal sales cover the target.' : 'The target is ' + Math.round((rt - 1) * 100) + '% more than you sell. The rest stays in stock.') + ' Average of 30 and 90 days' + (C ? '' : ', at cost') + '.</p></div></div>' : '') + '</div>' +
+      (ed ? '<div class="mact">' + (o.fin ? b('unfin', 'undo', 'Undo finish') : o.st === 'run' ? b('fin', 'ok', 'Finish early') : '') + b('again', 'copy', o.fin ? 'Start next scheme' : 'Use again') + b('del', 'trash', 'Delete', 'dang') + '</div>' : '') + '</div>' : '') : '');
   if (fo) { const el = $('#lDet [data-f="' + CSS.escape(fo) + '"]'); if (el) el.focus() }
   if (toMore) { toMore = false; setTimeout(() => { const el = $('#lDet [data-part="more"]'); if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 84) }, 60) }
   if (!pics) loadPics(s.id);
 }
-let soN = 8, toMore = false;
+let toMore = false;
 const FO = {};   /* folded parts of a scheme page that are open: {id: {so, more}} */
 /* the top of a scheme: how much is left to buy, by when, and the reward */
 function heroS(s, o) {
+  const mg = o.st === 'run' && o.cur && o.cur.t > 0 && !o.cur.hit && o.L.some(x => x.m && x.m.i === o.cur.i && (x.need === 't' || x.need === 'y'));
   const C = o.C, L = !o.T ? ['Bought', 'ទិញបាន', o.known ? vt(C, o.V) : '–', dayTx(o), ''] : o.st === 'next' ? ['Target', 'គោលដៅ', vt(C, o.T), 'Starts on ' + dY(s.from), ''] : !o.known ? ['Left to buy', 'នៅខ្វះ', vt(C, o.T), 'No purchases yet', ''] :
-    o.hit ? ['Bought', 'ទិញបាន', vt(C, o.V) + ' <em>of ' + vt(C, o.T) + '</em>', 'Target reached', 'ok'] : o.st === 'end' ? ['Missed by', 'ខ្វះ', vt(C, o.left), 'Ended ' + dY(o.end), ''] : ['Left to buy', 'នៅខ្វះ', vt(C, o.left), 'by ' + dY(o.end) + ' · ' + (o.days ? pl(o.days, 'day') + ' left' : 'last day'), o.days <= SOON ? 'am' : ''];
+    o.hit ? ['Bought', 'ទិញបាន', vt(C, o.V) + ' <em>of ' + vt(C, o.T) + '</em>', mg ? 'Total reached, but ' + mLab(o.cur) + ' still needs ' + vt(C, o.cur.t - o.cur.v) : o.st === 'run' && !o.steps.length ? 'Target reached. You can stop buying.' : 'Target reached', mg ? 'am' : 'ok'] : o.st === 'end' ? ['Missed by', 'ខ្វះ', vt(C, o.left), 'Ended ' + dY(o.end), ''] : ['Left to buy', 'នៅខ្វះ', vt(C, o.left), 'by ' + dY(o.end) + ' · ' + (o.days ? pl(o.days, 'day') + ' left' : 'last day'), o.days <= SOON ? 'am' : ''];
   const bar = barH(o);
   return '<section class="nx-hs"><div class="nx-h3"><div><h2>' + L[0] + '<span class="km">' + L[1] + '</span></h2><b>' + L[2] + '</b><small class="' + L[4] + '">' + L[3] + '</small></div>' +
     '<div><h2>Reward now</h2><b>' + (o.known || o.now ? usx(o.now) : '–') + '</b></div><div><h2>Reward at target</h2><b>' + fullTx(o) + '</b></div></div>' +
     '<div class="nx-fg"><b>' + (o.known ? vt(C, o.V) : '–') + '</b><span>bought' + (o.T ? ' of ' + vt(C, o.T) : '') + (C && o.A ? ' · worth ' + usx(o.A) : '') + '</span><em>' + pctTx(o) + '</em></div>' + bar +
     (bar.includes('<u ') && o.known && o.tag !== 'hit' ? '<p><i></i>Where you should be today</p>' : '') + '</section>';
 }
-/* what was bought each month, for schemes of more than one month */
-function monL(s, o) {
-  const M = o.M.filter(m => !m.cut), C = o.C; if (M.length < 2) return '';
-  return '<section class="card"><div class="nx-ch"><h2>Bought each month<span class="km">ទិញបានប្រចាំខែ</span></h2></div><div class="nx-ms3">' + M.map(m => {
-    const h = o.h && o.h.M[m.i], mi = h && h.mi > .004 ? 'includes ' + vt(C, C ? h.mq : h.mi) + ' moved in' : '', p = m.t > 0 ? Math.min(100, m.v / m.t * 100) : 0;
-    const st = !m.t ? '' : m.st === 'next' ? ['', 'Not started'] : !m.known ? ['', 'No purchases yet'] : m.hit ? ['ok', 'Reached'] : m.st === 'past' ? ['r', vt(C, m.t - m.v) + ' short'] : ['', vt(C, m.t - m.v) + ' left this month'];
-    return '<div class="nx-mo"><div class="nx-fg"><b>' + mLab(m) + '</b><em>' + (m.known ? vt(C, m.v) : '–') + '</em>' + (m.t ? '<span>of ' + vt(C, m.t) + '</span>' : '') + '</div>' + (m.t ? '<div class="pb b-' + (m.hit ? 'hit' : m.st === 'past' ? 'slow' : 'now') + '"><i style="width:' + p.toFixed(1) + '%"></i></div>' : '') + (st || mi ? '<small class="' + (st ? st[0] : '') + '">' + [st && st[1], mi].filter(Boolean).join(' · ') + '</small>' : '') + '</div>' }).join('') + '</div></section>';
+/* bought each month: press a month to see its orders and to type the number of the company. The orders we typed and the stock orders of HangPopok are one list */
+function mcCard(s, o) {
+  const C = o.C, by = can('sc.buy'), ed = can('sc.edit'), may = mayEo(), hp = o.h || null, E = hp && hp.E || [], S = hp ? hp.L.filter(v => !v.eo) : [], M = o.M.filter(m => !m.cut), f = FO[s.id] || (FO[s.id] = {}), mo = f.mo || (f.mo = {}), mz = f.mz || (f.mz = {});
+  const PO = o.st === 'next' ? [] : poL(s), def = (o.cur && !o.cur.cut ? o.cur : M.filter(m => m.st === 'past').pop() || M[0] || {}).i, bad = x => x.lk.Q.length || eoPill(x.e, x.lk)[0] === 'now', mv = mayMv() && mvMs(o).length > 1, tot = E.length + S.filter(v => v.n).length;
+  const rows = (L, i) => { const ex = i < 0 ? [] : S.filter(v => v.m === i && !v.n), a = L.map(x => ({d: x.e.d, t: x.e.at || 0, h: eoRow(s, o, x, may)})).concat(i < 0 ? [] : S.filter(v => v.m === i && (v.n || mz[i])).map(v => ({d: v.d, t: v.t, h: hpRow(s, o, v, mv)}))).sort((p, q) => q.d.localeCompare(p.d) || q.t - p.t);
+    return a.map(x => x.h).join('') + (ex.length && !mz[i] ? '<button type="button" class="nx-ln" data-mz="' + i + '">' + pl(ex.length, 'stock order') + ' without products of this scheme</button>' : '') };
+  const mon = m => {
+    const h = hp && hp.M[m.i], mi = h && h.mi > .004 ? 'includes ' + vt(C, C ? h.mq : h.mi) + ' moved in' : '', p = m.t > 0 ? Math.min(100, m.v / m.t * 100) : 0, L = E.filter(x => x.m === m.i), n = L.length + S.filter(v => v.m === m.i && v.n).length, w = L.filter(bad).length;
+    const st = !m.t ? '' : m.st === 'next' ? ['', 'Not started'] : !m.known ? ['', 'No purchases yet'] : m.hit ? ['ok', 'Reached'] : m.st === 'past' ? ['r', vt(C, m.t - m.v) + ' short'] : ['', vt(C, m.t - m.v) + ' left this month'], op = mo[m.i] == null ? m.i === def || L.some(x => x.lk.Q.length) : mo[m.i];
+    return '<div class="nx-mg"><button type="button" class="nx-mh" data-mo="' + m.i + '" aria-expanded="' + op + '"><span class="l"><b>' + mLab(m) + '</b>' + (n ? '<small>' + pl(n, 'order') + (w ? ' · <em>' + w + ' to check</em>' : '') + '</small>' : '') + '</span>' +
+      '<span class="p">' + (m.t ? '<span class="pb b-' + (m.hit ? 'hit' : m.st === 'past' ? 'slow' : 'now') + '"><i style="width:' + p.toFixed(1) + '%"></i></span>' : '') + (st || mi ? '<small class="' + (st ? st[0] : '') + '">' + [st && st[1], mi].filter(Boolean).join(' · ') + '</small>' : '') + '</span>' +
+      '<span class="v"><b>' + (m.known ? vt(C, m.v) : '–') + '</b>' + (m.t ? '<small>of ' + vt(C, m.t) + '</small>' : '') + '</span>' + ic('car', 20) + '</button>' + (op ? '<div class="nx-mb">' + rows(L, m.i) + coNo(s, o, m, by, ed) + '</div>' : '') + '</div>' };
+  const no = E.filter(x => x.m < 0);
+  return '<section class="card nx-mc"><div class="nx-ch"><h2>Bought each month<span class="km">ទិញបានប្រចាំខែ</span></h2>' + (tot ? '<span>' + pl(tot, 'order') + '</span>' : '') + '</div>' +
+    PO.map(x => '<div class="nx-or po"><span class="d">' + dm(x.d) + '</span><div class="m"><b>PO ' + esc(x.o.no) + '</b><small>' + [pl(x.L.length, 'product'), nf(sumA(x.L, l => l.q)) + ' pcs', 'by ' + esc(x.o.by || '')].join(' · ') + '</small></div><span class="pill p-near"><i></i>Not counted yet</span><b class="n">' + usd(eoTot(x.L).n) + '</b><a class="btn sm pri" href="#s/' + esc(s.id) + '/order/po-' + esc(x.o.id) + '">Count it</a></div>').join('') +
+    M.map(mon).join('') + (no.length ? '<div class="nx-mg"><p class="nx-mn">Not counted: the date is outside this scheme</p><div class="nx-mb">' + rows(no, -1) + '</div></div>' : '') + mcHint(s, o, by, ed) + '</section>';
+}
+/* an order we typed. Press it to open it */
+function eoRow(s, o, x, may) {
+  const e = x.e, p = eoPill(e, x.lk), v = x.lk.V[0], url = '#s/' + esc(s.id) + '/order/' + esc(e.id), nm = e.no || (v ? v.c : 'Order of ' + dm(e.d));
+  return '<div class="nx-or' + (may ? ' go' : '') + '"' + (may ? ' data-oo="' + esc(e.id) + '"' : '') + '><span class="d">' + dm(e.d) + '</span><div class="m"><b>' + esc(nm) + '</b>' + (e.no || !v ? '' : cpB(v.c)) + '<small>' + [pl(e.L.length, 'product'), nf(x.t.q) + ' pcs', o.C ? n1(x.q) + ' ctn' : '', e.no && v ? esc(v.c) : '', Math.abs(x.a - x.t.n) > .004 ? usd(x.a) + ' counts' : ''].filter(Boolean).join(' · ') + '</small></div>' +
+    (x.lk.how === 'ask' ? '<span></span>' : '<span class="pill p-' + p[0] + '"><i></i>' + p[1] + '</span>') + '<b class="n">' + usd(x.t.n) + '</b>' + (may ? '<a class="ch" href="' + url + '" aria-label="Open ' + esc(nm) + '">' + ic('car', 18) + '</a>' : '<span></span>') +
+    x.lk.Q.map(v => '<div class="nx-ak"><span>' + (x.lk.V.length ? 'Is this the other part: <b>' : 'Is it <b>') + esc(v.c) + '</b>' + (x.lk.V.length ? '?' : ' in HangPopok?') + ' <small>' + dY(v.d) + ' · ' + pl(v.P.size, 'product') + ' · ' + usd(v.a) + '</small></span>' + (may ? '<button type="button" class="btn sm" data-en="' + esc(e.id) + '" data-c="' + esc(v.c) + '">No</button><button type="button" class="btn sm pri" data-ey="' + esc(e.id) + '" data-c="' + esc(v.c) + '">Yes</button>' : '') + '</div>').join('') + '</div>';
 }
 const SO = new Set();   /* opened stock orders */
-/* one stock order; press it to see its products, the ones that count first */
-function soH(v, oth, s, mv) {
-  const op = SO.has(v.c), act = !v.eo && (v.g || (mv && !v.aw)), en = mayEo() && s.sup;
-  return '<tr class="so' + (v.n && !v.eo ? '' : ' off') + '" data-so="' + esc(v.c) + '" tabindex="0" aria-expanded="' + op + '"><td>' + dmy(v.d) + '</td><td><b class="v">' + esc(v.c) + '</b>' + cpB(v.c) + mvBadge(v, s) + '</td><td class="n">' + v.n + (v.on ? ' <span class="mut">of ' + (v.n + v.on) + '</span>' : '') + '</td><td class="n">' + (v.eo ? n1(v.rq) : v.q ? n1(v.q) : '–') + '</td><td class="n">' + (v.eo ? usd(v.ra) : '<b class="v">' + (v.n ? usd(v.a) : '–') + '</b>') + '</td>' + (oth ? '<td class="n mut">' + (v.on ? usd(v.oa) : '–') + '</td>' : '') + '</tr>' +
-    (op ? '<tr class="sod"><td colspan="' + (oth ? 6 : 5) + '"><table>' + v.x.slice().sort((a, b) => b[4] - a[4] || b[3] - a[3]).map(x => '<tr class="' + (x[4] ? '' : 'off') + '"><td>' + esc(x[0]) + (x[6] ? '<div>' + cpB(x[6], 1) + '</div>' : '') + '</td><td class="n">' + (x[2] > 1 && Math.abs(x[1] / x[2] - Math.round(x[1] / x[2])) < .001 ? nf(x[1] / x[2]) + ' ctn' : nf(x[1]) + ' pcs') + '</td><td class="n">' + usd(x[3]) + '</td><td class="n">' + (x[4] ? '' : x[5] ? 'in ' + esc(x[5]) : 'not in scheme') + '</td></tr>').join('') +
-      (en && v.n ? '<tr><td colspan="4" class="mva"><a class="btn sm" href="#s/' + esc(s.id) + '/order/' + (v.eo ? esc(v.eo[0]) : 'hp-' + esc(v.c)) + '">' + ic(v.eo ? 'file' : 'edit', 15) + (v.eo ? 'Open our order' : 'Type our price') + '</a></td></tr>' : '') + (act ? '<tr><td colspan="4" class="mva"><button type="button" class="btn sm" data-mv="' + esc(v.c) + '">' + ic(v.g ? 'file' : 'cal', 15) + (v.g ? 'Open: count in ' + esc(mvLab(s, v.g.a)) : 'Count in another month') + '</button></td></tr>' : '') + '</table></td></tr>' : '');
+/* a stock order of HangPopok that we did not type. Press it to see its products */
+function hpRow(s, o, v, mv) {
+  const op = SO.has(v.c), act = v.g || (mv && !v.aw), en = mayEo() && s.sup && v.n;
+  return '<div class="nx-or go' + (v.n ? '' : ' off') + '" data-so="' + esc(v.c) + '" tabindex="0" role="button" aria-expanded="' + op + '"><span class="d">' + dm(v.d) + '</span><div class="m"><b>' + esc(v.c) + '</b>' + cpB(v.c) + '<small>' + [v.n ? pl(v.n, 'product') : 'No product of this scheme', v.q ? n1(v.q) + ' ctn' : '', v.on && v.n ? pl(v.on, 'other product') + ', ' + usd(v.oa) : ''].filter(Boolean).join(' · ') + '</small></div>' + (v.aw || v.g ? mvBadge(v, s) : v.n ? '<span class="pill p-miss"><i></i>From HangPopok</span>' : '<span></span>') + '<b class="n">' + (v.n ? usd(v.a) : '–') + '</b><span class="ch dn">' + ic('car', 18) + '</span></div>' +
+    (op ? '<div class="nx-od">' + v.x.slice().sort((a, b) => b[4] - a[4] || b[3] - a[3]).map(x => '<div class="' + (x[4] ? '' : 'off') + '"><span>' + esc(x[0]) + (x[6] ? '<br>' + cpB(x[6], 1) : '') + '</span><span>' + (x[2] > 1 && Math.abs(x[1] / x[2] - Math.round(x[1] / x[2])) < .001 ? nf(x[1] / x[2]) + ' ctn' : nf(x[1]) + ' pcs') + '</span><b>' + usd(x[3]) + (x[4] ? '' : '<small>' + (x[5] ? 'in ' + esc(x[5]) : 'not in scheme') + '</small>') + '</b></div>').join('') +
+      (en || act ? '<p>' + (en ? '<a class="btn sm" href="#s/' + esc(s.id) + '/order/hp-' + esc(v.c) + '">' + ic('edit', 15) + 'Type our price</a>' : '') + (act ? '<button type="button" class="btn sm" data-mv="' + esc(v.c) + '">' + ic(v.g ? 'file' : 'cal', 15) + (v.g ? 'Open: count in ' + esc(mvLab(s, v.g.a)) : 'Count in another month') + '</button>' : '') + '</p>' : '') + '</div>' : '');
+}
+/* the number of the company for one month, or "the company agrees with our number" */
+function coNo(s, o, m, by, ed) {
+  const C = o.C, uq = C && o.L.some(x => x.b.t === 'pct'), hp = !!o.h, c = (s.co || {})[m.i] || {}, h = hp && o.h.M[m.i], cv = C ? c.q : c.a, hv = h ? (C ? h.q : h.a) : null, df = cv != null && hv != null ? cv - hv : null, a = agOf(s, m, o); if (!by && !(ed && (cv != null || a))) return '';
+  const num = (k, v, ph, lb) => '<input class="num' + (v != null ? ' sv' : '') + '" type="number" inputmode="decimal" step="any" min="0" data-m="' + m.i + '" data-k="' + k + '" data-f="' + k + m.i + '" value="' + (v == null ? '' : v) + '" placeholder="' + ph + '" aria-label="' + esc(mLab(m) + ' ' + lb) + '">';
+  const ag = m.st !== 'past' || !m.known || (a && a.same) ? '' : by ? '<button type="button" class="agb" data-ag="' + m.i + '" aria-pressed="' + !!a + '" title="' + (a ? esc(a.by || '') + ' · ' + at(a.at) : 'Press when the company says our number is right') + '">' + ic('ok') + (a ? 'Company agrees · ' + dm(ymd(a.at)) : 'Company agrees') + '</button>' : a ? '<small class="okc">Agreed ' + dm(ymd(a.at)) + '</small>' : '';
+  const t = df == null ? '' : Math.abs(df) < .01 ? '<small class="okc">Same as our number</small>' : '<small class="' + (Math.abs(df) > m.t * .01 ? 'red' : 'mut') + '">' + vt(C, Math.abs(df)) + (df > 0 ? ' more' : ' less') + ' than our number</small>';
+  return '<div class="nx-cn"><span><b>' + (hp && hv != null ? 'Company’s number' : 'What we bought') + '</b>' + (t || '<small>' + (hp && hv != null ? 'Is it different from ours? Type it here.' : 'Type the number from the company.') + '</small>') + '</span>' + (by ? num(C ? 'q' : 'a', cv, C ? 'ctn' : '$', 'company number') + (uq ? num('a', c.a, '$', 'dollars') : '') : '<b>' + (cv == null ? '–' : vt(C, cv)) + '</b>') + ag + '</div>';
+}
+/* what to know about these numbers */
+function mcHint(s, o, by, ed) {
+  if (!by && !ed) return ''; const C = o.C, hp = !!o.h, H = [], cOf = m => { const c = (s.co || {})[m.i] || {}, v = C ? c.q : c.a; return v == null ? null : +v }, hOf = m => { const h = hp && o.h.M[m.i]; return h ? (C ? h.q : h.a) : null }, both = o.M.filter(m => cOf(m) != null && hOf(m) != null);
+  /* months that differ only because one delivery is counted in another month */
+  let shift = ''; both.forEach((m, i) => { const n = both[i + 1]; if (!n || shift) return; const x = cOf(m) - hOf(m), y = cOf(n) - hOf(n); if (Math.abs(x) > m.t * .01 && Math.abs(x + y) <= (C ? .05 : 2)) shift = mLab(m) + ' and ' + mLab(n) + ' differ by the same amount, so the company counts ' + vt(C, C ? Math.abs(x) : Math.round(Math.abs(x))) + ' in the other month. The total is the same.' });
+  if (shift) H.push('<b>' + esc(shift) + '</b>'); if (o.M.some(m => cOf(m) != null) && hp) H.push('The company’s number counts. While a month is running, our number counts when it is higher.');
+  if (!hp) H.push(s.sup && X.recv ? 'HangPopok has no stock order from this company name. Check the company in Edit.' : !s.sup ? 'Choose the company in Edit, so HangPopok can fill in the purchases.' : '');
+  if (hp && C && o.h.np.length) H.push(pl(o.h.np.length, 'product') + ' without a carton size ' + (o.h.np.length === 1 ? 'is' : 'are') + ' not counted. Set it in the Order app.');
+  if (o.fin) H.push('Counted until ' + dmy(o.fin) + '.'); const h = H.filter(Boolean).join(' '); return h ? '<div class="hlp">' + h + '</div>' : '';
+}
+/* the rewards: one line for each reward, one box for each month with the next thing to do */
+function rwCard(s, o) {
+  const get = can('sc.get'), see = ACC.has('rewards') || get;
+  const cell = x => {
+    const b = x.b, st = x.st, gift = isGift(b), g = goodsTx(b, x), rec = ['claim', 'wait', 'back', 'got'].includes(st), amt = v => gift ? esc(g) : usx(v), t = rec ? gotTx(x) : ['no', 'lost', 'next', 'nodata', 'check'].includes(st) ? amt(x.full) : st === 'run' && gift ? esc(g) : amt(x.now);
+    const cond = (b.need === 'x' || b.need === 'y') && ['run', 'won', 'next'].includes(st), act = rec || st === 'no' ? see : get && (st === 'due' || st === 'check' || cond);
+    const bt = !act ? null : isMine(x) ? ['Check', ' pri'] : st === 'due' ? x.amt < .005 && !gift ? null : ['Claim', ' nx-o'] : st === 'claim' ? get ? ['Received', ' pri'] : ['Open', ''] : st === 'back' ? get ? ['Fix', ' pri'] : ['Open', ''] : st === 'wait' && x.miss && get ? [x.miss === 'inv' ? 'Add invoice' : 'Add photo', ' pri'] : st === 'check' ? ['Check', ' pri'] : cond ? ['Done?', ''] : ['Open', ''];
+    const k = {got: 'ok', won: 'ok', inv: 'ok', back: 'r', wait: 'a', check: 'a'}[st] || (x.late ? 'r' : ''), tx = x.late ? 'Late since ' + dm(x.cl.d) : st === 'claim' ? 'Pays ' + dm(x.cl.d) : st === 'run' && !gift && x.full > x.now + .004 ? 'Not reached yet, ' + usx(x.full) : st === 'due' ? '' : stTx(x);
+    return '<div class="nx-ce s-' + st + '"><div><small>' + (x.m ? mLab(x.m) : b.when === 'i' ? 'On every invoice' : 'At the end') + (x.rest ? ' (rest)' : '') + '</small><b>' + t + '</b>' + (tx ? '<small class="' + k + '">' + tx + '</small>' : '') + '</div>' + (bt ? '<button type="button" class="btn sm' + bt[1] + '" data-cell="' + esc(x.key) + '">' + bt[0] + '</button>' : '') + '</div>' };
+  const n = Math.min(4, Math.max(1, ...(s.ben || []).map(b => slots(o).filter(x => x.b === b).length)));
+  return '<section class="card nx-rx" style="--n:' + n + '">' + (s.ben || []).map(b => { const L = slots(o).filter(x => x.b === b), f = sumA(o.L.filter(x => x.b === b), x => x.full); return '<div class="nx-rl"><div class="t"><b>' + esc(b.n || 'Reward') + '</b><small>' + esc(ruleTx(b)) + (f > .004 ? ' · ' + usx(f) + ' at target' : '') + '</small></div><div class="cs">' + L.map(cell).join('') + '</div></div>' }).join('') +
+    (o.extra > .004 ? '<div class="hlp">' + usx(o.extra) + ' more needs another condition. Press Done? when you did it.</div>' : '') + '</section>';
 }
 /* the label of a moved stock order */
 const pillS = (k, t) => '<span class="pill sm p-' + k + '"><i></i>' + t + '</span>';
@@ -1638,15 +1743,17 @@ $('#lDet').addEventListener('change', e => {
   if (t.dataset.m != null) { const v = t.value === '' ? null : Math.max(0, r2(+t.value)); if (t.value !== '' && !isFinite(v)) return; const o2 = ((s.co || {})[t.dataset.m] || {})[t.dataset.k === 'a' ? 'q' : 'a']; setTimeout(() => saveS(s, {co: {[t.dataset.m]: {[t.dataset.k]: v, d: v === null && o2 == null ? null : today()}}}), 0); return }
 });
 $('#lDet').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.num')) { e.preventDefault(); const L = [...$('#lDet').querySelectorAll('.num')], i = L.indexOf(e.target), f = i >= 0 && L[i + 1] ? L[i + 1].dataset.f : ''; e.target.blur(); if (f) setTimeout(() => { const n = $('#lDet [data-f="' + f + '"]'); if (n) n.focus() }, 30) } });
-$('#lDet').addEventListener('keydown', e => { const t = e.target.closest && e.target.matches('[data-so]') && e.target; if (t && e.key === 'Enter') t.click() });
+$('#lDet').addEventListener('keydown', e => { const t = e.target.closest && e.target.matches('[data-so]') && e.target; if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); t.click() } });
 $('#lDet').addEventListener('focusin', e => { if (e.target.matches('.num')) e.target.select() });
 $('#lDet').addEventListener('click', async e => {
   const s = SCH.get(sid); if (!s) return;
   const ey = e.target.closest('[data-ey],[data-en]'); if (ey) { const id = ey.dataset.ey || ey.dataset.en, c = ey.dataset.c, en = (s.eo || {})[id]; if (en) { const x = calcS(s).h.E.find(y => y.e.id === id); saveS(s, {eo: {[id]: ey.dataset.ey ? {hp: [...new Set((en.hp || []).concat(x ? x.lk.V.map(v => v.c) : [], c))]} : {nx: [...new Set((en.nx || []).concat(c))]}}}); toast(ey.dataset.ey ? 'Counted only once, with our price' : c + ' counts as another order') } return }
-  if (e.target.closest('[data-ea]')) { EOA.add(s.id); return render() }
+  const mo = e.target.closest('[data-mo]'); if (mo) { const f = FO[s.id] || (FO[s.id] = {}); (f.mo || (f.mo = {}))[mo.dataset.mo] = mo.getAttribute('aria-expanded') !== 'true'; render(); const n = $('#lDet [data-mo="' + mo.dataset.mo + '"]'); if (n) n.focus({preventScroll: true}); return }
+  const mz = e.target.closest('[data-mz]'); if (mz) { const f = FO[s.id]; (f.mz || (f.mz = {}))[mz.dataset.mz] = 1; return render() }
   const fd = e.target.closest('[data-part]'); if (fd) { const f = FO[s.id] || (FO[s.id] = {}); f[fd.dataset.part] = !f[fd.dataset.part]; return render() }
   const mv = e.target.closest('[data-mv]'); if (mv) return dMove(s, mv.dataset.mv);
-  const so = e.target.closest('[data-so]'); if (so && String(getSelection()).trim()) return; if (so) { const k = so.dataset.so; SO.has(k) ? SO.delete(k) : SO.add(k); return render() }
+  const so = e.target.closest('[data-so]'); if (so && String(getSelection()).trim()) return; if (so) { const k = so.dataset.so; SO.has(k) ? SO.delete(k) : SO.add(k); render(); const n = $('#lDet [data-so="' + CSS.escape(k) + '"]'); if (n) n.focus({preventScroll: true}); return }
+  const oo = e.target.closest('[data-oo]'); if (oo && !e.target.closest('a,button')) { if (!String(getSelection()).trim()) go('s/' + s.id + '/order/' + oo.dataset.oo); return }
   const c = e.target.closest('[data-cell]'); if (c) return claim(s, c.dataset.cell);
   const ag = e.target.closest('[data-ag]'); if (ag) { const o = calcS(s), m = o.M[+ag.dataset.ag]; return void saveS(s, {ag: {[m.i]: agOf(s, m, o) ? null : {v: r2(m.v), by: uid(), at: Date.now()}}}) }
   const z = e.target.closest('[data-pz]'); if (z) { const p = PICS.get(s.id).find(y => y.id === z.dataset.pz); $('#zImg').src = p.d; $('#zCap').textContent = s.n; $('#zoom').hidden = false; return }
@@ -1658,7 +1765,6 @@ $('#lDet').addEventListener('click', async e => {
     case 'again': go('again/' + s.id); break;
     case 'fin': finBox(s); break;
     case 'unfin': { const v = await ask('Undo finish early?', 'Purchases until ' + dmy(s.to) + ' count again in this scheme. Check that the next scheme does not count them too.', [{v: 1, label: 'Undo', cls: 'pri'}, {v: 0, label: 'Cancel'}]); if (v) { saveS(s, {fin: null}); toast('Counted until ' + dmy(s.to) + ' again') } break }
-    case 'more': soN = 999; render(); break;
     case 'pic': addPics(); break;
     case 'copyo': { const o = calcS(s), L = o.h.L.filter(v => v.n && o.pm.some(m => m.i === v.m)).slice().reverse(), C = o.C; copyTx(s.n + '\n' + o.pm.map(m => mLab(m)).join(', ') + '\n\n' + L.map(v => dmy(v.d) + ' · ' + v.c + ' · ' + (C ? n1(v.q) + ' ctn · ' : '') + usd(v.a)).join('\n') + '\n\nសរុប / Total: ' + (C ? n1(sumA(L, v => v.q)) + ' ctn · ' : '') + usd(sumA(L, v => v.a)) + '\nលេខក្រុមហ៊ុន / Your number: ' + vt(C, sumA(o.pm, m => cOf2(s, m, C))) + '\nសូមពិនិត្យ ព្រោះនៅខ្វះ / Please check, not counted yet: ' + vt(C, o.pend), 'Copied. Paste it in Telegram to the company.'); break }
     case 'del': { if (!isGM() && slots(calcS(s)).some(x => x.st === 'got')) { toast('A reward of this scheme is completed. Only a General Manager can delete it.', true); break } const pf = Object.values(s.got || {}).flatMap(g => (g.ph || []).concat(g.pi || [])).concat(Object.values(s.mv || {}).flatMap(g => g && g.ph || [])); const v = await ask('Delete ' + s.n + '?', 'The scheme, its received rewards and its photos are removed for everyone.', [{v: 1, label: 'Delete', cls: 'dang'}, {v: 0, label: 'Cancel'}]); if (!v) break; const P = PICS.get(s.id) || []; SCH.delete(s.id); dirty(); go('list'); toast(s.n + ' deleted'); fdb.collection('schemes').doc(s.id).delete().catch(dErr); P.forEach(p => fdb.collection('schemepics').doc(p.id).delete().catch(() => {})); dropPics(pf); break }
@@ -1733,22 +1839,26 @@ function claim(s, key, act) {
 }
 /* a short text: why it is sent back, opened again or closed */
 function askWhy(h, km, L, btn, cls, f) {
-  box('<h3>' + h + '</h3><span class="km" style="display:block;margin:-2px 0 14px;color:var(--mut)">' + km + '</span><form id="wF"><div class="seg" style="margin-bottom:10px">' + L.map(t => '<button type="button" data-w="' + esc(t) + '">' + esc(t) + '</button>').join('') + '</div><textarea class="in" name="t" rows="3" maxlength="300" required placeholder="Write the reason" aria-label="Reason" style="height:auto;padding:10px 12px"></textarea><div class="dact"><button type="button" class="btn" data-close>Cancel</button><button class="btn ' + cls + '">' + btn + '</button></div></form>', 'keep');
+  box('<h3>' + h + '</h3><span class="km" style="display:block;margin:-2px 0 14px;color:var(--mut)">' + km + '</span><form id="wF"><div class="seg" style="margin-bottom:10px">' + L.map(t => '<button type="button" data-w="' + esc(t) + '">' + esc(t) + '</button>').join('') + '</div><textarea class="in" name="t" rows="3" maxlength="300" required placeholder="Write the reason" aria-label="Reason" style="height:auto;padding:10px 12px"></textarea><div class="dact"><button type="button" class="btn" data-close>Cancel</button><button class="btn ' + cls + '">' + btn + '</button></div></form>', 'keep nxd');
   const F0 = $('#wF'); F0.addEventListener('click', e => { const w = e.target.closest('[data-w]'); if (w) { F0.t.value = w.dataset.w; F0.t.focus() } });
   F0.addEventListener('submit', e => { e.preventDefault(); const t = F0.t.value.trim(); if (!t) return; closeBox(); f(t) });
 }
 
-/* step 2: agree the amount and the pay date with the company */
+/* the top of the three reward windows: which reward, how much, and the step it is in. n = 1 claim, 2 receive, 3 confirm, 4 all done, 0 no steps */
+const rwH = (s, x, n, amt) => '<header class="nxd-h"><div><h3>' + esc(x.b.n || 'Reward') + (x.rest ? ' (rest)' : '') + '</h3><p>' + esc(s.n) + ' · ' + forTx(s, x) + '</p></div>' + (amt ? '<b>' + amt + '</b>' : '') + '<button type="button" class="nxd-x" data-close aria-label="Close" title="Close">' + ic('x', 20) + '</button></header>' +
+  (n ? '<ol class="nxd-st">' + [['Claim', 'ទារ'], ['Receive', 'ទទួល'], ['Confirm', 'បញ្ជាក់']].map((t, i) => '<li class="' + (i + 1 < n ? 'ok' : i + 1 === n ? 'on' : '') + '"' + (i + 1 === n ? ' aria-current="step"' : '') + '><i>' + (i + 1 < n ? ic('ok', 13) : i + 1) + '</i>' + t[0] + '<span class="km">' + t[1] + '</span></li>').join('') + '</ol>' : '');
+const howR = v => '<div class="nxd-r" role="radiogroup" aria-label="How they pay">' + HOW.map(h => '<label><input type="radio" name="h" value="' + h + '"' + (h === v ? ' checked' : '') + '><span>' + h + '</span></label>').join('') + '</div>';
+
+/* step 1: send the message, then type the amount and the pay date the company agrees */
 function dClaim(s, x) {
   const b = x.b, c = x.cl || {}, gift = isGift(b), our = r2(x.now), o = calcS(s), nag = !x.rest && o.M.filter(m => (!x.m || m.i === x.m.i) && m.st === 'past' && m.known && !agOf(s, m, o)).map(m => mLab(m));
-  box(headTx(s, x) + (nag.length ? '<div class="sb n" style="margin-bottom:14px">' + ic('info') + '<div style="font-size:14px">' + nag.join(', ') + ': our number is not marked as agreed with the company yet.</div></div>' : '') +
-    '<form id="cF"><div class="fr"><label class="fld">' + (gift ? 'Value of the goods ($, if known)' : 'Amount the company agrees ($)') + '<input class="in" type="number" step="any" min="0" inputmode="decimal" name="a" value="' + (c.a != null ? c.a : our > .004 ? our : '') + '"' + (gift ? '' : ' required') + '><small>' + (gift ? esc(giftTx(b)) : x.rest ? 'Not paid yet ' + usx(our) : 'Our number ' + usx(our)) + '</small></label>' +
-    '<label class="fld">Pay date<input class="in" type="date" name="d" required value="' + (c.d || '') + '"><small>The day the company promised</small></label>' +
-    '<label class="fld">They give it as<div class="sel"><select name="h">' + HOW.map(h => '<option' + ((c.h || (gift ? 'Goods' : HOW[0])) === h ? ' selected' : '') + '>' + h + '</option>').join('') + '</select></div></label><label class="fld">Note<input class="in" name="x" maxlength="120" value="' + esc(c.x || '') + '" placeholder="Who agreed, on Telegram…"></label></div>' +
-    '<div class="lnk"><button type="button" class="btn sm" id="cCp">' + ic('copy', 15) + 'Copy message for the company</button>' + (x.cl ? '<button type="button" class="btn sm dang" id="cRm">Remove claim</button>' : '<button type="button" class="btn sm" id="cGot">Already received</button>') + (x.tick && !x.cl ? '<button type="button" class="btn sm dang" id="ckN">We did not do it</button>' : '') + (isGM() ? '<button type="button" class="btn sm dang" id="cNo">Close without payment</button>' : '') + '</div>' +
-    '<div class="dact"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri">Save claim</button></div></form>', 'w keep');
-  const f = $('#cF'), key = x.key;
-  $('#cCp').addEventListener('click', () => { const a = f.a.value === '' ? null : +f.a.value; copyTx(s.n + '\n' + (b.n || 'Reward') + ' · ' + forTx(s, x) + '\n' + (x.rest ? '' : 'បានទិញ / Bought: ' + vt(o.C, x.m ? x.m.v : o.V) + (x.t ? ' · គោលដៅ / Target: ' + vt(o.C, x.t) : '') + '\n') + 'រង្វាន់ / Reward: ' + (gift ? giftTx(b) : usd(a == null ? our : a)) + '\nសូមបញ្ជាក់ចំនួន និងថ្ងៃទូទាត់ / Please confirm the amount and the pay date.', 'Copied. Paste it in Telegram to the company.') });
+  box(rwH(s, x, 1, gift ? esc(giftTx(b)) : usx(our)) + '<form id="cF"><section><h4>1. Send this message to the company<span class="km">ផ្ញើសារនេះទៅក្រុមហ៊ុន</span></h4><div class="nxd-m"><p id="cMs"></p><button type="button" class="btn sm" id="cCp">' + ic('copy', 15) + 'Copy</button></div>' + (nag.length ? '<small class="nxd-n">The company has not agreed our number for ' + nag.join(', ') + ' yet. This message asks for it.</small>' : '') + '</section>' +
+    '<section><h4>2. Type what they answer<span class="km">បំពេញតាមចម្លើយរបស់ក្រុមហ៊ុន</span></h4><div class="fr"><label class="fld">' + (gift ? 'Value of the goods ($, if known)' : 'Amount they agree ($)') + '<input class="in" type="number" step="any" min="0" inputmode="decimal" name="a" value="' + (c.a != null ? c.a : our > .004 ? our : '') + '"' + (gift ? '' : ' required') + '>' + (x.rest ? '<small>Not paid yet ' + usx(our) + '</small>' : '') + '</label>' +
+    '<label class="fld">Day they will pay<input class="in" type="date" name="d" required value="' + (c.d || '') + '"></label></div><div class="fld">How they will pay' + howR(c.h || (gift ? 'Goods' : HOW[0])) + '</div><label class="fld">Note (if any)<input class="in" name="x" maxlength="120" value="' + esc(c.x || '') + '" placeholder="Who agreed, on Telegram…"></label></section>' +
+    '<div class="nxd-f"><div>' + (x.cl ? '<button type="button" class="nxd-q" id="cRm">Remove claim</button>' : '') + (x.tick && !x.cl ? '<button type="button" class="nxd-q" id="ckN">We did not do it</button>' : '') + (isGM() ? '<button type="button" class="nxd-q" id="cNo">They will not pay</button>' : '') + '</div>' + (x.cl ? '' : '<button type="button" class="btn" id="cGot">Already received</button>') + '<button class="btn pri">Save claim</button></div></form>', 'w keep nxd');
+  const f = $('#cF'), key = x.key, msg = () => { const a = f.a.value === '' ? null : +f.a.value; return s.n + '\n' + (b.n || 'Reward') + ' · ' + forTx(s, x) + '\n' + (x.rest ? '' : 'បានទិញ / Bought: ' + vt(o.C, x.m ? x.m.v : o.V) + (x.t ? ' · គោលដៅ / Target: ' + vt(o.C, x.t) : '') + '\n') + 'រង្វាន់ / Reward: ' + (gift ? giftTx(b) : usd(a == null ? our : a)) + '\nសូមបញ្ជាក់ចំនួន និងថ្ងៃទូទាត់ / Please confirm the amount and the pay date.' };
+  const show = () => { $('#cMs').textContent = msg() }; show(); f.addEventListener('input', show);
+  $('#cCp').addEventListener('click', () => copyTx(msg(), 'Copied. Paste it in Telegram to the company.'));
   if ($('#cRm')) $('#cRm').addEventListener('click', () => { closeBox(); saveS(s, Object.assign({cl: {[key]: null}}, hist(key, 'uncl'))) });
   if ($('#cGot')) $('#cGot').addEventListener('click', () => dRec(s, x));
   if ($('#ckN')) $('#ckN').addEventListener('click', () => { closeBox(); saveS(s, {ok: {[key]: null}}) });
@@ -1756,28 +1866,28 @@ function dClaim(s, x) {
   f.addEventListener('submit', e => { e.preventDefault(); const v = {a: f.a.value === '' ? (gift ? null : our) : r2(+f.a.value), d: f.d.value, h: f.h.value, x: f.x.value.trim() || null, by: uid(), at: Date.now()}; closeBox(); G.pick = true; saveS(SCH.get(s.id) || s, Object.assign({cl: {[key]: v}}, hist(key, x.cl ? 'chg' : 'claim', {a: v.a || 0, d: v.d}))); toast('Claim saved') });
 }
 
-/* step 3: what the company gave, with its photos */
+/* step 2: what the company gave, with its photos */
 function dRec(s, x) {
   const b = x.b, g = x.got || {}, c = x.cl || {}, gift = isGift(b), exp = x.got ? +x.got.e || 0 : exT(x), key = x.key, D = {ph: (g.ph || []).map(id => ({id})), pi: (g.pi || []).map(id => ({id}))}; let busy = false;
   const old = recs().filter(r => !(r.s.id === s.id && r.k === key) && (r.g.ph || []).length && r.g.h !== 'Goods' && (s.sup ? r.s.sup === s.sup : r.s.id === s.id)).sort((p, q) => q.g.at - p.g.at).slice(0, 12);
-  box(headTx(s, x) + (x.st === 'back' ? '<div class="sb r" style="margin-bottom:14px">' + ic('undo') + '<div><b class="l">' + esc(g.why || 'Sent back') + '</b><small>Sent back by ' + esc(g.cb || '') + ' · ' + at(g.ct) + '</small></div></div>' : '') +
-    '<form id="gF" novalidate>' + (old.length ? '<label class="fld" style="margin-bottom:14px">Paid together with another reward?<div class="sel"><select id="gOld"><option value="">No, this is a new payment</option>' + old.map((r, i) => '<option value="' + i + '">Yes: ' + esc([dmy(r.g.d), r.g.h, r.g.n, recNm(r)].filter(Boolean).join(' · ')) + '</option>').join('') + '</select></div></label>' : '') +
-    '<div class="fr"><label class="fld">Given as<div class="sel"><select name="h">' + HOW.map(h => '<option' + ((g.h || c.h || (gift ? 'Goods' : HOW[0])) === h ? ' selected' : '') + '>' + h + '</option>').join('') + '</select></div></label><label class="fld">Received on<input class="in" type="date" name="d" required max="' + today() + '" value="' + (g.d || today()) + '"></label>' +
-    '<label class="fld"><span id="lA"></span><input class="in" type="number" step="any" min="0" inputmode="decimal" name="a" value="' + (g.a != null && (g.a || !gift) ? g.a : exp > .004 ? exp : '') + '"><small id="lessH"></small></label><label class="fld"><span id="lN"></span><input class="in" name="n" maxlength="80" value="' + esc(g.n || (gift ? giftTx(b) : '')) + '"></label>' +
-    '<label class="fld" id="wDn">Delivery note no. (if any)<input class="in" name="dn" maxlength="40" value="' + esc(g.dn || '') + '"></label></div><div id="dupH"></div>' +
+  box(rwH(s, x, 2, gift ? esc(giftTx(b)) : usx(exp)) + (x.st === 'back' ? '<div class="sb r" style="margin-bottom:18px">' + ic('undo') + '<div><b class="l">' + esc(g.why || 'Sent back') + '</b><small>Sent back by ' + esc(g.cb || '') + ' · ' + at(g.ct) + '</small></div></div>' : '') +
+    '<form id="gF" novalidate><section><div class="fld">How did they pay?' + howR(g.h || c.h || (gift ? 'Goods' : HOW[0])) + '</div><div class="fr"><label class="fld"><span id="lA"></span><input class="in" type="number" step="any" min="0" inputmode="decimal" name="a" value="' + (g.a != null && (g.a || !gift) ? g.a : exp > .004 ? exp : '') + '"><small id="lessH"></small></label>' +
+    '<label class="fld">Received on<input class="in" type="date" name="d" required max="' + today() + '" value="' + (g.d || today()) + '"></label><label class="fld" id="wN"><span id="lN"></span><input class="in" name="n" maxlength="80" value="' + esc(g.n || (gift ? giftTx(b) : '')) + '"></label>' +
+    '<label class="fld" id="wDn">Delivery note no. (if any)<input class="in" name="dn" maxlength="40" value="' + esc(g.dn || '') + '"></label></div>' +
+    (old.length ? '<details class="nxd-d"><summary>Paid together with another reward?</summary><div class="sel"><select id="gOld" aria-label="Paid together with another reward"><option value="">No, this is a new payment</option>' + old.map((r, i) => '<option value="' + i + '">Yes: ' + esc([dmy(r.g.d), r.g.h, r.g.n, recNm(r)].filter(Boolean).join(' · ')) + '</option>').join('') + '</select></div></details>' : '') + '<div id="dupH"></div></section>' +
     '<div class="pz" data-z="ph"><h4><span id="lP"></span><span class="km" id="lPk"></span></h4><div class="phs" id="zph"></div></div>' +
-    '<div class="pz" data-z="pi" id="wPi"><h4>Invoice that uses this credit note<span class="km">វិក្កយបត្រដែលកាត់ CN នេះ</span></h4><p class="mut">Add it later, when the company takes the credit note off an invoice.</p><label class="fld" style="max-width:290px;margin-bottom:10px">Invoice no.<input class="in" name="iv" maxlength="40" value="' + esc(g.iv || '') + '"></label><div class="phs" id="zpi"></div></div>' +
-    '<p class="er" id="gE" hidden></p><div class="dact">' + (x.got ? '<button type="button" class="btn dang" id="gX" style="margin-right:auto">Delete record</button>' : x.cl ? '<button type="button" class="btn" id="gC" style="margin-right:auto">Change claim</button>' : '') + '<button type="button" class="btn" data-close>Cancel</button><button class="btn pri" id="gS"></button></div></form>', 'w keep');
+    '<div class="pz" data-z="pi" id="wPi"><h4>Invoice that uses this credit note<span class="km">វិក្កយបត្រដែលកាត់ CN នេះ</span></h4><p class="mut">Add it later, when the company takes the credit note off an invoice.</p><label class="fld" style="max-width:290px;margin-bottom:12px">Invoice no.<input class="in" name="iv" maxlength="40" value="' + esc(g.iv || '') + '"></label><div class="phs" id="zpi"></div></div>' +
+    '<p class="er" id="gE" hidden role="alert"></p><div class="nxd-f"><div>' + (x.got ? '<button type="button" class="nxd-q" id="gX">Delete record</button>' : x.cl ? '<button type="button" class="nxd-q" id="gC">Change claim</button>' : '') + '</div><button class="btn pri" id="gS"></button></div></form>', 'w keep nxd');
   const f = $('#gF'), zones = () => ['ph', 'pi'].forEach(z => { $('#z' + z).innerHTML = D[z].map((p, i) => '<div class="ph1"><button type="button" data-po="' + i + '" aria-label="Open photo"' + (p.d ? '>' + thumb(p) : ' data-pid="' + p.id + '">') + '</button><button type="button" class="x" data-pd="' + i + '" aria-label="Remove photo">' + ic('x') + '</button></div>').join('') + (D[z].length < 6 ? '<button type="button" class="pa" data-pa>' + ic('cam', 22) + '<span>Add photo</span></button>' : ''); fillPics($('#z' + z)) });
   const labels = () => {
     const h = f.h.value, w = hw(h), a = f.a.value === '' ? 0 : r2(+f.a.value), df = r2(a - exp), gd = h === 'Goods';
-    $('#lA').textContent = gd ? 'Value ($, if known)' : 'Amount received ($)'; $('#lN').textContent = w.n; $('#lP').textContent = w.p; $('#lPk').textContent = w.km; $('#wDn').hidden = !gd; $('#wPi').hidden = h !== 'Credit note';
+    $('#lA').textContent = gd ? 'Value ($, if known)' : 'Amount received ($)'; $('#lN').textContent = w.n; $('#lP').textContent = 'Photo: ' + w.p.toLowerCase(); $('#lPk').textContent = w.km; $('#wDn').hidden = !gd; $('#wPi').hidden = h !== 'Credit note';
     $('#lessH').className = !gd && !gift && df < -.009 ? 'w' : ''; $('#lessH').textContent = gift || gd ? (exp > .004 ? 'Expected ' + usx(exp) : 'Expected ' + goodsTx(b, x)) : Math.abs(df) < .01 ? 'Same as ' + (x.cl ? 'agreed' : 'expected') : df < 0 ? usx(-df) + ' less than ' + (x.cl ? 'agreed' : 'expected') + '.' + (df <= -1 ? ' The rest stays in To collect.' : '') : usx(df) + ' more than ' + (x.cl ? 'agreed' : 'expected');
     $('#dupH').innerHTML = sameH(sameNo(s.id, key, h, f.n.value, D.ph.map(p => p.id).filter(Boolean)), a);
     $('#gS').textContent = h === 'Credit note' && !(f.iv.value.trim() && D.pi.length) ? 'Save credit note' : 'Send to ' + who(h);
   };
   const add = async (z, L) => { for (const q of L.slice(0, 6 - D[z].length)) { try { const p = await readDoc(q); D[z].push(Object.assign({nw: 1}, p)) } catch (e) { toast(e.message, true) } } if (document.contains(f)) { zones(); labels() } };
-  zones(); labels(); f.addEventListener('input', labels);
+  zones(); labels(); f.addEventListener('input', () => { $('#gE').hidden = true; labels() });
   if ($('#gOld')) $('#gOld').addEventListener('change', e => { const r = old[e.target.value]; if (!r) { D.ph = D.ph.filter(p => !p.re); D.pi = D.pi.filter(p => !p.re) } else { f.h.value = r.g.h; f.d.value = r.g.d; f.n.value = r.g.n || ''; f.iv.value = r.g.iv || ''; D.ph = r.g.ph.map(id => ({id, re: 1})); D.pi = (r.g.pi || []).map(id => ({id, re: 1})) } zones(); labels() });
   f.addEventListener('click', async e => {
     const pz = e.target.closest('.pz'); if (!pz) return; const z = pz.dataset.z;
@@ -1877,23 +1987,25 @@ function dMvView(s, c, v) {
 /* remove photos that no record uses any more */
 function dropPics(P) { const used = new Set(recs().flatMap(r => (r.g.ph || []).concat(r.g.pi || []))); P.filter(id => !used.has(id)).forEach(id => { PX.delete(id); fdb.collection('schemepics').doc(id).delete().catch(() => {}) }) }
 
-/* step 4: look at the record, confirm it or send it back */
+/* step 3: look at the record, confirm it or send it back */
 function dView(s, x) {
   const g = x.got, c = x.cl || {}, key = x.key, ok = g && mayOk(x), gift = isGift(x.b), st = x.st, gm = isGM(), g0 = g || {}, w = hw(g0.h || c.h), df = g && st !== 'no' && !gift && g.h !== 'Goods' ? r2(g.a - (g.e || 0)) : 0;
   const bn = (k, i, t, km, sm) => '<div class="sb ' + k + '">' + ic(i) + '<div><b class="l">' + t + '</b>' + (km ? '<span class="km">' + km + '</span>' : '') + (sm ? '<small>' + sm + '</small>' : '') + '</div></div>';
   const top = st === 'got' ? bn('g', 'ok', 'Completed', 'បានបញ្ចប់', 'Confirmed by ' + esc(g.cb || '') + ' · ' + at(g.ct)) : st === 'back' ? bn('r', 'undo', 'Sent back: ' + esc(g.why || ''), '', esc(g.cb || '') + ' · ' + at(g.ct)) : st === 'no' ? bn('n', 'ban', 'Closed without payment: ' + esc(g.why || ''), '', esc(g.by || '') + ' · ' + at(g.at)) :
     st === 'claim' ? bn(x.late ? 'r' : 'n', 'clock', x.late ? 'Late since ' + dmy(c.d) : 'The company pays on ' + dmy(c.d), '', 'Claimed by ' + esc(c.by || '') + ' · ' + at(c.at)) : x.miss ? bn('y', 'cam', MISS[x.miss], x.miss === 'inv' ? 'សូមបន្ថែមវិក្កយបត្រដែលកាត់ CN នេះ' : 'សូមបន្ថែមរូបថតឯកសារ', x.miss === 'inv' ? 'Accounting confirms when the credit note is taken off an invoice.' : '') :
     ok ? bn('y', 'q', w.q, w.qk, w.s) : bn('n', 'clock', 'Waiting for ' + (g.h === 'Goods' ? 'the General Manager' : 'Accounting') + ' to confirm', g.h === 'Goods' ? 'រង់ចាំ General Manager បញ្ជាក់' : 'រង់ចាំគណនេយ្យបញ្ជាក់', can('sc.ok') && own(g) ? 'You recorded it, so another person confirms it.' : '');
-  const rows = [['Company', esc(s.sup || '–')], ['Scheme', can('sc.list') ? '<a href="#s/' + s.id + '" data-close style="color:inherit">' + esc(s.n) + '</a>' : esc(s.n)], ['Reward', esc(x.b.n || 'Reward')], ['For', forTx(s, x)]];
-  if (g && st !== 'no') rows.push(['Given as', esc(g.h)], ['Received on', dmy(g.d)], [w.k, esc(g.n || '–')]); if (g0.dn) rows.push(['Delivery note no.', esc(g0.dn)]); if (g0.h === 'Credit note') rows.push(['Used on invoice', esc(g0.iv || '–')]);
-  if (c.a != null) rows.push(['Agreed amount', usx(+c.a)]); if (c.d) rows.push(['Pay date', dmy(c.d)]); if (c.x) rows.push(['Note', esc(c.x)]); if (g && st !== 'no') rows.push(['Recorded by', esc(g.by || '') + '<small>' + at(g.at) + '</small>']);
-  const P = (g0.ph || []).map(id => [id, w.p]).concat((g0.pi || []).map(id => [id, 'Invoice'])), H = Object.entries((s.hs || {})[key] || {}).sort((p, q) => p[0] - q[0]);
-  box(headTx(s, x) + top + (st === 'wait' || st === 'back' ? '<div class="sm">' + sameH(sameNo(s.id, key, g.h, g.n, g.ph), +g.a || 0) + '</div>' : '') +
-    '<div class="dv' + (P.length ? '' : ' one') + '">' + (P.length ? '<div class="dvp">' + P.map(p => '<figure><button type="button" data-pid="' + p[0] + '" data-vp="' + p[0] + '" aria-label="Open photo"></button><figcaption>' + p[1] + '</figcaption></figure>').join('') + '</div>' : '') +
-    '<div><div class="dva">' + (st === 'no' ? usx(0) : gotTx(x)) + (Math.abs(df) >= .01 ? '<small class="' + (df < 0 ? 'red' : '') + '">' + (df < 0 ? usx(-df) + ' less' : usx(df) + ' more') + ' than ' + (c.a != null ? 'agreed' : 'expected') + '</small>' : '') + '</div><dl class="kv">' + rows.map(r => '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>').join('') + '</dl>' +
-    (H.length ? '<div class="hst"><h4>History</h4>' + H.map(h => '<div><span>' + at(+h[0]) + '</span><b>' + HT[h[1].w] + (h[1].a > .004 ? ' ' + usx(h[1].a) : '') + '</b> ' + esc(h[1].by || '') + (h[1].d ? ' · pay date ' + dmy(h[1].d) : '') + (h[1].r ? '<em>' + esc(h[1].r) + '</em>' : '') + '</div>').join('') + '</div>' : '') + '</div></div>' +
-    '<div class="dact">' + (gm && (st === 'got' || st === 'no') ? '<button type="button" class="btn dang" id="vO" style="margin-right:auto">Open again</button>' : (st === 'wait' || st === 'back') && can('sc.get') ? '<button type="button" class="btn' + (st === 'back' || x.miss ? ' pri' : '') + '" id="vE" style="margin-right:auto">' + ic('edit', 15) + (st === 'back' ? 'Fix' : x.miss === 'inv' ? 'Add invoice' : x.miss ? 'Add photo' : 'Edit') + '</button>' : '') +
-    (ok ? '<button type="button" class="btn dang" id="vB">' + ic('undo', 15) + 'Send back</button><button type="button" class="btn pri" id="vY">' + ic('ok', 16) + w.y + '</button>' : '<button type="button" class="btn" data-close>Close</button>') + '</div>', 'xw');
+  /* the facts to check first, the rest under "Show more" */
+  const one = [], rest = [['Company', esc(s.sup || '–')], ['Scheme', can('sc.list') ? '<a href="#s/' + s.id + '" data-close style="color:inherit">' + esc(s.n) + '</a>' : esc(s.n)]], rec = g && st !== 'no', L = (a, b) => (rec ? rest : one).push([a, b]);
+  if (rec) { one.push(['Paid by', esc(g.h)], [w.k, esc(g.n || '–')]); if (g0.h === 'Credit note') one.push(['Used on invoice', esc(g0.iv || '–')]); if (g0.dn) one.push(['Delivery note no.', esc(g0.dn)]); one.push(['Received on', dmy(g.d)], ['Recorded by', esc(g.by || '') + '<small>' + at(g.at) + '</small>']) }
+  if (c.a != null) L('Agreed amount', usx(+c.a)); if (c.d) L('Pay date', dmy(c.d)); if (!rec && c.h) one.push(['Paid by', esc(c.h)]); if (c.x) L('Note', esc(c.x));
+  const P = (g0.ph || []).map(id => [id, w.p]).concat((g0.pi || []).map(id => [id, 'Invoice'])), H = Object.entries((s.hs || {})[key] || {}).sort((p, q) => p[0] - q[0]), kv = L => '<dl class="nxd-k">' + L.map(r => '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>').join('') + '</dl>';
+  box(rwH(s, x, st === 'no' ? 0 : st === 'got' ? 4 : st === 'claim' || st === 'back' ? 2 : 3, st === 'no' ? usx(0) : gotTx(x)) + (ok ? '<div class="nxd-qn"><b>' + w.q + '</b><span class="km">' + w.qk + '</span><small>' + w.s + '</small></div>' : top) + (st === 'wait' || st === 'back' ? '<div class="sm">' + sameH(sameNo(s.id, key, g.h, g.n, g.ph), +g.a || 0) + '</div>' : '') +
+    '<div class="dv' + (P.length ? '' : ' one') + '">' + (P.length ? '<div class="dvp">' + P.map(p => '<figure><button type="button" data-pid="' + p[0] + '" data-vp="' + p[0] + '" aria-label="Open photo"></button><figcaption>' + p[1] + ' · press to make it bigger</figcaption></figure>').join('') + '</div>' : '') +
+    '<div>' + (Math.abs(df) >= .01 ? '<p class="nxd-df' + (df < 0 ? ' red' : '') + '">' + (df < 0 ? usx(-df) + ' less' : usx(df) + ' more') + ' than ' + (c.a != null ? 'agreed' : 'expected') + '</p>' : '') + kv(one) + '<details class="nxd-d"' + (one.length ? '' : ' open') + '><summary>Show more</summary>' + kv(rest) +
+    (H.length ? '<div class="hst"><h4>History</h4>' + H.map(h => '<div><span>' + at(+h[0]) + '</span><b>' + HT[h[1].w] + (h[1].a > .004 ? ' ' + usx(h[1].a) : '') + '</b> ' + esc(h[1].by || '') + (h[1].d ? ' · pay date ' + dmy(h[1].d) : '') + (h[1].r ? '<em>' + esc(h[1].r) + '</em>' : '') + '</div>').join('') + '</div>' : '') + '</details></div></div>' +
+    '<div class="nxd-f"><div>' + (gm && (st === 'got' || st === 'no') ? '<button type="button" class="nxd-q" id="vO">Open again</button>' : (st === 'wait' || st === 'back') && can('sc.get') && !(st === 'back' || x.miss) ? '<button type="button" class="nxd-q" id="vE">Edit</button>' : '') + '</div>' +
+    ((st === 'back' || x.miss) && can('sc.get') ? '<button type="button" class="btn' + (ok ? '' : ' pri') + '" id="vE">' + (st === 'back' ? 'Fix' : x.miss === 'inv' ? 'Add invoice' : 'Add photo') + '</button>' : '') +
+    (ok ? '<button type="button" class="btn" id="vB">No, send back</button><button type="button" class="btn pri" id="vY">' + ic('ok', 16) + w.y + '</button>' : '<button type="button" class="btn" data-close>Close</button>') + '</div>', P.length ? 'xw nxd' : 'w nxd');
   fillPics($('#dlg')); $('#dlg').querySelectorAll('[data-vp]').forEach(e => e.addEventListener('click', async () => showPic(await getPic(e.dataset.vp), s.n)));
   /* somebody may have changed the record while this window was open */
   const T = () => SCH.get(s.id), w0 = {at: g0.at, st: g0.st};
@@ -2082,7 +2194,6 @@ function eoPill(e, lk) {
   if (!lk.V.length) return lk.how === 'hand' ? ['miss', 'HangPopok ' + lk.no.map(esc).join(', ')] : ['next', 'Not in HangPopok yet'];
   const c = eoCmp(e.L, lk.V); return c.bad ? ['now', Math.abs(c.df) < 1 ? 'Price is different in HangPopok' : 'HangPopok is ' + usd(Math.abs(c.df)) + ' too ' + (c.df > 0 ? 'high' : 'low')] : c.part ? ['near', 'Only a part is in HangPopok'] : c.qty || c.no || c.ex.length ? ['near', c.qty && !c.no && !c.ex.length ? 'Quantity is different in HangPopok' : 'Products are different in HangPopok'] : ['ok', 'Same price in HangPopok'];
 }
-const EOA = new Set();
 /* POs that Lee or somebody else sent to the company (Order app), not in HangPopok yet and not counted here. POA = every PO that is ordered or cancelled */
 let POA = new Map();
 const poQ = l => Object.values(l.q || {}).reduce((a, q) => a + (+q || 0), 0), poD = o => ymd(o.oat || o.at), poLn = o => (o.lines || []).filter(l => poQ(l) > 0).map(l => ({p: l.pid, q: poQ(l), u: l.c > 0 ? Math.round(l.c * 1e4) / 1e4 : '', c: ''}));
@@ -2092,18 +2203,6 @@ function poL(s) {
   const L = [...POA.values()].filter(o => o.st === 'ordered' && norm(o.sup) === n && !used.has(o.id) && poD(o) >= s.from && poD(o) <= end).map(o => ({o, d: poD(o), L: poLn(o)})).filter(x => x.L.some(l => inS(s, K, l.p, itOf(l.p)))).filter(x => { const B = A.map(v => ({v, g: daysBetween(x.d, v.d)})).filter(y => y.g >= 0 && y.g <= 45); return !eoBest(x.L, [], B, 1).length && !eoBest(x.L, [], B, 2).length }).sort((a, b) => b.d.localeCompare(a.d));
   HPC.set(k, L); return L;
 }
-/* the orders we typed, on the page of the scheme */
-function eoCard(s, o) {
-  const E = o.h && o.h.E || [], may = mayEo(), N = 4, PO = o.st === 'next' ? [] : poL(s); if (!E.length && !PO.length) return ''; const all1 = EOA.has(s.id) ? E : E.slice(0, N), C = o.C;
-  return '<section class="card nx-eo"><div class="nx-ch"><h2>Our orders<span class="km">ការបញ្ជាទិញរបស់យើង</span></h2><span>' + (E.length ? pl(E.length, 'order') + ' · ' + usd(sumA(E, x => x.t.n)) : '') + '</span></div>' +
-    PO.map(x => '<div class="nx-rw"><div><b>PO ' + esc(x.o.no) + '</b><small>' + [dY(x.d), pl(x.L.length, 'product'), nf(sumA(x.L, l => l.q)) + ' pcs', 'by ' + esc(x.o.by || '')].join(' · ') + '</small><span class="pill p-near"><i></i>In the Order app, not counted yet</span></div><div class="n"><b>' + usd(eoTot(x.L).n) + '</b></div><a class="btn sm pri" href="#s/' + esc(s.id) + '/order/po-' + esc(x.o.id) + '">Count it</a></div>').join('') + all1.map(x => {
-    const e = x.e, p = eoPill(e, x.lk), v = x.lk.V[0], ak = x.lk.Q;
-    return '<div class="nx-rw"><div><b>' + esc(e.no || (v ? v.c : 'Order of ' + dm(e.d))) + '</b><small>' + [dY(e.d), pl(e.L.length, 'product'), nf(x.t.q) + ' pcs'].join(' · ') + (x.m < 0 ? '' : x.mv ? ' · counts in ' + mLab(o.M[x.m]) : '') + '</small>' + (x.lk.how === 'ask' ? '' : '<span class="pill p-' + p[0] + '"><i></i>' + p[1] + '</span>') + (x.m < 0 ? ' <span class="pill p-near"><i></i>Not counted: other date</span>' : '') + '</div>' +
-      '<div class="n"><b>' + usd(x.t.n) + '</b>' + (C ? '<small>' + n1(x.q) + ' ctn</small>' : Math.abs(x.a - x.t.n) > .004 ? '<small>' + usd(x.a) + ' counts</small>' : '') + '</div>' + (may ? '<a class="btn sm" href="#s/' + esc(s.id) + '/order/' + esc(e.id) + '">Open</a>' : '') +
-      (ak.length ? ak.map(v => '<div class="nx-ak"><span>' + (x.lk.V.length ? 'Is this the other part: <b>' : 'Is it <b>') + esc(v.c) + '</b>' + (x.lk.V.length ? '?' : ' in HangPopok?') + ' <small>' + dY(v.d) + ' · ' + pl(v.P.size, 'product') + ' · ' + usd(v.a) + '</small></span>' + (may ? '<button type="button" class="btn sm" data-en="' + esc(e.id) + '" data-c="' + esc(v.c) + '">No</button><button type="button" class="btn sm pri" data-ey="' + esc(e.id) + '" data-c="' + esc(v.c) + '">Yes</button>' : '') + '</div>').join('') : '') + '</div>' }).join('') +
-    (E.length > all1.length ? '<button type="button" class="more" data-ea>Show all ' + E.length + '</button>' : '') + '</section>';
-}
-
 /* the page to type an order: #s/<scheme>/order/new, /order/<id>, /order/hp-<code> to check a stock order of HangPopok, or /order/po-<id> to count a PO of the Order app */
 let OF = null, ofIs = '', oT = 0, oS1 = [], oF1 = null;
 const oDk = id => 'bt_ord_' + id, oCl = L => L.map(l => ({p: l.p, q: l.q, u: l.u, c: l.c}));
@@ -2242,7 +2341,7 @@ $('#lOrd').addEventListener('submit', async e => {
   for (let i = 0; i < L.length; i++) { const l = L[i]; if (!(oN(l.q) > 0)) return oErr('Type the quantity of ' + nm(l) + '.', oIn(i, 'q')); if (String(l.u == null ? '' : l.u).trim() === '') return oErr('Type the price of ' + nm(l) + '.', oIn(i, 'u')); if (oN(l.c) > 100) return oErr('The discount cannot be more than 100%.', oIn(i, 'c')) }
   if (!OF.d) return oErr('Choose the date.', $('#oF').d);
   const cur = OF.id ? (s.eo || {})[OF.id] : null; if (OF.id && !cur) { toast('Somebody deleted this order.', true); return go('s/' + s.id) }
-  if (oOld(s, OF.d) && !(cur && cur.d === OF.d)) return oErr('HangPopok only sends stock orders from ' + dmy(X.recv.from) + '. For an older month, type the company’s number in More details.', $('#oF').d);
+  if (oOld(s, OF.d) && !(cur && cur.d === OF.d)) return oErr('HangPopok only sends stock orders from ' + dmy(X.recv.from) + '. For an older month, type the company’s number in that month on the scheme page.', $('#oF').d);
   const no = OF.no.trim(), k = numK(no), du = k.length > 2 && eoL(s).find(x => x.id !== OF.id && numK(x.no) === k); if (du) return oErr('Order ' + no + ' is already typed (' + dY(du.d) + ').', $('#oF').no);
   const f = oFind(s), o0 = OF; if (f.how === 'ask') { oHp(); return oErr('Is it the same order as ' + f.V[0].c + '? Press Yes or No.', $('#oH [data-oh=yes]')) }
   /* one of the two comes from the Order app: ask, because it is easily the same order */
@@ -2435,7 +2534,7 @@ function route() {
   if (t === 'rewards' && RST.some(k => k[0] === sub)) { G.st = sub; G.pick = true }
   if (t === 'list' && STS.some(k => k[0] === sub)) F.st = sub;
   tab = t === 'rewards' ? t : 'list'; if (!ACC.has(tab)) tab = [...ACC][0];
-  view = tab !== 'list' ? '' : t === 's' && sub ? sub2 === 'order' && sub3 && mayEo() ? 'ord' : 'det' : ed && (t === 'new' || ((t === 'edit' || t === 'again') && sub)) ? t : 'list'; const was = sid; sid = view === 'list' || view === 'new' || !view ? '' : sub || ''; if (sid !== was) soN = 8;
+  view = tab !== 'list' ? '' : t === 's' && sub ? sub2 === 'order' && sub3 && mayEo() ? 'ord' : 'det' : ed && (t === 'new' || ((t === 'edit' || t === 'again') && sub)) ? t : 'list'; sid = view === 'list' || view === 'new' || !view ? '' : sub || '';
   if (!['new', 'edit', 'again'].includes(view)) { FM = null; fmIs = '' } ordK = view === 'ord' ? decodeURIComponent(sub3) : ''; if (view !== 'ord') { OF = null; ofIs = '' }
   ddOpen = ''; PAGES.forEach(p => { $('#v-' + p[0]).hidden = p[0] !== tab }); document.title = PAGES.find(p => p[0] === tab)[2] + ' · ' + $('#bName').textContent;
   toPs = sub2 === 'products'; if (view === 'det' && sub2 === 'more') { (FO[sub] || (FO[sub] = {})).more = 1; toMore = true } renderTop(); window.scrollTo(0, 0); render();
