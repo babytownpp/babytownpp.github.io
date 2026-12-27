@@ -987,7 +987,7 @@ h1,.gh h3,.sb b.l{font-weight:700}
 .nx-op p{margin:0 0 10px;font-size:14.5px;line-height:1.55;color:var(--nI)}.nx-op p.mut{font-size:13.5px;color:var(--nM)}
 .nx-op .pill{margin-bottom:10px;white-space:normal;height:auto;min-height:25px;padding:3px 10px}
 .nx-obs{display:flex;flex-wrap:wrap;gap:8px}
-.nx-obk{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-bottom:16px;padding:10px 10px 10px 18px;border-radius:14px;background:var(--nTs);font-size:14.5px;color:var(--nI)}.nx-obk span{flex:1 1 200px}
+.nx-obk{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-bottom:16px;padding:10px 10px 10px 18px;border-radius:14px;background:var(--nTs);font-size:14.5px;color:var(--nI)}.nx-obk span{flex:1 1 200px;line-height:1.55}.nx-obk.w{background:var(--sfNearB)}
 .nx-ol{padding:14px 0;border-top:1px solid var(--nL)}.nx-ol:first-child{padding-top:0;border-top:0}
 .nx-ol .h{display:flex;align-items:flex-start;gap:12px}
 .nx-ol .h i{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:8px;background:var(--nTs);color:var(--nTi);font-size:13px;font-weight:700;font-style:normal}
@@ -1350,7 +1350,7 @@ function hpOf(s) {
   let out = null; const R = X.recv, ix = supIx(s.sup), P = months(s.from, s.to), td = today(), fin = finOf(s), end = fin || s.to, lt = addD(end, LATE), MV = s.mv || {};
   const K = kwOf(s), OE = eoL(s), EM = OE.length ? eoMatch(s, OE) : new Map(), LK = new Map(), onp = new Set();
   /* the orders we typed (E): they count with our price, and their stock order (LK) does not count again */
-  EM.forEach((m, id) => m.V.forEach(v => LK.set(v.c, (LK.get(v.c) || []).concat(id))));
+  EM.forEach((m, id) => m.V.concat(m.Q).forEach(v => LK.set(v.c, (LK.get(v.c) || []).concat(id))));
   const E = OE.map(e => { const lk = EM.get(e.id), mv = lk.V.map(v => MV[v.c]).find(g => g && g.st === 'ok'), o = {e, lk, t: eoTot(e.L), a: 0, q: 0, mv: !!mv, m: mv ? P.findIndex(p => p.a === mv.a && !(fin && p.a > fin)) : e.d < s.from || e.d > end ? -1 : P.findIndex(p => e.d >= p.a && e.d <= p.b)};
     e.L.forEach(l => { const it = eoIt(l.p), y = eoLn(l), pk = eoPk(l.p); if (!it.own && !inS(s, K, l.p, it)) return; o.a += y.n; if (pk > 1) o.q += y.q / pk; else onp.add(l.p) }); o.a = r2(o.a); return o });
   const eS = (i, f) => r2(sumA(E.filter(o => o.m === i), f)), eA = i => eS(i, o => o.a), eQ = i => eS(i, o => o.q);
@@ -1637,7 +1637,7 @@ $('#lDet').addEventListener('keydown', e => { const t = e.target.closest && e.ta
 $('#lDet').addEventListener('focusin', e => { if (e.target.matches('.num')) e.target.select() });
 $('#lDet').addEventListener('click', async e => {
   const s = SCH.get(sid); if (!s) return;
-  const ey = e.target.closest('[data-ey],[data-en]'); if (ey) { const id = ey.dataset.ey || ey.dataset.en, c = ey.dataset.c, en = (s.eo || {})[id]; if (en) { saveS(s, {eo: {[id]: ey.dataset.ey ? {hp: [c]} : {nx: [...new Set((en.nx || []).concat(c))]}}}); toast(ey.dataset.ey ? 'Counted only once, with our price' : c + ' counts as another order') } return }
+  const ey = e.target.closest('[data-ey],[data-en]'); if (ey) { const id = ey.dataset.ey || ey.dataset.en, c = ey.dataset.c, en = (s.eo || {})[id]; if (en) { const x = calcS(s).h.E.find(y => y.e.id === id); saveS(s, {eo: {[id]: ey.dataset.ey ? {hp: [...new Set((en.hp || []).concat(x ? x.lk.V.map(v => v.c) : [], c))]} : {nx: [...new Set((en.nx || []).concat(c))]}}}); toast(ey.dataset.ey ? 'Counted only once, with our price' : c + ' counts as another order') } return }
   if (e.target.closest('[data-ea]')) { EOA.add(s.id); return render() }
   const fd = e.target.closest('[data-part]'); if (fd) { const f = FO[s.id] || (FO[s.id] = {}); f[fd.dataset.part] = !f[fd.dataset.part]; return render() }
   const mv = e.target.closest('[data-mv]'); if (mv) return dMove(s, mv.dataset.mv);
@@ -2020,9 +2020,9 @@ $('#lForm').addEventListener('submit', async e => {
 
 /* ============================ orders we type ourselves ============================
    s.eo[id] = {d: day of the invoice or the order, no: order no., L: [{p: product ('n:…' = a name that is not in HangPopok), q: pieces, u: price before discount, c: discount in %}],
-     hp: [the same stock orders in HangPopok], nx: [stock orders that are another order], by, ui, at, ub, ut}
+     hp: [the same stock orders in HangPopok], nx: [stock orders that are another order], po: the PO in the Order app, by, ui, at, ub, ut}
    It counts with our price, in the month of its day. The same stock order in HangPopok is then not counted, so nothing counts twice.
-   Without hp the app looks for the stock order itself: the same products and the same quantities */
+   Without hp the app looks for the stock order itself: the same products and the same quantities, in one stock order or in two parts */
 const eoL = s => Object.keys(s.eo || {}).filter(k => s.eo[k] && s.eo[k].d && Array.isArray(s.eo[k].L)).map(k => Object.assign({id: k}, s.eo[k])).sort((a, b) => b.d.localeCompare(a.d) || (b.at || 0) - (a.at || 0));
 const oN = v => Math.abs(parseFloat(String(v == null ? '' : v).replace(',', '.'))) || 0;
 const eoIt = p => String(p).slice(0, 2) === 'n:' ? {pid: p, name: String(p).slice(2), group: '', own: 1} : itOf(p);
@@ -2042,13 +2042,26 @@ function eoSim(L, v) {
   const M = new Map(); L.forEach(l => { if (oN(l.q) > 0) M.set(l.p, (M.get(l.p) || 0) + oN(l.q)) }); if (!M.size) return 0; let n = 0, q = 0;
   M.forEach((x, p) => { const r = v.P.get(p); if (r) { n++; if (Math.abs(r.q - x) < .01) q++ } }); return q === M.size && q === v.P.size ? 1 : n / (M.size + v.P.size - n) * .99;
 }
-/* every order → its stock orders. how: 'hand' chosen, 'auto' exactly the same, 'ask' looks the same (counted once until somebody answers), '' not in HangPopok yet */
+/* the free stock orders A = [{v, g: days after the order}] that belong to an order, less the ones it already has (V0).
+   k 1: exactly what is still missing, 2: two parts that make it exactly, 3: to ask: a part of it, or about the same products */
+function eoBest(L, V0, A, k) {
+  const R = new Map(); L.forEach(l => { if (oN(l.q) > 0) R.set(l.p, (R.get(l.p) || 0) + oN(l.q)) }); V0.forEach(v => v.P.forEach((r, p) => { if (R.has(p)) R.set(p, R.get(p) - r.q) })); [...R].forEach(([p, q]) => { if (q < .01) R.delete(p) });
+  if (!R.size) return []; const eq = (...V) => { const M = new Map(); V.forEach(v => v.P.forEach((r, p) => M.set(p, (M.get(p) || 0) + r.q))); return M.size === R.size && [...M].every(([p, q]) => Math.abs((R.get(p) || 0) - q) < .01) };
+  const fit = v => [...v.P].every(([p, r]) => (R.get(p) || 0) >= r.q - .01), B = A.slice().sort((a, b) => Math.abs(a.g) - Math.abs(b.g)), pt = B.filter(x => x.g >= -3 && fit(x.v)).map(x => x.v);
+  if (k === 1) { const x = B.find(y => eq(y.v)); return x ? [x.v] : [] }
+  if (k === 2) { for (let i = 0; i < pt.length; i++) for (let j = i + 1; j < pt.length; j++) if (eq(pt[i], pt[j])) return [pt[i], pt[j]]; return [] }
+  const Q = [], add = v => { Q.push(v); v.P.forEach((r, p) => { if (R.has(p)) R.set(p, R.get(p) - r.q); if (R.get(p) < .01) R.delete(p) }) }; pt.sort((a, b) => b.a - a.a).forEach(v => { if (fit(v)) add(v) });
+  if (!Q.length && !V0.length) { const s = B.map(x => ({v: x.v, z: eoSim(L, x.v)})).filter(x => x.z >= .49).sort((a, b) => b.z - a.z)[0]; if (!s) return []; add(s.v) }
+  /* the rest can come with other quantities than we typed */
+  B.forEach(x => { if (R.size && x.g >= -3 && x.v.P.size > 1 && !Q.includes(x.v) && [...x.v.P.keys()].filter(p => R.has(p)).length / x.v.P.size >= .6) add(x.v) }); return Q;
+}
+/* every order → its stock orders V, and Q = the ones to ask about (counted once until somebody answers). how: 'hand' chosen, 'auto' exactly the same, 'ask' only Q, '' not in HangPopok yet */
 function eoMatch(s, O) {
-  const k = 'e|' + s.id + '|' + norm(s.sup); if (HPC.has(k)) return HPC.get(k); const A = hpV(s), by = new Map(A.map(v => [v.c, v])), M = new Map(), used = new Set(), T = [];
-  O.forEach(e => { if (e.hp && e.hp.length) { M.set(e.id, {V: e.hp.map(c => by.get(c)).filter(Boolean), how: 'hand', no: e.hp.filter(c => !by.has(c))}); e.hp.forEach(c => used.add(c)) } });
-  O.forEach(e => { if (!M.has(e.id)) A.forEach(v => { const g = daysBetween(e.d, v.d); if (g < -10 || g > 45 || used.has(v.c) || (e.nx || []).includes(v.c)) return; const z = eoSim(e.L, v); if (z >= .49) T.push({e, v, z, g: Math.abs(g)}) }) });
-  T.sort((a, b) => b.z - a.z || a.g - b.g).forEach(t => { if (M.has(t.e.id) || used.has(t.v.c)) return; M.set(t.e.id, {V: [t.v], how: t.z === 1 ? 'auto' : 'ask', no: []}); used.add(t.v.c) });
-  O.forEach(e => { if (!M.has(e.id)) M.set(e.id, {V: [], how: '', no: []}) });
+  const k = 'e|' + s.id + '|' + norm(s.sup); if (HPC.has(k)) return HPC.get(k); const A = hpV(s), by = new Map(A.map(v => [v.c, v])), M = new Map(), used = new Set();
+  O.forEach(e => { const h = e.hp && e.hp.length ? e.hp : []; h.forEach(c => used.add(c)); M.set(e.id, {V: h.map(c => by.get(c)).filter(Boolean), Q: [], how: h.length ? 'hand' : '', no: h.filter(c => !by.has(c))}) });
+  const D = O.slice().sort((a, b) => a.d.localeCompare(b.d) || (a.at || 0) - (b.at || 0));
+  [1, 2, 3].forEach(z => D.forEach(e => { const m = M.get(e.id); if (m.no.length) return; const L = eoBest(e.L, m.V, A.filter(v => !used.has(v.c) && !(e.nx || []).includes(v.c)).map(v => ({v, g: daysBetween(e.d, v.d)})).filter(x => x.g >= -10 && x.g <= 45), z);
+    L.forEach(v => used.add(v.c)); if (!L.length) return; if (z === 3) { m.Q = L; m.how = m.how || 'ask' } else { m.V = m.V.concat(L); m.how = m.how || 'auto' } }));
   HPC.set(k, M); return M;
 }
 /* our price against the price in HangPopok, product by product. df = how much HangPopok is higher */
@@ -2056,26 +2069,37 @@ function eoCmp(L, V) {
   const H = new Map(), M = new Map(), o = {df: 0, bad: 0, qty: 0, no: 0, ex: [], P: new Map()};
   V.forEach(v => v.P.forEach((r, p) => { const h = H.get(p) || {q: 0, a: 0}; h.q += r.q; h.a += r.a; H.set(p, h) }));
   L.forEach(l => { const y = eoLn(l), m = M.get(l.p) || {q: 0, n: 0, u: 1}; m.q += y.q; m.n += y.n; if (l.u === '' || l.u == null) m.u = 0; M.set(l.p, m) });
-  M.forEach((m, p) => { const h = H.get(p); if (!h) { if (m.q) o.no++; return } const a = m.q ? m.n / m.q : 0, u = h.q ? h.a / h.q : 0, t = m.q > 0 && !!m.u, b = t && Math.abs(u - a) > Math.max(.02, a * .002), qd = m.q > 0 && Math.abs(h.q - m.q) > .01; if (b) { o.bad++; o.df += (u - a) * h.q } if (qd) o.qty++; o.P.set(p, {u, q: h.q, b, qd, t, up: u > a}) });
-  H.forEach((h, p) => { if (!M.has(p)) o.ex.push(p) }); o.df = r2(o.df); return o;
+  M.forEach((m, p) => { const h = H.get(p); if (!h) { if (m.q) o.no++; return } const a = m.q ? m.n / m.q : 0, u = h.q ? h.a / h.q : 0, t = m.q > 0 && !!m.u, b = t && Math.abs(u - a) > Math.max(.02, a * .002), qd = m.q > 0 && Math.abs(h.q - m.q) > .01; if (b) { o.bad++; o.df += (u - a) * h.q } if (qd) o.qty++; o.P.set(p, {u, q: h.q, b, qd, t, up: u > a, lo: h.q < m.q}) });
+  H.forEach((h, p) => { if (!M.has(p)) o.ex.push(p) }); o.df = r2(o.df); o.part = !!(o.qty || o.no) && !o.ex.length && o.P.size > 0 && [...o.P.values()].every(x => !x.qd || x.lo); return o;
 }
 function eoPill(e, lk) {
+  if (e.po && !lk.V.length && (POA.get(e.po) || {}).st === 'cancel') return ['now', 'Cancelled in the Order app'];
   if (!lk.V.length) return lk.how === 'hand' ? ['miss', 'HangPopok ' + lk.no.map(esc).join(', ')] : ['next', 'Not in HangPopok yet'];
-  const c = eoCmp(e.L, lk.V); return c.bad ? ['now', Math.abs(c.df) < 1 ? 'Price is different in HangPopok' : 'HangPopok is ' + usd(Math.abs(c.df)) + ' too ' + (c.df > 0 ? 'high' : 'low')] : c.qty || c.no || c.ex.length ? ['near', c.qty && !c.no && !c.ex.length ? 'Quantity is different in HangPopok' : 'Products are different in HangPopok'] : ['ok', 'Same price in HangPopok'];
+  const c = eoCmp(e.L, lk.V); return c.bad ? ['now', Math.abs(c.df) < 1 ? 'Price is different in HangPopok' : 'HangPopok is ' + usd(Math.abs(c.df)) + ' too ' + (c.df > 0 ? 'high' : 'low')] : c.part ? ['near', 'Only a part is in HangPopok'] : c.qty || c.no || c.ex.length ? ['near', c.qty && !c.no && !c.ex.length ? 'Quantity is different in HangPopok' : 'Products are different in HangPopok'] : ['ok', 'Same price in HangPopok'];
 }
 const EOA = new Set();
+/* POs that Lee or somebody else sent to the company (Order app), not in HangPopok yet and not counted here. POA = every PO that is ordered or cancelled */
+let POA = new Map();
+const poQ = l => Object.values(l.q || {}).reduce((a, q) => a + (+q || 0), 0), poD = o => ymd(o.oat || o.at), poLn = o => (o.lines || []).filter(l => poQ(l) > 0).map(l => ({p: l.pid, q: poQ(l), u: l.c > 0 ? Math.round(l.c * 1e4) / 1e4 : '', c: ''}));
+function poL(s) {
+  if (!mayEo() || !s.sup || !X.recv) return []; const k = 'p|' + s.id; if (HPC.has(k)) return HPC.get(k); const E = eoL(s), used = new Set(E.map(e => e.po).filter(Boolean)), K = kwOf(s), end = finOf(s) || s.to, n = norm(s.sup), hv = new Set();
+  eoMatch(s, E).forEach(m => m.V.forEach(v => hv.add(v.c))); const A = hpV(s).filter(v => !hv.has(v.c));
+  const L = [...POA.values()].filter(o => o.st === 'ordered' && norm(o.sup) === n && !used.has(o.id) && poD(o) >= s.from && poD(o) <= end).map(o => ({o, d: poD(o), L: poLn(o)})).filter(x => x.L.some(l => inS(s, K, l.p, itOf(l.p)))).filter(x => { const B = A.map(v => ({v, g: daysBetween(x.d, v.d)})).filter(y => y.g >= 0 && y.g <= 45); return !eoBest(x.L, [], B, 1).length && !eoBest(x.L, [], B, 2).length }).sort((a, b) => b.d.localeCompare(a.d));
+  HPC.set(k, L); return L;
+}
 /* the orders we typed, on the page of the scheme */
 function eoCard(s, o) {
-  const E = o.h && o.h.E || [], may = mayEo(), N = 4; if (!E.length) return ''; const all1 = EOA.has(s.id) ? E : E.slice(0, N), C = o.C;
-  return '<section class="card nx-eo"><div class="nx-ch"><h2>Our orders<span class="km">ការបញ្ជាទិញរបស់យើង</span></h2><span>' + pl(E.length, 'order') + ' · ' + usd(sumA(E, x => x.t.n)) + '</span></div>' + all1.map(x => {
-    const e = x.e, p = eoPill(e, x.lk), v = x.lk.V[0];
-    return '<div class="nx-rw"><div><b>' + esc(e.no || (v && x.lk.how !== 'ask' ? v.c : 'Order of ' + dm(e.d))) + '</b><small>' + [dY(e.d), pl(e.L.length, 'product'), nf(x.t.q) + ' pcs'].join(' · ') + (x.m < 0 ? '' : x.mv ? ' · counts in ' + mLab(o.M[x.m]) : '') + '</small>' + (x.lk.how === 'ask' ? '' : '<span class="pill p-' + p[0] + '"><i></i>' + p[1] + '</span>') + (x.m < 0 ? ' <span class="pill p-near"><i></i>Not counted: other date</span>' : '') + '</div>' +
+  const E = o.h && o.h.E || [], may = mayEo(), N = 4, PO = o.st === 'next' ? [] : poL(s); if (!E.length && !PO.length) return ''; const all1 = EOA.has(s.id) ? E : E.slice(0, N), C = o.C;
+  return '<section class="card nx-eo"><div class="nx-ch"><h2>Our orders<span class="km">ការបញ្ជាទិញរបស់យើង</span></h2><span>' + (E.length ? pl(E.length, 'order') + ' · ' + usd(sumA(E, x => x.t.n)) : '') + '</span></div>' +
+    PO.map(x => '<div class="nx-rw"><div><b>PO ' + esc(x.o.no) + '</b><small>' + [dY(x.d), pl(x.L.length, 'product'), nf(sumA(x.L, l => l.q)) + ' pcs', 'by ' + esc(x.o.by || '')].join(' · ') + '</small><span class="pill p-near"><i></i>In the Order app, not counted yet</span></div><div class="n"><b>' + usd(eoTot(x.L).n) + '</b></div><a class="btn sm pri" href="#s/' + esc(s.id) + '/order/po-' + esc(x.o.id) + '">Count it</a></div>').join('') + all1.map(x => {
+    const e = x.e, p = eoPill(e, x.lk), v = x.lk.V[0], ak = x.lk.Q;
+    return '<div class="nx-rw"><div><b>' + esc(e.no || (v ? v.c : 'Order of ' + dm(e.d))) + '</b><small>' + [dY(e.d), pl(e.L.length, 'product'), nf(x.t.q) + ' pcs'].join(' · ') + (x.m < 0 ? '' : x.mv ? ' · counts in ' + mLab(o.M[x.m]) : '') + '</small>' + (x.lk.how === 'ask' ? '' : '<span class="pill p-' + p[0] + '"><i></i>' + p[1] + '</span>') + (x.m < 0 ? ' <span class="pill p-near"><i></i>Not counted: other date</span>' : '') + '</div>' +
       '<div class="n"><b>' + usd(x.t.n) + '</b>' + (C ? '<small>' + n1(x.q) + ' ctn</small>' : Math.abs(x.a - x.t.n) > .004 ? '<small>' + usd(x.a) + ' counts</small>' : '') + '</div>' + (may ? '<a class="btn sm" href="#s/' + esc(s.id) + '/order/' + esc(e.id) + '">Open</a>' : '') +
-      (x.lk.how === 'ask' ? '<div class="nx-ak"><span>Is it <b>' + esc(v.c) + '</b> in HangPopok? <small>' + dY(v.d) + ' · ' + pl(v.P.size, 'product') + ' · ' + usd(v.a) + '</small></span>' + (may ? '<button type="button" class="btn sm" data-en="' + esc(e.id) + '" data-c="' + esc(v.c) + '">No</button><button type="button" class="btn sm pri" data-ey="' + esc(e.id) + '" data-c="' + esc(v.c) + '">Yes, the same</button>' : '') + '</div>' : '') + '</div>' }).join('') +
+      (ak.length ? ak.map(v => '<div class="nx-ak"><span>' + (x.lk.V.length ? 'Is this the other part: <b>' : 'Is it <b>') + esc(v.c) + '</b>' + (x.lk.V.length ? '?' : ' in HangPopok?') + ' <small>' + dY(v.d) + ' · ' + pl(v.P.size, 'product') + ' · ' + usd(v.a) + '</small></span>' + (may ? '<button type="button" class="btn sm" data-en="' + esc(e.id) + '" data-c="' + esc(v.c) + '">No</button><button type="button" class="btn sm pri" data-ey="' + esc(e.id) + '" data-c="' + esc(v.c) + '">Yes</button>' : '') + '</div>').join('') : '') + '</div>' }).join('') +
     (E.length > all1.length ? '<button type="button" class="more" data-ea>Show all ' + E.length + '</button>' : '') + '</section>';
 }
 
-/* the page to type an order: #s/<scheme>/order/new, /order/<id>, or /order/hp-<code> to check a stock order of HangPopok */
+/* the page to type an order: #s/<scheme>/order/new, /order/<id>, /order/hp-<code> to check a stock order of HangPopok, or /order/po-<id> to count a PO of the Order app */
 let OF = null, ofIs = '', oT = 0, oS1 = [], oF1 = null;
 const oDk = id => 'bt_ord_' + id, oCl = L => L.map(l => ({p: l.p, q: l.q, u: l.u, c: l.c}));
 /* the last price and discount we typed for a product */
@@ -2089,14 +2113,17 @@ function openOrd(id, k) {
     if (!X.recv && !X.err) return wait(); const c = k.slice(3), v = hpV(s).find(y => y.c === c), h = hpOf(s), had = h && (h.E || []).find(x => x.lk.V.some(y => y.c === c));
     if (had) return go('s/' + id + '/order/' + had.e.id); if (!v) { toast(c + ' is not in HangPopok any more.', true); return go('s/' + id) }
     Object.assign(n, {d: v.d, dt: 1, hp: [c], L: [...v.P].map(([p, r]) => { const m = M.get(p) || {}; return {p, q: r.q, u: m.u == null ? '' : m.u, c: m.c == null ? '' : m.c} })});
-  } else if (k !== 'new') { const e = (s.eo || {})[k]; if (!e) return go('s/' + id); Object.assign(n, {id: k, d: e.d, d0: e.d, dt: 1, no: e.no || '', L: oCl(e.L), hp: e.hp || null, nx: e.nx || [], by: e.by, at: e.at}) }
+  } else if (k.slice(0, 3) === 'po-') {
+    if (!poOk || (!X.recv && !X.err)) return wait(); const had = eoL(s).find(e => e.po === k.slice(3)), o = POA.get(k.slice(3)); if (had) return go('s/' + id + '/order/' + had.id); if (!o || o.st !== 'ordered') { toast('This PO is not open in the Order app any more.', true); return go('s/' + id) }
+    Object.assign(n, {d: poD(o), dt: 1, no: 'PO ' + o.no, po: o.id, L: poLn(o).map(l => { const m = M.get(l.p); if (m) return {p: l.p, q: l.q, u: m.u, c: m.c}; n.cost = 1; return l })});
+  } else if (k !== 'new') { const e = (s.eo || {})[k]; if (!e) return go('s/' + id); Object.assign(n, {id: k, d: e.d, d0: e.d, dt: 1, no: e.no || '', L: oCl(e.L), hp: e.hp || null, nx: e.nx || [], po: e.po || '', by: e.by, at: e.at}) }
   else { const w = J(lsG(oDk(id)) || '', null); if (w && Array.isArray(w.L) && w.L.length) Object.assign(n, {no: w.no || '', d: w.dt ? w.d : td, dt: w.dt || 0, L: oCl(w.L), hp: w.hp || null, nx: w.nx || [], back: 1}) }
   OF = n; ofIs = key; oS1 = []; drawOrd(s);
 }
 function drawOrd(s) {
   const last = OF.id || OF.L.length ? null : [...SCH.values()].filter(x => norm(x.sup) === norm(s.sup)).flatMap(eoL).sort((a, b) => (b.at || 0) - (a.at || 0))[0];
   $('#lOrd').innerHTML = '<a class="nx-bk" href="#s/' + esc(s.id) + '">' + ic('car') + 'Back</a><header class="hd"><div><h1>' + (OF.id ? 'Order ' + esc(OF.no || dm(OF.d)) : 'Enter order') + '</h1><span class="km">' + (OF.id ? 'កែការបញ្ជាទិញ' : 'បញ្ចូលការបញ្ជាទិញ') + ' · ' + esc(s.n) + '</span></div></header>' +
-    '<form id="oF" autocomplete="off" novalidate><div class="nx-oe2"><div>' + (OF.back ? '<div class="nx-obk"><span>Your order from before is still here. It is not saved yet.</span><button type="button" class="btn sm" data-oc>Start again</button></div>' : '') +
+    '<form id="oF" autocomplete="off" novalidate><div class="nx-oe2"><div>' + (OF.po && !OF.id ? '<div class="nx-obk"><span><b>From the Order app.</b> ' + (OF.cost ? 'The price is the last cost in HangPopok, after discount. Check quantity and price with the company’s order, then press Save.' : 'Check quantity and price with the company’s order, then press Save.') + '</span></div>' : '') + '<div id="oW"></div>' + (OF.back ? '<div class="nx-obk"><span>Your order from before is still here. It is not saved yet.</span><button type="button" class="btn sm" data-oc>Start again</button></div>' : '') +
     '<section class="card nx-op"><div class="fr"><label class="fld">Order no.<input class="in" name="no" maxlength="40" value="' + esc(OF.no) + '" placeholder="SO007642"></label><label class="fld">Date<input class="in" type="date" name="d" required max="' + addD(s.to, 60) + '" value="' + OF.d + '"><small id="oDh"></small></label></div></section>' +
     '<section class="card nx-op"><h2>Products<span class="km">ទំនិញ</span></h2><div id="oL"></div><div class="nx-oq" id="oQw"><div class="qs">' + ic('search') + '<input id="oQ" type="search" enterkeyhint="done" placeholder="Add a product: type its name" aria-label="Add a product" role="combobox" aria-expanded="false" aria-controls="oG"></div><div class="nx-og" id="oG" role="listbox" hidden></div></div>' +
     (last ? '<button type="button" class="btn sm nx-ocp" data-ol>' + ic('copy', 15) + 'Copy the last order' + (last.no ? ' (' + esc(last.no) + ')' : '') + '</button>' : '') + '</section>' +
@@ -2124,11 +2151,18 @@ function oSum() {
 }
 /* the same order in HangPopok */
 function oFind(s) {
-  const A = hpV(s); if (OF.hp && OF.hp.length) return {V: A.filter(v => OF.hp.includes(v.c)), how: 'hand', no: OF.hp.filter(c => !A.some(v => v.c === c))};
-  const used = new Set(), O = eoL(s).filter(e => e.id !== OF.id); eoMatch(s, eoL(s)).forEach((m, id) => { if (id !== OF.id && m.how !== 'ask') m.V.forEach(v => used.add(v.c)) }); O.forEach(e => (e.hp || []).forEach(c => used.add(c)));
+  const A = hpV(s), used = new Set(), O = eoL(s).filter(e => e.id !== OF.id); eoMatch(s, eoL(s)).forEach((m, id) => { if (id !== OF.id) m.V.forEach(v => used.add(v.c)) }); O.forEach(e => (e.hp || []).forEach(c => used.add(c)));
   const d0 = OF.dt ? OF.d || OF.d0 : OF.d0, near = A.filter(v => !used.has(v.c) && Math.abs(daysBetween(d0, v.d)) <= 75), full = OF.L.length && OF.L.every(l => oN(l.q) > 0);
-  const B = full ? near.filter(v => !OF.nx.includes(v.c)).map(v => ({v, z: eoSim(OF.L, v), g: Math.abs(daysBetween(d0, v.d))})).filter(x => x.z >= .49).sort((a, b) => b.z - a.z || a.g - b.g)[0] : null;
-  return {V: B ? [B.v] : [], how: B ? B.z === 1 ? 'auto' : 'ask' : '', no: [], near};
+  const hand = OF.hp && OF.hp.length ? OF.hp : [], V = A.filter(v => hand.includes(v.c)), no = hand.filter(c => !A.some(v => v.c === c)), B = full && !no.length ? near.filter(v => !OF.nx.includes(v.c) && !hand.includes(v.c)).map(v => ({v, g: daysBetween(d0, v.d)})).filter(x => x.g >= (OF.po ? 0 : OF.dt ? -10 : -75)) : [];
+  /* an old stock order is only asked about when most quantities are the same too: shops order the same products again and again */
+  const like = v => { const n = OF.L.filter(l => { const r = v.P.get(l.p); return r && Math.abs(r.q - oN(l.q)) < .01 }).length; return n / (OF.L.length + v.P.size - OF.L.filter(l => v.P.has(l.p)).length) >= .7 };
+  const e1 = eoBest(OF.L, V, B, 1), e2 = e1.length ? e1 : eoBest(OF.L, V, B, 2), q = e2.length ? [] : eoBest(OF.L, V, B.filter(x => x.g >= -10 || like(x.v)), 3);
+  if (hand.length) return {V: V.concat(e2), how: 'hand', no, near, q: q[0]}; return e2.length ? {V: e2, how: 'auto', no, near} : q.length ? {V: [q[0]], how: 'ask', no, near} : {V: [], how: '', no, near};
+}
+/* the same order typed before, or waiting in the Order app: it must not be typed twice */
+function oTwin(s) {
+  const as = L => ({P: new Map(L.map(l => [l.p, {q: oN(l.q), a: 0}])), a: 0}), M = eoMatch(s, eoL(s)), near = d => OF.d && Math.abs(daysBetween(OF.d, d)) <= 7, al = L => OF.L.length > 1 && (eoSim(OF.L, as(L)) >= .49 || OF.L.every(l => L.some(x => x.p === l.p)));
+  const e = eoL(s).filter(x => x.id !== OF.id && !M.get(x.id).V.length && near(x.d) && al(x.L)), p = OF.po ? [] : poL(s).filter(x => near(x.d) && al(x.L)); return {e, p};
 }
 function oHp() {
   clearTimeout(oT); if (!OF || !$('#oH')) return; const s = SCH.get(OF.sid), h = $('#oH'), f = oF1 = oFind(s), v = f.V[0], has = !!(X.recv && supIx(s.sup).length); h.hidden = !has || !OF.L.length;
@@ -2138,14 +2172,16 @@ function oHp() {
   const l1 = v => '<b>' + esc(v.c) + '</b> · ' + dY(v.d) + ' · ' + usd(v.a), t = '<h2>In HangPopok<span class="km">នៅក្នុង HangPopok</span></h2>', bn = (k, l, c) => '<button type="button" class="btn sm' + (c || '') + '" data-oh="' + k + '">' + l + '</button>';
   if (f.how === 'ask') h.innerHTML = t + '<p>Some products are the same as ' + l1(v) + '. Is it the same order?</p><div class="nx-obs">' + bn('no', 'No, another order') + bn('yes', 'Yes, the same', ' pri') + '</div>';
   else if (f.how) { const c = eoCmp(OF.L, f.V), bad = c.bad, w = c.qty || c.no || c.ex.length;
-    h.innerHTML = t + '<p>' + (f.V.length ? f.V.map(l1).join('<br>') : f.no.map(esc).join(', ')) + '</p>' + (f.V.length && c.P.size && [...c.P.values()].some(x => x.t) || w ? '<span class="pill p-' + (bad ? 'now' : w ? 'near' : 'ok') + '"><i></i>' + (bad ? Math.abs(c.df) < 1 ? 'Price is different' : 'HangPopok is ' + usd(Math.abs(c.df)) + ' too ' + (c.df > 0 ? 'high' : 'low') : w ? c.qty && !c.no && !c.ex.length ? 'Quantity is different' : 'Products are different' : 'Same price') + '</span>' : '') +
+    h.innerHTML = t + '<p>' + (f.V.length ? f.V.map(l1).join('<br>') : f.no.map(esc).join(', ')) + '</p>' + (f.V.length && c.P.size && [...c.P.values()].some(x => x.t) || w ? '<span class="pill p-' + (bad ? 'now' : w ? 'near' : 'ok') + '"><i></i>' + (bad ? Math.abs(c.df) < 1 ? 'Price is different' : 'HangPopok is ' + usd(Math.abs(c.df)) + ' too ' + (c.df > 0 ? 'high' : 'low') : c.part ? 'Only a part is in HangPopok' : w ? c.qty && !c.no && !c.ex.length ? 'Quantity is different' : 'Products are different' : 'Same price') + '</span>' : '') +
       (c.ex.length ? '<p class="mut">Only in HangPopok: ' + c.ex.map(p => esc(itOf(p).name)).join(', ') + '</p>' : '') + '<p class="mut">Your order counts. The stock order in HangPopok is not counted again.</p><div class="nx-obs">' + bn(f.how === 'hand' ? 'pick' : 'no', f.how === 'hand' ? 'Change' : 'Not the same order') + '</div>' }
   else h.innerHTML = t + '<p>Not in HangPopok yet. Your order counts now. When the stock order comes, the app finds it and counts it only once.</p>' + (f.near && f.near.length ? '<div class="nx-obs">' + bn('pick', 'It is there, let me choose') + '</div>' : '');
+  if (f.q) h.innerHTML += '<p style="margin-top:14px">' + l1(f.q) + ' may be the other part. Is it?</p><div class="nx-obs">' + bn('no2', 'No') + bn('yes2', 'Yes, the other part', ' pri') + '</div>';
+  { const w = f.V.length && f.how !== 'ask' ? {e: [], p: []} : oTwin(s), nm = w.p.map(x => 'PO ' + x.o.no + ' in the Order app').concat(w.e.map(x => (x.no || 'the order') + ' of ' + dm(x.d))); $('#oW').innerHTML = nm.length ? '<div class="nx-obk w"><span><b>Is this another order?</b> ' + nm.map(esc).join(' and ') + (nm.length > 1 ? ' have' : ' has') + ' the same products. Do not type one order twice.</span></div>' : '' }
   /* under every product: its price in HangPopok */
   const c = f.how && f.how !== 'ask' && f.V.length ? eoCmp(OF.L, f.V) : null;
-  document.querySelectorAll('#oL .nx-ol').forEach((el, i) => { const l = OF.L[i], x = l && c ? c.P.get(l.p) : null, em = el.querySelector('em'); em.className = !x || !x.t ? '' : x.b ? 'hr' : x.qd ? 'ha' : 'hg'; em.textContent = !l || !c ? '' : !x ? 'Not in this stock order' : 'HangPopok: ' + usd(x.u) + ' each' + (x.qd ? ', ' + nf(x.q) + ' pcs' : '') + (x.b ? x.up ? ', too high' : ', too low' : '') });
+  document.querySelectorAll('#oL .nx-ol').forEach((el, i) => { const l = OF.L[i], x = l && c ? c.P.get(l.p) : null, em = el.querySelector('em'); em.className = !x || !x.t ? '' : x.b ? 'hr' : x.qd ? 'ha' : 'hg'; em.textContent = !l || !c ? '' : !x ? c.part ? 'Not in HangPopok yet' : 'Not in this stock order' : 'HangPopok: ' + usd(x.u) + ' each' + (x.qd ? ', ' + nf(x.q) + ' pcs' : '') + (x.b ? x.up ? ', too high' : ', too low' : '') });
 }
-function oDraft() { if (OF.id || /\/hp-/.test(ofIs)) return; if (OF.L.length || OF.no) lsS(oDk(OF.sid), JSON.stringify({no: OF.no, d: OF.d, dt: OF.dt, L: oCl(OF.L), hp: OF.hp, nx: OF.nx})); else oDrop(OF.sid) }
+function oDraft() { if (OF.id || /\/(hp|po)-/.test(ofIs)) return; if (OF.L.length || OF.no) lsS(oDk(OF.sid), JSON.stringify({no: OF.no, d: OF.d, dt: OF.dt, L: oCl(OF.L), hp: OF.hp, nx: OF.nx})); else oDrop(OF.sid) }
 const oDrop = id => { try { localStorage.removeItem(oDk(id)) } catch (e) {} };
 const oErr = (m, el) => { $('#oE').textContent = m; $('#oE').hidden = false; toast(m, true); if (el) { el.focus(); el.scrollIntoView({block: 'center'}) } };
 const oIn = (i, k) => $('#oL [data-l="' + i + '"][data-k="' + k + '"]');
@@ -2185,7 +2221,7 @@ $('#lOrd').addEventListener('click', async e => {
   if (t.dataset.od != null) { OF.L.splice(+t.dataset.od, 1); oLn(); oHp(); return oDraft() }
   if (t.dataset.ol != null) { OF.L = oCl(OF.last || []); t.remove(); oLn(); oHp(); return oDraft() }
   if (t.dataset.oc != null) { oDrop(OF.sid); OF = null; ofIs = ''; return openOrd(s.id, 'new') }
-  if (t.dataset.oh) { const k = t.dataset.oh; if (k === 'pick') return oPick(s); if (k === 'yes') OF.hp = [oF1.V[0].c]; else OF.nx = OF.nx.concat(oF1.V[0].c); oHp(); oSum(); return oDraft() }
+  if (t.dataset.oh) { const k = t.dataset.oh; if (k === 'pick') return oPick(s); if (k === 'yes') OF.hp = [oF1.V[0].c]; else if (k === 'yes2') OF.hp = oF1.V.map(v => v.c).concat(oF1.q.c); else if (k === 'no2') OF.nx = OF.nx.concat(oF1.q.c); else if (oF1.V.length > 1) OF.nx = OF.nx.concat(oF1.V.map(v => v.c)); else OF.nx = OF.nx.concat(oF1.V[0].c); oHp(); oSum(); return oDraft() }
   if (t.dataset.ox != null) { const id = OF.id, v = await ask('Delete this order?', 'It is removed for everyone. The stock order in HangPopok then counts again.', [{v: 1, label: 'Delete', cls: 'dang'}, {v: 0, label: 'Cancel'}]); if (!v) return; OF = null; ofIs = ''; view = 'det'; go('s/' + s.id); saveS(SCH.get(s.id), {eo: {[id]: null}}); toast('Order deleted') }
 });
 /* choose the stock orders by hand: one order can also arrive in two parts */
@@ -2204,9 +2240,11 @@ $('#lOrd').addEventListener('submit', async e => {
   if (oOld(s, OF.d) && !(cur && cur.d === OF.d)) return oErr('HangPopok only sends stock orders from ' + dmy(X.recv.from) + '. For an older month, type the company’s number in More details.', $('#oF').d);
   const no = OF.no.trim(), k = numK(no), du = k.length > 2 && eoL(s).find(x => x.id !== OF.id && numK(x.no) === k); if (du) return oErr('Order ' + no + ' is already typed (' + dY(du.d) + ').', $('#oF').no);
   const f = oFind(s), o0 = OF; if (f.how === 'ask') { oHp(); return oErr('Is it the same order as ' + f.V[0].c + '? Press Yes or No.', $('#oH [data-oh=yes]')) }
+  /* one of the two comes from the Order app: ask, because it is easily the same order */
+  if (!f.V.length && !OF.id) { const w = oTwin(s), z = w.p.length ? 'PO ' + w.p[0].o.no + ' in the Order app' : OF.po && w.e.length ? w.e.map(x => x.no || 'the order of ' + dm(x.d)).join(' and ') : ''; if (z && !(await ask('Is this another order?', z + (OF.po && w.e.length > 1 ? ' have' : ' has') + ' the same products. If it is the same order, it would count twice.', [{v: 1, label: 'Yes, another order', cls: 'pri'}, {v: 0, label: 'No, go back'}]))) return; if (OF !== o0) return }
   const m = oMon(s); if (!m && !(await ask('This date is outside the scheme', 'The order is saved, but it does not count in ' + s.n + ' (' + perTx(s) + ').', [{v: 1, label: 'Save anyway', cls: 'pri'}, {v: 0, label: 'Change the date'}]))) return; if (OF !== o0) return;
-  const now = Date.now(), id = OF.id || nid(), hp = f.how === 'hand' || f.how === 'auto' ? OF.hp || f.V.map(v => v.c) : null, v = {d: OF.d, no: no || null, L: L.map(l => ({p: l.p, q: oN(l.q), u: Math.round(oN(l.u) * 1e4) / 1e4, c: Math.round(oN(l.c) * 1e4) / 1e4})), hp, nx: OF.nx.length ? OF.nx : null};
-  Object.assign(v, cur ? {ub: uid(), ut: now} : {by: uid(), ui: myId(), at: now}); if (!OF.id && !/\/hp-/.test(ofIs)) oDrop(s.id); const n = eoTot(L).n;
+  const now = Date.now(), id = OF.id || nid(), hp = f.how === 'hand' || f.how === 'auto' ? f.no.concat(f.V.map(v => v.c)) : null, v = {d: OF.d, no: no || null, L: L.map(l => ({p: l.p, q: oN(l.q), u: Math.round(oN(l.u) * 1e4) / 1e4, c: Math.round(oN(l.c) * 1e4) / 1e4})), hp, nx: OF.nx.length ? OF.nx : null, po: OF.po || null};
+  Object.assign(v, cur ? {ub: uid(), ut: now} : {by: uid(), ui: myId(), at: now}); if (!OF.id && !/\/(hp|po)-/.test(ofIs)) oDrop(s.id); const n = eoTot(L).n;
   OF = null; ofIs = ''; view = 'det'; go('s/' + s.id); saveS(SCH.get(s.id) || s, {eo: {[id]: v}}); toast(usd(n) + ' saved' + (m ? ', counts in ' + mLab(m) : ''));
 });
 
@@ -2431,6 +2469,7 @@ async function loadBuy(m) { const d = await fdb.collection('pos').doc('buy').get
 const pErr = e => { X.err = e && e.code === 'permission-denied' ? 'This user cannot read the POS data.' : (e && e.message) || 'Unknown error'; later() };
 
 async function loadRecv(m) { const d = await fdb.collection('pos').doc('recv').get(); if (d.exists) { const x = d.data(), j = J(x.j, null); if (j) { X.recv = {s: j.s || [], v: j.v || [], n: j.n || {}, from: x.from || '2000-01-01'}; kSet('recv', {at: m.recvAt, R: X.recv}) } } recvAt = m.recvAt; dirty() }
+let poOk = false;
 async function start() {
   un.push(fdb.collection('schemes').onSnapshot(q => { SCH = new Map(q.docs.map(d => [d.id, Object.assign(d.data(), {id: d.id})])); schOk = true; dirty(); snap(); later() }, e => { schOk = true; dErr(e); later() }));
   const [p, s, b, r] = await Promise.all([kGet('prods'), kGet('sales'), kGet('buy'), kGet('recv')]);
@@ -2441,6 +2480,7 @@ async function start() {
     try { const j = []; if (m.prodAt && m.prodAt !== prodAt) j.push(loadProds(m)); if (m.salesAt && m.salesAt !== salesAt) j.push(loadSales(m)); if (m.buyAt && m.buyAt !== buyAt) j.push(loadBuy(m)); if (m.recvAt && m.recvAt !== recvAt) j.push(loadRecv(m)); await Promise.all(j) } catch (e) { pErr(e) }
     snap(); later();
   }, pErr));
+  if (mayEo()) un.push(fdb.collection('orders').where('st', 'in', ['ordered', 'cancel']).onSnapshot(q => { POA = new Map(q.docs.map(d => [d.id, Object.assign(d.data(), {id: d.id})])); poOk = true; dirty(); later() }, () => { poOk = true; later() }));
   un.push(fdb.collection('order').doc('products').onSnapshot(d => { PR = d.exists ? d.data().p || {} : {}; dirty(); later() }, () => {}));
 }
 /* shops this user may see */
