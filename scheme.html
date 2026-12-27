@@ -1401,11 +1401,13 @@ const inDays = n => n === 0 ? 'today' : 'in ' + pl(n, 'day');
 /* the groups of the list: pinned first, then by status */
 const LGR = [['pin', 'Pinned'], ['slow', ...TAG.slow], ['nodata', ...TAG.nodata], ['ok', ...TAG.ok], ['hit', ...TAG.hit], ['next', ...TAG.next], ['end', 'Ended']];
 const grOf = x => isPin(x.s) ? 'pin' : x.o.st === 'run' ? x.o.tag : x.o.st;
+/* a finished month was below its target: then the company may not pay, even when the total is reached */
+const lowM = o => o.missed.some(m => m.t > 0);
 function topH(A0) {
-  const R = A0.filter(x => inSt(x.o, 'soon')), mx = R.reduce((a, x) => Math.max(a, x.o.days), 0), same = R.every(x => x.o.days === mx), C = R.filter(x => x.o.left > 0 && x.o.V > 0).sort((a, b) => ratio(b.o) - ratio(a.o)).slice(0, 2);
+  const R = A0.filter(x => inSt(x.o, 'soon')), mx = R.reduce((a, x) => Math.max(a, x.o.days), 0), same = R.every(x => x.o.days === mx), C2 = R.filter(x => x.o.left > 0 && x.o.V > 0).sort((a, b) => ratio(b.o) - ratio(a.o)).slice(0, 2), C = C2.filter(x => !lowM(x.o));
   const due = sumA(A0, x => x.o.due), nd = sumA(A0, x => x.o.nDue), nl = sumA(A0, x => x.o.nLate), nc = sumA(A0, x => x.o.nCheck), one = R.length === 1;
   return '<section class="nx-end"><div><h2>' + (R.length ? pl(R.length, 'scheme') + (one ? ' ends ' : ' end ') + (same ? inDays(mx) : 'within ' + pl(mx, 'day')) : 'No scheme ends soon') + '</h2><span class="km">ជិតផុតកំណត់</span><p>' +
-    (R.length ? (one ? 'It has not reached its target yet.' : 'Not reached yet.') + (C.length === 2 && R.length > 2 ? ' These two are the closest.' : C.length === 1 && !one ? ' This one is the closest.' : '') : 'Nothing that still needs buying ends in the next ' + SOON + ' days.') + '</p>' +
+    (R.length ? (one ? 'It has not reached its target yet.' : 'Not reached yet.') + (C.length < C2.length ? '' : C.length === 2 && R.length > 2 ? ' These two are the closest.' : C.length === 1 && !one ? ' This one is the closest.' : '') : 'Nothing that still needs buying ends in the next ' + SOON + ' days.') + '</p>' +
     (R.length ? '<button type="button" class="nx-ln" data-k="soon">' + (F.st === 'soon' ? 'Show all running' : one ? 'Show it' : 'Show these ' + R.length) + ic('arr') + '</button>' : '') + '</div>' +
     C.map(({s, o}) => { const f = fullTx(o); return '<button type="button" class="nx-mc" data-s="' + esc(s.id) + '"><span>' + esc(s.n) + '</span><b>Buy ' + vt(o.C, o.left) + ' more</b>' + (f !== '–' ? '<small>to get the ' + esc(f) + ' reward</small>' : '') + '</button>' }).join('') + '</section>' +
     '<section class="nx-rc"><h2>Rewards to collect<span class="km">ត្រូវទទួល</span></h2><b>' + usx(due) + '</b><small>' + (nd || nc ? [nd ? pl(nd, 'reward') : '', nl ? nl + ' late' : '', nc ? nc + ' to check' : ''].filter(Boolean).join(' · ') : 'nothing now') + '</small>' + (ACC.has('rewards') ? '<button type="button" class="nx-ln" data-k="due">See rewards' + ic('arr') + '</button>' : '') + '</section>';
