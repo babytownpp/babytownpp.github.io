@@ -1144,7 +1144,7 @@ b.v:has(+.cc){display:inline!important}.cc span{user-select:text}.nx-ol .cc,.sod
 .nx-pf .qs input{height:44px;padding-left:42px;border-color:var(--nL);font-size:15px;color:var(--nI)}.nx-pf .qs .i{left:14px;width:18px;height:18px;margin-top:-9px}
 .nx-pf .plr{min-height:52px;padding:8px 16px;font-size:14.5px;color:var(--nI)}.nx-pf .plr input{flex:none;width:18px;height:18px}.nx-pf .plr em{font-size:13.5px;color:var(--nM)}.nx-pf .plr small{display:block;font-size:13px}.nx-pf .pll .mut{margin:0;padding:16px;font-size:14px}.nx-pf .pll .mut .km{display:block}
 .nx-pf #pO{margin-top:18px}.nx-pf .bn1 .h b{line-height:1.5}.nx-pf .bn1 .h .km{display:inline}
-.nx-pe{display:flex;align-items:center;gap:10px 16px;margin:12px 0 0;padding:12px 14px 12px 16px;border-radius:12px;background:var(--nTs)}.nx-pe p{flex:1;margin:0;font-size:14.5px;line-height:1.6}.nx-pe .btn{flex:none;background:#fff;border-color:transparent}.bn1 .h+.nx-pe{margin-top:0}
+.nx-pe{display:flex;align-items:center;gap:10px 16px;margin:12px 0 0;padding:12px 14px 12px 16px;border-radius:12px;background:var(--nTs)}.nx-pe p,.nx-pe .p{flex:1;margin:0;font-size:14.5px;line-height:1.6}.nx-pe .btn{flex:none;background:#fff;border-color:transparent}.bn1 .h+.nx-pe{margin-top:0}
 .nx-pq{margin-top:4px}.fr+.nx-pq{margin-top:16px}.nx-pq b{display:block;margin-bottom:8px;font-size:14px;font-weight:600}.nx-pq b .km{display:inline!important;margin-left:8px;font-weight:500;color:var(--nM)}
 .nx-ph{padding-bottom:22px}.nx-ph .nx-h3{margin-bottom:0}.nx-pe .km{display:block;font-size:13.5px;line-height:1.7;color:var(--nM)}
 @media(max-width:900px){
@@ -1156,6 +1156,7 @@ b.v:has(+.cc){display:inline!important}.cc span{user-select:text}.nx-ol .cc,.sod
 @media(max-width:760px){.nx-ph h2 .km,.nx-pt .nx-ch h2 .km{display:block;margin-left:0}.nx-pe{flex-wrap:wrap}.nx-pe p{flex-basis:100%}.nx-pe .btn{width:100%}.nx-ph .nx-h3{margin-bottom:0}.nx-ty>div{grid-template-columns:minmax(0,1fr);gap:10px}.nx-pt .r{padding:15px 16px}.nx-pc .cs{padding:2px 16px 16px}.nx-pc .btn.sm{min-height:44px}.nx-pf .plr{flex-wrap:wrap;gap:4px 12px}.nx-pf .plr>span{flex:1 1 calc(100% - 40px)}.nx-pf .plr em{margin-left:30px;white-space:normal}
   .nx-pf .bn1 .fld:has([data-k=l]),.nx-pf .bn1 .fld:has([data-k=u]){grid-column:auto}.nx-pf .bn1 .fld:has([data-k=l]){grid-column:1/-1}.nx-pf .bn1 .fld:has([data-k=fu]){grid-column:auto!important}.nx-pf .bn1 .fld:has([data-k=u]){grid-column:auto!important}}
 .nx-rl .nx-no{margin:0;font-size:14px;color:var(--nM)}.nx-no .km{display:block;font-size:13px}
+.nx-pe ul{margin:4px 0 6px;padding-left:20px}.nx-pe li{font-weight:700}
 </style>
 <link rel="icon" type="image/png" href="img/bunny.png">
 </head>
@@ -1566,7 +1567,8 @@ const tagH = o => '<span class="pill p-' + (PTG[o.tag] || o.tag) + '"><i></i>' +
 const giftTx = b => (b.q ? n1(+b.q) + ' ' : '') + (b.g || 'free goods');
 const tierF = b => v => b.by === 'a' ? usx(+v) : b.by === 'p' ? n1(+v) + '% of target' : n1(+v) + ' ctn';
 const tierV = (b, x) => b.k === 'pct' ? n1(+x.v) + '%' : b.k === 'gift' ? n1(+x.v) + ' ' + (b.g || 'free goods') : usx(+x.v);
-const tierTx = b => 'Steps: ' + (stepsOf(b).map(x => tierF(b)(x.f) + ' → ' + tierV(b, x)).join(', ') || 'none yet') + (b.k === 'pct' ? ' (of purchases)' : '');
+const tierRg = (b, km) => { const S = stepsOf(b), n = v => b.by === 'a' ? usx(+v) : b.by === 'p' ? n1(+v) + '%' : n1(+v), u = b.by === 'q' ? km ? ' កេស' : ' ctn' : b.by === 'p' ? km ? ' នៃគោលដៅ' : ' of target' : ''; return S.map((x, i) => { const y = S[i + 1], f = +x.f; return (km ? !y ? (f > 0 ? n(f) + u + ' ឡើងទៅ' : 'គ្រប់ចំនួន') : f > 0 ? n(f) + ' ដល់ក្រោម ' + n(y.f) + u : 'ក្រោម ' + n(y.f) + u : !y ? (f > 0 ? n(f) + u + ' or more' : 'any size') : f > 0 ? n(f) + ' to under ' + n(y.f) + u : 'under ' + n(y.f) + u) + ': ' + tierV(b, x) }) };
+const tierTx = b => b.when === 'n' ? tierRg(b).join(', ') || 'no steps yet' : 'Steps: ' + (stepsOf(b).map(x => tierF(b)(x.f) + ' → ' + tierV(b, x)).join(', ') || 'none yet') + (b.k === 'pct' ? ' (of purchases)' : '');
 /* goods of a reward: free goods, or the goods of the step reached */
 const goodsTx = (b, x) => b.t !== 'tier' ? giftTx(b) : x && x.tr && x.tr.on ? tierV(b, x.tr.on) : 'goods by step';
 const amtTx = b => b.t === 'tier' ? tierTx(b) : b.t === 'pct' ? (+b.v || 0) + '% of purchases' : b.t === 'ctn' ? usx(+b.v || 0) + ' per carton' + (+b.b ? ' above ' + n1(+b.b) : '') : b.t === 'gift' ? giftTx(b) : usx(+b.v || 0);
@@ -1636,7 +1638,7 @@ function renderList() {
         '<td class="c-e" title="' + perTx(s) + '"><b>' + dayTx(o) + '</b><small>' + dY(o.st === 'next' ? s.from : o.end) + '</small></td>' +
         (isPm(s) ? '<td class="c-p pm" colspan="2"><b>Given ' + pl(pmN(o), 'time') + '</b><small>' + esc(pmBy(o)) + '</small></td><td class="c-r n" data-l="Company owes us"><b>' + esc(o.tag === 'pok' ? usx(0) : pmOpen(o)) + '</b><small>' + (o.gotSum > .004 ? usx(o.gotSum) + ' paid back' : 'the company owes us') + '</small></td>' : '<td class="c-p"><div class="nx-fg"><b>' + (o.known ? vt(o.C, o.V) : '–') + '</b><span>of ' + vt(o.C, o.T) + '</span><em>' + pctTx(o) + '</em></div>' + barH(o) + '</td>' +
         '<td class="c-l n" data-l="Left to buy"><b' + (o.T && !o.left ? ' class="ok"' : '') + '>' + (!o.T ? '–' : o.left ? vt(o.C, o.left) : 'Done') + '</b></td>' +
-        '<td class="c-r n" data-l="Reward at target"><b>' + fullTx(o) + '</b><small>' + (o.known || o.now ? usx(o.now) + ' now' : 'none yet') + '</small></td>') +
+        '<td class="c-r n" data-l="Reward at target"><b>' + (!o.T && o.now > o.full ? usx(o.now) : fullTx(o)) + '</b><small>' + (o.known || o.now ? usx(o.now) + ' now' : 'none yet') + '</small></td>') +
         '<td class="c-x"><button type="button" class="pin" data-pin="' + esc(s.id) + '" aria-pressed="' + pn + '" title="' + pt + '" aria-label="' + pt + ': ' + esc(s.n) + '">' + ic('pin') + '</button></td></tr>' }).join('') + '</tbody>' }).join('');
 }
 $('#lSt').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b) { F.st = b.dataset.st; renderList() } });
@@ -1716,10 +1718,10 @@ function heroS(s, o) {
   const C = o.C, L = !o.T ? ['Bought', 'ទិញបាន', o.known ? vt(C, o.V) : '–', dayTx(o), ''] : o.st === 'next' ? ['Target', 'គោលដៅ', vt(C, o.T), 'Starts on ' + dY(s.from), ''] : !o.known ? ['Left to buy', 'នៅខ្វះ', vt(C, o.T), 'No purchases yet', ''] :
     o.hit ? ['Bought', 'ទិញបាន', vt(C, o.V) + ' <em>of ' + vt(C, o.T) + '</em>', mg ? 'Total reached, but ' + mLab(o.cur) + ' still needs ' + vt(C, o.cur.t - o.cur.v) : o.st === 'run' && !o.steps.length ? 'Target reached. You can stop buying.' : 'Target reached', mg ? 'am' : 'ok'] : o.st === 'end' ? ['Missed by', 'ខ្វះ', vt(C, o.left), 'Ended ' + dY(o.end), ''] : ['Left to buy', 'នៅខ្វះ', vt(C, o.left), 'by ' + dY(o.end) + ' · ' + (o.days ? pl(o.days, 'day') + ' left' : 'last day'), o.days <= SOON ? 'am' : ''];
   const bar = barH(o);
-  return '<section class="nx-hs"><div class="nx-h3"><div><h2>' + L[0] + '<span class="km">' + L[1] + '</span></h2><b>' + L[2] + '</b><small class="' + L[4] + '">' + L[3] + '</small></div>' +
-    '<div><h2>Reward now</h2><b>' + (o.known || o.now ? usx(o.now) : '–') + '</b></div><div><h2>Reward at target</h2><b>' + fullTx(o) + '</b></div></div>' +
+  return '<section class="nx-hs' + (o.T ? '' : ' nx-ph') + '"><div class="nx-h3"><div><h2>' + L[0] + '<span class="km">' + L[1] + '</span></h2><b>' + L[2] + '</b><small class="' + L[4] + '">' + L[3] + '</small></div>' +
+    '<div><h2>Reward now</h2><b>' + (o.known || o.now ? usx(o.now) : '–') + '</b></div>' + (o.T ? '<div><h2>Reward at target</h2><b>' + fullTx(o) + '</b></div></div>' : '<div><h2>To collect<span class="km">ត្រូវទារ</span></h2><b>' + usx(o.due) + '</b>' + (o.nDue ? '<small>' + pl(o.nDue, 'claim') + '</small>' : '') + '</div></div></section>') + (!o.T ? '' :
     '<div class="nx-fg"><b>' + (o.known ? vt(C, o.V) : '–') + '</b><span>bought' + (o.T ? ' of ' + vt(C, o.T) : '') + (C && o.A ? ' · worth ' + usx(o.A) : '') + '</span><em>' + pctTx(o) + '</em></div>' + bar +
-    (bar.includes('<u ') && o.known && o.tag !== 'hit' ? '<p><i></i>Where you should be today</p>' : '') + '</section>';
+    (bar.includes('<u ') && o.known && o.tag !== 'hit' ? '<p><i></i>Where you should be today</p>' : '') + '</section>');
 }
 /* bought each month: press a month to see its orders and to type the number of the company. The orders we typed and the stock orders of HangPopok are one list */
 function mcCard(s, o) {
@@ -1776,7 +1778,7 @@ function rwCell(x) {
     const b = x.b, st = x.st, gift = isGift(b), g = goodsTx(b, x), rec = ['claim', 'wait', 'back', 'got'].includes(st), amt = v => gift ? esc(g) : usx(v), t = rec ? gotTx(x) : ['no', 'lost', 'next', 'nodata', 'check'].includes(st) ? amt(x.full) : st === 'run' && gift ? esc(g) : amt(x.now);
     const cond = (b.need === 'x' || b.need === 'y') && ['run', 'won', 'next'].includes(st), act = rec || st === 'no' ? see : get && (st === 'due' || st === 'check' || cond);
     const bt = !act ? null : isMine(x) ? ['Check', ' pri'] : st === 'due' ? x.amt < .005 && !gift ? null : ['Claim', ' nx-o'] : st === 'claim' ? get ? ['Received', ' pri'] : ['Open', ''] : st === 'back' ? get ? ['Fix', ' pri'] : ['Open', ''] : st === 'wait' && x.miss && get ? [x.miss === 'inv' ? 'Add invoice' : 'Add photo', ' pri'] : st === 'check' ? ['Check', ' pri'] : cond ? ['Done?', ''] : ['Open', ''];
-    const k = {got: 'ok', won: 'ok', inv: 'ok', back: 'r', wait: 'a', check: 'a'}[st] || (x.late ? 'r' : ''), tx = x.late ? 'Late since ' + dm(x.cl.d) : st === 'claim' ? payTx(x.cl) : st === 'run' && !gift && x.full > x.now + .004 ? 'Not reached yet, ' + usx(x.full) : st === 'due' ? '' : stTx(x);
+    const k = {got: 'ok', won: 'ok', inv: 'ok', back: 'r', wait: 'a', check: 'a'}[st] || (x.late ? 'r' : ''), tx = x.late ? 'Late since ' + dm(x.cl.d) : st === 'claim' ? payTx(x.cl) : st === 'due' && x.od && x.qf > 0 ? n1(x.qf) + ' ctn' + (b.t === 'tier' && x.tr && x.tr.on && b.k === 'pct' ? ' → ' + tierV(b, x.tr.on) : '') : st === 'run' && !gift && x.full > x.now + .004 ? 'Not reached yet, ' + usx(x.full) : st === 'due' ? '' : stTx(x);
     return '<div class="nx-ce s-' + st + '"><div><small>' + (x.pz ? esc(b.n) + (x.m ? ' · ' + mLab(x.m) : '') : x.od ? dm(x.od.d) + (x.od.c ? ' · ' + esc(x.od.c) : '') : x.m ? mLab(x.m) : b.when === 'i' ? 'On every invoice' : 'At the end') + (x.rest ? ' (rest)' : '') + '</small><b>' + t + '</b>' + (tx ? '<small class="' + k + '">' + tx + '</small>' : '') + '</div>' + (bt ? '<button type="button" class="btn sm' + bt[1] + '" data-cell="' + esc(x.key) + '">' + bt[0] + '</button>' : '') + '</div>'
 }
 /* the rewards: one line for each reward, one box for each month with the next thing to do */
@@ -1929,7 +1931,7 @@ const howR = v => '<div class="nxd-r" role="radiogroup" aria-label="How they pay
 const odK = x => ({d: x.od.d, c: x.od.c || '', q: x.b.t === 'gift' ? +x.b.q || 0 : 0});
 function ordMsg(s, x, a) {
   const b = x.b, g = isGift(b), v = a == null ? r2(x.now) : a, same = Math.abs(v - r2(x.now)) < .005;
-  return s.n + '\nការកម្មង់ / Order: ' + dY(x.od.d) + (x.od.c ? ' · ' + x.od.c : '') + '\nបានទិញ / Bought: ' + (x.qf > 0 ? n1(x.qf) + ' ctn · ' : '') + usd(x.a) + '\n' + (b.n || 'រង្វាន់ / Reward') + ': ' + (g ? giftTx(b) : (same && b.t === 'pct' ? n1(+b.v) + '% × ' + usd(x.a) + ' = ' : same && b.t === 'ctn' && !+b.b ? n1(x.w) + ' ctn × ' + usx(+b.v) + ' = ' : '') + usd(v)) + '\n' + (g ? 'សូមផ្តល់ជូនជាមួយការកម្មង់លើកក្រោយ / Please give it with our next order.' : 'សូមកាត់ក្នុងការបង់ប្រាក់លើកក្រោយ / Please take it off our next payment.');
+  return s.n + '\nការកម្មង់ / Order: ' + dY(x.od.d) + (x.od.c ? ' · ' + x.od.c : '') + '\nបានទិញ / Bought: ' + (x.qf > 0 ? n1(x.qf) + ' ctn · ' : '') + usd(x.a) + '\n' + (b.n || 'រង្វាន់ / Reward') + ': ' + (g ? giftTx(b) : (same && b.t === 'pct' ? n1(+b.v) + '% × ' + usd(x.a) + ' = ' : same && b.t === 'tier' && b.k === 'pct' && x.tr && x.tr.on ? tierV(b, x.tr.on) + ' × ' + usd(x.a) + ' = ' : same && b.t === 'ctn' && !+b.b ? n1(x.w) + ' ctn × ' + usx(+b.v) + ' = ' : '') + usd(v)) + '\n' + (g ? 'សូមផ្តល់ជូនជាមួយការកម្មង់លើកក្រោយ / Please give it with our next order.' : 'សូមកាត់ក្នុងការបង់ប្រាក់លើកក្រោយ / Please take it off our next payment.');
 }
 /* step 1: send the message, then type the amount and the pay date the company agrees */
 function dClaim(s, x) {
@@ -2339,13 +2341,14 @@ function benH(b, i) {
     f('Paid', 'បង់ឱ្យពេលណា', sel('when', [['m', 'Every month', 'រាល់ខែ'], ['e', 'Once, at the end', 'ម្តង នៅចុងបញ្ចប់'], ['i', 'Off every invoice', 'កាត់ក្នុងវិក្កយបត្រ'], ['n', 'On the next payment', 'ពេលបង់ប្រាក់លើកក្រោយ']], b.when), pf ? 'bw4' : offAll(b) ? 'bw6' : 'bw3') +
     (offAll(b) ? '' : f('We get it when', 'ទទួលបាន ប្រសិនបើ', sel('need', [['t', b.when === 'm' ? 'The month reaches its target' : 'The total target is reached', b.when === 'm' ? 'ខែនោះទិញដល់គោលដៅ' : 'ទិញសរុបដល់គោលដៅ'], ['m', 'Every month reaches its target', 'គ្រប់ខែទិញដល់គោលដៅ'], ['a', 'Always, no target', 'បានជានិច្ច មិនគិតគោលដៅ'], ['x', 'Another condition', 'លក្ខខណ្ឌផ្សេង'], ['y', 'Target reached + another condition', 'ដល់គោលដៅ + លក្ខខណ្ឌផ្សេង']], b.need), pf ? 'bw4' : 'bw3') +
       (b.need === 'x' || b.need === 'y' ? f('Condition', 'លក្ខខណ្ឌ', inp('c', b.c, 'maxlength="80" placeholder="We pay COD"'), 'bw6') : b.need === 'a' || b.t === 'gift' || b.t === 'tier' ? '' : f('If missed (% of purchases)', 'បើមិនដល់គោលដៅ បាន % នៃការទិញ', inp('lo', b.lo, nm + ' placeholder="0"'), pf ? 'bw2' : 'bw3'))) +
-    (sizeOk(b) ? f('Which orders count', 'រាប់ការកម្មង់ណា', sel('os', [['', 'All orders', 'គ្រប់ការកម្មង់'], ['lt', 'Only under …', 'តែក្រោម …'], ['ge', 'Only from …', 'តែចាប់ពី …']], b.os || ''), b.os ? 'bw2' : 'bw6') + (b.os ? f('Cartons', 'កេស', inp('on', b.on, nm + ' placeholder="1"'), 'bw2') + f('Counted by', 'រាប់តាម', sel('ob', [['o', 'The whole order', 'ការកម្មង់ទាំងមូល'], ['p', 'Each product', 'ទំនិញនីមួយៗ']], b.ob || 'o'), 'bw2') : '') : '') + '</div>' + (byOrd(b) || b.when === 'i' ? '<div class="nx-pe"><p data-be="' + i + '">' + rwEx(b) + '</p></div>' : '') + '</div>';
+    (sizeOk(b) ? f('Which orders count', 'រាប់ការកម្មង់ណា', sel('os', [['', 'All orders', 'គ្រប់ការកម្មង់'], ['lt', 'Only under …', 'តែក្រោម …'], ['ge', 'Only from …', 'តែចាប់ពី …']], b.os || ''), b.os ? 'bw2' : 'bw6') + (b.os ? f('Cartons', 'កេស', inp('on', b.on, nm + ' placeholder="1"'), 'bw2') + f('Counted by', 'រាប់តាម', sel('ob', [['o', 'The whole order', 'ការកម្មង់ទាំងមូល'], ['p', 'Each product', 'ទំនិញនីមួយៗ']], b.ob || 'o'), 'bw2') : '') : '') + '</div>' + (byOrd(b) || b.when === 'i' || b.t === 'tier' ? '<div class="nx-pe"><div class="p" data-be="' + i + '">' + rwEx(b) + '</div></div>' : '') + '</div>';
 }
 /* the order size is asked for rewards that go by order */
 const sizeOk = b => offAll(b) || b.t === 'pct' || b.t === 'ctn';
 /* one example in words under a reward */
 function rwEx(b) {
   const n = +b.on > 0 ? +b.on : 1, lt = b.os === 'lt', a = lt ? 300 : 1000, c = Math.max(b.os === 'ge' ? Math.ceil(n) : 3, 3), v = +b.v || 0, w = b.when === 'n' ? ['on the next payment', 'ពេលបង់ប្រាក់លើកក្រោយ'] : b.when === 'i' ? ['off that invoice', 'ក្នុងវិក្កយបត្រនោះ'] : b.when === 'm' ? ['at the end of the month', 'នៅចុងខែ'] : ['at the end', 'នៅចុងបញ្ចប់'];
+  if (b.t === 'tier' && stepsOf(b).length) return (b.when === 'n' ? 'Every order' : 'Steps') + (b.os ? ', ' + sizeTx(b) : '') + ':<ul>' + tierRg(b).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul><span class="km">' + (b.when === 'n' ? 'រាល់ការកម្មង់៖ ' : '') + esc(tierRg(b, 1).join(' · ')) + '</span>';
   if (b.t === 'tier' ? !stepsOf(b).length : b.t === 'gift' ? !(+b.q > 0) : !(v > 0)) return 'Type the amount to see an example.<span class="km">សូមវាយចំនួន ដើម្បីមើលឧទាហរណ៍។</span>';
   const e = b.t === 'pct' ? ['an order of ' + usx(a) + ' gives ' + usx(a * v / 100), 'កម្មង់ ' + usx(a) + ' បាន ' + usx(a * v / 100)] : b.t === 'ctn' ? ['an order of ' + c + ' cartons gives ' + usx(Math.max(0, c - (+b.b || 0)) * v), 'កម្មង់ ' + c + ' កេស បាន ' + usx(Math.max(0, c - (+b.b || 0)) * v)] : b.t === 'gift' ? lt ? ['every order gives ' + giftTx(b), 'រាល់ការកម្មង់ បាន ' + giftTx(b)] : b.when === 'i' ? ['you get ' + giftTx(b), 'បាន ' + giftTx(b)] : ['an order of ' + c + ' cartons gives ' + n1(b.q * c) + ' ' + (b.g || 'free goods'), 'កម្មង់ ' + c + ' កេស បាន ' + n1(b.q * c) + ' ' + (b.g || '')] : b.t === 'fix' ? ['every order gives ' + usx(v), 'រាល់ការកម្មង់ បាន ' + usx(v)] : ['the steps are counted for every order', 'រាប់ជំហានតាមការកម្មង់នីមួយៗ'];
   return 'Example: ' + (b.os ? sizeTx(b).replace(/^only/, 'only for') + ', ' : '') + '<b>' + esc(e[0]) + '</b> ' + w[0] + '.<span class="km">ឧទាហរណ៍៖ ' + (b.os ? sizeKm(b) + '៖ ' : '') + esc(e[1]) + ' ' + w[1] + '</span>';
@@ -2421,7 +2424,7 @@ $('#lForm').addEventListener('input', e => {
   const t = e.target; if (!FM || (isPm(FM) && pmEv(e))) return;
   if (t.dataset.t != null) { FM.tg[+t.dataset.t] = t.value; fTot(); return fOv() }
   if (t.id === 'fTot') { const n = FM.tg.length, C = FM.unit === 'ctn', v = +t.value || 0, k = C ? Math.floor(v / n) : r2(Math.floor(v / n * 100) / 100); FM.tg = FM.tg.map((_, i) => t.value === '' ? '' : i === n - 1 ? r2(v - k * (n - 1)) : k); document.querySelectorAll('#fT [data-t]').forEach(x => { x.value = FM.tg[+x.dataset.t] }); return fOv() }
-  if (t.dataset.s != null) { FM.ben[+t.dataset.b].s[+t.dataset.s][t.dataset.sk] = t.value; return fOv() }
+  if (t.dataset.s != null) { FM.ben[+t.dataset.b].s[+t.dataset.s][t.dataset.sk] = t.value; const x = $('#fB [data-be="' + t.dataset.b + '"]'); if (x) x.innerHTML = rwEx(FM.ben[+t.dataset.b]); return fOv() }
   if (t.dataset.b != null && t.tagName === 'INPUT') { FM.ben[+t.dataset.b][t.dataset.k] = t.value; const x = $('#fB [data-be="' + t.dataset.b + '"]'); if (x) x.innerHTML = rwEx(FM.ben[+t.dataset.b]); return fOv() }
   if (t.name && ['n', 'sup', 'kw', 'raw'].includes(t.name)) { FM[t.name] = t.value; if (t.name === 'kw') FM.px = {}; if (t.name === 'sup' || t.name === 'kw') { fOv(); fPl() } }
 });
