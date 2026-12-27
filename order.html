@@ -1512,7 +1512,7 @@ const poTot = (o, b) => poSum(o, [b]);
 function msgOf(o) {
   const co = $('#bName').textContent;
   return poOuts(o).map(b => { const L = o.lines.filter(l => +l.q[b] > 0);
-    return [co + ' · ' + b + ' · Order ' + poNo(o, b), o.sup ? 'To: ' + o.sup : '', 'Date: ' + dmy(ymd(o.oat || o.at)), ''].filter((x, i) => x || i === 3).join('\n') + '\n' +
+    return [co + ' · ' + b + ' · Order ' + poNo(o, b), o.sup ? 'To: ' + o.sup : '', 'Date: ' + dmy(ymd(sentT(o))), ''].filter((x, i) => x || i === 3).join('\n') + '\n' +
       L.map((l, i) => (i + 1) + '. ' + l.n + '\n   ' + poBc(o, l) + ' : ' + poQ(+l.q[b], l.k, lU(o, l))).join('\n') + '\n\nTotal: ' + pl(L.length, 'product') + ' · ' + poTot(o, b) + (o.note ? '\nNote: ' + o.note : '') }).join('\n\n----------\n\n');
 }
 async function copyTx(t) {
@@ -1524,13 +1524,17 @@ async function copyTx(t) {
    Prepared by = who created the order (bi); Approved by = the General Manager who pressed Approve (ap: i user, t time). Without an approval nothing about the approver is shown */
 let SIGNS = new Map(), USERS = [];
 const prepOf = o => { if (o.bi) return o.bi; const U = o.st === 'draft' ? USERS.filter(u => u.name === o.by) : []; return U.length === 1 ? U[0].id : '' };
+/* the date on the PO is the day it is sent: today while it is a draft (the picture is made just before sending), then fixed on the day it was marked as ordered */
+const sentT = o => o.st === 'draft' ? Date.now() : o.oat || o.at;
 function signH(o) {
   const P = SIGNS.get(prepOf(o)), A = o.ap && SIGNS.get(o.ap.i);
   if (!P && !A) return '<div class="poSg"><div><span>Prepared by</span></div><div><span>Approved by</span></div></div>';
   const one = (l, s, t) => '<div><h5>' + l + '</h5><div class="sgT">' + (s ? '<b>' + esc(s.n) + '</b><span>' + esc(s.r || '') + '</span><span>Date: <b>' + dmy(ymd(t)) + '</b></span>' : '') + '</div><div class="sgI"><div>' + (s ? '<img src="' + esc(s.d) + '" alt="">' : '') + '</div><span>Signature</span></div></div>';
+  /* every signature shows the PO date, except an approval given after the PO was sent: that shows its own day */
+  const t = sentT(o), ta = o.ap ? Math.max(o.ap.t, t) : t;
   /* one signature alone: the PO is simply issued by that person. "Prepared by" would look as if an approval is missing */
   /* the same person created and approved it: one box, not the same name twice */
-  return '<div class="poSg sg">' + (A && prepOf(o) === o.ap.i ? one('Approved by', A, o.ap.t) : A ? one('Prepared by', P, o.at) + one('Approved by', A, o.ap.t) : one('Issued by', P, o.at)) + '</div>';
+  return '<div class="poSg sg">' + (A && prepOf(o) === o.ap.i ? one('Approved by', A, ta) : A ? one('Prepared by', P, t) + one('Approved by', A, ta) : one('Issued by', P, t)) + '</div>';
 }
 /* one signature stands beside the note, so there is no empty half; two signatures stand under the note */
 function footH(o) {
@@ -1575,12 +1579,12 @@ function poBits(o, b) {
   const per = l => !inP(l) && l.k > 1 ? l.k : 1, up = l => l.c > 0 ? usd(l.c * per(l)) + (mix ? '<br><small>per ' + (per(l) > 1 ? 'carton' : 'piece') + '</small>' : '') : '–';
   const amt = L.reduce((a, l) => a + poN(+l.q[b], l.k, lU(o, l)) * per(l) * (l.c || 0), 0);
   return {L,
-    head: '<div class="ph"><div class="poL"><img src="img/logo-babytown-po.png" alt="' + esc(co) + '"></div><div class="poT"><h1>PURCHASE ORDER</h1><table class="poM"><tr><th>PO No.</th><td><b>' + esc(poNo(o, b)) + '</b></td></tr><tr><th>Date</th><td>' + dmy(ymd(o.oat || o.at)) + '</td></tr></table></div></div>' +
+    head: '<div class="ph"><div class="poL"><img src="img/logo-babytown-po.png" alt="' + esc(co) + '"></div><div class="poT"><h1>PURCHASE ORDER</h1><table class="poM"><tr><th>PO No.</th><td><b>' + esc(poNo(o, b)) + '</b></td></tr><tr><th>Date</th><td>' + dmy(ymd(sentT(o))) + '</td></tr></table></div></div>' +
       '<div class="poP"><div><h5>Supplier</h5><b>' + esc(o.sup || '–') + '</b></div><div><h5>Deliver to</h5><b>' + esc(co) + ' · ' + esc(b) + '</b></div></div>',
     /* the top of the next pages of a picture */
     cont: '<div class="poC"><b>PURCHASE ORDER</b><span><b>' + esc(poNo(o, b)) + '</b> · ' + esc(o.sup || '–') + ' · ' + esc(b) + '</span></div>',
-    th: '<table class="poI"><thead><tr><th class="c">No.</th><th>Barcode</th><th>Product</th><th class="c">Pack</th><th class="n">Quantity</th>' + (c ? '<th class="n">Unit price' + (mix ? '' : '<br><small>per ' + (allP || u === 'pcs' ? 'piece' : 'carton') + '</small>') + '</th><th class="n">Amount</th>' : '') + '</tr></thead><tbody>',
-    row: i => { const l = L[i], T = +l.q[b]; return '<tr><td class="c">' + (i + 1) + '</td><td>' + esc(poBc(o, l)) + '</td><td>' + esc(l.n) + '</td><td class="c">' + (l.k > 1 ? nf(l.k) + ' pcs' : '–') + '</td><td class="n"><b>' + poQ(T, l.k, lU(o, l)) + '</b></td>' + (c ? '<td class="n">' + up(l) + '</td><td class="n">' + (l.c > 0 ? usd(poN(T, l.k, lU(o, l)) * per(l) * l.c) : '–') + '</td>' : '') + '</tr>' },
+    th: '<table class="poI"><thead><tr><th class="c">No.</th><th>Barcode</th><th>Product</th><th class="c">Packsize</th><th class="n">Quantity</th>' + (c ? '<th class="n">Unit price' + (mix ? '' : '<br><small>per ' + (allP || u === 'pcs' ? 'piece' : 'carton') + '</small>') + '</th><th class="n">Amount</th>' : '') + '</tr></thead><tbody>',
+    row: i => { const l = L[i], T = +l.q[b]; return '<tr><td class="c">' + (i + 1) + '</td><td>' + esc(poBc(o, l)) + '</td><td>' + esc(l.n) + '</td><td class="c">' + (l.k > 1 ? '1x' + l.k : '–') + '</td><td class="n"><b>' + poQ(T, l.k, lU(o, l)) + '</b></td>' + (c ? '<td class="n">' + up(l) + '</td><td class="n">' + (l.c > 0 ? usd(poN(T, l.k, lU(o, l)) * per(l) * l.c) : '–') + '</td>' : '') + '</tr>' },
     tot: '<tr class="poTo"><td colspan="4"><b>Total</b> · ' + pl(L.length, 'product') + '</td><td class="n"><b>' + poTot(o, b) + '</b></td>' + (c ? '<td></td><td class="n"><b>' + usd(amt) + '</b></td>' : '') + '</tr>',
     end: '</tbody></table>',
     foot: footH(o)};
@@ -1700,7 +1704,7 @@ function xlsOrder(o) {
   const cols = [['No.', 6, N], ['Barcode', 17], ['Product', 48]].concat(m ? o.br.map(b => [b, 10, N]) : [], [['Pieces', 10, N], ['Pcs per carton', 10, N], ['Cartons', 10, '#,##0.##']], c ? [['Last cost', 11, '$#,##0.00'], ['Amount', 13, '$#,##0.00']] : []);
   const data = L.map((l, i) => { const T = sumQ(l.q); return [i + 1, poBc(o, l), l.n].concat(m ? o.br.map(b => +l.q[b] || 0) : [], [T, l.k || 1, l.k > 1 && l.u !== 'pcs' ? T / l.k : ''], c ? [l.c || '', l.c ? T * l.c : ''] : []) });
   const tot = ['', '', 'Total'].concat(m ? o.br.map(b => L.reduce((a, l) => a + (+l.q[b] || 0), 0)) : [], [oPcs({lines: L}), '', L.reduce((a, l) => a + (l.k > 1 && l.u !== 'pcs' ? sumQ(l.q) / l.k : 0), 0)], c ? ['', oAmt({lines: L})] : []);
-  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, sheet('Order ' + no + (o.sup ? ' · ' + o.sup : ''), $('#bName').textContent + ' · ' + o.br.join(' + ') + ' · date ' + dmy(ymd(o.oat || o.at)) + (o.exp ? ' · deliver by ' + dmy(o.exp) : '') + (o.note ? ' · ' + o.note : ''), cols, data, tot), 'Order');
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, sheet('Order ' + no + (o.sup ? ' · ' + o.sup : ''), $('#bName').textContent + ' · ' + o.br.join(' + ') + ' · date ' + dmy(ymd(sentT(o))) + (o.exp ? ' · deliver by ' + dmy(o.exp) : '') + (o.note ? ' · ' + o.note : ''), cols, data, tot), 'Order');
   saveX(wb, fname(no + '_' + o.sup) + '.xlsx'); return true;
 }
 
