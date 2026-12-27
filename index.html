@@ -954,7 +954,7 @@ const PERMS = [
   ['sc.list',      'Schemes page', 'See every scheme with its target, purchases and rewards'],
   ['sc.rewards',   'Rewards page', 'See what each company still has to give and what was received'],
   ['sc.edit',      'Create and change schemes', 'Add, edit and delete schemes'],
-  ['sc.buy',       'Enter purchases, answers and photos', 'Type the company’s number, answer questions, add agreement photos'],
+  ['sc.buy',       'Enter purchases and photos', 'Type the company’s number, add agreement photos'],
   ['sc.get',       'Claim and record rewards', 'Agree the pay date with the company, record what was received and attach the photos'],
   ['sc.ok',        'Confirm money', 'For Accounting: check that the money is in the account or off the invoice, then complete the reward or send it back. Goods are confirmed by the General Manager'],
 ];
@@ -1277,8 +1277,8 @@ const SH_SUB = [['low', 'box', 'Low stock', ['app.shop']], ['week', 'receipt', '
 /* the weekly list is for the Store Manager; on that tab staff only see their urgent requests */
 const shItems = () => can('app.shop') ? SH_SUB.filter(x => x[3].some(can)).map(x => x[0] === 'week' && !can('sh.approve') ? [x[0], x[1], 'Urgent', x[3]] : x) : [];
 const odItems = () => OD_SUB.filter(x => can('app.order') && can('od.' + x[0]));
-const SC_SUB = [['list', 'gift', 'Schemes'], ['rewards', 'receipt', 'Rewards'], ['guide', 'book', 'How it works']];   /* scheme.html */
-const scItems = () => SC_SUB.filter(x => can('app.scheme') && (x[0] === 'guide' ? can('sc.list') || can('sc.rewards') || can('sc.ok') : x[0] === 'rewards' ? can('sc.rewards') || can('sc.ok') : can('sc.' + x[0])));
+const SC_SUB = [['list', 'gift', 'Schemes'], ['rewards', 'receipt', 'Rewards']];   /* scheme.html */
+const scItems = () => SC_SUB.filter(x => can('app.scheme') && (x[0] === 'rewards' ? can('sc.rewards') || can('sc.ok') : can('sc.' + x[0])));
 const PH_SUB = [['take', 'cam', 'Take photos'], ['up', 'up', 'Upload'], ['rep', 'chart', 'Progress']];   /* photos.html */
 const phItems = () => PH_SUB.filter(x => can('app.photo') && can('ph.' + x[0]));
 let openMenu = null;
@@ -1529,9 +1529,9 @@ TABS.home = {
     }
     if (ts.includes('scheme')) {
       const see = can('sc.list'), td = today(), L = (SCM || []).filter(s => allStores(ME) || !(s.br || []).length || s.br.some(b => (ME?.outlets || []).includes(b))), eOf = s => s.fin && s.fin >= s.from && s.fin < s.to ? s.fin : s.to, run = L.filter(s => s.from <= td && eOf(s) >= td), n = x => SCM || !FS ? num(x) : '…';
-      const soon = run.filter(s => Math.round((Date.parse(eOf(s)) - Date.parse(td)) / 864e5) <= 21).length, q = sum(L.filter(s => eOf(s) >= td), s => (s.qs || []).filter(x => !x.d).length);
+      const soon = run.filter(s => Math.round((Date.parse(eOf(s)) - Date.parse(td)) / 864e5) <= 21).length;
       const r = scRewards(L), rw = can('sc.rewards') || can('sc.ok'), stR = (v, t, k) => st(n(v), t, 'scheme.html#rewards/' + k, v ? '' : 'mute');
-      const S1 = [...(can('sc.ok') ? [stR(r.mine, 'Waiting for you', 'mine')] : []), ...(see ? [st(n(run.length), 'Running', 'scheme.html#list/run', run.length ? '' : 'mute'), st(n(soon), 'End in 21 days', 'scheme.html#list/run', soon ? '' : 'mute')] : []), ...(can('sc.rewards') && (r.late || !see || !can('sc.ok')) ? [stR(r.late, 'Late payments', 'claim')] : []), ...(rw && !see ? [stR(r.back, 'Sent back', 'back')] : []), ...(see ? [st(n(q), 'Questions to ask', 'scheme.html#list/run', q ? '' : 'mute')] : [])].slice(0, 4);
+      const S1 = [...(can('sc.ok') ? [stR(r.mine, 'Waiting for you', 'mine')] : []), ...(see ? [st(n(run.length), 'Running', 'scheme.html#list/run', run.length ? '' : 'mute'), st(n(soon), 'End in 21 days', 'scheme.html#list/run', soon ? '' : 'mute')] : []), ...(can('sc.rewards') && (r.late || !see || !can('sc.ok')) ? [stR(r.late, 'Late payments', 'claim')] : []), ...(rw && !see ? [stR(r.back, 'Sent back', 'back')] : [])].slice(0, 4);
       out.push(card('t-sc', 'gift', !see && rw ? 'scheme.html#rewards' : 'scheme.html', 'Scheme', 'កម្មវិធី Scheme របស់ក្រុមហ៊ុន',
         S1.join(''),
         scItems().map(x => lk('scheme.html#' + x[0], x[1], x[2])).join('')));
