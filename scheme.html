@@ -710,7 +710,7 @@ td small.okc{color:var(--ok);font-weight:700}
 .fdh .fdt{display:flex;align-items:center;gap:10px;font-size:15.5px;font-weight:700}.fdh .fdt small{font-size:13px;font-weight:500;color:var(--mut)}.fdh .fdt .km{font-size:13px;font-weight:500;color:var(--mut)}
 .fdh>.i{color:var(--mut);transition:transform .15s}.fdh[aria-expanded=true]>.i{transform:rotate(180deg)}.fdh:hover{background:#FAFBFC}
 .fdb{margin-top:18px;display:grid;gap:18px}.fdb>.dg{margin-top:0}.mact{display:flex;flex-wrap:wrap;gap:8px}
-@media(max-width:760px){#lKp{display:none!important}.stb td[data-l="Reward now"]{display:none}.stb td[data-l="Reward at target"]{grid-column:2/-1}.rwl2{padding:2px 16px 8px}.fdh{padding:14px 16px}}
+@media(max-width:760px){.stb td[data-l="Reward now"]{display:none}.stb td[data-l="Reward at target"]{grid-column:2/-1}.rwl2{padding:2px 16px 8px}.fdh{padding:14px 16px}}
 /* a stock order counted in another month */
 .pill.sm{height:21px;padding:0 8px;gap:5px;margin-left:6px;font-size:11.5px;vertical-align:1px}.pill.sm i{width:6px;height:6px}
 #mF .wf{grid-column:1/-1}@media(max-width:560px){#mF .fr{grid-template-columns:minmax(0,1fr)}}#mF .dact{position:sticky;bottom:-16px;margin:18px -22px -22px;padding:14px 22px 16px;background:#fff;border-top:1px solid var(--ln);border-radius:0 0 22px 22px}
@@ -756,6 +756,195 @@ h1,.gh h3,.sb b.l{font-weight:700}
   .stb td.n b.v{font-size:14.5px}
   .stb td.n small{font-size:11px}
   .stb td[data-l]::before{font-size:12px}
+}
+
+/* ================= Clean look: the pages Schemes and Rewards (design of December 2026) ================= */
+.nx,.nx-tabs{--nI:#1F2A3D;--nM:#5B677B;--nL:#E4E9EF;--nT:#EBEFF4;--nTl:#7FD4D5;--nTs:#E8F6F6;--nTi:#0E5559;--nRd:#F47C88;--nRs:#FFF0F2;--nRi:#A32743;--nG:#22A565;--nGs:#E9F7EF;--nGi:#1B6B41;--nA:#F2A93B;--nAs:#FFF5E1;--nAi:#8F5208}
+.nx{max-width:1440px;margin:0 auto;color:var(--nI)}
+.nx .hd{align-items:center;margin:8px 0 18px}
+.nx h1{font-size:28px;line-height:1.28;color:var(--nI)}
+.nx .hd .km{display:block;font-size:14px;line-height:1.7;color:var(--nM)}
+.nx .btn{min-height:44px;padding:8px 20px;font-size:15px;color:var(--nI)}
+.nx .hd .btn{box-shadow:none;border-color:var(--nL)}
+.nx .btn.pri,.nx .hd .btn.pri{border-color:var(--btT);color:var(--nI);box-shadow:none}
+.nx .btn.nx-qt{border-color:transparent;background:none}
+.nx .btn.nx-qt:hover{background:var(--nT)}
+/* the three pages */
+.nx-tabs{display:flex;gap:28px;margin-bottom:24px;border-bottom:1px solid var(--nL);overflow-x:auto;scrollbar-width:none}
+.nx-tabs a{flex:none;padding:6px 0 10px;border-bottom:3px solid transparent;margin-bottom:-1px;color:var(--nM);font-size:15px;font-weight:700;text-decoration:none}
+.nx-tabs a:hover{color:var(--nI)}
+.nx-tabs a[aria-current]{border-color:var(--nTl);color:var(--nI)}
+.nx-tabs a span{margin-left:6px;font-size:13px;font-weight:500;color:var(--nM)}
+/* what needs attention */
+.nx-top{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;margin-bottom:24px}
+.nx-end{display:flex;align-items:center;gap:20px 32px;padding:20px 24px;border-radius:20px;background:var(--nTs)}
+.nx-end>div:first-child{flex:1 1 220px}
+.nx-top h2,.nx-td h2{margin:0;font-size:20px;font-weight:700;line-height:1.4;color:var(--nI)}
+.nx-end .km{display:block;font-size:12.5px;line-height:1.7;color:var(--nTi)}
+.nx-end p{margin:4px 0 0;font-size:15px;line-height:1.45}
+.nx-ln{display:inline-flex;align-items:center;gap:6px;min-height:32px;margin-top:4px;padding:0;border:0;background:none;color:var(--nTi);font-size:15px;font-weight:700;text-align:left}
+.nx-ln:hover{text-decoration:underline;text-underline-offset:3px}
+.nx-ln .i{width:18px;height:18px}
+.nx-mc{flex:0 1 226px;padding:14px 16px;border:0;border-radius:14px;background:#fff;text-align:left;color:var(--nI);transition:box-shadow .15s}
+.nx-mc:hover{box-shadow:0 8px 20px -12px rgba(16,24,40,.35)}
+.nx-mc span,.nx-mc small{display:block;font-size:13px;line-height:1.4;color:var(--nM)}
+.nx-mc span{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nx-mc b{display:block;margin:2px 0;font-size:17px;font-weight:700;line-height:1.4;font-variant-numeric:tabular-nums}
+.nx-rc{padding:18px 24px;border:1px solid var(--nL);border-radius:20px;background:#fff}
+.nx-rc h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px;font-size:15px}
+.nx-rc h2 .km{font-size:12.5px;font-weight:500;color:var(--nM)}
+.nx-rc b{display:block;margin-top:2px;font-size:28px;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}
+.nx-rc small{display:block;font-size:13px;color:var(--nM)}
+/* search, company, order, status */
+.nx-tools{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.nx-tools .qs{flex:0 1 300px}.nx-tools .sel{flex:0 1 220px}
+.nx-tools .qs input,.nx-tools .sel select{height:44px;border-color:var(--nL);font-size:15px;color:var(--nI)}
+.nx-tools .qs input{padding-left:42px}.nx-tools .qs .i{left:14px;width:18px;height:18px;margin-top:-9px}
+.nx-tools .qs input::placeholder{color:var(--nM)}
+.nx-tools .sel select{padding-left:14px}
+.nx-ftg{display:none;place-items:center;flex:none;width:44px;height:44px;border:1px solid var(--nL);border-radius:12px;background:#fff;color:var(--nI)}
+.nx-ftg[aria-expanded=true]{border-color:var(--nTl);background:var(--nTs)}
+.nx-seg{display:flex;margin-left:auto;padding:4px;border-radius:12px;background:var(--nT);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.nx-seg button{flex:none;min-height:36px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--nM);font-size:13px;font-weight:700;white-space:nowrap}
+.nx-seg button span{margin-left:6px;font-weight:500}
+.nx-seg button:hover{color:var(--nI)}
+.nx-seg button[aria-checked=true],.nx-seg button[aria-pressed=true]{background:#fff;color:var(--nI)}
+.nx-seg button.hot span{color:var(--nRi);font-weight:700}
+.nx-seg.nx-pl{background:none;padding:0}
+.nx-seg.nx-pl button[aria-pressed=true]{background:var(--nTs);color:var(--nTi)}
+.nx-key{display:none;align-items:center;gap:8px;margin:0 0 14px;font-size:13px;color:var(--nM)}
+.nx-key i,.nx-t th em i{display:inline-block;width:3px;height:14px;border-radius:2px;background:var(--nI)}
+.nx-h{margin:4px 0 12px;font-size:17px;font-weight:700}
+.nx-h span{margin-left:10px;font-size:13px;font-weight:500;color:var(--nM)}
+/* lists */
+.nx-t{width:100%;border:1px solid var(--nL);border-radius:16px;border-collapse:separate;border-spacing:0;background:#fff;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}
+.nx-t td,.nx-t th{padding:13px 12px;text-align:left;vertical-align:middle}
+.nx-t tr>:first-child{padding-left:24px}.nx-t tr>:last-child{padding-right:24px}
+.nx-t thead th{padding-top:11px;padding-bottom:11px;font-size:13px;font-weight:500;color:var(--nM);white-space:nowrap}
+.nx-t thead th em{float:right;display:inline-flex;align-items:center;gap:7px;font-style:normal}
+.nx-t .n{text-align:right}
+.nx-t td{border-top:1px solid var(--nL)}
+.nx-t td b{display:block;font-weight:700}
+.nx-t td small{display:block;font-size:13px;line-height:1.4;color:var(--nM);white-space:normal}
+.nx-t td small a,.nx-t td small .sn0{color:var(--nI);font-weight:600;text-decoration:none}
+.nx-t td small a:hover{text-decoration:underline}
+.nx-t .pill{height:24px;font-size:12.5px}
+.nx-gh>*{padding-top:9px!important;padding-bottom:9px!important;border-top:1px solid var(--nL);font-weight:700}
+.nx-gh .km{margin-left:8px;font-size:12.5px;font-weight:500}
+.nx-gh small{font-size:13px;font-weight:500}
+.nx-t tbody:last-child tr:last-child>:first-child{border-bottom-left-radius:15px}.nx-t tbody:last-child tr:last-child>:last-child{border-bottom-right-radius:15px}
+.nx-sch .nx-gh>*{border-top:0;color:var(--gi);background:var(--gb)}
+.nx-sch .nx-gh+tr>td{border-top:0}
+.nx-sch .nx-gh i{display:inline-block;width:10px;height:10px;margin-right:10px;border-radius:50%;background:var(--gd)}
+.nx-sch .nx-gh .i{width:16px;height:16px;margin-right:8px;vertical-align:-3px}
+.g-slow{--gb:var(--nRs);--gi:var(--nRi);--gd:var(--nRd)}.g-nodata{--gb:var(--nAs);--gi:var(--nAi);--gd:var(--nA)}.g-ok{--gb:var(--nGs);--gi:var(--nGi);--gd:var(--nG)}.g-hit{--gb:var(--nTs);--gi:var(--nTi);--gd:var(--nTl)}.g-pin,.g-next,.g-end{--gb:#F1F4F7;--gi:#344054;--gd:#98A2B3}
+.nx-sch .nx-r{cursor:pointer}
+.nx-sch .nx-r:hover td{background:#FAFCFD}
+.nx-sch .nx-r:focus-visible{outline-offset:-2px}
+.nx-sch .c-p{width:26%;min-width:230px}.nx-sch .c-e,.nx-sch .c-l,.nx-sch .c-q{white-space:nowrap}
+.nx-sch .c-l b{font-size:17px}.nx-sch .c-l b.ok{color:var(--nGi)}
+.nx-sch .c-n .pill{margin-top:5px}
+.nx-sch .c-x{width:1%;padding-left:0}
+.nx-sch .pin{color:var(--nM)}.nx-sch .pin[aria-pressed=true]{color:#17676A}
+.nx-q{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--nT);font-size:13px}
+.nx-fg{display:flex;align-items:baseline;gap:5px;margin-bottom:6px;white-space:nowrap}
+.nx-fg b{display:inline!important}.nx-fg span,.nx-fg em{font-size:13px;color:var(--nM);font-style:normal}
+.nx-fg em{margin-left:auto;font-weight:700}
+.nx-t .pb{height:8px;background:var(--nT)}
+.nx-t .pb i{background:var(--nM)}
+.nx-t .pb.b-slow i{background:var(--nRd)}.nx-t .pb.b-ok i,.nx-t .pb.b-hit i{background:var(--nG)}.nx-t .pb.b-miss i{background:#98A2B3}
+.nx-t .pb u{top:-4px;bottom:-4px;width:3px;height:auto;margin:0 0 0 -1.5px;border-radius:2px;background:var(--nI);box-shadow:0 0 0 2px #fff}
+.nx-t .emp{height:auto;padding:52px 20px;border:0;text-align:center}.nx-t .emp b{font-size:16px}
+.nx-t .pb.b-nodata u,.nx-t .pb.b-hit u{display:none}
+/* rewards: what to do first */
+.nx-td{margin-bottom:28px}
+.nx-td>div:first-child{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.nx-td>div:first-child span{font-size:13px;color:var(--nM)}
+.nx-tdl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.nx-tc{display:flex;flex-direction:column;gap:12px;padding:18px 20px;border:1px solid var(--nL);border-radius:16px;background:#fff}
+.nx-tc>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nx-tc>div:last-child{margin-top:auto}
+.nx-tc>div>b{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.nx-tag{padding:4px 10px;border-radius:99px;font-size:13px;font-weight:700;line-height:1.4}
+.nx-tag.r{background:var(--nRs);color:var(--nRi)}.nx-tag.a{background:var(--nAs);color:var(--nAi)}.nx-tag.q{background:var(--nTs);color:var(--nTi)}
+.nx-tc p{margin:0;font-size:13px;line-height:1.45;color:var(--nM)}
+.nx-tc p b{display:block;font-size:15px;color:var(--nI)}
+.nx-tc div p{color:var(--nI);overflow-wrap:anywhere}
+.nx-tc .btn{flex:none}
+.nx-td .more{margin-top:12px;border:0;border-radius:12px;color:var(--nTi)}
+/* rewards: the four steps */
+.nx-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px;border:1px solid var(--nL);border-radius:16px;background:#fff;overflow:hidden}
+.nx-st{display:block;padding:17px 24px;border:0;border-left:1px solid var(--nL);background:#fff;color:var(--nI);text-align:left}
+.nx-st:first-child{border-left:0}
+.nx-st:hover{background:#FAFCFD}
+.nx-st:focus-visible{outline-offset:-3px}
+.nx-st[aria-pressed=true]{background:var(--nTs)}
+.nx-st>span{display:flex;align-items:center;flex-wrap:wrap;gap:0 8px;font-weight:700}
+.nx-st i{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--nT);color:var(--nM);font-size:13px;font-style:normal}
+.nx-st[aria-pressed=true] i{background:var(--nTl);color:var(--nI)}
+.nx-st .km{font-size:12.5px;font-weight:500;color:var(--nM)}
+.nx-st b{display:block;margin-top:6px;font-size:20px;font-weight:700;line-height:1.4;font-variant-numeric:tabular-nums}
+.nx-st small{display:block;font-size:13px;color:var(--nM)}
+.nx-st small.r{color:var(--nRi)}.nx-st small.a{color:var(--nAi)}
+/* rewards: the list */
+.nx-rew .nx-gh>*{background:#F7F9FB}
+.nx-rew .nx-gh .n{font-size:17px;color:var(--nTi)}.nx-rew .nx-gh .n.z{color:var(--nM)}
+.nx-rew .nx-gh small{margin-left:10px;color:var(--nM)}
+.nx-rew td{padding-top:9px;padding-bottom:9px;height:58px}.nx-rew .nx-gh>*{height:46px}
+.nx-rew td.c-n{font-weight:500}.nx-rew .c-f{color:var(--nM);white-space:nowrap}.nx-rew .c-f small{white-space:nowrap}
+.nx-rew .c-a b.z{color:var(--nM)}.nx-rew .c-b{width:1%;white-space:nowrap}
+.nx-t .btn.sm{min-height:38px;padding:4px 18px;font-size:15px;box-shadow:none;border-color:var(--nL)}
+.nx-t .btn.sm.nx-o{border:1.5px solid var(--nTl);color:var(--nTi)}.nx-t .btn.sm.nx-o:hover{background:var(--nTs)}
+.nx-t .btn.sm.pri{border-color:var(--btT)}
+.nx-t .btn.sm.nx-no{padding:4px 0;border:0;background:none;font-size:13px;font-weight:500;color:var(--nM)}.nx-t .btn.sm.nx-no:hover{text-decoration:underline;text-underline-offset:3px}
+@media(min-width:1101px){.nx-t thead th{position:sticky;top:68px;z-index:3;background:#fff;box-shadow:inset 0 -1px 0 var(--nL)}.nx-t thead th:first-child{border-top-left-radius:15px}.nx-t thead th:last-child{border-top-right-radius:15px}.nx-t thead+tbody tr:first-child>*{border-top:0}}
+@media(max-width:1240px){.nx-end{flex-wrap:wrap}.nx-end>div:first-child{flex-basis:100%}.nx-mc{flex:1 1 200px}.nx-tools .qs{flex:1 1 240px}.nx-tools .sel{flex:1 1 180px}.nx-seg{margin-left:0}}
+@media(max-width:1100px){
+  .nx-top{grid-template-columns:minmax(0,1fr)}
+  .nx-tdl{gap:12px}
+  .nx-key{display:flex}
+  /* every scheme and every company is its own card */
+  .nx-t,.nx-t tbody{display:block;border:0;background:none}
+  .nx-t thead{display:none}
+  .nx-t td,.nx-t th,.nx-t tr>:first-child,.nx-t tr>:last-child{padding:0;border:0;background:none}
+  .nx-t .emp{display:block;padding:44px 20px!important;border:1px solid var(--nL)!important;border-radius:16px;background:#fff}.nx-t .nx-e tr{display:block!important;padding:0!important}.nx-t .nx-e{border:0!important}
+  .nx-sch tbody:not(.nx-e){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:20px}
+  .nx-sch .nx-gh{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:10px;background:var(--gb)}
+  .nx-gh>*{padding:0!important}
+  .nx-sch .nx-r{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-content:start;padding:16px;border:1px solid var(--nL);border-radius:16px;background:#fff}
+  .nx-sch .nx-r:hover td{background:none}
+  .nx-sch .c-n{grid-column:1/-1;padding-right:44px!important}.nx-sch .c-p{grid-column:1/-1;width:auto;min-width:0}
+  .nx-sch .c-x{position:absolute;right:6px;top:6px;width:auto}.nx-sch .pin{width:44px;height:44px}
+  .nx-sch .n{text-align:left}
+  .nx-sch .c-r b{font-size:17px}
+  .nx-sch td[data-l]::before{content:attr(data-l);display:block;font-size:13px;color:var(--nM);line-height:1.4}
+  .nx-sch .c-e{order:9;align-self:center;font-size:13px}.nx-sch .c-e b,.nx-sch .c-e small{display:inline}.nx-sch .c-e small{margin-left:6px}
+  .nx-sch .c-q{order:10;text-align:right}
+  .nx-rew tbody{margin-bottom:12px;border:1px solid var(--nL);border-radius:16px;background:#fff;overflow:hidden}
+  .nx-rew .nx-gh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 16px 12px}
+  .nx-rew .nx-gh>*{background:none}.nx-rew .nx-gh small{display:block;margin:2px 0 0}.nx-rew .nx-gh .c-f,.nx-rew .nx-gh .c-s,.nx-rew .nx-gh .c-b{display:none}
+  .nx-rew tbody tr:not(.nx-gh){display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 14px;align-items:center;padding:10px 16px;border-top:1px solid var(--nL)}
+  .nx-rew tbody tr:not(.nx-gh):first-child{border-top:0}
+  .nx-rew td{height:auto}
+  .nx-rew .c-n{grid-column:1;grid-row:1}.nx-rew .c-f{grid-column:1;grid-row:2;font-size:13px}.nx-rew .c-a{grid-column:2;grid-row:1/3}.nx-rew .c-b{grid-column:3;grid-row:1/3;width:auto}.nx-rew .c-s{grid-column:1/-1;grid-row:3;margin-top:6px}
+  .nx-t .btn.sm{min-height:44px}
+}
+@media(max-width:860px){.nx-tdl{grid-template-columns:minmax(0,1fr)}.nx-steps{grid-template-columns:minmax(0,1fr)}
+  .nx-st{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:10px 16px;border-left:0;border-top:1px solid var(--nL)}.nx-st:first-child{border-top:0}
+  .nx-st>span{display:grid;grid-template-columns:26px minmax(0,1fr);grid-row:1/3;gap:0 12px;align-items:center;line-height:1.4}.nx-st i{grid-row:1/3}
+  .nx-st b{margin:0;font-size:15px;text-align:right}.nx-st small{text-align:right}}
+@media(max-width:760px){
+  .nx .hd{margin:4px 0 14px;flex-wrap:wrap}.nx .hd .r{width:auto;margin-left:auto;gap:8px}
+  .nx .hd .r .btn{flex:none;min-height:44px;padding:8px 16px;font-size:15px}
+  #lList .hd .r{width:100%;margin:0}#lList .hd .r .btn{flex:1 1 auto;gap:6px;padding:8px 10px;font-size:14px}#lImp .i,#lXls .i{display:none}#lList .hd .nx-qt{border-color:var(--nL);background:#fff}
+  .nx-tabs{gap:24px;margin-bottom:18px}
+  .nx-top{gap:16px;margin-bottom:18px}.nx-end{padding:18px 20px}.nx-mc{flex-basis:100%}.nx-rc{padding:18px 20px}
+  .nx-tools{gap:8px}.nx-tools .qs{flex:1 1 0}.nx-ftg{display:grid}
+  .nx-tools .sel{display:none}.nx-tools.open .sel{display:block;flex:1 1 100%}
+  .nx-seg{flex:1 1 100%;order:9}.nx-seg:not(.nx-pl) button{flex:1 0 auto;padding:0 8px}
+  .nx-sch tbody:not(.nx-e){grid-template-columns:minmax(0,1fr)}
+  .nx-seg.nx-pl{flex-wrap:wrap}.nx-seg.nx-pl button{padding:0 10px}
+  .nx-td{margin-bottom:22px}
 }
 </style>
 <link rel="icon" type="image/png" href="img/bunny.png">
@@ -814,6 +1003,7 @@ h1,.gh h3,.sb b.l{font-weight:700}
 <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.500 6.500l4 4"/></symbol>
 <symbol id="i-cam" viewBox="0 0 24 24"><path d="M3.500 8h4l1.500-2.500h6L16.500 8h4v11h-17z"/><circle cx="12" cy="13" r="3.500"/></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.500" y="8.500" width="11.500" height="11.500" rx="2"/><path d="M15.500 8.500V4H4v11.500h4.500"/></symbol>
+<symbol id="i-filt" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 16.500V21.500M8.500 3h7M9.500 3v6.300L6.300 13.200V16.500H17.700V13.200L14.500 9.300V3"/></symbol>
 <symbol id="i-q" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M9.500 9.700c.2-1.300 1.200-2 2.500-2s2.500.8 2.500 2.100c0 1.700-2.500 1.900-2.500 3.700M12 16.300v.1"/></symbol>
 </svg>
@@ -827,35 +1017,41 @@ h1,.gh h3,.sb b.l{font-weight:700}
   </div></div></header>
 <main>
   <section id="v-list" hidden>
-    <div id="lList">
-        <header class="hd"><div><h1>Schemes<span class="km">កម្មវិធី Scheme របស់ក្រុមហ៊ុន</span></h1></div>
-          <div class="r"><button type="button" class="btn" id="lImp" hidden><svg class="i"><use href="#i-file"/></svg>Add from file</button><input type="file" id="lFile" accept=".json,application/json" hidden><button type="button" class="btn" id="lXls"><svg class="i"><use href="#i-down"/></svg>Excel</button><a class="btn pri" id="lNew" href="#new" hidden><svg class="i"><use href="#i-plus"/></svg>New scheme</a></div></header>
-        <div class="note" id="lNote" hidden></div>
-      <div class="lay">
-      <aside class="fp" id="lFp" aria-label="Filters">
-        <div class="fs fq"><h4>Search</h4><div class="qs"><svg class="i"><use href="#i-search"/></svg><input type="search" id="lQ" placeholder="Scheme or company" aria-label="Search schemes" autocomplete="off"></div><button type="button" class="btn ftg" id="lFtg">Filters</button></div>
-        <div class="fs st"><h4>Status</h4><div class="sl" id="lSt" role="radiogroup" aria-label="Status"></div></div>
-        <div class="fs"><h4>Company</h4><div class="sel" id="lSupW"><select id="lSup" aria-label="Company"></select></div></div>
-      </aside>
-      <div>
-        <div class="kp" id="lKp"></div>
-        <div class="card gr scl"><div class="gh"><h3 id="lTi">Schemes</h3></div><div class="tw"><table class="t stb" id="lTbl"></table></div></div>
-      </div></div></div>
+    <div id="lList" class="nx">
+      <header class="hd"><div><h1>Schemes</h1><span class="km">កម្មវិធី Scheme របស់ក្រុមហ៊ុន</span></div>
+        <div class="r"><button type="button" class="btn nx-qt" id="lXls"><svg class="i"><use href="#i-down"/></svg>Excel</button><button type="button" class="btn" id="lImp" hidden><svg class="i"><use href="#i-file"/></svg>Add from file</button><input type="file" id="lFile" accept=".json,application/json" hidden><a class="btn pri" id="lNew" href="#new" hidden><svg class="i"><use href="#i-plus"/></svg>New scheme</a></div></header>
+      <nav class="nx-tabs" data-pt aria-label="Scheme pages"></nav>
+      <div class="note" id="lNote" hidden></div>
+      <div class="nx-top" id="lKp" hidden></div>
+      <div class="nx-tools" id="lFp">
+        <div class="qs"><svg class="i"><use href="#i-search"/></svg><input type="search" id="lQ" placeholder="Scheme or company" aria-label="Search schemes" autocomplete="off"></div>
+        <button type="button" class="nx-ftg" id="lFtg" aria-label="Company and order" aria-expanded="false"><svg class="i"><use href="#i-filt"/></svg></button>
+        <div class="sel" id="lSupW"><select id="lSup" aria-label="Company"></select></div>
+        <div class="sel nx-so"><select id="lSo" aria-label="Order"><option value="near">Closest to target first</option><option value="soon">Ends soonest first</option><option value="name">Name A to Z</option></select></div>
+        <div class="nx-seg" id="lSt" role="radiogroup" aria-label="Status"></div>
+      </div>
+      <p class="nx-key"><i></i>Where you should be today</p>
+      <table class="nx-t nx-sch" id="lTbl"></table>
+    </div>
     <div id="lDet" hidden></div>
     <div id="lForm" hidden></div>
   </section>
   <section id="v-rewards" hidden>
-    <div class="lay">
-      <aside class="fp" id="rFp" aria-label="Filters">
-        <div class="fs fq"><h4>Search</h4><div class="qs"><svg class="i"><use href="#i-search"/></svg><input type="search" id="rQ" placeholder="Scheme, slip, CN no." aria-label="Search rewards" autocomplete="off"></div><button type="button" class="btn ftg" id="rFtg">Filters</button></div>
-        <div class="fs st"><h4>Status</h4><div class="sl" id="rSt" role="radiogroup" aria-label="Status"></div></div>
-        <div class="fs"><h4>Company</h4><div class="sel" id="rSupW"><select id="rSup" aria-label="Company"></select></div></div>
-      </aside>
-      <div>
-        <header class="hd"><div><h1>Rewards<span class="km">រង្វាន់ត្រូវទទួលពីក្រុមហ៊ុន</span></h1></div><div class="r"><button type="button" class="btn" id="rXls"><svg class="i"><use href="#i-down"/></svg>Excel</button></div></header>
-        <div class="kp" id="rKp"></div>
-        <div class="card gr"><div class="gh"><h3 id="rTi">Rewards</h3></div><div class="tw"><table class="t rwl" id="rTbl"></table></div></div>
-      </div></div>
+    <div class="nx">
+      <header class="hd"><div><h1>Rewards</h1><span class="km">រង្វាន់ត្រូវទទួលពីក្រុមហ៊ុន</span></div><div class="r"><button type="button" class="btn" id="rXls"><svg class="i"><use href="#i-down"/></svg>Excel</button></div></header>
+      <nav class="nx-tabs" data-pt aria-label="Scheme pages"></nav>
+      <div id="rTodo" hidden></div>
+      <div class="nx-steps" id="rKp" hidden></div>
+      <div class="nx-tools" id="rFp">
+        <div class="qs"><svg class="i"><use href="#i-search"/></svg><input type="search" id="rQ" placeholder="Scheme, slip, CN no." aria-label="Search rewards" autocomplete="off"></div>
+        <button type="button" class="nx-ftg" id="rFtg" aria-label="Company and order" aria-expanded="false"><svg class="i"><use href="#i-filt"/></svg></button>
+        <div class="sel" id="rSupW"><select id="rSup" aria-label="Company"></select></div>
+        <div class="sel nx-so" id="rSoW"><select id="rSo" aria-label="Order"><option value="big">Biggest amount first</option><option value="old">Oldest first</option><option value="name">Name A to Z</option></select></div>
+        <div class="nx-seg nx-pl" id="rSt" role="group" aria-label="Other rewards"></div>
+      </div>
+      <h2 class="nx-h" id="rTi" hidden></h2>
+      <table class="nx-t nx-rew" id="rTbl"></table>
+    </div>
   </section>
   <section id="v-guide" hidden></section>
 </main>
@@ -1150,7 +1346,7 @@ function usualQ(s) {
 }
 
 /* ============================ page: schemes ============================ */
-const F = {q: '', st: 'run', sup: ''}, SOON = 21;
+const F = {q: '', st: 'run', sup: '', so: 'near'}, SOON = 21;
 const STS = [['run', 'Running'], ['slow', 'Behind'], ['ok', 'On track'], ['soon', 'Ends in ' + SOON + ' days'], ['hit', 'Reached'], ['nodata', 'No purchases yet'], ['next', 'Not started'], ['end', 'Ended'], ['all', 'All schemes']];
 const inSt = (o, k) => k === 'all' || (k === 'run' ? o.st === 'run' : k === 'end' ? o.st === 'end' : k === 'next' ? o.st === 'next' : k === 'soon' ? o.st === 'run' && o.days <= SOON && o.tag !== 'hit' : o.st === 'run' && o.tag === k);
 const hit1 = (s, q) => !q || norm([s.n, s.sup, s.kw, (s.ben || []).map(b => b.n + ' ' + (b.g || '')).join(' ')].join(' ')).includes(q);
@@ -1173,32 +1369,66 @@ function listRows() {
 const fullTx = o => { const g = o.L.filter(x => isGoods(x.b) && !(x.full > 0) && (!x.m || x.m.i === 0)).length; return (o.full > 0.004 ? usx(o.full) : g ? '' : '–') + (g ? (o.full > 0.004 ? ' + goods' : 'Goods') : '') };
 /* "the company agrees with our number" is kept with the number: when the number changes, it is asked again. Equal numbers need no question */
 function agOf(s, m, o) { const tol = o.C ? .05 : 1, a = (s.ag || {})[m.i], c = (s.co || {})[m.i] || {}, h = o.h && o.h.M[m.i], cv = o.C ? c.q : c.a, hv = h ? (o.C ? h.q : h.a) : null; return a && Math.abs(a.v - m.v) <= tol ? a : cv != null && hv != null && Math.abs(cv - hv) <= tol ? {same: 1} : null }
+/* the pages of this app, as tabs under the title */
+function pgTabs() {
+  const n = ACC.has('rewards') && !onlyOk() ? sumA(all(), s => calcS(s).nDue) : 0, P = PAGES.filter(p => ACC.has(p[0]));
+  const h = P.map(p => '<a href="#' + p[0] + '"' + (p[0] === tab ? ' aria-current="page"' : '') + '>' + p[2] + (p[0] === 'rewards' && n ? '<span>' + n + '</span>' : '') + '</a>').join('');
+  document.querySelectorAll('[data-pt]').forEach(el => { el.hidden = P.length < 2; el.innerHTML = h });
+}
+const ratio = o => o.T > 0 ? o.V / o.T : 0;
+/* 99.9% is not 100% while something is left to buy */
+const pctTx = o => { const p = ratio(o) * 100; return !o.T ? '' : (o.left ? Math.min(99, p > 0 ? Math.max(1, Math.round(p)) : 0) : Math.round(p)) + '%' };
+const inDays = n => n === 0 ? 'today' : 'in ' + pl(n, 'day');
+/* the groups of the list: pinned first, then by status */
+const LGR = [['pin', 'Pinned'], ['slow', ...TAG.slow], ['nodata', ...TAG.nodata], ['ok', ...TAG.ok], ['hit', ...TAG.hit], ['next', ...TAG.next], ['end', 'Ended']];
+const grOf = x => isPin(x.s) ? 'pin' : x.o.st === 'run' ? x.o.tag : x.o.st;
+function topH(A0) {
+  const R = A0.filter(x => inSt(x.o, 'soon')), mx = R.reduce((a, x) => Math.max(a, x.o.days), 0), same = R.every(x => x.o.days === mx), C = R.filter(x => x.o.left > 0 && x.o.V > 0).sort((a, b) => ratio(b.o) - ratio(a.o)).slice(0, 2);
+  const due = sumA(A0, x => x.o.due), nd = sumA(A0, x => x.o.nDue), nl = sumA(A0, x => x.o.nLate), nc = sumA(A0, x => x.o.nCheck), one = R.length === 1;
+  return '<section class="nx-end"><div><h2>' + (R.length ? pl(R.length, 'scheme') + (one ? ' ends ' : ' end ') + (same ? inDays(mx) : 'within ' + pl(mx, 'day')) : 'No scheme ends soon') + '</h2><span class="km">ជិតផុតកំណត់</span><p>' +
+    (R.length ? (one ? 'It has not reached its target yet.' : 'Not reached yet.') + (C.length === 2 && R.length > 2 ? ' These two are the closest.' : C.length === 1 && !one ? ' This one is the closest.' : '') : 'Nothing that still needs buying ends in the next ' + SOON + ' days.') + '</p>' +
+    (R.length ? '<button type="button" class="nx-ln" data-k="soon">' + (F.st === 'soon' ? 'Show all running' : one ? 'Show it' : 'Show these ' + R.length) + ic('arr') + '</button>' : '') + '</div>' +
+    C.map(({s, o}) => { const f = fullTx(o); return '<button type="button" class="nx-mc" data-s="' + esc(s.id) + '"><span>' + esc(s.n) + '</span><b>Buy ' + vt(o.C, o.left) + ' more</b>' + (f !== '–' ? '<small>to get the ' + esc(f) + ' reward</small>' : '') + '</button>' }).join('') + '</section>' +
+    '<section class="nx-rc"><h2>Rewards to collect<span class="km">ត្រូវទទួល</span></h2><b>' + usx(due) + '</b><small>' + (nd || nc ? [nd ? pl(nd, 'reward') : '', nl ? nl + ' late' : '', nc ? nc + ' to check' : ''].filter(Boolean).join(' · ') : 'nothing now') + '</small>' + (ACC.has('rewards') ? '<button type="button" class="nx-ln" data-k="due">See rewards' + ic('arr') + '</button>' : '') + '</section>';
+}
 function renderList() {
-  const A0 = all().map(s => ({s, o: calcS(s)})), {A, L} = listRows(), N = k => A0.filter(x => inSt(x.o, k)).length, due = sumA(A0, x => x.o.due), nd = sumA(A0, x => x.o.nDue), nl = sumA(A0, x => x.o.nLate), nc = sumA(A0, x => x.o.nCheck);
-  $('#lNew').hidden = $('#lImp').hidden = !can('sc.edit'); $('#lXls').hidden = !SCH.size;
-  const kc = (k, t, km, v, sm) => '<button type="button" class="kc k-' + {slow: 'now', ok: 'ok', soon: 'near', due: 'sc'}[k] + '" data-k="' + k + '" aria-pressed="' + (F.st === k) + '"><span class="t"><span class="ki">' + ic({slow: 'alert', ok: 'ok', soon: 'clock', due: 'gift'}[k]) + '</span>' + t + '<span class="km">' + km + '</span></span><b>' + v + '</b><small>' + sm + '</small></button>';
-  $('#lKp').hidden = !SCH.size;
-  $('#lKp').innerHTML = kc('slow', 'Behind', 'នៅយឺត', N('slow'), 'of ' + N('run') + ' running') + kc('ok', 'On track', 'ទាន់ពេល', N('ok'), 'of ' + N('run') + ' running') + kc('soon', 'Ends in ' + SOON + ' days', 'ជិតផុតកំណត់', N('soon'), 'and not reached yet') + kc('due', 'To collect', 'ត្រូវទទួល', usx(due), nd || nc ? [nd ? pl(nd, 'reward') : '', nl ? nl + ' late' : '', nc ? nc + ' to check' : ''].filter(Boolean).join(' · ') : 'nothing now');
-  $('#lSt').innerHTML = STS.map(x => '<button type="button" role="radio" class="si c-' + ({slow: 'now', ok: 'ok', soon: 'near', hit: 'hit', next: 'next', run: 'run', nodata: 'chk'}[x[0]] || 'end') + '" data-st="' + x[0] + '" aria-checked="' + (F.st === x[0]) + '"><i></i><span>' + x[1] + '</span><em>' + A.filter(y => inSt(y.o, x[0])).length + '</em></button>').join('');
+  const A0 = all().map(s => ({s, o: calcS(s)})), {A, L} = listRows();
+  $('#lNew').hidden = $('#lImp').hidden = !can('sc.edit'); $('#lXls').hidden = !SCH.size; pgTabs();
+  $('#lKp').hidden = !SCH.size; if (SCH.size) $('#lKp').innerHTML = topH(A0);
+  /* the groups show the status of the running schemes, so four choices are enough. A link can still open one status */
+  const four = ['run', 'next', 'end', 'all'];
+  $('#lSt').innerHTML = STS.filter(x => four.includes(x[0]) || x[0] === F.st).sort((a, b) => four.includes(b[0]) - four.includes(a[0])).map(x => '<button type="button" role="radio" data-st="' + x[0] + '" aria-checked="' + (F.st === x[0]) + '">' + (x[0] === 'all' ? 'All' : x[1]) + '<span>' + A.filter(y => inSt(y.o, x[0])).length + '</span></button>').join('');
   $('#lSup').innerHTML = supOpts(all(), F.sup); $('#lSupW').classList.toggle('on', !!F.sup);
-  $('#lTi').innerHTML = esc(STS.find(x => x[0] === F.st)[1]) + '<span>' + (schOk ? pl(L.length, 'scheme') : '') + '</span>';
+  document.querySelector('.nx-key').hidden = !L.some(x => x.o.st === 'run');
   if (!L.length) {
     const none = schOk && !SCH.size;
-    $('#lTbl').innerHTML = '<tbody><tr style="display:table-row"><td class="emp" style="cursor:default;text-align:center!important">' + (!schOk ? ic('clock') + '<b>Loading…</b>' : none ? ic('gift') + '<b>No schemes yet</b>' + (can('sc.edit') ? 'Press <b style="display:inline;font-size:inherit">New scheme</b>, or <b style="display:inline;font-size:inherit">Add from file</b> to load the examples.' : 'A General Manager adds them here.') : ic('search') + '<b>No schemes here</b>Choose another status on the left.') + '</td></tr></tbody>'; return;
+    $('#lTbl').innerHTML = '<tbody class="nx-e"><tr><td class="emp">' + (!schOk ? ic('clock') + '<b>Loading…</b>' : none ? ic('gift') + '<b>No schemes yet</b>' + (can('sc.edit') ? 'Press New scheme, or Add from file to load the examples.' : 'A General Manager adds them here.') : ic('search') + '<b>No schemes here</b>Choose another status or company above.') + '</td></tr></tbody>'; return;
   }
-  $('#lTbl').innerHTML = '<thead><tr><th>Scheme</th><th>Period</th><th>Bought / target</th><th class="n">Left to buy</th><th class="n">Reward now</th><th class="n">Reward at target</th><th>Status</th></tr></thead><tbody>' + L.map(({s, o}) => {
-    const q = (s.qs || []).filter(x => !x.d).length;
-    const pn = isPin(s), pt = pn ? 'Take the pin off' : 'Pin on top';
-    return '<tr data-s="' + s.id + '" tabindex="0"' + (pn ? ' class="pnd"' : '') + '><td class="sn"><div class="snw"><button type="button" class="pin" data-pin="' + esc(s.id) + '" aria-pressed="' + pn + '" title="' + pt + '" aria-label="' + pt + ': ' + esc(s.n) + '">' + ic('pin') + '</button><div><b>' + esc(s.n) + '</b><small>' + supH(s) + (q ? ' · <span style="color:var(--wn);font-weight:600;white-space:nowrap">' + pl(q, 'question') + ' to ask</span>' : '') + '</small></div></div></td><td data-l="Period" style="white-space:nowrap">' + perTx(s) + '<small' + (o.st === 'run' && o.days <= SOON ? ' class="am"' : '') + '>' + dayTx(o) + '</small></td>' +
-      '<td class="pg"><span>' + (o.known ? vt(o.C, o.V) : '–') + ' <em>/ ' + vt(o.C, o.T) + '</em></span>' + barH(o) + '</td><td class="n" data-l="Left to buy"><b class="v">' + (!o.T ? '–' : o.left ? vt(o.C, o.left) : 'Done') + '</b></td><td class="n" data-l="Reward now"><b class="v">' + (o.known || o.now ? usx(o.now) : '–') + '</b></td><td class="n" data-l="Reward at target"><b class="v">' + fullTx(o) + '</b>' + (o.pct ? '<small>' + r2(o.pct).toFixed(1) + '% of purchases</small>' : '') + '</td><td data-l="Status">' + tagH(o) + '</td></tr>' }).join('') + '</tbody>';
+  const by = {near: (a, b) => ratio(b.o) - ratio(a.o), soon: (a, b) => a.o.end.localeCompare(b.o.end), name: () => 0}[F.so], nm = (a, b) => String(a.s.n).localeCompare(b.s.n);
+  $('#lTbl').innerHTML = '<thead><tr><th>Scheme</th><th>Ends</th><th>Bought so far<em><i></i>Where you should be today</em></th><th class="n">Left to buy</th><th class="n">Reward at target</th><th class="n">Questions</th><th></th></tr></thead>' + LGR.map(g => {
+    const R = L.filter(x => grOf(x) === g[0]).sort((a, b) => (g[0] === 'end' && F.so === 'near' ? b.o.end.localeCompare(a.o.end) : by(a, b)) || nm(a, b)); if (!R.length) return '';
+    return '<tbody class="g-' + g[0] + '"><tr class="nx-gh"><th colspan="4" scope="rowgroup">' + (g[0] === 'pin' ? ic('pin') : '<i></i>') + g[1] + (g[2] ? '<span class="km">' + g[2] + '</span>' : '') + '</th><td colspan="3" class="n"><small>' + pl(R.length, 'scheme') + '</small></td></tr>' + R.map(({s, o}) => {
+      const q = (s.qs || []).filter(x => !x.d).length, pn = isPin(s), pt = pn ? 'Take the pin off' : 'Pin on top';
+      return '<tr class="nx-r" data-s="' + esc(s.id) + '" tabindex="0"><td class="c-n"><b>' + esc(s.n) + '</b><small>' + supH(s) + '</small>' + (g[0] === 'pin' || g[0] === 'end' ? tagH(o) : '') + '</td>' +
+        '<td class="c-e" title="' + perTx(s) + '"><b>' + dayTx(o) + '</b><small>' + dY(o.st === 'next' ? s.from : o.end) + '</small></td>' +
+        '<td class="c-p"><div class="nx-fg"><b>' + (o.known ? vt(o.C, o.V) : '–') + '</b><span>of ' + vt(o.C, o.T) + '</span><em>' + pctTx(o) + '</em></div>' + barH(o) + '</td>' +
+        '<td class="c-l n" data-l="Left to buy"><b' + (o.T && !o.left ? ' class="ok"' : '') + '>' + (!o.T ? '–' : o.left ? vt(o.C, o.left) : 'Done') + '</b></td>' +
+        '<td class="c-r n" data-l="Reward at target"><b>' + fullTx(o) + '</b><small>' + (o.known || o.now ? usx(o.now) + ' now' : 'none yet') + '</small></td>' +
+        '<td class="c-q n">' + (q ? '<span class="nx-q">' + q + ' to ask</span>' : '') + '</td>' +
+        '<td class="c-x"><button type="button" class="pin" data-pin="' + esc(s.id) + '" aria-pressed="' + pn + '" title="' + pt + '" aria-label="' + pt + ': ' + esc(s.n) + '">' + ic('pin') + '</button></td></tr>' }).join('') + '</tbody>' }).join('');
 }
 $('#lSt').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b) { F.st = b.dataset.st; renderList() } });
-$('#lKp').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; if (b.dataset.k === 'due') { if (ACC.has('rewards')) { go('rewards/due') } return } F.st = F.st === b.dataset.k ? 'run' : b.dataset.k; renderList() });
+$('#lKp').addEventListener('click', e => {
+  const m = e.target.closest('[data-s]'); if (m) return go('s/' + m.dataset.s);
+  const b = e.target.closest('[data-k]'); if (!b) return; if (b.dataset.k === 'due') return go('rewards/due');
+  F.st = F.st === b.dataset.k ? 'run' : b.dataset.k; renderList();
+});
 $('#lSup').addEventListener('change', e => { F.sup = e.target.value; renderList() });
+$('#lSo').addEventListener('change', e => { F.so = e.target.value; renderList() });
 $('#lQ').addEventListener('input', e => { F.q = e.target.value; if (F.q && F.st !== 'all') F.st = 'all'; renderList() });
 $('#lTbl').addEventListener('click', e => { const p = e.target.closest('[data-pin]'); if (p) { const s = SCH.get(p.dataset.pin); if (s) setPin(s); return } const t = e.target.closest('[data-s]'); if (t) go('s/' + t.dataset.s) });
 $('#lTbl').addEventListener('keydown', e => { const t = e.target.closest('[data-s]'); if (t && e.key === 'Enter' && !e.target.closest('[data-pin]')) go('s/' + t.dataset.s) });
-$('#lFtg').addEventListener('click', () => $('#lFp').classList.toggle('open')); $('#rFtg').addEventListener('click', () => $('#rFp').classList.toggle('open'));
+['l', 'r'].forEach(k => $('#' + k + 'Ftg').addEventListener('click', e => e.currentTarget.setAttribute('aria-expanded', $('#' + k + 'Fp').classList.toggle('open'))));
 /* a file with schemes: the examples, or a new scheme prepared outside the app */
 $('#lImp').addEventListener('click', () => $('#lFile').click());
 $('#lFile').addEventListener('change', async e => {
@@ -1793,41 +2023,74 @@ function saveX(wb, name) { const u = URL.createObjectURL(new Blob([XLSX.write(wb
 const fname = s => String(s || '').replace(/[^\wក-៿.-]+/g, '_').replace(/^_+|_+$/g, '');
 
 /* ============================ page: rewards ============================ */
-const G = {q: '', st: 'due', sup: '', pick: false};
+const G = {q: '', st: 'due', sup: '', so: 'big', pick: false, all: false};
 const RST = [['mine', 'Waiting for you'], ['due', 'To collect'], ['claim', 'Claimed'], ['wait', 'Waiting to confirm'], ['back', 'Sent back'], ['got', 'Completed'], ['check', 'To check'], ['later', 'Not finished yet'], ['lost', 'Lost or closed'], ['all', 'All rewards']];
 /* a user who only confirms sees only the records for that: waiting for them, sent back, completed */
 const rstL = () => RST.filter(k => onlyOk() ? ['mine', 'back', 'got'].includes(k[0]) : k[0] !== 'mine' || can('sc.ok'));
 const inR = (x, k) => k === 'all' || (k === 'mine' ? isMine(x) : k === 'later' ? ['run', 'won', 'next', 'nodata', 'inv'].includes(x.st) : k === 'lost' ? x.st === 'lost' || x.st === 'no' : x.st === k);
-function rRows() {
-  const q = norm(G.q), L = [], oo = onlyOk(); all().forEach(s => { if (G.sup && (s.sup || '-') !== G.sup) return; const o = calcS(s); slots(o).forEach(x => { const g = x.got || {};
+/* free = every reward, without the search and the company */
+function rRows(free) {
+  const q = free ? '' : norm(G.q), L = [], oo = onlyOk(); all().forEach(s => { if (!free && G.sup && (s.sup || '-') !== G.sup) return; const o = calcS(s); slots(o).forEach(x => { const g = x.got || {};
     if (oo && !(isMine(x) || ((x.st === 'back' || x.st === 'got') && g.h !== 'Goods'))) return;
     if (!q || norm([s.n, s.sup, x.b.n, x.b.g, g.n, g.iv, g.dn].join(' ')).includes(q)) L.push({s, o, x, st: x.st, to: x.m ? x.m.b : s.to}) }) });
   const t = y => G.st === 'got' || G.st === 'back' ? -((y.x.got || {}).ct || 0) : G.st === 'mine' || G.st === 'wait' ? (y.x.got || {}).at || 0 : 0, d = y => G.st === 'claim' && y.x.cl ? y.x.cl.d || '' : y.to;
   return L.sort((a, b) => t(a) - t(b) || d(a).localeCompare(d(b)) || a.s.n.localeCompare(b.s.n));
 }
 const rAmt = x => ['due', 'claim', 'wait', 'back', 'got'].includes(x.st) ? x.amt : ['no', 'lost', 'next', 'nodata', 'check'].includes(x.st) ? x.full : x.st === 'run' ? x.best : x.now;
+/* the button of a reward: [text, colour, action] or nothing when this user may only look */
+function btOf(x) {
+  const st = x.st, get = can('sc.get');
+  return isMine(x) ? ['Check', ' pri', ''] : st === 'due' ? get && (x.amt < .005 && !isGift(x.b) ? ['Nothing to claim', ' nx-no', ''] : ['Claim', ' nx-o', '']) : st === 'claim' ? get ? ['Received', ' pri', ''] : ['Open', '', ''] : st === 'back' ? get ? ['Fix', ' pri', 'rec'] : ['Open', '', ''] : st === 'wait' ? x.miss && get ? [x.miss === 'inv' ? 'Add invoice' : 'Add photo', ' pri', 'rec'] : ['Open', '', ''] : st === 'got' || st === 'no' ? ['Open', '', ''] : st === 'check' ? get && ['Check', '', ''] : null;
+}
+const rBtn = (s, x, bt, c) => '<button type="button" class="btn' + c + '" data-s="' + esc(s.id) + '" data-cell="' + esc(x.key) + '" data-a="' + bt[2] + '">' + bt[0] + '</button>';
+const rAmtH = x => { const g = x.got, st = x.st; return g && st !== 'no' ? gotTx(x) : isGift(x.b) ? esc(giftTx(x.b)) : st === 'no' ? '<s style="color:#98a2b3">' + usx(rAmt(x)) + '</s>' : usx(rAmt(x)) };
+/* what this user has to do now: confirm, fix, collect late money, add a photo, answer a condition */
+const TDS = 3;
+function todoH() {
+  const get = can('sc.get'), k = x => isMine(x) ? 0 : !get ? -1 : x.st === 'back' ? 1 : x.late ? 2 : x.miss ? 3 : x.st === 'check' ? 4 : -1;
+  const L = onlyOk() ? [] : rRows(true).map(y => Object.assign({k: k(y.x)}, y)).filter(y => y.k >= 0).sort((a, b) => a.k - b.k || a.to.localeCompare(b.to) || a.s.n.localeCompare(b.s.n));
+  if (!L.length) return '';
+  return '<section class="nx-td"><div><h2>Do these first</h2><span>' + pl(L.length, 'reward') + (L.length === 1 ? ' needs you' : ' need you') + '</span></div><div class="nx-tdl">' + (G.all ? L : L.slice(0, TDS)).map(({s, x, k}) => {
+    const g = x.got || {}, c = x.cl || {}, bt = btOf(x), late = k === 2 ? daysBetween(c.d, today()) : 0;
+    const tag = [['q', 'Waiting for you'], ['r', 'Sent back'], ['r', pl(late, 'day') + ' late'], ['a', MISS[x.miss] || ''], ['q', 'To check']][k];
+    const nt = k === 0 ? [esc(g.h || ''), g.h !== 'Goods' && esc(g.n || ''), 'recorded by ' + esc(g.by || '')] : k === 1 ? [esc(g.why || ''), esc(g.cb || '')] : k === 2 ? ['Pay date ' + dY(c.d), esc(c.h || '')] : k === 3 ? [g.d ? dY(g.d) : '', esc(g.h || '')] : ['Only if: ' + esc(x.b.c || 'another condition')];
+    return '<article class="nx-tc"><div><span class="nx-tag ' + tag[0] + '">' + tag[1] + '</span><b>' + rAmtH(x) + '</b></div><p><b>' + esc(x.b.n || 'Reward') + (x.rest ? ' (rest)' : '') + '</b>' + esc(s.n) + ' · ' + (x.m ? mLab(x.m) : perTx(s)) + '</p><div><p>' + nt.filter(Boolean).join(' · ') + '</p>' + (bt ? rBtn(s, x, bt, ' pri') : '') + '</div></article>' }).join('') + '</div>' +
+    (L.length > TDS ? '<button type="button" class="more" data-tdm>' + (G.all ? 'Show less' : 'Show all ' + L.length) + '</button>' : '') + '</section>';
+}
 function renderRewards() {
-  if (!G.pick) G.st = rRows().some(y => isMine(y.x)) || onlyOk() ? 'mine' : G.st === 'mine' ? 'due' : G.st;
+  if (!G.pick) G.st = onlyOk() ? 'mine' : G.st === 'mine' ? 'due' : G.st;
   if (!rstL().some(k => k[0] === G.st)) G.st = rstL()[0][0];
-  const A = rRows(), L = A.filter(x => inR(x.x, G.st)), get = can('sc.get'), N = k => A.filter(y => inR(y.x, k)), col = {mine: 'mine', due: 'run', claim: 'claim', wait: 'wait', back: 'back', got: 'ok', check: 'chk', later: 'next', lost: 'end', all: 'end'};
-  $('#rSt').innerHTML = rstL().map(k => { const n = N(k[0]).length; return '<button type="button" role="radio" class="si c-' + col[k[0]] + (n && (k[0] === 'mine' || k[0] === 'back') ? ' hot' : '') + '" data-st="' + k[0] + '" aria-checked="' + (G.st === k[0]) + '"><i></i><span>' + k[1] + '</span><em>' + n + '</em></button>' }).join('');
+  const A = rRows(), L = A.filter(x => inR(x.x, G.st)), N = k => A.filter(y => inR(y.x, k)); pgTabs();
+  const td = todoH(); $('#rTodo').hidden = !td; $('#rTodo').innerHTML = td;
   $('#rSup').innerHTML = supOpts(all(), G.sup); $('#rSupW').classList.toggle('on', !!G.sup);
   /* the four steps of a reward */
-  const kc = (k, c, t, km, sm, red) => { const M = N(k); return '<button type="button" class="kc k-' + c + '" data-st="' + k + '" aria-pressed="' + (G.st === k) + '"><span class="t"><span class="ki">' + ic({due: 'gift', claim: 'receipt', wait: 'clock', got: 'ok'}[k] || 'gift') + '</span>' + t + '<span class="km">' + km + '</span></span><b>' + usx(sumA(M, y => rAmt(y.x))) + '</b><small' + (red ? ' class="red"' : '') + '>' + (sm || pl(M.length, 'reward')) + '</small></button>' }, late = A.filter(y => y.x.late).length, miss = A.filter(y => y.x.miss).length;
+  const FOUR = onlyOk() ? [] : ['due', 'claim', 'wait', 'got'], late = A.filter(y => y.x.late).length, miss = A.filter(y => y.x.miss).length;
+  const kc = (n, k, t, km, sm, c) => { const M = N(k); return '<button type="button" class="nx-st" data-st="' + k + '" aria-pressed="' + (G.st === k) + '"><span><i>' + n + '</i>' + t + '<span class="km">' + km + '</span></span><b>' + usx(sumA(M, y => rAmt(y.x))) + '</b><small' + (sm ? ' class="' + c + '"' : '') + '>' + pl(M.length, 'reward') + sm + '</small></button>' };
   $('#rKp').hidden = onlyOk() || !SCH.size;
-  $('#rKp').innerHTML = onlyOk() ? '' : kc('due', 'sc', '1. To collect', 'ត្រូវទារ') + kc('claim', 'cl', '2. Claimed', 'បានទារ', late ? pl(N('claim').length, 'reward') + ' · ' + late + ' late' : '', late) + kc('wait', 'near', '3. Waiting to confirm', 'រង់ចាំបញ្ជាក់', miss ? pl(N('wait').length, 'reward') + ' · ' + miss + ' to add' : '') + kc('got', 'ok', '4. Completed', 'បានបញ្ចប់');
-  const t = sumA(L, y => rAmt(y.x)); $('#rTi').innerHTML = esc(RST.find(k => k[0] === G.st)[1]) + '<span>' + pl(L.length, 'reward') + (t > .004 ? ' · ' + usx(t) : '') + '</span>'; $('#rXls').hidden = !L.length;
-  if (!L.length) { $('#rTbl').innerHTML = '<tbody><tr style="display:table-row"><td class="emp" style="text-align:center!important">' + (!schOk ? ic('clock') + '<b>Loading…</b>' : G.st === 'mine' ? ic('ok') + '<b>Nothing to confirm</b>' : ic('gift') + '<b>Nothing here</b>' + (G.st === 'due' ? 'A reward comes here when its month or scheme is over and the target is reached.' : 'Choose another status on the left.')) + '</td></tr></tbody>'; return }
+  $('#rKp').innerHTML = onlyOk() ? '' : kc(1, 'due', 'To collect', 'ត្រូវទារ', '') + kc(2, 'claim', 'Claimed', 'បានទារ', late ? ' · ' + late + ' late' : '', 'r') + kc(3, 'wait', 'Waiting to confirm', 'រង់ចាំបញ្ជាក់', miss ? ' · ' + miss + ' to add' : '', 'a') + kc(4, 'got', 'Completed', 'បានបញ្ចប់', '');
+  /* the other lists. Three of them only show when there is something in them */
+  $('#rSt').innerHTML = rstL().filter(k => !FOUR.includes(k[0]) && (onlyOk() || k[0] === G.st || !['mine', 'back', 'check'].includes(k[0]) || N(k[0]).length)).map(k => { const n = N(k[0]).length; return '<button type="button" data-st="' + k[0] + '" aria-pressed="' + (G.st === k[0]) + '"' + (n && (k[0] === 'mine' || k[0] === 'back') ? ' class="hot"' : '') + '>' + (k[0] === 'all' ? 'All' : k[1]) + '<span>' + n + '</span></button>' }).join('');
+  const t = sumA(L, y => rAmt(y.x)); $('#rTi').hidden = FOUR.includes(G.st) || !L.length; $('#rTi').innerHTML = esc(RST.find(k => k[0] === G.st)[1]) + '<span>' + pl(L.length, 'reward') + (t > .004 ? ' · ' + usx(t) : '') + '</span>'; $('#rXls').hidden = !L.length;
+  /* these lists go by scheme. The others stay in the order of their dates */
+  const grp = ['due', 'later', 'lost', 'check', 'all'].includes(G.st), stC = G.st !== 'due'; $('#rSoW').hidden = !grp;
+  if (!L.length) { $('#rTbl').innerHTML = '<tbody class="nx-e"><tr><td class="emp">' + (!schOk ? ic('clock') + '<b>Loading…</b>' : G.st === 'mine' ? ic('ok') + '<b>Nothing to confirm</b>' : ic('gift') + '<b>Nothing here</b>' + (G.st === 'due' ? 'A reward comes here when its month or scheme is over and the target is reached.' : 'Choose another step or list above.')) + '</td></tr></tbody>'; return }
   const pill = {due: 'draft', claim: 'claim', wait: 'wait', back: 'back', got: 'ok', no: 'no', check: 'near', lost: 'miss', won: 'ok', next: 'next', run: 'x', nodata: 'near', inv: 'x'};
-  $('#rTbl').innerHTML = '<thead><tr><th>Reward</th><th>For</th><th class="n">Amount</th><th>Status</th><th></th></tr></thead><tbody>' + L.map(({s, x}) => {
-    const g = x.got, c = x.cl, gift = isGift(x.b), df = g && x.st !== 'no' && !gift && g.h !== 'Goods' ? r2(g.a - (g.e || 0)) : 0, st = x.st;
+  const row = ({s, x}) => {
+    const g = x.got, c = x.cl, gift = isGift(x.b), df = g && x.st !== 'no' && !gift && g.h !== 'Goods' ? r2(g.a - (g.e || 0)) : 0, st = x.st, bt = btOf(x);
     const sm = st === 'claim' ? 'Pay date ' + dmy(c.d) + (c.h ? ' · ' + esc(c.h) : '') : st === 'wait' ? esc([g.h, g.h !== 'Goods' && g.n, dmy(g.d)].filter(Boolean).join(' · ')) + (x.miss ? '' : '<br>' + (isMine(x) ? 'Recorded by ' + esc(g.by || '') : who(g.h) + ' confirms')) : st === 'back' ? '<span class="red" style="font-weight:600">' + esc(g.why || '') + '</span><br>' + esc(g.cb || '') + ' · ' + at(g.ct) : st === 'got' ? esc([g.h, g.h !== 'Goods' && g.n, dmy(g.d)].filter(Boolean).join(' · ')) + '<br>Confirmed by ' + esc(g.cb || '') + ' · ' + at(g.ct) : st === 'no' ? esc(g.why || '') : x.cond ? 'if: ' + esc(x.b.c || 'another condition') : '';
-    const bt = isMine(x) ? ['Check', ' pri', ''] : st === 'due' ? get && ['Claim', ' pri', ''] : st === 'claim' ? get ? ['Received', ' pri', ''] : ['Open', '', ''] : st === 'back' ? get ? ['Fix', ' pri', 'rec'] : ['Open', '', ''] : st === 'wait' ? x.miss && get ? [x.miss === 'inv' ? 'Add invoice' : 'Add photo', ' pri', 'rec'] : ['Open', '', ''] : st === 'got' || st === 'no' ? ['Open', '', ''] : st === 'check' ? get && ['Check', '', ''] : null;
-    return '<tr><td class="sn"><b class="v">' + esc(x.b.n) + (x.rest ? ' (rest)' : '') + '</b><small style="white-space:normal">' + (can('sc.list') ? '<a href="#s/' + s.id + '" style="color:#1D2939;font-weight:600;text-decoration:none">' + esc(s.n) + '</a>' : '<span style="color:#1D2939;font-weight:600">' + esc(s.n) + '</span>') + ' · ' + esc(s.sup || amtTx(x.b)) + '</small></td><td data-l="For">' + (x.m ? mLab(x.m) : perTx(s)) + '</td><td class="n" data-l="Amount"><b class="v">' + (g && st !== 'no' ? gotTx(x) : gift ? esc(giftTx(x.b)) : st === 'no' ? '<s style="color:#98a2b3">' + usx(rAmt(x)) + '</s>' : usx(rAmt(x))) + '</b>' + (Math.abs(df) >= .01 ? '<small class="' + (df < 0 ? 'red' : '') + '">' + (df < 0 ? usx(-df) + ' less' : usx(df) + ' more') + ' than ' + (c && c.a != null ? 'agreed' : 'expected') + '</small>' : '') + '</td><td data-l="Status"><span class="pill p-' + (x.late ? 'late' : pill[st]) + '"><i></i>' + stTx(x) + '</span>' + (sm ? '<small style="white-space:normal">' + sm + '</small>' : '') + '</td><td class="n">' + (bt ? '<button type="button" class="btn sm' + bt[1] + '" data-s="' + s.id + '" data-cell="' + x.key + '" data-a="' + bt[2] + '">' + bt[0] + '</button>' : '') + '</td></tr>' }).join('') + '</tbody>';
+    return '<tr><td class="c-n">' + esc(x.b.n || 'Reward') + (x.rest ? ' (rest)' : '') + (grp ? '' : '<small>' + (can('sc.list') ? '<a href="#s/' + esc(s.id) + '">' + esc(s.n) + '</a>' : '<span class="sn0">' + esc(s.n) + '</span>') + ' · ' + esc(s.sup || amtTx(x.b)) + '</small>') + '</td><td class="c-f">' + (x.m ? mLab(x.m) : perTx(s)) + '</td><td class="c-a n"><b' + (st === 'due' && x.amt < .005 && !gift ? ' class="z"' : '') + '>' + rAmtH(x) + '</b>' + (Math.abs(df) >= .01 ? '<small class="' + (df < 0 ? 'red' : '') + '">' + (df < 0 ? usx(-df) + ' less' : usx(df) + ' more') + ' than ' + (c && c.a != null ? 'agreed' : 'expected') + '</small>' : '') + '</td>' +
+      (stC ? '<td class="c-s"><span class="pill p-' + (x.late ? 'late' : pill[st]) + '"><i></i>' + stTx(x) + '</span>' + (sm ? '<small>' + sm + '</small>' : '') + '</td>' : '') + '<td class="c-b n">' + (bt ? rBtn(s, x, bt, ' sm' + bt[1]) : '') + '</td></tr>' };
+  const head = '<thead><tr><th>Reward</th><th>For</th><th class="n">Amount</th>' + (stC ? '<th>Status</th>' : '') + '<th></th></tr></thead>';
+  if (!grp) { $('#rTbl').innerHTML = head + '<tbody>' + L.map(row).join('') + '</tbody>'; return }
+  const M = new Map(); L.forEach(y => { if (!M.has(y.s.id)) M.set(y.s.id, {s: y.s, L: [], t: 0}); const m = M.get(y.s.id); m.L.push(y); m.t += rAmt(y.x) });
+  const GL = [...M.values()], nm = (a, b) => a.s.n.localeCompare(b.s.n); if (G.so !== 'old') GL.sort((a, b) => (G.so === 'big' ? b.t - a.t : 0) || nm(a, b));
+  $('#rTbl').innerHTML = head + GL.map(m => '<tbody><tr class="nx-gh"><th scope="rowgroup" class="c-n">' + (can('sc.list') ? '<a href="#s/' + esc(m.s.id) + '" style="color:inherit;text-decoration:none">' + esc(m.s.n) + '</a>' : esc(m.s.n)) + '<small>' + esc(m.s.sup || amtTx(m.L[0].x.b) + (m.L.length > 1 && m.L[0].x.b.t === 'fix' ? ' each' : '')) + '</small></th><td class="c-f"><small style="margin:0">' + pl(m.L.length, 'reward') + '</small></td><td class="c-a n' + (m.t < .005 ? ' z' : '') + '">' + usx(m.t) + '</td>' + (stC ? '<td class="c-s"></td>' : '') + '<td class="c-b"></td></tr>' + m.L.map(row).join('') + '</tbody>').join('');
 }
+$('#rTodo').addEventListener('click', e => { if (e.target.closest('[data-tdm]')) { G.all = !G.all; return renderRewards() } const b = e.target.closest('[data-cell]'); if (b) claim(SCH.get(b.dataset.s), b.dataset.cell, b.dataset.a) });
 $('#rKp').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b) { G.st = b.dataset.st; G.pick = true; renderRewards() } });
 $('#rSt').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b) { G.st = b.dataset.st; G.pick = true; renderRewards() } });
 $('#rSup').addEventListener('change', e => { G.sup = e.target.value; renderRewards() });
+$('#rSo').addEventListener('change', e => { G.so = e.target.value; renderRewards() });
 $('#rQ').addEventListener('input', e => { G.q = e.target.value; G.pick = true; if (G.q && G.st !== 'all') G.st = 'all'; renderRewards() });
 $('#rTbl').addEventListener('click', e => { const b = e.target.closest('[data-cell]'); if (b) claim(SCH.get(b.dataset.s), b.dataset.cell, b.dataset.a) });
 $('#rXls').addEventListener('click', () => {
@@ -1863,7 +2126,7 @@ const GR = [['1. To collect', 'The target is reached. Agree the amount with the 
 const GB = [['Do not buy only for the reward. If you buy $2,500 of extra stock for $100, the stock can expire before you sell it.', 'កុំទិញដើម្បីតែរង្វាន់។ បើទិញស្តុកលើសច្រើន ទំនិញអាចផុតកំណត់មុនលក់អស់។'], ['Compare companies by the % of purchases, not by the dollars. $500 for $18,000 is 2.8%; $1,170 for $18,000 is 6.5%.', 'ប្រៀបធៀបក្រុមហ៊ុនដោយមើលភាគរយ មិនមែនមើលចំនួនដុល្លារទេ។'], ['Get the answers in writing, on paper or in Telegram, before you sign.', 'សុំចម្លើយជាលាយលក្ខណ៍អក្សរ ឬតាម Telegram មុនពេលចុះហត្ថលេខា។']];
 function renderGuide() {
   if ($('#v-guide').firstChild) return; const k = t => '<span class="km">' + t + '</span>';
-  $('#v-guide').innerHTML = '<div class="gd"><header class="hd"><div><h1>How schemes work' + k('យល់ពី Scheme') + '</h1></div></header><div class="card"><div class="sec"><h3>Four steps</h3></div><div class="gst">' + GS.map(x => '<div><b>' + x[0] + '</b><p>' + x[1] + '</p>' + k(x[2]) + '</div>').join('') + '</div></div>' +
+  $('#v-guide').innerHTML = '<div class="gd"><header class="hd"><div><h1>How schemes work' + k('យល់ពី Scheme') + '</h1></div></header><nav class="nx-tabs" data-pt aria-label="Scheme pages"></nav><div class="card"><div class="sec"><h3>Four steps</h3></div><div class="gst">' + GS.map(x => '<div><b>' + x[0] + '</b><p>' + x[1] + '</p>' + k(x[2]) + '</div>').join('') + '</div></div>' +
     '<div class="card mt"><div class="sec"><h3>From reward to money' + k('ពីរង្វាន់ទៅជាលុយ') + '</h3></div><div class="gst">' + GR.map(x => '<div><b>' + x[0] + '</b><p>' + x[1] + '</p>' + k(x[2]) + '<p style="margin-top:8px;font-weight:700">' + x[3] + '</p></div>').join('') + '</div></div>' +
     '<div class="card gr mt"><div class="sec"><h3>Words the companies use</h3></div><div class="tw"><table class="t gwt"><thead><tr><th>Word</th><th>Meaning</th><th>Example</th></tr></thead><tbody>' + GW.map(x => '<tr><td><b class="v">' + x[0] + '</b>' + k(x[1]) + '</td><td>' + x[2] + k(x[3]) + '</td><td>' + x[4] + '</td></tr>').join('') + '</tbody></table></div></div>' +
     '<div class="card mt"><div class="sec"><h3>Before you say yes</h3></div><ol class="gnum">' + GB.map(x => '<li>' + x[0] + k(x[1]) + '</li>').join('') + '</ol></div></div>';
@@ -1962,7 +2225,7 @@ const later = () => { clearTimeout(rT); rT = setTimeout(render, 90) };
 let lastDay = '', toPs = false;
 function render() {
   if (!ME) return; if (lastDay !== today()) { lastDay = today(); dirty() }
-  if (tab === 'rewards') return renderRewards(); if (tab === 'guide') return renderGuide();
+  if (tab === 'rewards') return renderRewards(); if (tab === 'guide') { renderGuide(); return pgTabs() }
   const fm = ['new', 'edit', 'again'].includes(view); $('#lList').hidden = view !== 'list'; $('#lDet').hidden = view !== 'det'; $('#lForm').hidden = !fm;
   if (view === 'det') renderDet(); else if (fm) { if (view !== 'new' && !SCH.has(sid)) { if (schOk) go('list'); return } openForm(view, sid); if (FM) { fP(); fPl(); if (toPs) { toPs = false; const el = $('#fPs'); if (el) setTimeout(() => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 84), 60) } } } else renderList();
 }
