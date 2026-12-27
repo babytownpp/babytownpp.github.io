@@ -714,7 +714,7 @@ h1,.gh h3,.sb b.l{font-weight:700}
 
 /* ================= Clean look: the pages Schemes and Rewards (design of December 2026) ================= */
 .nx,.nx-tabs,.nxd{--nI:#1F2A3D;--nM:#5B677B;--nL:#E4E9EF;--nT:#EBEFF4;--nTl:#7FD4D5;--nTs:#E8F6F6;--nTi:#0E5559;--nRd:#F47C88;--nRs:#FFF0F2;--nRi:#A32743;--nG:#22A565;--nGs:#E9F7EF;--nGi:#1B6B41;--nA:#F2A93B;--nAs:#FFF5E1;--nAi:#8F5208}
-.nx{max-width:1440px;margin:0 auto;color:var(--nI)}
+.nx{color:var(--nI)}
 .nx .hd{align-items:center;margin:8px 0 18px}
 .nx h1{font-size:28px;line-height:1.28;color:var(--nI)}
 .nx .hd .km{display:block;font-size:14px;line-height:1.7;color:var(--nM)}
@@ -936,7 +936,7 @@ h1,.gh h3,.sb b.l{font-weight:700}
 }
 /* new and edit scheme: every step is its own card */
 .nx-fm .card{border:1px solid var(--nL);border-radius:16px;box-shadow:none}
-.nx-fs{display:grid;grid-template-columns:230px minmax(0,980px);gap:16px 32px;margin-bottom:16px;padding:24px}
+.nx-fs{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px 32px;margin-bottom:16px;padding:24px}
 .nx-fs>h2{display:flex;align-items:flex-start;gap:12px;margin:0;font-size:17px;font-weight:700;line-height:1.55;color:var(--nI)}
 .nx-fs>h2 i{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--nTs);color:var(--nTi);font-size:13px;font-style:normal}
 .nx-fs>h2 .km{display:block;font-size:12.5px;font-weight:500;line-height:1.6;color:var(--nM)}
@@ -961,13 +961,22 @@ h1,.gh h3,.sb b.l{font-weight:700}
 .nx-fm .bn1{margin-bottom:16px;padding:14px 18px 18px;border-color:var(--nL);background:#fff}
 .nx-fm .bn1 .h b{font-size:15px;font-weight:700}
 .nx-fm .bn1 .fr{gap:16px}
+.nx-fm .bn1 .fr{grid-template-columns:repeat(6,minmax(0,1fr))}.bn1 .bw1{grid-column:span 1}.bn1 .bw2{grid-column:span 2}.bn1 .bw3{grid-column:span 3}.bn1 .bw4{grid-column:span 4}.bn1 .bw6{grid-column:1/-1}
+.bn1 .fld{justify-content:flex-end}.bn1 .fld .km,.tst .km{display:block;font-size:12.5px;font-weight:500;line-height:1.6;color:var(--nM)}.bn1 .h .km,.nx-ad .km,.tst>b .km{display:inline;margin-left:8px;font-size:13px;font-weight:500;color:var(--nM)}
+.bn1 .sk{display:none!important}.bn1 .sk.on{display:block!important;margin-top:-1px;color:var(--nTi)!important}
+.nx-as button{padding:7px 18px!important;text-align:left;line-height:1.4}.nx-as b{display:block;font-weight:600}.nx-as .km{display:block;margin:0!important;font-size:12.5px;font-weight:500;color:var(--nM)}
+.nx-nb{position:relative}.nx-nl{position:absolute;z-index:20;top:calc(100% + 6px);left:0;right:0;max-height:330px;overflow-y:auto;border:1px solid var(--nL);border-radius:14px;background:#fff;box-shadow:0 14px 34px -12px rgba(16,24,40,.3)}
+.nx-nl button{display:block;width:100%;padding:9px 16px;border:0;border-bottom:1px solid var(--nL);background:none;text-align:left}.nx-nl button:last-child{border-bottom:0}.nx-nl button:hover,.nx-nl button:focus{background:var(--nTs);outline:0}
+.nx-nl b{display:block;font-size:15px;font-weight:700;color:var(--nI)}.nx-nl b .km{display:inline!important;margin-left:9px;font-size:13.5px!important;color:var(--nTi)!important}.nx-nl small{display:block;font-size:13px;font-weight:500;color:var(--nM)}
 .nx-ad{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--nI)}
 .nx-sv{position:sticky;bottom:12px;z-index:5;display:flex;justify-content:flex-end;gap:10px;padding:12px 16px;border:1px solid var(--nL);border-radius:16px;background:#fff;box-shadow:0 10px 28px -14px rgba(16,24,40,.35)}
 .nx-sv .btn{box-shadow:none;border-color:var(--nL)}.nx-sv .btn.pri{min-width:180px;border-color:var(--btT)}
+@media(max-width:940px){.nx-fm .bn1 .fld:has(select){grid-column:1/-1}}
 @media(max-width:1100px){.nx-fs{grid-template-columns:minmax(0,1fr)}.nx-fs>h2 .km{display:inline;margin-left:8px}}
 @media(max-width:760px){
   .nx-fs{padding:18px 16px;margin-bottom:12px}.nx-fm .fr,.nx-fm .bn1 .fr{gap:14px 12px}
-  .nx-fm .bn1 .fld:has(select){grid-column:1/-1}
+  .nx-fm .bn1 .fr{grid-template-columns:1fr 1fr}.nx-fm .bn1 .fld{grid-column:auto}.nx-fm .bn1 .fld:has(select),.nx-fm .bn1 .fld:has([data-k=n]),.nx-fm .bn1 .fld:has([data-k=g]),.nx-fm .bn1 .fld:has([data-k=c]),.nx-fm .bn1 .fld:has([data-k=lo]),.nx-fm .bn1 .fld:has(input:only-child[data-k=v]){grid-column:1/-1}
+  .nx-as{display:grid!important}
   .nx-fm .bn1{padding:12px 14px 16px}.nx-fm .seg button{padding:0 14px}
   .nx-fm .mts{grid-template-columns:1fr 1fr;gap:14px 12px}
   .nx-fm .plh{padding:12px 14px}.nx-fm .plh b{flex:1 1 100%}
@@ -979,7 +988,7 @@ h1,.gh h3,.sb b.l{font-weight:700}
 .nx-ak{display:flex;align-items:center;flex-wrap:wrap;gap:8px;flex:1 1 100%;padding:10px 10px 10px 14px;border-radius:12px;background:var(--sfNearB);font-size:14px;color:var(--nI)}
 .nx-ak span{flex:1 1 220px}.nx-ak span b{display:inline;font-size:14px}.nx-ak span small{color:var(--sfNearT)}
 .nx-dt .sod .mva a.btn{text-decoration:none;color:var(--nI)}
-.nx-oe2{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.nx-oe2{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,24vw,420px);gap:20px;align-items:start}
 .nx-oe2>aside{position:sticky;top:84px}
 .nx-op{padding:20px 24px;margin-bottom:16px}
 .nx-op h2{margin:0 0 14px;font-size:17px;font-weight:700;color:var(--nI)}
@@ -1221,7 +1230,7 @@ b.v:has(+.cc){display:inline!important}.cc span{user-select:text}.nx-ol .cc,.sod
   </section>
 </main>
 <datalist id="supDl"></datalist>
-<datalist id="benDl"><option value="Incentive"><option value="Quarterly incentive"><option value="Rebate"><option value="Display fee"><option value="Voucher support"><option value="Discount"><option value="COD extra"><option value="Growth reward"><option value="Free goods"></datalist>
+
 <div class="ov" id="dlg" role="dialog" aria-modal="true" hidden></div>
 <div class="ov zoom doc" id="zoom" hidden><div><img id="zImg" alt=""><p id="zCap"></p></div></div>
 <div class="login" id="login"><div><h2>Scheme</h2><p id="lgMsg">Checking your sign-in…</p><button class="btn pri" id="lgHome" type="button" hidden>Back to Home</button><button class="btn" id="lgOut" type="button" hidden>Sign out</button></div></div>
@@ -2028,24 +2037,42 @@ function openForm(mode, id) {
     if (mode === 'again') { const n = months(s.from, s.to).length, from = addD(finOf(s) || s.to, 1), a = s.from.slice(8) === '01' && addD(s.to, 1).slice(8) === '01', f = a ? from : from; FM = {n: s.n, sup: s.sup, kw: s.kw, gr: s.gr || [], px: s.px || {}, br: s.br || [], from: f, to: addD(addM(f, n), -1), unit: s.unit, tg: s.tg.slice(0, n), ben: FM.ben, raw: '', old: 1}; const q = /Q([1-4])\s*(20\d\d)/.exec(s.n); if (q && n === 3) { const z = qStart(+f.slice(0, 4), Math.floor((+f.slice(5, 7) - 1) / 3)); FM.n = s.n.replace(q[0], 'Q' + (z[1] + 1) + ' ' + z[0]) } } }
   FM._o = FM.sup; FM._pl = mode === 'new' || toPs; drawForm(mode);
 }
-const BT = [['pct', '% of purchases'], ['fix', 'Fixed amount'], ['ctn', '$ per carton'], ['gift', 'Free goods'], ['tier', 'Steps: buy more, get more']];
-const opt = (L, v) => L.map(x => '<option value="' + x[0] + '"' + (x[0] === v ? ' selected' : '') + '>' + esc(x[1]) + '</option>').join('');
+/* the rewards part of the form is in English and Khmer: [value, English, Khmer] */
+const BT = [['pct', '% of purchases', '% នៃការទិញ'], ['fix', 'Fixed amount', 'ចំនួនថេរ'], ['ctn', '$ per carton', '$ ក្នុងមួយកេស'], ['gift', 'Free goods', 'ទំនិញឥតគិតថ្លៃ'], ['tier', 'Steps: buy more, get more', 'ទិញកាន់តែច្រើន បានកាន់តែច្រើន']];
+/* names companies use: [name, Khmer, what it means] */
+const RN = [['Incentive', 'ប្រាក់លើកទឹកចិត្ត', 'for reaching the target'], ['Quarterly incentive', 'ប្រាក់លើកទឹកចិត្តប្រចាំ 3 ខែ', 'for reaching the 3-month target'], ['Rebate', 'ប្រាក់បង្វិលសង', 'a part of what you bought comes back'], ['Display fee', 'ថ្លៃតាំងទំនិញ', 'for showing their products on your shelf'], ['Voucher support', 'ជំនួយប័ណ្ណបញ្ចុះតម្លៃ', 'help to pay for customer vouchers'], ['Discount', 'បញ្ចុះតម្លៃ', 'taken off your invoice'], ['COD extra', 'រង្វាន់បន្ថែមពេលបង់ប្រាក់ភ្លាម', 'because you pay on delivery'], ['Growth reward', 'រង្វាន់ពេលទិញកើនឡើង', 'because you buy more than before'], ['Free goods', 'ទំនិញឥតគិតថ្លៃ', 'products, not money']];
+const opt = (L, v) => L.map(x => '<option value="' + x[0] + '"' + (x[0] === v ? ' selected' : '') + '>' + esc(x[1]) + (x[2] ? ' · ' + x[2] : '') + '</option>').join('');
 function benH(b, i) {
-  const f = (l, h, c) => '<label class="fld ' + (c || '') + '">' + l + h + '</label>', inp = (k, v, a) => '<input class="in" data-b="' + i + '" data-k="' + k + '" value="' + esc(v == null ? '' : v) + '" ' + (a || '') + '>', nm = 'type="number" step="any" min="0" inputmode="decimal"', sel = (k, L, v) => '<div class="sel"><select data-b="' + i + '" data-k="' + k + '">' + opt(L, v) + '</select></div>';
-  return '<div class="bn1" data-bi="' + i + '"><div class="h"><b>Reward ' + (i + 1) + '</b><button type="button" class="x" data-bx="' + i + '" title="Remove" aria-label="Remove reward">' + ic('x') + '</button></div><div class="fr">' +
-    f('Name', inp('n', b.n, 'list="benDl" maxlength="50" placeholder="Incentive, Display fee…" autocomplete="off"'), 'w2') + f('Type', sel('t', BT, b.t)) +
-    (b.t === 'tier' ? f('Counted by', sel('by', [['q', 'Cartons bought'], ['a', 'Dollars bought'], ['p', '% of the target']], b.by)) + f('Each step gives', sel('k', [['gift', 'Free goods'], ['pct', '% of purchases'], ['fix', 'Fixed amount ($)']], b.k)) + (b.k === 'gift' ? f('Goods', inp('g', b.g, 'maxlength="60" placeholder="cases of diapers"'), 'w2') + f('Value of one ($)', inp('w', b.w, nm + ' placeholder="optional"')) : '') + stepsH(b, i, nm) :
-    b.t === 'pct' ? f('Percent', inp('v', b.v, nm + ' placeholder="0.6"')) : b.t === 'fix' ? f('Amount ($)', inp('v', b.v, nm + ' placeholder="500"')) : b.t === 'ctn' ? f('$ per carton', inp('v', b.v, nm + ' placeholder="12"')) : f('How many', inp('q', b.q, nm + ' placeholder="15"'))) +
-    (b.t === 'ctn' ? f('Count only above (ctn)', inp('b', b.b, nm + ' placeholder="0"')) : '') + (b.t === 'gift' && b.t !== 'tier' ? f('Goods', inp('g', b.g, 'maxlength="60" placeholder="bags of diapers"'), 'w2') + f('Value of one ($)', inp('w', b.w, nm + ' placeholder="optional"')) : '') +
-    f('Paid', sel('when', [['m', 'Every month'], ['e', 'Once, at the end'], ['i', 'Off every invoice']], b.when)) +
-    (b.when === 'i' ? '' : f('We get it when', sel('need', [['t', b.when === 'm' ? 'The month reaches its target' : 'The total target is reached'], ['m', 'Every month reaches its target'], ['a', 'Always, no target'], ['x', 'Another condition'], ['y', 'Target reached + another condition']], b.need), 'w2') +
-      (b.need === 'x' || b.need === 'y' ? f('Condition', inp('c', b.c, 'maxlength="80" placeholder="We pay COD"'), 'w2') : b.need === 'a' || b.t === 'gift' || b.t === 'tier' ? '' : f('If missed (% of purchases)', inp('lo', b.lo, nm + ' placeholder="0"')))) + '</div></div>';
+  const f = (l, km, h, c) => '<label class="fld ' + c + '"><span>' + l + '<span class="km">' + km + '</span></span>' + h + '</label>', inp = (k, v, a) => '<input class="in" data-b="' + i + '" data-k="' + k + '" value="' + esc(v == null ? '' : v) + '" ' + (a || '') + '>', nm = 'type="number" step="any" min="0" inputmode="decimal"', sel = (k, L, v) => '<div class="sel"><select data-b="' + i + '" data-k="' + k + '">' + opt(L, v) + '</select></div><span class="km sk">' + ((L.find(x => x[0] === v) || L[0])[2] || '') + '</span>', one = () => f('Value of one ($)', 'តម្លៃមួយ ($)', inp('w', b.w, nm + ' placeholder="optional"'), 'bw2'), pf = b.t === 'pct' || b.t === 'fix';   /* pf: percent or a fixed amount, one short number in front */
+  return '<div class="bn1" data-bi="' + i + '"><div class="h"><b>Reward ' + (i + 1) + '<span class="km">រង្វាន់ទី ' + (i + 1) + '</span></b><button type="button" class="x" data-bx="' + i + '" title="Remove" aria-label="Remove reward">' + ic('x') + '</button></div><div class="fr">' +
+    f('Name', 'ឈ្មោះ', '<div class="nx-nb">' + inp('n', b.n, 'maxlength="50" placeholder="Incentive, Display fee…" autocomplete="off" role="combobox" aria-expanded="false" data-nb') + '<div class="nx-nl" role="listbox" hidden></div></div>', 'bw3') + f('Type', 'ប្រភេទ', sel('t', BT, b.t), 'bw3') +
+    (b.t === 'tier' ? f('Counted by', 'រាប់តាម', sel('by', [['q', 'Cartons bought', 'ចំនួនកេសដែលទិញ'], ['a', 'Dollars bought', 'ទឹកប្រាក់ដែលទិញ'], ['p', '% of the target', '% នៃគោលដៅ']], b.by), 'bw3') + f('Each step gives', 'ជំហាននីមួយៗ បាន', sel('k', [['gift', 'Free goods', 'ទំនិញឥតគិតថ្លៃ'], ['pct', '% of purchases', '% នៃការទិញ'], ['fix', 'Fixed amount ($)', 'ចំនួនថេរ']], b.k), 'bw3') + (b.k === 'gift' ? f('Goods', 'ទំនិញ', inp('g', b.g, 'maxlength="60" placeholder="cases of diapers"'), 'bw4') + one() : '') + stepsH(b, i, nm) :
+    b.t === 'pct' ? f('Percent', 'ភាគរយ', inp('v', b.v, nm + ' placeholder="0.6"'), 'bw2') : b.t === 'fix' ? f('Amount ($)', 'ទឹកប្រាក់', inp('v', b.v, nm + ' placeholder="500"'), 'bw2') : b.t === 'ctn' ? f('$ per carton', '$ ក្នុងមួយកេស', inp('v', b.v, nm + ' placeholder="12"'), 'bw3') + f('Count only above (ctn)', 'រាប់តែចំនួនលើសពី (កេស)', inp('b', b.b, nm + ' placeholder="0"'), 'bw3') :
+      f('How many', 'ចំនួន', inp('q', b.q, nm + ' placeholder="15"'), 'bw1') + f('Goods', 'ទំនិញ', inp('g', b.g, 'maxlength="60" placeholder="bags of diapers"'), 'bw3') + one()) +
+    f('Paid', 'បង់ឱ្យពេលណា', sel('when', [['m', 'Every month', 'រាល់ខែ'], ['e', 'Once, at the end', 'ម្តង នៅចុងបញ្ចប់'], ['i', 'Off every invoice', 'កាត់ក្នុងវិក្កយបត្រ']], b.when), pf ? 'bw4' : 'bw3') +
+    (b.when === 'i' ? '' : f('We get it when', 'ទទួលបាន ប្រសិនបើ', sel('need', [['t', b.when === 'm' ? 'The month reaches its target' : 'The total target is reached', b.when === 'm' ? 'ខែនោះទិញដល់គោលដៅ' : 'ទិញសរុបដល់គោលដៅ'], ['m', 'Every month reaches its target', 'គ្រប់ខែទិញដល់គោលដៅ'], ['a', 'Always, no target', 'បានជានិច្ច មិនគិតគោលដៅ'], ['x', 'Another condition', 'លក្ខខណ្ឌផ្សេង'], ['y', 'Target reached + another condition', 'ដល់គោលដៅ + លក្ខខណ្ឌផ្សេង']], b.need), pf ? 'bw4' : 'bw3') +
+      (b.need === 'x' || b.need === 'y' ? f('Condition', 'លក្ខខណ្ឌ', inp('c', b.c, 'maxlength="80" placeholder="We pay COD"'), 'bw6') : b.need === 'a' || b.t === 'gift' || b.t === 'tier' ? '' : f('If missed (% of purchases)', 'បើមិនដល់គោលដៅ បាន % នៃការទិញ', inp('lo', b.lo, nm + ' placeholder="0"'), pf ? 'bw2' : 'bw3'))) + '</div></div>';
 }
 /* the steps of a steps reward: from → gets */
 function stepsH(b, i, nm) {
-  const u = b.by === 'a' ? 'From ($)' : b.by === 'p' ? 'From (% of target)' : 'From (ctn)', g = b.k === 'pct' ? 'Gets (% of purchases)' : b.k === 'gift' ? 'Gets (how many)' : 'Gets ($)', S = b.s && b.s.length ? b.s : [];
-  return '<div class="wf tst"><b>Steps</b>' + (S.length ? '<div class="tsh"><span>' + u + '</span><span>' + g + '</span><span></span></div>' : '') + S.map((x, j) => '<div class="tsr"><input class="in" aria-label="' + u + '" data-b="' + i + '" data-s="' + j + '" data-sk="f" value="' + esc(x.f == null ? '' : x.f) + '" ' + nm + ' placeholder="' + (b.by === 'p' ? '100' : b.by === 'a' ? '5000' : '15') + '"><input class="in" aria-label="' + g + '" data-b="' + i + '" data-s="' + j + '" data-sk="v" value="' + esc(x.v == null ? '' : x.v) + '" ' + nm + ' placeholder="' + (b.k === 'pct' ? '3' : b.k === 'gift' ? '1' : '100') + '"><button type="button" class="x" data-sx="' + i + ':' + j + '" title="Remove step" aria-label="Remove step">' + ic('x') + '</button></div>').join('') + '<button type="button" class="btn sm" data-sadd="' + i + '" style="justify-self:start">' + ic('plus', 15) + 'Step</button></div>';
+  const u = b.by === 'a' ? ['From ($)', 'ចាប់ពី ($)'] : b.by === 'p' ? ['From (% of target)', 'ចាប់ពី (% នៃគោលដៅ)'] : ['From (ctn)', 'ចាប់ពី (កេស)'], g = b.k === 'pct' ? ['Gets (% of purchases)', 'បាន (% នៃការទិញ)'] : b.k === 'gift' ? ['Gets (how many)', 'បាន (ចំនួន)'] : ['Gets ($)', 'បាន ($)'], S = b.s && b.s.length ? b.s : [], h = x => '<span>' + x[0] + '<span class="km">' + x[1] + '</span></span>';
+  return '<div class="wf tst"><b>Steps<span class="km">ជំហាន</span></b>' + (S.length ? '<div class="tsh">' + h(u) + h(g) + '<span></span></div>' : '') + S.map((x, j) => '<div class="tsr"><input class="in" aria-label="' + u[0] + '" data-b="' + i + '" data-s="' + j + '" data-sk="f" value="' + esc(x.f == null ? '' : x.f) + '" ' + nm + ' placeholder="' + (b.by === 'p' ? '100' : b.by === 'a' ? '5000' : '15') + '"><input class="in" aria-label="' + g[0] + '" data-b="' + i + '" data-s="' + j + '" data-sk="v" value="' + esc(x.v == null ? '' : x.v) + '" ' + nm + ' placeholder="' + (b.k === 'pct' ? '3' : b.k === 'gift' ? '1' : '100') + '"><button type="button" class="x" data-sx="' + i + ':' + j + '" title="Remove step" aria-label="Remove step">' + ic('x') + '</button></div>').join('') + '<button type="button" class="btn sm" data-sadd="' + i + '" style="justify-self:start">' + ic('plus', 15) + 'Step · ជំហាន</button></div>';
 }
+/* the list under the name of a reward. Another name can be typed too */
+const nbX = () => document.querySelectorAll('#fB .nx-nl:not([hidden])').forEach(l => { l.hidden = true; l.previousElementSibling.setAttribute('aria-expanded', 'false') });
+function nbO(el, all) {
+  const l = el.nextElementSibling, q = norm(el.value), L = RN.filter(x => all || !q || norm(x.join(' ')).includes(q)); nbX(); if (!L.length) return;
+  l.innerHTML = L.map(x => '<button type="button" role="option" tabindex="-1" data-nbv="' + esc(x[0]) + '"><b>' + x[0] + '<span class="km">' + x[1] + '</span></b><small>' + x[2] + '</small></button>').join(''); l.hidden = false; el.setAttribute('aria-expanded', 'true');
+}
+$('#lForm').addEventListener('focusin', e => { if (e.target.dataset.nb != null) nbO(e.target, true); else if (!e.target.closest('.nx-nl')) nbX() });
+$('#lForm').addEventListener('input', e => { if (e.target.dataset.nb != null) nbO(e.target) });
+$('#lForm').addEventListener('keydown', e => {
+  const t = e.target, b = t.closest('.nx-nb'); if (!b) return; const L = [...b.querySelectorAll('.nx-nl:not([hidden]) button')], i = L.indexOf(t);
+  if (e.key === 'Escape') { nbX(); return } if (e.key === 'ArrowDown' && L.length) { e.preventDefault(); (L[i + 1] || L[0]).focus() } if (e.key === 'ArrowUp' && i >= 0) { e.preventDefault(); (L[i - 1] || L[L.length - 1]).focus() } if (e.key === 'Enter' && i < 0) { e.preventDefault(); nbX() }
+});
+document.addEventListener('click', e => {
+  const v = e.target.closest('[data-nbv]'); if (v && FM) { e.preventDefault(); const el = v.closest('.nx-nb').querySelector('input'); el.value = v.dataset.nbv; FM.ben[+el.dataset.b].n = el.value; nbX(); fOv(); const n = el.closest('.fr').querySelector('select'); if (n) n.focus(); return }
+  if (!e.target.closest('.nx-nb,[data-add]')) nbX() });
 function drawForm(mode) {
   const s = FM, d = today(), y = +d.slice(0, 4), q = Math.floor((+d.slice(5, 7) - 1) / 3), Q = [-1, 0, 1, 2].map(k => qStart(y, q + k)), sh = OUTS.length ? OUTS : ['BT1-TPR', 'BT2-PS'], back = '#' + (mode === 'new' ? 'list' : 's/' + fmIs.split('/')[1]);
   const step = (n, t, k, h, id) => '<section class="card nx-fs"' + (id ? ' id="' + id + '"' : '') + '><h2><i>' + n + '</i><span>' + t + '<span class="km">' + k + '</span></span></h2><div>' + h + '</div></section>';
@@ -2056,7 +2083,7 @@ function drawForm(mode) {
       '<div class="plh"><b id="fPn"></b><button type="button" class="btn sm" data-pa="1">Tick all</button><button type="button" class="btn sm" data-pa="0">Untick all</button><button type="button" class="btn sm" data-plo aria-controls="fPl"></button></div><div class="pll" id="fPl"></div>', 'fPs') +
     step(3, 'Period', 'រយៈពេល', '<div class="seg" id="fQ">' + Q.map(x => '<button type="button" data-q="' + x[2] + '">Q' + (x[1] + 1) + ' ' + x[0] + '</button>').join('') + [2, 3, 4, 6].map(n => '<button type="button" data-n="' + n + '">' + n + ' months</button>').join('') + '</div><div class="fr" style="margin-top:18px"><label class="fld">First day<input class="in" type="date" name="from" required value="' + s.from + '"></label><label class="fld">Last day<input class="in" type="date" name="to" required value="' + s.to + '"></label></div><div id="fOv"></div>') +
     step(4, 'Target to buy', 'គោលដៅទិញ', '<div class="seg" id="fU"><button type="button" data-u="$" aria-pressed="' + (s.unit === '$') + '">Dollars</button><button type="button" data-u="ctn" aria-pressed="' + (s.unit === 'ctn') + '">Cartons / cases</button></div><div class="mts" id="fT"></div>') +
-    step(5, 'Rewards', 'រង្វាន់ដែលទទួលបាន', '<div id="fB"></div><p class="nx-ad">Add a reward</p><div class="seg">' + BT.map(x => '<button type="button" data-add="' + x[0] + '">+ ' + x[1] + '</button>').join('') + '</div>') +
+    step(5, 'Rewards', 'រង្វាន់ដែលទទួលបាន', '<div id="fB"></div><p class="nx-ad">Add a reward<span class="km">បន្ថែមរង្វាន់</span></p><div class="seg nx-as">' + BT.map(x => '<button type="button" data-add="' + x[0] + '"><b>+ ' + x[1] + '</b><span class="km">' + x[2] + '</span></button>').join('') + '</div>') +
     step(6, 'What the company sent', 'ខ្លឹមសារពីក្រុមហ៊ុន', '<textarea class="in" name="raw" rows="6" maxlength="4000" aria-label="What the company sent" placeholder="Paste the message here, to check it later">' + esc(s.raw) + '</textarea>') +
     '<div class="nx-sv"><a class="btn" href="' + back + '">Cancel</a><button class="btn pri">' + (mode === 'edit' ? 'Save changes' : 'Save scheme') + '</button></div></form>';
   $('#supDl').innerHTML = supNames().map(n => '<option value="' + esc(n) + '">').join('');
@@ -2079,7 +2106,11 @@ function fT() {
   const n = P.length; document.querySelectorAll('#fQ [data-q]').forEach(b => b.setAttribute('aria-pressed', b.dataset.q === FM.from && FM.to === addD(addM(FM.from, 3), -1))); document.querySelectorAll('#fQ [data-n]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === n && n !== 3 && FM.to === addD(addM(FM.from, n), -1)));
 }
 function fTot() { const t = $('#fTot'); if (t && document.activeElement !== t) t.value = FM.tg.some(v => v !== '') ? r2(sumA(FM.tg, v => +v || 0)) : '' }
-function fB() { $('#fB').innerHTML = FM.ben.length ? FM.ben.map(benH).join('') : '<p class="mut" style="margin:0 0 14px;font-size:14px">No rewards yet. Add each reward the company gives.</p>' }
+/* a closed list without room for both languages: the Khmer of the choice stands under it */
+function skF() { const c = document.createElement('canvas').getContext('2d'); document.querySelectorAll('#fB .sk').forEach(k => { const s = k.previousElementSibling.querySelector('select'), g = getComputedStyle(s); c.font = g.fontWeight + ' ' + g.fontSize + ' ' + g.fontFamily; k.classList.toggle('on', s.clientWidth > 0 && c.measureText(s.selectedOptions[0].text).width > s.clientWidth - parseFloat(g.paddingLeft) - parseFloat(g.paddingRight)) }) }
+window.addEventListener('resize', () => { if (FM) skF() });
+function fB() { fB0(); skF() }
+function fB0() { $('#fB').innerHTML = FM.ben.length ? FM.ben.map(benH).join('') : '<p class="mut" style="margin:0 0 14px;font-size:14px">No rewards yet. Add each reward the company gives.<span class="km" style="display:block">មិនទាន់មានរង្វាន់ទេ។ សូមបន្ថែមរង្វាន់ដែលក្រុមហ៊ុនផ្តល់ឱ្យ។</span></p>' }
 /* another scheme of the same company and products in the same days: purchases count twice */
 function fOv() {
   const el = $('#fOv'); if (!el || !FM) return; const me = fmIs.startsWith('edit/') ? fmIs.split('/')[1] : '', n = norm(FM.sup);
