@@ -1599,11 +1599,11 @@ async function loadPics(o, O) {
   } catch (e) {}
   return miss().length;
 }
-/* the parts of one outlet's purchase order, shared by the print and the pictures. pic: product → its photo; the Picture column is there when at least one product has a photo */
+/* the parts of one outlet's purchase order, shared by the print and the pictures. pic: product → its photo; without a photo the box stays empty */
 function poBits(o, b, pic) {
   const u = poU(o.sup), co = $('#bName').textContent, c = can('od.cost') && o.lines.some(l => l.c > 0);
   /* unit price per carton for a carton supplier, per piece for a piece supplier */
-  const L = o.lines.filter(l => +l.q[b] > 0), inP = l => lU(o, l) === 'pcs', allP = L.length > 0 && L.every(inP), mix = !allP && u === 'ctn' && L.some(inP), wp = L.some(l => pic(l.pid));
+  const L = o.lines.filter(l => +l.q[b] > 0), inP = l => lU(o, l) === 'pcs', allP = L.length > 0 && L.every(inP), mix = !allP && u === 'ctn' && L.some(inP);
   /* cartons and pieces on one PO: each price says what it is for */
   const per = l => !inP(l) && l.k > 1 ? l.k : 1, up = l => l.c > 0 ? usd(l.c * per(l)) + (mix ? '<br><small>per ' + (per(l) > 1 ? 'carton' : 'piece') + '</small>' : '') : '–';
   const amt = L.reduce((a, l) => a + poN(+l.q[b], l.k, lU(o, l)) * per(l) * (l.c || 0), 0);
@@ -1612,9 +1612,9 @@ function poBits(o, b, pic) {
       '<div class="poP"><div><h5>Supplier</h5><b>' + esc(o.sup || '–') + '</b></div><div><h5>Deliver to</h5><b>' + esc(co) + ' · ' + esc(b) + '</b></div></div>',
     /* the top of the next pages of a picture */
     cont: '<div class="poC"><b>PURCHASE ORDER</b><span><b>' + esc(poNo(o, b)) + '</b> · ' + esc(o.sup || '–') + ' · ' + esc(b) + '</span></div>',
-    th: '<table class="poI' + (wp ? ' wp' : '') + '"><thead><tr><th class="c">No.</th><th>Barcode</th><th>Product</th>' + (wp ? '<th class="c">Picture</th>' : '') + '<th class="c">Pack size</th><th class="n">Quantity</th>' + (c ? '<th class="n">Unit price' + (mix ? '' : '<br><small>per ' + (allP || u === 'pcs' ? 'piece' : 'carton') + '</small>') + '</th><th class="n">Amount</th>' : '') + '</tr></thead><tbody>',
-    row: i => { const l = L[i], T = +l.q[b], im = wp && pic(l.pid); return '<tr><td class="c">' + (i + 1) + '</td><td>' + esc(poBc(o, l)) + '</td><td>' + esc(l.n) + '</td>' + (wp ? '<td class="poX">' + (im ? '<img src="' + esc(im) + '" alt="">' : '–') + '</td>' : '') + '<td class="c">' + (l.k > 1 ? '1x' + l.k : '–') + '</td><td class="n"><b>' + poQ(T, l.k, lU(o, l)) + '</b></td>' + (c ? '<td class="n">' + up(l) + '</td><td class="n">' + (l.c > 0 ? usd(poN(T, l.k, lU(o, l)) * per(l) * l.c) : '–') + '</td>' : '') + '</tr>' },
-    tot: '<tr class="poTo"><td colspan="' + (wp ? 5 : 4) + '"><b>Total</b> · ' + pl(L.length, 'product') + '</td><td class="n"><b>' + poTot(o, b) + '</b></td>' + (c ? '<td></td><td class="n"><b>' + usd(amt) + '</b></td>' : '') + '</tr>',
+    th: '<table class="poI wp"><thead><tr><th class="c">No.</th><th>Barcode</th><th>Product</th><th class="c">Picture</th><th class="c">Pack size</th><th class="n">Quantity</th>' + (c ? '<th class="n">Unit price' + (mix ? '' : '<br><small>per ' + (allP || u === 'pcs' ? 'piece' : 'carton') + '</small>') + '</th><th class="n">Amount</th>' : '') + '</tr></thead><tbody>',
+    row: i => { const l = L[i], T = +l.q[b], im = pic(l.pid); return '<tr><td class="c">' + (i + 1) + '</td><td>' + esc(poBc(o, l)) + '</td><td>' + esc(l.n) + '</td><td class="poX">' + (im ? '<img src="' + esc(im) + '" alt="">' : '') + '</td><td class="c">' + (l.k > 1 ? '1x' + l.k : '–') + '</td><td class="n"><b>' + poQ(T, l.k, lU(o, l)) + '</b></td>' + (c ? '<td class="n">' + up(l) + '</td><td class="n">' + (l.c > 0 ? usd(poN(T, l.k, lU(o, l)) * per(l) * l.c) : '–') + '</td>' : '') + '</tr>' },
+    tot: '<tr class="poTo"><td colspan="5"><b>Total</b> · ' + pl(L.length, 'product') + '</td><td class="n"><b>' + poTot(o, b) + '</b></td>' + (c ? '<td></td><td class="n"><b>' + usd(amt) + '</b></td>' : '') + '</tr>',
     end: '</tbody></table>',
     foot: footH(o)};
 }
