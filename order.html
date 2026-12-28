@@ -496,6 +496,9 @@ body.hasbar .toast{bottom:92px}
 .po table.poI th{background:#E6F7F7;font-size:11.5px}
 .po table.poI th small{font-weight:500}
 .po table.poI tr.poTo td{background:#F2F4F7}
+.po table.poI.wp td{vertical-align:middle}
+.po table.poI.wp td.poX{width:60px;height:57px;padding:4px 5px;text-align:center}
+.po td.poX img{display:block;width:48px;height:48px;margin:0 auto;object-fit:contain}
 .po td small{display:block;color:#667085;font-size:10.5px;margin-top:1px}
 .po .n{text-align:right!important;white-space:nowrap}
 .po .c{text-align:center!important;white-space:nowrap}
@@ -1577,11 +1580,30 @@ function openSign(id) {
 }
 $('#sgAdd').addEventListener('click', () => openSign(''));
 $('#sgTbl').addEventListener('click', e => { const b = e.target.closest('[data-sg]'); if (b) openSign(b.dataset.sg) });
-/* the parts of one outlet's purchase order, shared by the print and the pictures */
-function poBits(o, b) {
+/* product photos on the PO. A web page may show the photos of HangPopok, so the print uses them directly, but it may not draw them into a picture
+   (their server does not allow it). For the picture the POS sync script hands them over ("pics"); they are made small and kept in this browser */
+const PICS = new Map();   /* file name → small photo, '' = HangPopok does not have this file any more */
+const imgOf = pid => (X.byId.get(pid) || {}).img || '';
+const imgF = pid => { const u = imgOf(pid), b = (X.meta && X.meta.imgBase) || POS_IMG; return u.startsWith(b) ? u.slice(b.length) : '' };
+const thumb = d => new Promise(ok => { const im = new Image(), S = 144; im.onerror = () => ok(''); im.onload = () => { const c = document.createElement('canvas'), k = Math.min(S / im.width, S / im.height), g = c.getContext('2d'); c.width = c.height = S; g.fillStyle = '#fff'; g.fillRect(0, 0, S, S); g.imageSmoothingQuality = 'high'; g.drawImage(im, (S - im.width * k) / 2, (S - im.height * k) / 2, im.width * k, im.height * k); ok(c.toDataURL('image/jpeg', .9)) }; im.src = d });
+/* loads the photos of these outlets of a PO; the answer is how many could not be loaded */
+async function loadPics(o, O) {
+  const F = [...new Set(o.lines.filter(l => O.some(b => +l.q[b] > 0)).map(l => imgF(l.pid)).filter(Boolean))], miss = () => F.filter(f => !PICS.has(f));
+  await Promise.all(miss().map(async f => { const v = await kGet('pic:' + f); if (v) PICS.set(f, v) }));
+  const M = miss(), G = []; if (!M.length) return 0; for (let i = 0; i < M.length; i += 12) G.push(M.slice(i, i + 12));
+  try {
+    const idToken = await firebase.auth().currentUser.getIdToken();
+    await Promise.all(G.map(async files => { const ac = new AbortController(), t = setTimeout(() => ac.abort(), 20000);
+      try { const x = await (await fetch(POS_SYNC_URL, {method: 'POST', body: JSON.stringify({idToken, what: 'pics', files}), signal: ac.signal})).json();
+        await Promise.all(Object.entries(x.ok && x.pics || {}).map(async ([f, d]) => { const v = d ? await thumb(d) : ''; PICS.set(f, v); if (v) kSet('pic:' + f, v) })) } catch (e) {} finally { clearTimeout(t) } }));
+  } catch (e) {}
+  return miss().length;
+}
+/* the parts of one outlet's purchase order, shared by the print and the pictures. pic: product → its photo; the Picture column is there when at least one product has a photo */
+function poBits(o, b, pic) {
   const u = poU(o.sup), co = $('#bName').textContent, c = can('od.cost') && o.lines.some(l => l.c > 0);
   /* unit price per carton for a carton supplier, per piece for a piece supplier */
-  const L = o.lines.filter(l => +l.q[b] > 0), inP = l => lU(o, l) === 'pcs', allP = L.length > 0 && L.every(inP), mix = !allP && u === 'ctn' && L.some(inP);
+  const L = o.lines.filter(l => +l.q[b] > 0), inP = l => lU(o, l) === 'pcs', allP = L.length > 0 && L.every(inP), mix = !allP && u === 'ctn' && L.some(inP), wp = L.some(l => pic(l.pid));
   /* cartons and pieces on one PO: each price says what it is for */
   const per = l => !inP(l) && l.k > 1 ? l.k : 1, up = l => l.c > 0 ? usd(l.c * per(l)) + (mix ? '<br><small>per ' + (per(l) > 1 ? 'carton' : 'piece') + '</small>' : '') : '–';
   const amt = L.reduce((a, l) => a + poN(+l.q[b], l.k, lU(o, l)) * per(l) * (l.c || 0), 0);
@@ -1590,24 +1612,24 @@ function poBits(o, b) {
       '<div class="poP"><div><h5>Supplier</h5><b>' + esc(o.sup || '–') + '</b></div><div><h5>Deliver to</h5><b>' + esc(co) + ' · ' + esc(b) + '</b></div></div>',
     /* the top of the next pages of a picture */
     cont: '<div class="poC"><b>PURCHASE ORDER</b><span><b>' + esc(poNo(o, b)) + '</b> · ' + esc(o.sup || '–') + ' · ' + esc(b) + '</span></div>',
-    th: '<table class="poI"><thead><tr><th class="c">No.</th><th>Barcode</th><th>Product</th><th class="c">Packsize</th><th class="n">Quantity</th>' + (c ? '<th class="n">Unit price' + (mix ? '' : '<br><small>per ' + (allP || u === 'pcs' ? 'piece' : 'carton') + '</small>') + '</th><th class="n">Amount</th>' : '') + '</tr></thead><tbody>',
-    row: i => { const l = L[i], T = +l.q[b]; return '<tr><td class="c">' + (i + 1) + '</td><td>' + esc(poBc(o, l)) + '</td><td>' + esc(l.n) + '</td><td class="c">' + (l.k > 1 ? '1x' + l.k : '–') + '</td><td class="n"><b>' + poQ(T, l.k, lU(o, l)) + '</b></td>' + (c ? '<td class="n">' + up(l) + '</td><td class="n">' + (l.c > 0 ? usd(poN(T, l.k, lU(o, l)) * per(l) * l.c) : '–') + '</td>' : '') + '</tr>' },
-    tot: '<tr class="poTo"><td colspan="4"><b>Total</b> · ' + pl(L.length, 'product') + '</td><td class="n"><b>' + poTot(o, b) + '</b></td>' + (c ? '<td></td><td class="n"><b>' + usd(amt) + '</b></td>' : '') + '</tr>',
+    th: '<table class="poI' + (wp ? ' wp' : '') + '"><thead><tr><th class="c">No.</th><th>Barcode</th><th>Product</th>' + (wp ? '<th class="c">Picture</th>' : '') + '<th class="c">Pack size</th><th class="n">Quantity</th>' + (c ? '<th class="n">Unit price' + (mix ? '' : '<br><small>per ' + (allP || u === 'pcs' ? 'piece' : 'carton') + '</small>') + '</th><th class="n">Amount</th>' : '') + '</tr></thead><tbody>',
+    row: i => { const l = L[i], T = +l.q[b], im = wp && pic(l.pid); return '<tr><td class="c">' + (i + 1) + '</td><td>' + esc(poBc(o, l)) + '</td><td>' + esc(l.n) + '</td>' + (wp ? '<td class="poX">' + (im ? '<img src="' + esc(im) + '" alt="">' : '–') + '</td>' : '') + '<td class="c">' + (l.k > 1 ? '1x' + l.k : '–') + '</td><td class="n"><b>' + poQ(T, l.k, lU(o, l)) + '</b></td>' + (c ? '<td class="n">' + up(l) + '</td><td class="n">' + (l.c > 0 ? usd(poN(T, l.k, lU(o, l)) * per(l) * l.c) : '–') + '</td>' : '') + '</tr>' },
+    tot: '<tr class="poTo"><td colspan="' + (wp ? 5 : 4) + '"><b>Total</b> · ' + pl(L.length, 'product') + '</td><td class="n"><b>' + poTot(o, b) + '</b></td>' + (c ? '<td></td><td class="n"><b>' + usd(amt) + '</b></td>' : '') + '</tr>',
     end: '</tbody></table>',
     foot: footH(o)};
 }
 const poOuts = o => (oneB(o) ? [OUT] : o.br).filter(b => o.lines.some(l => +l.q[b] > 0));
 /* one printed purchase order per outlet: [outlet, html] */
 function poPages(o) {
-  return poOuts(o).map(b => { const p = poBits(o, b);
+  return poOuts(o).map(b => { const p = poBits(o, b, imgOf);
     return [b, '<div class="poPg"><table class="poW"><thead><tr><td><div class="poSp"></div></td></tr></thead><tbody><tr><td>' + p.head + p.th + p.L.map((l, i) => p.row(i)).join('') + p.tot + p.end + p.foot + '</td></tr></tbody><tfoot><tr><td><div class="poSp"></div></td></tr></tfoot></table></div>'] });
 }
 function printO(o, after) {
   $('#pr').innerHTML = poPages(o).map(x => x[1]).join('');
-  /* print once the logo and the signatures have loaded, or they can be missing on the first print */
+  /* print once the logo, the signatures and the product photos have loaded, or they can be missing on the first print. A slow photo is waited for 10 seconds at most */
   const t = document.title, go = () => { document.title = o.no + (o.sup ? ' ' + o.sup : ''); window.print(); document.title = t; if (after) setTimeout(after, 300) };
   const W = [...$('#pr').querySelectorAll('img')].filter(i => !i.complete); if (!W.length) return go();
-  Promise.all(W.map(i => new Promise(r => { i.onload = i.onerror = r }))).then(go);
+  Promise.race([Promise.all(W.map(i => new Promise(r => { i.onload = i.onerror = r }))), new Promise(r => setTimeout(r, 10000))]).then(go);
 }
 /* Picture: each outlet's PO as A4 pictures (the same look as the printed PO) to copy and paste in Telegram, download or share */
 const A4W = 794, A4H = 1123, A4S = 2560 / 1123;   /* A4 (210 × 297 mm) at 96 dots per inch; the pictures are 1810 × 2560 pixels, the biggest Telegram keeps when a photo is sent in HD */
@@ -1617,7 +1639,7 @@ const h2c = () => h2cP || (h2cP = new Promise((ok, no) => { const add = (src, f)
 const poBox = () => { const w = document.createElement('div'); w.className = 'po'; w.style.cssText = 'position:absolute;left:-10000px;top:0;width:' + A4W + 'px'; document.body.appendChild(w); return w };
 /* one outlet's PO cut into A4 pages: the table titles come again on each page; the total, note and signatures stay together on the last page */
 async function poA4(o, b) {
-  const p = poBits(o, b), N = p.L.length, m = poBox(); m.classList.add('meas');
+  const p = poBits(o, b, pid => PICS.get(imgF(pid)) || ''), N = p.L.length, m = poBox(); m.classList.add('meas');
   try {
     m.innerHTML = p.head; await Promise.all([...m.querySelectorAll('img')].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r })));
     if (document.fonts) await document.fonts.ready;
@@ -1648,7 +1670,11 @@ async function poPic(html) {
 async function picO(o) {
   const O = poOuts(o), share = !!(navigator.canShare && navigator.share);
   if (!O.length) return toast('Every quantity is 0.', true);
+  box('<h3>PO picture</h3><div class="pim"><div class="pi1"><div class="piw"><span class="pil">' + ic('clock') + 'Loading the product photos…</span></div></div></div><div class="dact"><button type="button" class="btn" data-close>Close</button></div><button type="button" class="btn pix-x" data-close>Close</button>', 'w pix');
+  const wait = $('#dlg').querySelector('.pix'), no = await loadPics(o, O); if (!wait.isConnected) return;   /* closed while loading */
+  if (no) toast(no === 1 ? '1 product photo could not be loaded' : no + ' product photos could not be loaded', true);
   const P = []; for (const b of O) { const H = await poA4(o, b); H.forEach((h, k) => P.push({b, h, k: k + 1, n: H.length})) }
+  if (!wait.isConnected) return;
   const many = P.length > 1, tl = x => poNo(o, x.b) + (x.n > 1 ? ' · page ' + x.k + ' of ' + x.n : '');
   /* each picture has its own buttons, so the copied PO is always the one in front of you. CSS makes the box big on a computer */
   box('<h3>PO picture' + (many ? 's' : '') + '</h3>' +
