@@ -360,6 +360,12 @@ body.modal .toast:not(.on){transition:none}
 .rgl{overflow:hidden}.rgr+.rgr{border-top:1px solid #EEF2F5}.rgr summary{display:grid;grid-template-columns:minmax(0,1fr) auto 18px;align-items:center;gap:8px 10px;padding:12px 14px 13px 16px;cursor:pointer;list-style:none}.rgr summary>b{font-size:15px;line-height:1.35}.rgr summary>span{font-size:14px;color:var(--mut);white-space:nowrap}.rgr summary>span b{font-size:17px;color:var(--ink)}.rgr summary>span.ok{font-weight:800;color:#1F7A4D}.rgr .stk{grid-column:1/-1;height:7px}.rgr .car{color:var(--mut)}.rgr .slg{padding:0 16px 14px}
 .rft{display:flex;flex-wrap:wrap;gap:4px 18px;margin:2px 2px 0;font-size:13px;color:var(--mut)}
 @media(max-width:899px){.rep{grid-template-columns:minmax(0,1fr);gap:16px}.rgh{margin-top:0}}
+/* My photos: small photos in a grid; one photo opens in a window */
+.myg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}.myl{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--ink2)}.myl i{display:inline-block;width:11px;height:11px;margin-right:7px;border-radius:50%}.myl b{color:var(--ink)}
+.phg{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}.phc{position:relative;display:block;min-width:0;padding:0 0 8px;border:1px solid #E3E8EC;border-radius:16px;background:#fff;font:inherit;text-align:left;overflow:hidden}.phi{display:grid;place-items:center;aspect-ratio:1;background:#fff;color:#98a2b3}.phi img{width:100%;height:100%;object-fit:contain}.phc>i{position:absolute;top:8px;right:8px;width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(16,24,40,.12)}.phc>b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:2px 9px 0;font-size:12.5px;line-height:1.35;min-height:2.7em;font-weight:600}.phc:active{background:#F5FAFA}
+.mys{display:grid;justify-items:start;gap:5px}.mypv{display:grid;place-items:center;width:100%;aspect-ratio:1;max-height:46vh;margin:0 0 6px;border:1px solid #E3E8EC;border-radius:18px;background:#fff;color:#98a2b3;overflow:hidden}.mypv img{width:100%;height:100%;min-height:0;object-fit:contain}.mys .tags{margin:0}.mys .n{font-size:18px;line-height:1.35}.mys .mtp{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:36px;padding-right:50px;margin-bottom:8px}.myb .btn:last-child:nth-child(odd){grid-column:1/-1}.myb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.myb .btn{height:48px;padding:0 8px}
+@media(max-width:899px){.myg{grid-template-columns:minmax(0,1fr);gap:14px}.phg{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
+@media(max-width:600px){.lay:not(.pe)>.fp>.fs>.tk3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0;padding:4px;border-radius:16px;background:#EDF1F4;overflow:visible}.lay:not(.pe)>.fp .tk3 .si{display:grid;justify-items:center;gap:0;width:100%;min-height:52px;padding:6px 4px;border:0;border-radius:12px;background:none;white-space:nowrap;text-align:center}.tk3 .si>i{display:none}.tk3 .si>em{order:-1;margin:0;font-size:18px;font-weight:800;line-height:1.25;color:var(--ink)}.tk3 .si>span{font-size:13px;color:var(--ink2)}.lay:not(.pe)>.fp .tk3 .si[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px rgba(16,24,40,.16)}.tk3 .si[aria-pressed=true]>span{color:#145456;font-weight:800}}
 /* days off: one month, Monday to Sunday, and how many days a week the person works */
 .sg2.who2{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}.mnv{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;margin-top:14px;text-align:center;font-size:17px}.mnv .btn{height:44px;padding:0;font-size:20px}
 .cal{display:grid;grid-template-columns:repeat(7,1fr) 1.15fr;gap:4px;margin-top:8px;text-align:center}.cal>span{align-self:center;font-size:12px;font-weight:700;color:var(--mut)}.cal button{position:relative;display:grid;place-items:center;min-width:0;height:44px;padding:0;border:1px solid #E3E8EC;border-radius:12px;background:#fff;font:inherit;font-size:15px;font-weight:700;color:var(--ink)}.cal button.ot{color:#98A2B3;background:#FAFBFC}.cal button.td{box-shadow:inset 0 0 0 2px #1B6B6D}.cal button[aria-pressed=true]{background:#FDECEC;border-color:#F4919A;color:#B42318}.cal button:disabled{opacity:.4}.cal .wk{display:grid;place-items:center;height:44px;border-radius:12px;background:#ECF8F1;font-size:15px;font-weight:800;color:#1F5F3B}.cal .wk.all{background:#FEF3D9;color:#93370d}
@@ -702,6 +708,8 @@ async function refresh() {
 /* ============================ Take photos ============================ */
 /* the photos this user took first, with their day and group: the same numbers as the Progress page */
 const mineL = d => data().L.filter(o => o.j.f && o.j.fb === mineId && (!d || ymd(o.j.f) === d));
+/* the General Manager takes no photos: he sees the photos of everybody */
+const team = () => ME.role === 'gm', takenL = d => team() ? data().L.filter(o => o.j.f && (!d || ymd(o.j.f) === d)) : mineL(d);
 function mineG(L) { const M = new Map(); L.forEach(o => { const g = gN(o.p.group); M.set(g, (M.get(g) || 0) + 1) }); return [...M.entries()].sort((a, b) => b[1] - a[1]) }
 const mgH = L => '<span class="mg">' + mineG(L).map(x => '<span>' + esc(x[0]) + ' <b>' + nf(x[1]) + '</b></span>').join('') + '</span>';
 /* the target: so many photos each day for everybody who takes photos (k take) or uploads them to HangPopok (k up), not for the General Manager. What is missing is added to the next day; extra photos are not.
@@ -756,19 +764,17 @@ function askOff() {
 }
 function takeList() {
   const D = data(), q = TF.q.trim();
-  return D.L.filter(o => (TF.st === 'todo' ? o.s === 'todo' : TF.st === 'again' ? o.s === 'again' : o.j.f && o.j.fb === mineId && ymd(o.j.f) === TF.d) && (!TF.g || gN(o.p.group) === TF.g) && (!q || match(o.p, q)));
+  return D.L.filter(o => (TF.st === 'todo' ? o.s === 'todo' : o.s === 'again') && (!TF.g || gN(o.p.group) === TF.g) && (!q || match(o.p, q)));
 }
 function renderTake() {
-  const D = data(), N = D.N, my = mineL(today()), mine = my.length, tg = target(mineId, today());
-  const panel = qH(TF.q, true) + fsH(T('status'), '<div class="sl">' + siH('data-ts="todo"', TF.st === 'todo', T('todo'), N.todo, 'prog') + siH('data-ts="again"', TF.st === 'again', T('again'), N.again, 'bad') + siH('data-ts="mine"', TF.st === 'mine', T('mine'), mine, 'good') + '</div>') +
-    (TF.st === 'mine' ? fsH(T('day'), '<div class="sl">' + Array.from({length: 7}, (_, i) => addD(today(), -i)).map(d => { const n = mineL(d).length; const r = target(mineId, d); return siH('data-td="' + d + '"', TF.d === d, dmy(d).slice(0, 5), n, r && r.left && !r.off ? 'warn' : n ? 'good' : 'idle') }).join('') + '</div>') : '');
+  const D = data(), N = D.N, my = takenL(today()), mine = my.length, tg = target(mineId, today()), isM = TF.st === 'mine';
+  const panel = fsH(T('status'), '<div class="sl tk3">' + siH('data-ts="todo"', TF.st === 'todo', T('todo'), N.todo, 'prog') + siH('data-ts="again"', TF.st === 'again', T('again'), N.again, 'bad') + siH('data-ts="mine"', isM, T(team() ? 'tookD' : 'mine'), mine, 'good') + '</div>') + (isM ? '' : qH(TF.q, true));
   let body = '';
   /* how many photos this user took today and in which group, always on top */
-  if (TF.st === 'todo' && !TF.g && !TF.q.trim()) body += '<button type="button" class="my" data-ts="mine"><span class="myh">' + ic('cam', 18) + T('myDay') + '<b>' + tgN(mine, tg) + '</b></span>' + tgBox(tg, today()) + (mine ? mgH(my) : '<span class="stx">' + T('noMine') + '</span>') + '</button>';
-  const raw = AI_OK && !ALL && (TF.st === 'mine' || (TF.st === 'todo' && !TF.g && !TF.q.trim())) ? rawA().length : 0, aiB = raw ? '<div class="aia"><span><b>' + nf(raw) + '</b> ' + T('aiRaw') + '</span>' + aiAll(raw, 1) + '</div>' : ''; if (TF.st !== 'mine') body += aiB;
-  if (TF.st === 'mine') { const L = mineL(TF.d), A = mineL(), r = target(mineId, TF.d); body += '<div class="my"><span class="myh">' + ic('cam', 18) + (TF.d === today() ? T('myDay') : T('mine') + ' · ' + dmy(TF.d)) + '<b>' + tgN(L.length, r) + '</b></span>' + tgBox(r, TF.d) + (L.length ? mgH(L) : '') + '<span class="stx">' + T('total') + ': <b>' + nf(A.length) + '</b> ' + T('photosN') + ' · ' + T('inHp') + ': <b>' + nf(A.filter(o => o.s === 'done').length) + '</b></span></div>' + aiB }
-  if (N.again && TF.st !== 'again') body += '<div class="note agn">' + ic('undo') + '<span><b>' + nf(N.again) + '</b> ' + T('againN') + '</span><button type="button" class="btn sm" data-ts="again">' + T('show') + '</button></div>';
-  if (TF.st === 'todo' && !TF.g && !TF.q.trim()) {
+  if (TF.st === 'todo' && !TF.g && !TF.q.trim()) body += '<button type="button" class="my" data-ts="mine"><span class="myh">' + ic('cam', 18) + (team() ? T('tookD') + ' · ' + norm(T('tdy')) : T('myDay')) + '<b>' + tgN(mine, tg) + '</b></span>' + tgBox(tg, today()) + (mine ? mgH(my) : '<span class="stx">' + T('noMine') + '</span>') + '</button>';
+  const raw = AI_OK && !ALL && (isM || (TF.st === 'todo' && !TF.g && !TF.q.trim())) ? rawA().length : 0, aiB = raw ? '<div class="aia"><span><b>' + nf(raw) + '</b> ' + T('aiRaw') + '</span>' + aiAll(raw, 1) + '</div>' : ''; if (!isM) body += aiB;
+  if (isM) body = myH(aiB); else if (N.again && TF.st !== 'again') body += '<div class="note agn">' + ic('undo') + '<span><b>' + nf(N.again) + '</b> ' + T('againN') + '</span><button type="button" class="btn sm" data-ts="again">' + T('show') + '</button></div>';
+  if (isM) {} else if (TF.st === 'todo' && !TF.g && !TF.q.trim()) {
     const G = D.G.filter(g => g.todo);
     body += G.length ? '<div class="gg">' + G.map(g => '<button type="button" class="gc" data-g="' + esc(gN(g.k)) + '"><span class="gt"><b>' + esc(gN(g.k)) + '</b><em>' + nf(g.todo) + ' <small>' + T('toTake') + '</small></em></span>' + barH(g.n - g.todo - g.again, g.n) + '</button>').join('') + '</div>'
       : empH('ok', T('allDone'));
@@ -777,7 +783,23 @@ function renderTake() {
     if (TF.g) body += '<div class="crumb"><button type="button" class="btn sm" data-g="">' + ic('arr', 16) + T('back') + '</button><b>' + esc(TF.g) + '</b><span>' + nf(L.length) + '</span></div>';
     body += L.length ? '<div class="pg">' + L.slice(0, TF.n).map(takeCard).join('') + '</div>' + moreH(TF.n, L.length - TF.n) : empH(TF.st === 'todo' ? 'ok' : 'cam', T('nothing'));
   }
-  $('#main').innerHTML = layH(panel, headH(T('take') + rfH(), [['clock', T('checked'), prodAt ? hm(prodAt) : '–']], '', T('takeSub')) + heroH([{i: 'cam', l: T('todo'), v: nf(N.todo)}, {i: 'undo', l: T('again'), v: nf(N.again), red: N.again}, {i: 'ok', l: T('myDay'), v: nf(mine) + (tg && tg.need && !tg.off ? ' / ' + nf(tg.need) : '')}]) + '<div class="bd">' + body + '</div>');
+  $('#main').innerHTML = layH(panel, headH(T('take') + rfH(), [['clock', T('checked'), prodAt ? hm(prodAt) : '–']], '', isM ? '' : T('takeSub')) + (isM ? '<div></div>' : heroH([{i: 'cam', l: T('todo'), v: nf(N.todo)}, {i: 'undo', l: T('again'), v: nf(N.again), red: N.again}, {i: 'ok', l: team() ? T('tookD') + ' · ' + norm(T('tdy')) : T('myDay'), v: nf(mine) + (tg && tg.need && !tg.off ? ' / ' + nf(tg.need) : '')}])) + '<div class="bd">' + body + '</div>');
+  loadPics();
+}
+/* ---------- My photos: the week, the target of the day, and small photos. A photo opens when it is pressed ---------- */
+function myH(aiB) {
+  const d = TF.d, tm = team(), S = (X.staff || []).filter(x => tm ? x.k === 'take' : x.id === mineId), {P} = dayP(d), Q = P.filter(x => tm ? x.t || (x.w && x.w.k === 'take') : x.id === mineId), A = takenL(), any = new Set(A.map(o => ymd(o.j.f))), L = takenL(d).sort((a, b) => b.j.f - a.j.f);
+  if (!tm && !Q.length) Q.push({id: mineId, n: ME.name || '', k: 'take', t: 0, u: 0, gt: new Map(), gu: new Map(), r: null});
+  const n = {}; L.forEach(o => { n[o.s] = (n[o.s] || 0) + 1 });
+  return '<div class="myg"><div class="rcol">' + weekH(d, S, any) + Q.map(x => perH(Object.assign({}, x, {k: 'take'}), d)).join('') + (d === today() ? aiB : '') + '</div><div class="rcol">' +
+    (L.length ? '<div class="myl">' + ['again', 'taken', 'upd', 'done'].filter(k => n[k]).map(k => '<span><i class="s-' + k + '"></i>' + T(k === 'taken' ? 'waitUp' : k === 'done' ? 'inHp' : k) + ' <b>' + nf(n[k]) + '</b></span>').join('') + '</div><div class="phg">' + L.slice(0, TF.n).map(o => { const k = picK(o.p, o.j), pic = PIC.get(k); return '<button type="button" class="phc" data-my="' + o.p.pid + '"><span class="phi"' + (o.s === 'done' && o.p.img ? '><img src="' + esc(o.p.img) + '" alt="" loading="lazy">' : ' data-pk="' + k + '">' + (pic ? '<img src="' + pic + '" alt="">' : ic(pic === null ? 'warn' : 'cam', 26))) + '</span><i class="s-' + o.s + '"></i><b>' + esc(o.p.name) + '</b></button>' }).join('') + '</div>' + moreH(TF.n, L.length - TF.n)
+      : '<div class="rcd">' + empH('cam', T('noDay')) + '</div>') + '<p class="rft"><span>' + T('total') + ': <b>' + nf(A.length) + '</b> ' + T('photosN') + '</span><span>' + T('inHp') + ': <b>' + nf(A.filter(o => o.s === 'done').length) + '</b></span></p></div></div>';
+}
+/* one photo, big, with what can be done with it */
+function myShot(pid) {
+  const p = X.byId.get(pid), j = JOBS.get(pid); if (!p || !j) return; CHAIN = false; const s = stOf(p), k = picK(p, j), pic = PIC.get(k), can2 = s === 'taken' || s === 'again', B = (at, cls, i, t) => '<button type="button" class="btn ' + cls + '" ' + at + '>' + ic(i, 18) + t + '</button>';
+  box('<div class="mys"><span class="tags mtp">' + tagH({s, j}) + (s === 'again' && j.why ? '<span class="tg exg">' + esc(j.why) + '</span>' : '') + '</span><span class="mypv" id="myPv"' + (s === 'done' && p.img ? '><img src="' + esc(p.img) + '" alt="">' : ' data-pk="' + k + '">' + (pic ? '<img src="' + pic + '" alt="">' : ic('cam', 34))) + '</span>' + nameH(p) + '<span class="stx">' + esc(gN(p.group)) + '</span><span class="stx">' + esc(j.byN || '') + ' · ' + at(j.at) + '</span></div>' +
+    (can2 ? '<div class="myb">' + B('data-cam="' + pid + '"', s === 'again' ? 'pri' : '', 'cam', T('retake')) + B('data-file="' + pid + '"', '', 'up', T('fileB')) + (s === 'taken' ? B('data-a="edit" data-pid="' + pid + '"', '', 'pen', T('edB')) : '') + (mayDel(j) ? B('data-a="del" data-pid="' + pid + '"', 'dang', 'trash', T('delP')) : '') + '</div>' : ''));
   loadPics();
 }
 function takeCard(o) {
@@ -973,7 +995,7 @@ async function openEd(p, get, done) {
 function editPic(pid) {
   const p = X.byId.get(pid), j = JOBS.get(pid); if (!p || !j || j.st !== 'taken') return; const t = j.at; let o = '';
   openEd(p, async () => { if (j.pro === 1) await getPic(p, j); const s = await picRef(pid).get(), v = s.exists ? s.data() : {}; o = v.o || v.d; return {src: o, now: v.d, rec: v.e} }, (d, rec) => {
-    const u = JOBS.get(pid); if (!u || u.at !== t || u.done || u.st !== 'taken') return toast(T('noPic'), true); const ev = Date.now(), b = fdb.batch(); b.set(picRef(pid), Object.assign({d, o, at: t}, rec ? {e: rec} : {})); setJob(b, pid, {pro: 1, pz: 2, ed: 1, ev, sz: d.length + o.length + rec.length}); PIC.set(pid + '_' + t + 'p' + ev, d); commit(b).catch(() => {}); toast(T('saved') + ' ✓') });
+    const u = JOBS.get(pid); if (!u || u.at !== t || u.done || u.st !== 'taken') return toast(T('noPic'), true); const ev = Date.now(), b = fdb.batch(); b.set(picRef(pid), Object.assign({d, o, at: t}, rec ? {e: rec} : {})); setJob(b, pid, {pro: 1, pz: 2, ed: 1, ev, sz: d.length + o.length + rec.length}); PIC.set(pid + '_' + t + 'p' + ev, d); const v = $('#myPv'); if (v) v.innerHTML = '<img src="' + d + '" alt="">'; commit(b).catch(() => {}); toast(T('saved') + ' ✓') });
 }
 
 /* all photos that wait for upload and are still as they were taken, one after the other */
@@ -1082,26 +1104,32 @@ const STG = ['done', 'upd', 'taken', 'again', 'todo'], stN = k => T(k === 'done'
 const stkH = (o, n) => '<span class="stk" role="img" aria-label="' + esc(STG.filter(k => o[k]).map(k => stN(k) + ' ' + o[k]).join(', ')) + '">' + STG.filter(k => o[k]).map(k => '<i class="s-' + k + '" style="flex:' + o[k] + ' 0 0"></i>').join('') + '</span>';
 const slgH = o => '<div class="slg">' + STG.slice().reverse().filter(k => o[k] || k === 'done').map(k => '<span><i class="s-' + k + '"></i>' + stN(k) + '<b>' + nf(o[k]) + '</b></span>').join('') + (o.out ? '<span><i></i>' + T('noS') + '<b>' + nf(o.out) + '</b></span>' : '') + '</div>';
 const OPEN = new Set(); document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.k; if (k) OPEN[e.target.open ? 'add' : 'delete'](k) }, true);
-function renderRep() {
-  const D = data(), N = D.N, all = D.L.length, d = RF.d, td = today(), c = tCfg(), S = X.staff || [], gm = ME.role === 'gm';
-  /* everybody who took or uploaded photos on this day, and the people who have a target */
-  const M = new Map(), who = (id, n) => { const k = id || n || '–'; if (!M.has(k)) M.set(k, {id, n: n || '–', t: 0, u: 0, gt: new Map(), gu: new Map()}); return M.get(k) }, inc = (m, g) => m.set(g, (m.get(g) || 0) + 1); let any = new Set();
-  S.forEach(x => { if (target(x.id, d) || (d === td && c.n)) who(x.id, x.name) });
+/* who did what on a day: M the people (t taken, u uploaded, gt gu the same by group), any the days with photos */
+function dayP(d) {
+  const M = new Map(), any = new Set(), who = (id, n) => { const k = id || n || '–'; if (!M.has(k)) M.set(k, {id, n: n || '–', t: 0, u: 0, gt: new Map(), gu: new Map()}); return M.get(k) }, inc = (m, g) => m.set(g, (m.get(g) || 0) + 1), S = X.staff || [];
+  S.forEach(x => { if (target(x.id, d) || (d === today() && tCfg().n)) who(x.id, x.name) });
   JOBS.forEach((j, pid) => { const g = () => gN((X.byId.get(pid) || {}).group); if (j.f) { const y = ymd(j.f); any.add(y); if (y === d) { const x = who(j.fb, j.fn); x.t++; inc(x.gt, g()) } } if (j.ua) { const y = ymd(j.ua); any.add(y); if (y === d) { const x = who(j.ub, j.un); x.u++; inc(x.gu, g()) } } });
-  /* the week of this day. Dots: green everybody reached the target, orange something is missing, blue today is not finished */
-  const mon = addD(d, -((new Date(d + 'T12:00').getDay() + 6) % 7)), W = wdN(), dot = y => { const R = S.map(x => target(x.id, y)).filter(r => r && !r.off); return R.length ? R.some(r => r.left) ? y === td ? 'now' : 'warn' : 'good' : any.has(y) ? 'has' : '' };
-  const week = '<div class="rcd rwk"><div class="rwh"><button type="button" data-d="-7" aria-label="' + T('prevD') + '">‹</button><label class="rwt">' + W[new Date(d + 'T12:00').getDay()] + ' ' + dmy(d) + (d === td ? '<em>' + T('tdy') + '</em>' : '') + '<input type="date" id="dIn" value="' + d + '" max="' + td + '" aria-label="' + T('day') + '"></label><button type="button" data-d="7" aria-label="' + T('nextD') + '"' + (addD(mon, 7) > td ? ' disabled' : '') + '>›</button></div><div class="rws">' +
+  return {any, P: [...M.values()].map(x => { const w = S.find(y => y.id === x.id); return Object.assign(x, {w, k: w ? w.k : x.t >= x.u ? 'take' : 'up', r: target(x.id, d)}) }).sort((a, b) => a.k.localeCompare(b.k) || b.t + b.u - a.t - a.u)};
+}
+/* the week of a day. Dots: green everybody in S reached the target, orange something is missing, blue today is not finished, grey only photos */
+function weekH(d, S, any) {
+  const td = today(), W = wdN(), wd = y => new Date(y + 'T12:00').getDay(), mon = addD(d, -((wd(d) + 6) % 7)), dot = y => { const R = S.map(x => target(x.id, y)).filter(r => r && !r.off); return R.length ? R.some(r => r.left) ? y === td ? 'now' : 'warn' : 'good' : any.has(y) ? 'has' : '' };
+  return '<div class="rcd rwk"><div class="rwh"><button type="button" data-d="-7" aria-label="' + T('prevD') + '">‹</button><label class="rwt">' + W[wd(d)] + ' ' + dmy(d) + (d === td ? '<em>' + T('tdy') + '</em>' : '') + '<input type="date" id="dIn" value="' + d + '" max="' + td + '" aria-label="' + T('day') + '"></label><button type="button" data-d="7" aria-label="' + T('nextD') + '"' + (addD(mon, 7) > td ? ' disabled' : '') + '>›</button></div><div class="rws">' +
     Array.from({length: 7}, (_, i) => addD(mon, i)).map((y, i) => '<button type="button" data-day="' + y + '" aria-pressed="' + (y === d) + '"' + (y > td ? ' disabled' : '') + '><small>' + W[(i + 1) % 7] + '</small><b>' + +y.slice(8) + '</b><i class="' + (y > td ? '' : dot(y)) + '"></i></button>').join('') + '</div></div>';
-  const P = [...M.values()].map(x => { const w = S.find(y => y.id === x.id); return Object.assign(x, {w, k: w ? w.k : x.t >= x.u ? 'take' : 'up', r: target(x.id, d)}) }).sort((a, b) => a.k.localeCompare(b.k) || b.t + b.u - a.t - a.u);
-  const card = x => { const up = x.k === 'up', r = x.r, n = up ? x.u : x.t, g = [...(up ? x.gu : x.gt).entries()].sort((a, b) => b[1] - a[1]), st = x.w && c.n && !r ? tgStart(c, x.w) : '', key = 'p' + x.id;
-    const line = r ? (r.off ? '<span class="of">' + ic('cal', 17) + T('tgF') + '</span>' : r.left ? '<span class="ms">' + T(d === td ? 'leftD' : 'tgMs') + ': ' + nf(r.left) + '</span>' : '<span class="ok">' + ic('ok', 17) + T('tgDn') + '</span>') + (r.left && (d !== td || r.off) ? '<span>' + T('tgX') + (r.off ? ': <b>' + nf(r.left) + '</b>' : '') + '</span>' : '') + (r.owe && !r.off ? '<span><b>' + nf(r.base) + '</b> + <b>' + nf(r.owe) + '</b> ' + T('tgC') + '</span>' : '') : st > d ? '<span>' + T('tg') + ': <b>' + nf(nOn(c, st)) + '</b> ' + T('tgA') + ' · ' + T('tgB1') + ' ' + dmy(st) + '</span>' : '';
-    const oth = up ? x.t : x.u;
-    return '<article class="rcd rpr"><div class="rph ' + x.k + '"><span>' + ic(up ? 'up' : 'cam', 21) + '</span><span class="rpn"><b>' + esc(x.n) + '</b><small>' + T(x.k) + '</small></span><span class="rpc"><b>' + nf(n) + '</b>' + (r && r.need && !r.off ? ' / ' + nf(r.need) : '') + '</span></div>' + (r && r.need && !r.off ? barH(Math.min(n, r.need), r.need) : '') + (line || oth ? '<div class="rps">' + line + (oth ? '<span>' + T(up ? 'tookD' : 'upD') + ': <b>' + nf(oth) + '</b></span>' : '') + '</div>' : '') +
-      (g.length ? '<details class="rdt" data-k="' + esc(key) + '"' + (OPEN.has(key) ? ' open' : '') + '><summary>' + T('byG') + ic('car', 16) + '</summary><span class="mg">' + g.map(y => '<span>' + esc(y[0]) + ' <b>' + nf(y[1]) + '</b></span>').join('') + '</span></details>' : '') + '</article>' };
+}
+/* one person on one day: done / target, what is left, and the groups */
+function perH(x, d) {
+  const c = tCfg(), td = today(), up = x.k === 'up', r = x.r, n = up ? x.u : x.t, g = [...(up ? x.gu : x.gt).entries()].sort((a, b) => b[1] - a[1]), st = x.w && c.n && !r ? tgStart(c, x.w) : '', key = 'p' + x.id, oth = up ? x.t : x.u;
+  const line = r ? (r.off ? '<span class="of">' + ic('cal', 17) + T('tgF') + '</span>' : r.left ? '<span class="ms">' + T(d === td ? 'leftD' : 'tgMs') + ': ' + nf(r.left) + '</span>' : '<span class="ok">' + ic('ok', 17) + T('tgDn') + '</span>') + (r.left && (d !== td || r.off) ? '<span>' + T('tgX') + (r.off ? ': <b>' + nf(r.left) + '</b>' : '') + '</span>' : '') + (r.owe && !r.off ? '<span><b>' + nf(r.base) + '</b> + <b>' + nf(r.owe) + '</b> ' + T('tgC') + '</span>' : '') : st > d ? '<span>' + T('tg') + ': <b>' + nf(nOn(c, st)) + '</b> ' + T('tgA') + ' · ' + T('tgB1') + ' ' + dmy(st) + '</span>' : '';
+  return '<article class="rcd rpr"><div class="rph ' + x.k + '"><span>' + ic(up ? 'up' : 'cam', 21) + '</span><span class="rpn"><b>' + esc(x.n) + '</b><small>' + T(x.k) + '</small></span><span class="rpc"><b>' + nf(n) + '</b>' + (r && r.need && !r.off ? ' / ' + nf(r.need) : '') + '</span></div>' + (r && r.need && !r.off ? barH(Math.min(n, r.need), r.need) : '') + (line || oth ? '<div class="rps">' + line + (oth ? '<span>' + T(up ? 'tookD' : 'upD') + ': <b>' + nf(oth) + '</b></span>' : '') + '</div>' : '') +
+    (g.length ? '<details class="rdt" data-k="' + esc(key) + '"' + (OPEN.has(key) ? ' open' : '') + '><summary>' + T('byG') + ic('car', 16) + '</summary><span class="mg">' + g.map(y => '<span>' + esc(y[0]) + ' <b>' + nf(y[1]) + '</b></span>').join('') + '</span></details>' : '') + '</article>';
+}
+function renderRep() {
+  const D = data(), N = D.N, all = D.L.length, d = RF.d, c = tCfg(), S = X.staff || [], gm = ME.role === 'gm', {P, any} = dayP(d);
   const acts = (gm ? '<button type="button" class="btn" id="tgB">' + ic('target', 18) + (c.n ? T('tg') + ': ' + nf(c.n) : T('tgNo')) + '</button>' : '') + (c.n && can('ph.off') && S.length ? '<button type="button" class="btn" id="ofBt">' + ic('cal', 18) + T('ofB') + '</button>' : '');
   const fin = g => g.done === g.n, nF = D.G.filter(fin).length, sf = nF ? RF.st : 'run', G = D.G.filter(g => sf === 'all' || fin(g) === (sf === 'fin'));
   const grp = g => { const key = 'g' + g.k; return '<details class="rgr" data-k="' + esc(key) + '"' + (OPEN.has(key) ? ' open' : '') + '><summary><b>' + esc(gN(g.k)) + '</b>' + (fin(g) ? '<span class="ok">✓ ' + T('groupDone') + '</span>' : g.todo + g.again ? '<span><b>' + nf(g.todo + g.again) + '</b> ' + T('toTake') + '</span>' : '<span class="ok">✓ ' + T('noTk') + '</span>') + ic('car', 16).replace('class="i', 'class="car i') + stkH(g, g.n) + '</summary>' + slgH(g) + '</details>' };
-  $('#main').innerHTML = '<div class="rpg">' + headH(T('rep') + rfH(), [], '', '') + '<div class="rep"><div class="rcol">' + week + (P.length ? P.map(card).join('') : '<div class="rcd">' + empH('cam', T('noDay')) + '</div>') + (acts ? '<div class="rac">' + acts + '</div>' : '') + '</div><div class="rcol">' +
+  $('#main').innerHTML = '<div class="rpg">' + headH(T('rep') + rfH(), [], '', '') + '<div class="rep"><div class="rcol">' + weekH(d, S, any) + (P.length ? P.map(x => perH(x, d)).join('') : '<div class="rcd">' + empH('cam', T('noDay')) + '</div>') + (acts ? '<div class="rac">' + acts + '</div>' : '') + '</div><div class="rcol">' +
     '<div class="rcd ral"><div class="rah"><h3>' + T('allP') + '</h3><span><b>' + nf(N.done) + '</b> / ' + nf(all) + ' ' + norm(T('done')) + '</span></div>' + (all ? stkH(N, all) + slgH(N) : '') + '</div>' +
     '<div class="rgh"><h3>' + T('groups') + '</h3>' + (nF ? '<div class="sg2">' + [['run', D.G.length - nF], ['fin', nF], ['all', D.G.length]].map(x => '<button type="button" data-rs="' + x[0] + '" aria-pressed="' + (sf === x[0]) + '">' + T(x[0]) + ' ' + nf(x[1]) + '</button>').join('') + '</div>' : '') + '</div>' + (G.length ? '<div class="rcd rgl">' + G.map(grp).join('') + '</div>' : '<div class="rcd">' + empH('ok', T('nothing')) + '</div>') +
     '</div></div><p class="rft"><span>' + T('checked') + ' <b>' + (prodAt ? hm(prodAt) : '–') + '</b></span><span>' + T('kept') + ' <b>' + n1(keptMB()) + ' MB</b></span></p></div>';
@@ -1113,15 +1141,15 @@ document.addEventListener('click', e => {
   const f = e.target.closest('[data-file]'); if (f) { inChain(f); return openCam(+f.dataset.file, true) }
   if (e.target.closest('[data-next]')) { closeBox(); return void setTimeout(openScan, 150) }
   const a = e.target.closest('[data-a]'); if (a) { const id = +a.dataset.pid, p = X.byId.get(id); if (!p) return; return void ({copy: () => copyTx(p.bc), dl: () => dlOne(id), again: () => askAgain(id), up: () => markUp(id), un: () => unUp(id), del: () => askDel(id), pro: () => askPro(id), edit: () => editPic(id)})[a.dataset.a]() }
-  const b = e.target.closest('#main button'); if (!b) return; const d = b.dataset;
-  if (d.ts != null) { TF.st = d.ts; TF.g = ''; TF.d = today(); TF.n = 30 } else if (d.td != null) { TF.d = d.td; TF.n = 30 } else if (d.g != null) { TF.g = d.g; TF.n = 30; render(); return window.scrollTo(0, 0) }
-  else if (d.us != null) { UF.st = d.us; UF.g = ''; UF.n = 12 } else if (d.ug != null) { UF.g = d.ug; UF.n = 12 } else if (d.rs != null) RF.st = d.rs; else if (d.day != null) RF.d = d.day; else if (d.d != null) { const n = addD(RF.d, +d.d); RF.d = n > today() ? today() : n }
+  const b = e.target.closest('#main button'); if (!b) return; const d = b.dataset, F = tab === 'take' ? TF : RF; if (d.my != null) return myShot(+d.my);
+  if (d.ts != null) { TF.st = d.ts; TF.g = ''; TF.d = today(); TF.n = 30 } else if (d.g != null) { TF.g = d.g; TF.n = 30; render(); return window.scrollTo(0, 0) }
+  else if (d.us != null) { UF.st = d.us; UF.g = ''; UF.n = 12 } else if (d.ug != null) { UF.g = d.ug; UF.n = 12 } else if (d.rs != null) RF.st = d.rs; else if (d.day != null) { F.d = d.day; TF.n = 30 } else if (d.d != null) { const n = addD(F.d, +d.d); F.d = n > today() ? today() : n; TF.n = 30 }
   else if (d.more != null) { TF.n += 30; UF.n += 12 } else if (d.rf != null) return void refresh(); else if (d.scan != null) return void openScan(); else if (b.id === 'zipB') return void dlZip(); else if (b.id === 'proA') return void allPro(); else if (b.id === 'tgB') return askTarget(); else if (b.id === 'ofBt') return askOff(); else return;
   render();
 });
 document.addEventListener('input', e => { if (e.target.id !== 'q') return; const v = e.target.value; if (tab === 'up') { UF.q = v; UF.n = 12 } else { TF.q = v; TF.n = 30 } later() });
 document.addEventListener('click', e => { if (e.target.id === 'dIn') try { e.target.showPicker() } catch (x) {} });
-document.addEventListener('change', e => { if (e.target.id === 'dIn' && e.target.value) { RF.d = e.target.value > today() ? today() : e.target.value; render() } });
+document.addEventListener('change', e => { if (e.target.id === 'dIn' && e.target.value) { (tab === 'take' ? TF : RF).d = e.target.value > today() ? today() : e.target.value; TF.n = 30; render() } });
 /* a barcode scanner types the code and presses Enter */
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'q' && tab === 'take') { const v = e.target.value.trim(); if (/^\S{4,}$/.test(v) && (byCode(v) || /^\d{8,}$/.test(v))) { e.preventDefault(); gotCode(v) } else e.target.blur() } });
 /* one product at a time: scan, photo, next. CHAIN is on while this window is open, so the scanner opens again after the photo is saved */
