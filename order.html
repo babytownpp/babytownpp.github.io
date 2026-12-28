@@ -1291,7 +1291,7 @@ const pcsN = q => nf(q) + '\u00a0pcs';
 function openPOs(pid, B, add) {
   const got = openLines().got;
   return [...ORD.values()].filter(o => o.st === 'draft' || o.st === 'ordered').sort((a, b) => a.at - b.at).map(o => { const l = (o.lines || []).find(x => x.pid === pid); if (!l) return null;
-    const T = sumQ(l.q), q = o === add ? T : T > 0 ? Math.round(B.reduce((a, b) => a + (+l.q[b] || 0), 0) * Math.max(0, 1 - ((got.get(o.id) || {})[pid] || 0) / T)) : 0; return {add: o === add, q, t: o.no + ' (' + o.st + ')'} }).filter(x => x && (x.add || x.q > 0));
+    const T = sumQ(l.q), q = o === add ? T : (d => Math.round(B.reduce((a, b) => a + (d[b] || 0), 0)))(dueBy(o, l, T - ((got.get(o.id) || {})[pid] || 0))); return {add: o === add, q, t: o.no + ' (' + o.st + ')'} }).filter(x => x && (x.add || x.q > 0));
 }
 /* the approved shop lists of shops B that wait for this product */
 const openLists = (pid, B) => LISTS.filter(x => x.st === 'approved' && B.includes(x.br)).map(x => ({x, l: lLines(x).find(y => y.pid === pid)})).filter(({l}) => l && l.q > 0 && !l.oid).map(({x, l}) => ({q: l.q, t: 'Shop list ' + x.br}));
