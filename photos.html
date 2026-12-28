@@ -343,12 +343,22 @@ body.modal .toast:not(.on){transition:none}
 .sr{display:grid;justify-items:center;text-align:center;gap:4px;padding:6px 30px 2px}.sr>i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#DDF3E6;color:#1F7A46}.sr.bad>i{background:#FEE4E2;color:#B42318}.sr>b{font-size:20px;line-height:1.4}.sr p{margin:0;font-size:15px;color:var(--ink2)}.sr .bc{font-weight:700}
 .srp{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px;border:1px solid #E3E8EC;border-radius:14px}.srp img{width:72px;height:72px;object-fit:contain;border-radius:10px;background:#fff}.srp b.n{display:block;font-size:15px;line-height:1.35}.srp .bc{font-size:14px;color:var(--ink2);font-weight:700}
 .btn.lk{width:100%;margin-top:8px}
+/* the professional photo (AI) */
+.pv,.shot{border:1px solid #E3E8EC}.pvw{position:relative}.pvw.run .pv{opacity:.45}
+.aic{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:#fff;box-shadow:0 6px 18px -6px rgba(16,24,40,.35);font-size:14px;line-height:1.35;color:var(--ink)}.aic i,.pend i{flex:none;width:18px;height:18px;border-radius:50%;border:3px solid #BFE9EA;border-top-color:#1B6B6D;animation:rf 1s linear infinite}.aic b{flex:1}
+.sg2{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:10px 0 0;padding:4px;border-radius:14px;background:#EDF1F4}.sg2 button{display:flex;align-items:center;justify-content:center;gap:6px;height:42px;border:0;border-radius:11px;background:none;font:inherit;font-size:15px;font-weight:700;color:var(--ink2)}.sg2 button[aria-pressed=true]{background:#fff;color:#145456;box-shadow:0 1px 4px rgba(16,24,40,.16)}
+.ainote{margin:10px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}.two button{display:grid;gap:8px;padding:8px;border:2px solid #E3E8EC;border-radius:16px;background:#fff;font:inherit;font-size:14px;font-weight:700;color:var(--ink);text-align:center}.two button[aria-pressed=true]{border-color:#5CC4C6;background:#F2FBFB}.two img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;background:#f2f4f7}
+.btn.aib{background:#E6F7F7;border-color:#A9E0E1;color:#145456}.ua .aib,.ua .orb{grid-column:1/-1}
+.pend{align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.pend:not([hidden]){display:flex}.pend.ai{background:#E6F7F7;color:#145456}.pend .btn{height:32px;padding:0 14px}
+@media(prefers-reduced-motion:reduce){.aic i,.pend i{animation-duration:3s}}
 .svd{display:flex;align-items:center;gap:8px;margin:0 48px 10px 0;padding:9px 12px;border-radius:12px;background:#E6F6EC;color:#1F5F3B;font-size:14px}.svd span{margin-left:auto}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4.500 7.500h3L9 5h6l1.500 2.500h3A1.500 1.500 0 0 1 21 9v9a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18V9a1.500 1.500 0 0 1 1.500-1.500z"/><circle cx="12" cy="13" r="3.500"/></symbol>
+<symbol id="i-mag" viewBox="0 0 24 24"><path d="M10 4.500l1.600 4.400L16 10.500l-4.400 1.600L10 16.500l-1.600-4.400L4 10.500l4.400-1.600zM17.500 14l.9 2.600 2.600.9-2.600.9-.9 2.600-.9-2.600-2.600-.9 2.600-.9z"/></symbol>
 <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M8 8.5v7M11 8.5v7M13.5 8.5v7M16 8.5v7"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.5M4.5 12h.5M4.5 17.5h.5"/></symbol>
 <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16.5V11M12 16.5V6.5M17 16.5V9"/></symbol>
@@ -392,7 +402,7 @@ body.modal .toast:not(.on){transition:none}
   <button type="button" class="lg" id="lgBtn" aria-label="Language">ខ្មែរ</button>
   <button type="button" class="mb" id="mBtn" aria-label="Menu" title="Menu" aria-haspopup="menu" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
 </header>
-<div class="pend" id="pend" role="status" hidden><span id="pendTx"></span></div>
+<div class="pend" id="pend" role="status" hidden><i id="pendSp" hidden></i><span id="pendTx"></span><button type="button" class="btn sm" id="aiStop" hidden></button></div>
 <main id="main"></main>
 <div class="ov" id="dlg" role="dialog" aria-modal="true" hidden></div>
 <div class="zoom" id="zoom" hidden><img id="zImg" alt=""></div>
@@ -416,9 +426,11 @@ body.modal .toast:not(.on){transition:none}
    Progress: photos of each day by person, and what is left in each product group.
    A product is done only when the POS sync (every hour) sees its picture in HangPopok. Then our copy of the photo is deleted.
    Firestore: photojobs/s00…s15 {j: {product id: job}} (16 documents, so opening the app costs 16 reads and not one per product),
-              photopics/<product id> {d: the photo as a data URL} · reads pos/*
+              photopics/<product id> {d: the photo as a data URL, o: the photo as it was taken, when d was made by the AI} · reads pos/*
    A job: st taken | up | again · f, fb, fn first taken (time, user, name; the day counts use these, so a retake is not counted twice)
-          at, by, byN last taken · sz size · ua, ub, un uploaded · why, wb sent back · done when the picture was seen in HangPopok */
+          at, by, byN last taken · sz size · ua, ub, un uploaded · why, wb sent back · done when the picture was seen in HangPopok
+          pro 1 = professional photo made by the AI, 0 = a person chose the original, nothing = not made yet
+   The AI works inside the phone or computer (lib/photo-pro.js and lib/ai, 31 MB, only once): white background, straight, bright, square. */
 
 /* ---------- words: English and Khmer (a staff member should check the Khmer) ---------- */
 const W = {
@@ -549,9 +561,14 @@ function renderLive() { const on = navigator.onLine !== false; $('#tLive').class
 window.addEventListener('online', renderLive); window.addEventListener('offline', renderLive);
 document.addEventListener('click', e => { const t = e.target.closest('[data-tmo]'); if (t) { ddOpen = ddOpen === t.dataset.tmo ? '' : t.dataset.tmo; return renderNav() } if (ddOpen && (!e.target.closest('.tmn') || e.target.closest('.dd-i'))) { ddOpen = ''; renderNav() } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && ddOpen) { ddOpen = ''; renderNav() } });
+/* one bar on top: photos on their way to the internet, or the AI at work */
+function aiBar() {
+  const w = !pend && (aiN || ALL), b = $('#pend'); b.hidden = !pend && !w; b.classList.toggle('ai', !!w); $('#pendSp').hidden = !w; $('#aiStop').hidden = !w || !ALL; $('#aiStop').textContent = T('stop');
+  $('#pendTx').textContent = pend ? T('sending') : (ALL ? 'AI ' + Math.min(ALL.n, ALL.i + 1) + ' / ' + ALL.n + ' · ' : '') + (aiP != null && aiP < 1 ? T('proGet') + ' ' + Math.round(aiP * 100) + '%' : T('proBar'));
+}
 function renderTop() {
   document.body.classList.toggle('km', LANG === 'km'); document.documentElement.lang = LANG === 'km' ? 'km' : 'en';
-  $('#lgBtn').textContent = LANG === 'km' ? 'EN' : 'ខ្មែរ'; $('#pend').hidden = !pend; $('#pendTx').textContent = T('sending');
+  $('#lgBtn').textContent = LANG === 'km' ? 'EN' : 'ខ្មែរ'; aiBar();
   renderNav(); renderLive();
 }
 function route() {
@@ -598,6 +615,12 @@ Object.assign(W, {
   nfS: ['Scan once more. If it is still not found, put it aside and tell your manager.', 'សូមស្កេនម្តងទៀត។ បើនៅតែរកមិនឃើញ សូមទុកវាដោយឡែក ហើយប្រាប់អ្នកគ្រប់គ្រង។'],
 });
 W.product = ['Product', 'ទំនិញ'];
+Object.assign(W, {
+  pro: ['Professional', 'រូបស្អាត (AI)'], org: ['Original', 'រូបដើម'], proRun: ['AI is making a professional photo…', 'AI កំពុងធ្វើឱ្យរូបស្អាត…'], proGet: ['Getting the AI ready (only the first time)', 'កំពុងរៀបចំ AI (តែលើកដំបូង)'],
+  proFail: ['The AI could not do this photo. The original photo is used.', 'AI មិនអាចធ្វើរូបនេះបានទេ។ ប្រើរូបដើម។'], proCut: ['A part of the product is not in the photo. Take it again.', 'ឃើញទំនិញមិនពេញក្នុងរូបទេ។ សូមថតម្តងទៀត។'], proFar: ['The product is far away. Take it closer for a sharper photo.', 'ទំនិញនៅឆ្ងាយពេក។ សូមថតឱ្យជិត ដើម្បីឱ្យរូបច្បាស់។'],
+  proB: ['Make professional', 'ធ្វើឱ្យរូបស្អាត (AI)'], proAll: ['Make all professional', 'ធ្វើឱ្យស្អាតទាំងអស់'], orgB: ['Compare with the original', 'ប្រៀបធៀបជាមួយរូបដើម'], which: ['Which photo do you want?', 'ចង់ប្រើរូបមួយណា?'], whichS: ['Press the photo to use it.', 'ចុចលើរូបដែលចង់ប្រើ។'],
+  proBar: ['AI is working. Keep this page open.', 'AI កំពុងធ្វើការ។ កុំបិទទំព័រនេះ។'], stop: ['Stop', 'ឈប់'], proOk: ['Professional photos ready', 'រូបស្អាតរួចរាល់'], proNo: ['not possible', 'មិនបាន'], proNet: ['The AI could not load. Check the internet and try again.', 'មិនអាចផ្ទុក AI បានទេ។ សូមពិនិត្យអ៊ីនធឺណិត រួចសាកម្តងទៀត។'],
+});
 
 /* ---------- Refresh: asks the POS sync to read the product list of HangPopok now (the same sync that runs every hour) ---------- */
 let rfOn = false;
@@ -665,23 +688,80 @@ function openCam(pid, file) { if (keptMB() > KEEP_MB) return toast(T('fullT'), t
   const file = s === '#file';
   const f = e.target.files[0], p = X.byId.get(camPid); if (!f || !p) return; toast(T('preparing'));
   try { SHOT = {pid: p.pid, d: await shrink(f)} } catch (er) { return toast(er.message, true) }
-  $('#toast').className = 'toast';
-  box('<h3>' + T('preH') + '</h3><div class="pvn">' + nameH(p) + '</div><img class="pv" src="' + SHOT.d + '" alt=""><div class="dact"><button type="button" class="btn" ' + (file ? 'data-file' : 'data-cam') + '="' + p.pid + '">' + ic(file ? 'up' : 'cam') + T(file ? 'fileA' : 'retake') + '</button><button type="button" class="btn pri" id="useIt">' + ic('ok') + T('use') + '</button></div>');
-  $('#useIt').addEventListener('click', () => { const s = SHOT; SHOT = null; closeBox(); if (!s) return; const on = CHAIN; CHAIN = false; savePhoto(s.pid, s.d); if (!on) return;
+  $('#toast').className = 'toast'; const S = SHOT;
+  box('<h3>' + T('preH') + '</h3><div class="pvn">' + nameH(p) + '</div><div class="pvw"><img class="pv" id="pvI" src="' + S.d + '" alt=""><div class="aic" id="aiC" hidden><i></i><b></b></div></div><div class="sg2" id="aiT" hidden><button type="button" data-v="pro">' + ic('mag', 18) + T('pro') + '</button><button type="button" data-v="org">' + T('org') + '</button></div><div class="note ainote" id="aiX" hidden>' + ic('warn') + '<span></span></div><div class="dact"><button type="button" class="btn" ' + (file ? 'data-file' : 'data-cam') + '="' + p.pid + '">' + ic(file ? 'up' : 'cam') + T(file ? 'fileA' : 'retake') + '</button><button type="button" class="btn pri" id="useIt">' + ic('ok') + T('use') + '</button></div>');
+  /* the AI starts at once. Nobody has to wait: "Use this photo" saves the original now, and the professional one takes its place when it is ready */
+  if (AI_OK) {
+    const on = () => SHOT === S && $('#pvI'), say = t => { $('#aiX').hidden = !t; if (t) $('#aiX span').textContent = T(t) }, show = v => { S.v = v; $('#pvI').src = v === 'pro' ? S.pro : S.d; $('#aiT').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)) };
+    const run = x => { $('#aiC').hidden = !x; $('.pvw').classList.toggle('run', x) }, prog = () => { if (on()) $('#aiC b').textContent = aiP != null && aiP < 1 ? T('proGet') + ' ' + Math.round(aiP * 100) + '%' : T('proRun') };
+    run(true); prog(); S.job = proPhoto(f, prog); S.job.then(r => { S.pro = r.d; if (!on()) return; run(false); $('#aiT').hidden = false; show('pro'); say(r.info.cut ? 'proCut' : r.info.up > 1.7 ? 'proFar' : '') }, e => { S.job = null; if (on()) { run(false); say(e.message === 'none' ? 'proFail' : 'proNet') } });
+    $('#aiT').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) show(b.dataset.v) });
+  }
+  $('#useIt').addEventListener('click', () => { const s = SHOT; SHOT = null; closeBox(); if (!s) return; const on = CHAIN; CHAIN = false; const t = s.v === 'pro' ? savePhoto(s.pid, s.pro, s.d) : savePhoto(s.pid, s.d, '', s.pro ? 0 : null); if (s.job && !s.pro) later4(s.pid, t, s.job, s.d); if (!on) return;
     /* next: another pack of this product, or the scanner again */
     const p = X.byId.get(s.pid), o = p && packs(p).filter(x => x.pid !== s.pid)[0]; setTimeout(() => o ? oneP(o, true) : openScan(true), 150) });
 }));
 /* photos are made smaller: at most 1,400 pixels, about 150–400 KB (one Firestore document can hold 1 MB) */
 function shrink(f) { return new Promise((ok, no) => { const u = URL.createObjectURL(f), im = new Image(); im.onload = () => { URL.revokeObjectURL(u); let w = 1400, q = .82, d = ''; for (let i = 0; i < 7; i++) { const k = Math.min(1, w / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); d = c.toDataURL('image/jpeg', q); if (d.length < 550000) break; w *= .85; q -= .04 } d.length < 900000 ? ok(d) : no(new Error(T('badF'))) }; im.onerror = () => { URL.revokeObjectURL(u); no(new Error(T('badF'))) }; im.src = u }) }
 
+/* ---------- the professional photo: an AI inside this phone or computer (lib/photo-pro.js) ---------- */
+const AI_OK = 'Worker' in window && 'DecompressionStream' in window, AIQ = new Map();
+let AIW = null, aiId = 0, aiP = null, aiN = 0, aiAt = 0, aiTm = 0, ALL = null;
+function aiEnd(msg) { clearInterval(aiTm); if (AIW) AIW.terminate(); AIW = null; aiP = null; const L = [...AIQ.values()]; AIQ.clear(); L.forEach(q => q.no(new Error(msg))); aiBar() }
+function aiGo() {
+  if (AIW) return AIW; AIW = new Worker('lib/photo-pro.js?v=1');
+  AIW.onmessage = e => { const x = e.data; aiAt = Date.now(); if ('prog' in x) { aiP = x.prog; aiBar(); AIQ.forEach(q => q.onP && q.onP()); return } const q = AIQ.get(x.id); AIQ.delete(x.id); if (!q) return; x.err ? q.no(new Error(x.err)) : q.ok(x) };
+  AIW.onerror = () => aiEnd('worker');
+  /* no answer for two minutes: the phone has too little memory, or no internet for the first download */
+  clearInterval(aiTm); aiTm = setInterval(() => { if (AIQ.size && Date.now() - aiAt > 120000) aiEnd('slow') }, 5000); return AIW;
+}
+/* a file or a data URL in, {d: the new photo, info} out */
+async function proPhoto(src, onP) {
+  const u = typeof src === 'string' ? src : URL.createObjectURL(src), im = new Image(); im.src = u; await im.decode().finally(() => { if (u !== src) URL.revokeObjectURL(u) });
+  const k = Math.min(1, 2600 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); const g = c.getContext('2d', {willReadFrequently: true}); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, c.width, c.height);
+  const D = g.getImageData(0, 0, c.width, c.height), id = ++aiId, w = aiGo(); if (!AIQ.size) aiAt = Date.now();
+  const x = await new Promise((ok, no) => { AIQ.set(id, {ok, no, onP}); w.postMessage({id, buf: D.data.buffer, w: D.width, h: D.height, size: 1200}, [D.data.buffer]) });
+  c.width = c.height = x.size; c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(x.buf), x.size, x.size), 0, 0);
+  let q = .9, d = ''; do { d = c.toDataURL('image/jpeg', q); q -= .06 } while (d.length > 420000 && q > .5); return {d, info: x.info};
+}
+/* the professional photo takes the place of the saved one; the original stays beside it. Not when the photo was taken again, sent back or uploaded in the meantime */
+function setPro(pid, t, d, o) { const j = JOBS.get(pid); if (!j || j.at !== t || j.done || j.st !== 'taken' || j.pro === 1) return false; const b = fdb.batch(); b.set(picRef(pid), {d, o, at: t}); setJob(b, pid, {pro: 1, sz: d.length + o.length}); PIC.set(pid + '_' + t + 'p', d); commit(b).catch(() => {}); return true }
+function setOrg(pid, t, o) { const j = JOBS.get(pid); if (!j || j.at !== t || j.done) return; const b = fdb.batch(); b.set(picRef(pid), {d: o, at: t}); setJob(b, pid, {pro: 0, sz: o.length}); PIC.set(pid + '_' + t, o); commit(b).catch(() => {}) }
+function later4(pid, t, job, o) { aiN++; aiBar(); job.then(r => setPro(pid, t, r.d, o)).catch(() => {}).finally(() => { aiN--; aiBar() }) }
+/* one photo that is already saved: make the professional one if there is none yet, then show both and let the person choose */
+async function askPro(pid) {
+  const p = X.byId.get(pid), j = JOBS.get(pid); if (!p || !j) return; const t = j.at;
+  box('<h3>' + T('which') + '</h3><div class="pvn">' + nameH(p) + '</div><div id="twB"><div class="pvw run"><img class="pv" id="twI" alt=""><div class="aic"><i></i><b>' + T('proRun') + '</b></div></div></div>');
+  const at0 = $('#twB'), here = () => at0.isConnected, prog = () => { if (here() && at0.querySelector('.aic b')) at0.querySelector('.aic b').textContent = aiP != null && aiP < 1 ? T('proGet') + ' ' + Math.round(aiP * 100) + '%' : T('proRun') };
+  try {
+    const s = await picRef(pid).get(), v = s.exists ? s.data() : {}; if (!v.d) throw new Error('nopic'); if (here()) $('#twI').src = v.d;
+    let pro = j.pro === 1 ? v.d : '', org = j.pro === 1 ? v.o || '' : v.d, info = {}; if (!pro) { const r = await proPhoto(org, prog); pro = r.d; info = r.info } if (!here()) return;
+    const cd = (k, d) => d ? '<button type="button" data-v="' + k + '" aria-pressed="' + ((j.pro === 1) === (k === 'pro')) + '"><img src="' + d + '" alt=""><span>' + T(k) + '</span></button>' : '';
+    at0.innerHTML = '<p class="hint">' + T('whichS') + '</p><div class="two">' + cd('org', org) + cd('pro', pro) + '</div>' + (info.cut ? '<div class="note ainote">' + ic('warn') + '<span>' + T('proCut') + '</span></div>' : '');
+    at0.querySelector('.two').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; closeBox(); if (b.dataset.v === 'pro') { if (j.pro !== 1) setPro(pid, t, pro, org) } else if (j.pro !== 0) setOrg(pid, t, org); toast(T('saved') + ' ✓') });
+  } catch (e) { if (here()) { closeBox(); toast(T(e.message === 'nopic' ? 'noPic' : e.message === 'none' ? 'proFail' : 'proNet'), true) } }
+}
+/* all photos that wait for upload and are still as they were taken, one after the other */
+const rawL = () => upList().filter(o => o.s === 'taken' && o.j.pro == null);
+async function allPro() {
+  if (ALL) return; const L = rawL().map(o => [o.p.pid, o.j.at]); if (!L.length) return; const A = ALL = {n: L.length, i: 0, ok: 0, bad: 0, off: false}; render(); renderTop(); let net = '';
+  for (; A.i < A.n && !A.off; A.i++) {
+    aiBar(); const [pid, t] = L[A.i], p = X.byId.get(pid), j = JOBS.get(pid); if (!p || !j || j.at !== t || j.pro != null || j.st !== 'taken') continue;
+    try { const o = await getPic(p, j); if (!o) throw new Error('none'); const r = await proPhoto(o); if (setPro(pid, t, r.d, o)) A.ok++ } catch (e) { A.bad++; if (e.message !== 'none') { net = T('proNet'); break } }
+  }
+  ALL = null; renderTop(); later(); toast(net || T('proOk') + ': ' + A.ok + (A.bad ? ' · ' + T('proNo') + ': ' + A.bad : ''), !!net);
+}
+$('#aiStop').addEventListener('click', () => { if (ALL) { ALL.off = true; $('#aiStop').disabled = true; setTimeout(() => { $('#aiStop').disabled = false }, 4000) } });
+
 /* ---------- saving: nothing waits for the internet; Firestore keeps the change on the phone and sends it later ---------- */
 function commit(b) { pend++; renderTop(); return b.commit().catch(e => { dErr(e); throw e }).finally(() => { pend--; renderTop() }) }
 const jobRef = pid => fdb.collection('photojobs').doc(shard(pid)), picRef = pid => fdb.collection('photopics').doc(String(pid));
 const setJob = (b, pid, v) => b.set(jobRef(pid), {j: {[pid]: v}}, {merge: true});
-function savePhoto(pid, d) {
-  const j = JOBS.get(pid), t = Date.now(), v = {st: 'taken', at: t, by: mineId, byN: ME.name || '', sz: d.length, why: DEL(), wb: DEL(), ua: DEL(), ub: DEL(), un: DEL(), done: DEL()};
+/* d the photo to use · o the original, when d was made by the AI · pro 0: the original was chosen by a person */
+function savePhoto(pid, d, o, pro) {
+  const j = JOBS.get(pid), t = Date.now(), v = {st: 'taken', at: t, by: mineId, byN: ME.name || '', sz: d.length + (o ? o.length : 0), pro: o ? 1 : pro === 0 ? 0 : DEL(), why: DEL(), wb: DEL(), ua: DEL(), ub: DEL(), un: DEL(), done: DEL()};
   if (!j || j.done || !j.f) Object.assign(v, {f: t, fb: mineId, fn: ME.name || ''});
-  const b = fdb.batch(); b.set(picRef(pid), {d, at: t}); setJob(b, pid, v); PIC.set(pid + '_' + t, d); commit(b).catch(() => {}); toast(T('saved') + ' ✓');
+  const b = fdb.batch(); b.set(picRef(pid), o ? {d, o, at: t} : {d, at: t}); setJob(b, pid, v); PIC.set(pid + '_' + t + (o ? 'p' : ''), d); commit(b).catch(() => {}); toast(T('saved') + ' ✓'); return t;
 }
 function markUp(pid) { const b = fdb.batch(); setJob(b, pid, {st: 'up', ua: Date.now(), ub: mineId, un: ME.name || ''}); commit(b).catch(() => {}); toast(T('markUp') + ' ✓') }
 function unUp(pid) { const b = fdb.batch(); setJob(b, pid, {st: 'taken', ua: DEL(), ub: DEL(), un: DEL()}); commit(b).catch(() => {}) }
@@ -709,7 +789,7 @@ function cleanUp() {
 
 /* ---------- the photos: loaded one by one, only for the cards on the screen ---------- */
 const PIC = new Map(); let picBusy = false;
-const picK = (p, j) => p.pid + '_' + j.at;
+const picK = (p, j) => p.pid + '_' + j.at + (j.pro ? 'p' : '');
 const shotH = (p, j, cls) => { const k = picK(p, j), d = PIC.get(k); return '<button type="button" class="shot ' + (cls || '') + '" data-zoom="' + k + '" data-pk="' + k + '" aria-label="' + esc(p.name) + '">' + (d ? '<img src="' + d + '" alt="">' : ic(d === null ? 'warn' : 'cam', 26)) + '</button>' };
 async function getPic(p, j) {
   const k = picK(p, j); if (PIC.get(k)) return PIC.get(k);
@@ -727,16 +807,16 @@ function renderUp() {
   const D = data(), N = D.N, L = upList(), late = D.L.filter(o => o.s === 'upd' && isLate(o.j)).length, td = D.L.filter(o => o.j.ua && ymd(o.j.ua) === today()).length, G = D.G.filter(g => g[UF.st]);
   const panel = qH(UF.q) + fsH(T('status'), '<div class="sl">' + [['taken', 'prog'], ['upd', late ? 'out' : 'warn'], ['again', 'bad'], ['done', 'good']].map(x => siH('data-us="' + x[0] + '"', UF.st === x[0], T(x[0]), N[x[0]], x[1])).join('') + '</div>') +
     fsH(T('group'), '<div class="sl sc">' + siH('data-ug=""', !UF.g, T('allG'), N[UF.st]) + G.map(g => siH('data-ug="' + esc(gN(g.k)) + '"', UF.g === gN(g.k), esc(gN(g.k)), g[UF.st])).join('') + '</div>');
-  const acts = UF.st === 'taken' && L.length > 1 ? '<button type="button" class="btn" id="zipB">' + ic('down') + T('zip') + ' (' + Math.min(50, L.length) + ')</button>' : '';
+  const raw = AI_OK && UF.st === 'taken' ? rawL().length : 0, acts = (raw > 1 && !ALL ? '<button type="button" class="btn aib" id="proA">' + ic('mag') + T('proAll') + ' (' + nf(raw) + ')</button>' : '') + (UF.st === 'taken' && L.length > 1 ? '<button type="button" class="btn" id="zipB">' + ic('down') + T('zip') + ' (' + Math.min(50, L.length) + ')</button>' : '');
   $('#main').innerHTML = layH(panel, headH(T('up') + rfH(), [['clock', T('checked'), prodAt ? hm(prodAt) : '–']], acts, T('upSub')) + heroH([{i: 'up', l: T('taken'), v: nf(N.taken)}, {i: 'clock', l: T('upd'), v: nf(N.upd)}, {i: 'ok', l: T('upD') + ' · ' + norm(LANG === 'km' ? 'ថ្ងៃនេះ' : 'today'), v: nf(td)}]) +
     '<div class="bd">' + (L.length ? '<div class="pg upg">' + L.slice(0, UF.n).map(upCard).join('') + '</div>' + moreH(UF.n, L.length - UF.n) : empH('ok', T('nothing'))) + '</div>');
   loadPics();
 }
 function upCard(o) {
   const p = o.p, j = o.j, a = (x, c, i, t) => '<button type="button" class="btn sm ' + c + '" data-a="' + x + '" data-pid="' + p.pid + '">' + ic(i, 17) + t + '</button>', dl = mayDel(j) ? a('del', 'dang dlb', 'trash', T('delP')) : '';
-  return '<article class="ucd">' + (o.s === 'done' ? (p.img ? '<span class="shot"><img src="' + esc(p.img) + '" alt="" loading="lazy"></span>' : '') : shotH(p, j)) + '<div class="tx">' + nameH(p) + '<span class="stx">' + esc(gN(p.group)) + '</span><span class="stx">' + esc(j.byN || '') + ' · ' + at(j.at) + '</span>' +
+  return '<article class="ucd">' + (o.s === 'done' ? (p.img ? '<span class="shot"><img src="' + esc(p.img) + '" alt="" loading="lazy"></span>' : '') : shotH(p, j)) + '<div class="tx">' + nameH(p) + '<span class="stx">' + esc(gN(p.group)) + '</span><span class="stx">' + esc(j.byN || '') + ' · ' + at(j.at) + '</span>' + (j.pro === 1 && o.s !== 'done' ? '<span class="tags"><span class="tg ok">' + ic('mag', 14) + T('pro') + '</span></span>' : '') +
     (o.s === 'again' ? '<span class="tags"><span class="tg exg">' + esc(j.why || '') + '</span></span>' : o.s === 'upd' ? '<span class="stx">' + T('upD') + ': ' + esc(j.un || '') + ' · ' + at(j.ua) + '</span>' + (isLate(j) ? '<span class="stx red">' + T('late') + '</span>' : '') : '') + '</div>' +
-    (o.s === 'taken' ? '<div class="ua">' + (p.bc ? a('copy', '', 'receipt', T('copy')) : '') + a('dl', '', 'down', T('dl')) + a('again', 'dang', 'undo', T('again')) + a('up', 'pri', 'ok', T('upB')) + dl + '</div>' : o.s === 'upd' ? '<div class="ua">' + a('dl', '', 'down', T('dl')) + a('un', '', 'undo', T('putBack')) + '</div>' : dl ? '<div class="ua">' + dl + '</div>' : '') + '</article>';
+    (o.s === 'taken' ? '<div class="ua">' + (AI_OK && j.pro == null ? a('pro', 'aib', 'mag', T('proB')) : '') + (p.bc ? a('copy', '', 'receipt', T('copy')) : '') + a('dl', '', 'down', T('dl')) + a('again', 'dang', 'undo', T('again')) + a('up', 'pri', 'ok', T('upB')) + (j.pro === 1 ? a('pro', 'orb', 'mag', T('orgB')) : AI_OK && j.pro === 0 ? a('pro', 'orb', 'mag', T('proB')) : '') + dl + '</div>' : o.s === 'upd' ? '<div class="ua">' + a('dl', '', 'down', T('dl')) + a('un', '', 'undo', T('putBack')) + '</div>' : dl ? '<div class="ua">' + dl + '</div>' : '') + '</article>';
 }
 const fName = p => (p.bc || 'product-' + p.pid).replace(/[^\w.-]+/g, '_');
 function saveFile(name, url) { const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove() }
@@ -774,11 +854,11 @@ document.addEventListener('click', e => {
   const c = e.target.closest('[data-cam]'); if (c) { inChain(c); return openCam(+c.dataset.cam) }
   const f = e.target.closest('[data-file]'); if (f) { inChain(f); return openCam(+f.dataset.file, true) }
   if (e.target.closest('[data-next]')) { closeBox(); return void setTimeout(openScan, 150) }
-  const a = e.target.closest('[data-a]'); if (a) { const id = +a.dataset.pid, p = X.byId.get(id); if (!p) return; return void ({copy: () => copyTx(p.bc), dl: () => dlOne(id), again: () => askAgain(id), up: () => markUp(id), un: () => unUp(id), del: () => askDel(id)})[a.dataset.a]() }
+  const a = e.target.closest('[data-a]'); if (a) { const id = +a.dataset.pid, p = X.byId.get(id); if (!p) return; return void ({copy: () => copyTx(p.bc), dl: () => dlOne(id), again: () => askAgain(id), up: () => markUp(id), un: () => unUp(id), del: () => askDel(id), pro: () => askPro(id)})[a.dataset.a]() }
   const b = e.target.closest('#main button'); if (!b) return; const d = b.dataset;
   if (d.ts != null) { TF.st = d.ts; TF.g = ''; TF.d = today(); TF.n = 30 } else if (d.td != null) { TF.d = d.td; TF.n = 30 } else if (d.g != null) { TF.g = d.g; TF.n = 30; render(); return window.scrollTo(0, 0) }
   else if (d.us != null) { UF.st = d.us; UF.g = ''; UF.n = 12 } else if (d.ug != null) { UF.g = d.ug; UF.n = 12 } else if (d.rs != null) RF.st = d.rs; else if (d.day != null) RF.d = d.day; else if (d.d != null) RF.d = addD(RF.d, +d.d)
-  else if (d.more != null) { TF.n += 30; UF.n += 12 } else if (d.rf != null) return void refresh(); else if (d.scan != null) return void openScan(); else if (b.id === 'zipB') return void dlZip(); else return;
+  else if (d.more != null) { TF.n += 30; UF.n += 12 } else if (d.rf != null) return void refresh(); else if (d.scan != null) return void openScan(); else if (b.id === 'zipB') return void dlZip(); else if (b.id === 'proA') return void allPro(); else return;
   render();
 });
 document.addEventListener('input', e => { if (e.target.id !== 'q') return; const v = e.target.value; if (tab === 'up') { UF.q = v; UF.n = 12 } else { TF.q = v; TF.n = 30 } later() });
@@ -859,7 +939,7 @@ function setOuts() {
   const c = (X.meta && X.meta.stockCols) || ['BT1-TPR', 'BT2-PS'], L = c.filter(b => BRS.includes(b)); OUTS = L.length ? L : c;
   OUTS.forEach(b => { if (stUn[b]) return; stUn[b] = fdb.collection('pos').doc('stock_' + b).onSnapshot(d => { X.stock[b] = J(d.exists ? d.data().j : '{}', {}); dirty(); later() }, () => {}) });
 }
-window.addEventListener('beforeunload', e => { if (pend) { e.preventDefault(); e.returnValue = '' } });
+window.addEventListener('beforeunload', e => { if (pend || aiN || ALL) { e.preventDefault(); e.returnValue = '' } });
 const OWNER = 'babytown@babytown.app';
 function boot() {
   if (!window.firebase || !firebase.firestore) { $('#lgMsg').textContent = 'Could not load. Check the internet and open the page again.'; return }
