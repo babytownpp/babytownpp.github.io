@@ -429,7 +429,7 @@ body.modal .toast:not(.on){transition:none}
               photopics/<product id> {d: the photo as a data URL, o: the photo as it was taken, when d was made by the AI} · reads pos/*
    A job: st taken | up | again · f, fb, fn first taken (time, user, name; the day counts use these, so a retake is not counted twice)
           at, by, byN last taken · sz size · ua, ub, un uploaded · why, wb sent back · done when the picture was seen in HangPopok
-          pro 1 = professional photo made by the AI, 0 = a person chose the original, nothing = not made yet
+          pro 1 = professional photo made by the AI, 0 = a person chose the original, nothing = not made yet · pz 1 = the product has the right size in it
    The AI works inside the phone or computer (lib/photo-pro.js and lib/ai, 31 MB, only once): white background, straight, bright, square. */
 
 /* ---------- words: English and Khmer (a staff member should check the Khmer) ---------- */
@@ -709,7 +709,7 @@ const AI_OK = 'Worker' in window && 'DecompressionStream' in window, AIQ = new M
 let AIW = null, aiId = 0, aiP = null, aiN = 0, aiAt = 0, aiTm = 0, ALL = null;
 function aiEnd(msg) { clearInterval(aiTm); if (AIW) AIW.terminate(); AIW = null; aiP = null; const L = [...AIQ.values()]; AIQ.clear(); L.forEach(q => q.no(new Error(msg))); aiBar() }
 function aiGo() {
-  if (AIW) return AIW; AIW = new Worker('lib/photo-pro.js?v=1');
+  if (AIW) return AIW; AIW = new Worker('lib/photo-pro.js?v=2');
   AIW.onmessage = e => { const x = e.data; aiAt = Date.now(); if ('prog' in x) { aiP = x.prog; aiBar(); AIQ.forEach(q => q.onP && q.onP()); return } const q = AIQ.get(x.id); AIQ.delete(x.id); if (!q) return; x.err ? q.no(new Error(x.err)) : q.ok(x) };
   AIW.onerror = () => aiEnd('worker');
   /* no answer for two minutes: the phone has too little memory, or no internet for the first download */
@@ -725,8 +725,19 @@ async function proPhoto(src, onP) {
   let q = .9, d = ''; do { d = c.toDataURL('image/jpeg', q); q -= .06 } while (d.length > 420000 && q > .5); return {d, info: x.info};
 }
 /* the professional photo takes the place of the saved one; the original stays beside it. Not when the photo was taken again, sent back or uploaded in the meantime */
-function setPro(pid, t, d, o) { const j = JOBS.get(pid); if (!j || j.at !== t || j.done || j.st !== 'taken' || j.pro === 1) return false; const b = fdb.batch(); b.set(picRef(pid), {d, o, at: t}); setJob(b, pid, {pro: 1, sz: d.length + o.length}); PIC.set(pid + '_' + t + 'p', d); commit(b).catch(() => {}); return true }
-function setOrg(pid, t, o) { const j = JOBS.get(pid); if (!j || j.at !== t || j.done) return; const b = fdb.batch(); b.set(picRef(pid), {d: o, at: t}); setJob(b, pid, {pro: 0, sz: o.length}); PIC.set(pid + '_' + t, o); commit(b).catch(() => {}) }
+function setPro(pid, t, d, o) { const j = JOBS.get(pid); if (!j || j.at !== t || j.done || j.st !== 'taken' || j.pro === 1) return false; const b = fdb.batch(); b.set(picRef(pid), {d, o, at: t}); setJob(b, pid, {pro: 1, pz: 1, sz: d.length + o.length}); PIC.set(pid + '_' + t + 'p', d); commit(b).catch(() => {}); return true }
+/* the first professional photos filled 88% of the frame, too much for a wide bag. They get the right size when they are opened the first time (the numbers of fill in lib/photo-pro.js) */
+async function fitPic(pid, j, d) {
+  try {
+    const im = new Image(); im.src = d; await im.decode(); const S = im.naturalWidth, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d', {willReadFrequently: true}); g.drawImage(im, 0, 0);
+    const a = g.getImageData(0, 0, S, S).data; let x0 = S, x1 = -1, y0 = S, y1 = -1; for (let y = 0, i = 0; y < S; y++) for (let x = 0; x < S; x++, i += 4) if (a[i] < 247 || a[i + 1] < 247 || a[i + 2] < 247) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y }
+    const w = x1 - x0 + 1, h = y1 - y0 + 1, L = Math.max(w, h), to = S * (.88 - .12 * Math.min(1, Math.max(0, (Math.min(w, h) / L - .5) / .35))), k = to / L; let n = d;
+    if (x1 > x0 && k < .985) { g.fillStyle = '#fff'; g.fillRect(0, 0, S, S); g.imageSmoothingQuality = 'high'; g.drawImage(im, S / 2 - (x0 + x1 + 1) / 2 * k, S / 2 - (y0 + y1 + 1) / 2 * k, S * k, S * k); let q = .92; do { n = c.toDataURL('image/jpeg', q); q -= .06 } while (n.length > 420000 && q > .5) }
+    const u = JOBS.get(pid); if (!u || u.at !== j.at || u.pro !== 1 || u.pz || u.st !== 'taken') return d;
+    const b = fdb.batch(); if (n !== d) b.set(picRef(pid), {d: n}, {merge: true}); setJob(b, pid, {pz: 1, sz: (u.sz || 0) - d.length + n.length}); commit(b).catch(() => {}); return n;
+  } catch (e) { return d }
+}
+function setOrg(pid, t, o) { const j = JOBS.get(pid); if (!j || j.at !== t || j.done) return; const b = fdb.batch(); b.set(picRef(pid), {d: o, at: t}); setJob(b, pid, {pro: 0, pz: DEL(), sz: o.length}); PIC.set(pid + '_' + t, o); commit(b).catch(() => {}) }
 function later4(pid, t, job, o) { aiN++; aiBar(); job.then(r => setPro(pid, t, r.d, o)).catch(() => {}).finally(() => { aiN--; aiBar() }) }
 /* one photo that is already saved: make the professional one if there is none yet, then show both and let the person choose */
 async function askPro(pid) {
@@ -734,7 +745,7 @@ async function askPro(pid) {
   box('<h3>' + T('which') + '</h3><div class="pvn">' + nameH(p) + '</div><div id="twB"><div class="pvw run"><img class="pv" id="twI" alt=""><div class="aic"><i></i><b>' + T('proRun') + '</b></div></div></div>');
   const at0 = $('#twB'), here = () => at0.isConnected, prog = () => { if (here() && at0.querySelector('.aic b')) at0.querySelector('.aic b').textContent = aiP != null && aiP < 1 ? T('proGet') + ' ' + Math.round(aiP * 100) + '%' : T('proRun') };
   try {
-    const s = await picRef(pid).get(), v = s.exists ? s.data() : {}; if (!v.d) throw new Error('nopic'); if (here()) $('#twI').src = v.d;
+    if (j.pro === 1) await getPic(p, j); const s = await picRef(pid).get(), v = s.exists ? s.data() : {}; if (!v.d) throw new Error('nopic'); if (here()) $('#twI').src = v.d;
     let pro = j.pro === 1 ? v.d : '', org = j.pro === 1 ? v.o || '' : v.d, info = {}; if (!pro) { const r = await proPhoto(org, prog); pro = r.d; info = r.info } if (!here()) return;
     const cd = (k, d) => d ? '<button type="button" data-v="' + k + '" aria-pressed="' + ((j.pro === 1) === (k === 'pro')) + '"><img src="' + d + '" alt=""><span>' + T(k) + '</span></button>' : '';
     at0.innerHTML = '<p class="hint">' + T('whichS') + '</p><div class="two">' + cd('org', org) + cd('pro', pro) + '</div>' + (info.cut ? '<div class="note ainote">' + ic('warn') + '<span>' + T('proCut') + '</span></div>' : '');
@@ -759,7 +770,7 @@ const jobRef = pid => fdb.collection('photojobs').doc(shard(pid)), picRef = pid 
 const setJob = (b, pid, v) => b.set(jobRef(pid), {j: {[pid]: v}}, {merge: true});
 /* d the photo to use · o the original, when d was made by the AI · pro 0: the original was chosen by a person */
 function savePhoto(pid, d, o, pro) {
-  const j = JOBS.get(pid), t = Date.now(), v = {st: 'taken', at: t, by: mineId, byN: ME.name || '', sz: d.length + (o ? o.length : 0), pro: o ? 1 : pro === 0 ? 0 : DEL(), why: DEL(), wb: DEL(), ua: DEL(), ub: DEL(), un: DEL(), done: DEL()};
+  const j = JOBS.get(pid), t = Date.now(), v = {st: 'taken', at: t, by: mineId, byN: ME.name || '', sz: d.length + (o ? o.length : 0), pro: o ? 1 : pro === 0 ? 0 : DEL(), pz: o ? 1 : DEL(), why: DEL(), wb: DEL(), ua: DEL(), ub: DEL(), un: DEL(), done: DEL()};
   if (!j || j.done || !j.f) Object.assign(v, {f: t, fb: mineId, fn: ME.name || ''});
   const b = fdb.batch(); b.set(picRef(pid), o ? {d, o, at: t} : {d, at: t}); setJob(b, pid, v); PIC.set(pid + '_' + t + (o ? 'p' : ''), d); commit(b).catch(() => {}); toast(T('saved') + ' ✓'); return t;
 }
@@ -793,7 +804,7 @@ const picK = (p, j) => p.pid + '_' + j.at + (j.pro ? 'p' : '');
 const shotH = (p, j, cls) => { const k = picK(p, j), d = PIC.get(k); return '<button type="button" class="shot ' + (cls || '') + '" data-zoom="' + k + '" data-pk="' + k + '" aria-label="' + esc(p.name) + '">' + (d ? '<img src="' + d + '" alt="">' : ic(d === null ? 'warn' : 'cam', 26)) + '</button>' };
 async function getPic(p, j) {
   const k = picK(p, j); if (PIC.get(k)) return PIC.get(k);
-  try { const s = await picRef(p.pid).get(), d = s.exists ? s.data().d : null; if (PIC.size > 150) PIC.delete(PIC.keys().next().value); PIC.set(k, d); return d } catch (e) { PIC.set(k, null); return null }
+  try { const s = await picRef(p.pid).get(); let d = s.exists ? s.data().d : null; if (d && j.pro === 1 && !j.pz && j.st === 'taken') d = await fitPic(p.pid, j, d); if (PIC.size > 150) PIC.delete(PIC.keys().next().value); PIC.set(k, d); return d } catch (e) { PIC.set(k, null); return null }
 }
 async function loadPics() {
   if (picBusy) return; picBusy = true;
