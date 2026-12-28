@@ -936,7 +936,7 @@ table.lsx tr.lsL .sll{border:1px solid var(--ln);border-radius:12px;overflow:hid
 <script>(window.firebase && firebase.auth) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"><\/script>')</script>
 <script src="lib/firebase-firestore-compat.js"></script>
 <script>(window.firebase && firebase.firestore) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"><\/script>')</script>
-<script src="lib/order-core.js?v=3"></script>
+<script src="lib/order-core.js?v=4"></script>
 <script>
 'use strict';
 /* Baby Town · Order app
@@ -1291,7 +1291,7 @@ const pcsN = q => nf(q) + '\u00a0pcs';
 function openPOs(pid, B, add) {
   const got = openLines().got;
   return [...ORD.values()].filter(o => o.st === 'draft' || o.st === 'ordered').sort((a, b) => a.at - b.at).map(o => { const l = (o.lines || []).find(x => x.pid === pid); if (!l) return null;
-    const T = sumQ(l.q), q = o === add ? T : T > 0 ? Math.round(B.reduce((a, b) => a + (+l.q[b] || 0), 0) * Math.max(0, 1 - ((got.get(o.id) || {})[pid] || 0) / T)) : 0; return {add: o === add, q, t: o.no + ' (' + o.st + ')'} }).filter(x => x && (x.add || x.q > 0));
+    const T = sumQ(l.q), q = o === add ? T : (d => Math.round(B.reduce((a, b) => a + (d[b] || 0), 0)))(dueBy(o, l, T - ((got.get(o.id) || {})[pid] || 0))); return {add: o === add, q, t: o.no + ' (' + o.st + ')'} }).filter(x => x && (x.add || x.q > 0));
 }
 /* the approved shop lists of shops B that wait for this product */
 const openLists = (pid, B) => LISTS.filter(x => x.st === 'approved' && B.includes(x.br)).map(x => ({x, l: lLines(x).find(y => y.pid === pid)})).filter(({l}) => l && l.q > 0 && !l.oid).map(({x, l}) => ({q: l.q, t: 'Shop list ' + x.br}));
@@ -1389,6 +1389,11 @@ function exSet(v) { exO = v; const b = $('#exBtn'), d = $('#exDd'); if (!b) retu
 /* More, on phones */
 let moO = false;
 function moSet(v) { moO = v; const b = $('#moBtn'); if (!b) return; b.setAttribute('aria-expanded', v); $('#moDd').hidden = !v }
+/* what the chosen shop received of a PO for two shops: pid → pcs, or null when it is not clear which shop has it. A closed PO keeps its numbers (gotb) */
+function gotOut(o, b) {
+  const live = gotBy(o), g = openLines().got.get(o.id) || {}, done = o.st === 'done' && o.got;
+  return pid => { const v = done && o.gotb && o.gotb[pid] || (!done || (o.got[pid] || 0) === (g[pid] || 0) ? live[pid] : null); return v ? +v[b] || 0 : null };
+}
 const EXP3 = [['copy', 'file', 'Copy message'], ['xls', 'tbl', 'Excel'], ['print', 'receipt', 'Print / PDF']];
 function renderDet(o) {
   if (o.st === 'draft') o = Object.assign({}, o, {lines: o.lines.map(l => fullL(o, l))});
@@ -1401,20 +1406,22 @@ function renderDet(o) {
   const apv = isGM() && (o.st === 'draft' || o.st === 'ordered'); if (apv && o.ap) acts.unshift(['unap', 'undo', 'Remove approval']);
   const mi = x => '<button type="button" class="dd-i' + (x[3] ? ' red' : '') + '" data-d="' + x[0] + '">' + ic(x[1]) + x[2] + '</button>';
   /* boxes under a product on a phone: two or three beside each other */
-  const nc = V.br.length + (multi ? 1 : 0) + (recv ? 1 : 0) + (c ? 2 : 0), c2 = nc === 2 || nc === 4 ? 'c2' : '', recT = rest.length ? 'In POS, all shops' : 'In POS';
+  const nc = V.br.length + (multi ? 1 : 0) + (recv ? 1 : 0) + (c ? 2 : 0), c2 = nc === 2 || nc === 4 ? 'c2' : '',
+    /* one shop of a PO for two shops: what this shop received. Only when that is not clear, the pieces of all shops */
+    go1 = recv && rest.length ? gotOut(o, OUT) : null, gs = V.lines.map(l => go1 ? go1(l.pid) : null), noS = !!go1 && gs.every(x => x == null), recT = !go1 ? 'In POS' : noS ? 'In POS, all shops' : 'In POS, ' + OUT;
   const fo = document.activeElement && $('#oDet').contains(document.activeElement) ? document.activeElement.dataset.f : '';
   $('#oDet').innerHTML = '<div class="bk" style="margin-bottom:14px"><a class="btn sm" href="#orders">‹ All orders</a></div>' + (rest.length ? '<p class="lsOth">' + rest.map(esc).join(' and ') + (rest.length > 1 ? ' are' : ' is') + ' also in this PO.' + allOut() + '</p>' : '') + '<div class="card gr"><div class="dh"><div><h2>' + esc(o.no) + oPill(o) + '</h2>' + dlvH(o, 1) + '<div class="meta"><span>Created <b>' + at(o.at) + '</b></span><span>By <b>' + esc(o.by) + '</b></span>' + (o.oat ? '<span>Ordered <b>' + at(o.oat) + '</b></span>' : '') + (o.dat ? '<span>Received <b>' + at(o.dat) + '</b></span>' : '') + (o.ap ? '<span>Approved <b>' + at(o.ap.t) + '</b> by <b>' + esc(o.ap.n || '') + '</b></span>' : '') + '</div></div>' +
     '<div class="mSum"><span>' + pl(V.lines.length, 'product') + '</span><span>' + poSum(V, V.br) + '</span>' + (c && oAmt(V) ? '<span>' + usd(oAmt(V)) + '</span>' : '') + '</div>' +
     '<div class="r"><div class="moW"><button type="button" class="btn" id="moBtn" aria-expanded="' + moO + '" aria-controls="moDd">' + ic('dots') + 'More</button><div class="dd" id="moDd"' + (moO ? '' : ' hidden') + '>' + EXP3.map(mi).join('') + (acts.length ? '<hr>' + acts.map(mi).join('') : '') + '</div></div>' + acts.map(x => b(x[0], x[1], x[2], 'onPc ' + (x[3] ? 'dang' : ''))).join('') +
     '<div class="exw onPc"><button type="button" class="btn" id="exBtn" aria-expanded="' + exO + '" aria-controls="exDd">' + ic('down') + 'Export<svg class="i car"><use href="#i-car"/></svg></button><div class="dd" id="exDd"' + (exO ? '' : ' hidden') + '>' + EXP3.map(mi).join('') + '</div></div>' + b('pic', 'img', 'Picture', mk && (o.st === 'draft' || o.st === 'ordered') ? '' : 'pic1') + (apv && !o.ap ? b('appr', 'ok', 'Approve') : '') + (mk && o.st === 'draft' ? b('order', 'ok', 'Mark as ordered', 'pri') : '') + (mk && o.st === 'ordered' ? b('done', 'ok', 'Mark as received', 'pri') : '') + '</div></div>' +
     '<div class="df"><label class="fld">Supplier' + (ed ? '<input class="in" data-f="sup" list="supDl" autocomplete="off" value="' + esc(o.sup) + '" placeholder="Supplier">' : '<div class="tx">' + esc(o.sup || 'No supplier') + '</div>') + '</label><label class="fld">Deliver by' + (mk && (ed || o.st === 'ordered') ? '<input class="in" type="date" data-f="exp" value="' + esc(o.exp || '') + '">' : '<div class="tx">' + (dmy(o.exp) || '–') + '</div>') + '</label><div class="fld">Outlet<div class="tx">' + V.br.map(esc).join(' + ') + '</div></div><label class="fld' + (ed || o.note ? '' : ' no') + '">Note' + (ed ? '<input class="in" data-f="note" maxlength="200" value="' + esc(o.note || '') + '" placeholder="For the supplier">' : '<div class="tx" style="font-weight:400">' + (esc(o.note) || '–') + '</div>') + '</label></div>' +
-    '<div class="tw sc"><table class="t"><thead><tr><th>Product</th>' + (sw ? '<th class="ubC">Order in</th>' : '') + V.br.map(x => '<th class="n">' + esc(x) + '</th>').join('') + (multi ? '<th class="n">Total</th>' : '') + (recv ? '<th class="n">Received<br>in POS' + (rest.length ? '<br><small>all shops</small>' : '') + '</th>' : '') + (c ? '<th class="n">Last cost</th><th class="n">Amount</th>' : '') + (ed ? '<th></th>' : '') + '</tr></thead><tbody>' +
-    V.lines.map((l, n) => { const i = l.ix == null ? n : l.ix, T = sumQ(l.q), TA = sumQ(o.lines[i].q), it = X.byId.get(l.pid) || {name: l.n, pid: l.pid}, u = l.k > 1 ? lU(o, l) : 'pcs', two = sw && l.k > 1;
+    '<div class="tw sc"><table class="t"><thead><tr><th>Product</th>' + (sw ? '<th class="ubC">Order in</th>' : '') + V.br.map(x => '<th class="n">' + esc(x) + '</th>').join('') + (multi ? '<th class="n">Total</th>' : '') + (recv ? '<th class="n">Received<br>in POS' + (go1 ? '<br><small>' + (noS ? 'all shops' : esc(OUT)) + '</small>' : '') + '</th>' : '') + (c ? '<th class="n">Last cost</th><th class="n">Amount</th>' : '') + (ed ? '<th></th>' : '') + '</tr></thead><tbody>' +
+    V.lines.map((l, n) => { const i = l.ix == null ? n : l.ix, T = sumQ(l.q), own = gs[n] != null, TA = own ? T : sumQ(o.lines[i].q), G = own ? gs[n] : g[l.pid] || 0, it = X.byId.get(l.pid) || {name: l.n, pid: l.pid}, u = l.k > 1 ? lU(o, l) : 'pcs', two = sw && l.k > 1;
       /* one shop's quantity: the unit is in the box, the same in the other unit is under it */
       const cell = x => { const q = +l.q[x] || 0; return '<td class="n" data-l="' + esc(x) + '">' + (ed ? '<label class="qu"><input class="ni" type="number" min="0" step="1" inputmode="numeric" data-l="' + i + '" data-br="' + esc(x) + '" data-f="q' + i + esc(x) + '" value="' + poN(q, l.k, u) + '" aria-label="' + esc(x) + (u === 'ctn' ? ' cartons' : ' pieces') + '"><em>' + u + '</em></label>' + '<small>' + (othU(q, l.k, u) || '&nbsp;') + '</small>' : poCell(V, l, [x])) + '</td>' };
       return '<tr class="' + c2 + '"><td class="pn"><div class="pc">' + picH(it) + '<div><span class="nm">' + esc(l.n) + '</span><span class="bc">' + bcsH(l.pid, l.bc, o.st === 'draft') + (l.k > 1 ? ' · <span class="nw">1 ctn = ' + l.k + ' pcs</span>' : '') + '</span>' + (two ? '<span class="ubP">' + uBtn(u, 'data-un="' + i + '"') + '</span>' : '') + (l.ad && o.st === 'draft' ? '<span class="xt adT">Added ' + at(l.ad) + '</span>' : '') + '</div></div></td>' + (sw ? '<td class="ubC">' + (two ? uBtn(u, 'data-un="' + i + '"') : 'pcs') + '</td>' : '') + V.br.map(cell).join('') + (multi ? '<td class="n" data-l="Total">' + poCell(V, l, V.br) + '</td>' : '') +
-        (recv ? '<td class="n" data-l="' + recT + '"><b class="v" style="color:' + ((g[l.pid] || 0) >= TA ? 'var(--ok)' : g[l.pid] ? 'var(--wn)' : 'var(--mut)') + '">' + nf(g[l.pid] || 0) + ' pcs</b></td>' : '') + (c ? '<td class="n" data-l="Last cost">' + (l.c ? usd(l.c) : '–') + '</td><td class="n" data-l="Amount"><b class="v">' + (l.c ? usd(T * l.c) : '–') + '</b></td>' : '') + (ed ? '<td class="n rmC"><button type="button" class="x" data-rm="' + i + '" title="Remove" aria-label="Remove">' + ic('x') + '</button></td>' : '') + '</tr>' }).join('') +
-    '<tr class="sumr ' + c2 + '"><td>' + pl(V.lines.length, 'product') + '</td>' + (sw ? '<td class="ubC"></td>' : '') + V.br.map(x => '<td class="n" data-l="' + esc(x) + '">' + poTot(V, x) + (multi ? '' : sumP) + '</td>').join('') + (multi ? '<td class="n" data-l="Total">' + poSum(V, V.br) + sumP + '</td>' : '') + (recv ? '<td class="n" data-l="' + recT + '">' + nf(V.lines.reduce((a, l) => a + (g[l.pid] || 0), 0)) + ' pcs</td>' : '') + (c ? '<td></td><td class="n" data-l="Amount">' + (oAmt(V) ? usd(oAmt(V)) : '–') + '</td>' : '') + (ed ? '<td></td>' : '') + '</tr></tbody></table></div></div>';
+        (recv ? '<td class="n" data-l="' + recT + '"><b class="v" style="color:' + (G >= TA ? 'var(--ok)' : G ? 'var(--wn)' : 'var(--mut)') + '">' + nf(G) + ' pcs</b>' + (go1 && !own && !noS ? '<small>all shops</small>' : '') + '</td>' : '') + (c ? '<td class="n" data-l="Last cost">' + (l.c ? usd(l.c) : '–') + '</td><td class="n" data-l="Amount"><b class="v">' + (l.c ? usd(T * l.c) : '–') + '</b></td>' : '') + (ed ? '<td class="n rmC"><button type="button" class="x" data-rm="' + i + '" title="Remove" aria-label="Remove">' + ic('x') + '</button></td>' : '') + '</tr>' }).join('') +
+    '<tr class="sumr ' + c2 + '"><td>' + pl(V.lines.length, 'product') + '</td>' + (sw ? '<td class="ubC"></td>' : '') + V.br.map(x => '<td class="n" data-l="' + esc(x) + '">' + poTot(V, x) + (multi ? '' : sumP) + '</td>').join('') + (multi ? '<td class="n" data-l="Total">' + poSum(V, V.br) + sumP + '</td>' : '') + (recv ? '<td class="n" data-l="' + recT + '">' + (go1 && !noS && gs.includes(null) ? '–' : nf(V.lines.reduce((a, l, n) => a + (gs[n] != null ? gs[n] : g[l.pid] || 0), 0)) + ' pcs') + '</td>' : '') + (c ? '<td></td><td class="n" data-l="Amount">' + (oAmt(V) ? usd(oAmt(V)) : '–') + '</td>' : '') + (ed ? '<td></td>' : '') + '</tr></tbody></table></div></div>';
   if (exO) exSet(true);
   fillDl(); if (fo) { const el = $('#oDet [data-f="' + CSS.escape(fo) + '"]'); if (el) el.focus() }
 }
@@ -1460,7 +1467,7 @@ $('#oDet').addEventListener('click', async e => {
     case 'order': if (restB(o).length) askSent(o.id, 1); else markO(o); break;
     case 'done': { const g = openLines().got.get(o.id) || {}, miss = o.lines.filter(l => (g[l.pid] || 0) < sumQ(l.q));
       const v = miss.length ? await askH(ic('warn') + 'Not in HangPopok yet', '<ul class="dupL">' + miss.map(l => '<li><b>' + esc(l.n) + '</b><span>Ordered ' + pcsN(sumQ(l.q)) + ', in HangPopok <b>' + pcsN(g[l.pid] || 0) + '</b></span></li>').join('') + '</ul><p>If you mark it now, Suggest order can suggest these products again. When the goods are entered in HangPopok, the PO becomes Received by itself.</p>', [{v: 1, label: 'Mark anyway'}, {v: 0, label: 'Go back', cls: 'pri'}], 'dup')
-        : await ask('Mark ' + o.no + ' as received?', 'All products are already in HangPopok.', [{v: 1, label: 'Mark as received', cls: 'pri'}, {v: 0, label: 'Cancel'}]); if (v) saveO(o, {st: 'done', dat: Date.now(), got: g}); break }
+        : await ask('Mark ' + o.no + ' as received?', 'All products are already in HangPopok.', [{v: 1, label: 'Mark as received', cls: 'pri'}, {v: 0, label: 'Cancel'}]); if (v) saveO(o, {st: 'done', dat: Date.now(), got: g, gotb: gotBy(o)}); break }
     case 'cancel': { const v = await ask('Cancel ' + o.no + '?', restTx(o, 'cancelled') + 'Its products are no longer counted as coming.', [{v: 1, label: 'Cancel this order', cls: 'dang'}, {v: 0, label: 'Keep it'}]); if (v) saveO(o, {st: 'cancel'}); break }
     case 'draft': if (!isGM()) return toast('Only the General Manager can move an ordered PO back to draft.', true); saveO(o, {st: 'draft'}); break;
     case 'reopen': { if (notYet()) return; const W = dupO(o);
@@ -2175,7 +2182,7 @@ async function start() {
 /* an order whose goods are all in HangPopok is closed by itself, so it stays "Received" for good */
 function autoDone() {
   if (!can('od.make') || !ordOk || !X.buyAt) return;
-  [...ORD.values()].forEach(o => { if (o.st !== 'ordered' || o.keep || eff(o) !== 'done') return; const g = openLines().got.get(o.id) || {}; const ch = {st: 'done', dat: Date.now(), got: g, auto: 1}; fdb.collection('orders').doc(o.id).set(ch, {merge: true}).catch(() => {}) });
+  [...ORD.values()].forEach(o => { if (o.st !== 'ordered' || o.keep || eff(o) !== 'done') return; const g = openLines().got.get(o.id) || {}; const ch = {st: 'done', dat: Date.now(), got: g, gotb: gotBy(o), auto: 1}; fdb.collection('orders').doc(o.id).set(ch, {merge: true}).catch(() => {}) });
 }
 /* outlets with stock in HangPopok that this user may see */
 function setOuts() {
