@@ -514,6 +514,17 @@ td.r .btn + .btn{margin-left:4px}
 .set-nav button.on{background:var(--surface);color:var(--ink);box-shadow:inset 3px 0 0 var(--navy),0 0 0 1px var(--rule),var(--sh1)}
 .set-nav button.on svg{color:var(--navy)}
 .sec.off{display:none}
+/* Storage */
+.sto{padding:20px}.sto-t{display:flex;align-items:center;flex-wrap:wrap;gap:4px 9px}.sto-t>b{font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.02em}.sto-t>span{font-size:16px;font-weight:600;color:var(--ink3)}
+.sto-g{margin-left:6px;padding:5px 12px;border-radius:999px;background:#ECF8F1;color:#1F5F3B;font-size:13.5px;font-style:normal;font-weight:700}.sto-g.wn{background:#FFF6E6;color:#7A4A00}.sto-g.bad{background:#FEF3F2;color:#B42318}
+.sto-m{height:12px;margin-top:14px;border-radius:999px;background:#EDF1F4;overflow:hidden}.sto-m span{display:block;height:100%;border-radius:999px;background:var(--btT,#7FD4D5)}.sto-m.wn span{background:#F0A93B}.sto-m.bad span{background:#D92D20}
+.sto-n{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-size:14px;color:var(--ink2)}.sto-n svg{flex:none}.sto-n.wn{color:#93500B}.sto-n.bad{color:#B42318}
+.sto-l{margin:18px -20px -20px;border-top:1px solid var(--rule)}.sto-a+.sto-a{border-top:1px solid var(--rule3)}.sto-a:last-child,.sto-a:last-child>button{border-radius:0 0 var(--r) var(--r)}
+.sto-a>button{display:grid;grid-template-columns:40px minmax(0,1fr) auto 18px;align-items:center;gap:6px 12px;width:100%;min-height:68px;padding:12px 20px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.sto-a>button:disabled{cursor:default}.sto-a>button:not(:disabled):hover{background:var(--soft)}.sto-a>button>b{font-size:15px;font-weight:700}.sto-a em{font-style:normal;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}.sto-a>button>svg{color:var(--ink4);transition:transform .15s}.sto-a.open>button>svg{transform:rotate(180deg)}.sto-a>button:disabled>svg{visibility:hidden}.sto-a>button:disabled em{color:var(--ink4)}
+.sto-i{grid-row:1/3;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--bg);color:var(--c-tx)}.sto-w{grid-column:2/5;height:6px;border-radius:999px;background:#EDF1F4;overflow:hidden}.sto-w span{display:block;height:100%;border-radius:999px;background:var(--btT,#7FD4D5)}
+.sto-a ul{margin:0;padding:0 50px 10px 72px;list-style:none}.sto-a li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--rule3);font-size:14px;color:var(--ink2)}.sto-a li b{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.sto{padding:16px}.sto-t>b{font-size:26px}.sto-l{margin:16px -16px -16px}.sto-a>button{padding:12px 16px}.sto-a ul{padding:0 46px 10px 68px}}
+@media(prefers-reduced-motion:reduce){.sto-a>button>svg{transition:none}}
 .fg .s4{grid-column:span 4}
 .fbtn{display:flex;align-items:flex-end;justify-content:flex-end}
 @media(max-width:900px){.fg .s4{grid-column:span 2}}
@@ -850,6 +861,7 @@ const IC = {
   shield:'<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
   key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/>',
   db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  cloud:'<path d="M17.5 19H9a6.5 6.5 0 1 1 6.2-8.5h1.900a4.250 4.250 0 1 1 .400 8.500z"/>',
   lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   apps:'<circle cx="5" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="19" cy="5" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/><circle cx="5" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/>',
   scan:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 8v8M11 8v8M14 8v8M17 8v8"/>',
@@ -1264,7 +1276,7 @@ document.addEventListener('click', e => {
 function navTo(p) {
   const [t, sub] = String(p || '').split('/');
   if (!TABS[t]) return go('home');
-  if (t === 'settings' && sub) setSec = sub;
+  if (t === 'settings' && sub) setSec = setWant = sub;
   if (t === 'sup' && sub && ['wait', 'cn', 'rej', 'list'].includes(sub)) supTab = sub;
   if (t === 'sup' && tab === 'sup' && allowed('sup')) { openMenu = null; closeOut(); closeHP(); TABS.sup.refresh(); applyPerms(); shell(); window.scrollTo(0, 0); }
   else go(t);
@@ -1588,7 +1600,7 @@ TABS.dash = {
   <section class="panel"><div class="p-h"><h2>By supplier<span class="kh">តាមអ្នកផ្គត់ផ្គង់</span></h2></div><div id="bySup"></div></section>`,
   init() {
     $('#dMetric').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; dashMetric = b.dataset.m; lsSet('dashMetric', dashMetric); this.refresh(); };
-    $('#alLim').addEventListener('click', () => { setSec = 'returns'; });
+    $('#alLim').addEventListener('click', () => { setSec = 'returns'; setWant = ''; });
   },
   refresh() {
     const ng = NG(), good = GOOD();
@@ -2525,15 +2537,69 @@ function printRTV(no) {
 }
 
 /* ================= SETTINGS ================= */
-let setSec = 'general', selRole = null, roleDraft = null;
+let setSec = 'general', setWant = '';   /* setWant: the page of a link, until the user is known and it may be shown */
+let selRole = null, roleDraft = null;
 const SECS = [
   ['general', 'Company', 'grid', () => can('set.company') || can('set.branches')],
   ['users', 'Users', 'user', () => can('adm.users')],
   ['roles', 'Privileges', 'shield', () => can('adm.roles')],
   ['account', 'My account', 'key', () => !!ME],
   ['data', 'Backup', 'db', () => can('backup') || can('adm.restore')],
+  ['storage', 'Storage', 'cloud', () => !!FS && ME?.role === 'gm'],
   ['returns', 'Returns & replacement', 'swap', () => can('app.returns') && (can('set.limits') || can('export') || can('adm.import') || can('adm.wipe'))],
 ];
+/* ---------- Storage (General Manager only): how much of the free 1 GB the whole Firebase project uses, app by app ----------
+   The POS sync script measures it (every Sunday 2:00, or Check now) and saves it in pos/storage: {running, startedAt, at, bytes, docs, limit, g: [{k: collection, d: documents, b: bytes}]} */
+const POS_SYNC_URL = 'https://script.google.com/macros/s/AKfycbywFutCnqh_qkxBTWiN1EoMiGBHLFKfFcygEEmwFcW3hbRkoUreNiHSwgC7g-gyIjla/exec';
+const STO_APPS = [
+  ['rr', 'Returns', 'swap', 't-ng', { ng: 'Not Good lines', good: 'Good stock lines', suppliers: 'Suppliers', archive: 'Finished records' }],
+  ['cc', 'Cycle Count', 'scan', 't-bl', { days: 'Counts of each day', countItems: 'Count lists', allItems: 'Product lists', counts: 'Current counts', cyclecount: 'Outlets' }],
+  ['od', 'Order', 'target', 't-od', { orders: 'Purchase orders', order: 'Order rules', posigns: 'Signatures' }],
+  ['sc', 'Scheme', 'gift', 't-sc', { schemepics: 'Scheme photos', schemes: 'Schemes and campaigns' }],
+  ['sh', 'Shop', 'box', 't-sh', { shoplists: 'Weekly orders', requests: 'Urgent requests', deliveries: 'Deliveries', expiry: 'Expiry dates', asks: 'Customer asked' }],
+  ['ph', 'Photos', 'cam', 't-ph', { photopics: 'Product photos', photojobs: 'Photo list' }],
+  ['hp', 'HangPopok data', 'db', 't-ink', { pos: 'Products, stock and sales', posdaily: 'Sales of each day' }],
+  ['us', 'Users and settings', 'user', 't-ink', { users: 'Users', roles: 'Privileges', members: 'Sign-ins', logins: 'User IDs', settings: 'Settings' }],
+];
+let STO, stoUn = null, stoAsk = false, stoOpen = new Set();
+const fmtB = b => b >= 1073741824 ? (b / 1073741824).toFixed(2) + ' GB' : b >= 1048576 ? (b / 1048576).toFixed(b < 10485760 ? 1 : 0) + ' MB' : b ? Math.max(1, Math.round(b / 1024)) + ' KB' : '0 KB';
+const STO_MAX = 20 * 60000;   /* a check that takes longer than this has stopped on the way */
+const stoRun = () => !!STO && !!STO.running && Date.now() - (STO.startedAt || 0) < STO_MAX;
+/* the collections of each app, the biggest app first */
+function stoGroups(g) {
+  const A = STO_APPS.map(([k, l, i, t]) => ({ k, l, i, t, b: 0, p: [] })), other = { k: 'xx', l: 'Other', i: 'apps', t: 't-ink', b: 0, p: [] };
+  g.forEach(x => { const s = String(x.k).split('/'), c = s[s.length - 1], n = STO_APPS.findIndex(a => s[0] === 'cyclecount' ? a[0] === 'cc' : a[4][c]), o = n < 0 ? other : A[n];
+    o.b += x.b; o.p.push({ l: (n < 0 ? s.join(' › ') : STO_APPS[n][4][c] || c) + (s.length > 2 && s[1] !== '*' ? ' · ' + s[1] : ''), d: x.d, b: x.b }); });
+  return A.concat(other.b ? [other] : []).sort((a, b) => b.b - a.b);
+}
+function stoWatch(on) {
+  if (!on) { if (stoUn) { stoUn(); stoUn = null; } return; }
+  if (!stoUn && FS) stoUn = FS.collection('pos').doc('storage').onSnapshot(d => { STO = d.exists ? d.data() : null; stoShow(); }, e => { STO = { error: e?.code === 'permission-denied' ? 'This user cannot read the storage numbers.' : e?.message || 'Could not load' }; stoShow(); });
+  stoShow();
+}
+function stoShow() {
+  const el = $('#stoB'); if (!el) return;
+  const s = STO, lim = s?.limit || 1073741824, has = s?.bytes != null, run = stoRun() || stoAsk, pct = has ? s.bytes / lim * 100 : 0, tone = pct >= 90 ? 'bad' : pct >= 70 ? 'wn' : '';
+  const go = $('#stoGo'); go.disabled = run; go.textContent = run ? 'Checking…' : 'Check now';
+  const at = has && s.at ? new Date(s.at) : null; $('#stoAt').textContent = at ? 'Checked ' + at.toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+  let g = []; try { g = has && s.g ? JSON.parse(s.g) : []; } catch {}
+  const L = stoGroups(g), max = Math.max(1, ...L.map(x => x.b));
+  const note = run ? `<p class="sto-n">${ic('clock', 16)} Checking… 1–3 minutes</p>` : s?.error ? `<p class="sto-n bad">${ic('alert', 16)} ${esc(s.error)}</p>` : s?.running ? `<p class="sto-n wn">${ic('alert', 16)} The last check did not finish. Press Check now.</p>` : '';
+  el.innerHTML = s === undefined ? '<p class="sto-n">Loading…</p>' : `<div class="sto-t"><b>${has ? fmtB(s.bytes) : '–'}</b><span>of 1 GB</span>${has ? `<i class="sto-g ${tone}">${pct >= 90 ? 'Almost full' : pct >= 70 ? 'Getting full' : 'Healthy'} · ${fmtB(Math.max(0, lim - s.bytes))} free</i>` : ''}</div>
+    <div class="sto-m ${tone}" role="img" aria-label="${has ? fmtB(s.bytes) + ' of 1 GB used' : 'Not checked yet'}"><span style="width:${has ? Math.min(100, Math.max(pct, .6)).toFixed(2) : 0}%"></span></div>${note}
+    ${has ? '<div class="sto-l">' + L.map(x => `<div class="sto-a ${x.t}${stoOpen.has(x.k) ? ' open' : ''}"><button type="button" data-sto="${x.k}" aria-expanded="${stoOpen.has(x.k)}" ${x.p.length ? '' : 'disabled'}><span class="sto-i">${ic(x.i, 20)}</span><b>${x.l}</b><em>${fmtB(x.b)}</em>${ic('car', 18)}<span class="sto-w"><span style="width:${x.b ? Math.max(1, x.b / max * 100).toFixed(1) : 0}%"></span></span></button>
+      ${stoOpen.has(x.k) ? '<ul>' + x.p.sort((a, b) => b.b - a.b).map(p => `<li><span>${esc(p.l)}</span><b>${fmtB(p.b)}</b></li>`).join('') + '</ul>' : ''}</div>`).join('') + '</div>' : ''}`;
+}
+async function stoCheck() {
+  stoAsk = true; stoShow();
+  try {
+    const idToken = await firebase.auth().currentUser.getIdToken(), r = await (await fetch(POS_SYNC_URL, { method: 'POST', body: JSON.stringify({ idToken, what: 'storage' }) })).json();
+    if (!r.ok) throw new Error(r.error || 'Could not start the check');
+    toast(r.started ? 'Checking the storage' : r.note || 'A check is already running');
+  } catch (e) { toast(e.message === 'Failed to fetch' ? 'No answer. Check the internet, then try again.' : e.message || 'Could not start the check'); }
+  stoAsk = false; stoShow();
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-sto]'); if (!b) return; const k = b.dataset.sto; stoOpen.has(k) ? stoOpen.delete(k) : stoOpen.add(k); stoShow(); $(`[data-sto="${k}"]`)?.focus(); });
 TABS.settings = {
   html: () => { const c = cfg(); return `
   <div class="ph"><div><h1>Settings<span class="kh">ការកំណត់</span></h1><p>Company details, users, privileges and backups.</p></div></div>
@@ -2577,6 +2643,11 @@ TABS.settings = {
             <label class="btn" style="cursor:pointer" id="bkUpLbl">${ic('ul',15)} Restore from backup<input type="file" id="bkUp" accept=".json,application/json" hidden></label>
             <div class="bk-sum" id="bkSum"></div></div></div></section>
 
+      <section class="panel sec" data-sec="storage" id="stoSec">
+        <div class="p-h"><h2>Storage<span class="kh">ទំហំផ្ទុក</span></h2><span class="note" id="stoAt"></span>
+          <div class="act"><button class="btn" type="button" id="stoGo">Check now</button></div></div>
+        <div class="sto" id="stoB"></div></section>
+
       <section class="panel sec" data-sec="returns">
         <div class="p-h"><h2>Returns &amp; replacement<span class="kh">គ្រប់គ្រងទំនិញខូច និងទំនិញប្តូរ</span></h2><span class="note">Settings and data of this app only.</span></div>
         <form class="set-grid" id="fLimits"><div><h3>Alert limits</h3><p>A line shows as overdue on the Overview when it waits longer than this many days.</p></div>
@@ -2597,12 +2668,15 @@ TABS.settings = {
   </div>`; },
   refresh() {
     const vis = SECS.filter(x => x[3]());
+    if (setWant && vis.some(x => x[0] === setWant)) { setSec = setWant; setWant = ''; }
     if (!vis.some(x => x[0] === setSec)) setSec = vis[0]?.[0] || 'account';
     $('#setNav').innerHTML = vis.map(([k, l, i]) => `<button type="button" class="${k === setSec ? 'on' : ''}" data-secbtn="${k}">${ic(i, 17)}<span>${l}</span></button>`).join('');
+    const nv = $('#setNav'), nb = nv.querySelector('.on'); if (nb && nv.scrollWidth > nv.clientWidth) nv.scrollLeft = nb.offsetLeft - nv.offsetLeft - (nv.clientWidth - nb.offsetWidth) / 2;   /* phones: the chosen page is in view */
     document.querySelectorAll('#view .sec').forEach(el => el.classList.toggle('off', el.dataset.sec !== setSec));
     if ($('#bkSum')) { if (setSec === 'data' && !this.cycRead) { this.cycRead = true; loadCycle(true); } $('#bkSum').innerHTML = bkSummary(); }
     $('#userList').innerHTML = userTable();
     $('#userCount').textContent = plural(visibleUsers().filter(u => u.status !== 'inactive').length, 'active user');
+    stoWatch(setSec === 'storage');
     if (setSec === 'roles' && !(roleDraft && document.activeElement?.closest('#roleEdit'))) this.renderRoles();
   },
   renderRoles() {
@@ -2635,8 +2709,8 @@ TABS.settings = {
         <button type="button" class="btn" id="reCancel" ${dirty ? '' : 'disabled'}>Cancel</button><button type="button" class="btn solid t-ink" id="reSave" ${dirty ? '' : 'disabled'}>Save privilege</button></div>` : ''}`;
   },
   init() {
-    this.cycRead = false;
-    $('#setNav').onclick = e => { const b = e.target.closest('[data-secbtn]'); if (!b) return; setSec = b.dataset.secbtn; this.cycRead = false; this.refresh(); applyPerms(); };
+    this.cycRead = false; $('#stoGo').onclick = stoCheck;
+    $('#setNav').onclick = e => { const b = e.target.closest('[data-secbtn]'); if (!b) return; setSec = b.dataset.secbtn; setWant = ''; this.cycRead = false; this.refresh(); applyPerms(); };
     const saveCfg = async (patch, msg) => { if (guard()) return; await putCfg(patch); toast(msg); };
     $('#fCompany').onsubmit = e => { e.preventDefault(); if (!can('set.company')) return; saveCfg({ company: e.target.company.value.trim() }, 'Company name saved'); };
     $('#fBranches').onsubmit = e => { e.preventDefault(); if (!can('set.branches')) return;
