@@ -971,7 +971,7 @@ function renderWeek() {
   const RK = {bad: 0, wait: 1, ord: 2, got: 3, '': 4}, A = Ns.concat(Ls).map(l => { const S = lnSt(L, l); return {l, S, g: grpL(S)} }).sort((a, b) => RK[a.g] - RK[b.g] || byN(a.l, b.l)), G = WG.map(x => [x[0], wgN(x), x[2], A.filter(y => y.g === x[0]).length]).filter(x => x[3] > 0);
   const F = !ed && G.length > 1 ? [['', T('all'), 'idle', A.length]].concat(G) : []; if (!F.some(x => x[0] === WF)) WF = '';
   const show = WF ? A.filter(x => x.g === WF) : A, pcs = show.reduce((t, x) => t + (x.l.q || 0), 0);
-  const panel = fsH(T('weeksH'), '<div class="sl">' + WK.map(x => '<button type="button" class="si ' + stDot(x.st) + '" data-lo="' + esc(x.id) + '" aria-pressed="' + x.on + '"><i></i><span>' + wkN(x.mon) + ' · ' + rng(x.mon) + '<small>' + stH(x) + '</small></span></button>').join('') + '</div>', 'dkp') +
+  const panel = fsH(T('weeksH'), '<div class="sl">' + WK.map(x => '<button type="button" class="si ' + stDot(x.st) + '" data-lo="' + esc(x.id) + '" aria-pressed="' + x.on + '"><i></i><span>' + wkN(x.mon) + ' · <span style="white-space:nowrap">' + rng(x.mon) + '</span><small>' + stH(x) + '</small></span></button>').join('') + '</div>', 'dkp') +
     (F.length ? fsH(T('status'), '<div class="sl">' + F.map(x => siH('data-wf="' + x[0] + '"', WF === x[0], x[1], x[3], x[2])).join('') + '</div>', 'dkp') : '') +
     (L && (L.log || []).length ? fsH(T('history'), '<div class="hl2">' + L.log.slice().reverse().map(x => '<div><b>' + (x.st === 'draft' && !x.note ? T('listStarted') : lsTx(x.st)) + '</b><span>' + esc(x.by) + ' · ' + at(x.at) + '</span>' + (x.note ? '<span>“' + esc(x.note) + '”</span>' : '') + '</div>').join('') + '</div>') : '');
   /* the four steps: done (who and when), now (the deadline, red when late) and later */
