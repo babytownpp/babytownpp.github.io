@@ -1,7 +1,7 @@
 The files in this folder are free software of other people. They run inside the browser and send nothing to anybody.
 
 1. ort.wasm.min.js, ort-wasm-simd-threaded.mjs, ort-wasm-simd-threaded.wasm.gz: onnxruntime-web 1.31.1, https://github.com/microsoft/onnxruntime
-2. silueta.onnx.gz: a small version of U2-Net, from rembg, https://github.com/danielgatis/rembg (MIT). U2-Net: https://github.com/xuebinqin/U-2-Net (Apache License 2.0)
+2. isnet8.onnx.gz: IS-Net "general use" (isnet-general-use.onnx) from rembg, https://github.com/danielgatis/rembg (MIT). IS-Net (DIS): https://github.com/xuebinqin/DIS (Apache License 2.0). Changed: weights stored in 8 bits, only the first output kept, photos of any size
 
 ==================== onnxruntime ====================
 MIT License
@@ -49,7 +49,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-==================== U2-Net ====================
+==================== IS-Net (DIS) ====================
                                  Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/

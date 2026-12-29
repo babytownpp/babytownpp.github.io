@@ -489,7 +489,7 @@ body.modal .toast:not(.on){transition:none}
    A job: st taken | up | again · f, fb, fn first taken (time, user, name; the day counts use these, so a retake is not counted twice)
           at, by, byN last taken · sz size · ua, ub, un uploaded · why, wb sent back · done when the picture was seen in HangPopok
           pro 1 = professional photo made by the AI, 0 = a person chose the original, nothing = not made yet · pz 2 = the product has the right size in it · ed 1 = changed by hand, ev when
-   The AI works inside the phone or computer (lib/photo-pro.js and lib/ai, 31 MB, only once): white background, straight, bright, square. */
+   The AI works inside the phone or computer (lib/photo-pro.js and lib/ai, 43 MB, only once): white background, straight, bright, square. */
 
 /* ---------- words: English and Khmer (a staff member should check the Khmer) ---------- */
 const W = {
@@ -674,12 +674,13 @@ Object.assign(W, {
 W.product = ['Product', 'ទំនិញ'];
 Object.assign(W, {
   pro: ['Professional', 'រូបស្អាត (AI)'], org: ['Original', 'រូបដើម'], proRun: ['AI is making a professional photo…', 'AI កំពុងធ្វើឱ្យរូបស្អាត…'], proGet: ['Getting the AI ready (only the first time)', 'កំពុងរៀបចំ AI (តែលើកដំបូង)'],
+  proN: ['Make again with the new AI', 'ធ្វើម្តងទៀតដោយ AI ថ្មី'], proChk: ['Please look at the edges. If a part is missing, press Edit, Clean, Bring back.', 'សូមពិនិត្យគែមរូប។ បើបាត់ផ្នែកណាមួយ ចុចកែរូប រួចយកមកវិញ។'], ckT: ['Check the edges', 'ពិនិត្យគែមរូប'], oldT: ['Old AI', 'AI ចាស់'],
   proFail: ['The AI could not do this photo. The original photo is used.', 'AI មិនអាចធ្វើរូបនេះបានទេ។ ប្រើរូបដើម។'], proCut: ['A part of the product is not in the photo. Take it again.', 'ឃើញទំនិញមិនពេញក្នុងរូបទេ។ សូមថតម្តងទៀត។'], proFar: ['The product is far away. Take it closer for a sharper photo.', 'ទំនិញនៅឆ្ងាយពេក។ សូមថតឱ្យជិត ដើម្បីឱ្យរូបច្បាស់។'],
   proB: ['Make professional', 'ធ្វើឱ្យរូបស្អាត (AI)'], proAll: ['Make all professional', 'ធ្វើឱ្យស្អាតទាំងអស់'], orgB: ['Compare with the original', 'ប្រៀបធៀបជាមួយរូបដើម'], which: ['Which photo do you want?', 'ចង់ប្រើរូបមួយណា?'], whichS: ['Press the photo to use it.', 'ចុចលើរូបដែលចង់ប្រើ។'],
   tg: ['Target', 'គោលដៅ'], tgA: ['a day', 'រូប ក្នុងមួយថ្ងៃ'], tgNo: ['No target', 'គ្មានគោលដៅ'], tgT: ['for this day', 'សម្រាប់ថ្ងៃនេះ'], tgC: ['missing from before', 'ខ្វះពីថ្ងៃមុន'], tgM: ['What is missing today is added to tomorrow.', 'បើមិនគ្រប់ថ្ងៃនេះ ចំនួនខ្វះនឹងបូកទៅថ្ងៃស្អែក។'], tgW: ['added to the next day', 'បានបូកទៅថ្ងៃបន្ទាប់'], tgK: ['Target reached. Good job!', 'គ្រប់គោលដៅហើយ។ ល្អណាស់!'], tgF: ['Day off', 'ថ្ងៃឈប់សម្រាក'], tgX: ['Added to next day', 'បូកទៅថ្ងៃបន្ទាប់'],
   tgH: ['Photos a day for each person', 'ចំនួនរូបក្នុងមួយថ្ងៃ សម្រាប់ម្នាក់ៗ'], allP: ['All products', 'ទំនិញទាំងអស់'], tdy: ['Today', 'ថ្ងៃនេះ'], tgDn: ['Target reached', 'គ្រប់គោលដៅ'], tgMs: ['Missing', 'ខ្វះ'], noTk: ['All photos taken', 'ថតគ្រប់ហើយ'], ofB: ['Days off', 'ថ្ងៃឈប់សម្រាក'], ofE: ['The same day off every week', 'ថ្ងៃឈប់ដដែល រាល់សប្ដាហ៍'], ofW: ['Works', 'ធ្វើការ'], ofK: ['work days in the week', 'ចំនួនថ្ងៃធ្វើការក្នុងសប្ដាហ៍'],
   myUp: ['My uploads today', 'រូបខ្ញុំបញ្ចូលថ្ងៃនេះ'], upTd: ['uploaded today', 'បានបញ្ចូលថ្ងៃនេះ'], tgB1: ['Starts on', 'ចាប់ផ្តើមថ្ងៃ'], leftU: ['Still to upload', 'នៅត្រូវបញ្ចូល'], leftD: ['Still to do', 'នៅសល់'], tgS: ['Count from', 'រាប់ចាប់ពីថ្ងៃ'], tgV: ['Saved', 'បានរក្សាទុក'],
-  edA: ['Straighten', 'តម្រង់'], edH: ['Horizontal', 'ផ្ដេក'], edV: ['Vertical', 'បញ្ឈរ'], svP: ['Save photo', 'រក្សាទុករូប'], aiNow: ['Use AI now', 'ប្រើ AI ឥឡូវ'], aiLt: ['You do not have to use AI now. Save, and take the next photo. AI can do all photos later with one press.', 'មិនចាំបាច់ប្រើ AI ឥឡូវទេ។ រក្សាទុក រួចថតរូបបន្ទាប់។ ពេលក្រោយ ចុចតែម្តង AI ធ្វើឱ្យស្អាតទាំងអស់។'], aiRaw: ['photos without AI yet', 'រូប មិនទាន់ប្រើ AI'],
+  edA: ['Straighten', 'តម្រង់'], edH: ['Horizontal', 'ផ្ដេក'], edV: ['Vertical', 'បញ្ឈរ'], svP: ['Save photo', 'រក្សាទុករូប'], aiNow: ['Use AI now', 'ប្រើ AI ឥឡូវ'], aiLt: ['You do not have to use AI now. Save, and take the next photo. AI can do all photos later with one press.', 'មិនចាំបាច់ប្រើ AI ឥឡូវទេ។ រក្សាទុក រួចថតរូបបន្ទាប់។ ពេលក្រោយ ចុចតែម្តង AI ធ្វើឱ្យស្អាតទាំងអស់។'], aiRaw: ['photos to do with the new AI', 'រូប ត្រូវធ្វើដោយ AI ថ្មី'],
   edB: ['Edit photo', 'កែរូប'], edS: ['Size', 'ទំហំ'], edT: ['Turn', 'បង្វិល'], edL: ['Light', 'ពន្លឺ'], edC: ['Clean', 'សម្អាត'], edK: ['Colour', 'ពណ៌'], edM: ['Middle', 'ដាក់កណ្តាល'], edE: ['Erase', 'លុប'], edR: ['Bring back', 'យកមកវិញ'], edW: ['Brush', 'ទំហំជក់'],
   edSh: ['Drag the product to move it. Two fingers make it bigger or smaller.', 'អូសទំនិញ ដើម្បីរំកិល។ ប្រើម្រាមដៃពីរ ដើម្បីពង្រីក ឬបង្រួម។'],
   edEh: ['Rub over what must go. Two fingers: look closer.', 'ជូតលើអ្វីដែលមិនចង់បាន។ ម្រាមដៃពីរ៖ មើលឱ្យជិត។'], edRh: ['Rub where the AI cut away the product. Two fingers: look closer.', 'ជូតលើកន្លែងដែល AI កាត់បាត់។ ម្រាមដៃពីរ៖ មើលឱ្យជិត។'],
@@ -826,11 +827,11 @@ function openCam(pid, file) { if (keptMB() > KEEP_MB) return toast(T('fullT'), t
   if (AI_OK) {
     const on = () => SHOT === S && $('#pvI'), say = t => { $('#aiX').hidden = !t; if (t) $('#aiX span').textContent = T(t) }, show = v => { S.v = v; $('#pvI').src = v === 'pro' ? S.pro : S.d; $('#aiQ').hidden = $('#aiL').hidden = true; $('#aiT').hidden = false; $('#aiT').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)) };
     const run = x => { $('#aiC').hidden = !x; $('.pvw').classList.toggle('run', x); $('#aiQ').hidden = $('#aiL').hidden = x }, prog = () => { if (on()) $('#aiC b').textContent = aiP != null && aiP < 1 ? T('proGet') + ' ' + Math.round(aiP * 100) + '%' : T('proRun') };
-    $('#aiGoB').addEventListener('click', () => { say(''); run(true); prog(); S.job = proPhoto(f, prog); S.job.then(r => { S.pro = r.d; if (!on()) return; run(false); show('pro'); say(r.info.cut ? 'proCut' : r.info.up > 1.7 ? 'proFar' : '') }, e => { S.job = null; if (on()) { run(false); say(e.message === 'none' ? 'proFail' : 'proNet') } }) });
+    $('#aiGoB').addEventListener('click', () => { say(''); run(true); prog(); S.job = proPhoto(f, prog); S.job.then(r => { S.pro = r.d; if (!on()) return; run(false); show('pro'); S.info = r.info; say(r.info.cut ? 'proCut' : r.info.sure < .93 ? 'proChk' : r.info.up > 1.7 ? 'proFar' : '') }, e => { S.job = null; if (on()) { run(false); say(e.message === 'none' ? 'proFail' : 'proNet') } }) });
     [$('#aiQ'), $('#aiT')].forEach(x => x.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; if (b.dataset.v !== 'edit') return show(b.dataset.v);
       openEd(p, async () => ({src: f, now: S.pro || S.d, rec: S.rec}), (d, rec) => { S.pro = d; S.rec = rec; S.ed = 1; if (on()) { say(''); show('pro') } }) }));
   }
-  $('#useIt').addEventListener('click', () => { const s = SHOT; SHOT = null; closeBox(); if (!s) return; const on = CHAIN; CHAIN = false; const t = s.v === 'pro' ? savePhoto(s.pid, s.pro, s.d, null, s.ed ? s.rec || '' : null) : savePhoto(s.pid, s.d, '', s.pro ? 0 : null); if (s.job && !s.pro) later4(s.pid, t, s.job, s.d); if (!on) return;
+  $('#useIt').addEventListener('click', () => { const s = SHOT; SHOT = null; closeBox(); if (!s) return; const on = CHAIN; CHAIN = false; const t = s.v === 'pro' ? savePhoto(s.pid, s.pro, s.d, null, s.ed ? s.rec || '' : null, s.ed ? null : s.info) : savePhoto(s.pid, s.d, '', s.pro ? 0 : null); if (s.job && !s.pro) later4(s.pid, t, s.job, s.d); if (!on) return;
     /* next: another pack of this product, or the scanner again */
     const p = X.byId.get(s.pid), o = p && packs(p).filter(x => x.pid !== s.pid)[0]; setTimeout(() => o ? oneP(o, true) : openScan(true), 150) });
 }));
@@ -838,16 +839,18 @@ function openCam(pid, file) { if (keptMB() > KEEP_MB) return toast(T('fullT'), t
 function shrink(f) { return new Promise((ok, no) => { const u = URL.createObjectURL(f), im = new Image(); im.onload = () => { URL.revokeObjectURL(u); let w = 1400, q = .82, d = ''; for (let i = 0; i < 7; i++) { const k = Math.min(1, w / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); d = c.toDataURL('image/jpeg', q); if (d.length < 550000) break; w *= .85; q -= .04 } d.length < 900000 ? ok(d) : no(new Error(T('badF'))) }; im.onerror = () => { URL.revokeObjectURL(u); no(new Error(T('badF'))) }; im.src = u }) }
 
 /* ---------- the professional photo: an AI inside this phone or computer (lib/photo-pro.js) ---------- */
+/* av: which AI made a photo. The first one (before 29 Dec 2026) lost parts of products, so its photos can be made again from the originals. A photo that a person edited stays as it is */
+const AIV = 2, oldAI = j => !!j && j.pro === 1 && j.av !== AIV && !j.ed && !j.done && j.st === 'taken', noAI = j => j.pro == null || oldAI(j), ckOf = i => i && (i.cut || i.sure < .93) ? 1 : DEL();
 const SIZE = .76;   /* how much of the photo the long side of a product takes: 12% white on both ends (FILL in lib/photo-pro.js) */
 const AI_OK = 'Worker' in window && 'DecompressionStream' in window, AIQ = new Map();
 let AIW = null, aiId = 0, aiP = null, aiN = 0, aiAt = 0, aiTm = 0, ALL = null;
 function aiEnd(msg) { clearInterval(aiTm); if (AIW) AIW.terminate(); AIW = null; aiP = null; const L = [...AIQ.values()]; AIQ.clear(); L.forEach(q => q.no(new Error(msg))); aiBar() }
 function aiGo() {
-  if (AIW) return AIW; AIW = new Worker('lib/photo-pro.js?v=3');
+  if (AIW) return AIW; AIW = new Worker('lib/photo-pro.js?v=4');
   AIW.onmessage = e => { const x = e.data; aiAt = Date.now(); if ('prog' in x) { aiP = x.prog; aiBar(); AIQ.forEach(q => q.onP && q.onP()); return } const q = AIQ.get(x.id); AIQ.delete(x.id); if (!q) return; x.err ? q.no(new Error(x.err)) : q.ok(x) };
   AIW.onerror = () => aiEnd('worker');
-  /* no answer for two minutes: the phone has too little memory, or no internet for the first download */
-  clearInterval(aiTm); aiTm = setInterval(() => { if (AIQ.size && Date.now() - aiAt > 120000) aiEnd('slow') }, 5000); return AIW;
+  /* no answer for three minutes: the phone has too little memory, or no internet for the first download */
+  clearInterval(aiTm); aiTm = setInterval(() => { if (AIQ.size && Date.now() - aiAt > 180000) aiEnd('slow') }, 5000); return AIW;
 }
 async function aiRun(src, size, lay, onP) {
   const u = typeof src === 'string' ? src : URL.createObjectURL(src), im = new Image(); im.src = u; await im.decode().finally(() => { if (u !== src) URL.revokeObjectURL(u) });
@@ -861,7 +864,7 @@ async function proPhoto(src, onP) {
   const x = await aiRun(src, 1200, false, onP), c = document.createElement('canvas'); c.width = c.height = x.size; c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(x.buf), x.size, x.size), 0, 0); return {d: toJpg(c, 420000), info: x.info};
 }
 /* the professional photo takes the place of the saved one; the original stays beside it. Not when the photo was taken again, sent back or uploaded in the meantime */
-function setPro(pid, t, d, o) { const j = JOBS.get(pid); if (!j || j.at !== t || j.done || j.st !== 'taken' || j.pro === 1) return false; const b = fdb.batch(); b.set(picRef(pid), {d, o, at: t}); setJob(b, pid, {pro: 1, pz: 2, ed: DEL(), ev: DEL(), sz: d.length + o.length}); PIC.set(pid + '_' + t + 'p', d); commit(b).catch(() => {}); return true }
+function setPro(pid, t, d, o, info) { const j = JOBS.get(pid); if (!j || j.at !== t || j.done || j.st !== 'taken' || (j.pro === 1 && !oldAI(j))) return false; const b = fdb.batch(), ev = j.pro === 1 ? Date.now() : 0; b.set(picRef(pid), {d, o, at: t}); setJob(b, pid, {pro: 1, pz: 2, av: AIV, ck: ckOf(info), ed: DEL(), ev: ev || DEL(), sz: d.length + o.length}); PIC.set(pid + '_' + t + 'p' + (ev || ''), d); commit(b).catch(() => {}); return true }
 /* the first professional photos filled up to 88% of the frame, too much. They get the right size when they are opened the first time */
 async function fitPic(pid, j, d) {
   try {
@@ -873,25 +876,25 @@ async function fitPic(pid, j, d) {
     const b = fdb.batch(); if (n !== d) b.set(picRef(pid), {d: n}, {merge: true}); setJob(b, pid, {pz: 2, sz: (u.sz || 0) - d.length + n.length}); commit(b).catch(() => {}); return n;
   } catch (e) { return d }
 }
-function setOrg(pid, t, o) { const j = JOBS.get(pid); if (!j || j.at !== t || j.done) return; const b = fdb.batch(); b.set(picRef(pid), {d: o, at: t}); setJob(b, pid, {pro: 0, pz: DEL(), ed: DEL(), ev: DEL(), sz: o.length}); PIC.set(pid + '_' + t, o); commit(b).catch(() => {}) }
-function later4(pid, t, job, o) { aiN++; aiBar(); job.then(r => setPro(pid, t, r.d, o)).catch(() => {}).finally(() => { aiN--; aiBar() }) }
+function setOrg(pid, t, o) { const j = JOBS.get(pid); if (!j || j.at !== t || j.done) return; const b = fdb.batch(); b.set(picRef(pid), {d: o, at: t}); setJob(b, pid, {pro: 0, pz: DEL(), av: DEL(), ck: DEL(), ed: DEL(), ev: DEL(), sz: o.length}); PIC.set(pid + '_' + t, o); commit(b).catch(() => {}) }
+function later4(pid, t, job, o) { aiN++; aiBar(); job.then(r => setPro(pid, t, r.d, o, r.info)).catch(() => {}).finally(() => { aiN--; aiBar() }) }
 /* one photo that is already saved: make the professional one if there is none yet, then show both and let the person choose */
 async function askPro(pid) {
   const p = X.byId.get(pid), j = JOBS.get(pid); if (!p || !j) return; const t = j.at;
   box('<h3>' + T('which') + '</h3><div class="pvn">' + nameH(p) + '</div><div id="twB"><div class="pvw run"><img class="pv" id="twI" alt=""><div class="aic"><i></i><b>' + T('proRun') + '</b></div></div></div>');
   const at0 = $('#twB'), here = () => at0.isConnected, prog = () => { if (here() && at0.querySelector('.aic b')) at0.querySelector('.aic b').textContent = aiP != null && aiP < 1 ? T('proGet') + ' ' + Math.round(aiP * 100) + '%' : T('proRun') };
   try {
-    if (j.pro === 1) await getPic(p, j); const s = await picRef(pid).get(), v = s.exists ? s.data() : {}; if (!v.d) throw new Error('nopic'); if (here()) $('#twI').src = v.d;
-    let pro = j.pro === 1 ? v.d : '', org = j.pro === 1 ? v.o || '' : v.d, info = {}; if (!pro) { const r = await proPhoto(org, prog); pro = r.d; info = r.info } if (!here()) return;
+    const old = AI_OK && oldAI(j); if (j.pro === 1 && !old) await getPic(p, j); const s = await picRef(pid).get(), v = s.exists ? s.data() : {}; if (!v.d) throw new Error('nopic'); if (here()) $('#twI').src = v.d;
+    let pro = j.pro === 1 && !(old && v.o) ? v.d : '', org = j.pro === 1 ? v.o || '' : v.d, info = {}; if (!pro) { const r = await proPhoto(org, prog); pro = r.d; info = r.info } if (!here()) return;
     const cd = (k, d) => d ? '<button type="button" data-v="' + k + '" aria-pressed="' + ((j.pro === 1) === (k === 'pro')) + '"><img src="' + d + '" alt=""><span>' + T(k) + '</span></button>' : '';
-    at0.innerHTML = '<p class="hint">' + T('whichS') + '</p><div class="two">' + cd('org', org) + cd('pro', pro) + '</div>' + (info.cut ? '<div class="note ainote">' + ic('warn') + '<span>' + T('proCut') + '</span></div>' : '');
-    at0.querySelector('.two').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; closeBox(); if (b.dataset.v === 'pro') { if (j.pro !== 1) setPro(pid, t, pro, org) } else if (j.pro !== 0) setOrg(pid, t, org); toast(T('saved') + ' ✓') });
+    at0.innerHTML = '<p class="hint">' + T('whichS') + '</p><div class="two">' + cd('org', org) + cd('pro', pro) + '</div>' + (info.cut || info.sure < .93 ? '<div class="note ainote">' + ic('warn') + '<span>' + T(info.cut ? 'proCut' : 'proChk') + '</span></div>' : '');
+    at0.querySelector('.two').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; closeBox(); if (b.dataset.v === 'pro') { if (j.pro !== 1 || pro !== v.d) setPro(pid, t, pro, org, info) } else if (j.pro !== 0) setOrg(pid, t, org); toast(T('saved') + ' ✓') });
   } catch (e) { if (here()) { closeBox(); toast(T(e.message === 'nopic' ? 'noPic' : e.message === 'none' ? 'proFail' : 'proNet'), true) } }
 }
 /* ============================ Edit a photo by hand ============================ */
 /* Two pictures: full (the straight, bright photo with its background) and cut (only what the AI keeps). Every change is written down in E, and the photo is made again from it:
    s how much of the photo the product takes in %, x y moved in 1/1000, r turned in degrees, h v made bigger on one side (−30 … 30: + right, + top), q quarter turns, l light, c colour, k strokes [1 bring back | 0 erase, width, x, y, x, y …] */
-const LS = 1500, E0 = b => ({s: b, x: 0, y: 0, r: 0, h: 0, v: 0, q: 0, l: 0, c: 0, k: []}), cp = e => Object.assign({}, e, {k: e.k.slice()});
+const LS = 1500, E0 = b => ({a: AIV, s: b, x: 0, y: 0, r: 0, h: 0, v: 0, q: 0, l: 0, c: 0, k: []}), cp = e => Object.assign({}, e, {k: e.k.slice()});
 let ED = null, edLay = null;
 const cnv = (w, src) => { const c = document.createElement('canvas'); c.width = c.height = w; if (src) c.getContext('2d').drawImage(src, 0, 0); return c };
 /* the two pictures. Without the AI (no internet, old phone, no product found) the photo itself is used: then only erasing, not bringing back */
@@ -932,7 +935,7 @@ function edStroke(g, R, a, from) {
 /* the photo of S × S pixels, as it will be saved. Light and colour bend only the middle tones, so white stays white. tint: a soft colour behind the product, to see what is erased */
 function edDraw(c, R, e, work, tint) {
   const S = c.width, g = c.getContext('2d', {willReadFrequently: true}), z = e.s / R.base * S / LS; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = tint ? '#CFE9EA' : '#fff'; g.fillRect(0, 0, S, S); g.imageSmoothingQuality = 'high';
-  g.translate(S / 2 + e.x / 1000 * S, S / 2 + e.y / 1000 * S); g.rotate((e.r + e.q * 90) * Math.PI / 180); g.scale(z, z); g.drawImage(work, -LS / 2, -LS / 2, LS, LS); g.setTransform(1, 0, 0, 1, 0, 0); if (!e.l && !e.c) return;
+  g.translate(S / 2 + e.x / 1000 * S, S / 2 + e.y / 1000 * S); g.rotate((e.r + e.q * 90) * Math.PI / 180); g.scale(z, z); if (R.full && !tint) { g.save(); g.shadowColor = 'rgba(16,24,40,.24)'; g.shadowBlur = S * .017; g.shadowOffsetY = S * .0055; g.drawImage(work, -LS / 2, -LS / 2, LS, LS); g.restore() } g.drawImage(work, -LS / 2, -LS / 2, LS, LS); g.setTransform(1, 0, 0, 1, 0, 0); if (!e.l && !e.c) return;
   const D = g.getImageData(0, 0, S, S), d = D.data, gm = Math.pow(2, -e.l / 50), L = new Uint8Array(256), k = 1 + e.c / 60; for (let i = 0; i < 256; i++) L[i] = Math.round(255 * Math.pow(i / 255, gm));
   for (let i = 0; i < d.length; i += 4) { let r = L[d[i]], v = L[d[i + 1]], b = L[d[i + 2]]; if (e.c) { const y = r * .3 + v * .59 + b * .11; r = y + (r - y) * k; v = y + (v - y) * k; b = y + (b - y) * k } d[i] = r; d[i + 1] = v; d[i + 2] = b } g.putImageData(D, 0, 0);
 }
@@ -947,7 +950,7 @@ async function openEd(p, get, done) {
   $('#edX').addEventListener('click', edAsk); ['#edU', '#edZ', '#edO'].forEach(q => { $(q).disabled = true });
   let R, G; try { G = await get(); if (!me()) return; if (G.now) { const im = new Image(); im.src = G.now; await im.decode(); if (me()) cv.getContext('2d').drawImage(im, 0, 0, 1000, 1000) } if (!G.now) throw new Error('nopic');
     R = await edLoad(G.src, G.now, () => { if (me() && $('#edW b')) $('#edW b').textContent = aiP != null && aiP < 1 ? T('proGet') + ' ' + Math.round(aiP * 100) + '%' : T('edG') }) } catch (e) { if (me()) { edEnd(); toast(T('noPic'), true) } return }
-  if (!me()) return; $('#edW').remove(); let E = R.full && G.rec ? Object.assign(E0(R.base), J(G.rec, {})) : E0(R.base), work = cnv(LS, R.cut), wg = work.getContext('2d'), raf = 0, drag = null, pinch = null; if (!Array.isArray(E.k)) E.k = []; E.k.forEach(a => edStroke(wg, R, a));
+  if (!me()) return; $('#edW').remove(); const rec0 = J(G.rec, {}); let E = R.full && rec0.a === AIV ? Object.assign(E0(R.base), rec0) : E0(R.base), work = cnv(LS, R.cut), wg = work.getContext('2d'), raf = 0, drag = null, pinch = null; if (!Array.isArray(E.k)) E.k = []; E.k.forEach(a => edStroke(wg, R, a));
   /* horizontal and vertical are worked out again only when they, or the strokes, change */
   let rev = 0, WP = {}, sm = 0; const pic = n => { if (!E.h && !E.v) return work; const k = [E.h, E.v, rev, n].join(); if (WP.k !== k) { if (WP.rev !== rev) { WP.D = wg.getImageData(0, 0, LS, LS); WP.rev = rev } WP.c = edWarp(R, E, WP.D, n); WP.k = k } return WP.c };
   const redo = () => { rev++; wg.clearRect(0, 0, LS, LS); wg.drawImage(R.cut, 0, 0); E.k.forEach(a => edStroke(wg, R, a)) }, draw = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (!me()) return; edDraw(cv, R, E, pic(LS / 2), X.t === 'clean'); if (E.h || E.v) { clearTimeout(sm); sm = setTimeout(() => { if (me() && !X.P.size && !X.rl) edDraw(cv, R, E, pic(LS), X.t === 'clean') }, 220) } $('#edG').classList.toggle('gx', !!(drag || pinch) && !E.x); $('#edG').classList.toggle('gy', !!(drag || pinch) && !E.y); const u = $('#edU'); u.disabled = !X.H.length; $('#edZ').disabled = JSON.stringify(E) === JSON.stringify(E0(R.base)); $('#edO').disabled = false }) };
@@ -996,19 +999,19 @@ async function openEd(p, get, done) {
 function editPic(pid) {
   const p = X.byId.get(pid), j = JOBS.get(pid); if (!p || !j || j.st !== 'taken') return; const t = j.at; let o = '';
   openEd(p, async () => { if (j.pro === 1) await getPic(p, j); const s = await picRef(pid).get(), v = s.exists ? s.data() : {}; o = v.o || v.d; return {src: o, now: v.d, rec: v.e} }, (d, rec) => {
-    const u = JOBS.get(pid); if (!u || u.at !== t || u.done || u.st !== 'taken') return toast(T('noPic'), true); const ev = Date.now(), b = fdb.batch(); b.set(picRef(pid), Object.assign({d, o, at: t}, rec ? {e: rec} : {})); setJob(b, pid, {pro: 1, pz: 2, ed: 1, ev, sz: d.length + o.length + rec.length}); PIC.set(pid + '_' + t + 'p' + ev, d); const v = $('#myPv'); if (v) v.innerHTML = '<img src="' + d + '" alt="">'; commit(b).catch(() => {}); toast(T('saved') + ' ✓') });
+    const u = JOBS.get(pid); if (!u || u.at !== t || u.done || u.st !== 'taken') return toast(T('noPic'), true); const ev = Date.now(), b = fdb.batch(); b.set(picRef(pid), Object.assign({d, o, at: t}, rec ? {e: rec} : {})); setJob(b, pid, {pro: 1, pz: 2, av: AIV, ck: DEL(), ed: 1, ev, sz: d.length + o.length + rec.length}); PIC.set(pid + '_' + t + 'p' + ev, d); const v = $('#myPv'); if (v) v.innerHTML = '<img src="' + d + '" alt="">'; commit(b).catch(() => {}); toast(T('saved') + ' ✓') });
 }
 
 /* all photos that wait for upload and are still as they were taken, one after the other */
-const rawA = () => data().L.filter(o => o.s === 'taken' && o.j.pro == null).sort((a, b) => a.j.at - b.j.at), rawL = () => tab === 'up' && (UF.g || UF.q.trim()) ? upList().filter(o => o.s === 'taken' && o.j.pro == null) : rawA();
+const rawA = () => data().L.filter(o => o.s === 'taken' && noAI(o.j)).sort((a, b) => a.j.at - b.j.at), rawL = () => tab === 'up' && (UF.g || UF.q.trim()) ? upList().filter(o => o.s === 'taken' && noAI(o.j)) : rawA();
 const aiAll = (n, w) => '<button type="button" class="btn aib" id="proA">' + ic('mag') + T('proAll') + (w ? '' : ' (' + nf(n) + ')') + '</button>';
 /* photos that are taken while the AI works are done too. The screen stays on, because a phone that sleeps stops the AI */
 async function allPro() {
   if (ALL) return; const only = tab === 'up' && (UF.g || UF.q.trim()) ? new Set(rawL().map(o => o.p.pid)) : null, seen = new Set(), rest = () => rawA().filter(o => !seen.has(o.p.pid + '_' + o.j.at) && (!only || only.has(o.p.pid))); if (!rest().length) return;
   const A = ALL = {n: rest().length, i: 0, ok: 0, bad: 0, off: false}; render(); renderTop(); let net = '', wl = null; const awake = async () => { try { if (ALL === A && document.visibilityState === 'visible') wl = await navigator.wakeLock.request('screen') } catch (e) {} }; awake(); document.addEventListener('visibilitychange', awake);
   for (let L; !A.off && (L = rest()).length; A.i++) {
-    A.n = A.i + L.length; aiBar(); const p = L[0].p, pid = p.pid, j = JOBS.get(pid), t = L[0].j.at; seen.add(pid + '_' + t); if (!j || j.at !== t || j.pro != null || j.st !== 'taken') continue;
-    try { const o = await getPic(p, j); if (!o) throw new Error('none'); const r = await proPhoto(o); if (setPro(pid, t, r.d, o)) A.ok++ } catch (e) { A.bad++; if (e.message !== 'none') { net = T('proNet'); break } }
+    A.n = A.i + L.length; aiBar(); const p = L[0].p, pid = p.pid, j = JOBS.get(pid), t = L[0].j.at; seen.add(pid + '_' + t); if (!j || j.at !== t || !noAI(j) || j.st !== 'taken') continue;
+    try { let o; if (j.pro === 1) { const q = await picRef(pid).get(); o = q.exists && q.data().o } else o = await getPic(p, j); if (!o) throw new Error('none'); const r = await proPhoto(o); if (setPro(pid, t, r.d, o, r.info)) A.ok++ } catch (e) { A.bad++; if (e.message !== 'none') { net = T('proNet'); break } }
   }
   ALL = null; document.removeEventListener('visibilitychange', awake); try { if (wl) wl.release() } catch (e) {} renderTop(); later(); toast(net || T('proOk') + ': ' + A.ok + (A.bad ? ' · ' + T('proNo') + ': ' + A.bad : ''), !!net);
 }
@@ -1019,8 +1022,8 @@ function commit(b) { pend++; renderTop(); return b.commit().catch(e => { dErr(e)
 const jobRef = pid => fdb.collection('photojobs').doc(shard(pid)), picRef = pid => fdb.collection('photopics').doc(String(pid));
 const setJob = (b, pid, v) => b.set(jobRef(pid), {j: {[pid]: v}}, {merge: true});
 /* d the photo to use · o the original, when d was made by the AI · pro 0: the original was chosen by a person */
-function savePhoto(pid, d, o, pro, rec) {
-  const j = JOBS.get(pid), t = Date.now(), v = {st: 'taken', at: t, by: mineId, byN: ME.name || '', sz: d.length + (o ? o.length : 0), pro: o ? 1 : pro === 0 ? 0 : DEL(), pz: o ? 2 : DEL(), ed: rec != null ? 1 : DEL(), ev: DEL(), why: DEL(), wb: DEL(), ua: DEL(), ub: DEL(), un: DEL(), done: DEL()};
+function savePhoto(pid, d, o, pro, rec, info) {
+  const j = JOBS.get(pid), t = Date.now(), v = {st: 'taken', at: t, by: mineId, byN: ME.name || '', sz: d.length + (o ? o.length : 0), pro: o ? 1 : pro === 0 ? 0 : DEL(), pz: o ? 2 : DEL(), av: o ? AIV : DEL(), ck: o ? ckOf(info) : DEL(), ed: rec != null ? 1 : DEL(), ev: DEL(), why: DEL(), wb: DEL(), ua: DEL(), ub: DEL(), un: DEL(), done: DEL()};
   if (!j || j.done || !j.f) Object.assign(v, {f: t, fb: mineId, fn: ME.name || ''});
   const b = fdb.batch(); b.set(picRef(pid), o ? Object.assign({d, o, at: t}, rec ? {e: rec} : {}) : {d, at: t}); setJob(b, pid, v); PIC.set(pid + '_' + t + (o ? 'p' : ''), d); commit(b).catch(() => {}); toast(T('saved') + ' ✓'); return t;
 }
@@ -1080,9 +1083,9 @@ function myUpH() {
 }
 function upCard(o) {
   const p = o.p, j = o.j, a = (x, c, i, t) => '<button type="button" class="btn sm ' + c + '" data-a="' + x + '" data-pid="' + p.pid + '">' + ic(i, 17) + t + '</button>', dl = mayDel(j) ? a('del', 'dang dlb', 'trash', T('delP')) : '';
-  return '<article class="ucd">' + (o.s === 'done' ? (p.img ? '<span class="shot"><img src="' + esc(p.img) + '" alt="" loading="lazy"></span>' : '') : shotH(p, j)) + '<div class="tx">' + nameH(p) + '<span class="stx">' + esc(gN(p.group)) + '</span><span class="stx">' + esc(j.byN || '') + ' · ' + at(j.at) + '</span>' + (j.pro === 1 && o.s !== 'done' ? '<span class="tags"><span class="tg ok">' + ic(j.ed ? 'pen' : 'mag', 14) + T(j.ed ? 'edD' : 'pro') + '</span></span>' : '') +
+  return '<article class="ucd">' + (o.s === 'done' ? (p.img ? '<span class="shot"><img src="' + esc(p.img) + '" alt="" loading="lazy"></span>' : '') : shotH(p, j)) + '<div class="tx">' + nameH(p) + '<span class="stx">' + esc(gN(p.group)) + '</span><span class="stx">' + esc(j.byN || '') + ' · ' + at(j.at) + '</span>' + (j.pro === 1 && o.s !== 'done' ? '<span class="tags">' + (oldAI(j) ? '<span class="tg near">' + ic('mag', 14) + T('oldT') + '</span>' : '<span class="tg ok">' + ic(j.ed ? 'pen' : 'mag', 14) + T(j.ed ? 'edD' : 'pro') + '</span>' + (j.ck ? '<span class="tg near">' + ic('warn', 14) + T('ckT') + '</span>' : '')) + '</span>' : '') +
     (o.s === 'again' ? '<span class="tags"><span class="tg exg">' + esc(j.why || '') + '</span></span>' : o.s === 'upd' ? '<span class="stx">' + T('upD') + ': ' + esc(j.un || '') + ' · ' + at(j.ua) + '</span>' + (isLate(j) ? '<span class="stx red">' + T('late') + '</span>' : '') : '') + '</div>' +
-    (o.s === 'taken' ? '<div class="ua">' + (AI_OK && j.pro == null ? a('pro', 'aib', 'mag', T('proB')) : '') + (p.bc ? a('copy', '', 'receipt', T('copy')) : '') + a('dl', '', 'down', T('dl')) + a('again', 'dang', 'undo', T('again')) + a('up', 'pri', 'ok', T('upB')) + a('edit', j.pro == null ? 'orb' : '', 'pen', T('edB')) + (j.pro === 1 ? a('pro', '', 'mag', T('seeO')) : AI_OK && j.pro === 0 ? a('pro', '', 'mag', T('pro')) : '') + dl + '</div>' : o.s === 'upd' ? '<div class="ua">' + a('dl', '', 'down', T('dl')) + a('un', '', 'undo', T('putBack')) + '</div>' : dl ? '<div class="ua">' + dl + '</div>' : '') + '</article>';
+    (o.s === 'taken' ? '<div class="ua">' + (AI_OK && noAI(j) ? a('pro', 'aib', 'mag', T(j.pro == null ? 'proB' : 'proN')) : '') + (p.bc ? a('copy', '', 'receipt', T('copy')) : '') + a('dl', '', 'down', T('dl')) + a('again', 'dang', 'undo', T('again')) + a('up', 'pri', 'ok', T('upB')) + a('edit', j.pro == null ? 'orb' : '', 'pen', T('edB')) + (j.pro === 1 && !(AI_OK && oldAI(j)) ? a('pro', '', 'mag', T('seeO')) : AI_OK && j.pro === 0 ? a('pro', '', 'mag', T('pro')) : '') + dl + '</div>' : o.s === 'upd' ? '<div class="ua">' + a('dl', '', 'down', T('dl')) + a('un', '', 'undo', T('putBack')) + '</div>' : dl ? '<div class="ua">' + dl + '</div>' : '') + '</article>';
 }
 const fName = p => (p.bc || 'product-' + p.pid).replace(/[^\w.-]+/g, '_');
 function saveFile(name, url) { const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove() }
