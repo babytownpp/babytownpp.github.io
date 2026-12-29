@@ -846,7 +846,7 @@ const AI_OK = 'Worker' in window && 'DecompressionStream' in window, AIQ = new M
 let AIW = null, aiId = 0, aiP = null, aiN = 0, aiAt = 0, aiTm = 0, ALL = null;
 function aiEnd(msg) { clearInterval(aiTm); if (AIW) AIW.terminate(); AIW = null; aiP = null; const L = [...AIQ.values()]; AIQ.clear(); L.forEach(q => q.no(new Error(msg))); aiBar() }
 function aiGo() {
-  if (AIW) return AIW; AIW = new Worker('lib/photo-pro.js?v=5');
+  if (AIW) return AIW; AIW = new Worker('lib/photo-pro.js?v=6');
   AIW.onmessage = e => { const x = e.data; aiAt = Date.now(); if ('prog' in x) { aiP = x.prog; aiBar(); AIQ.forEach(q => q.onP && q.onP()); return } const q = AIQ.get(x.id); AIQ.delete(x.id); if (!q) return; x.err ? q.no(new Error(x.err)) : q.ok(x) };
   AIW.onerror = () => aiEnd('worker');
   /* no answer for three minutes: the phone has too little memory, or no internet for the first download */
