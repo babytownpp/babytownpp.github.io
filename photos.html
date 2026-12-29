@@ -488,7 +488,8 @@ body.modal .toast:not(.on){transition:none}
    Firestore: photojobs/s00…s15 {j: {product id: job}} (16 documents, so opening the app costs 16 reads and not one per product),
               photopics/<product id> {d: the photo as a data URL, o: the photo as it was taken, when d was made by the AI, e: what a person changed by hand, p + pm: the professional photo and how it was made, when the original was chosen} · reads pos/*
    A job: st taken | up | again · f, fb, fn first taken (time, user, name; the day counts use these, so a retake is not counted twice)
-          at, by, byN last taken · sz size · ua, ub, un uploaded · why, wb sent back · done when the picture was seen in HangPopok
+          at, by, byN last taken · sz size · ua, ub, un the button Uploaded (au 1: nobody pressed it, written by the app) · why, wb sent back
+          done our copy is deleted · ok when the picture was seen in HangPopok: only then the upload counts · gone 1 the product left the list without a picture
           pro 1 = professional photo made by the AI, 0 = a person chose the original, nothing = not made yet · pz 2 = the product has the right size in it · ed 1 = changed by hand, ev when
    The AI works inside the phone or computer (lib/photo-pro.js and lib/ai, 43 MB, only once): white background, straight, bright, square. */
 
@@ -721,19 +722,27 @@ const UP_FROM = '2026-12-29';   /* uploads have a target since this day */
 const tCfg = () => { const c = (X.cfg || {}).photoDay || {}, n = c.n == null ? 30 : +c.n || 0, from = c.from || '2026-12-28'; return {n, from, at: c.at || {[from]: n}, off: Object.fromEntries(Object.entries(c.off || {}).map(([k, v]) => [k, Array.isArray(v) ? {[from]: v} : v])), skip: c.skip || {}} };
 const nOn = (c, d) => { const K = Object.keys(c.at).sort(); return +c.at[K.filter(k => k <= d).pop() || K[0]] || 0 }, wkL = (c, id, d) => { const o = c.off[id] || {}, k = Object.keys(o).sort().filter(x => x <= d).pop(); return k ? o[k] : [] }, wkOff = (c, id, d) => wkL(c, id, d).includes(new Date(d + 'T12:00').getDay()), isOff = (c, id, d) => { const v = (c.skip[d] || {})[id]; return v == null ? wkOff(c, id, d) : !!v };
 const wdN = () => LANG === 'km' ? ['អាទិត្យ', 'ចន្ទ', 'អង្គារ', 'ពុធ', 'ព្រហ.', 'សុក្រ', 'សៅរ៍'] : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], moN = m => { const [y, i] = m.split('-'); return (LANG === 'km' ? ['មករា', 'កុម្ភៈ', 'មីនា', 'មេសា', 'ឧសភា', 'មិថុនា', 'កក្កដា', 'សីហា', 'កញ្ញា', 'តុលា', 'វិច្ឆិកា', 'ធ្នូ'] : ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'])[i - 1] + ' ' + y };
-/* photos of a person, day by day: taken (the first photo of a product), or marked as uploaded */
-function counts(id, k) { const D = data(); if (!D.T) { D.T = {take: new Map(), up: new Map()}; const add = (M, u, t) => { if (!u || !t) return; let m = M.get(u); if (!m) M.set(u, m = new Map()); const d = ymd(t); m.set(d, (m.get(d) || 0) + 1) }; JOBS.forEach(j => { add(D.T.take, j.fb, j.f); add(D.T.up, j.ub, j.ua) }) } return D.T[k].get(id) || new Map() }
+/* An upload counts when HangPopok really has the picture, not when the button Uploaded is pressed.
+   ok: when the app saw the picture there. The day is the day of the button; without the button, or when it was pressed more than two days too early, the day the picture was seen.
+   Nobody pressed the button: it was the uploader (when there is only one) */
+const upOk = (j, pid) => j.ok || (j.done && j.ua && !j.gone ? j.done : 0) || ((X.byId.get(pid) || {}).img ? j.done || prodAt || Date.now() : 0);
+const upDay = (j, pid) => { const k = upOk(j, pid); return !k ? 0 : j.ua && k - j.ua < 2 * 864e5 ? j.ua : k };
+const up1 = () => { const U = (X.staff || []).filter(x => x.k === 'up'); return U.length === 1 ? U[0] : null };
+const upWho = j => j.ub ? {id: j.ub, name: j.un} : up1() || {};
+const upWait = (j, pid) => j.st === 'up' && !j.done && X.byId.has(pid) && !upOk(j, pid);
+/* photos of a person, day by day: taken (the first photo of a product), uploaded, or marked as uploaded while HangPopok has no picture yet */
+function counts(id, k) { const D = data(); if (!D.T) { D.T = {take: new Map(), up: new Map(), wait: new Map()}; const add = (M, u, t) => { if (!u || !t) return; let m = M.get(u); if (!m) M.set(u, m = new Map()); const d = ymd(t); m.set(d, (m.get(d) || 0) + 1) }; JOBS.forEach((j, pid) => { add(D.T.take, j.fb, j.f); add(D.T.up, upWho(j).id, upDay(j, pid)); if (upWait(j, pid)) add(D.T.wait, j.ub, j.ua) }) } return D.T[k].get(id) || new Map() }
 /* nobody starts with days from before he or she had a user here */
 const tgStart = (c, w) => [c.from, w.since ? ymd(w.since) : [...counts(w.id, w.k).keys()].sort()[0] || today(), w.k === 'up' ? UP_FROM : ''].sort().pop();
 function target(id, d) {
   const c = tCfg(), w = (X.staff || []).find(x => x.id === id), D = data(), t = today(); if (!c.n || !w || d > t) return null; if (!D.G2 || D.G2.t !== t) D.G2 = {t, m: new Map()}; let R = D.G2.m.get(id);
-  if (!R) { D.G2.m.set(id, R = new Map()); const m = counts(id, w.k); let owe = 0; for (let x = tgStart(c, w); x <= t; x = addD(x, 1)) { const off = isOff(c, id, x), base = off ? 0 : nOn(c, x), got = m.get(x) || 0, r = {k: w.k, off, base, owe, need: base + owe, got, left: Math.max(0, base + owe - got)}; owe = r.left; R.set(x, r) } }
+  if (!R) { D.G2.m.set(id, R = new Map()); const m = counts(id, w.k), wt = w.k === 'up' ? counts(id, 'wait') : new Map(); let owe = 0; for (let x = tgStart(c, w); x <= t; x = addD(x, 1)) { const off = isOff(c, id, x), base = off ? 0 : nOn(c, x), got = m.get(x) || 0, r = {k: w.k, off, base, owe, need: base + owe, got, wait: wt.get(x) || 0, left: Math.max(0, base + owe - got)}; owe = r.left; R.set(x, r) } }
   return R.get(d) || null;
 }
 const tgSum = r => (r.off ? T('tgF') : '<b>' + nf(r.base) + '</b> ' + T('tgT')) + (r.owe ? ' + <b>' + nf(r.owe) + '</b> ' + T('tgC') : '');
 /* can: how many photos can be done now. It is shown when it is not enough for the target */
-const tgBox = (r, d) => { if (!r) return ''; if (r.off) return '<span class="tgx"><span class="okt">' + ic('ok', 18) + T('tgF') + '</span>' + (r.left ? '<span><b>' + nf(r.left) + '</b> ' + T('tgW') + '</span>' : '') + '</span>'; const now = d === today(), up = r.k === 'up', can = data().N[up ? 'taken' : 'todo'];
-  return '<span class="tgx">' + (r.need ? barH(Math.min(r.got, r.need), r.need) : '') + '<span class="sum"><span>' + tgSum(r) + '</span></span>' + (r.left ? '<span class="left">' + (now ? T(up ? 'leftU' : 'leftA') + ': ' + nf(r.left) : nf(r.left) + ' ' + T('tgW')) + '</span>' + (now && can < r.left ? '<span>' + T(up ? 'taken' : 'todo') + ': <b>' + nf(can) + '</b></span>' : '') + (now ? '<span>' + T('tgM') + '</span>' : '') : r.need ? '<span class="okt">' + ic('ok', 18) + T('tgK') + '</span>' : '') + '</span>' };
+const tgBox = (r, d) => { if (!r) return ''; if (r.off) return '<span class="tgx"><span class="okt">' + ic('ok', 18) + T('tgF') + '</span>' + (r.left ? '<span><b>' + nf(r.left) + '</b> ' + T('tgW') + '</span>' : '') + '</span>'; const now = d === today(), up = r.k === 'up', can = data().N[up ? 'taken' : 'todo'], left = now ? Math.max(0, r.left - r.wait) : r.left, wait = r.wait ? '<span>' + T('upd') + ': <b>' + nf(r.wait) + '</b></span>' : '';
+  return '<span class="tgx">' + (r.need ? barH(Math.min(r.got, r.need), r.need) : '') + '<span class="sum"><span>' + tgSum(r) + '</span></span>' + wait + (left ? '<span class="left">' + (now ? T(up ? 'leftU' : 'leftA') + ': ' + nf(left) : nf(left) + ' ' + T('tgW')) + '</span>' + (now && can < left ? '<span>' + T(up ? 'taken' : 'todo') + ': <b>' + nf(can) + '</b></span>' : '') + (now ? '<span>' + T('tgM') + '</span>' : '') : r.need && !r.left ? '<span class="okt">' + ic('ok', 18) + T('tgK') + '</span>' : '') + '</span>' };
 const tgN = (n, r) => nf(r ? r.got : n) + (r && r.need && !r.off ? '<small> / ' + nf(r.need) + '</small>' : '');
 /* the number: only the General Manager */
 function askTarget() {
@@ -1037,7 +1046,7 @@ const jobNow = (pid, v) => { const j = Object.assign({}, JOBS.get(pid)); Object.
 const setJob = (b, pid, v) => b.set(jobRef(pid), {j: {[pid]: v}}, {merge: true});
 /* d the photo to use · o the original, when d was made by the AI · pro 0: the original was chosen by a person */
 function savePhoto(pid, d, o, pro, rec, info) {
-  const j = JOBS.get(pid), t = Date.now(), v = {st: 'taken', at: t, by: mineId, byN: ME.name || '', sz: d.length + (o ? o.length : 0), pro: o ? 1 : pro === 0 ? 0 : DEL(), pz: o ? 2 : DEL(), av: o ? AIV : DEL(), ck: o ? ckOf(info) : DEL(), ed: rec != null ? 1 : DEL(), ev: DEL(), why: DEL(), wb: DEL(), ua: DEL(), ub: DEL(), un: DEL(), done: DEL()};
+  const j = JOBS.get(pid), t = Date.now(), v = {st: 'taken', at: t, by: mineId, byN: ME.name || '', sz: d.length + (o ? o.length : 0), pro: o ? 1 : pro === 0 ? 0 : DEL(), pz: o ? 2 : DEL(), av: o ? AIV : DEL(), ck: o ? ckOf(info) : DEL(), ed: rec != null ? 1 : DEL(), ev: DEL(), why: DEL(), wb: DEL(), ua: DEL(), ub: DEL(), un: DEL(), done: DEL(), ok: DEL(), au: DEL(), gone: DEL()};
   if (!j || j.done || !j.f) Object.assign(v, {f: t, fb: mineId, fn: ME.name || ''});
   const b = fdb.batch(); b.set(picRef(pid), o ? Object.assign({d, o, at: t}, rec ? {e: rec} : {}) : {d, at: t}); setJob(b, pid, v); PIC.set(pid + '_' + t + (o ? 'p' : ''), d); commit(b).catch(() => {}); toast(T('saved') + ' ✓'); return t;
 }
@@ -1062,7 +1071,7 @@ function cleanUp() {
   if (cleanOff || !prodLive || !jobsOk || !(can('ph.up') || can('ph.rep'))) return;
   /* a product that left the list more than a week after its photo needs no picture any more */
   const L = [...JOBS.entries()].filter(([pid, j]) => { const p = X.byId.get(pid); return !j.done && (p ? p.img : Date.now() - j.at > 7 * 864e5) }).slice(0, 50); if (!L.length) return;
-  const b = fdb.batch(), t = Date.now(); L.forEach(([pid]) => { setJob(b, pid, {done: t}); b.delete(picRef(pid)) }); commit(b).catch(() => { cleanOff = true });
+  const b = fdb.batch(), t = Date.now(), one = up1(); L.forEach(([pid, j]) => { const p = X.byId.get(pid), k = prodAt || t; setJob(b, pid, p && p.img ? Object.assign({done: t, ok: k}, j.ua ? {} : Object.assign({ua: k, au: 1}, one ? {ub: one.id, un: one.name} : {})) : {done: t, gone: 1}); b.delete(picRef(pid)) }); commit(b).catch(() => { cleanOff = true });
 }
 
 /* ---------- the photos: loaded one by one, only for the cards on the screen ---------- */
@@ -1082,7 +1091,7 @@ async function loadPics() {
 /* ============================ Upload ============================ */
 function upList() { const q = UF.q.trim(), L = data().L.filter(o => o.s === UF.st && (!UF.g || gN(o.p.group) === UF.g) && (!q || match(o.p, q))); return L.sort((a, b) => UF.st === 'done' ? (b.j.done || 9e15) - (a.j.done || 9e15) : UF.st === 'upd' ? isLate(b.j) - isLate(a.j) || a.j.ua - b.j.ua : a.j.at - b.j.at) }
 function renderUp() {
-  const D = data(), N = D.N, L = upList(), late = D.L.filter(o => o.s === 'upd' && isLate(o.j)).length, td = D.L.filter(o => o.j.ua && ymd(o.j.ua) === today()).length, G = D.G.filter(g => g[UF.st]);
+  const D = data(), N = D.N, L = upList(), late = D.L.filter(o => o.s === 'upd' && isLate(o.j)).length, td = D.L.filter(o => { const t = upDay(o.j, o.p.pid); return t && ymd(t) === today() }).length, G = D.G.filter(g => g[UF.st]);
   const panel = qH(UF.q) + fsH(T('status'), '<div class="sl">' + [['taken', 'prog'], ['upd', late ? 'out' : 'warn'], ['again', 'bad'], ['done', 'good']].map(x => siH('data-us="' + x[0] + '"', UF.st === x[0], T(x[0]), N[x[0]], x[1])).join('') + '</div>') +
     fsH(T('group'), '<div class="sl sc">' + siH('data-ug=""', !UF.g, T('allG'), N[UF.st]) + G.map(g => siH('data-ug="' + esc(gN(g.k)) + '"', UF.g === gN(g.k), esc(gN(g.k)), g[UF.st])).join('') + '</div>');
   const raw = AI_OK && UF.st === 'taken' ? rawL().length : 0, acts = (raw > 1 && !ALL ? aiAll(raw) : '') + (UF.st === 'taken' && L.length > 1 ? '<button type="button" class="btn" id="zipB">' + ic('down') + T('zip') + ' (' + Math.min(50, L.length) + ')</button>' : '');
@@ -1124,9 +1133,9 @@ const slgH = o => '<div class="slg">' + STG.slice().reverse().filter(k => o[k] |
 const OPEN = new Set(); document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.k; if (k) OPEN[e.target.open ? 'add' : 'delete'](k) }, true);
 /* who did what on a day: M the people (t taken, u uploaded, gt gu the same by group), any the days with photos */
 function dayP(d) {
-  const M = new Map(), any = new Set(), who = (id, n) => { const k = id || n || '–'; if (!M.has(k)) M.set(k, {id, n: n || '–', t: 0, u: 0, gt: new Map(), gu: new Map()}); return M.get(k) }, inc = (m, g) => m.set(g, (m.get(g) || 0) + 1), S = X.staff || [];
+  const M = new Map(), any = new Set(), who = (id, n) => { const k = id || n || '–'; if (!M.has(k)) M.set(k, {id, n: n || '–', t: 0, u: 0, wt: 0, gt: new Map(), gu: new Map()}); return M.get(k) }, inc = (m, g) => m.set(g, (m.get(g) || 0) + 1), S = X.staff || [];
   S.forEach(x => { if (target(x.id, d) || (d === today() && tCfg().n)) who(x.id, x.name) });
-  JOBS.forEach((j, pid) => { const g = () => gN((X.byId.get(pid) || {}).group); if (j.f) { const y = ymd(j.f); any.add(y); if (y === d) { const x = who(j.fb, j.fn); x.t++; inc(x.gt, g()) } } if (j.ua) { const y = ymd(j.ua); any.add(y); if (y === d) { const x = who(j.ub, j.un); x.u++; inc(x.gu, g()) } } });
+  JOBS.forEach((j, pid) => { const g = () => gN((X.byId.get(pid) || {}).group); if (j.f) { const y = ymd(j.f); any.add(y); if (y === d) { const x = who(j.fb, j.fn); x.t++; inc(x.gt, g()) } } const ut = upDay(j, pid); if (ut) { const y = ymd(ut); any.add(y); if (y === d) { const w = upWho(j), x = who(w.id, w.name); x.u++; inc(x.gu, g()) } } else if (upWait(j, pid)) { const y = ymd(j.ua); any.add(y); if (y === d) who(j.ub, j.un).wt++ } });
   return {any, P: [...M.values()].map(x => { const w = S.find(y => y.id === x.id); return Object.assign(x, {w, k: w ? w.k : x.t >= x.u ? 'take' : 'up', r: target(x.id, d)}) }).sort((a, b) => a.k.localeCompare(b.k) || b.t + b.u - a.t - a.u)};
 }
 /* the week of a day. Dots: green everybody in S reached the target, orange something is missing, blue today is not finished, grey only photos */
@@ -1137,9 +1146,9 @@ function weekH(d, S, any) {
 }
 /* one person on one day: done / target, what is left, and the groups */
 function perH(x, d) {
-  const c = tCfg(), td = today(), up = x.k === 'up', r = x.r, n = up ? x.u : x.t, g = [...(up ? x.gu : x.gt).entries()].sort((a, b) => b[1] - a[1]), st = x.w && c.n && !r ? tgStart(c, x.w) : '', key = 'p' + x.id, oth = up ? x.t : x.u;
-  const line = r ? (r.off ? '<span class="of">' + ic('cal', 17) + T('tgF') + '</span>' : r.left ? '<span class="ms">' + T(d === td ? 'leftD' : 'tgMs') + ': ' + nf(r.left) + '</span>' : '<span class="ok">' + ic('ok', 17) + T('tgDn') + '</span>') + (r.left && (d !== td || r.off) ? '<span>' + T('tgX') + (r.off ? ': <b>' + nf(r.left) + '</b>' : '') + '</span>' : '') + (r.owe && !r.off ? '<span><b>' + nf(r.base) + '</b> + <b>' + nf(r.owe) + '</b> ' + T('tgC') + '</span>' : '') : st > d ? '<span>' + T('tg') + ': <b>' + nf(nOn(c, st)) + '</b> ' + T('tgA') + ' · ' + T('tgB1') + ' ' + dmy(st) + '</span>' : '';
-  return '<article class="rcd rpr"><div class="rph ' + x.k + '"><span>' + ic(up ? 'up' : 'cam', 21) + '</span><span class="rpn"><b>' + esc(x.n) + '</b><small>' + T(x.k) + '</small></span><span class="rpc"><b>' + nf(n) + '</b>' + (r && r.need && !r.off ? ' / ' + nf(r.need) : '') + '</span></div>' + (r && r.need && !r.off ? barH(Math.min(n, r.need), r.need) : '') + (line || oth ? '<div class="rps">' + line + (oth ? '<span>' + T(up ? 'tookD' : 'upD') + ': <b>' + nf(oth) + '</b></span>' : '') + '</div>' : '') +
+  const c = tCfg(), td = today(), up = x.k === 'up', r = x.r, n = up ? x.u : x.t, g = [...(up ? x.gu : x.gt).entries()].sort((a, b) => b[1] - a[1]), st = x.w && c.n && !r ? tgStart(c, x.w) : '', key = 'p' + x.id, oth = up ? x.t : x.u, left = r ? d === td ? Math.max(0, r.left - r.wait) : r.left : 0;
+  const line = r ? (r.off ? '<span class="of">' + ic('cal', 17) + T('tgF') + '</span>' : left ? '<span class="ms">' + T(d === td ? 'leftD' : 'tgMs') + ': ' + nf(left) + '</span>' : r.left ? '' : '<span class="ok">' + ic('ok', 17) + T('tgDn') + '</span>') + (x.wt ? '<span>' + T('upd') + ': <b>' + nf(x.wt) + '</b></span>' : '') + (r.left && (d !== td || r.off) ? '<span>' + T('tgX') + (r.off ? ': <b>' + nf(r.left) + '</b>' : '') + '</span>' : '') + (r.owe && !r.off ? '<span><b>' + nf(r.base) + '</b> + <b>' + nf(r.owe) + '</b> ' + T('tgC') + '</span>' : '') : st > d ? '<span>' + T('tg') + ': <b>' + nf(nOn(c, st)) + '</b> ' + T('tgA') + ' · ' + T('tgB1') + ' ' + dmy(st) + '</span>' : '';
+  return '<article class="rcd rpr"><div class="rph ' + x.k + '"><span>' + ic(up ? 'up' : 'cam', 21) + '</span><span class="rpn"><b>' + esc(x.n) + '</b><small>' + T(x.k) + '</small></span><span class="rpc"><b>' + nf(n) + '</b>' + (r && r.need && !r.off ? ' / ' + nf(r.need) : '') + '</span></div>' + (r && r.need && !r.off ? barH(Math.min(n, r.need), r.need) : '') + (line || oth || x.wt ? '<div class="rps">' + line + (!r && x.wt ? '<span>' + T('upd') + ': <b>' + nf(x.wt) + '</b></span>' : '') + (oth ? '<span>' + T(up ? 'tookD' : 'upD') + ': <b>' + nf(oth) + '</b></span>' : '') + '</div>' : '') +
     (g.length ? '<details class="rdt" data-k="' + esc(key) + '"' + (OPEN.has(key) ? ' open' : '') + '><summary>' + T('byG') + ic('car', 16) + '</summary><span class="mg">' + g.map(y => '<span>' + esc(y[0]) + ' <b>' + nf(y[1]) + '</b></span>').join('') + '</span></details>' : '') + '</article>';
 }
 function renderRep() {
