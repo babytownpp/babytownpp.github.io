@@ -244,7 +244,7 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
 .af .fld{margin:0}.af .in{height:42px;font-size:15px}.af .btn{height:42px}
 .zoom{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.8);display:grid;place-items:center;padding:20px}.zoom img{max-width:100%;max-height:80vh;border-radius:12px;background:#fff}
 /* phones only: the Filter button and the sheet it opens; on bigger screens category and sort stay in the panel */
-.fbtn,.fmh,.fmf{display:none}.fmw{display:contents}.ml .pho{display:none}
+.fbtn,.fmh,.fmf{display:none}.fmw,.fmb{display:contents}.ml .pho{display:none}
 /* Low stock on a computer: rows, pictures and text as big as in Suggest order (Order app); narrow tables stay cards */
 @container (min-width:841px){
   #lL .pt td{height:84px}#lL .pt th:first-child{width:42%}#lL .pt .pc{gap:12px}#lL .pt .pic{width:56px;height:56px;border-radius:12px}#lL .pt .pc b{font-size:15px}#lL .pt .tg,#lL .pt td.n .blu{white-space:nowrap}
@@ -374,18 +374,47 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
   .lay:not(.pe)>.fp #lC .si{display:grid;align-content:start;justify-items:center;gap:0;width:100%;min-height:54px;padding:6px 2px;border:0;border-radius:12px;background:none;white-space:normal;text-align:center;line-height:1.25}#lC .si>i{display:none}#lC .si>em{order:-1;font-size:18px;font-weight:800;line-height:1.25;color:var(--ink)}#lC .si>span{font-size:12.5px}
   .lay:not(.pe)>.fp #lC .si[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px rgba(16,24,40,.16)}#lC .si[aria-pressed=true]>span{color:#145456}#lCnt.p0{display:none}
   .lay:not(.pe)>.fp .si{border-radius:999px;background:#fff}.lay:not(.pe)>.fp .si[aria-pressed=true]{background:#E6F7F7}.lay:not(.pe)>.fp>.fs>#lC .si{border-radius:12px;background:none}.lay:not(.pe)>.fp>.fs>#lC .si[aria-pressed=true]{background:#fff}
+}
+/* Low stock, tablets: search and Filter in one row, then the status buttons, like on phones */
+@media(min-width:601px) and (max-width:1023px){
+  .lowp>.fp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:0;border:0;background:none;box-shadow:none;border-radius:0}
+  .lowp>.fp>.fs{grid-column:1/-1;padding:0}.lowp>.fp>.fs.fqb{grid-column:1}.lowp>.fp>.fs>h4{display:none}.lowp>.fp .qs{height:46px;background:#fff}
+  .lowp>.fp #lC{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:16px;background:#EDF1F4}
+  .lowp>.fp #lC .si{justify-content:center;width:100%;min-height:44px;border:0;border-radius:12px;font-size:15px}.lowp>.fp #lC .si>i{display:none}.lowp>.fp #lC .si>span{flex:none}.lowp>.fp #lC .si>em{font-size:14px}
+  .lowp>.fp #lC .si[aria-pressed=true]{background:#fff;color:#145456;box-shadow:0 1px 4px rgba(16,24,40,.16)}
+}
+/* Low stock filter. Phones and tablets: a Filter button opens a window. The title and the two buttons stay, only the middle scrolls */
+@media(max-width:1023px){
   .fbtn{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 14px;border:1px solid #d0d5dd;border-radius:12px;background:#fff;font-weight:800;font-size:14px;color:var(--ink)}
   .fbtn em{font-style:normal;min-width:19px;height:19px;line-height:19px;padding:0 5px;border-radius:999px;background:#7FD4D5;color:#0E3637;font-size:11.5px;text-align:center}.fbtn em:empty{display:none}
   .fmw{display:none}
   .fp.open::before{content:"";position:fixed;inset:0;z-index:50;background:rgba(16,24,40,.45)}
-  .fp.open .fmw{display:block;position:fixed;left:0;right:0;bottom:0;z-index:51;max-height:85vh;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -12px 32px rgba(16,24,40,.18)}
-  .fp.open .fmh{display:flex;align-items:center;justify-content:space-between}.fmh b{font-size:19px}.fmh .mb{background:#f2f4f7}
-  .fp.open .fmw .fs{padding:12px 0;border:0}
-  .fp.open .fmw h4{display:flex}
-  .fp.open .fmw .sl{flex-wrap:wrap;overflow:visible;max-height:none;margin:0;padding:0;-webkit-mask-image:none;mask-image:none}
-  .fp.open .fmf{display:flex;gap:10px;margin-top:6px}.fmf .btn{flex:1}
+  .fp.open .fmw{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:0;z-index:51;max-height:88vh;max-height:calc(100dvh - 32px);overflow:hidden;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -12px 32px rgba(16,24,40,.18)}
+  .fp.open .fmh{display:flex;flex:none;align-items:center;justify-content:space-between;padding:14px 16px 8px}.fmh b{font-size:20px}.fmh .mb{background:#F2F4F7}
+  .fp.open .fmb{display:block;flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 16px 14px}
+  .fp.open .fmf{display:flex;flex:none;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #E8ECF0;background:#fff}.fmf .btn{height:48px;font-size:15.5px}.fmf .btn:first-child{flex:0 0 auto;padding:0 22px}.fmf .btn.pri{flex:1}.fmf .btn:disabled{opacity:.45}
+  .fp.open .fmb .fs{padding:6px 0 9px;border:0}
+  .fp.open .fmb h4{display:block;margin:0 0 6px;font-size:14.5px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink2)}.fp.open .fmb h4::before{display:none}
+  .fp.open .fmb .sl{overflow:visible;max-height:none;margin:0;-webkit-mask-image:none;mask-image:none}
+  .fp.open #lSl,.fp.open #lOl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:#EDF1F4}.fp.open #lOl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fp.open #lSl .si,.fp.open #lOl .si{justify-content:center;width:100%;min-height:44px;padding:4px 6px;border:0;border-radius:11px;background:none;font-size:14.5px;text-align:center;white-space:normal}.fp.open #lSl .si>i,.fp.open #lOl .si>i,.fp.open #lGl .si>i{display:none}.fp.open #lSl .si>span,.fp.open #lOl .si>span{flex:none;max-width:100%}
+  .fp.open #lSl .si[aria-pressed=true],.fp.open #lOl .si[aria-pressed=true]{background:#fff;color:#145456;box-shadow:0 1px 4px rgba(16,24,40,.16)}
+  .fp.open #lGl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:7px;padding:0}
+  .fp.open #lGl .si{width:100%;min-height:52px;padding:5px 12px;gap:8px;border:1px solid #E3E8EC;border-radius:14px;background:#fff;white-space:normal}.fp.open #lGl .si:first-child{grid-column:1/-1;min-height:44px}
+  .fp.open #lGl .si[aria-pressed=true]{border-color:#7FD4D5;background:#E6F7F7;box-shadow:inset 0 0 0 1px #7FD4D5}
+  .fp.open #lGl .si>span b{font-size:14.5px;line-height:1.3}.fp.open #lGl .si em{font-size:14px}
   body:has(.fp.open){overflow:hidden}
 }
+@media(min-width:601px) and (max-width:1023px){
+  .fbtn{height:46px}.fp.open .fmw{left:50%;right:auto;top:50%;bottom:auto;width:600px;transform:translate(-50%,-50%);border-radius:22px;max-height:calc(100dvh - 60px)}
+}
+/* computers: sort is the last part of the side panel */
+@media(min-width:1024px){.lowp>.fp{display:flex;flex-direction:column}.lowp>.fp .fs{flex:none}.lowp>.fp .fmb>.fs{border-bottom:1px solid #EEF2F5}.lowp>.fp .fmb>.fso{order:1;border-bottom:0}.lowp #lGl{max-height:400px}.lowp #lGl .si{flex:none}}
+/* a category: the name, then its letter and the other language */
+.ctg b{display:block;font-weight:600}.ctg[aria-pressed=true] b{font-weight:800}.si.ctg>span small{font-weight:500;line-height:1.5;overflow-wrap:anywhere}
+/* what the filter is set to, above the list. Press to remove it */
+.fcs{display:none;flex-wrap:wrap;gap:8px;margin:14px 0 0}.fcs button{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:4px 10px 4px 14px;border:1px solid #B8EAEB;border-radius:999px;background:#E6F7F7;color:#145456;font-size:14px;font-weight:700}.fcs .i{width:14px;height:14px}
+@media(max-width:1023px){.fcs{display:flex}}
 </style>
 </head>
 <body>
@@ -700,6 +729,11 @@ function tagsH(r) {
     (e ? '<span class="tg ' + (e.days < 0 ? 'exg' : 'ex') + '">' + (e.days < 0 ? T('expired') : T('expires')) + ' ' + dmy2(e.d) + '</span>' : '') +
     (r.capped ? '<span class="tg cp">' + T('full') + '</span>' : '');
 }
+/* "A: ម្សៅដោះគោ - Milk Powder" → [letter, name in the language of the screen, name in the other language] */
+function catN(g) {
+  const m = /^\s*([A-Za-z]{1,2}\d{0,2})\s*[:.]\s*(.+)$/.exec(g), P = (m ? m[2] : g).split(/\s+[-–]\s+/).map(x => x.trim()).filter(Boolean), k = P.filter(x => /[ក-៿]/.test(x)).join(' - '), e = P.filter(x => !/[ក-៿]/.test(x)).join(' - '), a = LANG === 'km' ? k || e : e || k;
+  return [m ? m[1] : '', a || g, a === k ? e : k];
+}
 function lowList() {
   const R = rows(); if (!R) return null;
   const q = norm(LF.q).trim().split(/\s+/).filter(Boolean);
@@ -714,11 +748,11 @@ function renderLow() {
   const R = rows(), L = lowList(), cnt = k => R ? R.filter(r => r.st !== 'skip' && spOk(r) && (k === 'out' ? r.s <= 0 && r.q90 > 0 : k === 'all' ? r.st !== 'dead' || r.s > 0 : r.st === k)).length : 0, foc = document.activeElement && document.activeElement.id === 'lQ';
   if (!$('#lQ')) $('#main').innerHTML = layH(fsH(T('searchH'), '<label class="qs">' + ic('search') + '<input type="search" id="lQ" autocomplete="off" enterkeyhint="search"></label>', 'fq fqb') +
       '<button type="button" class="fbtn" id="fBtn">' + ic('set') + '<span id="fBt"></span><em id="fN"></em></button>' + fsH(T('status'), '<div class="sl" id="lC"></div>') +
-      '<div class="fmw"><div class="fmh"><b id="fHt"></b><button type="button" class="mb" data-fx aria-label="' + esc(T('close')) + '">' + ic('x') + '</button></div>' + fsH(T('supH'), '<div class="sl" id="lSl"></div>') + fsH(T('category'), '<div class="sl sc" id="lGl"></div>') + fsH(T('sortBy'), '<div class="sl" id="lOl"></div>') +
-      '<div class="fmf"><button type="button" class="btn" id="fClr">' + T('clear') + '</button><button type="button" class="btn pri" data-fx>' + T('showProds') + '</button></div></div>',
-      '<div id="lHd"></div><div id="lHero"></div><div id="lN"></div><div id="lCnt"></div><div class="list" id="lL"></div>');
+      '<div class="fmw"><div class="fmh"><b id="fHt"></b><button type="button" class="mb" data-fx aria-label="' + esc(T('close')) + '">' + ic('x') + '</button></div><div class="fmb">' + fsH(T('supH'), '<div class="sl" id="lSl"></div>') + fsH(T('sortBy'), '<div class="sl" id="lOl"></div>', 'fso') + fsH(T('category'), '<div class="sl sc" id="lGl"></div>') +
+      '</div><div class="fmf"><button type="button" class="btn" id="fClr">' + T('clear') + '</button><button type="button" class="btn pri" data-fx id="fGo"></button></div></div>',
+      '<div id="lHd"></div><div id="lHero"></div><div id="lN"></div><div id="lCnt"></div><div class="list" id="lL"></div>', 'lowp');
   $('#lQ').placeholder = T('search'); if (!foc) $('#lQ').value = LF.q;
-  const nF = (LF.sp ? 1 : 0) + (LF.g ? 1 : 0) + (LF.o === 'cat' ? 1 : 0); $('#fBt').textContent = $('#fHt').textContent = T('filterH'); $('#fN').textContent = nF || '';
+  const nF = (LF.sp ? 1 : 0) + (LF.g ? 1 : 0); $('#fBt').textContent = $('#fHt').textContent = T('filterH'); $('#fN').textContent = nF || ''; $('#fClr').disabled = !nF && LF.o !== 'cat'; $('#fGo').textContent = !L ? T('showProds') : LANG === 'km' ? 'បង្ហាញទំនិញ ' + nf(L.length) : 'Show ' + nf(L.length) + (L.length === 1 ? ' product' : ' products');
   const B = lowList.base || [], cn = {}; B.forEach(r => { const g = grpOf(r); cn[g] = (cn[g] || 0) + 1 }); if (LF.g && !cn[LF.g]) cn[LF.g] = 0;
   const G = Object.keys(cn).sort((a, b) => a.localeCompare(b));
   const Lc = LISTS.find(l => l.id === OUT + '_' + thisMon()) || null, nL = Lc ? lLines(Lc).filter(l => l.q > 0).length : 0;
@@ -728,10 +762,10 @@ function renderLow() {
     {i: 'ban', l: T('out'), v: R ? nf(cnt('out')) : '–', u: T('products'), s: T('outSub'), at: 'data-st="out"', on: !LF.q && LF.st === 'out'},
     {i: 'list', l: T('week'), v: nf(nL), u: T('products'), s: Lc ? wkTx(Lc.mon) + ' · <b>' + lsTx(listSt(Lc)) + '</b>' : T('noList'), href: can('sh.approve') ? '#week' : ''}]);
   $('#lC').innerHTML = [['now', 'bad'], ['near', 'warn'], ['out', 'out'], ['all', 'idle']].map(x => siH('data-st="' + x[0] + '"', !LF.q && LF.st === x[0], T(x[0]), R ? cnt(x[0]) : null, x[1])).join('');
-  $('#lGl').innerHTML = siH('data-g=""', !LF.g, T('allCat'), B.length, 'prog') + G.map(g => siH('data-g="' + esc(g) + '"', g === LF.g, esc(g), cn[g], 'idle')).join('');
-  $('#lSl').innerHTML = [['', T('supAll')], ['no', T('supNo')], ['tbw', T('supTbw')]].map(x => siH('data-sp="' + x[0] + '"', LF.sp === x[0], x[1], null, 'rad')).join('');
+  $('#lGl').innerHTML = siH('data-g=""', !LF.g, T('allCat'), B.length, 'prog') + G.map(g => { const c = catN(g); return siH('data-g="' + esc(g) + '"', g === LF.g, '<b>' + esc(c[1]) + '</b>' + (c[0] || c[2] ? '<small>' + esc([c[0], c[2]].filter(Boolean).join(' · ')) + '</small>' : ''), cn[g], 'idle ctg') }).join('');
+  $('#lSl').innerHTML = [['', T('all')], ['no', T('supNo')], ['tbw', T('supTbw')]].map(x => siH('data-sp="' + x[0] + '"', LF.sp === x[0], x[1], null, 'rad')).join('');
   $('#lOl').innerHTML = [['urg', T('sortUrg')], ['cat', T('sortCat')]].map(x => siH('data-o="' + x[0] + '"', LF.o === x[0], x[1], null, 'rad')).join('');
-  $('#lCnt').innerHTML = L ? lhH(T('prodsH'), L.length) : ''; $('#lCnt').className = LF.q || LF.g || LF.sp ? '' : 'p0';
+  $('#lCnt').innerHTML = L ? lhH(T('prodsH'), L.length) + (nF ? '<div class="fcs">' + [LF.sp && ['sp', T(LF.sp === 'no' ? 'supNo' : 'supTbw')], LF.g && ['g', catN(LF.g)[1]]].filter(Boolean).map(x => '<button type="button" data-fc="' + x[0] + '" aria-label="' + esc(T('clear') + ' ' + x[1]) + '">' + esc(x[1]) + ic('x') + '</button>').join('') + '</div>' : '') : ''; $('#lCnt').className = LF.q || nF ? '' : 'p0';
   $('#lN').innerHTML = X.err ? '<div class="note">' + ic('warn') + '<span>' + esc(X.err) + '</span></div>' : '';
   if (!L) { $('#lL').innerHTML = '<div class="emp">' + ic('clock', 28) + '<b>' + T('loading') + '</b></div>'; return }
   if (!L.length) { $('#lL').innerHTML = '<div class="emp">' + ic('ok', 28) + '<b>' + (LF.q ? T('nothing') : T('noLow')) + '</b></div>'; return }
@@ -766,6 +800,7 @@ $('#main').addEventListener('click', e => {
   /* phones: the Filter button opens category and sort as a sheet from the bottom */
   const fp = e.target.closest('.fp');
   if (e.target.closest('#fBtn')) return fp.classList.add('open');
+  const fc = e.target.closest('[data-fc]'); if (fc) { const k = fc.dataset.fc; if (k === 'sp') lsS('bt_shop_sup', LF.sp = ''); else lsS('bt_shop_grp', LF.g = ''); LF.n = 40; return renderLow() }
   if (e.target.closest('#fClr')) { LF.sp = ''; LF.g = ''; LF.o = 'urg'; lsS('bt_shop_sup', ''); lsS('bt_shop_grp', ''); lsS('bt_shop_sort', 'urg'); LF.n = 40; return renderLow() }
   if (e.target.closest('[data-fx]') || e.target === fp && fp.classList.contains('open')) return fp.classList.remove('open');
   /* the product screen steps through the products in the order of this list, like Prev and Next on the PDA */
