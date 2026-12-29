@@ -485,7 +485,7 @@ body.modal .toast:not(.on){transition:none}
    Progress: photos of each day by person, and what is left in each product group.
    A product is done only when the POS sync (every hour) sees its picture in HangPopok. Then our copy of the photo is deleted.
    Firestore: photojobs/s00…s15 {j: {product id: job}} (16 documents, so opening the app costs 16 reads and not one per product),
-              photopics/<product id> {d: the photo as a data URL, o: the photo as it was taken, when d was made by the AI, e: what a person changed by hand} · reads pos/*
+              photopics/<product id> {d: the photo as a data URL, o: the photo as it was taken, when d was made by the AI, e: what a person changed by hand, p + pm: the professional photo and how it was made, when the original was chosen} · reads pos/*
    A job: st taken | up | again · f, fb, fn first taken (time, user, name; the day counts use these, so a retake is not counted twice)
           at, by, byN last taken · sz size · ua, ub, un uploaded · why, wb sent back · done when the picture was seen in HangPopok
           pro 1 = professional photo made by the AI, 0 = a person chose the original, nothing = not made yet · pz 2 = the product has the right size in it · ed 1 = changed by hand, ev when
@@ -801,7 +801,7 @@ function myH(aiB) {
 function myShot(pid) {
   const p = X.byId.get(pid), j = JOBS.get(pid); if (!p || !j) return; CHAIN = false; const s = stOf(p), k = picK(p, j), pic = PIC.get(k), can2 = s === 'taken' || s === 'again', B = (at, cls, i, t) => '<button type="button" class="btn ' + cls + '" ' + at + '>' + ic(i, 18) + t + '</button>';
   box('<div class="mys"><span class="tags mtp">' + tagH({s, j}) + (s === 'again' && j.why ? '<span class="tg exg">' + esc(j.why) + '</span>' : '') + '</span><span class="mypv" id="myPv"' + (s === 'done' && p.img ? '><img src="' + esc(p.img) + '" alt="">' : ' data-pk="' + k + '">' + (pic ? '<img src="' + pic + '" alt="">' : ic('cam', 34))) + '</span>' + nameH(p) + '<span class="stx">' + esc(gN(p.group)) + '</span><span class="stx">' + esc(j.byN || '') + ' · ' + at(j.at) + '</span></div>' +
-    (can2 ? '<div class="myb">' + B('data-cam="' + pid + '"', s === 'again' ? 'pri' : '', 'cam', T('retake')) + B('data-file="' + pid + '"', '', 'up', T('fileB')) + (s === 'taken' ? B('data-a="edit" data-pid="' + pid + '"', '', 'pen', T('edB')) : '') + (mayDel(j) ? B('data-a="del" data-pid="' + pid + '"', 'dang', 'trash', T('delP')) : '') + '</div>' : ''));
+    (can2 ? '<div class="myb">' + B('data-cam="' + pid + '"', s === 'again' ? 'pri' : '', 'cam', T('retake')) + B('data-file="' + pid + '"', '', 'up', T('fileB')) + (s === 'taken' ? B('data-a="edit" data-pid="' + pid + '"', '', 'pen', T('edB')) + (j.pro === 1 ? B('data-a="pro" data-pid="' + pid + '"', '', 'mag', T('seeO')) : AI_OK ? B('data-a="pro" data-pid="' + pid + '"', '', 'mag', T(j.pro === 0 ? 'pro' : 'proB')) : '') : '') + (mayDel(j) ? B('data-a="del" data-pid="' + pid + '"', 'dang', 'trash', T('delP')) : '') + '</div>' : ''));
   loadPics();
 }
 function takeCard(o) {
@@ -864,7 +864,10 @@ async function proPhoto(src, onP) {
   const x = await aiRun(src, 1200, false, onP), c = document.createElement('canvas'); c.width = c.height = x.size; c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(x.buf), x.size, x.size), 0, 0); return {d: toJpg(c, 420000), info: x.info};
 }
 /* the professional photo takes the place of the saved one; the original stays beside it. Not when the photo was taken again, sent back or uploaded in the meantime */
-function setPro(pid, t, d, o, info) { const j = JOBS.get(pid); if (!j || j.at !== t || j.done || j.st !== 'taken' || (j.pro === 1 && !oldAI(j))) return false; const b = fdb.batch(), ev = j.pro === 1 ? Date.now() : 0; b.set(picRef(pid), {d, o, at: t}); setJob(b, pid, {pro: 1, pz: 2, av: AIV, ck: ckOf(info), ed: DEL(), ev: ev || DEL(), sz: d.length + o.length}); PIC.set(pid + '_' + t + 'p' + (ev || ''), d); commit(b).catch(() => {}); return true }
+function setPro(pid, t, d, o, info, keep) {
+  const j = JOBS.get(pid); if (!j || j.at !== t || j.done || j.st !== 'taken' || (j.pro === 1 && !oldAI(j))) return false; const b = fdb.batch(), ev = j.pro != null ? Date.now() : 0, rec = keep && keep.e || '';
+  const v = {pro: 1, pz: 2, av: keep ? keep.av || DEL() : AIV, ck: keep ? keep.ck || DEL() : ckOf(info), ed: keep && keep.ed ? 1 : DEL(), ev: ev || DEL(), sz: d.length + o.length + rec.length}; b.set(picRef(pid), Object.assign({d, o, at: t}, rec ? {e: rec} : {})); setJob(b, pid, v); jobNow(pid, v); PIC.set(pid + '_' + t + 'p' + (ev || ''), d); commit(b).catch(() => {}); return true;
+}
 /* the first professional photos filled up to 88% of the frame, too much. They get the right size when they are opened the first time */
 async function fitPic(pid, j, d) {
   try {
@@ -876,19 +879,27 @@ async function fitPic(pid, j, d) {
     const b = fdb.batch(); if (n !== d) b.set(picRef(pid), {d: n}, {merge: true}); setJob(b, pid, {pz: 2, sz: (u.sz || 0) - d.length + n.length}); commit(b).catch(() => {}); return n;
   } catch (e) { return d }
 }
-function setOrg(pid, t, o) { const j = JOBS.get(pid); if (!j || j.at !== t || j.done) return; const b = fdb.batch(); b.set(picRef(pid), {d: o, at: t}); setJob(b, pid, {pro: 0, pz: DEL(), av: DEL(), ck: DEL(), ed: DEL(), ev: DEL(), sz: o.length}); PIC.set(pid + '_' + t, o); commit(b).catch(() => {}) }
-function later4(pid, t, job, o) { aiN++; aiBar(); job.then(r => setPro(pid, t, r.d, o, r.info)).catch(() => {}).finally(() => { aiN--; aiBar() }) }
+/* back to the original. p: the professional photo, kept beside it (m: how it was made), so that it can be chosen again */
+function setOrg(pid, t, o, p, m) {
+  const j = JOBS.get(pid); if (!j || j.at !== t || j.done) return; const b = fdb.batch(), v = {pro: 0, pz: DEL(), av: DEL(), ck: DEL(), ed: DEL(), ev: DEL(), sz: o.length + (p ? p.length : 0)};
+  b.set(picRef(pid), Object.assign({d: o, at: t}, p ? {p, pm: m} : {})); setJob(b, pid, v); jobNow(pid, v); PIC.set(pid + '_' + t, o); commit(b).catch(() => {});
+}
+function later4(pid, t, job, o) { aiN++; aiBar(); job.then(r => { if ((JOBS.get(pid) || {}).pro == null) setPro(pid, t, r.d, o, r.info) }).catch(() => {}).finally(() => { aiN--; aiBar() }) }
 /* one photo that is already saved: make the professional one if there is none yet, then show both and let the person choose */
-async function askPro(pid) {
+/* mine: opened from the big photo of My photos. It goes back there, and it shows the two photos that are saved, without making a new one */
+async function askPro(pid, mine) {
   const p = X.byId.get(pid), j = JOBS.get(pid); if (!p || !j) return; const t = j.at;
-  box('<h3>' + T('which') + '</h3><div class="pvn">' + nameH(p) + '</div><div id="twB"><div class="pvw run"><img class="pv" id="twI" alt=""><div class="aic"><i></i><b>' + T('proRun') + '</b></div></div></div>');
+  box('<h3>' + T('which') + '</h3><div class="pvn">' + nameH(p) + '</div><div id="twB"><div class="pvw run"><img class="pv" id="twI" alt=""><div class="aic"><i></i><b>' + (j.pro === 1 ? '' : T('proRun')) + '</b></div></div></div>');
+  if (mine) $('#dlg .shx').addEventListener('click', e => { e.stopPropagation(); myShot(pid); loadPics() });
   const at0 = $('#twB'), here = () => at0.isConnected, prog = () => { if (here() && at0.querySelector('.aic b')) at0.querySelector('.aic b').textContent = aiP != null && aiP < 1 ? T('proGet') + ' ' + Math.round(aiP * 100) + '%' : T('proRun') };
   try {
-    const old = AI_OK && oldAI(j); if (j.pro === 1 && !old) await getPic(p, j); const s = await picRef(pid).get(), v = s.exists ? s.data() : {}; if (!v.d) throw new Error('nopic'); if (here()) $('#twI').src = v.d;
-    let pro = j.pro === 1 && !(old && v.o) ? v.d : '', org = j.pro === 1 ? v.o || '' : v.d, info = {}; if (!pro) { const r = await proPhoto(org, prog); pro = r.d; info = r.info } if (!here()) return;
+    const old = AI_OK && oldAI(j) && !mine; if (j.pro === 1 && !old) await getPic(p, j); const s = await picRef(pid).get(), v = s.exists ? s.data() : {}; if (!v.d) throw new Error('nopic'); if (here()) $('#twI').src = v.d;
+    const keep = j.pro === 0 && v.p && v.pm && (v.pm.ed || v.pm.av === AIV || !AI_OK) ? v.pm : null; let pro = j.pro === 1 && !(old && v.o) ? v.d : keep ? v.p : '', org = j.pro === 1 ? v.o || '' : v.d, info = {}; if (!pro) { const r = await proPhoto(org, prog); pro = r.d; info = r.info } if (!here()) return;
     const cd = (k, d) => d ? '<button type="button" data-v="' + k + '" aria-pressed="' + ((j.pro === 1) === (k === 'pro')) + '"><img src="' + d + '" alt=""><span>' + T(k) + '</span></button>' : '';
     at0.innerHTML = '<p class="hint">' + T('whichS') + '</p><div class="two">' + cd('org', org) + cd('pro', pro) + '</div>' + (info.cut || info.sure < .93 ? '<div class="note ainote">' + ic('warn') + '<span>' + T(info.cut ? 'proCut' : 'proChk') + '</span></div>' : '');
-    at0.querySelector('.two').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; closeBox(); if (b.dataset.v === 'pro') { if (j.pro !== 1 || pro !== v.d) setPro(pid, t, pro, org, info) } else if (j.pro !== 0) setOrg(pid, t, org); toast(T('saved') + ' ✓') });
+    at0.querySelector('.two').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; if (!mine) closeBox(); if (b.dataset.v === 'pro') { if (j.pro !== 1 || pro !== v.d) setPro(pid, t, pro, org, info, keep) }
+      else if (j.pro !== 0) { const c = ckOf(info); setOrg(pid, t, org, pro, j.pro === 1 && pro === v.d ? {av: j.av || 1, ed: j.ed ? 1 : 0, ck: j.ck || 0, e: v.e || ''} : {av: AIV, ed: 0, ck: c === 1 ? 1 : 0, e: ''}) }
+      if (mine) { myShot(pid); loadPics() } toast(T('saved') + ' ✓') });
   } catch (e) { if (here()) { closeBox(); toast(T(e.message === 'nopic' ? 'noPic' : e.message === 'none' ? 'proFail' : 'proNet'), true) } }
 }
 /* ============================ Edit a photo by hand ============================ */
@@ -1020,6 +1031,8 @@ $('#aiStop').addEventListener('click', () => { if (ALL) { ALL.off = true; $('#ai
 /* ---------- saving: nothing waits for the internet; Firestore keeps the change on the phone and sends it later ---------- */
 function commit(b) { pend++; renderTop(); return b.commit().catch(e => { dErr(e); throw e }).finally(() => { pend--; renderTop() }) }
 const jobRef = pid => fdb.collection('photojobs').doc(shard(pid)), picRef = pid => fdb.collection('photopics').doc(String(pid));
+/* a change of my own shows at once, without waiting for the answer of the database */
+const jobNow = (pid, v) => { const j = Object.assign({}, JOBS.get(pid)); Object.entries(v).forEach(([k, x]) => { if (x !== null && typeof x === 'object') delete j[k]; else j[k] = x }); JOBS.set(pid, j) };
 const setJob = (b, pid, v) => b.set(jobRef(pid), {j: {[pid]: v}}, {merge: true});
 /* d the photo to use · o the original, when d was made by the AI · pro 0: the original was chosen by a person */
 function savePhoto(pid, d, o, pro, rec, info) {
@@ -1144,7 +1157,7 @@ document.addEventListener('click', e => {
   const c = e.target.closest('[data-cam]'); if (c) { inChain(c); return openCam(+c.dataset.cam) }
   const f = e.target.closest('[data-file]'); if (f) { inChain(f); return openCam(+f.dataset.file, true) }
   if (e.target.closest('[data-next]')) { closeBox(); return void setTimeout(openScan, 150) }
-  const a = e.target.closest('[data-a]'); if (a) { const id = +a.dataset.pid, p = X.byId.get(id); if (!p) return; return void ({copy: () => copyTx(p.bc), dl: () => dlOne(id), again: () => askAgain(id), up: () => markUp(id), un: () => unUp(id), del: () => askDel(id), pro: () => askPro(id), edit: () => editPic(id)})[a.dataset.a]() }
+  const a = e.target.closest('[data-a]'); if (a) { const id = +a.dataset.pid, p = X.byId.get(id); if (!p) return; return void ({copy: () => copyTx(p.bc), dl: () => dlOne(id), again: () => askAgain(id), up: () => markUp(id), un: () => unUp(id), del: () => askDel(id), pro: () => askPro(id, !!a.closest('#dlg')), edit: () => editPic(id)})[a.dataset.a]() }
   const b = e.target.closest('#main button'); if (!b) return; const d = b.dataset, F = tab === 'take' ? TF : RF; if (d.my != null) return myShot(+d.my);
   if (d.ts != null) { TF.st = d.ts; TF.g = ''; TF.d = today(); TF.n = 30 } else if (d.g != null) { TF.g = d.g; TF.n = 30; render(); return window.scrollTo(0, 0) }
   else if (d.us != null) { UF.st = d.us; UF.g = ''; UF.n = 12 } else if (d.ug != null) { UF.g = d.ug; UF.n = 12 } else if (d.rs != null) RF.st = d.rs; else if (d.day != null) { F.d = d.day; TF.n = 30 } else if (d.d != null) { const n = addD(F.d, +d.d); F.d = n > today() ? today() : n; TF.n = 30 }
