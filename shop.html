@@ -410,6 +410,19 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
 }
 /* computers: sort is the last part of the side panel */
 @media(min-width:1024px){.lowp>.fp{display:flex;flex-direction:column}.lowp>.fp .fs{flex:none}.lowp>.fp .fmb>.fs{border-bottom:1px solid #EEF2F5}.lowp>.fp .fmb>.fso{order:1;border-bottom:0}.lowp #lGl{max-height:400px}.lowp #lGl .si{flex:none}}
+/* scan a barcode with the camera: the button next to the search, the camera window, and a code that was not found */
+.qrw{display:flex;gap:8px}.qrw .qs{flex:1;min-width:0}.qs input{min-width:0;text-overflow:ellipsis}.qs input::placeholder{text-overflow:ellipsis}
+.scb{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:7px;min-width:44px;height:44px;padding:0 13px;border:0;border-radius:12px;background:#7FD4D5;color:#0E3637;font-weight:800;font-size:14px}.scb .i{width:20px;height:20px}
+@media(min-width:601px){.scb{height:46px;padding:0 18px}}
+@media(min-width:1024px){.scb{width:42px;min-width:42px;height:42px;padding:0}.scb span{display:none}}
+@media(min-width:1024px) and (pointer:fine){.scb{display:none}}
+@media(max-width:350px){.scb span{display:none}.scb{padding:0}}
+.vw{position:relative;margin-top:8px;overflow:hidden;border-radius:16px;background:#101828}.vw video{display:block;width:100%;height:min(56vh,440px);min-height:200px;object-fit:cover}.vw>i{position:absolute;left:10%;right:10%;top:30%;bottom:30%;border:3px solid #7FD4D5;border-radius:16px;pointer-events:none;box-shadow:0 0 0 999px rgba(16,24,40,.35)}
+.vwh{margin:12px 0 0;text-align:center;font-size:14.5px;line-height:1.5;color:var(--ink2)}
+.svd{display:flex;align-items:center;gap:9px;margin:14px 46px 0 0;padding:9px 12px;border-radius:12px;background:#E6F6EC;color:#1F5F3B;font-size:14px;line-height:1.35}.svd .i{flex:none}.svd span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.svd b{flex:none;margin-left:auto}.svd+h3{margin:0 -16px;padding:12px 16px 4px}
+.srb{display:grid;justify-items:center;gap:5px;padding:26px 24px 4px;text-align:center}.srb>i{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#FEE4E2;color:#B42318}.srb>b{font-size:19px;line-height:1.35}.srb p{margin:0;font-size:15px;line-height:1.5;color:var(--ink2)}.srb em{font-style:normal;font-weight:700;font-size:15px;color:var(--mut)}
+.srf{display:grid;gap:10px;margin-top:18px}.srf .btn{height:52px;font-size:16px}
+.odb.sc2{grid-template-columns:auto minmax(0,1fr)}.odb.sc2 .btn{padding:0 18px;font-size:15.5px}.odb.sc2 .btn:not(.pri) .i{margin-right:-2px}
 /* a category: the name, then its letter and the other language */
 .ctg b{display:block;font-weight:600}.ctg[aria-pressed=true] b{font-weight:800}.si.ctg>span small{font-weight:500;line-height:1.5;overflow-wrap:anywhere}
 /* what the filter is set to, above the list. Press to remove it */
@@ -507,6 +520,8 @@ const W = {
   reqSub: ['What your shop asked the managers to order.', 'ទំនិញដែលហាងបានស្នើឱ្យអ្នកគ្រប់គ្រងកម្មង់។'],
   expSub: ['Type the nearest expiry date of products on the shelf. Sell the oldest first.', 'បញ្ចូលថ្ងៃផុតកំណត់ដែលជិតបំផុតនៃទំនិញលើធ្នើរ។ លក់ទំនិញចាស់មុន។'],
   askSub: ['Products customers asked for that the shop did not have.', 'ទំនិញដែលអតិថិជនសួររក ប៉ុន្តែហាងគ្មាន។'],
+  scan: ['Scan', 'ស្កេន'], scanT: ['Scan the barcode', 'ស្កេនបាកូដ'], scanN: ['Scan the next product', 'ស្កេនទំនិញបន្ទាប់'], scanA: ['Scan again', 'ស្កេនម្តងទៀត'], svS: ['Save & scan next', 'រក្សាទុក · ស្កេនបន្ទាប់'], byName: ['Search by name', 'ស្វែងរកតាមឈ្មោះ'], notBc: ['No product has this barcode', 'គ្មានទំនិញដែលមានបាកូដនេះទេ'], notSl: ['This product is not ordered any more', 'ទំនិញនេះមិនកម្មង់ទៀតទេ'],
+  noCam: ['The camera could not be opened. Allow the camera for this page.', 'មិនអាចបើកកាមេរ៉ាបានទេ។ សូមអនុញ្ញាតកាមេរ៉ាសម្រាប់ទំព័រនេះ។'], rdLoad: ['Preparing the scanner…', 'កំពុងរៀបចំម៉ាស៊ីនស្កេន…'], rdHint: ['Put the barcode in the frame', 'ដាក់បាកូដក្នុងស៊ុម'], rdErr: ['The scanner could not load. Check the internet and try again.', 'ម៉ាស៊ីនស្កេនមិនអាចផ្ទុកបានទេ។ សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្តងទៀត។'],
   search: ['Search name or barcode', 'ស្វែងរកឈ្មោះ ឬបាកូដ'],
   now: ['Order now', 'ត្រូវកម្មង់'], near: ['Order soon', 'ជិតដល់ពេលកម្មង់'], out: ['Out of stock', 'អស់ស្តុក'], all: ['All', 'ទាំងអស់'], ok: ['Enough', 'គ្រប់គ្រាន់'], way: ['On order', 'កំពុងមក'], dead: ['No sales 90 days', 'មិនលក់ 90 ថ្ងៃ'],
   stock: ['Stock', 'ស្តុក'], perDay: ['a day', 'ក្នុងមួយថ្ងៃ'], sells: ['Sells', 'លក់'], daysLeft: ['days left', 'ថ្ងៃទៀតអស់'], coming: ['coming', 'កំពុងមក'],
@@ -746,12 +761,12 @@ function lowList() {
 }
 function renderLow() {
   const R = rows(), L = lowList(), cnt = k => R ? R.filter(r => r.st !== 'skip' && spOk(r) && (k === 'out' ? r.s <= 0 && r.q90 > 0 : k === 'all' ? r.st !== 'dead' || r.s > 0 : r.st === k)).length : 0, foc = document.activeElement && document.activeElement.id === 'lQ';
-  if (!$('#lQ')) $('#main').innerHTML = layH(fsH(T('searchH'), '<label class="qs">' + ic('search') + '<input type="search" id="lQ" autocomplete="off" enterkeyhint="search"></label>', 'fq fqb') +
+  if (!$('#lQ')) $('#main').innerHTML = layH(fsH(T('searchH'), '<div class="qrw"><label class="qs">' + ic('search') + '<input type="search" id="lQ" autocomplete="off" enterkeyhint="search"></label>' + (canScan() ? '<button type="button" class="scb" id="lScan" aria-label="' + esc(T('scanT')) + '">' + ic('scan') + '<span></span></button>' : '') + '</div>', 'fq fqb') +
       '<button type="button" class="fbtn" id="fBtn">' + ic('set') + '<span id="fBt"></span><em id="fN"></em></button>' + fsH(T('status'), '<div class="sl" id="lC"></div>') +
       '<div class="fmw"><div class="fmh"><b id="fHt"></b><button type="button" class="mb" data-fx aria-label="' + esc(T('close')) + '">' + ic('x') + '</button></div><div class="fmb">' + fsH(T('supH'), '<div class="sl" id="lSl"></div>') + fsH(T('sortBy'), '<div class="sl" id="lOl"></div>', 'fso') + fsH(T('category'), '<div class="sl sc" id="lGl"></div>') +
       '</div><div class="fmf"><button type="button" class="btn" id="fClr">' + T('clear') + '</button><button type="button" class="btn pri" data-fx id="fGo"></button></div></div>',
       '<div id="lHd"></div><div id="lHero"></div><div id="lN"></div><div id="lCnt"></div><div class="list" id="lL"></div>', 'lowp');
-  $('#lQ').placeholder = T('search'); if (!foc) $('#lQ').value = LF.q;
+  $('#lQ').placeholder = T(canScan() && innerWidth <= 600 ? 'searchH' : 'search'); if ($('#lScan')) $('#lScan span').textContent = T('scan'); if (!foc) $('#lQ').value = LF.q;
   const nF = (LF.sp ? 1 : 0) + (LF.g ? 1 : 0); $('#fBt').textContent = $('#fHt').textContent = T('filterH'); $('#fN').textContent = nF || ''; $('#fClr').disabled = !nF && LF.o !== 'cat'; $('#fGo').textContent = !L ? T('showProds') : LANG === 'km' ? 'បង្ហាញទំនិញ ' + nf(L.length) : 'Show ' + nf(L.length) + (L.length === 1 ? ' product' : ' products');
   const B = lowList.base || [], cn = {}; B.forEach(r => { const g = grpOf(r); cn[g] = (cn[g] || 0) + 1 }); if (LF.g && !cn[LF.g]) cn[LF.g] = 0;
   const G = Object.keys(cn).sort((a, b) => a.localeCompare(b));
@@ -797,6 +812,7 @@ $('#main').addEventListener('click', e => {
   const g = e.target.closest('#lGl [data-g]'); if (g) { LF.g = g.dataset.g; lsS('bt_shop_grp', LF.g); LF.n = 40; return renderLow() }
   const so = e.target.closest('#lOl [data-o]'); if (so) { LF.o = so.dataset.o; lsS('bt_shop_sort', LF.o); LF.n = 40; return renderLow() }
   if (e.target.closest('#lMore')) { LF.n += 60; return renderLow() }
+  if (e.target.closest('#lScan')) { lastC = ''; return void openScan() }
   /* phones: the Filter button opens category and sort as a sheet from the bottom */
   const fp = e.target.closest('.fp');
   if (e.target.closest('#fBtn')) return fp.classList.add('open');
@@ -807,6 +823,45 @@ $('#main').addEventListener('click', e => {
   const r = e.target.closest('[data-rq]'); if (r) { pdaList = (lowList() || []).map(x => x.pid); return openProd(+r.closest('[data-p]').dataset.p, true) }
   const cd = e.target.closest('#lL [data-p]'); if (cd && !e.target.closest('button')) { pdaList = (lowList() || []).map(x => x.pid); return openProd(+cd.dataset.p) }
 });
+
+/* ---------- scan a barcode with the camera ----------
+   Chrome on Android reads barcodes by itself; iPhones cannot, so they load a reader (lib/barcode-reader.js, 1 MB, only at the first scan). After Save the camera opens again for the next product */
+const canScan = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+/* the product of a code: the piece, also when the code is on its carton. Zeros at the front do not matter (12 or 13 digits) */
+function byCode(c) {
+  const P = X.prods || [], z = s => bcKey(s || '').replace(/^0+/, ''), k = z(c), M = !k ? [] : P.filter(p => z(p.bc) === k || z(p.bc2) === k), p = M.find(p => !p.off && !p.bp) || M.find(p => !p.off) || M[0];
+  return p && p.bp ? X.byId.get(p.bp) || p : p || null;
+}
+let RD = null;
+const barReader = () => RD || (RD = (async () => {
+  const F = ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'itf'];
+  try { const s = await window.BarcodeDetector.getSupportedFormats(); if (s.includes('ean_13')) return new BarcodeDetector({formats: F.filter(f => s.includes(f))}) } catch (e) {}
+  if (!window.BarcodeDetectionAPI) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'lib/barcode-reader.js?v=1'; s.onload = ok; s.onerror = () => { s.remove(); no(new Error('reader')) }; document.head.appendChild(s) });
+  await BarcodeDetectionAPI.prepareZXingModule({overrides: {locateFile: f => 'lib/' + f + '?v=1'}, fireImmediately: true});
+  return new BarcodeDetectionAPI.BarcodeDetector({formats: F});
+})().catch(e => { RD = null; throw e }));
+/* saved = [product, quantity] of the last scan. lastC = its code: the phone still points at it, so it does not count again until it was out of the picture for a second */
+let lastC = '';
+async function openScan(saved) {
+  let st = null; box((saved ? '<div class="svd">' + ic('ok', 20) + '<span>' + esc(saved[0]) + '</span><b>' + esc(saved[1]) + '</b></div>' : '') + '<h3>' + T(saved ? 'scanN' : 'scanT') + '</h3><div class="vw"><video id="vid" playsinline muted autoplay></video><i></i></div><p class="vwh" id="vHint">' + T('rdLoad') + '</p>');
+  const v = $('#vid'), end = () => { if (st) st.getTracks().forEach(t => t.stop()) }, rd = barReader(); rd.catch(() => {});
+  try { st = await navigator.mediaDevices.getUserMedia({audio: false, video: {facingMode: 'environment', width: {ideal: 1920}, height: {ideal: 1080}}}); if (!v.isConnected) return end(); v.srcObject = st; await v.play() }
+  catch (e) { end(); if (v.isConnected) { closeBox(); toast(T('noCam'), true) } return }
+  try {
+    const bd = await rd; if (v.isConnected) $('#vHint').textContent = T('rdHint');
+    /* one look at the whole picture, one at the middle of it, in turns: together they read more barcodes that are tilted or not sharp */
+    const c = document.createElement('canvas'), mid = () => { const w = v.videoWidth, h = v.videoHeight; c.width = Math.round(w * .8); c.height = Math.round(h * .6); c.getContext('2d').drawImage(v, w * .1, h * .2, c.width, c.height, 0, 0, c.width, c.height); return c };
+    for (let n = 0, off = 0; v.isConnected; n++) { let r = []; try { r = await bd.detect(n % 2 ? mid() : v) } catch (e) {} if (lastC) { const k = r.length; r = r.filter(x => x.rawValue !== lastC); off = k > r.length ? 0 : off + 1; if (off > 7) lastC = '' } if (r[0] && r[0].rawValue && v.isConnected) { end(); try { navigator.vibrate && navigator.vibrate(60) } catch (e) {} gotCode(r[0].rawValue); break } await new Promise(k => setTimeout(k, 150)) }
+  } catch (e) { if (v.isConnected) { closeBox(); toast(T('rdErr'), true) } } finally { end() }
+}
+function gotCode(c) {
+  const p = byCode(c); if (p && rowOf(p.pid)) { lastC = c; pdaList = [p.pid]; return openProd(p.pid, true, true) }
+  lastC = '';
+  box('<div class="srb"><i>' + ic('warn', 28) + '</i><b>' + T(p ? 'notSl' : 'notBc') + '</b>' + (p ? '<p>' + esc(p.name) + '</p>' : '') + '<em>' + esc(c) + '</em></div><div class="srf"><button type="button" class="btn pri" data-sa>' + ic('scan', 20) + T('scanA') + '</button><button type="button" class="btn" data-sn>' + ic('search', 18) + T('byName') + '</button></div>');
+}
+$('#dlg').addEventListener('click', e => { if (e.target.closest('[data-sa]')) openScan(); else if (e.target.closest('[data-sn]')) { closeBox(); setTimeout(() => { const q = $('#lQ'); if (q) q.focus() }, 60) } });
+/* a barcode scanner that works like a keyboard types the code and presses Enter */
+document.addEventListener('keydown', e => { if (e.key !== 'Enter' || e.target.id !== 'lQ') return; const v = e.target.value.trim(), p = /^\S{4,}$/.test(v) ? byCode(v) : null; if (!p || !rowOf(p.pid)) return; e.preventDefault(); clearTimeout(rT); LF.q = ''; e.target.value = ''; renderLow(); pdaList = [p.pid]; openProd(p.pid, true) });
 
 /* ---------- send a request ---------- */
 const rowOf = pid => (rows() || []).find(r => r.pid === pid);
@@ -823,7 +878,7 @@ function capQ(pid, q, old) { const r = rowOf(pid), room = r ? roomOf(r) : null, 
 /* the order window: how many to order on top (in pieces, − and + go by the carton), then the sales of the last 7 days and 4 weeks. The numbers of the 7-11 PDA
    (PK, TOP, Io, I, F, M, F+M−I) are under More details with their code. Save puts the product into the weekly list and opens the next one.
    I (stock) and F are for the General Manager only. */
-function openProd(pid, focus) {
+function openProd(pid, focus, scan) {
   const r = rowOf(pid); if (!r) return; const k = r.pack > 1 ? r.pack : 1, v = recOf(pid), D = (REC && REC.days) || [], p = r.parts[0], gm = isGM();
   /* F = sales until the next order arrives (lead time + order cycle), M = safety stock, I = stock, Io = ordered and on the way */
   const F = Math.round(p.target - p.ss), M = Math.round(p.ss), I = Math.max(0, Math.round(p.s)), Io = Math.round(p.coming + (p.lst || 0)), G = F + M - I;
@@ -851,8 +906,9 @@ function openProd(pid, focus) {
     (!canList && canStart() ? '<div class="hint warn">' + (inOrd ? T('inOrder') + ' ' + esc((ORD.get(ln.oid) || {}).no || '') : T('listLocked')) + '</div>' : '') + sales +
     '<div class="odc odm"><div class="odh"><b>' + T('moreD') + '</b></div><dl>' + dl.map(x => '<div><dt>' + x[0] + (x[1] ? '<small>' + x[1] + '</small>' : '') + '</dt><dd' + (x[3] ? ' class="' + x[3] + '"' : '') + '>' + x[2] + '</dd></div>').join('') + '</dl></div>' +
     (canUrg ? '<button type="button" class="btn odr" data-go="urg">' + ic('alert', 18) + T('urgent') + '</button>' : '') +
+    (scan ? '<div class="odb sc2">' + (canList ? '<button type="button" class="btn" data-sa>' + ic('scan', 20) + T('scan') + '</button><button class="btn pri">' + T('svS') + '</button>' : '<button type="button" class="btn" data-close>' + T('close') + '</button><button type="button" class="btn pri" data-sa>' + ic('scan', 20) + T('scanN') + '</button>') + '</div></form>' :
     '<div class="odb"><button type="button" class="btn ar" data-pv aria-label="' + esc(T('prev')) + '"' + (pv == null ? ' disabled' : '') + '>‹</button><span>' + (ix >= 0 ? nf(ix + 1) + ' / ' + nf(seq.length) : '') + '</span><button type="button" class="btn ar" data-nx aria-label="' + esc(T('nextP')) + '"' + (nx == null ? ' disabled' : '') + '>›</button>' +
-    (canList ? '<button class="btn pri">' + T(nx == null ? 'save' : 'svN') + '</button>' : '<button type="button" class="btn" data-close>' + T('close') + '</button>') + '</div></form>');
+    (canList ? '<button class="btn pri">' + T(nx == null ? 'save' : 'svN') + '</button>' : '<button type="button" class="btn" data-close>' + T('close') + '</button>') + '</div></form>'));
   const f = $('#oF'); $('#dlg .shb').scrollTop = 0;
   /* the keyboard opens by itself on a computer, or when the last product was typed too; else the whole window stays in view */
   let kb = false; const put = n => { f.q.value = n > 0 ? n : ''; show() }, num = () => Math.max(0, Math.round(+f.q.value || 0));
@@ -861,15 +917,17 @@ function openProd(pid, focus) {
   const go = async kind => {
     const n = Math.max(0, Math.round(+f.q.value || 0));
     if (room != null && n > room && n > (+o0 || 0)) { put(Math.max(+o0 || 0, room)); return toast(roomTx(room), true) }
-    if (kind === 'urg') { if (n < 1) { f.q.focus(); return toast(T('needO'), true) } closeBox();
+    if (kind === 'urg') { if (n < 1) { f.q.focus(); return toast(T('needO'), true) } if (!scan) closeBox();
       const d = {br: OUT, pid, name: r.it.name, bc: r.it.bc, q: n, pk: k, note: '', by: ME.name, byId: mineId, at: Date.now(), st: 'new', urgent: true};
-      try { await fdb.collection('requests').add(d); toast(T('sent')) } catch (er) { dErr(er) } return }
+      try { const w = fdb.collection('requests').add(d); if (scan) openScan([r.it.name, T('urgent') + ' · ' + ctnTx(r, n)]); await w; if (!scan) toast(T('sent')) } catch (er) { dErr(er) } return }
     if (n > 0 || (ln && ln.q > 0 && mine)) {
       let Lc = curL(); if (!Lc) Lc = await startList();
       const mgr = can('sh.approve'), now = Date.now();
       if (await setLine(Lc, pid, n, mgr ? null : {sent: {by: ME.name, at: now}, q0: n}) === false) return;
+      if (scan) return openScan([r.it.name, ctnTx(r, n)]);
       toast(T(mgr ? 'added' : 'sentMgr'));
     }
+    if (scan) return openScan();
     if (nx != null) openProd(nx, kb ? 'kb' : true); else closeBox();
   };
   f.addEventListener('submit', e => { e.preventDefault(); if (canList) go('list') });
