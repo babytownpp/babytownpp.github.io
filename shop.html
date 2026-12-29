@@ -79,12 +79,15 @@ h1{font-size:22px;margin:2px 2px 2px}
 .grp{font-weight:800;font-size:14px;color:var(--ink2);margin:14px 4px 2px;display:flex;justify-content:space-between}
 /* sheet (dialog from the bottom on phones) */
 .ov{position:fixed;inset:0;z-index:50;background:rgba(16,24,40,.45);display:flex;align-items:flex-end;justify-content:center}
-.sh{position:relative;background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+/* a popup is never higher than the part of the screen that can be seen; its content (.shb) scrolls, the title and the ✕ stay */
+.sh{position:relative;display:flex;flex-direction:column;background:#fff;width:100%;max-width:560px;max-height:calc(100% - 24px);overflow:hidden;border-radius:22px 22px 0 0}
+.shb{flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 16px calc(18px + env(safe-area-inset-bottom))}
+.shb>h3:first-child,.odt{position:sticky;top:0;z-index:2;background:#fff}.sh.sc .shb>h3:first-child,.sh.sc .odt{box-shadow:0 1px 0 #E3E8EC}
 @media(min-width:620px){.ov{align-items:center}.sh{border-radius:22px}}
 /* the ✕ at the top right of every popup */
-.shx{position:absolute;top:10px;right:10px;z-index:1;width:36px;height:36px;border:0;border-radius:50%;background:#F2F4F7;color:#475467;display:grid;place-items:center;cursor:pointer}.shx:hover{background:#E4E7EC;color:var(--ink)}
-.sh>h3:first-child,.sh>form>.pr:first-child{padding-right:40px}
+.shx{position:absolute;top:10px;right:10px;z-index:3;width:36px;height:36px;border:0;border-radius:50%;background:#F2F4F7;color:#475467;display:grid;place-items:center;cursor:pointer}.shx:hover{background:#E4E7EC;color:var(--ink)}
 .sh h3{margin:0 0 4px;font-size:19px}
+.shb>h3:first-child{margin:0 -16px;padding:16px 58px 8px 16px}
 .sh .pr{display:flex;gap:12px;align-items:center;margin:10px 0 12px}
 .fld{display:grid;gap:5px;font-weight:700;font-size:14px;margin-top:12px}
 .in{height:48px;border:1px solid #d0d5dd;border-radius:14px;padding:0 12px;font-size:16px;background:#fff;width:100%}
@@ -92,7 +95,7 @@ textarea.in{height:auto;min-height:70px;padding:10px 12px}
 /* messages come at the top while a window is open, so they never cover its buttons */
 body.modal .toast{top:calc(14px + env(safe-area-inset-top));bottom:auto}
 /* the order window: how many on top, then the sales, the rest under More */
-.od .pr{align-items:flex-start;margin:0 0 14px;padding-right:44px}.od .pr b{font-size:17px;line-height:1.3}.od .tags{margin-top:7px}
+.odt{display:flex;align-items:center;gap:12px;margin:0 -16px;padding:12px 58px 8px 16px}.odt b{min-width:0;font-size:17px;line-height:1.3}.odt .pic{flex:none;width:52px;height:52px}#dF .pic{width:48px;height:48px;border-radius:12px}.ods{margin:2px 0 13px}.ods .hint{margin:0}.ods .tags{margin-top:7px}
 .odq{display:grid;gap:10px;padding:12px;border-radius:18px;background:#EDF8F8}.odu{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:6px 8px 6px 14px;border:1px solid #BFE6E7;border-radius:13px;background:#fff;font-size:15px;text-align:left;color:var(--ink2)}.odu>span{flex:1;min-width:0}.odu b{font-size:17px;color:var(--ink)}.odu em{font-style:normal;padding:6px 14px;border-radius:10px;background:#1B6B6D;color:#fff;font-weight:800;font-size:14px}.odu.on em{background:#ECF8F1;color:#1F7A4D}
 .odq .stp{grid-template-columns:60px 1fr 60px}.odq .stp button{height:56px;border-color:#CFE3E4;background:#fff;color:#145456}.odq .stp input{height:56px;border:2px solid #7FD4D5;border-radius:14px;font-size:26px;width:100%;background:#fff;-moz-appearance:textfield}.odq .stp input::-webkit-inner-spin-button,.odq .stp input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.odq .stp input:focus{outline:none;border-color:#1B6B6D}.odk{min-height:19px;margin-top:-4px;text-align:center;font-size:14px;font-weight:700;color:#145456}
 .odc{margin-top:16px}.odh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:15px}.odh span{font-size:14px;color:var(--mut)}.odh span b{color:var(--ink)}
@@ -535,7 +538,8 @@ let bxBack = false;
 const bxPush = () => { try { history.pushState({bx: 1}, '') } catch (e) {} };   /* some embedded views do not allow history steps: then only Back is skipped */
 function box(h) {
   const was = !$('#dlg').hidden;
-  $('#dlg').innerHTML = '<div class="sh">' + h + '<button type="button" class="shx" data-close aria-label="' + esc(T('close')) + '" title="' + esc(T('close')) + '">' + ic('x') + '</button></div>';
+  $('#dlg').innerHTML = '<div class="sh"><div class="shb">' + h + '</div><button type="button" class="shx" data-close aria-label="' + esc(T('close')) + '" title="' + esc(T('close')) + '">' + ic('x') + '</button></div>';
+  $('#dlg .shb').addEventListener('scroll', e => e.target.parentNode.classList.toggle('sc', e.target.scrollTop > 4), {passive: true});
   $('#dlg').hidden = false; document.body.classList.add('modal');
   if (!was && !(history.state && history.state.bx)) bxPush();
 }
@@ -779,7 +783,7 @@ function openProd(pid, focus) {
     '<div class="odc"><div class="odh"><b>' + T('weeks') + '</b></div><div class="od4">' + [3, 2, 1, 0].map(i => { const x = v ? +v[11 + i] || 0 : 0; return '<div><small>' + wk(i) + '</small><b>' + (v ? nf(v[7 + i]) : '–') + '</b>' + (REC && REC.out && REC.out[i] && x > 0 ? '<span>' + T('outP') + ' ' + n1(x) + '%</span>' : '') + '</div>' }).join('') + '</div></div>' : '<div class="hint">' + T('noRecent') + '</div>';
   const dl = [[T('priceL'), 'P', +r.it.price ? usd(r.it.price) : '–'], [T('packL'), 'PK', nf(k)], [T('sizeL'), '', esc(sz)], [T('ioL'), 'Io', nf(Io)], gm ? [T('iL'), 'I', nf(I), I <= 0 ? 'red' : ''] : null, gm ? [T('fL'), 'F', nf(F)] : null, [T('mL'), 'M', nf(M)], [T('gL'), 'F+M−I', (G < 0 ? '−' : '') + nf(Math.abs(G))]].filter(Boolean);
   const inp = canList || canUrg, sug = r.sug > 0 ? r.sug : 0;
-  box('<form id="oF" class="od"><div class="pr">' + picH(r.it) + '<div><b>' + esc(r.it.name) + '</b><div class="hint" style="margin:2px 0 0">' + esc(r.it.bc || '') + (k > 1 ? ' · 1 ' + T('ctn') + ' = ' + k + ' ' + T('pcs') : '') + '</div><div class="tags">' + tags + '</div></div></div>' +
+  box('<form id="oF" class="od"><div class="odt">' + picH(r.it) + '<b>' + esc(r.it.name) + '</b></div><div class="ods"><div class="hint">' + esc(r.it.bc || '') + (k > 1 ? ' · 1 ' + T('ctn') + ' = ' + k + ' ' + T('pcs') : '') + '</div><div class="tags">' + tags + '</div></div>' +
     (inp ? '<div class="odq">' + (sug ? '<button type="button" class="odu" data-use><span>' + T('sug') + ' <b>' + nf(sug) + ' ' + T('pcs') + '</b>' + (k > 1 ? ' · ' + n1(sug / k) + ' ' + T('ctn') : '') + '</span><em>' + T('useS') + '</em></button>' : '') +
       '<div class="stp"><button type="button" data-st="-1" aria-label="−">−</button><input name="q" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="' + esc(T('qty')) + '" value="' + o0 + '"><button type="button" data-st="1" aria-label="+">+</button></div><div class="odk"></div></div>' : '') +
     (ln && ln.q > 0 && !mine ? '<div class="hint">' + T('inList') + ' · <b>' + ctnN(ln.q, ln.k || 1) + '</b>' + (ln.add ? ' · ' + T('addedBy') + ' ' + esc(ln.add) : '') + '</div>' : '') +
@@ -790,7 +794,7 @@ function openProd(pid, focus) {
     (canUrg ? '<button type="button" class="btn odr" data-go="urg">' + ic('alert', 18) + T('urgent') + '</button>' : '') +
     '<div class="odb"><button type="button" class="btn ar" data-pv aria-label="' + esc(T('prev')) + '"' + (pv == null ? ' disabled' : '') + '>‹</button><span>' + (ix >= 0 ? nf(ix + 1) + ' / ' + nf(seq.length) : '') + '</span><button type="button" class="btn ar" data-nx aria-label="' + esc(T('nextP')) + '"' + (nx == null ? ' disabled' : '') + '>›</button>' +
     (canList ? '<button class="btn pri">' + T(nx == null ? 'save' : 'svN') + '</button>' : '<button type="button" class="btn" data-close>' + T('close') + '</button>') + '</div></form>');
-  const f = $('#oF'); $('#dlg .sh').scrollTop = 0; f.querySelector('.odm').addEventListener('toggle', e => { odMore = e.target.open });
+  const f = $('#oF'); $('#dlg .shb').scrollTop = 0; f.querySelector('.odm').addEventListener('toggle', e => { odMore = e.target.open });
   /* the keyboard opens by itself on a computer, or when the last product was typed too; else the whole window stays in view */
   let kb = false; const put = n => { f.q.value = n > 0 ? n : ''; show() }, num = () => Math.max(0, Math.round(+f.q.value || 0));
   const show = () => { const n = num(), c = Math.floor(n / k), x = n - c * k, u = f.querySelector('.odu'); f.querySelector('.odk').textContent = k > 1 && n > 0 ? '= ' + (c ? nf(c) + ' ' + T('ctn') : '') + (c && x ? ' + ' : '') + (x ? nf(x) + ' ' + T('pcs') : '') : T('pcsN'); if (u) { u.classList.toggle('on', n === sug); u.querySelector('em').textContent = n === sug ? '✓' : T('useS') } };
