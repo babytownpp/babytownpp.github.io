@@ -276,6 +276,26 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
   .pt .btn{height:38px;padding:0 16px}
   .pt .stp{grid-template-columns:40px 64px 40px;gap:6px}.pt .stp button{height:40px;font-size:20px}.pt .stp input{height:40px;width:64px;font-size:16px}
 }
+/* Weekly order: the weeks, the four steps, then one short card for a product. The side panel (computers) and the tabs above the list (phones, tablets) show the same weeks and results */
+.wst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:15px 6px 13px;border:1px solid #E3E8EC;border-radius:16px;background:#fff}
+.wst>div{position:relative;display:grid;justify-items:center;align-content:start;gap:2px;padding:0 3px;text-align:center;line-height:1.35;font-size:12.5px;color:var(--mut)}.wst>div+div::before{content:"";position:absolute;top:15px;right:calc(50% + 21px);width:calc(100% - 42px);height:2px;border-radius:2px;background:#E3E8EC}
+.wst i{display:grid;place-items:center;width:32px;height:32px;margin-bottom:3px;border-radius:50%;background:#EDF1F4;color:#667085;font-style:normal;font-weight:800;font-size:14px}.wst b{font-size:14px;color:var(--ink2)}.wst span span{white-space:nowrap}
+.wst .ok i{background:#DDF3E6;color:#1F7A4D}.wst .ok+div::before{background:#A9DDBD!important}.wst .on i{background:#7FD4D5;color:#0E3637}.wst .on b{color:var(--ink)}.wst .on>span{color:#145456;font-weight:700}.wst .late i{background:#D92D20;color:#fff}.wst .late b,.wst .late>span{color:#B42318}.wst .late>span{font-weight:700}
+.wkl{overflow:hidden}.wki{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:2px 12px;padding:13px 14px;cursor:pointer}.wki+.wki{border-top:1px solid #EEF2F5}.wki>.pic{grid-row:1/6;width:56px;height:56px;border-radius:14px}.wki>.pic img{object-fit:contain;background:#fff}
+.wkn{grid-column:2/4;font-size:15.5px;line-height:1.35}.wkm{grid-column:2;grid-row:2;min-width:0;font-size:13.5px;line-height:1.45;color:var(--mut)}.wkm .nw{white-space:nowrap}.wkm b{color:var(--ink2)}.wkm .red{color:#B42318}.wkm .blu{display:inline;margin:0;font-size:13.5px}.wkm .hint{margin:0;font-size:13.5px}.wkm .hint.warn{color:var(--amb)}.wkm .tags{margin:4px 0 2px}
+.wkq{grid-column:3;grid-row:2;align-self:center;text-align:right;white-space:nowrap;line-height:1.35}.wkq>b{font-size:17px}.wkq s{color:var(--mut)}.wkq small{display:block;font-size:13px;color:var(--mut)}
+.wks{grid-column:2/4;grid-row:3;margin-top:5px;font-size:13px;line-height:1.4;color:var(--mut)}.wks .tg{font-size:12.5px;line-height:1.35;padding:3px 10px}.wks .tg i{flex:none}.wks .hint{display:inline;margin:0 0 0 7px}
+.wki.ed .wkm{grid-column:2/4}.wki.ed .wkq{grid-column:2/4;grid-row:4;display:flex;flex-wrap:wrap;align-items:center;gap:3px 12px;margin-top:8px;text-align:left}.wkq .stp{flex:none;grid-template-columns:46px 78px 46px;gap:6px}.wkq .stp button{height:46px;border-color:#CFE3E4;background:#fff;color:#145456;font-size:24px}.wkq .stp button:disabled{color:#98A2B3;border-color:var(--line)}.wkq .stp input{height:46px;padding:0 4px;border:2px solid #7FD4D5;font-size:19px;-moz-appearance:textfield}.wkq .stp input::-webkit-inner-spin-button,.wkq .stp input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.wkq .stp input:focus{outline:none;border-color:#1B6B6D}.wki.ed .wkq small{flex:1 1 60px;min-width:0;white-space:normal;line-height:1.3;color:#145456;font-weight:700}
+.wke{grid-column:2/4;grid-row:5;display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin-top:4px}.wke .in{flex:1 1 150px;min-width:0;width:auto;height:42px;font-size:15px}.lkb{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0;border:0;background:none;font-size:14px;font-weight:700;color:#145456;cursor:pointer;text-decoration:none}.lkb.dang{color:#B42318}.wkr{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin-left:auto}a.btn{color:inherit;text-decoration:none}.wkp .emp .btn{margin-top:12px;color:var(--tx)}
+.wkw,.wkf{display:none}
+@container (min-width:760px){
+  .wki:not(.ed){grid-template-columns:60px minmax(0,1fr) minmax(210px,290px) 112px}.wki:not(.ed) .wks{grid-column:3}.wki:not(.ed) .wks .hint{display:block;margin:3px 0 0 2px}.wki:not(.ed) .wkq{grid-column:4}
+  .wki:not(.ed){align-items:center;gap:0 18px;padding:12px 18px}.wki:not(.ed)>*{grid-row:1/3;margin:0}.wki:not(.ed)>.pic{width:60px;height:60px}.wki:not(.ed)>.wkn{grid-row:1;grid-column:2;align-self:end}.wki:not(.ed)>.wkm{grid-row:2;grid-column:2;align-self:start}
+}
+@container (min-width:940px){
+  .wki.ed{grid-template-columns:60px minmax(0,1fr) 296px 236px;align-items:center;gap:0 18px;padding:12px 18px}.wki.ed>*{grid-row:1/3;margin:0}.wki.ed>.pic{width:60px;height:60px}.wki.ed>.wkn{grid-row:1;grid-column:2;align-self:end}.wki.ed>.wkm{grid-row:2;grid-column:2;align-self:start}
+  .wki.ed>.wkq{grid-row:1/3;grid-column:3;flex-wrap:nowrap;margin:0}.wki.ed>.wke{grid-column:4;justify-content:flex-end}.wke .in{flex-basis:130px}
+}
 /* small windows, tablets and phones: the top bar keeps the SHOP menu, the other apps go into the menu; the filters go above the products */
 @media(max-width:1023px){
   .tmn:not(.tg-sh){display:none}
@@ -300,6 +320,9 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
   .fp .si[aria-pressed=true]{border-color:#B8EAEB}
   .fp .dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:6px 10px}
   .fp .hl2{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.fp .hl2 div{flex:none;max-width:230px}
+  .wkp>.fp .dkp,.wkp .ml .dkp,.wkp.nl>.fp{display:none}.wkp>.fp .hl2{display:grid;gap:9px;overflow:visible}.wkp>.fp .hl2 div{max-width:none}
+  .wkw,.wkf{display:grid;gap:6px}.wkw{grid-template-columns:repeat(var(--n),minmax(0,1fr))}.wkw button{display:grid;align-content:start;gap:1px;min-width:0;padding:9px 12px 10px;border:1px solid #E3E8EC;border-radius:14px;background:#fff;text-align:left;font-size:13px;line-height:1.35;color:var(--mut)}.wkw b{font-size:15px;color:var(--ink)}.wkw small,.wkw small b{font-size:12.5px;font-weight:700}.wkw .way{color:var(--blu)}.wkw .ok{color:#1F7A4D}.wkw .near{color:var(--amb)}.wkw .now,.wkw .red{color:#B42318}.wkw button[aria-pressed=true]{border-color:#7FD4D5;background:#E6F7F7;box-shadow:inset 0 0 0 1px #7FD4D5}
+  .wkf{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;padding:4px;border-radius:16px;background:#EDF1F4}.wkf button{display:grid;align-content:start;justify-items:center;min-height:54px;padding:6px 2px;border:0;border-radius:12px;background:none;font-size:12.5px;line-height:1.25;color:var(--ink2);text-align:center}.wkf em{font-style:normal;font-size:18px;font-weight:800;color:var(--ink)}.wkf .bad em{color:#B42318}.wkf button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px rgba(16,24,40,.16);font-weight:800;color:#145456}
   .ph h1{font-size:21px}
   .ml{gap:4px 16px;margin-top:6px}
   .fp{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));column-gap:28px}.fs{border-bottom:0}
@@ -470,6 +493,7 @@ const W = {
   askWhat: ['What did the customer ask for?', 'តើអតិថិជនសួររកអ្វី?'], askQ: ['How many (optional)', 'ចំនួន (មិនចាំបាច់)'], askSend: ['Save', 'រក្សាទុក'],
   nothing: ['Nothing here', 'មិនមានទេ'], noLow: ['Nothing to order now', 'មិនមានអ្វីត្រូវកម្មង់ទេ'], loading: ['Loading stock and sales…', 'កំពុងផ្ទុកស្តុក និងការលក់…'],
   more: ['Show more', 'បង្ហាញបន្ថែម'], home: ['Home', 'ទំព័រដើម'], logout: ['Log out', 'ចាកចេញ'], shop: ['Shop', 'ហាង'],
+  lastWk: ['Last week', 'សប្តាហ៍មុន'], nextWk: ['Next week', 'សប្តាហ៍ក្រោយ'], probs: ['Problem', 'មានបញ្ហា'], addProds: ['Add products', 'បន្ថែមទំនិញ'], noProds: ['No products yet', 'មិនទាន់មានទំនិញ'], ctnR: ['rounded up', 'បង្គត់ឡើង'],
   week: ['Weekly order', 'កម្មង់ប្រចាំសប្តាហ៍'], tabUrg: ['Urgent', 'បន្ទាន់'], removeP: ['Remove', 'ដកចេញ'], removedT: ['Removed from the list', 'បានដកចេញពីបញ្ជី'], listStarted: ['List started', 'ចាប់ផ្តើមបញ្ជី'], sentMgr: ['Sent to the Store Manager', 'បានផ្ញើទៅអ្នកគ្រប់គ្រងហាង'],
   weekOf: ['Week of', 'សប្តាហ៍ចាប់ពី'], noList: ['No list for this week yet.', 'មិនទាន់មានបញ្ជីសម្រាប់សប្តាហ៍នេះទេ។'], clearList: ['Clear list', 'សម្អាតបញ្ជី'], clearAsk: ['Remove every product from this list?', 'ដកទំនិញទាំងអស់ចេញពីបញ្ជីនេះ?'],
   dueStaff: ['Staff add products by', 'បុគ្គលិកបញ្ចូលទំនិញមុន'], dueMgr: ['Store Manager approves by', 'អ្នកគ្រប់គ្រងអនុម័តមុន'], dueLee: ['Lee orders by', 'Lee កម្មង់មុន'], late: ['Late', 'យឺត'],
@@ -637,10 +661,10 @@ window.addEventListener('hashchange', route);
 function render() {
   if (!ME) return; renderTop();
   document.title = tabN(tab) + ' · Shop · Baby Town';
-  const fo = document.activeElement, fid = fo && fo.id && $('#main').contains(fo) && fo.tagName === 'INPUT' ? fo.id : '', fs = fid ? fo.selectionStart : 0;
+  const fo = document.activeElement, fid = fo && fo.id && $('#main').contains(fo) && fo.tagName === 'INPUT' ? fo.id : '', fs = fid ? fo.selectionStart : 0, fv = /^l[nq]_/.test(fid) ? fo.value : null;
   if (tab === 'low') renderLow(); else if (tab === 'week') renderWeek(); else if (tab === 'urg') renderUrg(); else if (tab === 'dlv') renderDlv(); else if (tab === 'exp') renderExp(); else renderAsk();
   /* typing in a search box keeps going after the page is drawn again */
-  const f2 = fid && $('#' + fid); if (f2 && f2 !== document.activeElement) { f2.focus(); try { f2.setSelectionRange(fs, fs) } catch (e) {} }
+  const f2 = fid && $('#' + fid); if (f2 && f2 !== document.activeElement) { if (fv != null) f2.value = fv; f2.focus(); try { f2.setSelectionRange(fs, fs) } catch (e) {} }
 }
 
 /* ---------- every screen: filters on the left (on top on phones), title and summary cards on top, like Cycle count and Scheme ---------- */
@@ -901,21 +925,26 @@ async function moveL(L, st, note) {
 }
 function askNote(title, hint) { return new Promise(res => { box('<h3>' + esc(title) + '</h3><form id="nF"><label class="fld">' + esc(hint) + '<textarea class="in" name="t" maxlength="300" required></textarea></label><div class="dact"><button type="button" class="btn" data-close>' + T('cancel') + '</button><button class="btn pri">' + T('send') + '</button></div></form>');
   $('#nF').t.focus(); $('#nF').addEventListener('submit', e => { e.preventDefault(); const v = e.target.t.value.trim(); if (!v) return; closeBox(); res(v) }); $('#dlg').addEventListener('click', function f(e) { if (e.target === $('#dlg') || e.target.closest('[data-close]')) { $('#dlg').removeEventListener('click', f); res(null) } }) }) }
-/* the lines of a weekly list as a table on computers: the same buttons and boxes as the cards on phones */
-function lineT(L, Ls, ed0) {
-  const gm = isGM(), mgr = can('sh.approve');
-  return tblH([[T('prodsH')], gm ? [T('stock'), 'n'] : null, gm ? [T('thDays'), 'n'] : null, [T('sug'), 'n'], [T('thSteps')], [T('thNote')], [T('thQty'), 'n'], ['']].filter(Boolean), Ls.map(l => {
-    const io = inOrdL(l), S = lnSt(L, l), ed = ed0 && mineL(l) && !io && !noL(l), it = X.byId.get(l.pid) || {name: l.n, bc: l.bc, pid: l.pid}, r = rowOf(l.pid), k = l.k || 1, w = !io && ['draft', 'sent', 'back_staff', 'back_mgr'].includes(L.st) && wayOf(l.pid), last = (l.h || []).slice(-1)[0];
-    const steps = [['q0', 'stepStaff'], ['q1', 'stepMgr'], ['q2', 'stepLee']].filter(x => l[x[0]] != null).map(x => ctnN(l[x[0]], k)).join(' → ');
-    const tags = (r && r.exp ? '<span class="tg ' + (r.exp.days < 0 ? 'exg' : 'ex') + '">' + T('expires') + ' ' + dmy2(r.exp.d) + '</span>' : '') + (r && r.capped ? '<span class="tg cp">' + T('full') + '</span>' : '') + (io && !S ? '<span class="tg ok">' + T('inOrder') + ' ' + esc((ORD.get(l.oid) || {}).no || '') + '</span>' : '');
-    return '<tr data-lp="' + l.pid + '"><td>' + pcH(it, esc(l.bc || '') + (k > 1 ? ' · 1 ' + T('ctn') + ' = ' + k + ' ' + T('pcs') : '') + (l.add ? ' · ' + T('addedBy') + ' ' + esc(l.add) : ''),
-        (gm ? '' : comingH(r)) + (w ? '<div class="hint warn">' + wayTx(w) + '</div>' : '') + (S ? '<div class="tags" style="margin-top:3px"><span class="tg ' + S[0] + '"><i></i>' + S[1] + '</span></div>' + (S[2] ? '<div class="hint' + (S[0] === 'now' ? ' red' : '') + '">' + esc(S[2]) + '</div>' : '') : '') + (tags ? '<div class="tags" style="margin-top:3px">' + tags + '</div>' : '')) + '</td>' +
-      (gm ? '<td class="n"><b class="' + (r && r.s <= 0 ? 'red' : '') + '">' + (r ? nf(r.s) : '–') + '</b>' + comingH(r) + '</td><td class="n">' + (r && r.days != null ? (r.days >= 999 ? '999+' : n1(r.days)) : '–') + '</td>' : '') +
-      '<td class="n">' + (r && r.sug > 0 ? ctnN(r.sug, k) : '–') + '</td>' +
-      '<td>' + (steps || '–') + (last && !noL(l) ? '<div class="hint">' + T('changedBy') + ' ' + esc(last.by) + ': ' + ctnN(last.f, k) + ' → ' + ctnN(last.t, k) + '</div>' : '') + (mgr && k > 1 && l.q > 0 ? '<div class="hint">' + T('ctnUp') + ' <b>' + nf(Math.ceil(l.q / k - 1e-9)) + ' ' + T('ctn') + '</b></div>' : '') + '</td>' +
-      '<td>' + (ed ? '<input class="in" data-ln="' + l.pid + '" maxlength="200" placeholder="' + esc(T('note')) + '" value="' + esc(l.note || '') + '">' : l.note ? '“' + esc(l.note) + '”' : '–') + '</td>' +
-      '<td class="n">' + (ed ? '<div class="stp"><button type="button" data-ld="-1" aria-label="−">−</button><input class="in" data-lq="' + l.pid + '" type="number" inputmode="numeric" min="0" value="' + (l.q || 0) + '"><button type="button" data-ld="1" aria-label="+">+</button></div>' : '<b>' + (noL(l) ? '–' : ctnN(l.q || 0, k)) + '</b>') + '</td>' +
-      '<td class="ac">' + (ed ? '<button type="button" class="btn dang" data-rm="' + l.pid + '">' + T('removeP') + '</button>' : '') + '</td></tr>' }));
+/* what happened to a product after the Store Manager approved: bad = a problem, wait = Lee has not ordered it yet, ord = ordered, got = received */
+let WF = '', WN = new Set();   /* the chosen result · products whose note box is open */
+const WG = [['bad', 'probs', 'bad'], ['wait', 'waitLee', 'blu'], ['ord', '', 'prog'], ['got', '', 'good']], wgN = x => x[1] ? T(x[1]) : lsTx(x[0] === 'got' ? 'received' : 'ordered');
+const grpL = S => !S ? '' : S[0] === 'now' ? 'bad' : S[1] === T('waitLee') || S[1] === T('leeDraft') ? 'wait' : S[1] === lsTx('received') ? 'got' : 'ord';
+/* one product of a weekly list. While the list is checked: the number with − and + (by the carton), a note and Remove; after that: what Lee did with it.
+   Stock and days left only for the General Manager */
+function lineC(L, l, ed0, S) {
+  const gm = isGM(), io = inOrdL(l), no = noL(l), ed = ed0 && mineL(l) && !io && !no, it = X.byId.get(l.pid) || {name: l.n, bc: l.bc, pid: l.pid}, r = rowOf(l.pid), k = l.k || 1, q = l.q || 0, w = ed0 && !io && wayOf(l.pid), last = (l.h || []).slice(-1)[0];
+  const st = [['q0', 'stepStaff'], ['q1', 'stepMgr'], ['q2', 'stepLee']].filter(x => l[x[0]] != null), df = new Set(st.map(x => l[x[0]])).size > 1, ct = Math.ceil(q / k - 1e-9), up = q % k > 0;
+  const m = [gm && r ? '<span class="' + (r.s <= 0 ? 'red' : '') + '">' + T('stock') + ' <b' + (r.s <= 0 ? ' class="red"' : '') + '>' + nf(r.s) + '</b></span>' : '', !w && r && r.coming + (r.lst || 0) > 0 ? '<span class="blu">+' + nf(r.coming + (r.lst || 0)) + ' ' + T('coming') + '</span>' : '', gm && r && r.days != null && r.s > 0 ? '<b>' + (r.days >= 999 ? '999+' : n1(r.days)) + '</b> ' + T('daysLeft') : '',
+    ed && r && r.sug > 0 ? T('sug') + ' <b>' + nf(r.sug) + ' ' + T('pcs') + '</b>' : '', l.add ? T('addedBy') + ' ' + esc(l.add) : ''].filter(Boolean);
+  const tags = (r && r.exp ? '<span class="tg ' + (r.exp.days < 0 ? 'exg' : 'ex') + '">' + (r.exp.days < 0 ? T('expired') : T('expires')) + ' ' + dmy2(r.exp.d) + '</span>' : '') + (r && r.capped ? '<span class="tg cp">' + T('full') + '</span>' : '') + (io && !S ? '<span class="tg ok">' + T('inOrder') + ' ' + esc((ORD.get(l.oid) || {}).no || '') + '</span>' : '');
+  const cH = k > 1 && q > 0 ? '<small>' + (up ? '→ ' : '= ') + nf(ct) + ' ' + T('ctn') + (up && ed ? ' (' + T('ctnR') + ')' : '') + '</small>' : ed ? '<small>' + T('pcsN') + '</small>' : '';
+  return '<div class="wki' + (ed ? ' ed' : '') + '" data-lp="' + l.pid + '">' + picH(it) + '<b class="wkn">' + esc(it.name || l.n || '') + '</b><div class="wkm">' + esc(l.bc || '') + (k > 1 ? ' · 1 ' + T('ctn') + ' = ' + k + ' ' + T('pcs') : '') +
+    (m.length ? '<div>' + m.map((x, i) => '<span class="nw">' + x + (i < m.length - 1 ? ' ·' : '') + '</span>').join(' ') + '</div>' : '') +
+    (df ? '<div>' + st.map(x => T(x[1]) + ' <b>' + nf(l[x[0]]) + '</b>').join(' → ') + '</div>' : last && !no && last.f !== last.t && last.t !== l.q0 ? '<div>' + T('changedBy') + ' ' + esc(last.by) + ': ' + nf(last.f) + ' → <b>' + nf(last.t) + ' ' + T('pcs') + '</b></div>' : '') +
+    (w ? '<div class="hint warn">' + wayTx(w) + '</div>' : '') + (tags ? '<div class="tags">' + tags + '</div>' : '') + (!ed && l.note ? '<div>“' + esc(l.note) + '”</div>' : '') + '</div>' +
+    (S ? '<div class="wks"><span class="tg ' + S[0] + '"><i></i>' + S[1] + '</span>' + (S[2] ? '<span class="hint' + (S[0] === 'now' ? ' red' : '') + '">' + esc(S[2]) + '</span>' : '') + '</div>' : '') +
+    '<div class="wkq">' + (ed ? '<div class="stp"><button type="button" data-ld="-1" aria-label="−"' + (q <= k ? ' disabled' : '') + '>−</button><input class="in" id="lq_' + l.pid + '" data-lq="' + l.pid + '" type="number" inputmode="numeric" min="0" aria-label="' + esc(T('qty')) + '" value="' + q + '"><button type="button" data-ld="1" aria-label="+">+</button></div>' + cH : no ? (no.q > 0 ? '<s>' + ctnN(no.q) + '</s>' : '–') : '<b>' + ctnN(q) + '</b>' + cH) + '</div>' +
+    (ed ? '<div class="wke">' + (l.note || WN.has(l.pid) ? '<input class="in" id="ln_' + l.pid + '" data-ln="' + l.pid + '" maxlength="200" placeholder="' + esc(T('thNote')) + '" value="' + esc(l.note || '') + '">' : '<button type="button" class="lkb" data-nt="' + l.pid + '">' + ic('plus', 16) + T('thNote') + '</button>') + '<button type="button" class="lkb dang" data-rm="' + l.pid + '">' + ic('trash', 16) + T('removeP') + '</button></div>' : '') + '</div>';
 }
 /* urgent requests as a table on computers */
 function reqT(f) {
@@ -926,32 +955,39 @@ function reqT(f) {
       '<td><span class="tg ' + cls + '"><i></i>' + T('st_' + q.st) + (q.ono ? ' · ' + esc(q.ono) : '') + '</span></td><td class="wr">' + (q.note ? '“' + esc(q.note) + '”' : '') + (q.why ? '<div class="hint"><b>' + T('answer') + ':</b> ' + esc(q.why) + '</div>' : '') + (!q.note && !q.why ? '–' : '') + '</td>' +
       '<td class="ac">' + (q.st === 'new' && (q.byId ? q.byId === mineId : q.by === ME.name) ? '<button type="button" class="btn dang" data-cx="' + q.id + '">' + T('cancelReq') + '</button>' : '') + '</td></tr>' }));
 }
-/* the weekly list on a computer: weeks and deadlines on the left, the list in the middle */
+/* the weekly list. Computers: weeks, results and history on the left. Phones: weeks on top, then the steps, the results as tabs, the products, and the history at the end */
 function renderWeek() {
   if (!can('sh.approve')) return renderUrg();
   const tm = thisMon(), Lt = LISTS.find(l => l.id === OUT + '_' + tm) || null, L = curL(), reOld = ymd(new Date(Date.now() - 170 * 864e5)), km = LANG === 'km', now = Date.now();
   /* a finished list stays here for 3 weeks, so the shop can see what was ordered and what was not */
   const re3 = ymd(new Date(now - 21 * 864e5)), old = LISTS.filter(x => x.br === OUT && x.mon !== tm && (!['ordered', 'received', 'none'].includes(listSt(x)) || x.mon >= re3 || canReopen(x) && x.mon >= reOld && reFree(x).length > 0) && !(x.st === 'draft' && !lLines(x).some(l => l.q > 0))).sort((a, b) => a.mon < b.mon ? 1 : -1);
-  const nNo = L => L ? lLines(L).filter(l => (noL(l) || {r: 'way'}).r !== 'way').length : 0;
-  const wkI = (id, st, on, lb, nn) => '<button type="button" class="si ' + stDot(st) + '" data-lo="' + esc(id) + '" aria-pressed="' + on + '"><i></i><span>' + lb + '<small>' + (st ? lsTx(st) : T('notStarted')) + (nn && st !== 'none' ? ' · <b class="red">' + nf(nn) + ' ' + T('st_no').toLowerCase() + '</b>' : '') + '</small></span></button>';
+  const nNo = L => L ? lLines(L).filter(l => (noL(l) || {r: 'way'}).r !== 'way').length : 0, dm = s => s.slice(8) + '/' + s.slice(5, 7), rng = m => dm(m) + ' – ' + dm(addD(m, 6));
+  const wkN = m => { const d = dayNo(m) - dayNo(monOf(now)); return d === 0 ? T('thisWeek') : d === -7 ? T('lastWk') : d === 7 ? T('nextWk') : T('weekOf') };
+  const WK = [{id: '', mon: tm, st: Lt ? listSt(Lt) : '', on: !openL, n: nNo(Lt)}].concat(old.map(x => ({id: x.id, mon: x.mon, st: listSt(x), on: openL === x.id, n: nNo(x)}))).sort((a, b) => a.mon < b.mon ? 1 : -1);
+  const stH = x => (x.st ? lsTx(x.st) : T('notStarted')) + (x.n && x.st !== 'none' ? ' · <b class="red">' + nf(x.n) + ' ' + T('st_no').toLowerCase() + '</b>' : '');
   const mon = L ? L.mon : tm, w = wkDef(), du = L ? listDue(L) : {s: dueAt(mon, w.s), m: dueAt(mon, w.m), l: dueAt(mon, w.l)}, k = L ? whoDue(L.st) : 's';
-  const panel = fsH(T('weeksH'), '<div class="sl">' + wkI('', Lt ? listSt(Lt) : '', !openL, T('thisWeek') + ' · ' + dmy2(tm), nNo(Lt)) + old.map(x => wkI(x.id, listSt(x), openL === x.id, wkTx(x.mon), nNo(x))).join('') + '</div>') +
-    fsH(T('deadlines'), '<div class="dl">' + [['s', 'dueStaff'], ['m', 'dueMgr'], ['l', 'dueLee']].map(x => '<div class="' + (x[0] === k ? (now > du[x[0]] ? 'late' : 'on') : '') + '"><span>' + T(x[1]) + '</span><b>' + dueTx(du[x[0]], km) + '</b></div>').join('') + '</div>') +
+  const st = L ? listSt(L) : '', ed = !!L && canEditL(L), byN = (a, b) => (a.n || '').localeCompare(b.n || ''), Ls = L ? lLines(L).filter(l => l.q > 0) : [], Ns = L ? lLines(L).filter(noL) : [], back = L ? (L.log || []).slice().reverse().find(x => x.note) : null;
+  /* each product with what Lee did; problems first */
+  const RK = {bad: 0, wait: 1, ord: 2, got: 3, '': 4}, A = Ns.concat(Ls).map(l => { const S = lnSt(L, l); return {l, S, g: grpL(S)} }).sort((a, b) => RK[a.g] - RK[b.g] || byN(a.l, b.l)), G = WG.map(x => [x[0], wgN(x), x[2], A.filter(y => y.g === x[0]).length]).filter(x => x[3] > 0);
+  const F = !ed && G.length > 1 ? [['', T('all'), 'idle', A.length]].concat(G) : []; if (!F.some(x => x[0] === WF)) WF = '';
+  const show = WF ? A.filter(x => x.g === WF) : A, pcs = show.reduce((t, x) => t + (x.l.q || 0), 0);
+  const panel = fsH(T('weeksH'), '<div class="sl">' + WK.map(x => '<button type="button" class="si ' + stDot(x.st) + '" data-lo="' + esc(x.id) + '" aria-pressed="' + x.on + '"><i></i><span>' + wkN(x.mon) + ' · ' + rng(x.mon) + '<small>' + stH(x) + '</small></span></button>').join('') + '</div>', 'dkp') +
+    (F.length ? fsH(T('status'), '<div class="sl">' + F.map(x => siH('data-wf="' + x[0] + '"', WF === x[0], x[1], x[3], x[2])).join('') + '</div>', 'dkp') : '') +
     (L && (L.log || []).length ? fsH(T('history'), '<div class="hl2">' + L.log.slice().reverse().map(x => '<div><b>' + (x.st === 'draft' && !x.note ? T('listStarted') : lsTx(x.st)) + '</b><span>' + esc(x.by) + ' · ' + at(x.at) + '</span>' + (x.note ? '<span>“' + esc(x.note) + '”</span>' : '') + '</div>').join('') + '</div>') : '');
-  const st = L ? listSt(L) : '', ed = !!L && canEditL(L), byN = (a, b) => (a.n || '').localeCompare(b.n || ''), Ls = L ? lLines(L).filter(l => l.q > 0).sort(byN) : [], Ns = L ? lLines(L).filter(noL).sort((a, b) => (a.no.r === 'way') - (b.no.r === 'way') || byN(a, b)) : [], last = L ? (L.log || []).slice(-1)[0] : null, back = L ? (L.log || []).slice().reverse().find(x => x.note) : null;
-  const A = [];
-  if (ed && Ls.length) A.push('<button type="button" class="btn dang" id="wClear">' + ic('trash', 18) + T('clearList') + '</button>');
-  if (L && ['draft', 'back_staff', 'sent', 'back_mgr'].includes(L.st)) A.push('<button type="button" class="btn pri" data-mv="approved">' + ic('ok', 18) + T('approve') + '</button>');
-  if (L && canReopen(L)) A.push('<button type="button" class="btn pri" id="wReopen">' + ic('undo', 18) + T('reopen') + '</button>');
-  const lateNow = !!k && now > du[k], pcs = Ls.reduce((t, l) => t + (l.q || 0), 0);
-  let h = headH(T('week') + (L ? '<span class="tg ' + (LSTC[st] || 'mut') + '"><i></i>' + lsTx(st) + '</span>' : ''), [outM(), ['cal', T('weekOf'), dmy2(mon)], last ? ['user', T('by'), esc(last.by) + ' · ' + at(last.at)] : null, k ? ['clock', T(k === 's' ? 'dueStaff' : k === 'm' ? 'dueMgr' : 'dueLee'), (lateNow ? '<span class="red">' : '') + dueTx(du[k], km) + (lateNow ? ' · ' + T('late') + '</span>' : ''), 'pho'] : null], A.join('')) +
-    heroH([
-      {i: 'list', l: T('inList2'), v: nf(Ls.length), u: T('products'), s: L ? '<b>' + nf(pcs) + '</b> ' + T('pcsTot') : T('noList')},
-      {i: 'target', l: T('listSt'), v: L ? lsTx(st) : T('notStarted'), tx: true, s: last ? (last.st === 'draft' && !last.note ? T('listStarted') : lsTx(last.st)) + ' · ' + esc(last.by) + ' · ' + at(last.at) : T('noList')},
-      {i: 'clock', l: k ? T(k === 's' ? 'dueStaff' : k === 'm' ? 'dueMgr' : 'dueLee') : T('nextDue'), v: k ? dueTx(du[k], km) : '–', tx: true, red: lateNow, s: k ? (lateNow ? '<span class="warn">' + T('late') + '</span>' : durTx(du[k] - now)) : T('noDue')}]);
+  /* the four steps: done (who and when), now (the deadline, red when late) and later */
+  const lg = z => L ? (L.log || []).slice().reverse().find(x => x.st === z) : null, by = z => { const x = lg(z); return x ? '<span>' + esc(x.by) + '</span> <span>' + dm(ymd(x.at)) + ' ' + hm(x.at) + '</span>' : '' }, dt = t => { const x = dueTx(t, km).split(' '), h = x.pop(); return '<span>' + x.join(' ') + '</span> <span>' + h + '</span>' };
+  const node = (c, n, name, sub) => '<div class="' + c + '"><i>' + (c === 'ok' ? ic('ok', 17) : c === 'late' ? '!' : n) + '</i><b>' + name + '</b><span>' + sub + '</span></div>', due = t => now > t ? ['late', '<span>' + T('late') + '</span> ' + dt(t)] : ['on', dt(t)];
+  const mgrT = k === 'm', sOpen = k === 's' || L && (L.st === 'back_staff' || L.st === 'draft' && now <= du.s), S1 = sOpen ? due(du.s) : ['ok', L && L.st === 'draft' ? dt(du.s) : by('sent') || dt(du.s)], S2 = mgrT ? due(du.m) : k === 's' ? ['', dt(du.m)] : ['ok', by('approved')], S3 = k === 'l' ? due(du.l) : k ? ['', dt(du.l)] : st === 'none' ? ['late', lsTx('none')] : ['ok', by('ordered')], S4 = st === 'received' ? ['ok', ''] : st === 'ordered' ? ['on', nf(A.filter(x => x.g === 'got').length) + ' / ' + nf(Ls.length)] : ['', ''];
+  const steps = '<div class="wst">' + node(S1[0], 1, T('stepStaff'), S1[1]) + node(S2[0], 2, T('stepMgr'), S2[1]) + node(S3[0], 3, T('stepLee'), S3[1]) + node(S4[0], 4, lsTx('received'), S4[1]) + '</div>';
+  const act = L && ['draft', 'back_staff', 'sent', 'back_mgr'].includes(L.st) && Ls.length ? '<button type="button" class="btn pri" data-mv="approved">' + ic('ok', 18) + T('approve') + '</button>' : '';
+  let h = headH(T('week'), [['cal', wkN(mon), rng(mon), WK.length > 1 ? 'dkp' : '']], act) +
+    (WK.length > 1 ? '<div class="wkw" style="--n:' + (WK.length === 2 || WK.length === 4 ? 2 : 3) + '">' + WK.map(x => '<button type="button" data-lo="' + esc(x.id) + '" aria-pressed="' + x.on + '"><b>' + wkN(x.mon) + '</b><span>' + rng(x.mon) + '</span><small class="' + (LSTC[x.st] || 'mut') + '">' + stH(x) + '</small></button>').join('') + '</div>' : '') + steps;
   if (back && /back/.test(L.st)) h += '<div class="note">' + ic('warn') + '<span><b>' + lsTx(L.st) + '</b> · ' + esc(back.by) + ': “' + esc(back.note) + '”</span></div>';
-  h += lhH(T('prodsH'), L ? Ls.length + Ns.length : null) + '<div class="list">' + (Ls.length + Ns.length ? lineT(L, Ns.concat(Ls), ed) : '<div class="emp">' + ic('list', 28) + '<b>' + T(L ? 'nothing' : 'noList') + '</b>' + (L ? '' : T('dueStaff') + ' ' + dueTx(du.s, km)) + '</div>') + '</div>';
-  $('#main').innerHTML = layH(panel, h, 'pe');
+  if (F.length) h += '<div class="wkf" style="--n:' + F.length + '">' + F.map(x => '<button type="button" class="' + x[2] + '" data-wf="' + x[0] + '" aria-pressed="' + (WF === x[0]) + '"><em>' + nf(x[3]) + '</em><span>' + x[1] + '</span></button>').join('') + '</div>';
+  const add = c => '<a class="' + c + '" href="#low">' + ic('plus', 16) + T('addProds') + '</a>', open = !L || ed;
+  if (A.length) h += '<div class="lh"><h3>' + T('prodsH') + '<em>' + nf(show.length) + ' · ' + nf(pcs) + ' ' + T('pcs') + '</em></h3><div class="wkr">' + (ed ? add('lkb') : '') + (ed && Ls.length ? '<button type="button" class="lkb dang" id="wClear">' + ic('trash', 16) + T('clearList') + '</button>' : '') + (canReopen(L) ? '<button type="button" class="lkb" id="wReopen">' + ic('undo', 16) + T('reopen') + '</button>' : '') + '</div></div><div class="tw wkl">' + show.map(x => lineC(L, x.l, ed, x.S)).join('') + '</div>';
+  else h += '<div class="list"><div class="emp">' + ic('list', 28) + '<b>' + T(open ? 'noProds' : 'nothing') + '</b>' + (open ? add('btn pri') : '') + '</div></div>';
+  $('#main').innerHTML = layH(panel, h, 'pe wkp' + (L && (L.log || []).length ? '' : ' nl'));
 }
 /* staff: their urgent requests to Lee */
 let UF = '';
@@ -965,7 +1001,8 @@ function renderUrg() {
 }
 $('#main').addEventListener('click', async e => {
   if (tab !== 'week') return;
-  const o = e.target.closest('[data-lo]'); if (o) { openL = o.dataset.lo; return renderWeek() }
+  const o = e.target.closest('[data-lo]'); if (o) { openL = o.dataset.lo; WF = ''; return renderWeek() }
+  const wf = e.target.closest('[data-wf]'); if (wf) { WF = wf.dataset.wf; return renderWeek() }
   const L = curL(); if (!L) return;
   if (e.target.closest('#wClear') && can('sh.approve')) { box('<h3>' + T('clearList') + '</h3><p class="hint">' + T('clearAsk') + '</p><div class="dact"><button type="button" class="btn" data-close>' + T('cancel') + '</button><button type="button" class="btn dang" id="wClearOk">' + T('clearList') + '</button></div>');
     $('#wClearOk').addEventListener('click', async () => { closeBox(); const now = Date.now(), kp = {}; lLines(L).filter(inOrdL).forEach(l => { kp[l.pid] = l }); L.lines = kp; L.upd = now; L.log = (L.log || []).concat([{st: L.st, by: ME.name, at: now, note: T('clearList')}]); later(); try { await fdb.collection('shoplists').doc(L.id).set(JSON.parse(JSON.stringify(L))) } catch (er) { dErr(er) } }); return }
@@ -976,12 +1013,18 @@ $('#main').addEventListener('click', async e => {
       free.forEach(l => { ch.lines[l.pid] = {oid: null, q2: null}; l.oid = null; l.q2 = null }); Object.assign(L, ch, {lines: L.lines}); later();
       try { await fdb.collection('shoplists').doc(L.id).set(ch, {merge: true}); toast(T('reopened')) } catch (er) { dErr(er) } }); return }
   const rm = e.target.closest('[data-rm]'); if (rm) { rm.disabled = true; if (await setLine(L, +rm.dataset.rm, 0) !== false) toast(T('removedT')); return }
-  const d = e.target.closest('[data-ld]'); if (d) { const pid = +d.closest('[data-lp]').dataset.lp, l = L.lines[pid]; return setLine(L, pid, capQ(pid, Math.max(0, (l.q || 0) + +d.dataset.ld), l.q)) }
+  /* − and + go by the carton, like in the order window; − stops at one carton (Remove takes the product out) */
+  const d = e.target.closest('[data-ld]'); if (d) { const pid = +d.closest('[data-lp]').dataset.lp, l = L.lines[pid], k = l.k > 1 ? l.k : 1, q = l.q || 0; return setLine(L, pid, capQ(pid, +d.dataset.ld > 0 ? (Math.floor(q / k) + 1) * k : Math.max(Math.min(q, k), (Math.ceil(q / k) - 1) * k), q)) }
+  const nt = e.target.closest('[data-nt]'); if (nt) { WN.add(+nt.dataset.nt); renderWeek(); const i = $('#ln_' + nt.dataset.nt); if (i) i.focus(); return }
   const m = e.target.closest('[data-mv]'); if (m) { const st = m.dataset.mv; let note = '';
     if (!lLines(L).some(l => l.q > 0)) return toast(T('emptyList'), true);
+    openL = L.id;   /* stay on this list, so the manager sees that it went to Lee */
     if (st === 'approved' && lLines(L).filter(l => l.q > 0).every(inOrdL)) return moveL(L, 'ordered', T('allOrdered'));
     return moveL(L, st, note) }
+  /* a press on the product opens the order window: its sales, stock and the number */
+  const lp = e.target.closest('[data-lp]'); if (lp && !e.target.closest('button,input,a')) { pdaList = [...document.querySelectorAll('.wkl [data-lp]')].map(x => +x.dataset.lp).filter(rowOf); if (rowOf(+lp.dataset.lp)) openProd(+lp.dataset.lp, true) }
 });
+$('#main').addEventListener('focusin', e => { if (e.target.dataset.lq) e.target.select() });
 $('#main').addEventListener('change', e => {
   if (tab !== 'week') return; const L = curL(); if (!L) return;
   if (e.target.dataset.lq) { const pid = +e.target.dataset.lq, q = capQ(pid, Math.max(0, Math.round(+e.target.value || 0)), (L.lines[pid] || {}).q); e.target.value = q; setLine(L, pid, q) }
