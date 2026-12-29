@@ -729,7 +729,6 @@ h1,.gh h3,.sb b.l{font-weight:700}
 .nx-tabs a:hover{color:var(--nI)}
 .nx-tabs a[aria-current]{border-color:var(--nTl);color:var(--nI)}
 .nx-tabs a span{margin-left:6px;font-size:13px;font-weight:500;color:var(--nM)}
-.nx-td h2{margin:0;font-size:20px;font-weight:700;line-height:1.4;color:var(--nI)}
 /* search, company, order, status */
 .nx-tools{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px}
 .nx-tools .qs{flex:0 1 300px}.nx-tools .sel{flex:0 1 220px}
@@ -784,22 +783,6 @@ h1,.gh h3,.sb b.l{font-weight:700}
 .nx-fg{display:flex;align-items:baseline;gap:5px;margin-bottom:6px;white-space:nowrap}
 .nx-fg b{display:inline!important}.nx-fg span,.nx-fg em{font-size:13px;color:var(--nM);font-style:normal}
 .nx-fg em{margin-left:auto;font-weight:700}
-/* rewards: what to do first */
-.nx-td{margin-bottom:28px}
-.nx-td>div:first-child{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
-.nx-td>div:first-child span{font-size:13px;color:var(--nM)}
-.nx-tdl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.nx-tc{display:flex;flex-direction:column;gap:12px;padding:18px 20px;border:1px solid var(--nL);border-radius:16px;background:#fff}
-.nx-tc>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.nx-tc>div:last-child{margin-top:auto}
-.nx-tc>div>b{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
-.nx-tag{padding:4px 10px;border-radius:99px;font-size:13px;font-weight:700;line-height:1.4}
-.nx-tag.r{background:var(--nRs);color:var(--nRi)}.nx-tag.a{background:var(--nAs);color:var(--nAi)}.nx-tag.q{background:var(--nTs);color:var(--nTi)}
-.nx-tc p{margin:0;font-size:13px;line-height:1.45;color:var(--nM)}
-.nx-tc p b{display:block;font-size:15px;color:var(--nI)}
-.nx-tc div p{color:var(--nI);overflow-wrap:anywhere}
-.nx-tc .btn{flex:none}
-.nx-td .more{margin-top:12px;border:0;border-radius:12px;color:var(--nTi)}
 /* rewards: the four steps */
 .nx-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px;border:1px solid var(--nL);border-radius:16px;background:#fff;overflow:hidden}
 .nx-st{display:block;padding:17px 24px;border:0;border-left:1px solid var(--nL);background:#fff;color:var(--nI);text-align:left}
@@ -828,7 +811,6 @@ h1,.gh h3,.sb b.l{font-weight:700}
 @media(min-width:1101px){.nx-t thead th{position:sticky;top:68px;z-index:3;background:#fff;box-shadow:inset 0 -1px 0 var(--nL)}.nx-t thead th:first-child{border-top-left-radius:15px}.nx-t thead th:last-child{border-top-right-radius:15px}.nx-t thead+tbody tr:first-child>*{border-top:0}}
 @media(max-width:1240px){.nx-tools .qs{flex:1 1 240px}.nx-tools .sel{flex:1 1 180px}.nx-seg{margin-left:0}}
 @media(max-width:1100px){
-  .nx-tdl{gap:12px}
   .nx-key{display:flex}
   /* every scheme and every company is its own card */
   .nx-t,.nx-t tbody{display:block;border:0;background:none}
@@ -855,7 +837,7 @@ h1,.gh h3,.sb b.l{font-weight:700}
   .nx-rew .c-n{grid-column:1;grid-row:1}.nx-rew .c-f{grid-column:1;grid-row:2;font-size:13px}.nx-rew .c-a{grid-column:2;grid-row:1/3}.nx-rew .c-b{grid-column:3;grid-row:1/3;width:auto}.nx-rew .c-s{grid-column:1/-1;grid-row:3;margin-top:6px}
   .nx-t .btn.sm{min-height:44px}
 }
-@media(max-width:860px){.nx-tdl{grid-template-columns:minmax(0,1fr)}.nx-steps{grid-template-columns:minmax(0,1fr)}
+@media(max-width:860px){.nx-steps{grid-template-columns:minmax(0,1fr)}
   .nx-st{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:10px 16px;border-left:0;border-top:1px solid var(--nL)}.nx-st:first-child{border-top:0}
   .nx-st>span{display:grid;grid-template-columns:26px minmax(0,1fr);grid-row:1/3;gap:0 12px;align-items:center;line-height:1.4}.nx-st i{grid-row:1/3}
   .nx-st b{margin:0;font-size:15px;text-align:right}.nx-st small{text-align:right}}
@@ -869,7 +851,6 @@ h1,.gh h3,.sb b.l{font-weight:700}
   .nx-seg{flex:1 1 100%;order:9}.nx-seg:not(.nx-pl) button{flex:1 0 auto;padding:0 8px}
   .nx-sch tbody:not(.nx-e){grid-template-columns:minmax(0,1fr)}
   .nx-seg.nx-pl{flex-wrap:wrap}.nx-seg.nx-pl button{padding:0 10px}
-  .nx-td{margin-bottom:22px}
 }
 .nx-t .emp{height:auto;padding:52px 20px;border:0;text-align:center}.nx-t .emp b{font-size:16px}
 /* one scheme: the same clean look */
@@ -1270,7 +1251,6 @@ b.v:has(+.cc){display:inline!important}.cc span{user-select:text}.nx-ol .cc,.sod
     <div class="nx">
       <header class="hd"><div><h1>Rewards</h1><span class="km">រង្វាន់ត្រូវទទួលពីក្រុមហ៊ុន</span></div><div class="r"><button type="button" class="btn" id="rXls"><svg class="i"><use href="#i-down"/></svg>Excel</button></div></header>
       <nav class="nx-tabs" data-pt aria-label="Scheme pages"></nav>
-      <div id="rTodo" hidden></div>
       <div class="nx-steps" id="rKp" hidden></div>
       <div class="nx-tools" id="rFp">
         <div class="qs"><svg class="i"><use href="#i-search"/></svg><input type="search" id="rQ" placeholder="Scheme, slip, CN no." aria-label="Search rewards" autocomplete="off"></div>
@@ -2794,16 +2774,15 @@ function saveX(wb, name) { const u = URL.createObjectURL(new Blob([XLSX.write(wb
 const fname = s => String(s || '').replace(/[^\wក-៿.-]+/g, '_').replace(/^_+|_+$/g, '');
 
 /* ============================ page: rewards ============================ */
-const G = {q: '', st: 'due', sup: '', so: 'big', pick: false, all: false};
+const G = {q: '', st: 'due', sup: '', so: 'big', pick: false};
 const RST = [['mine', 'Waiting for you'], ['due', 'To collect'], ['claim', 'Claimed'], ['wait', 'Waiting to confirm'], ['back', 'Sent back'], ['got', 'Completed'], ['check', 'To check'], ['later', 'Not finished yet'], ['lost', 'Lost or closed'], ['all', 'All rewards']];
 /* a user who only confirms sees only the records for that: waiting for them, sent back, completed */
 const rstL = () => RST.filter(k => onlyOk() ? ['mine', 'back', 'got'].includes(k[0]) : k[0] !== 'mine' || can('sc.ok'));
 const inR = (x, k) => k === 'all' || (k === 'mine' ? isMine(x) : k === 'later' ? ['run', 'won', 'next', 'nodata', 'inv'].includes(x.st) : k === 'lost' ? x.st === 'lost' || x.st === 'no' : x.st === k);
-/* free = every reward, without the search and the company */
 /* the claims of a campaign are on its own page. A user without that page (Accounting) confirms them here */
 const rwS = s => !isPm(s) || !ACC.has('camp');
-function rRows(free) {
-  const q = free ? '' : norm(G.q), L = [], oo = onlyOk(); all().filter(rwS).forEach(s => { if (!free && G.sup && (s.sup || '-') !== G.sup) return; const o = calcS(s); slots(o).forEach(x => { const g = x.got || {};
+function rRows() {
+  const q = norm(G.q), L = [], oo = onlyOk(); all().filter(rwS).forEach(s => { if (G.sup && (s.sup || '-') !== G.sup) return; const o = calcS(s); slots(o).forEach(x => { const g = x.got || {};
     if (oo && !(isMine(x) || ((x.st === 'back' || x.st === 'got') && g.h !== 'Goods'))) return;
     if (!q || norm([s.n, s.sup, x.b.n, x.b.g, g.n, g.iv, g.dn].join(' ')).includes(q)) L.push({s, o, x, st: x.st, to: x.od ? x.od.d : x.m ? x.m.b : s.to}) }) });
   const t = y => G.st === 'got' || G.st === 'back' ? -((y.x.got || {}).ct || 0) : G.st === 'mine' || G.st === 'wait' ? (y.x.got || {}).at || 0 : 0, d = y => G.st === 'claim' && y.x.cl ? y.x.cl.d || '' : y.to;
@@ -2817,24 +2796,10 @@ function btOf(x) {
 }
 const rBtn = (s, x, bt, c) => '<button type="button" class="btn' + c + '" data-s="' + esc(s.id) + '" data-cell="' + esc(x.key) + '" data-a="' + bt[2] + '">' + bt[0] + '</button>';
 const rAmtH = x => { const g = x.got, st = x.st; return g && st !== 'no' ? gotTx(x) : isGift(x.b) ? esc(giftTx(x.b)) : st === 'no' ? '<s style="color:#98a2b3">' + usx(rAmt(x)) + '</s>' : usx(rAmt(x)) };
-/* what this user has to do now: confirm, fix, collect late money, add a photo, answer a condition */
-const TDS = 3;
-function todoH() {
-  const get = can('sc.get'), k = x => isMine(x) ? 0 : !get ? -1 : x.st === 'back' ? 1 : x.late ? 2 : x.miss ? 3 : x.st === 'check' ? 4 : -1;
-  const L = onlyOk() ? [] : rRows(true).map(y => Object.assign({k: k(y.x)}, y)).filter(y => y.k >= 0).sort((a, b) => a.k - b.k || a.to.localeCompare(b.to) || a.s.n.localeCompare(b.s.n));
-  if (!L.length) return '';
-  return '<section class="nx-td"><div><h2>Do these first</h2><span>' + pl(L.length, 'reward') + (L.length === 1 ? ' needs you' : ' need you') + '</span></div><div class="nx-tdl">' + (G.all ? L : L.slice(0, TDS)).map(({s, x, k}) => {
-    const g = x.got || {}, c = x.cl || {}, bt = btOf(x), late = k === 2 ? daysBetween(c.d, today()) : 0;
-    const tag = [['q', 'Waiting for you'], ['r', 'Sent back'], ['r', pl(late, 'day') + ' late'], ['a', MISS[x.miss] || ''], ['q', 'To check']][k];
-    const nt = k === 0 ? [esc(g.h || ''), g.h !== 'Goods' && esc(g.n || ''), 'recorded by ' + esc(g.by || '')] : k === 1 ? [esc(g.why || ''), esc(g.cb || '')] : k === 2 ? ['Pay date ' + dY(c.d), esc(c.h || '')] : k === 3 ? [g.d ? dY(g.d) : '', esc(g.h || '')] : ['Only if: ' + esc(x.b.c || 'another condition')];
-    return '<article class="nx-tc"><div><span class="nx-tag ' + tag[0] + '">' + tag[1] + '</span><b>' + rAmtH(x) + '</b></div><p><b>' + esc(x.b.n || 'Reward') + (x.rest ? ' (rest)' : '') + '</b>' + esc(s.n) + ' · ' + esc(perP(s, x)) + '</p><div><p>' + nt.filter(Boolean).join(' · ') + '</p>' + (bt ? rBtn(s, x, bt, ' pri') : '') + '</div></article>' }).join('') + '</div>' +
-    (L.length > TDS ? '<button type="button" class="more" data-tdm>' + (G.all ? 'Show less' : 'Show all ' + L.length) + '</button>' : '') + '</section>';
-}
 function renderRewards() {
   if (!G.pick) G.st = onlyOk() ? 'mine' : G.st === 'mine' ? 'due' : G.st;
   if (!rstL().some(k => k[0] === G.st)) G.st = rstL()[0][0];
   const A = rRows(), L = A.filter(x => inR(x.x, G.st)), N = k => A.filter(y => inR(y.x, k)); pgTabs();
-  const td = todoH(); $('#rTodo').hidden = !td; $('#rTodo').innerHTML = td;
   $('#rSup').innerHTML = supOpts(all().filter(rwS), G.sup); $('#rSupW').classList.toggle('on', !!G.sup);
   /* the four steps of a reward */
   const FOUR = onlyOk() ? [] : ['due', 'claim', 'wait', 'got'], late = A.filter(y => y.x.late).length, miss = A.filter(y => y.x.miss).length;
@@ -2859,7 +2824,6 @@ function renderRewards() {
   const GL = [...M.values()], nm = (a, b) => a.s.n.localeCompare(b.s.n); if (G.so !== 'old') GL.sort((a, b) => (G.so === 'big' ? b.t - a.t : 0) || nm(a, b));
   $('#rTbl').innerHTML = head + GL.map(m => '<tbody><tr class="nx-gh"><th scope="rowgroup" class="c-n">' + (ACC.has(isPm(m.s) ? 'camp' : 'list') ? '<a href="#s/' + esc(m.s.id) + '" style="color:inherit;text-decoration:none">' + esc(m.s.n) + '</a>' : esc(m.s.n)) + '<small>' + esc(m.s.sup || amtTx(m.L[0].x.b) + (m.L.length > 1 && m.L[0].x.b.t === 'fix' ? ' each' : '')) + '</small></th><td class="c-f"><small style="margin:0">' + pl(m.L.length, 'reward') + '</small></td><td class="c-a n' + (m.t < .005 ? ' z' : '') + '">' + usx(m.t) + '</td>' + (stC ? '<td class="c-s"></td>' : '') + '<td class="c-b"></td></tr>' + m.L.map(row).join('') + '</tbody>').join('');
 }
-$('#rTodo').addEventListener('click', e => { if (e.target.closest('[data-tdm]')) { G.all = !G.all; return renderRewards() } const b = e.target.closest('[data-cell]'); if (b) claim(SCH.get(b.dataset.s), b.dataset.cell, b.dataset.a) });
 $('#rKp').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b) { G.st = b.dataset.st; G.pick = true; renderRewards() } });
 $('#rSt').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b) { G.st = b.dataset.st; G.pick = true; renderRewards() } });
 $('#rSup').addEventListener('change', e => { G.sup = e.target.value; renderRewards() });
