@@ -407,23 +407,6 @@ details.demo .chips{margin-top:10px}
 .tg:checked::after{left:21px}
 .danger .card-b{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .danger p{margin:2px 0 0;font-size:13px;color:var(--mut)}
-/* storage used (General Manager only) */
-.sto-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.sto-h b{font-size:24px;line-height:1.2;letter-spacing:-.01em}
-.sto-h span{font-size:15px;font-weight:700;color:var(--mut)}
-.track.sto{height:10px;margin-top:10px}
-.track.sto div{background:var(--ok)}
-.track.sto.wn div{background:var(--wn)}
-.track.sto.bad div{background:var(--bad)}
-.sto-n{margin:8px 0 0;font-size:13px;color:var(--mut)}
-.sto-n.err{color:var(--bad);font-weight:700}
-.sto-l{margin-top:14px;border-top:1px solid var(--line)}
-.sto-l h3{margin:12px 0 2px;font-size:13px;color:var(--ink2)}
-.sto-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0;border-bottom:1px solid var(--line2);font-size:13px}
-.sto-r b{font-weight:700;color:var(--ink2);overflow-wrap:anywhere}
-.sto-r span{color:var(--mut);text-align:right;white-space:nowrap}
-.sto-r .track{grid-column:1/-1;height:4px;margin-top:4px}
-.sto-r .track div{background:var(--d)}
 /* count list from the POS */
 .pos-st{margin:0;font-size:13px;color:var(--ink2)}
 .pos-st.err{color:var(--bad);font-weight:700}
@@ -930,21 +913,7 @@ body.rmode .app{display:none}
 .sx-sws .sw{align-items:center;padding:20px 0;font-size:16px;border-bottom:1px solid var(--ln2)}
 .sx-sws .sw:last-child{border-bottom:0}
 .sx-sws .sw span{font-size:14.5px;line-height:1.5;margin-top:4px}
-/* storage and account */
-.sx-sto{padding:24px}
-#stoCard .sto-h{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px}
-#stoCard .sto-h b{font-size:32px;font-weight:800;letter-spacing:-.02em}
-#stoCard .sto-h span{font-size:16px}
-.sto-b{height:28px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;font-size:13.5px!important;font-weight:800!important;background:var(--ok2);color:var(--ok)!important}
-.sto-b.wn{background:var(--wn2);color:var(--wn)!important}.sto-b.bad{background:var(--bad2);color:var(--bad)!important}
-#stoCard .track.sto{height:14px;margin-top:16px;border-radius:999px}
-#stoCard .track.sto div{border-radius:999px}
-.sto-scale{display:flex;justify-content:space-between;margin-top:6px;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
-#stoCard .sto-n{margin-top:12px;font-size:14.5px}
-#stoCard .sto-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;margin-top:20px}
-#stoCard .sto-l h3{grid-column:1/-1;margin:16px 0 4px;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
-#stoCard .sto-r{padding:10px 0;font-size:14.5px}
-#stoCard .sto-r .track{height:6px}
+/* account */
 #acctCard .acct{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:16px 20px;padding:22px 24px}
 .sx-av{width:54px;height:54px;border-radius:50%;background:#e4e9f2;color:#344054;display:grid;place-items:center;flex:none;font-size:18px;font-weight:800}
 .sx-at{flex:1 1 280px;min-width:0}
@@ -964,7 +933,6 @@ body.rmode .app{display:none}
   .ov-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:959px){
-  #stoCard .sto-l{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:760px){
   .files.sx-files,.sx-fields{grid-template-columns:minmax(0,1fr)}
@@ -2374,14 +2342,8 @@ header.top{display:none}
 #v-setup .sx-files .dic{border-radius:8px;background:var(--hp2);color:var(--hp-tx,var(--hp)))}
 #v-setup .drop.over{border-color:var(--hp3);background:var(--hp2)}
 #v-setup .badge.req,#v-setup .sx-c.req{background:var(--hp2);color:var(--hp-tx,var(--hp)))}
-/* Storage and account */
-#v-setup .track.sto div{background:var(--hp)}
-#v-setup #stoCard .sto-r .track div{background:var(--hp3)}
-#v-setup #stoCard .sto-l h3::before{content:"";display:inline-block;width:3px;height:12px;margin-right:8px;vertical-align:-1px;background:var(--hp3)}
-#v-setup .track.sto.wn div{background:var(--wn)}#v-setup .track.sto.bad div{background:var(--bad)}
-#v-setup .sto-b{background:var(--hp2);color:var(--hp-tx,var(--hp)))!important}
+/* Account */
 #v-setup .sx-av{background:var(--hp2);color:var(--hp-tx,var(--hp)))}
-#v-setup #stoCard .sto-h b{color:var(--ink)}
 /* laptops */
 @media(max-width:1380px){#v-setup .sx-lay{grid-template-columns:250px minmax(0,1fr)}}
 /* tablets: the menu becomes one row of choices above the page card */
@@ -2534,7 +2496,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:4px;z-index:3
 .tb-ham.on{background:var(--btT);color:var(--btTx)}
 .mode #mCount[aria-pressed=true],#pmC[aria-pressed=true]{background:var(--btT);color:var(--btTx)}
 /* pink line beside section titles */
-.fp h4::before,.wr-fp h4::before,#v-setup .ov-sh b::before,#v-setup .ov-lh .ov-k::before,#v-setup .cl-ch h3::before,#v-setup #stoCard .sto-l h3::before{background:var(--btP)!important}
+.fp h4::before,.wr-fp h4::before,#v-setup .ov-sh b::before,#v-setup .ov-lh .ov-k::before,#v-setup .cl-ch h3::before{background:var(--btP)!important}
 /* Home: bunny beside the greeting, pastel app icons, round cards */
 .home-h{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center}
 .home-h::before{content:"";grid-row:1/span 2;width:58px;height:58px;background:url(img/bunny.png) center/contain no-repeat}
@@ -2660,6 +2622,7 @@ input[type=checkbox],input[type=radio]{accent-color:#344054}
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-5.5h4V20"/></symbol>
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
 <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a6.5 6.5 0 1 1 6.2-8.5h1.900a4.250 4.250 0 1 1 .400 8.500z"/></symbol>
 <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
 <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></symbol>
 <symbol id="i-free" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M8 8.5v7M11 8.5v7M14 8.5v3M17.5 14.5v6M14.5 17.5h6"/></symbol>
@@ -2868,7 +2831,7 @@ input[type=checkbox],input[type=radio]{accent-color:#344054}
             <button type="button" role="tab" id="sxT-list" data-sx="list" aria-controls="stList" aria-selected="true"><span class="ni"><svg class="i"><use href="#i-list"/></svg></span><span class="nt"><b>Count list</b><small id="sxN2"></small></span><i class="sd" id="sxD2"></i></button>
             <button type="button" role="tab" id="sxT-ov" data-sx="ov" aria-controls="stStatus" aria-selected="false" tabindex="-1"><span class="ni"><svg class="i"><use href="#i-target"/></svg></span><span class="nt"><b>Dashboard</b><small id="sxN1"></small></span><i class="sd" id="sxD1"></i></button>
             <button type="button" role="tab" id="sxT-sess" data-sx="sess" aria-controls="stSess" aria-selected="false" tabindex="-1"><span class="ni"><svg class="i"><use href="#i-cal"/></svg></span><span class="nt"><b>Session &amp; scanner</b><small id="sxN3"></small></span></button>
-            <button type="button" role="tab" id="sxT-more" data-sx="more" aria-controls="stMore" aria-selected="false" tabindex="-1"><span class="ni"><svg class="i"><use href="#i-db"/></svg></span><span class="nt"><b id="sxN4t">Storage &amp; account</b><small id="sxN4"></small></span></button>
+            <button type="button" role="tab" id="sxT-more" data-sx="more" aria-controls="stMore" aria-selected="false" tabindex="-1"><span class="ni"><svg class="i"><use href="#i-user"/></svg></span><span class="nt"><b id="sxN4t">Account</b><small id="sxN4"></small></span></button>
           </nav>
           </aside>
           <div class="sx-main">
@@ -2989,18 +2952,8 @@ input[type=checkbox],input[type=radio]{accent-color:#344054}
               </div>
             </section>
 
-            <!-- Storage and account -->
+            <!-- Account -->
             <section class="sx-pane" id="stMore" role="tabpanel" aria-labelledby="sxT-more" hidden>
-              <div class="card sx-card" id="stoCard" hidden>
-                <div class="sx-ch row"><div class="sx-cht"><h3>Storage used <span class="km mut">· ទំហំផ្ទុក</span></h3><p>Free plan: 1 GB for every app of this Firebase project.</p></div><button class="btn" id="stoCheck">Check now</button></div>
-                <div class="sx-sto">
-                  <div class="sto-h"><b id="stoUsed">–</b><span id="stoPct"></span><span class="sto-b" id="stoBadge" hidden></span></div>
-                  <div class="track sto" id="stoTrack"><div id="stoBar"></div></div>
-                  <div class="sto-scale"><span>0</span><span>500 MB</span><span>1 GB</span></div>
-                  <p class="sto-n" id="stoNote"></p>
-                  <div class="sto-l" id="stoList" hidden></div>
-                </div>
-              </div>
               <div class="card sx-card" id="acctCard" hidden>
                 <div class="sx-ch row"><div class="sx-cht"><h3>Account</h3><p>Signed in on this device.</p></div></div>
                 <div class="acct"><span class="sx-av" id="acctAv"></span><div class="sx-at"><b><span id="acctId"></span></b><p>Counts are saved to the cloud and shared by every PDA and computer of this branch.</p></div><button class="btn dang" id="signOut2"><svg class="i"><use href="#i-out"/></svg>Log out</button></div>
@@ -3895,7 +3848,7 @@ function showTab(t) {
   renderAll(); window.scrollTo(0, 0); focusScan();
 }
 $('#nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.tab) { if (b.dataset.sx) sxTab = b.dataset.sx; showTab(b.dataset.tab) } });
-const PAGE = {ov: 'Dashboard', list: 'Count list', sess: 'Session & scanner', more: 'Storage & account'};
+const PAGE = {ov: 'Dashboard', list: 'Count list', sess: 'Session & scanner', more: 'Account'};
 let sxLast = 'list';
 $('#goSetup').addEventListener('click', () => showTab('setup'));
 $('#goFree').addEventListener('click', () => setMode('free'));
@@ -4015,7 +3968,7 @@ $('#hamBtn').addEventListener('click', () => {
     !HAS ? [] : [['low', 'box', 'Low stock', ['app.shop']], ['week', 'receipt', 'Weekly order', ['sh.approve', 'sh.req']], ['dlv', 'truck', 'Deliveries', ['sh.dlv']], ['exp', 'clock', 'Expiry', ['sh.exp']], ['ask', 'user', 'Customer asked', ['sh.ask']]].filter(x => has('app.shop') && x[3].some(has)).map(x => it('shop.html#' + x[0], x[1], x[0] === 'week' && !has('sh.approve') ? 'Urgent' : x[2])),
     !HAS ? [] : [['take', 'cam', 'Take photos'], ['up', 'up', 'Upload'], ['rep', 'chart', 'Progress']].filter(x => has('app.photo') && has('ph.' + x[0])).map(x => it('photos.html#' + x[0], x[1], x[2]))];
   const secs = [['general', 'apps', 'Company', has('set.company') || has('set.branches')], ['users', 'user', 'Users', has('adm.users')], ['roles', 'shield', 'Privileges', has('adm.roles')],
-    ['account', 'key', 'My account', true], ['data', 'db', 'Backup', has('backup') || has('adm.restore')],
+    ['account', 'key', 'My account', true], ['data', 'db', 'Backup', has('backup') || has('adm.restore')], ['storage', 'cloud', 'Storage', !!ME && ME.role === 'gm'],
     ['returns', 'swap', 'Returns settings', has('app.returns') && (has('set.limits') || has('export') || has('adm.import') || has('adm.wipe'))]].filter(x => x[3]);
   const setH = secs.map(x => it('index.html#settings/' + x[0], x[1], x[2])).join(''), gi = i => '<svg class="i"><use href="#i-' + i + '"/></svg>';
   hpEl = document.createElement('div'); hpEl.className = 'hp'; hpEl.setAttribute('role', 'menu');
@@ -4261,9 +4214,6 @@ function renderSetup() {
   $('#rmCount').hidden = !P.count; $('#rmAll').hidden = !P.all;
   $('#dropCount').classList.toggle('has', !!P.count); $('#dropAll').classList.toggle('has', !!P.all);
   renderPos();
-  const gm = CLOUD && !!fdb && !!ME && ME.role === 'gm';
-  $('#stoCard').hidden = !gm;
-  if (gm) { stoWatch(); renderStorage() }
   stRender();
 }
 /* Setup: one section at a time, chosen in the sidebar (a tab bar on tablets and PDAs) */
@@ -4278,12 +4228,12 @@ function sxShow(t, focus) {
   sxHead();
 }
 function sxHead() {
-  const sep = '<span class="sep">·</span>', gm = !$('#stoCard').hidden;
+  const sep = '<span class="sep">·</span>';
   const sub = {
     ov: 'Outlet <b>' + esc(S.settings.branch) + '</b>' + sep + 'Count date <b>' + esc(dmy(S.session.date)) + '</b>' + sep + 'Counter <b>' + esc(S.settings.counter || '–') + '</b>',
     list: 'Manage and prepare the lists of products to count.',
     sess: 'Who counts, where and on which day, and how the scanner behaves on this device.',
-    more: gm ? 'Space used in the cloud, and who is signed in on this device.' : 'Who is signed in on this device.'};
+    more: 'Who is signed in on this device.'};
   $('#sxTitle').textContent = PAGE[sxTab] || 'Count list';
   $('#sxOut').textContent = S.settings.branch;
   $('#sxActs').hidden = sxTab !== 'list';   /* Start new count: Count list only */
@@ -4307,9 +4257,7 @@ function stRender() {
   $('#sxN2').textContent = L ? (L.src === 'pos' ? String(L.file).replace(/^POS · /, '') : L.file) : 'Choose a list';
   $('#sxD2').className = 'sd ' + (L ? 'ok' : 'now');
   $('#sxN3').textContent = br + ' · ' + dmy(S.session.date);
-  const gm = !$('#stoCard').hidden;
-  $('#sxN4t').textContent = PAGE.more = gm ? 'Storage & account' : 'Account';
-  $('#sxN4').textContent = gm && STO && STO.bytes != null ? fmtB(STO.bytes) + ' of 1 GB' : ME ? ME.name : '';
+  $('#sxN4').textContent = ME ? ME.name : '';
   document.querySelectorAll('#v-setup [data-go]').forEach(x => { x.hidden = !canTab(x.dataset.go) });
   sxSource(sxSrc);
   sxShow(sxTab);
@@ -4395,52 +4343,7 @@ $('#stTpl').addEventListener('click', () => {
   saveFile('Count list template.xlsx', XLSX.write(wb, {type: 'array', bookType: 'xlsx'}));
 });
 
-/* ---------- storage used: how much of the free 1 GB the whole Firebase project uses ----------
-   Measured by the POS sync script (every Sunday 2:00, or Check now) and saved in pos/storage. */
-let STO, stoUnsub = null, stoAsk = false;
 const MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const fmtB = b => b >= 1073741824 ? (b / 1073741824).toFixed(2) + ' GB' : b >= 1048576 ? (b / 1048576).toFixed(b < 10485760 ? 1 : 0) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
-const fmtAt = t => { const d = new Date(t), p = n => String(n).padStart(2, '0'); return WD[d.getDay()] + ' ' + p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear() + ', ' + p(d.getHours()) + ':' + p(d.getMinutes()) };
-function stoWatch() {
-  if (stoUnsub) return;
-  stoUnsub = fdb.collection('pos').doc('storage').onSnapshot(d => { STO = d.exists ? d.data() : null; renderStorage() },
-    e => { STO = {error: e && e.code === 'permission-denied' ? 'This user cannot read pos/storage. Add the Firestore rules for pos (POS sync setup, step 2).' : (e && e.message) || 'Could not load'}; renderStorage() });
-}
-function renderStorage() {
-  const s = STO, lim = (s && s.limit) || 1073741824, has = !!s && s.bytes != null, run = !!s && !!s.running;
-  const pct = has ? s.bytes / lim * 100 : 0;
-  $('#stoUsed').textContent = has ? fmtB(s.bytes) + ' of 1 GB' : STO === undefined ? 'Loading…' : 'Not checked yet';
-  $('#stoPct').textContent = has ? '(' + (pct > 0 && pct < 1 ? '<1' : Math.round(pct)) + '%)' : '';
-  $('#stoBar').style.width = Math.min(100, has ? Math.max(pct, .5) : 0) + '%';
-  $('#stoTrack').className = 'track sto' + (pct >= 90 ? ' bad' : pct >= 70 ? ' wn' : '');
-  const bd = $('#stoBadge'); bd.hidden = !has; bd.className = 'sto-b' + (pct >= 90 ? ' bad' : pct >= 70 ? ' wn' : '');
-  bd.textContent = pct >= 90 ? 'Almost full' : pct >= 70 ? 'Getting full' : 'Healthy · ' + fmtB(Math.max(0, lim - (s && s.bytes || 0))) + ' free';
-  const n = $('#stoNote');
-  n.className = 'sto-n' + (s && s.error && !run ? ' err' : '');
-  n.textContent = run ? 'Checking every collection… this takes 1–3 minutes. The numbers update by themselves.'
-    : s && s.error ? s.error
-    : has ? 'Checked ' + fmtAt(s.at) + ' · ' + (s.docs || 0).toLocaleString() + ' documents · all apps in this Firebase project, indexes included (about). Free plan limit: 1 GB.'
-    : STO === undefined ? '' : 'Press Check now to measure. It takes 1–3 minutes and also runs every Sunday at 2:00.';
-  if (has) $('#sxN4').textContent = fmtB(s.bytes) + ' of 1 GB';   /* Setup menu line */
-  const b = $('#stoCheck'); b.disabled = run || stoAsk; b.textContent = run || stoAsk ? 'Checking…' : 'Check now';
-  let g = [];
-  try { g = has && s.g ? JSON.parse(s.g) : [] } catch (e) {}
-  const top = g.slice(0, 8), rest = g.slice(8), tot = has ? s.bytes || 1 : 1;
-  if (rest.length) top.push({k: 'Other (' + rest.length + ' collections)', d: rest.reduce((a, x) => a + x.d, 0), b: rest.reduce((a, x) => a + x.b, 0)});
-  $('#stoList').hidden = !top.length;
-  $('#stoList').innerHTML = top.length ? '<h3>Biggest collections</h3>' + top.map(x => '<div class="sto-r"><b>' + esc(x.k.split('/').join(' › ')) + '</b><span>' + fmtB(x.b) + ' · ' + x.d.toLocaleString() + ' docs</span><div class="track"><div style="width:' + Math.max(1, x.b / tot * 100).toFixed(1) + '%"></div></div></div>').join('') : '';
-}
-$('#stoCheck').addEventListener('click', async () => {
-  if (!POS_SYNC_URL) { toast('Add the POS sync web-app URL (POS_SYNC_URL) to this app first', true); return }
-  stoAsk = true; renderStorage();
-  try {
-    const idToken = await firebase.auth().currentUser.getIdToken();
-    const r = await (await fetch(POS_SYNC_URL, {method: 'POST', body: JSON.stringify({idToken, what: 'storage'})})).json();
-    if (!r.ok) throw new Error(r.error || 'Could not start the check');
-    toast(r.started ? 'Checking storage · about 1–3 minutes' : r.note || 'A check is already running');
-  } catch (e) { toast(e.message || 'Could not reach the POS sync script', true) }
-  stoAsk = false; renderStorage();
-});
 /* ---------- POS (HangPopok): products, stock per outlet and sales, kept in Firestore by the POS sync script ----------
    pos/meta · pos/prod_0000… · pos/stock_<outlet> · pos/sales. Names and pictures of any barcode, system stock,
    and count lists made from the POS: Today's list (ABC cycle count), saved plans, whole outlet. */

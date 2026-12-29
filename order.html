@@ -857,6 +857,7 @@ table.lsx tr.lsL .sll{border:1px solid var(--ln);border-radius:12px;overflow:hid
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-5.5h4V20"/></symbol>
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
 <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a6.5 6.5 0 1 1 6.2-8.5h1.900a4.250 4.250 0 1 1 .400 8.500z"/></symbol>
 <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
 <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></symbol>
 <symbol id="i-free" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M8 8.5v7M11 8.5v7M14 8.5v3M17.5 14.5v6M14.5 17.5h6"/></symbol>
@@ -2129,7 +2130,7 @@ $('#outBtn').addEventListener('click', () => {
 $('#hamBtn').addEventListener('click', () => {
   if (hpEl) return closeHP(); closeDD(); closeOut();
   const it = x => '<a class="hp-i' + (x[3] ? ' on' : '') + '" href="' + x[0] + '">' + ic(x[1]) + '<span>' + x[2] + '</span></a>';
-  const secs = [['general', 'apps', 'Company', can('set.company') || can('set.branches')], ['users', 'user', 'Users', can('adm.users')], ['roles', 'shield', 'Privileges', can('adm.roles')], ['account', 'key', 'My account', true], ['data', 'db', 'Backup', can('backup') || can('adm.restore')]].filter(x => x[3]).map(x => ['index.html#settings/' + x[0], x[1], x[2]]);
+  const secs = [['general', 'apps', 'Company', can('set.company') || can('set.branches')], ['users', 'user', 'Users', can('adm.users')], ['roles', 'shield', 'Privileges', can('adm.roles')], ['account', 'key', 'My account', true], ['data', 'db', 'Backup', can('backup') || can('adm.restore')], ['storage', 'cloud', 'Storage', !!ME && ME.role === 'gm']].filter(x => x[3]).map(x => ['index.html#settings/' + x[0], x[1], x[2]]);
   hpEl = document.createElement('div'); hpEl.className = 'hp'; hpEl.setAttribute('role', 'menu');
   hpEl.innerHTML = '<div class="hp-sec hp-nav">' + foldMenu([{html: it(['index.html#home', 'home', 'Home'])}].concat(nav().map(m => ({k: m[0], ic: ic(m[1]), l: m[2], items: m[4].map(it).join(''), on: m[0] === 'od'})),
       [{k: 'set', ic: ic('set'), l: 'Settings', items: secs.map(it).join('')}])) + '</div><div class="hp-sec hp-flat"><div class="hp-lb">Settings</div><div class="hp-grid">' + secs.map(it).join('') + '</div></div>' +
