@@ -2260,7 +2260,7 @@ function campRows() { const q = norm(CF.q); return all().filter(s => isPm(s) && 
 function renderCamp() {
   const C = all().filter(isPm), A = campRows(), ed = can('sc.edit'); $('#cNew').hidden = !ed; $('#cXls').hidden = !C.length; pgTabs();
   if (CF.st && !A.some(x => x.k === CF.st) && !CF.q) CF.st = '';
-  const kc = (n, k, late) => { const g = CG.find(x => x[0] === k), M = A.filter(x => x.k === k), gd = M.some(x => x.m.g.length); return '<button type="button" class="nx-st" data-cst="' + k + '" aria-pressed="' + (CF.st === k) + '"><span><i>' + n + '</i>' + g[1] + '<span class="km">' + g[2] + '</span></span><b>' + usx(sumA(M, x => x.m.usd)) + (gd ? ' + goods' : '') + '</b><small' + (late ? ' class="r"' : '') + '>' + pl(M.length, 'campaign') + (late ? ' · ' + late + ' late' : '') + '</small></button>' };
+  const kc = (n, k, late) => { const g = CG.find(x => x[0] === k), M = A.filter(x => x.k === k), gd = M.some(x => x.m.g.length); return '<button type="button" class="nx-st" data-cst="' + k + '" aria-pressed="' + (CF.st === k) + '"><span><i>' + n + '</i>' + g[1] + '<span class="km">' + g[2] + '</span></span><b>' + (gd && sumA(M, x => x.m.usd) < .005 ? 'Free goods' : usx(sumA(M, x => x.m.usd)) + (gd ? ' + goods' : '')) + '</b><small' + (late ? ' class="r"' : '') + '>' + pl(M.length, 'campaign') + (late ? ' · ' + late + ' late' : '') + '</small></button>' };
   $('#cKp').hidden = $('#cTl').hidden = !C.length; $('#cKp').innerHTML = kc(1, 'run') + kc(2, 'due') + kc(3, 'claim', A.filter(x => x.k === 'claim' && x.o.nLate).length) + kc(4, 'got');
   $('#cSup').innerHTML = supOpts(C, CF.sup); $('#cSupW').classList.toggle('on', !!CF.sup);
   const L = CF.st ? A.filter(x => x.k === CF.st) : A;
