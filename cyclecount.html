@@ -3097,8 +3097,10 @@ function rebuild() {
   idxA = buildIndex(P.all ? P.all.items : []);
   mOf = new Map();
   const items = P.count ? P.count.items : [];
+  listPcs(items);
   items.forEach(it => mOf.set(it.bc, mLook(it.bc)));
   idxC = buildIndex(items);
+  foldFree();
 }
 const mst = it => mOf.get(it.bc) || {};
 const nm = it => it.name || mst(it).name || 'No name';
@@ -3507,7 +3509,7 @@ function onScan(raw, manual) {
   if (S.settings.scanOnly && manual) { showAlert('typed', code, null); return }
   if (modeFree()) { scanFree(code); return }
   if (!items().length) { showAlert('nolist', code, mLook(code)); return }
-  const it = lookup(idxC, code);
+  const it = cLook(code);
   if (it) {
     if (modeRec() && needsRec(it)) { startRecount(it, 'UDB'); S.log[S.log.length - 1].auto = true; save(); cloudPut(it.bc) }
     if (modeRec() && !isRec(it)) { showAlert('notrec', code, {name: nm(it), img: imgOf(it), ppc: ppcOf(it)}, it); return }
@@ -3552,7 +3554,7 @@ $('#mFree').addEventListener('click', () => setMode('free'));
 
 /* ---------- free count: scan any product and count it, no count list needed ---------- */
 const modeFree = () => S.settings.mode === 'free';
-const fProd = code => lookup(idxC, code) || mLook(code) || null;
+const fProd = code => { const c = baseBc(code); return lookup(idxC, c) || mLook(c) || null };
 function fItem(bc) {
   const m = fProd(bc); if (m) return m;
   const f = S.free && S.free[bc];
@@ -3565,7 +3567,7 @@ function freeRows(fl) {
   return fl.map(f => {
     const it = fItem(f.fbc), p = ppcOf(it), tot = LK.reduce((s, l) => s + sumL(f.loc[l], p), 0), a = !it.unknown && it.pid != null ? adjOf(it, f) : null;
     const sys = a ? a.sc : !it.unknown && it.sys != null ? it.sys : null;
-    return {f, it, p, tot, sys, a, d: sys == null ? null : q3(tot - sys), inList: !!lookup(idxC, f.fbc), first: f.first || f.at || 0};
+    return {f, it, p, tot, sys, a, d: sys == null ? null : q3(tot - sys), inList: !!cLook(f.fbc), first: f.first || f.at || 0};
   }).sort((a, b) => a.first - b.first);
 }
 function freeOther(r, k, p) {
@@ -3628,8 +3630,9 @@ function renderSheet() {
   setPic($('#sPic'), imgOf(it), nm(it));
   $('#sName').textContent = nm(it);
   const sc = keyOf(SH.code || ''), hit = b => b && sc && (keyOf(b) === sc || strip0(keyOf(b)) === strip0(sc));
+  const kd = kidOf(SH.code || '');
   const chip = b => '<span class="bcc' + (hit(b) ? ' on' : '') + '">' + esc(b) + (hit(b) ? ' ✓' : '') + '</span>';
-  $('#sSub').innerHTML = '<div class="bcs">' + chip(it.bc) + (it.bc2 ? chip(it.bc2) : '') + '</div>' + (grpOf(it) ? '<div>' + esc(grpOf(it)) + '</div>' : '') + (it.unknown ? '<div class="unk">Not in your product files. Check the barcode. · <span class="km">មិនមានក្នុងឯកសារ</span></div>' : '') + (SH.free ? freeOther(r, k, p) : '');
+  $('#sSub').innerHTML = '<div class="bcs">' + chip(it.bc) + (it.bc2 ? chip(it.bc2) : '') + (kd && !hit(it.bc) && !hit(it.bc2) ? '<span class="bcc on">' + esc(kd.bc) + ' ✓' + (kd.x > 1 ? ' <small>= ' + nf0(kd.x) + ' pcs</small>' : '') + '</span>' : '') + '</div>' + (grpOf(it) ? '<div>' + esc(grpOf(it)) + '</div>' : '') + (it.unknown ? '<div class="unk">Not in your product files. Check the barcode. · <span class="km">មិនមានក្នុងឯកសារ</span></div>' : '') + (SH.free ? freeOther(r, k, p) : '');
   $('#sPpc').textContent = p > 1 ? '1 ctn = ' + p + ' pcs' : 'Counted by piece';
   const one = p <= 1;
   $('#lc1').hidden = one; $('#q1').className = 'qty' + (one ? ' one' : '');
@@ -3699,7 +3702,7 @@ function cancelSheet() {
 }
 function scanInSheet(code) {
   if (!SH) return;
-  if (SH.free ? keyOf((fProd(code) || {bc: code}).bc) === keyOf(SH.it.bc) : lookup(idxC, code) === SH.it) { toast('Same product. Enter the quantity. · ផលិតផលដដែល'); return }
+  if (SH.free ? keyOf((fProd(code) || {bc: code}).bc) === keyOf(SH.it.bc) : cLook(code) === SH.it) { toast('Same product. Enter the quantity. · ផលិតផលដដែល'); return }
   beepBad(); toast('Another product was scanned. Save or cancel this one first. · សូមរក្សាទុក ឬបោះបង់សិន', true);
 }
 function nextField(inp) {
@@ -4349,7 +4352,7 @@ const MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oc
 /* ---------- POS (HangPopok): products, stock per outlet and sales, kept in Firestore by the POS sync script ----------
    pos/meta · pos/prod_0000… · pos/stock_<outlet> · pos/sales. Names and pictures of any barcode, system stock,
    and count lists made from the POS: Today's list (ABC cycle count), saved plans, whole outlet. */
-const POSX = {meta: null, prods: null, idx: new Map(), byId: new Map(), groups: [], stock: {}, stockAt: {}, sales: null, err: ''};
+const POSX = {meta: null, prods: null, idx: new Map(), byId: new Map(), kids: new Map(), groups: [], stock: {}, stockAt: {}, sales: null, err: ''};
 const POS_IMG = 'https://s3-ap-southeast-1.amazonaws.com/hangpopok.com/product/';
 const rpHash = () => { const h = location.hash.slice(1); if (!/^review=/.test(h)) return null; const q = new URLSearchParams(h); return {kind: ['today', 'all', 'plan'].includes(q.get('review')) ? q.get('review') : 'today', id: q.get('id') || '', br: q.get('br') || ''} };
 let RP = rpHash(), rpRdy = {br: false, cnt: false};   /* RP: this tab is the count list review page */
@@ -4371,7 +4374,53 @@ function posLook(code) {
   const st = posStock();
   return Object.assign({}, it, {sys: st ? (st[it.pid] != null ? +st[it.pid] : 0) : null});
 }
-const mLook = code => lookup(idxA, code) || posLook(code);
+/* HangPopok has two barcodes for some products: the piece, and the carton (its stock is the same stock, in cartons: 40.125 ctn = 963 pcs).
+   Here they are always one product, the piece: a scan of either barcode opens it, and its stock is in pieces. */
+const kidOf = code => { const k = POSX.prods && lookup(POSX.idx, code); return k && k.bp && POSX.byId.has(k.bp) ? k : null };   /* the carton product of this barcode, or null */
+const baseOf = code => { const k = kidOf(code); return k ? POSX.byId.get(k.bp) : null };
+const baseBc = code => { const b = baseOf(code); return b ? b.bc : code };
+const kidPcs = (q, x) => { const n = +q * (x || 1), i = Math.round(n); return Math.abs(n - i) < 0.05 ? i : q3(n) };   /* 11.41662 ctn of 24 = 274 pcs */
+const mLook = code => { const c = baseBc(code); return lookup(idxA, c) || posLook(c) };
+/* the count list line of a scanned barcode: the same barcode, or the other barcode of the same product */
+function cLook(code) {
+  const it = lookup(idxC, code); if (it || !POSX.prods) return it;
+  const p = lookup(POSX.idx, code), b = p && (p.bp ? POSX.byId.get(p.bp) : p); if (!b) return null;
+  for (const c of [b.bc].concat((POSX.kids.get(b.pid) || []).map(k => k.bc))) { const m = lookup(idxC, c); if (m) return m }
+  return null;
+}
+/* a count list made from a file can hold a carton barcode: compare it in pieces too */
+function listPcs(items) {
+  if (!POSX.prods) return;
+  items.forEach(it => { const k = it.pid != null && POSX.byId.get(it.pid); if (!k || !k.bp || !POSX.byId.has(k.bp)) return; it.pid = k.bp; if (it.sys != null) it.sys = kidPcs(it.sys, k.x) });
+}
+/* Free count: what was saved under a carton barcode goes to its product. RAWF = the free counts exactly as they are in the cloud */
+let RAWF = null; const FOLDED = new Set();
+function foldFree() {
+  if (!POSX.prods || !S || !S.free) return;
+  const live = !!RAWF && !(DAY && S === DAY.S), src = live ? RAWF : S.free, G = new Map();
+  if (live) { FOLDED.forEach(bk => { if (RAWF[bk]) S.free[bk] = RAWF[bk]; else delete S.free[bk]; ADJ.clear() }); FOLDED.clear() }   /* start again from what the cloud has now */
+  Object.keys(src).forEach(key => { const f = src[key], k = f && kidOf(f.fbc || key); if (!k) return; const b = POSX.byId.get(k.bp), bk = (fProd(b.bc) || b).bc; if (bk === key) return; if (!G.has(bk)) G.set(bk, []); G.get(bk).push({key, f, k}) });
+  if (!G.size) return;
+  G.forEach((L, bk) => {
+    const o = src[bk] || null, it = fItem(bk), pb = ppcOf(it), out = {fbc: bk, code: o ? o.code || bk : L[0].f.code || L[0].key, name: nm(it), ppc: pb, first: Math.min(...L.map(x => x.f.first || x.f.at || Date.now()).concat(o && o.first ? [o.first] : [])), at: 0, loc: {U: null, D: null, B: null}, kids: ((o && o.kids) || []).concat(L.map(x => x.key))};
+    const add = (l, e) => { if (!out.loc[l]) out.loc[l] = {e: [], carried: false}; out.loc[l].e.push(e) };
+    if (o) LK.forEach(l => { if (own(o.loc[l])) o.loc[l].e.forEach(e => add(l, e)) });
+    L.forEach(x => LK.forEach(l => { if (!own(x.f.loc[l])) return; x.f.loc[l].e.forEach(e => {
+      const pk = x.f.ppc || x.k.ppc || 1, T = pk > 1 ? e.c * pk + e.p : (e.c + e.p) * (x.k.x || 1), q = pk === pb ? {c: e.c, p: e.p} : pb > 1 ? {c: Math.floor(T / pb), p: T % pb} : {c: 0, p: T};
+      /* the same number typed again by the same person on the other barcode, within 10 minutes: one count, not two */
+      const same = out.loc[l] && out.loc[l].e.find(y => !y.k && y.c === q.c && y.p === q.p && q.c > 0 && (y.by || '') === (e.by || '') && Math.abs(y.t - e.t) < 600000);
+      if (same) { out.loc[l].e[out.loc[l].e.indexOf(same)] = Object.assign({}, same, {t: Math.max(e.t, same.t), k: x.key}); return }
+      add(l, {c: q.c, p: q.p, t: e.t, by: e.by || '', k: x.key});
+    }) }));
+    out.at = Math.max(...L.map(x => x.f.at || 0), (o && o.at) || 0);
+    /* the stock at the last count, in pieces */
+    const ps = L.map(x => { const q = x.f.ps ? x.f.ps : (m => m && m.pid === x.k.pid && m.sys != null ? {q: m.sys, at: x.f.at || 0} : null)(lookup(idxA, x.key)); return q && {q: kidPcs(q.q, x.k.x), at: q.at, tc: tcOf(x.f)} }).concat(o && o.ps ? [{q: +o.ps.q, at: o.ps.at, tc: tcOf(o), o: 1}] : []).filter(Boolean).sort((a, b) => b.tc - a.tc);
+    if (ps.length) { const y = ps.find(z => z.o && z.at === ps[0].at) || ps[0]; out.ps = {q: y.q, at: y.at} }
+    const tk = Object.assign({}, ...L.map(x => x.f.tk || {}), (o && o.tk) || {}); if (Object.keys(tk).length) out.tk = tk;
+    L.forEach(x => { delete S.free[x.key] }); S.free[bk] = out; if (live) FOLDED.add(bk);
+  });
+  ADJ.clear();
+}
 /* group of a list product: lists made before the sync saved group names hold the POS group code (digits); show the name */
 function grpName(it) {
   const g = (it && it.group) || '';
@@ -4412,15 +4461,20 @@ async function posLoadProducts(m) {
       if (!p || !p.c) return;
       const it = {bc: String(p.c), bc2: p.b ? String(p.b) : '', name: p.n || '', group: p.g || '', ppc: p.k || null,
         img: p.m ? (/^https?:/i.test(p.m) ? p.m : base + p.m) : '', pid: p.i, price: +p.p || 0, bp: p.bp || 0, off: !!p.off};
+      if (p.bp) it.x = +p.x || 1;
       its.push(it);
     });
   });
   posSetProds(its, m.prodAt);
-  sset('posProds', {at: m.prodAt, items: its});
+  sset('posProds', {at: m.prodAt, items: its, v: 2});
 }
 function posSetProds(its, at) {
   const byId = new Map();
   its.forEach(it => byId.set(it.pid, it));
+  /* carton barcodes of every product; a product without a pack size in its name takes it from its carton barcode */
+  POSX.kids = new Map();
+  its.forEach(it => { if (!it.bp || !byId.has(it.bp)) return; if (!POSX.kids.has(it.bp)) POSX.kids.set(it.bp, []); POSX.kids.get(it.bp).push(it) });
+  POSX.kids.forEach((L, id) => { const b = byId.get(id), x = Math.max(1, ...L.filter(k => !k.off && !/^\s*(promo|delivery)/i.test(k.name)).map(k => k.x || 1)); if (!b.ppc && x > 1 && Number.isInteger(x)) b.ppc = x });
   POSX.prods = its; POSX.byId = byId; POSX.idx = buildIndex(its);
   POSX.groups = [...new Set(its.filter(x => !x.bp && !x.off).map(x => x.group || ''))].sort((a, b) => a.localeCompare(b));
   posProdAt = at; posCache = null;
@@ -4431,7 +4485,7 @@ let posDev = null;
 async function posFromDevice() {
   try {
     const [p, s] = await Promise.all([sget('posProds'), sget('posSales')]);
-    if (p && Array.isArray(p.items) && p.items.length && !POSX.prods) posSetProds(p.items, p.at);
+    if (p && p.v === 2 && Array.isArray(p.items) && p.items.length && !POSX.prods) posSetProds(p.items, p.at);
     if (s && s.sales && !POSX.sales) { POSX.sales = s.sales; posSalesAt = s.at; posCache = null }
     if (POSX.prods) posChanged(true);
   } catch (e) {}
@@ -4518,7 +4572,7 @@ function posList(rows, label) {
 /* Excel upload: fill in what the file does not have. The count list takes system stock from the POS. */
 function posFill(res, kind) {
   if (!POSX.prods || !res || !res.items) return null;
-  const br = S.settings.branch, st = posStock(), useSys = kind === 'count' && !!st;
+  const br = S.settings.branch, st = posStock(), useSys = kind === 'count' && !!st, kid = new Set();
   let hit = 0, miss = 0;
   res.items.forEach(it => {
     const p = lookup(POSX.idx, it.bc) || (it.bc2 ? lookup(POSX.idx, it.bc2) : null);
@@ -4528,8 +4582,10 @@ function posFill(res, kind) {
     if (!it.group) it.group = p.group;
     if (!it.ppc && p.ppc) it.ppc = p.ppc;
     if (!it.img && p.img) { it.img = p.img; res.pics = (res.pics || 0) + 1 }
-    if (useSys) { it.sys = st[p.pid] != null ? +st[p.pid] : 0; it.pid = p.pid }
+    if (useSys) { const b = p.bp && POSX.byId.get(p.bp) || p; it.sys = st[b.pid] != null ? +st[b.pid] : 0; it.pid = b.pid; if (b !== p) kid.add(it) }
   });
+  /* the piece and the carton barcode of one product in the same file: one line */
+  if (kid.size) { const seen = new Set(res.items.filter(it => it.pid != null && !kid.has(it)).map(it => it.pid)), n0 = res.items.length; res.items = res.items.filter(it => { if (!kid.has(it)) return true; if (seen.has(it.pid)) return false; seen.add(it.pid); return true }); res.dup = (res.dup || 0) + n0 - res.items.length }
   if (useSys && hit) { res.hasSys = true; res.posSys = br; res.posAt = POSX.stockAt[br] || 0 }
   return {hit, miss};
 }
@@ -5232,11 +5288,14 @@ function cloudPutFree(bc, k) {
   dayDirty();
   if (!CLOUD || !fdb || !user) return;
   const ref = bRef().collection('counts').doc('free_' + did(bc)), f = S.free[bc];
-  if (!f) { ref.delete().catch(cloudErr); return }
+  if (!f) { if (RAWF) delete RAWF[bc]; ref.delete().catch(cloudErr); return }
+  const kd = f.kids && f.kids.length ? f.kids : null; if (kd) { delete f.kids; k = '' }   /* from now on it is saved under its product only */
   const d = {free: true, fbc: bc, code: f.code || bc, name: f.name || '', ppc: f.ppc || null, first: f.first || Date.now(), at: f.at || Date.now(), by: uid()};
   d.ps = f.ps || null; d.tk = f.tk || null;
   d.loc = k ? {[k]: f.loc[k] || null} : f.loc;
-  ref.set(d, {merge: true}).catch(cloudErr);
+  if (RAWF) { RAWF[bc] = f; if (kd) kd.forEach(x => delete RAWF[x]) }
+  if (!kd) { ref.set(d, {merge: true}).catch(cloudErr); return }
+  const b = fdb.batch(); b.set(ref, d, {merge: true}); kd.forEach(x => b.delete(bRef().collection('counts').doc('free_' + did(x)))); b.commit().catch(cloudErr);
 }
 async function delColl(col) {
   const qs = await col.get();
@@ -5279,7 +5338,7 @@ async function syncList(ref, live, kind, meta) {
   return true;
 }
 let attN = 0;
-function detach() { attN++; unsubs.forEach(f => { try { f() } catch (e) {} }); unsubs = [] }
+function detach() { attN++; RAWF = null; FOLDED.clear(); unsubs.forEach(f => { try { f() } catch (e) {} }); unsubs = [] }
 function attach() {
   detach(); DAY = null; DAYS = {}; STARTED_OK = false; startW = false; startPend = 0; rpRdy = {br: false, cnt: false};
   const ref = bRef(), me = attN, live = () => me === attN;
@@ -5308,10 +5367,10 @@ function attach() {
   let first = true;
   unsubs.push(ref.collection('counts').onSnapshot(qs => {
     const isF = (id, x) => !!(x && (x.free || /^free_/.test(id)));
-    const putF = x => { if (x && x.fbc) S.free[x.fbc] = Object.assign({fbc: x.fbc, code: x.code || x.fbc, name: x.name || '', ppc: x.ppc || null, first: x.first || x.at || 0, at: x.at || 0, loc: Object.assign({U: null, D: null, B: null}, x.loc || {})}, x.ps ? {ps: x.ps} : {}, x.tk ? {tk: x.tk} : {}) };
-    if (first) { first = false; const got = {}; S.free = {}; qs.docs.forEach(d => { const x = d.data(); if (isF(d.id, x)) putF(x); else got[x.bc || d.id] = {rounds: x.rounds || []} }); S.counts = got; rpRdy.cnt = true; gotC = true; save(); renderAll(); opened(); return }
-    qs.docChanges().forEach(c => { const d = c.doc.data(), bc = d.bc || c.doc.id; if (isF(c.doc.id, d)) { if (c.type === 'removed') { if (d.fbc) delete S.free[d.fbc] } else putF(d) } else if (c.type === 'removed') delete S.counts[bc]; else S.counts[bc] = {rounds: d.rounds || []} });
-    save(); renderAll();
+    const putF = x => { if (x && x.fbc) RAWF[x.fbc] = S.free[x.fbc] = Object.assign({fbc: x.fbc, code: x.code || x.fbc, name: x.name || '', ppc: x.ppc || null, first: x.first || x.at || 0, at: x.at || 0, loc: Object.assign({U: null, D: null, B: null}, x.loc || {})}, x.ps ? {ps: x.ps} : {}, x.tk ? {tk: x.tk} : {}) };
+    if (first) { first = false; const got = {}; S.free = {}; RAWF = {}; qs.docs.forEach(d => { const x = d.data(); if (isF(d.id, x)) putF(x); else got[x.bc || d.id] = {rounds: x.rounds || []} }); S.counts = got; foldFree(); rpRdy.cnt = true; gotC = true; save(); renderAll(); opened(); return }
+    qs.docChanges().forEach(c => { const d = c.doc.data(), bc = d.bc || c.doc.id; if (isF(c.doc.id, d)) { if (c.type === 'removed') { if (d.fbc) { delete S.free[d.fbc]; delete RAWF[d.fbc] } } else putF(d) } else if (c.type === 'removed') delete S.counts[bc]; else S.counts[bc] = {rounds: d.rounds || []} });
+    foldFree(); save(); renderAll();
   }, failed));
 }
 async function cloudStart() {
@@ -5757,10 +5816,12 @@ function wrChips(defs, cur) {
 }
 const PI = {Done: ['ok', 'good'], Equal: ['ok', 'good'], Short: ['tdn', 'bad'], Over: ['tup', 'warn'], 'In progress': ['clock', 'prog'], 'To count': ['', 'idle'], Counted: ['ok', 'good'], Recount: ['rec', 'warn'], Recounted: ['ok', 'idle'], 'Not in files': ['warn', 'bad'], 'On count list': ['list', 'idle'], 'Not on count list': ['info', 'prog']};
 const wrPill = l => { const p = PI[l] || ['', 'idle']; return '<span class="wr-pill ' + p[1] + '">' + (p[0] ? '<svg class="i"><use href="#i-' + p[0] + '"/></svg>' : '<i></i>') + esc(l) + '</span>' };
-const qHit = it => !RQ || (nm(it) + ' ' + it.bc + ' ' + (it.bc2 || '')).toLowerCase().includes(RQ);
+const kidBcs = it => it.pid == null ? [] : (POSX.kids.get(it.pid) || []).map(k => k.bc);
+const qHit = it => !RQ || (nm(it) + ' ' + it.bc + ' ' + (it.bc2 || '') + ' ' + kidBcs(it).join(' ')).toLowerCase().includes(RQ);
 const wrLastT = ls => { let t = 0; ls.forEach(l => { if (own(l)) l.e.forEach(e => { if (e.t > t) t = e.t }) }); return t };
-function picTd(it, p, t, who) {
-  return '<td class="pn" data-l="Product"><div class="wr-pc">' + zpic(it, 'wr-pic') + '<div class="wr-pn"><b title="' + esc(nm(it)) + '">' + esc(nm(it)) + '</b><span class="wr-bc">' + esc(it.bc) + (p > 1 ? '<i>1 ctn = ' + p + ' pcs</i>' : '') + '</span>' + (t ? '<span class="wr-ls">Last scan ' + esc((ymd(t) === today() ? '' : dmy(ymd(t)).slice(0, 5) + ' ') + hm(t)) + (who ? ' · ' + esc(who) : '') + '</span>' : '') + '</div></div></td>';
+function picTd(it, p, t, who, f) {
+  const kb = f ? [...new Set([].concat(...LK.map(l => own(f.loc[l]) ? f.loc[l].e.map(e => e.k).filter(Boolean) : [])))] : [];
+  return '<td class="pn" data-l="Product"><div class="wr-pc">' + zpic(it, 'wr-pic') + '<div class="wr-pn"><b title="' + esc(nm(it)) + '">' + esc(nm(it)) + '</b><span class="wr-bc">' + [it.bc].concat(kb).map(esc).join(' · ') + (p > 1 ? '<i>1 ctn = ' + p + ' pcs</i>' : '') + '</span>' + (t ? '<span class="wr-ls">Last scan ' + esc((ymd(t) === today() ? '' : dmy(ymd(t)).slice(0, 5) + ' ') + hm(t)) + (who ? ' · ' + esc(who) : '') + '</span>' : '') + '</div></div></td>';
 }
 function zoneTd(l1, lr, p, fin1, finr, z, showRec) {
   const one = (l, fin) => own(l) ? '<b>' + nf0(sumL(l, p)) + '</b><small>' + esc(p > 1 && sumC(l) ? entryTxt(sumC(l), sumP(l), p) + ' · ' : '') + hm(Math.max(...l.e.map(e => e.t))) + '</small>' : fin ? '<b class="wr-z0">0</b>' : dash;
@@ -5889,7 +5950,7 @@ function renderFreeReport(fl, srcOn) {
   const body = rows.map(x => {
     const t = wrLastT(LK.map(z => x.f.loc[z]));
     const note = x.it.unknown ? wrPill('Not in files') : hasL ? wrPill(x.inList ? 'On count list' : 'Not on count list') : '';
-    return '<tr class="' + (x.d ? (x.d < 0 ? 'r-short' : 'r-over') : '') + '">' + picTd(x.it, x.p, t, '') + LK.map(z => zoneTd(x.f.loc[z], null, x.p, false, false, z, false)).join('') + '<td class="n wr-tt" data-l="Total"><b>' + nf0(x.tot) + '</b></td>' +
+    return '<tr class="' + (x.d ? (x.d < 0 ? 'r-short' : 'r-over') : '') + '">' + picTd(x.it, x.p, t, '', x.f) + LK.map(z => zoneTd(x.f.loc[z], null, x.p, false, false, z, false)).join('') + '<td class="n wr-tt" data-l="Total"><b>' + nf0(x.tot) + '</b></td>' +
       (sysAny ? '<td class="n sep" data-l="System at count">' + (x.sys == null ? dash : '<b class="wr-sys">' + nf0(x.sys) + '</b>' + (x.a ? '<small class="wr-sat">at ' + hm(x.a.tc) + (x.a.ok ? '' : ' · ≈') + '</small>' : '')) + '</td>' + varTd(x.d, x.sys) : '') + '<td class="sep wr-stc" data-l="Note"><div class="wr-pills">' + note + '</div></td></tr>';
   }).join('');
   $('#rTbl').className = 'wr-t' + (RDEN === 'compact' ? ' compact' : '');
