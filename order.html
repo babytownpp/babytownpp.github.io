@@ -804,12 +804,25 @@ table.lsx tr.lsL .sll{border:1px solid var(--ln);border-radius:12px;overflow:hid
 .k-tl{--k:#7FD4D5;--kt:#0E3637;--kb:#E6F7F7;--kl:#B8EAEB}
 .btn.xdel{width:36px;min-width:36px;padding:0;flex:none!important}
 @media(max-width:760px){#qTabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}#qTabs .kc{width:100%;padding:0 12px 0 11px}#qTabs .kc b{margin-left:auto}#qTabs .kc .t{font-size:13px}}
+/* additional promotions and free products */
+.xps,.xpd,.frs{margin:0 0 14px;border:1px solid #CFE3E4;border-radius:18px;background:#F4FBFB}.xpd{margin:14px 20px}.frs{margin:6px 20px 20px;background:#fff}
+.xsh{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:11px 16px;color:#145456;font-size:15px}.xsh .km{font-size:13px;color:var(--mut)}.xsh .btn{margin-left:auto}
+.xpc{display:grid;grid-template-columns:22px minmax(0,1.1fr) minmax(0,1fr) auto;align-items:center;gap:6px 14px;padding:12px 16px;border-top:1px solid #DCECEC;font-size:14px;line-height:1.5}.xpc>.i{color:#0E5559}.xpc .t b{display:block;font-size:15px}.xpc .t span{display:block}.xpc .t .km{font-size:13px;color:var(--mut)}
+.xpc .g>div+div{margin-top:9px}.xpc .h{display:block;font-weight:700;font-variant-numeric:tabular-nums}.xpc .h em{font-style:normal;color:#067647}.xpc .h.mut{font-weight:500;color:var(--mut)}.xpc .n{display:block;margin-top:4px;color:#0E5559;font-weight:700}.xpc .n small{display:block;font-weight:500;color:var(--mut)}.xpc .n.ok{display:flex;align-items:center;gap:5px;color:#067647}
+.xpb{display:block;height:8px;margin-top:5px;border-radius:9px;background:#DDE9EA;overflow:hidden}.xpb i{display:block;height:100%;border-radius:9px;background:#5FC5C6}.xpb.g i{background:#22A565}
+.xt.pr{border:0;background:#E3F6F0;color:#0B5D49;font:inherit;font-size:11.5px;font-weight:700;text-align:left;cursor:pointer}.xt.pr:hover{background:#CDEEE3}
+.bxp{display:flex;align-items:flex-start;gap:8px;max-width:360px;font-size:13px;line-height:1.4;color:#CFEFEA}.bxp .i{flex:none;margin-top:1px}.bxp b{color:#fff}
+.frr{display:flex;align-items:center;gap:14px;padding:11px 16px;border-top:1px solid var(--ln)}.frr .m{flex:1;min-width:0}.frr .m b{display:block;font-size:15px}.frr small{display:block;font-size:13px;color:var(--mut)}.frr small.ok{color:#067647;font-weight:700}.frr small.red{color:#b42318;font-weight:700}.frr .q{flex:none;min-width:96px;text-align:right}.frr .q>b{font-size:16px;line-height:36px}.frr .x{flex:none}.frr .x0{flex:none;width:32px}.frB{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:12px}
+.po table.poI tr.poFr td{background:#E6F7F7}
+@media(max-width:760px){.xsh:has(.btn) .km{display:none}.xpc{grid-template-columns:22px minmax(0,1fr)}.xpc .g{grid-column:1/3}.xpc>.btn{grid-column:1/3}.xpd,.frs{margin-left:12px;margin-right:12px}.frr{flex-wrap:wrap}.frr .m{flex:1 1 60%}.frr .q{flex:1;text-align:left}.frr .x0{display:none}.bxp{max-width:none;width:100%}}
 </style>
 <link rel="icon" type="image/png" href="img/bunny.png">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-store" viewBox="0 0 24 24"><path d="M4.500 11.500V20h15v-8.500M3 7l1.800-3.500h14.400L21 7v1.300a2.300 2.300 0 0 1-4.500.4 2.300 2.300 0 0 1-4.500 0 2.300 2.300 0 0 1-4.500 0A2.300 2.300 0 0 1 3 8.300zM9.500 20v-5h5v5"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.500 4.500h7.600l9.400 9.400-6.600 6.600-9.400-9.400z"/><circle cx="8" cy="9" r="1.400"/></symbol>
+<symbol id="i-percent" viewBox="0 0 24 24"><path d="M18.500 5.500l-13 13"/><circle cx="7.500" cy="7.500" r="2.700"/><circle cx="16.500" cy="16.500" r="2.700"/></symbol>
 <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M8 8.5v7M11 8.5v7M13.5 8.5v7M16 8.5v7"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.5M4.5 12h.5M4.5 17.5h.5"/></symbol>
 <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16.5V11M12 16.5V6.5M17 16.5V9"/></symbol>
@@ -886,6 +899,7 @@ table.lsx tr.lsL .sll{border:1px solid var(--ln);border-radius:12px;overflow:hid
         <header class="hd"><div><h1>Suggest order<span class="km">ណែនាំការកម្មង់</span></h1><div class="meta" id="sMeta"></div></div>
           <div class="r"><button type="button" class="btn" id="sRef"><svg class="i"><use href="#i-rec"/></svg><span>Refresh stock</span></button><button type="button" class="btn dk" id="sXls"><svg class="i"><use href="#i-down"/></svg>Export Excel</button></div></header>
         <div class="note" id="sNote" hidden></div>
+        <div class="xps" id="sXp" hidden></div>
         <div class="card gr"><div class="gh"><h3>Products<span id="sCnt"></span></h3><div class="kp" id="sKp"></div><div class="chips" id="sChips"></div><span class="kp-sum" id="sSum" hidden></span></div>
           <div class="tw"><table class="t sg" id="sTbl"></table></div></div>
       </div>
@@ -943,12 +957,13 @@ table.lsx tr.lsL .sll{border:1px solid var(--ln);border-radius:12px;overflow:hid
 <script src="lib/firebase-firestore-compat.js"></script>
 <script>(window.firebase && firebase.firestore) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"><\/script>')</script>
 <script src="lib/order-core.js?v=4"></script>
+<script src="lib/promo-core.js?v=1"></script>
 <script>
 'use strict';
 /* Baby Town · Order app
    Suggest order: average sales of 30 and 90 days + stock (both from HangPopok, kept in Firestore by the POS sync) → what to order.
    Orders: the saved orders per supplier. Order rules: lead time and order cycle per supplier, safety days per ABC class. */
-function dirty() { ROWS = null; LINES = null }
+function dirty() { ROWS = null; LINES = null; xpE = null }
 
 /* ============================ ticks and quantities ============================ */
 const SEL = new Map();   /* pid → pieces to order (ticked) */
@@ -966,7 +981,7 @@ document.addEventListener('mousedown', e => { if (e.target.closest && e.target.c
 const doneTyping = () => { const a = document.activeElement; if (a && a.matches('input[type=number]')) a.blur() };
 
 /* ============================ page: suggest order ============================ */
-const F = {q: '', sup: '', st: 'now', grp: '', abc: '', sort: 'urg', dir: 1, n: 100};
+const F = {q: '', sup: '', st: 'now', grp: '', abc: '', xp: '', sort: 'urg', dir: 1, n: 100};
 const CLS = {A: 'Fast', B: 'Medium', C: 'Slow'};
 /* columns to sort by: [key, name, first direction (1 = low to high), value; null = "–", always last] */
 const COLS = [['top', 'Top', 1, r => r.top], ['stock', 'Stock', 1, r => r.raw], ['s30', 'Sold 30 days', -1, r => r.q30], ['s90', 'Sold 90 days', -1, r => r.q90], ['avg', 'Average per day', -1, r => r.ads], ['days', 'Days left', 1, r => r.days],
@@ -978,8 +993,8 @@ const STL = {now: 'Order now', near: 'Order soon', ok: 'Enough', dead: 'Dead sto
 const norm = s => String(s || '').toLowerCase();
 function baseRows() {   /* search, supplier, group and ABC, before the status */
   /* with a supplier chosen, the search looks only at the product: "KLEN" in "Danalac, KLEN" would match every line */
-  const R = rows() || [], q = norm(F.q).trim().split(/\s+/).filter(Boolean);
-  return R.filter(r => (!F.sup || (F.sup === '-' ? !r.sup : r.sup === F.sup)) && (!F.grp || (r.it.group || 'No group') === F.grp) && (!F.abc || r.cls === F.abc) && (!q.length || q.every(w => norm(r.it.name + ' ' + r.it.bc + ' ' + r.it.bc2 + (F.sup ? '' : ' ' + r.sup)).includes(w))));
+  const R = rows() || [], q = norm(F.q).trim().split(/\s+/).filter(Boolean), xp = F.xp && XPR.get(F.xp);
+  return R.filter(r => (!xp || xpOf(r, [xp]).length) && (!F.sup || (F.sup === '-' ? !r.sup : r.sup === F.sup)) && (!F.grp || (r.it.group || 'No group') === F.grp) && (!F.abc || r.cls === F.abc) && (!q.length || q.every(w => norm(r.it.name + ' ' + r.it.bc + ' ' + r.it.bc2 + (F.sup ? '' : ' ' + r.sup)).includes(w))));
 }
 const inSt = (r, s) => s === 'all' ? r.st !== 'skip' : s === 'sel' ? SEL.has(r.pid) : s === 'npd' ? !!r.npd : s === 'slow' ? r.tag === 'Slow NPD' : s === 'end' ? !!r.ended : s === 'pro' ? r.promo : s === 'req' ? !!r.req && r.st !== 'skip' : s === 'exp' ? !!r.exp : s === 'cap' ? !!r.capped && r.st !== 'skip' : r.st === s;
 function sorted(L) {
@@ -1007,7 +1022,7 @@ function renderSuggest() {
   const late = oRows().filter(isLate).length;
   if (late && ACC.has('orders')) nt.push(pl(late, 'order') + (late === 1 ? ' is' : ' are') + ' past the delivery date and still counted as coming. <a href="#orders/ordered" style="color:inherit;font-weight:700">Check</a>');
   $('#sNote').hidden = !nt.length; $('#sNote').innerHTML = nt.length ? ic('warn') + '<span>' + nt.join('<br>') + '</span>' : '';
-  const base = baseRows(), cnt = {}; STS.forEach(s => { cnt[s[0]] = base.filter(r => inSt(r, s[0])).length });
+  renderXs(); const base = baseRows(), cnt = {}; STS.forEach(s => { cnt[s[0]] = base.filter(r => inSt(r, s[0])).length });
   if ((F.st === 'sel' && !SEL.size) || (F.st === 'skip' && !cnt.skip && !F.q)) F.st = 'now';
   /* cards */
   const cost = can('od.cost'), val = (st, f) => base.filter(r => r.st === st).reduce((a, r) => a + f(r), 0);
@@ -1027,9 +1042,9 @@ function renderSuggest() {
   $('#sAbc').innerHTML = ['', 'A', 'B', 'C'].map(k => '<button type="button" role="radio" data-abc="' + k + '" aria-checked="' + (F.abc === k) + '"' + (k ? ' title="' + CLS[k] + ' moving"' : '') + '>' + (k || 'All') + '</button>').join('');
   $('#sSort').value = F.sort; const sc = colOf(F.sort), dirT = F.dir > 0 ? 'low to high' : 'high to low';
   $('#sDir').hidden = !sc; $('#sDir').textContent = F.dir > 0 ? '↑' : '↓'; $('#sDir').title = 'Now ' + dirT + '. Press to turn around.'; $('#sDir').setAttribute('aria-label', $('#sDir').title);
-  const act = F.q || F.sup || F.grp || F.abc || F.st !== 'now' || F.sort !== 'urg'; $('#sClr').disabled = !act;
+  const act = F.xp || F.q || F.sup || F.grp || F.abc || F.st !== 'now' || F.sort !== 'urg'; $('#sClr').disabled = !act;
   const ch = (k, t) => '<button type="button" class="chip" data-x="' + k + '"><span>' + esc(t) + '</span>' + ic('x') + '</button>';
-  $('#sChips').innerHTML = (F.sup ? ch('sup', F.sup === '-' ? 'No supplier' : F.sup) : '') + (F.grp ? ch('grp', F.grp) : '') + (F.abc ? ch('abc', F.abc + ' · ' + CLS[F.abc] + ' moving') : '') + (F.q ? ch('q', '“' + F.q + '”') : '');
+  $('#sChips').innerHTML = (F.xp && XPR.has(F.xp) ? ch('xp', 'Promotion: ' + XPR.get(F.xp).n) : '') + (F.sup ? ch('sup', F.sup === '-' ? 'No supplier' : F.sup) : '') + (F.grp ? ch('grp', F.grp) : '') + (F.abc ? ch('abc', F.abc + ' · ' + CLS[F.abc] + ' moving') : '') + (F.q ? ch('q', '“' + F.q + '”') : '');
   /* table */
   const L = sorted(base.filter(r => inSt(r, F.st))), show = L.slice(0, F.n);
   $('#sCnt').textContent = R ? STS.find(s => s[0] === F.st)[1] + ' · ' + pl(L.length, 'item') : '';
@@ -1044,7 +1059,7 @@ function renderSuggest() {
   const can1 = show.filter(r => qtyOf(r) > 0 && !r.est), allOn = can1.length > 0 && can1.every(r => SEL.has(r.pid)), multi = O.length > 1, w = def();
   $('#sTbl').innerHTML = '<thead><tr>' + (tk ? '<th class="ck"><label title="Tick all ' + L.length + '"><input type="checkbox" id="sAll" aria-label="Tick all"' + (allOn ? ' checked' : '') + '></label></th>' : '') +
     '<th>Product</th>' + sh('top', 'Top', 'Top 1 = best seller by 90-day sales value').replace('class="n so', 'class="tph so').replace('</button></th>', '</button><span>Status</span></th>') + sh('stock', 'Stock') + sh('s30', 'Sold<br>30 days') + sh('s90', 'Sold<br>90 days') + sh('avg', 'Average<br>per day', w.w + '% of the 30-day average + ' + (100 - w.w) + '% of the 90-day average') + sh('days', 'Days<br>left') + sh('rop', 'Reorder<br>point') + sh('sug', 'Suggest') + (dec ? '<th class="n">Decision</th>' : tk ? sh('ord', 'Order') : '') + '</tr></thead><tbody>' +
-    show.map(r => rowH(r, tk, multi, dec)).join('') + '</tbody>';
+    (xpTl = xpNow(), show.map(r => rowH(r, tk, multi, dec)).join('')) + '</tbody>';
   const tw = $('#sTbl').parentNode; let m = tw.querySelector('.more'); if (m) m.remove();
   if (L.length > show.length) { m = document.createElement('button'); m.type = 'button'; m.className = 'more'; m.textContent = 'Show more (' + nf(L.length - show.length) + ' left)'; m.onclick = () => { F.n += 200; renderSuggest() }; tw.appendChild(m) }
   renderBar(); fitT();
@@ -1065,12 +1080,13 @@ const exH = r => { const L = r.parts.map(p => p.ex); if (r.st === 'skip' || !L.s
 const xtH = r => (r.req ? '<span class="xt rq" title="' + pl(r.req.n, 'open request') + ' from the shop">Shop asked ' + askU(r.req.q, r.pack) + '</span>' : '') +
   (r.exp ? '<span class="xt ex' + (r.exp.days < 0 ? ' gone' : '') + '" title="Typed by the shop staff' + (r.exp.un ? ': about ' + nf(r.exp.un) + ' pcs may not sell before this date' : '') + '">' + (r.exp.days < 0 ? 'Expired ' : 'Expires ') + dmy(r.exp.d) + (r.exp.un ? ' · ' + nf(r.exp.un) + ' pcs at risk' : '') + '</span>' : '') +
   (r.capped && r.st !== 'skip' ? '<span class="xt cp" title="The storage limit cuts this order">Storage full</span>' : '');
+let xpTl = [];   /* the promotions of today, for the tags of the rows */
 function rowH(r, mk, multi, dec) {
   const it = r.it, q = qtyOf(r), on = SEL.has(r.pid), lasts = r.sug > 0 && r.ads > 0 ? (r.s + r.coming + r.lst + r.sug) / r.ads : 0;
   const neg = r.parts.some(p => p.raw < 0);
   return '<tr data-p="' + r.pid + '" class="s-' + r.st + (on ? ' tk' : '') + '">' + (mk ? '<td class="ck"><label><input type="checkbox" data-ck aria-label="Tick ' + esc(it.name) + '"' + (on ? ' checked' : '') + '></label></td>' : '') +
     '<td class="pn"><div class="pc">' + picH(it) + '<div><button type="button" class="nm" data-open title="Show the calculation">' + esc(it.name) + '</button><span class="bc">' + bcsH(r.pid, it.bc, true) + (r.pack > 1 ? ' · <span class="nw">1 ctn = ' + r.pack + ' pcs</span>' : '') + '</span><span class="sp' + (r.sup ? '' : ' none') + '">' + esc(r.sup || 'No supplier') + '</span></div></div></td>' +
-    '<td class="stc"><span class="tp">' + (r.top ? '<b>Top ' + r.top + '</b>' : '') + abcH(r) + exH(r) + '</span><span class="pill p-' + (r.tag === 'Slow NPD' ? 'near' : r.st) + '"><i></i>' + (r.tag || STL[r.st]) + '</span>' + npdH(r) + xtH(r) + (r.lst > 0 ? '<span class="xt rq" title="Approved by the Store Manager and waiting in Shop lists, To order, so it is not suggested again">In shop list ' + askU(r.lst, r.pack) + '</span>' : '') + '</td>' +
+    '<td class="stc"><span class="tp">' + (r.top ? '<b>Top ' + r.top + '</b>' : '') + abcH(r) + exH(r) + '</span><span class="pill p-' + (r.tag === 'Slow NPD' ? 'near' : r.st) + '"><i></i>' + (r.tag || STL[r.st]) + '</span>' + npdH(r) + xtH(r) + xpTg(r, xpTl) + (r.lst > 0 ? '<span class="xt rq" title="Approved by the Store Manager and waiting in Shop lists, To order, so it is not suggested again">In shop list ' + askU(r.lst, r.pack) + '</span>' : '') + '</td>' +
     '<td class="n" data-l="Stock"><b class="v' + (r.s <= 0 ? ' red' : '') + '">' + nf(r.s) + '</b>' + (multi ? '<small>' + r.parts.map((p, i) => short(OUTS[i]) + ' ' + nf(p.s)).join(' · ') + '</small>' : '') + (neg ? '<small class="am">POS is negative</small>' : '') + (r.coming > 0 ? '<small class="cm">+' + nf(r.coming) + ' coming</small>' : '') + '</td>' +
     '<td class="n" data-l="Sold 30 days"><b class="v">' + nf(r.q30) + '</b><small>' + n2(r.a30) + ' / day</small></td>' +
     '<td class="n" data-l="Sold 90 days"><b class="v">' + nf(r.q90) + '</b><small>' + n2(r.a90) + ' / day</small></td>' +
@@ -1107,17 +1123,17 @@ function tick(pid, on) {
 }
 function renderBar() {
   const b = $('#bar'), on = tab === 'suggest' && SEL.size > 0 && can('od.make');
-  b.hidden = !on; document.body.classList.toggle('hasbar', on); if (!on) return;
+  if (tab === 'suggest') renderXs(); b.hidden = !on; document.body.classList.toggle('hasbar', on); if (!on) return;
   let pcs = 0, amt = 0, unk = 0; const sup = new Set();
   SEL.forEach((q, pid) => { const r = rowOf(pid); if (!r) return; pcs += q; if (r.cost) amt += q * r.cost; else unk++; sup.add(r.sup) });
-  b.innerHTML = '<span class="s"><b>' + pl(SEL.size, 'product') + '</b> · ' + nf(pcs) + ' pcs' + (can('od.cost') && amt ? ' · ' + (unk ? 'about ' : '') + usd(amt) : '') + (sup.size > 1 ? ' · ' + sup.size + ' suppliers' : '') + '</span><button type="button" class="btn gh2" data-b="clear">Clear</button>' +
+  b.innerHTML = '<span class="s"><b>' + pl(SEL.size, 'product') + '</b> · ' + nf(pcs) + ' pcs' + (can('od.cost') && amt ? ' · ' + (unk ? 'about ' : '') + usd(amt) : '') + (sup.size > 1 ? ' · ' + sup.size + ' suppliers' : '') + '</span>' + xpBarH() + '<button type="button" class="btn gh2" data-b="clear">Clear</button>' +
     (can('od.rules') || can('od.sup') ? '<button type="button" class="btn gh2" data-b="sup">Set supplier</button>' : '') + '<button type="button" class="btn pri" data-b="make">Create order' + (sup.size > 1 ? 's' : '') + '</button>';
 }
 $('#bar').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return; doneTyping();
   if (b.dataset.b === 'clear') { clearSel(); if (F.st === 'sel') F.st = 'now'; renderSuggest() } else if (b.dataset.b === 'sup') bulkSup(); else makeOrders() });
 $('#sTbl').addEventListener('click', e => {
   const tr = e.target.closest('tr[data-p]'); if (!tr) return; const pid = +tr.dataset.p;
-  if (e.target.closest('[data-open]')) return openProd(pid);
+  if (e.target.closest('[data-open]')) return openProd(pid); const xt = e.target.closest('[data-xpt]'); if (xt) return xpGo(xt.dataset.xpt);
   const nd = e.target.closest('[data-nd]'); if (nd) return decide90(pid, nd.dataset.nd);
   const s = e.target.closest('[data-stp]'); if (s) { doneTyping(); const r = rowOf(pid), q = qtyOf(r), k = stpOf(r); setQty(pid, +s.dataset.stp > 0 ? (Math.floor(q / k + 1e-9) + 1) * k : (Math.ceil(q / k - 1e-9) - 1) * k) }
   /* cartons to pieces: the pieces are ready to type over; back to cartons: rounded up to full cartons */
@@ -1173,7 +1189,7 @@ $('#sSort').addEventListener('change', e => { const c = colOf(e.target.value); F
 $('#sDir').addEventListener('click', () => sortBy(F.sort));
 $('#sTbl').addEventListener('click', e => { const b = e.target.closest('[data-so]'); if (!b) return; const k = b.dataset.so; sortBy(k); const n = $('#sTbl [data-so="' + k + '"]'); if (n) n.focus({preventScroll: true}) });
 let qT = 0; $('#sQ').addEventListener('input', e => { clearTimeout(qT); qT = setTimeout(() => { if (e.target.value && !F.q) F.st = 'all'; setF('q', e.target.value) }, 160) });
-$('#sClr').addEventListener('click', () => { Object.assign(F, {q: '', sup: '', st: 'now', grp: '', abc: '', sort: 'urg', dir: 1, n: 100}); $('#sQ').value = ''; renderSuggest() });
+$('#sClr').addEventListener('click', () => { Object.assign(F, {q: '', sup: '', st: 'now', xp: '', grp: '', abc: '', sort: 'urg', dir: 1, n: 100}); $('#sQ').value = ''; renderSuggest() });
 $('#sChips').addEventListener('click', e => { const b = e.target.closest('[data-x]'); if (!b) return; if (b.dataset.x === 'q') $('#sQ').value = ''; setF(b.dataset.x, '') });
 $('#sFtg').addEventListener('click', () => $('#sFp').classList.toggle('open'));
 $('#oFtg').addEventListener('click', () => $('#oFtg').setAttribute('aria-expanded', $('#oFp').classList.toggle('open')));
@@ -1251,6 +1267,84 @@ $('#sRef').addEventListener('click', async () => {
   } catch (e) { toast('Could not reach the POS sync script. Check the internet.', true) }
   busy = false; b.disabled = false; b.querySelector('span').textContent = 'Refresh stock';
 });
+
+/* ============================ additional promotions (Scheme → Additional Promotion) ============================
+   While Lee orders she sees what a promotion still needs, and the free products come on the PO by themselves. The numbers are from lib/promo-core.js */
+let XPR = new Map(), recvAt = 0, xpE = null, xpC = new Map(), xsAll = false;
+const xpEnv = () => xpE || (xpE = {ords: [...ORD.values()], recv: X.recv || null, dlv: DLV, it: pid => X.byId.get(pid), pack: pid => { const it = X.byId.get(pid); return it ? packOf(it) : 1 }, cost: pid => costOf(pid) || 0, list: p => X.prods ? X.prods.filter(it => !it.bp && !it.off && XP.norm(supOf(it.pid)) === XP.norm(p.sup) && XP.inP(p, it.pid, it)).map(it => it.pid) : []});
+const xpL = () => [...XPR.values()], xpNow = () => { const d = today(), O = outs(); return xpL().filter(p => p.from <= d && p.to >= d && (!(p.br || []).length || p.br.some(b => O.includes(b)))).sort((a, b) => a.to.localeCompare(b.to) || a.n.localeCompare(b.n)) };
+/* the promotions of a product, today */
+const xpOf = (r, L) => L.filter(p => XP.norm(p.sup) === XP.norm(r.sup) && XP.inP(p, r.pid, r.it));
+const xpIc = {free: 'gift', over: 'target', disc: 'percent'}, xpUrl = p => 'scheme.html#xp/' + encodeURIComponent(p.id);
+/* what is ticked now, as an order of one supplier */
+function xpSel(sup) {
+  const O = outs(), lines = []; SEL.forEach((q, pid) => { const r = rowOf(pid); if (!r || q <= 0 || XP.norm(r.sup) !== XP.norm(sup)) return; const k = r.pack > 1 && !PCS.has(r.pid) && poU(r.sup) === 'ctn' && q % r.pack === 0 ? r.pack : 1, sp = splitQty(q / k, r.parts).map(x => x * k), m = {}; O.forEach((b, i) => { m[b] = sp[i] }); lines.push({pid: r.pid, n: r.it.name, k: r.pack, q: m, c: r.cost || 0}) });
+  return lines.length ? {id: 'sel', no: '', sup, br: O, st: 'draft', at: Date.now(), lines} : null;
+}
+const xpCost = () => can('od.cost') || can('sc.xp');
+/* where a promotion is: {E, q, k: what it is about} for each invoice, order, month or period that is still open. po = a PO, or what is ticked */
+function xpAt(p, po) {
+  const e = xpEnv(), one = p.c === 'i' || p.c === 'o', dr = po && po.st === 'draft', add = [];
+  if (dr) add.push(XP.poObj(po, e)); if (!one) ORD.forEach(o => { if (o.st === 'draft' && (!po || o.id !== po.id) && XP.norm(o.sup) === XP.norm(p.sup) && (!po || po.id === 'sel' || o.at < po.at)) add.push(XP.poObj(fullO(o), e)) });
+  const c = XP.calc(p, e, add), B = one ? c.B.filter(b => po && b.o && b.o.po && b.o.po.id === po.id) : c.B.filter(b => po && po.st !== 'draft' ? b.O.some(x => x.po && x.po.id === po.id) : b.cur);
+  return {c, one, B};
+}
+const xpTx = (p, c, E, km) => { const a = p.u === 'usd' && !xpCost() ? XP.about(p, E, c, xpEnv()) : null; return km ? XP.nextK(p, E, a && a[1]) : XP.next(p, E, a && a[0]) };
+const xpBr = b => { const t = b.E.f1 || 0; return '<span class="xpb' + (b.E.nx ? '' : ' g') + '"><i style="width:' + (t > 0 ? Math.round(Math.min(1, b.q / t) * 100) : 0) + '%"></i></span>' };
+const xpQt = (p, q) => p.u === 'usd' && !xpCost() ? '' : XP.un(p, q);
+/* one promotion with its progress */
+function xpCd(p, po, link) {
+  const {c, one, B} = xpAt(p, po), multi = p.c === 'i' && B.length > 1;
+  return '<div class="xpc">' + ic(xpIc[p.t], 20) + '<div class="t"><b>' + esc(p.n) + '</b><span>' + esc(XP.rule(p)) + '</span><span class="km">' + esc(XP.ruleK(p)) + '</span></div><div class="g">' +
+    (B.length ? B.map(b => { const h = XP.have(p, b.E), n = b.E.nx ? xpTx(p, c, b.E) : '', q = xpQt(p, b.q); return '<div><span class="h">' + (multi ? esc(short(b.o.br[0])) + ': ' : '') + (q ? esc(q) : '') + (h ? '<em>' + (q ? ' → ' : '') + esc(h) + '</em>' : '') + '</span>' + xpBr(b) + (n ? '<span class="n">' + esc(n) + '<small class="km">' + esc(xpTx(p, c, b.E, 1)) + '</small></span>' : '<span class="n ok">' + ic('ok', 14) + 'Reached</span>') + '</div>' }).join('') : '<div><span class="h mut">' + (po ? 'Not in this PO' : 'Tick the products') + '</span></div>') + '</div>' + (link || '') + '</div>';
+}
+/* the strip over the products: the chosen promotion, the chosen supplier, the ticked products, or all of today */
+function renderXs() {
+  const el = $('#sXp'); if (!el) return; const L = xpNow(); if (F.xp && !L.some(p => p.id === F.xp)) F.xp = ''; const S = new Set(); SEL.forEach((q, pid) => { const r = rowOf(pid); if (r && q > 0) xpOf(r, L).forEach(p => S.add(p.id)) });
+  const V = F.xp ? L.filter(p => p.id === F.xp) : F.sup ? L.filter(p => XP.norm(p.sup) === XP.norm(F.sup)) : S.size ? L.filter(p => S.has(p.id)) : L, cut = !F.xp && !F.sup && !S.size, W = cut && !xsAll ? [] : V;
+  el.hidden = !L.length; const h = !L.length ? '' : '<div class="xsh">' + ic('tag', 18) + '<b>' + (cut ? pl(L.length, 'additional promotion') + ' now' : 'Additional promotion') + '</b><span class="km">ប្រូម៉ូសិនបន្ថែម</span>' + (cut ? '<button type="button" class="btn sm" data-xsa>' + (xsAll ? 'Hide' : 'Show') + '</button>' : '') + '</div>' + W.map(p => xpCd(p, xpSel(p.sup), F.xp === p.id ? '<button type="button" class="btn sm" data-xpx="">All products</button>' : '<button type="button" class="btn sm" data-xpx="' + esc(p.id) + '">Show products</button>')).join('');
+  if (el._h !== h) { el.innerHTML = h; el._h = h }
+}
+const xpGo = id => { const p = XPR.get(id); F.xp = id; F.n = 100; if (id) { F.st = 'all'; F.sup = ''; F.q = ''; F.grp = ''; F.abc = ''; $('#sQ').value = '' } renderSuggest(); if (p) $('#sXp').scrollIntoView({block: 'nearest'}) };
+$('#sXp').addEventListener('click', e => { if (e.target.closest('[data-xsa]')) { xsAll = !xsAll; return renderXs() } const b = e.target.closest('[data-xpx]'); if (b) { if (!b.dataset.xpx) { F.st = 'now' } xpGo(b.dataset.xpx) } });
+/* the tag on a product */
+const xpTg = (r, L) => r.st === 'skip' ? '' : xpOf(r, L).slice(0, 2).map(p => '<button type="button" class="xt pr" data-xpt="' + esc(p.id) + '" title="' + esc(p.n) + '">' + esc(XP.rule(p)) + '</button>').join('');
+/* in the bar at the bottom: the promotions of the ticked products */
+function xpBarH() {
+  const L = xpNow(), S = new Set(); if (!L.length) return ''; SEL.forEach((q, pid) => { const r = rowOf(pid); if (r && q > 0) xpOf(r, L).forEach(p => S.add(p)) });
+  return [...S].slice(0, 2).map(p => { const {c, B} = xpAt(p, xpSel(p.sup)), b = B.slice().sort((x, y) => (y.q || 0) - (x.q || 0))[0]; if (!b) return ''; const h = XP.have(p, b.E); return '<span class="bxp">' + ic(xpIc[p.t], 16) + '<span><b>' + esc(p.n) + '</b>' + (h ? ' ' + esc(h) + (b.E.nx ? ' · ' : '') : ' ') + (b.E.nx ? esc(xpTx(p, c, b.E)) : '') + '</span></span>' }).join('');
+}
+
+/* ---- the free products of a PO ---- */
+/* a draft with the pieces the supplier will deliver */
+const fullO = o => o.st === 'draft' ? Object.assign({}, o, {lines: (o.lines || []).map(l => fullL(o, l))}) : o;
+const frOf = o => o && o.sup !== undefined && (XPR.size || o.fr) ? XP.free(xpL(), fullO(o), xpEnv()) : [];
+/* the promotions beside a PO */
+function xpDetH(o) {
+  if (o.st !== 'draft' && o.st !== 'ordered') return ''; const d = o.st === 'draft' ? today() : ymd(o.oat || o.at), L = XP.forO(xpL(), o.sup, d, o.br); if (!L.length) return '';
+  return '<div class="xpd"><div class="xsh">' + ic('tag', 18) + '<b>Additional promotion</b><span class="km">ប្រូម៉ូសិនបន្ថែម</span></div>' + L.map(p => xpCd(p, fullO(o), o.st === 'draft' && can('od.make') ? '<a class="btn sm" href="#suggest" data-xpx="' + esc(p.id) + '">Show products</a>' : '')).join('') + '</div>';
+}
+function frSec(o, V) {
+  const R = frOf(o), ed = can('od.make') && (o.st === 'draft' || o.st === 'ordered'), B = V.br; if (!R.length && !ed) return ''; const chk = B.some(b => DLV.some(d => d.oid === o.id && d.br === b));
+  return '<div class="frs"><div class="xsh">' + ic('gift', 18) + '<b>Free products</b><span class="km">ទំនិញថែម មិនគិតលុយ</span>' + (ed ? '<button type="button" class="btn sm" data-fradd>' + ic('plus', 15) + 'Add</button>' : '') + '</div>' + R.map(f => { const it = f.pid && X.byId.get(f.pid); return '<div class="frr">' + (it && it.img ? picH(it) : '<span class="pic no">' + ic('gift') + '</span>') + '<div class="m"><b>' + esc(f.name) + '</b><small>' + (f.p ? esc(XP.rule(f.p)) : 'Added by hand') + (f.m && f.p ? ' · changed by hand' : '') + '</small></div>' +
+    B.map(b => { const q = +f.q[b] || 0, d = DLV.find(x => x.oid === o.id && x.br === b), k = d && (d.free || {})[f.id]; return '<div class="q"><small>' + esc(b) + '</small>' + (ed && !d ? '<label class="qu"><input class="ni" type="number" min="0" step="1" inputmode="numeric" data-frq="' + esc(f.id) + '|' + esc(b) + '" value="' + q + '" aria-label="' + esc(f.name + ', ' + b) + '"><em>pcs</em></label>' : '<b>' + nf(q) + ' pcs</b>') + (k ? '<small class="' + (k.ok >= q ? 'ok' : 'red') + '">Received ' + nf(k.ok) + '</small>' : '') + '</div>' }).join('') + (ed && f.m ? '<button type="button" class="x" data-frx="' + esc(f.id) + '" title="' + (f.p ? 'Back to the promotion' : 'Remove') + '" aria-label="' + (f.p ? 'Back to the promotion' : 'Remove') + '">' + ic(f.p ? 'undo' : 'x') + '</button>' : '<span class="x0"></span>') + '</div>' }).join('') + '</div>';
+}
+/* v = {n, q, m: 1}, or null: back to what the promotion gives */
+async function saveFr(o, id, v) {
+  const fr = Object.assign({}, o.fr); if (v) fr[id] = v; else delete fr[id]; o.fr = fr; o.upd = Date.now(); const ch = {fr: {[id]: v || DEL()}, upd: o.upd}; if (o.ap) { delete o.ap; ch.ap = DEL(); setTimeout(() => toast('The PO changed, so it must be approved again'), 50) }
+  ORD.set(o.id, o); dirty(); render(); try { await fdb.collection('orders').doc(o.id).set(ch, {merge: true}) } catch (e) { dErr(e) }
+}
+$('#oDet').addEventListener('change', e => { const t = e.target, o = ORD.get(oid); if (!o || !t.dataset.frq) return; const i = t.dataset.frq.lastIndexOf('|'), id = t.dataset.frq.slice(0, i), b = t.dataset.frq.slice(i + 1), f = frOf(o).find(x => x.id === id); if (!f) return; const q = Object.fromEntries(o.br.map(x => [x, +f.q[x] || 0])); q[b] = Math.max(0, Math.round(+t.value || 0)); const v = {n: f.name, q, m: 1}; if (f.pid) v.pid = f.pid; setTimeout(() => saveFr(o, id, v), 0) });
+$('#oDet').addEventListener('click', e => {
+  const o = ORD.get(oid); if (!o) return; const x = e.target.closest('[data-frx]'); if (x) return void saveFr(o, x.dataset.frx, null); const pg = e.target.closest('[data-xpx]'); if (pg) { e.preventDefault(); go('suggest'); return setTimeout(() => xpGo(pg.dataset.xpx), 0) }
+  if (!e.target.closest('[data-fradd]')) return; const B = oneB(o) ? [OUT] : o.br;
+  box('<h3>Free product</h3><p>ទំនិញថែម មិនគិតលុយ</p><form id="frF"><label class="fld">Name<input class="in" name="n" maxlength="60" required autocomplete="off"></label><div class="frB">' + B.map(b => '<label class="fld">' + esc(b) + ' (pcs)<input class="in" type="number" min="0" step="1" inputmode="numeric" name="' + esc(b) + '" value="' + (B.length === 1 ? 1 : 0) + '"></label>').join('') + '</div><div class="dact"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri">Add</button></div></form>');
+  const f = $('#frF'); f.n.focus(); f.addEventListener('submit', ev => { ev.preventDefault(); const n = f.n.value.trim(), q = Object.fromEntries(o.br.map(b => [b, 0])); B.forEach(b => { q[b] = Math.max(0, Math.round(+f.elements[b].value || 0)) }); if (!n) return; if (!sumQ(q)) return toast('Type how many.', true); closeBox(); saveFr(ORD.get(o.id) || o, 'f' + Date.now().toString(36), {n, q, m: 1}) });
+});
+async function loadRecv(m) { const d = await fdb.collection('pos').doc('recv').get(); if (d.exists) { const x = d.data(), j = J(x.j, null); if (j) { X.recv = {s: j.s || [], v: j.v || [], n: j.n || {}, from: x.from || '2000-01-01'}; kSet('recv', {at: m.recvAt, R: X.recv}) } } recvAt = m.recvAt; dirty() }
+/* the stock orders of HangPopok are only read when there is a promotion to count */
+let rcB = false;
+async function xpRecv() { const m = X.meta; if (rcB || !m || !m.recvAt || !XPR.size || m.recvAt === recvAt) return; rcB = true; try { if (!X.recv) { const r = await kGet('recv'); if (r && r.R) { X.recv = r.R; recvAt = r.at; dirty(); later() } } if (m.recvAt !== recvAt) { await loadRecv(m); later() } } catch (e) {} rcB = false }
 
 /* ============================ orders ============================ */
 const OF = {q: '', st: '', sup: ''};
@@ -1420,14 +1514,14 @@ function renderDet(o) {
     '<div class="mSum"><span>' + pl(V.lines.length, 'product') + '</span><span>' + poSum(V, V.br) + '</span>' + (c && oAmt(V) ? '<span>' + usd(oAmt(V)) + '</span>' : '') + '</div>' +
     '<div class="r"><div class="moW"><button type="button" class="btn" id="moBtn" aria-expanded="' + moO + '" aria-controls="moDd">' + ic('dots') + 'More</button><div class="dd" id="moDd"' + (moO ? '' : ' hidden') + '>' + EXP3.map(mi).join('') + (acts.length ? '<hr>' + acts.map(mi).join('') : '') + '</div></div>' + acts.map(x => b(x[0], x[1], x[2], 'onPc ' + (x[3] ? 'dang' : ''))).join('') +
     '<div class="exw onPc"><button type="button" class="btn" id="exBtn" aria-expanded="' + exO + '" aria-controls="exDd">' + ic('down') + 'Export<svg class="i car"><use href="#i-car"/></svg></button><div class="dd" id="exDd"' + (exO ? '' : ' hidden') + '>' + EXP3.map(mi).join('') + '</div></div>' + b('pic', 'img', 'Picture', mk && (o.st === 'draft' || o.st === 'ordered') ? '' : 'pic1') + (apv && !o.ap ? b('appr', 'ok', 'Approve') : '') + (mk && o.st === 'draft' ? b('order', 'ok', 'Mark as ordered', 'pri') : '') + (mk && o.st === 'ordered' ? b('done', 'ok', 'Mark as received', 'pri') : '') + '</div></div>' +
-    '<div class="df"><label class="fld">Supplier' + (ed ? '<input class="in" data-f="sup" list="supDl" autocomplete="off" value="' + esc(o.sup) + '" placeholder="Supplier">' : '<div class="tx">' + esc(o.sup || 'No supplier') + '</div>') + '</label><label class="fld">Deliver by' + (mk && (ed || o.st === 'ordered') ? '<input class="in" type="date" data-f="exp" value="' + esc(o.exp || '') + '">' : '<div class="tx">' + (dmy(o.exp) || '–') + '</div>') + '</label><div class="fld">Outlet<div class="tx">' + V.br.map(esc).join(' + ') + '</div></div><label class="fld' + (ed || o.note ? '' : ' no') + '">Note' + (ed ? '<input class="in" data-f="note" maxlength="200" value="' + esc(o.note || '') + '" placeholder="For the supplier">' : '<div class="tx" style="font-weight:400">' + (esc(o.note) || '–') + '</div>') + '</label></div>' +
+    '<div class="df"><label class="fld">Supplier' + (ed ? '<input class="in" data-f="sup" list="supDl" autocomplete="off" value="' + esc(o.sup) + '" placeholder="Supplier">' : '<div class="tx">' + esc(o.sup || 'No supplier') + '</div>') + '</label><label class="fld">Deliver by' + (mk && (ed || o.st === 'ordered') ? '<input class="in" type="date" data-f="exp" value="' + esc(o.exp || '') + '">' : '<div class="tx">' + (dmy(o.exp) || '–') + '</div>') + '</label><div class="fld">Outlet<div class="tx">' + V.br.map(esc).join(' + ') + '</div></div><label class="fld' + (ed || o.note ? '' : ' no') + '">Note' + (ed ? '<input class="in" data-f="note" maxlength="200" value="' + esc(o.note || '') + '" placeholder="For the supplier">' : '<div class="tx" style="font-weight:400">' + (esc(o.note) || '–') + '</div>') + '</label></div>' + xpDetH(ORD.get(o.id) || o) +
     '<div class="tw sc"><table class="t"><thead><tr><th>Product</th>' + (sw ? '<th class="ubC">Order in</th>' : '') + V.br.map(x => '<th class="n">' + esc(x) + '</th>').join('') + (multi ? '<th class="n">Total</th>' : '') + (recv ? '<th class="n">Received<br>in POS' + (go1 ? '<br><small>' + (noS ? 'all shops' : esc(OUT)) + '</small>' : '') + '</th>' : '') + (c ? '<th class="n">Last cost</th><th class="n">Amount</th>' : '') + (ed ? '<th></th>' : '') + '</tr></thead><tbody>' +
     V.lines.map((l, n) => { const i = l.ix == null ? n : l.ix, T = sumQ(l.q), own = gs[n] != null, TA = own ? T : sumQ(o.lines[i].q), G = own ? gs[n] : g[l.pid] || 0, it = X.byId.get(l.pid) || {name: l.n, pid: l.pid}, u = l.k > 1 ? lU(o, l) : 'pcs', two = sw && l.k > 1;
       /* one shop's quantity: the unit is in the box, the same in the other unit is under it */
       const cell = x => { const q = +l.q[x] || 0; return '<td class="n" data-l="' + esc(x) + '">' + (ed ? '<label class="qu"><input class="ni" type="number" min="0" step="1" inputmode="numeric" data-l="' + i + '" data-br="' + esc(x) + '" data-f="q' + i + esc(x) + '" value="' + poN(q, l.k, u) + '" aria-label="' + esc(x) + (u === 'ctn' ? ' cartons' : ' pieces') + '"><em>' + u + '</em></label>' + '<small>' + (othU(q, l.k, u) || '&nbsp;') + '</small>' : poCell(V, l, [x])) + '</td>' };
       return '<tr class="' + c2 + '"><td class="pn"><div class="pc">' + picH(it) + '<div><span class="nm">' + esc(l.n) + '</span><span class="bc">' + bcsH(l.pid, l.bc, o.st === 'draft') + (l.k > 1 ? ' · <span class="nw">1 ctn = ' + l.k + ' pcs</span>' : '') + '</span>' + (two ? '<span class="ubP">' + uBtn(u, 'data-un="' + i + '"') + '</span>' : '') + (l.ad && o.st === 'draft' ? '<span class="xt adT">Added ' + at(l.ad) + '</span>' : '') + '</div></div></td>' + (sw ? '<td class="ubC">' + (two ? uBtn(u, 'data-un="' + i + '"') : 'pcs') + '</td>' : '') + V.br.map(cell).join('') + (multi ? '<td class="n" data-l="Total">' + poCell(V, l, V.br) + '</td>' : '') +
         (recv ? '<td class="n" data-l="' + recT + '"><b class="v" style="color:' + (G >= TA ? 'var(--ok)' : G ? 'var(--wn)' : 'var(--mut)') + '">' + nf(G) + ' pcs</b>' + (go1 && !own && !noS ? '<small>all shops</small>' : '') + '</td>' : '') + (c ? '<td class="n" data-l="Last cost">' + (l.c ? usd(l.c) : '–') + '</td><td class="n" data-l="Amount"><b class="v">' + (l.c ? usd(T * l.c) : '–') + '</b></td>' : '') + (ed ? '<td class="n rmC"><button type="button" class="x" data-rm="' + i + '" title="Remove" aria-label="Remove">' + ic('x') + '</button></td>' : '') + '</tr>' }).join('') +
-    '<tr class="sumr ' + c2 + '"><td>' + pl(V.lines.length, 'product') + '</td>' + (sw ? '<td class="ubC"></td>' : '') + V.br.map(x => '<td class="n" data-l="' + esc(x) + '">' + poTot(V, x) + (multi ? '' : sumP) + '</td>').join('') + (multi ? '<td class="n" data-l="Total">' + poSum(V, V.br) + sumP + '</td>' : '') + (recv ? '<td class="n" data-l="' + recT + '">' + (go1 && !noS && gs.includes(null) ? '–' : nf(V.lines.reduce((a, l, n) => a + (gs[n] != null ? gs[n] : g[l.pid] || 0), 0)) + ' pcs') + '</td>' : '') + (c ? '<td></td><td class="n" data-l="Amount">' + (oAmt(V) ? usd(oAmt(V)) : '–') + '</td>' : '') + (ed ? '<td></td>' : '') + '</tr></tbody></table></div></div>';
+    '<tr class="sumr ' + c2 + '"><td>' + pl(V.lines.length, 'product') + '</td>' + (sw ? '<td class="ubC"></td>' : '') + V.br.map(x => '<td class="n" data-l="' + esc(x) + '">' + poTot(V, x) + (multi ? '' : sumP) + '</td>').join('') + (multi ? '<td class="n" data-l="Total">' + poSum(V, V.br) + sumP + '</td>' : '') + (recv ? '<td class="n" data-l="' + recT + '">' + (go1 && !noS && gs.includes(null) ? '–' : nf(V.lines.reduce((a, l, n) => a + (gs[n] != null ? gs[n] : g[l.pid] || 0), 0)) + ' pcs') + '</td>' : '') + (c ? '<td></td><td class="n" data-l="Amount">' + (oAmt(V) ? usd(oAmt(V)) : '–') + '</td>' : '') + (ed ? '<td></td>' : '') + '</tr></tbody></table></div>' + frSec(ORD.get(o.id) || o, V) + '</div>';
   if (exO) exSet(true);
   fillDl(); if (fo) { const el = $('#oDet [data-f="' + CSS.escape(fo) + '"]'); if (el) el.focus() }
 }
@@ -1442,7 +1536,7 @@ $('#oDet').addEventListener('change', e => {
   if (t.dataset.f) saveO(o, {[t.dataset.f]: t.value.trim()});
 });
 /* the pieces saved are the pieces on the PO, so the app counts as coming what the supplier will deliver */
-function markO(o) { const L = o.lines.map(l => fullL(o, l)).filter(l => sumQ(l.q) > 0).map(l => { const c = nbOf(l.pid); l = Object.assign({}, l); if (c && c !== l.bc) l.pb = c; else delete l.pb; return l }); if (!L.length) return toast('Every quantity is 0.', true); saveO(o, {st: 'ordered', oat: Date.now(), lines: L}); doneReqs(o, L); toast(o.no + ' is ordered. Its pieces now count as coming.') }
+function markO(o) { const L = o.lines.map(l => fullL(o, l)).filter(l => sumQ(l.q) > 0).map(l => { const c = nbOf(l.pid); l = Object.assign({}, l); if (c && c !== l.bc) l.pb = c; else delete l.pb; return l }); if (!L.length) return toast('Every quantity is 0.', true); const fr = XP.keep(xpL(), Object.assign({}, o, {lines: L}), xpEnv()); saveO(o, Object.assign({st: 'ordered', oat: Date.now(), lines: L}, Object.keys(fr).length ? {fr} : {})); doneReqs(o, L); toast(o.no + ' is ordered. Its pieces now count as coming.') }
 /* a draft was just copied, printed or shared (or Mark as ordered was pressed while only one of its shops is shown): ask if it went to the supplier, so a sent PO does not stay a draft */
 async function askSent(id, btn) {
   let o = ORD.get(id); if (!o || o.st !== 'draft' || !can('od.make')) return;
@@ -1523,10 +1617,10 @@ const poSum = (o, B) => { let c = 0, p = 0; B.forEach(b => o.lines.forEach(l => 
   return [c ? nf(c) + ' ctn' : '', p ? nf(p) + ' pcs' : ''].filter(Boolean).join(' + ') || '0' };
 const poTot = (o, b) => poSum(o, [b]);
 function msgOf(o) {
-  const co = $('#bName').textContent;
+  const co = $('#bName').textContent, FR = frOf(o);
   return poOuts(o).map(b => { const L = o.lines.filter(l => +l.q[b] > 0);
     return [co + ' · ' + b + ' · Order ' + poNo(o, b), o.sup ? 'To: ' + o.sup : '', 'Date: ' + dmy(ymd(sentT(o))), ''].filter((x, i) => x || i === 3).join('\n') + '\n' +
-      L.map((l, i) => (i + 1) + '. ' + l.n + '\n   ' + poBc(o, l) + ' : ' + poQ(+l.q[b], l.k, lU(o, l))).join('\n') + '\n\nTotal: ' + pl(L.length, 'product') + ' · ' + poTot(o, b) + (o.note ? '\nNote: ' + o.note : '') }).join('\n\n----------\n\n');
+      L.map((l, i) => (i + 1) + '. ' + l.n + '\n   ' + poBc(o, l) + ' : ' + poQ(+l.q[b], l.k, lU(o, l))).join('\n') + '\n\nTotal: ' + pl(L.length, 'product') + ' · ' + poTot(o, b) + (FR.some(f => f.q[b] > 0) ? '\n\nFREE PRODUCTS / ទំនិញថែម:\n' + FR.filter(f => f.q[b] > 0).map((f, i) => (i + 1) + '. ' + f.name + ' : ' + nf(f.q[b]) + ' pcs' + (f.p ? ' (' + XP.rule(f.p) + ')' : '')).join('\n') : '') + (o.note ? '\nNote: ' + o.note : '') }).join('\n\n----------\n\n');
 }
 async function copyTx(t) {
   try { await navigator.clipboard.writeText(t) } catch (e) { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove() }
@@ -1591,7 +1685,7 @@ const imgF = pid => { const u = imgOf(pid), b = (X.meta && X.meta.imgBase) || PO
 const thumb = d => new Promise(ok => { const im = new Image(), S = 144; im.onerror = () => ok(''); im.onload = () => { const c = document.createElement('canvas'), k = Math.min(S / im.width, S / im.height), g = c.getContext('2d'); c.width = c.height = S; g.fillStyle = '#fff'; g.fillRect(0, 0, S, S); g.imageSmoothingQuality = 'high'; g.drawImage(im, (S - im.width * k) / 2, (S - im.height * k) / 2, im.width * k, im.height * k); ok(c.toDataURL('image/jpeg', .9)) }; im.src = d });
 /* loads the photos of these outlets of a PO; the answer is how many could not be loaded */
 async function loadPics(o, O) {
-  const F = [...new Set(o.lines.filter(l => O.some(b => +l.q[b] > 0)).map(l => imgF(l.pid)).filter(Boolean))], miss = () => F.filter(f => !PICS.has(f));
+  const F = [...new Set(o.lines.filter(l => O.some(b => +l.q[b] > 0)).map(l => imgF(l.pid)).concat(frOf(o).map(f => f.pid ? imgF(f.pid) : '')).filter(Boolean))], miss = () => F.filter(f => !PICS.has(f));
   await Promise.all(miss().map(async f => { const v = await kGet('pic:' + f); if (v) PICS.set(f, v) }));
   const M = miss(), G = []; if (!M.length) return 0; for (let i = 0; i < M.length; i += 12) G.push(M.slice(i, i + 12));
   try {
@@ -1610,14 +1704,16 @@ function poBits(o, b, pic) {
   /* cartons and pieces on one PO: each price says what it is for */
   const per = l => !inP(l) && l.k > 1 ? l.k : 1, up = l => l.c > 0 ? usd(l.c * per(l)) + (mix ? '<br><small>per ' + (per(l) > 1 ? 'carton' : 'piece') + '</small>' : '') : '–';
   const amt = L.reduce((a, l) => a + poN(+l.q[b], l.k, lU(o, l)) * per(l) * (l.c || 0), 0);
-  return {L,
+  /* the free products stand under the total, so nobody pays for them */
+  const FR = frOf(o).filter(f => f.q[b] > 0), nc = c ? 8 : 6, tot = '<tr class="poTo"><td colspan="5"><b>Total</b> · ' + pl(L.length, 'product') + '</td><td class="n"><b>' + poTot(o, b) + '</b></td>' + (c ? '<td></td><td class="n"><b>' + usd(amt) + '</b></td>' : '') + '</tr>';
+  return {L, N: L.length + (FR.length ? FR.length + 1 : 0),
     head: '<div class="ph"><div class="poL"><img src="img/logo-babytown-po.png" alt="' + esc(co) + '"></div><div class="poT"><h1>PURCHASE ORDER</h1><table class="poM"><tr><th>PO No.</th><td><b>' + esc(poNo(o, b)) + '</b></td></tr><tr><th>Date</th><td>' + dmy(ymd(sentT(o))) + '</td></tr></table></div></div>' +
       '<div class="poP"><div><h5>Supplier</h5><b>' + esc(o.sup || '–') + '</b></div><div><h5>Deliver to</h5><b>' + esc(co) + ' · ' + esc(b) + '</b></div></div>',
     /* the top of the next pages of a picture */
     cont: '<div class="poC"><b>PURCHASE ORDER</b><span><b>' + esc(poNo(o, b)) + '</b> · ' + esc(o.sup || '–') + ' · ' + esc(b) + '</span></div>',
     th: '<table class="poI wp"><thead><tr><th class="c">No.</th><th>Barcode</th><th>Product</th><th class="c">Picture</th><th class="c">Pack size</th><th class="n">Quantity</th>' + (c ? '<th class="n">Unit price' + (mix ? '' : '<br><small>per ' + (allP || u === 'pcs' ? 'piece' : 'carton') + '</small>') + '</th><th class="n">Amount</th>' : '') + '</tr></thead><tbody>',
-    row: i => { const l = L[i], T = +l.q[b], im = pic(l.pid); return '<tr><td class="c">' + (i + 1) + '</td><td>' + esc(poBc(o, l)) + '</td><td>' + esc(l.n) + '</td><td class="poX">' + (im ? '<img src="' + esc(im) + '" alt="">' : '') + '</td><td class="c">' + (l.k > 1 ? '1x' + l.k : '–') + '</td><td class="n"><b>' + poQ(T, l.k, lU(o, l)) + '</b></td>' + (c ? '<td class="n">' + up(l) + '</td><td class="n">' + (l.c > 0 ? usd(poN(T, l.k, lU(o, l)) * per(l) * l.c) : '–') + '</td>' : '') + '</tr>' },
-    tot: '<tr class="poTo"><td colspan="5"><b>Total</b> · ' + pl(L.length, 'product') + '</td><td class="n"><b>' + poTot(o, b) + '</b></td>' + (c ? '<td></td><td class="n"><b>' + usd(amt) + '</b></td>' : '') + '</tr>',
+    row: i => { if (i === L.length) return tot; if (i > L.length) { const k = i - L.length - 1, f = FR[k], im = f.pid ? pic(f.pid) : ''; return (k ? '' : '<tr class="poFr"><td colspan="' + nc + '"><b>Free products</b> · ទំនិញថែម មិនគិតលុយ</td></tr>') + '<tr><td class="c">' + (k + 1) + '</td><td><b>FREE</b></td><td>' + esc(f.name) + (f.p ? '<br><small>' + esc(XP.rule(f.p)) + '</small>' : '') + '</td><td class="poX">' + (im ? '<img src="' + esc(im) + '" alt="">' : '') + '</td><td class="c">–</td><td class="n"><b>' + nf(f.q[b]) + ' pcs</b></td>' + (c ? '<td class="n">Free</td><td class="n">' + usd(0) + '</td>' : '') + '</tr>' } const l = L[i], T = +l.q[b], im = pic(l.pid); return '<tr><td class="c">' + (i + 1) + '</td><td>' + esc(poBc(o, l)) + '</td><td>' + esc(l.n) + '</td><td class="poX">' + (im ? '<img src="' + esc(im) + '" alt="">' : '') + '</td><td class="c">' + (l.k > 1 ? '1x' + l.k : '–') + '</td><td class="n"><b>' + poQ(T, l.k, lU(o, l)) + '</b></td>' + (c ? '<td class="n">' + up(l) + '</td><td class="n">' + (l.c > 0 ? usd(poN(T, l.k, lU(o, l)) * per(l) * l.c) : '–') + '</td>' : '') + '</tr>' },
+    tot: FR.length ? '' : tot,
     end: '</tbody></table>',
     foot: footH(o)};
 }
@@ -1625,7 +1721,7 @@ const poOuts = o => (oneB(o) ? [OUT] : o.br).filter(b => o.lines.some(l => +l.q[
 /* one printed purchase order per outlet: [outlet, html] */
 function poPages(o) {
   return poOuts(o).map(b => { const p = poBits(o, b, imgOf);
-    return [b, '<div class="poPg"><table class="poW"><thead><tr><td><div class="poSp"></div></td></tr></thead><tbody><tr><td>' + p.head + p.th + p.L.map((l, i) => p.row(i)).join('') + p.tot + p.end + p.foot + '</td></tr></tbody><tfoot><tr><td><div class="poSp"></div></td></tr></tfoot></table></div>'] });
+    return [b, '<div class="poPg"><table class="poW"><thead><tr><td><div class="poSp"></div></td></tr></thead><tbody><tr><td>' + p.head + p.th + Array.from({length: p.N}, (_, i) => p.row(i)).join('') + p.tot + p.end + p.foot + '</td></tr></tbody><tfoot><tr><td><div class="poSp"></div></td></tr></tfoot></table></div>'] });
 }
 function printO(o, after) {
   $('#pr').innerHTML = poPages(o).map(x => x[1]).join('');
@@ -1642,7 +1738,7 @@ const h2c = () => h2cP || (h2cP = new Promise((ok, no) => { const add = (src, f)
 const poBox = () => { const w = document.createElement('div'); w.className = 'po'; w.style.cssText = 'position:absolute;left:-10000px;top:0;width:' + A4W + 'px'; document.body.appendChild(w); return w };
 /* one outlet's PO cut into A4 pages: the table titles come again on each page; the total, note and signatures stay together on the last page */
 async function poA4(o, b) {
-  const p = poBits(o, b, pid => PICS.get(imgF(pid)) || ''), N = p.L.length, m = poBox(); m.classList.add('meas');
+  const p = poBits(o, b, pid => PICS.get(imgF(pid)) || ''), N = p.N, m = poBox(); m.classList.add('meas');
   try {
     m.innerHTML = p.head; await Promise.all([...m.querySelectorAll('img')].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r })));
     if (document.fonts) await document.fonts.ready;
@@ -1712,11 +1808,11 @@ async function picO(o) {
 /* ============================ Excel ============================ */
 const BD = {style: 'thin', color: {rgb: 'D0D5DD'}}, BR4 = {top: BD, bottom: BD, left: BD, right: BD}, FN = o => Object.assign({name: 'Calibri', sz: 11}, o);
 /* cols: [title, width, number format or ''] */
-function sheet(title, sub, cols, data, total) {
-  const aoa = [[title], [sub], [], cols.map(c => c[0])].concat(data, total ? [total] : []), ws = XLSX.utils.aoa_to_sheet(aoa), hr = 3;
+function sheet(title, sub, cols, data, total, more) {   /* more = lines under the total */
+  const aoa = [[title], [sub], [], cols.map(c => c[0])].concat(data, total ? [total] : [], more || []), ws = XLSX.utils.aoa_to_sheet(aoa), hr = 3;
   ws['!cols'] = cols.map(c => ({wch: c[1]})); ws['!rows'] = [{hpt: 24}, {hpt: 17}, {hpt: 6}, {hpt: 32}];
   ws.A1.s = {font: FN({bold: true, sz: 16})}; ws.A2.s = {font: FN({color: {rgb: '667085'}})};
-  for (let r = hr; r < aoa.length; r++) cols.forEach((c, i) => { const a = XLSX.utils.encode_cell({r, c: i}); if (!ws[a]) ws[a] = {t: 's', v: ''}; const num = typeof ws[a].v === 'number', tot = total && r === aoa.length - 1;
+  for (let r = hr; r < aoa.length; r++) cols.forEach((c, i) => { const a = XLSX.utils.encode_cell({r, c: i}); if (!ws[a]) ws[a] = {t: 's', v: ''}; const num = typeof ws[a].v === 'number', tot = total && r === aoa.length - 1 - (more || []).length;
     ws[a].s = r === hr ? {font: FN({bold: true, color: {rgb: 'FFFFFF'}}), fill: {fgColor: {rgb: '0F7F68'}}, border: BR4, alignment: {horizontal: 'center', vertical: 'center', wrapText: true}} : {font: FN({bold: !!tot}), border: BR4, alignment: {vertical: 'center', horizontal: num ? 'right' : 'left'}, ...(tot ? {fill: {fgColor: {rgb: 'E7F6F2'}}} : {}), ...(num && c[2] ? {numFmt: c[2]} : {})} });
   ws['!autofilter'] = {ref: XLSX.utils.encode_range({s: {r: hr, c: 0}, e: {r: hr + data.length, c: cols.length - 1}})};
   return ws;
@@ -1735,12 +1831,12 @@ $('#sXls').addEventListener('click', () => {
 });
 function xlsOrder(o) {
   if (!window.XLSX) return toast('The Excel library did not load. Check the internet.', true);
-  const no = oneB(o) ? poNo(o, OUT) : o.no; o = vO(o);
+  const no = oneB(o) ? poNo(o, OUT) : o.no, FR = frOf(o); o = vO(o);
   const c = can('od.cost'), m = o.br.length > 1, N = '#,##0', L = o.lines.map(l => fullL(o, l)).filter(l => sumQ(l.q) > 0);
   const cols = [['No.', 6, N], ['Barcode', 17], ['Product', 48]].concat(m ? o.br.map(b => [b, 10, N]) : [], [['Pieces', 10, N], ['Pcs per carton', 10, N], ['Cartons', 10, '#,##0.##']], c ? [['Last cost', 11, '$#,##0.00'], ['Amount', 13, '$#,##0.00']] : []);
   const data = L.map((l, i) => { const T = sumQ(l.q); return [i + 1, poBc(o, l), l.n].concat(m ? o.br.map(b => +l.q[b] || 0) : [], [T, l.k || 1, l.k > 1 && l.u !== 'pcs' ? T / l.k : ''], c ? [l.c || '', l.c ? T * l.c : ''] : []) });
   const tot = ['', '', 'Total'].concat(m ? o.br.map(b => L.reduce((a, l) => a + (+l.q[b] || 0), 0)) : [], [oPcs({lines: L}), '', L.reduce((a, l) => a + (l.k > 1 && l.u !== 'pcs' ? sumQ(l.q) / l.k : 0), 0)], c ? ['', oAmt({lines: L})] : []);
-  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, sheet('Order ' + no + (o.sup ? ' · ' + o.sup : ''), $('#bName').textContent + ' · ' + o.br.join(' + ') + ' · date ' + dmy(ymd(sentT(o))) + (o.exp ? ' · deliver by ' + dmy(o.exp) : '') + (o.note ? ' · ' + o.note : ''), cols, data, tot), 'Order');
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, sheet('Order ' + no + (o.sup ? ' · ' + o.sup : ''), $('#bName').textContent + ' · ' + o.br.join(' + ') + ' · date ' + dmy(ymd(sentT(o))) + (o.exp ? ' · deliver by ' + dmy(o.exp) : '') + (o.note ? ' · ' + o.note : ''), cols, data, tot, FR.map(f => [f, o.br.reduce((a, b) => a + (+f.q[b] || 0), 0)]).filter(x => x[1] > 0).map(([f, n]) => ['', 'FREE', f.name + (f.p ? ' (' + XP.rule(f.p) + ')' : '')].concat(m ? o.br.map(b => +f.q[b] || 0) : [], [n, '', ''], c ? ['Free', 0] : []))), 'Order');
   saveX(wb, fname(no + '_' + o.sup) + '.xlsx'); return true;
 }
 
@@ -2021,7 +2117,7 @@ $('#qTabs').addEventListener('click', e => { const b = e.target.closest('[data-q
 $('#qList').addEventListener('click', async e => {
   const a = e.target.closest('[data-ad]'); if (a) { const ans = await askText('Done', 'What did you do? (optional, the shop sees it)'); if (ans == null) return; try { await fdb.collection('asks').doc(a.dataset.ad).set({st: 'done', ans, upd: Date.now(), updBy: uid()}, {merge: true}); toast('Done') } catch (er) { dErr(er) } return }
   const b = e.target.closest('[data-qs]'); if (!b) return; const q = REQ.find(x => x.id === b.dataset.qs); if (!q) return; const v = b.dataset.v;
-  if (v === 'see') { const it = X.byId.get(q.pid); if (OUTS.includes(q.br) && OUT !== q.br && OUT !== 'ALL') { OUT = q.br; lsS('bt_outlet', q.br); clearSel() } dirty(); Object.assign(F, {q: it ? it.bc : '', sup: '', st: 'all', grp: '', abc: '', n: 100}); $('#sQ').value = F.q; return go('suggest') }
+  if (v === 'see') { const it = X.byId.get(q.pid); if (OUTS.includes(q.br) && OUT !== q.br && OUT !== 'ALL') { OUT = q.br; lsS('bt_outlet', q.br); clearSel() } dirty(); Object.assign(F, {q: it ? it.bc : '', sup: '', st: 'all', xp: '', grp: '', abc: '', n: 100}); $('#sQ').value = F.q; return go('suggest') }
   if (v === 'done') { try { await fdb.collection('requests').doc(q.id).set({st: 'done', upd: Date.now(), updBy: uid()}, {merge: true}); toast('The shop sees: Done') } catch (er) { dErr(er) } return }
   let why = '';
   if (v === 'no') { why = await askText('Not ordered', 'Tell the shop why (they see this answer)'); if (why == null) return }
@@ -2064,7 +2160,7 @@ $('#rTbl').addEventListener('change', async e => { const t = e.target, n = t.dat
 document.addEventListener('click', e => { const t = e.target; if (t.matches && t.matches('.ni[type=number], .qt input')) setTimeout(() => { if (document.activeElement === t) t.select() }, 0) });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches && e.target.matches('.ni')) { e.preventDefault(); const L = [...document.querySelectorAll('.ni')], i = L.indexOf(e.target); e.target.blur(); if (L[i + 1] && L[i + 1].isConnected) L[i + 1].focus() } });
 $('#rTbl').addEventListener('click', async e => {
-  const s = e.target.closest('[data-see]'); if (s) { Object.assign(F, {q: '', sup: s.dataset.see, st: 'all', grp: '', abc: '', n: 100}); $('#sQ').value = ''; return go('suggest') }
+  const s = e.target.closest('[data-see]'); if (s) { Object.assign(F, {q: '', sup: s.dataset.see, st: 'all', xp: '', grp: '', abc: '', n: 100}); $('#sQ').value = ''; return go('suggest') }
   const r = e.target.closest('[data-rs]'); if (r) { delete RULES.sup[r.dataset.rs]; RSUP = RSUP.filter(x => x !== r.dataset.rs); r.blur(); renderRules(); try { await fdb.collection('order').doc('rules').set({sup: {[r.dataset.rs]: DEL()}}, {merge: true}) } catch (er) { dErr(er) } }
 });
 $('#rQ').addEventListener('input', e => { rq = e.target.value; renderRules() });
@@ -2093,7 +2189,7 @@ function nav() {
   const rr = [['dash', 'apps', 'Overview'], ['ng', 'alert', 'Not Good'], ['sup', 'truck', 'Supplier'], ['good', 'cube', 'Good']].filter(x => can('app.returns') && can('rr.' + x[0])).map(x => ['index.html#' + x[0], x[1], x[2]]);
   const cc = [['scan', 'scan', 'Scan'], ['report', 'chart', 'Report'], ['setup', 'set', 'Setup']].filter(x => can('app.cycle') && can('cc.' + x[0])).map(x => ['cyclecount.html#' + x[0], x[1], x[2]]);
   const od = PAGES.filter(x => ACC.has(x[0])).map(x => ['#' + x[0], x[1], x[2], x[0] === tab]);
-  const sc = [['list', 'gift', 'Schemes'], ['camp', 'mega', 'Campaign control'], ['rewards', 'receipt', 'Rewards'], ['ben', 'store', 'Benefit Receive']].filter(x => can('app.scheme') && can('sc.' + x[0])).map(x => ['scheme.html#' + x[0], x[1], x[2]]);
+  const sc = [['list', 'gift', 'Schemes'], ['camp', 'mega', 'Campaign control'], ['rewards', 'receipt', 'Rewards'], ['ben', 'store', 'Benefit Receive'], ['xp', 'tag', 'Additional Promotion']].filter(x => (can('app.scheme') && can('sc.' + x[0])) || (x[0] === 'xp' && can('od.make'))).map(x => ['scheme.html#' + x[0], x[1], x[2]]);
   const sh = [['low', 'box', 'Low stock', ['app.shop']], ['week', 'receipt', 'Weekly order', ['sh.approve', 'sh.req']], ['dlv', 'truck', 'Deliveries', ['sh.dlv']], ['exp', 'clock', 'Expiry', ['sh.exp']], ['ask', 'user', 'Customer asked', ['sh.ask']]].filter(x => can('app.shop') && x[3].some(can)).map(x => ['shop.html#' + x[0], x[1], x[0] === 'week' && !can('sh.approve') ? 'Urgent' : x[2]]);
   const ph = [['take', 'cam', 'Take photos'], ['up', 'up', 'Upload'], ['rep', 'chart', 'Progress']].filter(x => can('app.photo') && can('ph.' + x[0])).map(x => ['photos.html#' + x[0], x[1], x[2]]);
   return [['rr', 'swap', 'Returns', 'tg-ng', rr], ['cc', 'scan', 'Cycle Count', 'tg-bl', cc], ['od', 'target', 'Order', 'tg-tl', od], ['sc', 'gift', 'Scheme', 'tg-sc', sc], ['sh', 'box', 'Shop', 'tg-sh', sh], ['ph', 'cam', 'Photos', 'tg-ph', ph]].filter(m => m[4].length);
@@ -2152,7 +2248,7 @@ function route() {
   const [t, sub] = location.hash.slice(1).split('/'); let x = ACC.has(t) ? t : [...ACC][0] || 'suggest';
   exO = false;
   if (t === 'orders' && sub && OST.some(s => s[0] === sub)) { OF.st = sub; oid = '' } else oid = x === 'orders' && sub ? sub : '';
-  if (t === 'suggest' && STS.some(s => s[0] === sub)) { Object.assign(F, {q: '', sup: '', grp: '', abc: '', st: sub, n: 100}); $('#sQ').value = ''; history.replaceState(null, '', '#suggest') }
+  if (t === 'suggest' && STS.some(s => s[0] === sub)) { Object.assign(F, {q: '', sup: '', xp: '', grp: '', abc: '', st: sub, n: 100}); $('#sQ').value = ''; history.replaceState(null, '', '#suggest') }
   tab = x; ddOpen = ''; PAGES.forEach(p => { $('#v-' + p[0]).hidden = p[0] !== tab }); document.title = PAGES.find(p => p[0] === tab)[2] + ' · ' + $('#bName').textContent;
   renderTop(); render(); window.scrollTo(0, 0);
 }
@@ -2191,7 +2287,7 @@ async function start() {
   const col = fdb.collection('pos'); later();
   un.push(col.doc('meta').onSnapshot(async d => {
     const m = X.meta = d.exists ? d.data() : {}; X.err = d.exists ? '' : 'The POS sync has not run yet.'; setOuts();
-    try { const j = []; if (m.prodAt && m.prodAt !== prodAt) j.push(loadProds(m)); if (m.salesAt && m.salesAt !== salesAt) j.push(loadSales(m)); if (m.buyAt && m.buyAt !== buyAt) j.push(loadBuy(m)); await Promise.all(j) } catch (e) { if (!X.prods) return pErr(e) }
+    try { const j = []; if (m.prodAt && m.prodAt !== prodAt) j.push(loadProds(m)); if (m.salesAt && m.salesAt !== salesAt) j.push(loadSales(m)); if (m.buyAt && m.buyAt !== buyAt) j.push(loadBuy(m)); await Promise.all(j) } catch (e) { if (!X.prods) return pErr(e) } xpRecv();
     later();
   }, pErr));
   const R = fdb.collection('order');
@@ -2201,8 +2297,9 @@ async function start() {
   un.push(fdb.collection('expiry').onSnapshot(q => { EXP = new Map(); q.docs.forEach(d => { const e = Object.assign({id: d.id}, d.data()); if (!e.pid || !e.d) return; if (!EXP.has(e.pid)) EXP.set(e.pid, []); EXP.get(e.pid).push(e) }); dirty(); later() }, qErr));
   un.push(fdb.collection('requests').where('at', '>=', Date.now() - 90 * 864e5).onSnapshot(q => { REQ = q.docs.map(d => Object.assign({id: d.id}, d.data())); dirty(); later(); renderTop() }, qErr));
   un.push(fdb.collection('asks').where('at', '>=', Date.now() - 90 * 864e5).onSnapshot(q => { ASK = q.docs.map(d => Object.assign({id: d.id}, d.data())); later(); renderTop() }, qErr));
-  un.push(fdb.collection('deliveries').where('at', '>=', Date.now() - 180 * 864e5).onSnapshot(q => { DLV = q.docs.map(d => Object.assign({id: d.id}, d.data())); later() }, qErr));
+  un.push(fdb.collection('deliveries').where('at', '>=', Date.now() - 180 * 864e5).onSnapshot(q => { DLV = q.docs.map(d => Object.assign({id: d.id}, d.data())); xpE = null; later() }, qErr));
   un.push(fdb.collection('shoplists').where('at', '>=', Date.now() - 120 * 864e5).onSnapshot({includeMetadataChanges: true}, q => { const first = !listLd; if (!q.metadata.fromCache) listLd = true; if (!q.docChanges().length && !first) return; LISTS = q.docs.map(d => Object.assign({id: d.id}, d.data())); dirty(); later() }, () => { listLd = true }));
+  un.push(fdb.collection('xpromos').onSnapshot(q => { XPR = new Map(q.docs.map(d => [d.id, Object.assign(d.data(), {id: d.id})])); xpRecv(); later() }, qErr));
   un.push(fdb.collection('posigns').onSnapshot(q => { SIGNS = new Map(q.docs.map(d => [d.id, d.data()])); later() }, dErr));
   un.push(R.doc('products').onSnapshot(d => { const x = d.exists ? d.data().p || {} : {}; PR = x; dirty(); later() }, dErr));
   un.push(fdb.collection('orders').where('at', '>=', Date.now() - 180 * 864e5).onSnapshot({includeMetadataChanges: true}, q => { if (!q.metadata.fromCache) ordLd = true; if (ordOk && !q.docChanges().length) return; ORD = new Map(q.docs.map(d => [d.id, d.data()])); ordOk = true; dirty(); autoDone(); later() }, dErr));

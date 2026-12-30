@@ -833,6 +833,7 @@ const plural = (n, w) => `${num(n)} ${w}${n === 1 ? '' : 's'}`;
 const IC = {
   up:'<path d="M12 15.5V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/>',
   cam:'<path d="M4.500 7.500h3L9 5h6l1.500 2.500h3A1.500 1.500 0 0 1 21 9v9a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18V9a1.500 1.500 0 0 1 1.500-1.500z"/><circle cx="12" cy="13" r="3.500"/>',
+  tag:'<path d="M3.500 4.500h7.600l9.400 9.400-6.600 6.600-9.400-9.400z"/><circle cx="8" cy="9" r="1.400"/>',
   store:'<path d="M4.500 11.500V20h15v-8.500M3 7l1.800-3.500h14.400L21 7v1.300a2.300 2.300 0 0 1-4.500.4 2.300 2.300 0 0 1-4.500 0 2.300 2.300 0 0 1-4.500 0A2.300 2.300 0 0 1 3 8.300zM9.500 20v-5h5v5"/>',
   mega:'<path d="M4 9.800v4.400h3.200L15.500 18.500v-13L7.200 9.800z"/><path d="M18.600 9.200a4 4 0 0 1 0 5.600M8.200 14.500l1.300 5h2.600l-1.300-3.800"/>',
   gift:'<rect x="3.5" y="8" width="17" height="4.5" rx="1"/><path d="M5 12.500V20.500h14v-8M12 8v12.500M12 8C9.500 8 7 7.400 7 5.400 7 4 8 3.200 9.200 3.200 11 3.200 12 5.500 12 8zM12 8c2.500 0 5-.6 5-2.600 0-1.400-1-2.200-2.200-2.200C13 3.200 12 5.500 12 8z"/>',
@@ -970,9 +971,10 @@ const PERMS = [
   ['sc.camp',      'Campaign control page', 'See the promotions we gave to customers first, and what the company must pay back'],
   ['sc.rewards',   'Rewards page', 'See what each company still has to give and what was received'],
   ['sc.ben',       'Benefit Receive page', 'See the places in the shop that companies rent, their payments and the day to discuss the next contract'],
-  ['sc.edit',      'Create and change schemes', 'Add, edit and delete schemes, campaigns and Benefit Receive contracts'],
+  ['sc.xp',        'Additional Promotion page', 'See extra promotions that are not in the contract, with their money. People who create orders always see this page, without the money'],
+  ['sc.edit',      'Create and change schemes', 'Add, edit and delete schemes, campaigns, Benefit Receive contracts and additional promotions'],
   ['sc.buy',       'Enter purchases and photos', 'Type the company’s number, add agreement photos'],
-  ['sc.get',       'Claim and record rewards', 'Agree the pay date with the company, record what was received and attach the photos. Also for Benefit Receive'],
+  ['sc.get',       'Claim and record rewards', 'Agree the pay date with the company, record what was received and attach the photos. Also for Benefit Receive and Additional Promotion'],
   ['sc.ok',        'Confirm money', 'For Accounting: check that the money is in the account or off the invoice, then complete the reward or send it back. Goods are confirmed by the General Manager'],
 ];
 const RR_PAGES = ['rr.dash','rr.ng','rr.sup','rr.good'];
@@ -1294,8 +1296,8 @@ const SH_SUB = [['low', 'box', 'Low stock', ['app.shop']], ['week', 'receipt', '
 /* the weekly list is for the Store Manager; on that tab staff only see their urgent requests */
 const shItems = () => can('app.shop') ? SH_SUB.filter(x => x[3].some(can)).map(x => x[0] === 'week' && !can('sh.approve') ? [x[0], x[1], 'Urgent', x[3]] : x) : [];
 const odItems = () => OD_SUB.filter(x => can('app.order') && can('od.' + x[0]));
-const SC_SUB = [['list', 'gift', 'Schemes'], ['camp', 'mega', 'Campaign control'], ['rewards', 'receipt', 'Rewards'], ['ben', 'store', 'Benefit Receive']];   /* scheme.html */
-const scItems = () => SC_SUB.filter(x => can('app.scheme') && (x[0] === 'rewards' ? can('sc.rewards') || can('sc.ok') : can('sc.' + x[0])));
+const SC_SUB = [['list', 'gift', 'Schemes'], ['camp', 'mega', 'Campaign control'], ['rewards', 'receipt', 'Rewards'], ['ben', 'store', 'Benefit Receive'], ['xp', 'tag', 'Additional Promotion']];   /* scheme.html */
+const scItems = () => SC_SUB.filter(x => (x[0] === 'xp' && can('od.make')) || can('app.scheme') && (x[0] === 'rewards' ? can('sc.rewards') || can('sc.ok') : can('sc.' + x[0])));
 const PH_SUB = [['take', 'cam', 'Take photos'], ['up', 'up', 'Upload'], ['rep', 'chart', 'Progress']];   /* photos.html */
 const phItems = () => PH_SUB.filter(x => can('app.photo') && can('ph.' + x[0]));
 let openMenu = null;
@@ -1489,10 +1491,11 @@ function scRewards(L) {
   return o;
 }
 /* Scheme: the schemes of the companies (at most once a minute) */
-let SCM = null, scmAt = 0, BNM = null;   /* BNM: the contracts of Benefit Receive */
+let SCM = null, scmAt = 0, BNM = null, XPM = null;   /* BNM: the contracts of Benefit Receive, XPM: the additional promotions */
 function loadSchemes() {
   if (!FS || Date.now() - scmAt < 60000) return; scmAt = Date.now();
   FS.collection('schemes').get().then(qs => { SCM = qs.docs.map(d => d.data()); if (tab === 'home') TABS.home.refresh(); }).catch(() => {});
+  if (can('od.make') || can('sc.xp')) FS.collection('xpromos').get().then(qs => { XPM = qs.docs.map(d => d.data()); if (tab === 'home') TABS.home.refresh(); }).catch(() => {});
   if (can('sc.ben')) FS.collection('benefits').get().then(qs => { BNM = qs.docs.map(d => d.data()); if (tab === 'home') TABS.home.refresh(); }).catch(() => {});
 }
 /* Benefit Receive: payments that are due, and contracts to discuss. The same rules as bCalc in scheme.html */
@@ -1562,7 +1565,8 @@ TABS.home = {
       const r = scRewards(cp ? sc : L), rw = can('sc.rewards') || can('sc.ok'), stR = (v, t, k) => st(n(v), t, 'scheme.html#rewards/' + k, v ? '' : 'mute');
       const S1 = [...(can('sc.ok') ? [stR(r.mine, 'Waiting for you', 'mine')] : []), ...(see ? [st(n(run.length), 'Running', 'scheme.html#list/run', run.length ? '' : 'mute'), ...(r.late ? [] : [st(n(soon), 'End in 21 days', 'scheme.html#list/run', soon ? '' : 'mute')])] : []), ...(cp ? [cDo ? st(n(cDo), cDo === cDue ? 'Campaigns to claim' : 'Campaigns to do', 'scheme.html#camp') : st(n(cRun), 'Campaigns running', 'scheme.html#camp/run', cRun ? '' : 'mute')] : []), ...(can('sc.rewards') && (r.late || !see || !can('sc.ok')) ? [stR(r.late, 'Late payments', 'claim')] : []), ...(rw && !see ? [stR(r.back, 'Sent back', 'back')] : [])].slice(0, 4), bo = can('sc.ben') ? benDo((BNM || []).filter(c => allStores(ME) || !(c.br || []).length || c.br.some(b => (ME?.outlets || []).includes(b)))) : null;
       if (bo && bo.due + bo.talk) S1.push(st(num(bo.due + bo.talk), bo.due && bo.talk ? 'Benefits to do' : bo.due ? 'Benefits to receive' : 'Contracts to discuss', 'scheme.html#ben' + (bo.due && bo.talk ? '' : bo.due ? '/due' : '/talk'))); else if (bo && !S1.length) S1.push(st(num(bo.run), 'Benefit contracts', 'scheme.html#ben', bo.run ? '' : 'mute'));
-      out.push(card('t-sc', 'gift', see ? 'scheme.html' : cp ? 'scheme.html#camp' : rw ? 'scheme.html#rewards' : 'scheme.html#ben', 'Scheme', 'កម្មវិធី Scheme របស់ក្រុមហ៊ុន',
+      { const nx = (XPM || []).filter(p => p.from <= td && p.to >= td && (allStores(ME) || !(p.br || []).length || p.br.some(b => (ME?.outlets || []).includes(b)))).length; if (scItems().some(x => x[0] === 'xp') && (nx || !S1.length)) S1.push(st(num(nx), 'Promotions now', 'scheme.html#xp/run', nx ? '' : 'mute')); }
+      out.push(card('t-sc', 'gift', see ? 'scheme.html' : cp ? 'scheme.html#camp' : rw ? 'scheme.html#rewards' : can('sc.ben') ? 'scheme.html#ben' : 'scheme.html#xp', 'Scheme', 'កម្មវិធី Scheme របស់ក្រុមហ៊ុន',
         S1.join(''),
         scItems().map(x => lk('scheme.html#' + x[0], x[1], x[2])).join('')));
     }
@@ -2568,7 +2572,7 @@ const STO_APPS = [
   ['rr', 'Returns', 'swap', 't-ng', { ng: 'Not Good lines', good: 'Good stock lines', suppliers: 'Suppliers', archive: 'Finished records' }],
   ['cc', 'Cycle Count', 'scan', 't-bl', { days: 'Counts of each day', countItems: 'Count lists', allItems: 'Product lists', counts: 'Current counts', cyclecount: 'Outlets' }],
   ['od', 'Order', 'target', 't-od', { orders: 'Purchase orders', order: 'Order rules', posigns: 'Signatures' }],
-  ['sc', 'Scheme', 'gift', 't-sc', { schemepics: 'Scheme photos', schemes: 'Schemes and campaigns', benefits: 'Benefit Receive' }],
+  ['sc', 'Scheme', 'gift', 't-sc', { schemepics: 'Scheme photos', schemes: 'Schemes and campaigns', benefits: 'Benefit Receive', xpromos: 'Additional Promotion' }],
   ['sh', 'Shop', 'box', 't-sh', { shoplists: 'Weekly orders', requests: 'Urgent requests', deliveries: 'Deliveries', expiry: 'Expiry dates', asks: 'Customer asked' }],
   ['ph', 'Photos', 'cam', 't-ph', { photopics: 'Product photos', photojobs: 'Photo list' }],
   ['hp', 'HangPopok data', 'db', 't-ink', { pos: 'Products, stock and sales', posdaily: 'Sales of each day' }],
@@ -2810,8 +2814,8 @@ async function orderBackup() {
 }
 /* Scheme: the schemes, the contracts of Benefit Receive and the photos of both */
 async function schemeBackup() {
-  const q = await FS.collection('schemes').get(), r = await FS.collection('schemepics').get(), b = await FS.collection('benefits').get();
-  return { schemes: q.docs.map(d => ({ id: d.id, data: d.data() })), benefits: b.docs.map(d => ({ id: d.id, data: d.data() })), pics: r.docs.map(d => ({ id: d.id, data: d.data() })) };
+  const q = await FS.collection('schemes').get(), r = await FS.collection('schemepics').get(), b = await FS.collection('benefits').get(), x = await FS.collection('xpromos').get();
+  return { schemes: q.docs.map(d => ({ id: d.id, data: d.data() })), benefits: b.docs.map(d => ({ id: d.id, data: d.data() })), xpromos: x.docs.map(d => ({ id: d.id, data: d.data() })), pics: r.docs.map(d => ({ id: d.id, data: d.data() })) };
 }
 let bkBusy = false;
 async function downloadBackup() {
@@ -2831,7 +2835,7 @@ function bkSummary() {
   return `<span><b>Returns &amp; replacement:</b> ${plural(S.ng.size,'Not Good line')}, ${plural(S.good.size,'good stock line')}, ${plural(S.suppliers.size,'supplier')}</span>
     <span><b>Cycle Count:</b> ${!FS ? 'kept on each device in this mode, not in the backup' : CYC ? (cc.length ? cc.map(([id, d]) => `${esc(id)} ${plural(d.countMeta.n, 'product')}`).join(', ') + ', with all counts' : 'no count list yet') : 'checking…'}</span>
     <span><b>Order:</b> saved orders, order rules and suppliers of products</span>
-    <span><b>Scheme:</b> schemes, received rewards, Benefit Receive contracts and photos</span>
+    <span><b>Scheme:</b> schemes, received rewards, Benefit Receive contracts, additional promotions and photos</span>
     <span><b>Users and settings:</b> ${plural(S.users.size,'user')}, ${plural(roles().length,'privilege')}, company and branches</span>
     ${cfg().lastBackupAt ? `<span>Last backup downloaded ${fmtD(new Date(cfg().lastBackupAt).toISOString().slice(0,10))}</span>` : ''}`;
 }
@@ -2861,8 +2865,8 @@ async function restoreBackup(o) {
     odrAt = 0; ODR = null;
   }
   if (FS && o.scheme) {   /* Scheme: one by one, because photos are big */
-    try { for (const [c, L] of [['schemes', o.scheme.schemes], ['benefits', o.scheme.benefits], ['schemepics', o.scheme.pics]]) for (const d of (L || [])) if (d && d.id && d.data) await FS.collection(c).doc(d.id).set(d.data); } catch (e) { writeErr(e); }
-    scmAt = 0; SCM = null; BNM = null;
+    try { for (const [c, L] of [['schemes', o.scheme.schemes], ['benefits', o.scheme.benefits], ['xpromos', o.scheme.xpromos], ['schemepics', o.scheme.pics]]) for (const d of (L || [])) if (d && d.id && d.data) await FS.collection(c).doc(d.id).set(d.data); } catch (e) { writeErr(e); }
+    scmAt = 0; SCM = null; BNM = null; XPM = null;
   }
 }
 
@@ -3001,7 +3005,7 @@ const PGROUPS = [
   ['Order: shop requests', 't-od', ['od.req']],
   ['Shop app (shop staff)', 't-good', ['sh.list','sh.approve','sh.dlv','sh.req','sh.exp','sh.ask']],
   ['Photos app', 't-ph', ['ph.take','ph.up','ph.rep','ph.off']],
-  ['Scheme: menus', 't-sc', ['sc.list','sc.camp','sc.rewards','sc.ben']],
+  ['Scheme: menus', 't-sc', ['sc.list','sc.camp','sc.rewards','sc.ben','sc.xp']],
   ['Scheme: changes', 't-sc', ['sc.edit','sc.buy','sc.get','sc.ok']],
   ['Settings', 't-disp', SET_KEYS],
   ['Administration', 't-ink', [...ADM_KEYS, 'pin.self']],
