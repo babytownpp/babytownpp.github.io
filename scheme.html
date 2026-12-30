@@ -3108,7 +3108,7 @@ function bL() {
   $('#bSup').innerHTML = supOpts(C, BF.sup); $('#bSupW').classList.toggle('on', !!BF.sup);
   const nk = k => C.filter(c => c.k === k).length; if (BF.k && !nk(BF.k)) BF.k = ''; const K = BKT.filter(t => nk(t[0])); $('#bKd').hidden = K.length < 2; $('#bKd').innerHTML = [['', 'All']].concat(K).map(t => '<button type="button" data-bk="' + t[0] + '" aria-pressed="' + (BF.k === t[0]) + '">' + t[1].replace('Fixed display · ', '') + '<span>' + (t[0] ? nk(t[0]) : C.length) + '</span></button>').join('');
   $('#bTbl').innerHTML = L.length ? '<div class="nx-cl">' + BG.map(g => { const Z = L.filter(x => x.o.gr === g[0]); return Z.length ? '<h2 class="nx-cg ' + (g[0] === 'talk' ? 'claim talk' : g[0]) + '"><i></i>' + g[1] + '<span class="km">' + g[2] + '</span><small>' + pl(Z.length, 'contract') + '</small></h2>' + Z.map(bRow).join('') : '' }).join('') + '</div>' :
-    '<table class="nx-t nx-cw"><tbody class="nx-e"><tr><td class="emp">' + (!benOk ? ic('clock') + '<b>Loading…</b>' : C.length ? ic('search') + '<b>Nothing here</b>' : ic('store') + '<b>No contracts yet</b>' + (ed ? '<a class="btn pri" href="#ben/new" style="margin-top:14px">' + ic('plus') + 'New contract</a>' : '')) + '</td></tr></tbody></table>';
+    '<table class="nx-t nx-cw"><tbody class="nx-e"><tr><td class="emp">' + (!benOk ? ic('clock') + '<b>Loading…</b>' : C.length ? ic('search') + '<b>Nothing here</b>' : ic('store') + '<b>No contracts yet</b>') + '</td></tr></tbody></table>';
 }
 /* how much of the contract time is over */
 const bBar = (c, o) => { const n = daysBetween(c.from, o.e) + 1, x = Math.max(0, Math.min(1, (daysBetween(c.from, today()) + 1) / n)); return '<span class="bn-b' + (o.st === 'end' ? ' e' : o.talk ? ' t' : '') + '"><i style="width:' + (o.st === 'next' ? 0 : Math.round(x * 100)) + '%"></i></span>' };
@@ -3366,6 +3366,7 @@ function go(h) { if (location.hash.slice(1) === h) route(); else location.hash =
 const FMV = ['new', 'newc', 'edit', 'again'], pgTitle = () => { document.title = PAGES.find(p => p[0] === tab)[2] + ' · ' + $('#bName').textContent };
 function route() {
   const [t, sub, sub2, sub3] = location.hash.slice(1).split('/'), ed = can('sc.edit');
+  if (tab === 'ben' && !$('#dlg').hidden) closeBox();   /* Back on the phone closes the window too */
   if (t === 'rewards' && RST.some(k => k[0] === sub)) { G.st = sub; G.pick = true }
   if (t === 'list' && STS.some(k => k[0] === sub)) F.st = sub;
   if (t === 'camp') CF.st = sub === 'fu' || CG.some(k => k[0] === sub) ? sub : CF.st;
