@@ -4471,10 +4471,10 @@ async function posLoadProducts(m) {
 function posSetProds(its, at) {
   const byId = new Map();
   its.forEach(it => byId.set(it.pid, it));
-  /* carton barcodes of every product; a product without a pack size in its name takes it from its carton barcode */
+  /* carton barcodes of every product; a product without a pack size in its name takes it from its carton barcode (not when there are packs of different sizes: then it is counted by piece) */
   POSX.kids = new Map();
   its.forEach(it => { if (!it.bp || !byId.has(it.bp)) return; if (!POSX.kids.has(it.bp)) POSX.kids.set(it.bp, []); POSX.kids.get(it.bp).push(it) });
-  POSX.kids.forEach((L, id) => { const b = byId.get(id), x = Math.max(1, ...L.filter(k => !k.off && !/^\s*(promo|delivery)/i.test(k.name)).map(k => k.x || 1)); if (!b.ppc && x > 1 && Number.isInteger(x)) b.ppc = x });
+  POSX.kids.forEach((L, id) => { const b = byId.get(id), Z = [...new Set(L.filter(k => !k.off && !/^\s*(promo|delivery)/i.test(k.name)).map(k => k.x || 1).filter(x => x > 1))]; if (!b.ppc && Z.length === 1 && Number.isInteger(Z[0])) b.ppc = Z[0] });
   POSX.prods = its; POSX.byId = byId; POSX.idx = buildIndex(its);
   POSX.groups = [...new Set(its.filter(x => !x.bp && !x.off).map(x => x.group || ''))].sort((a, b) => a.localeCompare(b));
   posProdAt = at; posCache = null;
