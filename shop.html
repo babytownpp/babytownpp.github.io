@@ -509,7 +509,7 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
 <script src="lib/firebase-firestore-compat.js"></script>
 <script>(window.firebase && firebase.firestore) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"><\/script>')</script>
 <script src="lib/order-core.js?v=4"></script>
-<script src="lib/promo-core.js?v=1"></script>
+<script src="lib/promo-core.js?v=2"></script>
 <script>
 'use strict';
 /* Baby Town · Shop app, for the staff of one shop.
@@ -1143,7 +1143,7 @@ const dsTx = st => (DST[st] || [st, st])[LANG === 'km' ? 1 : 0];
 /* the free products of an additional promotion that come with a PO (lib/promo-core.js): [{id, name, n}] for this shop */
 let XPR = new Map();
 const xpEnv = () => ({ords: [...ORD.values()], recv: null, dlv: DLV, it: pid => X.byId.get(pid), pack: pid => { const it = X.byId.get(pid); return it ? packOf(it) : 1 }, cost: () => 0});
-const freeOf = o => XPR.size || o.fr ? XP.free([...XPR.values()], o, xpEnv()).filter(f => +f.q[OUT] > 0).map(f => ({id: f.id, name: f.name, pid: f.pid, n: +f.q[OUT], rule: f.p ? (LANG === 'km' ? XP.ruleK(f.p) : XP.rule(f.p)) : ''})) : [];
+const freeOf = o => XPR.size || o.fr ? XP.free([...XPR.values()], o, xpEnv()).filter(f => +f.q[OUT] > 0).map(f => ({id: f.id, name: f.name, pid: f.pid, n: +f.q[OUT], p: f.p, u: f.u, rule: f.p ? (LANG === 'km' ? XP.ruleK(f.p) : XP.rule(f.p)) : ''})) : [];
 /* still missing after the check */
 const freeMiss = d => Object.entries((d && d.free) || {}).filter(([, f]) => (+f.ok || 0) < f.q);
 const freeTg = o => { const d = dlvOf(o), M = freeMiss(d), F = d ? [] : freeOf(o); return M.length ? '<span class="tg now"><i></i>' + T('freeP') + ': ' + T('freeN').toLowerCase() + ' ' + nf(M.reduce((a, [, f]) => a + f.q - (+f.ok || 0), 0)) + '</span>' : F.length ? '<span class="tg ok">+ ' + T('freeP') + ' ' + nf(F.reduce((a, f) => a + f.n, 0)) + '</span>' : '' };
@@ -1167,13 +1167,14 @@ function renderDlv() {
       {i: 'ok', l: T('dlvDone'), v: nf(done.length), s: lastD ? T('lastOne') + ': <b>' + esc(lastD.sup || '') + '</b> · ' + at(lastD.upd || lastD.at) : '', at: 'data-df="done"', on: DF === 'done'}]) +
     G.filter(g => !DF || DF === g[0]).map(g => { const M = g[0] === 'done' ? g[2].slice(0, DF ? 60 : 15) : g[2]; return lhH(g[1], g[2].length) + '<div class="list">' + (M.length ? dlvT(M, g[0]) : '<div class="emp" style="padding:16px">' + T('nothing') + '</div>') + '</div>' }).join(''));
 }
+/* a free product: right under the product it comes with */
+const frC = (f, i) => { const it = f.pid && X.byId.get(f.pid); return '<div class="cd" style="grid-template-columns:48px 1fr 96px;align-items:center;margin-top:6px;background:#F0FAF6">' + (it && it.img ? picH(it, '') : '<span class="pic no">' + ic('gift') + '</span>') + '<div class="tx"><b class="n">' + esc(f.name) + '</b><span class="tg ok" style="justify-self:start;width:fit-content">' + T('freeP') + '</span><span class="bc">' + T('freeA') + ': <b>' + nf(f.n) + ' ' + T('pcs') + '</b></span>' + (f.rule ? '<span class="hint">' + esc(f.rule) + '</span>' : '') + '</div><label class="fld" style="margin:0;font-size:12px">' + T('freeG') + '<input class="in" style="height:46px;padding:0 6px;text-align:center" type="number" inputmode="numeric" min="0" name="fr_' + i + '" placeholder="?"></label></div>' };
 /* the count screen: every line OK by default; staff type what is damaged, expired or missing */
 function openCheck(o) {
   const L = o.lines.filter(l => (l.q || {})[OUT] > 0), cn = (q, k) => k > 1 && q % k === 0 ? nf(q / k) + ' ' + T('ctn') + ' (' + nf(q) + ' ' + T('pcs') + ')' : nf(q) + ' ' + T('pcs'), FR = freeOf(o);
-  box('<h3>' + T('checkDlv') + '</h3><div class="hint">' + esc(o.sup || '') + ' · ' + esc(o.no) + '</div><p class="hint">' + T('checkHint') + '</p><form id="dF">' + L.map(l => { const q = l.q[OUT], it = X.byId.get(l.pid) || {name: l.n, pid: l.pid};
+  box('<h3>' + T('checkDlv') + '</h3><div class="hint">' + esc(o.sup || '') + ' · ' + esc(o.no) + '</div><p class="hint">' + T('checkHint') + '</p><form id="dF">' + XP.under(FR, L, xpEnv()).map(({l, f, j}) => { if (f) return frC(f, j); const q = l.q[OUT], it = X.byId.get(l.pid) || {name: l.n, pid: l.pid};
     return '<div class="cd" style="grid-template-columns:48px 1fr;margin-top:10px" data-dp="' + l.pid + '">' + picH(it, '') + '<div class="tx"><b class="n">' + esc(l.n) + '</b><span class="bc">' + T('ordered') + ': <b>' + cn(q, l.k || 1) + '</b></span>' +
       '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px">' + [['ok', T('gotOk'), q], ['dmg', T('damaged'), 0], ['exp', T('expiredQ'), 0]].map(x => '<label class="fld" style="margin:0;font-size:12px">' + x[1] + '<input class="in" style="height:42px;padding:0 6px" type="number" inputmode="numeric" min="0" name="' + x[0] + '_' + l.pid + '" value="' + x[2] + '"></label>').join('') + '</div><div class="hint" data-sh="' + l.pid + '"></div></div></div>' }).join('') +
-    (FR.length ? '<div class="grp"><span>' + T('freeP') + '</span></div>' + FR.map((f, i) => { const it = f.pid && X.byId.get(f.pid); return '<div class="cd" style="grid-template-columns:48px 1fr 96px;align-items:center;margin-top:8px">' + (it && it.img ? picH(it, '') : '<span class="pic no">' + ic('gift') + '</span>') + '<div class="tx"><b class="n">' + esc(f.name) + '</b><span class="bc">' + T('freeA') + ': <b>' + nf(f.n) + ' ' + T('pcs') + '</b></span>' + (f.rule ? '<span class="hint">' + esc(f.rule) + '</span>' : '') + '</div><label class="fld" style="margin:0;font-size:12px">' + T('freeG') + '<input class="in" style="height:46px;padding:0 6px;text-align:center" type="number" inputmode="numeric" min="0" name="fr_' + i + '" placeholder="?"></label></div>' }).join('') : '') +
     '<div class="dact"><button type="button" class="btn" data-close>' + T('cancel') + '</button><button class="btn pri">' + T('next') + '</button></div></form>');
   const f = $('#dF'), read = () => L.map(l => { const g = k => Math.max(0, Math.round(+f[k + '_' + l.pid].value || 0)), q = l.q[OUT], ok = g('ok'), dmg = g('dmg'), exp = g('exp'); return {pid: l.pid, n: l.n, bc: l.bc, k: l.k || 1, q, ok, dmg, exp, short: Math.max(0, q - ok - dmg - exp)} });
   const upd = () => read().forEach(x => { const el = f.querySelector('[data-sh="' + x.pid + '"]'); el.textContent = x.short ? T('shortQ') + ': ' + nf(x.short) + ' ' + T('pcs') : ''; el.className = 'hint' + (x.short ? ' warn' : '') });
