@@ -510,7 +510,7 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
 <script>(window.firebase && firebase.auth) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"><\/script>')</script>
 <script src="lib/firebase-firestore-compat.js"></script>
 <script>(window.firebase && firebase.firestore) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"><\/script>')</script>
-<script src="lib/order-core.js?v=5"></script>
+<script src="lib/order-core.js?v=6"></script>
 <script src="lib/promo-core.js?v=2"></script>
 <script>
 'use strict';
@@ -877,13 +877,13 @@ async function openScan(saved) {
   } catch (e) { if (v.isConnected) { closeBox(); toast(T('rdErr'), true) } } finally { end() }
 }
 function gotCode(c) {
-  const p = byCode(c); if (p && rowOf(p.pid)) { lastC = c; pdaList = [p.pid]; return openProd(p.pid, true, true) }
+  const p = byCode(c), sr = p && rowOf(p.pid); if (sr && sr.st !== 'skip') { lastC = c; pdaList = [p.pid]; return openProd(p.pid, true, true) }
   lastC = '';
   box('<div class="srb"><i>' + ic('warn', 28) + '</i><b>' + T(p ? 'notSl' : 'notBc') + '</b>' + (p ? '<p>' + esc(p.name) + '</p>' : '') + '<em>' + esc(c) + '</em></div><div class="srf"><button type="button" class="btn pri" data-sa>' + ic('scan', 20) + T('scanA') + '</button><button type="button" class="btn" data-sn>' + ic('search', 18) + T('byName') + '</button></div>');
 }
 $('#dlg').addEventListener('click', e => { if (e.target.closest('[data-sa]')) openScan(); else if (e.target.closest('[data-sn]')) { closeBox(); setTimeout(() => { const q = $('#lQ'); if (q) q.focus() }, 60) } });
 /* a barcode scanner that works like a keyboard types the code and presses Enter */
-document.addEventListener('keydown', e => { if (e.key !== 'Enter' || e.target.id !== 'lQ') return; const v = e.target.value.trim(), p = /^\S{4,}$/.test(v) ? byCode(v) : null; if (!p || !rowOf(p.pid)) return; e.preventDefault(); clearTimeout(rT); LF.q = ''; e.target.value = ''; renderLow(); pdaList = [p.pid]; openProd(p.pid, true) });
+document.addEventListener('keydown', e => { if (e.key !== 'Enter' || e.target.id !== 'lQ') return; const v = e.target.value.trim(), p = /^\S{4,}$/.test(v) ? byCode(v) : null, sr = p && rowOf(p.pid); if (!sr || sr.st === 'skip') return; e.preventDefault(); clearTimeout(rT); LF.q = ''; e.target.value = ''; renderLow(); pdaList = [p.pid]; openProd(p.pid, true) });
 
 /* ---------- send a request ---------- */
 const rowOf = pid => { const R = rows(); return R ? R.find(r => r.pid === pid) || (rows.none || []).find(r => r.pid === pid) : undefined };
@@ -1343,9 +1343,9 @@ function setProds(L, t) { const seen = new Set(); L = L.filter(i => !seen.has(i.
 async function loadProds(m) {
   const base = m.imgBase || POS_IMG, ds = await Promise.all(Array.from({length: m.prodChunks || 0}, (_, i) => fdb.collection('pos').doc('prod_' + String(i).padStart(4, '0')).get())), L = [], pk = {};
   ds.forEach(d => J(d.exists ? d.data().j : '[]', []).forEach(p => { if (!p || !p.c) return; if (p.bp && p.x > 1) pk[p.bp] = Math.max(pk[p.bp] || 0, p.x);
-    L.push({pid: p.i, bc: String(p.c), bc2: p.b ? String(p.b) : '', name: p.n || '', group: p.g || '', k: p.k || 0, img: p.m ? (/^https?:/i.test(p.m) ? p.m : base + p.m) : '', price: +p.p || 0, u: p.u || '', bp: p.bp || 0, off: p.off ? 1 : 0}) }));
+    L.push({pid: p.i, bc: String(p.c), bc2: p.b ? String(p.b) : '', name: p.n || '', group: p.g || '', k: p.k || 0, img: p.m ? (/^https?:/i.test(p.m) ? p.m : base + p.m) : '', price: +p.p || 0, u: p.u || '', bp: p.bp || 0, off: p.off ? 1 : 0, ls: p.ls || ''}) }));
   L.forEach(i => { if (!i.k && pk[i.pid]) i.k = pk[i.pid] });
-  setProds(L, m.prodAt); kSet('prods', {at: m.prodAt, L});
+  setProds(L, m.prodAt); kSet('prods', {at: m.prodAt, L, v: 2});
 }
 async function loadSales(m) { const d = await fdb.collection('pos').doc('sales').get(); if (d.exists) { const x = d.data(); X.sales = {j: J(x.j, {}), cols: x.cols || ['BT1-TPR', 'BT2-PS', 'Warehouse'], to: x.to || '', d30: x.d30 || 0, d90: x.d90 || 0}; kSet('sales', {at: m.salesAt, S: X.sales}) } salesAt = m.salesAt; dirty() }
 async function loadBuy(m) { const d = await fdb.collection('pos').doc('buy').get(); if (d.exists) { const j = J(d.data().j, null); if (j) X.buy = {v: j.v || 1, s: j.s || [], p: j.p || {}}; X.buyAt = d.data().at || 1; kSet('buy', {at: m.buyAt, B: X.buy, t: X.buyAt}) } buyAt = m.buyAt; dirty() }
@@ -1353,7 +1353,7 @@ const pErr = e => { X.err = e && e.code === 'permission-denied' ? 'This user can
 const qErr = e => { if (e && e.code === 'permission-denied') toast('Firebase rules do not allow this yet. Ask a General Manager.', true) };
 async function start() {
   const [p, s, b] = await Promise.all([kGet('prods'), kGet('sales'), kGet('buy')]);
-  if (p && p.L && p.L.length) setProds(p.L, p.at); if (s && s.S) { X.sales = s.S; salesAt = s.at } if (b && b.B) { X.buy = b.B; X.buyAt = b.t; buyAt = b.at }
+  if (p && p.v === 2 && p.L && p.L.length) setProds(p.L, p.at); if (s && s.S) { X.sales = s.S; salesAt = s.at } if (b && b.B) { X.buy = b.B; X.buyAt = b.t; buyAt = b.at }
   later();
   un.push(fdb.collection('pos').doc('meta').onSnapshot(async d => {
     const m = X.meta = d.exists ? d.data() : {}; X.err = d.exists ? '' : 'The POS sync has not run yet.'; setOuts();

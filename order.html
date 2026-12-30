@@ -956,7 +956,7 @@ tr.frT .pc .x{flex:none;margin-left:auto}tr.frT .xt.pr{cursor:default}.sumr smal
 <script>(window.firebase && firebase.auth) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"><\/script>')</script>
 <script src="lib/firebase-firestore-compat.js"></script>
 <script>(window.firebase && firebase.firestore) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"><\/script>')</script>
-<script src="lib/order-core.js?v=5"></script>
+<script src="lib/order-core.js?v=6"></script>
 <script src="lib/promo-core.js?v=2"></script>
 <script>
 'use strict';
@@ -1232,6 +1232,7 @@ function openProd(pid) {
     (ed ? '<form id="pF"><div class="g2"><label class="fld">Supplier<input class="in" name="s" list="supDl" autocomplete="off" value="' + esc(r.sup) + '" placeholder="Choose or type a supplier"></label><label class="fld">Pieces per carton<input class="in" name="k" type="number" min="1" inputmode="numeric" value="' + r.pack + '"></label></div>' +
       '<div class="g2" style="align-items:end"><label class="fld">Launch date' + (pl0 ? ' <span style="font-weight:400;color:var(--mut)">first received ' + dmy(pl0) + '</span>' : '') + '<input class="in" name="ld" type="date" max="' + today() + '" value="' + (ld === 'no' ? '' : ld || pl0) + '"' + (ld === 'no' ? ' disabled' : '') + '></label><label class="fld">Safety days<input class="in" name="sd" type="number" min="0" max="120" inputmode="numeric" value="' + (own != null ? own : '') + '" placeholder="' + [...new Set(P.map(p => def()['s' + p.cls]))].join(' / ') + ' by ABC"></label></div>' +
       (N || ld === 'no' ? '<label class="tg"><input type="checkbox" name="no"' + (ld === 'no' ? ' checked' : '') + '>This is not a new product (no NPD)</label>' : '') +
+      (r.it.ls ? '<div style="margin-top:14px;font-size:13px;color:var(--mut)">HangPopok does not list this product · last seen ' + dmy(r.it.ls) + (goneOf(r.it, outs()) ? '. It is not suggested any more' : '') + '</div>' : '') +
       '<label class="tg"><input type="checkbox" name="x"' + (skipOf(r.it) ? ' checked' : '') + '>Do not suggest this product any more</label><div class="dact"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri">Save</button></div></form>' : '<div class="dact"><button type="button" class="btn" data-close>Close</button></div>'), 'w');
   fillDl();
   if (ed && $('#pF').no) $('#pF').no.addEventListener('change', e => { const f = $('#pF'); f.ld.disabled = e.target.checked; if (!e.target.checked && !f.ld.value) f.ld.value = pl0 });
@@ -2282,16 +2283,16 @@ function setProds(L, t) { const seen = new Set(); L = L.filter(i => !seen.has(i.
 async function loadProds(m) {
   const base = m.imgBase || POS_IMG, ds = await Promise.all(Array.from({length: m.prodChunks || 0}, (_, i) => fdb.collection('pos').doc('prod_' + String(i).padStart(4, '0')).get())), L = [], pk = {};
   ds.forEach(d => J(d.exists ? d.data().j : '[]', []).forEach(p => { if (!p || !p.c) return; if (p.bp && p.x > 1) pk[p.bp] = Math.max(pk[p.bp] || 0, p.x);
-    L.push({pid: p.i, bc: String(p.c), bc2: p.b ? String(p.b) : '', name: p.n || '', group: p.g || '', k: p.k || 0, img: p.m ? (/^https?:/i.test(p.m) ? p.m : base + p.m) : '', price: +p.p || 0, bp: p.bp || 0, off: p.off ? 1 : 0}) }));
+    L.push({pid: p.i, bc: String(p.c), bc2: p.b ? String(p.b) : '', name: p.n || '', group: p.g || '', k: p.k || 0, img: p.m ? (/^https?:/i.test(p.m) ? p.m : base + p.m) : '', price: +p.p || 0, bp: p.bp || 0, off: p.off ? 1 : 0, ls: p.ls || ''}) }));
   L.forEach(i => { if (!i.k && pk[i.pid]) i.k = pk[i.pid] });   /* no (1x12) in the name: the carton product of HangPopok tells the size */
-  setProds(L, m.prodAt); kSet('prods', {at: m.prodAt, L});
+  setProds(L, m.prodAt); kSet('prods', {at: m.prodAt, L, v: 2});
 }
 async function loadSales(m) { const d = await fdb.collection('pos').doc('sales').get(); if (d.exists) { const x = d.data(); X.sales = {j: J(x.j, {}), cols: x.cols || ['BT1-TPR', 'BT2-PS', 'Warehouse'], to: x.to || '', d30: x.d30 || 0, d90: x.d90 || 0}; kSet('sales', {at: m.salesAt, S: X.sales}) } salesAt = m.salesAt; dirty() }
 async function loadBuy(m) { const d = await fdb.collection('pos').doc('buy').get(); if (d.exists) { const j = J(d.data().j, null); if (j) X.buy = {v: j.v || 1, s: j.s || [], p: j.p || {}}; X.buyAt = d.data().at || 1; kSet('buy', {at: m.buyAt, B: X.buy, t: X.buyAt}) } buyAt = m.buyAt; dirty(); autoDone() }
 const pErr = e => { X.err = e && e.code === 'permission-denied' ? 'This user cannot read the POS data.' : (e && e.message) || 'Unknown error'; later() };
 async function start() {
   const [p, s, b] = await Promise.all([kGet('prods'), kGet('sales'), kGet('buy')]);
-  if (p && p.L && p.L.length) setProds(p.L, p.at); if (s && s.S) { X.sales = s.S; salesAt = s.at } if (b && b.B) { X.buy = b.B; X.buyAt = b.t; buyAt = b.at }
+  if (p && p.v === 2 && p.L && p.L.length) setProds(p.L, p.at); if (s && s.S) { X.sales = s.S; salesAt = s.at } if (b && b.B) { X.buy = b.B; X.buyAt = b.t; buyAt = b.at }
   const col = fdb.collection('pos'); later();
   un.push(col.doc('meta').onSnapshot(async d => {
     const m = X.meta = d.exists ? d.data() : {}; X.err = d.exists ? '' : 'The POS sync has not run yet.'; setOuts();
