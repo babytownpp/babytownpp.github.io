@@ -508,7 +508,7 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
 <script>(window.firebase && firebase.auth) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"><\/script>')</script>
 <script src="lib/firebase-firestore-compat.js"></script>
 <script>(window.firebase && firebase.firestore) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"><\/script>')</script>
-<script src="lib/order-core.js?v=4"></script>
+<script src="lib/order-core.js?v=5"></script>
 <script src="lib/promo-core.js?v=2"></script>
 <script>
 'use strict';
@@ -528,7 +528,7 @@ const W = {
   scan: ['Scan', 'ស្កេន'], scanT: ['Scan the barcode', 'ស្កេនបាកូដ'], scanN: ['Scan the next product', 'ស្កេនទំនិញបន្ទាប់'], scanA: ['Scan again', 'ស្កេនម្តងទៀត'], svS: ['Save & scan next', 'រក្សាទុក · ស្កេនបន្ទាប់'], byName: ['Search by name', 'ស្វែងរកតាមឈ្មោះ'], notBc: ['No product has this barcode', 'គ្មានទំនិញដែលមានបាកូដនេះទេ'], notSl: ['This product is not ordered any more', 'ទំនិញនេះមិនកម្មង់ទៀតទេ'],
   noCam: ['The camera could not be opened. Allow the camera for this page.', 'មិនអាចបើកកាមេរ៉ាបានទេ។ សូមអនុញ្ញាតកាមេរ៉ាសម្រាប់ទំព័រនេះ។'], rdLoad: ['Preparing the scanner…', 'កំពុងរៀបចំម៉ាស៊ីនស្កេន…'], rdHint: ['Put the barcode in the frame', 'ដាក់បាកូដក្នុងស៊ុម'], rdErr: ['The scanner could not load. Check the internet and try again.', 'ម៉ាស៊ីនស្កេនមិនអាចផ្ទុកបានទេ។ សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្តងទៀត។'],
   search: ['Search name or barcode', 'ស្វែងរកឈ្មោះ ឬបាកូដ'],
-  now: ['Order now', 'ត្រូវកម្មង់'], near: ['Order soon', 'ជិតដល់ពេលកម្មង់'], out: ['Out of stock', 'អស់ស្តុក'], all: ['All', 'ទាំងអស់'], ok: ['Enough', 'គ្រប់គ្រាន់'], way: ['On order', 'កំពុងមក'], dead: ['No sales 90 days', 'មិនលក់ 90 ថ្ងៃ'],
+  now: ['Order now', 'ត្រូវកម្មង់'], near: ['Order soon', 'ជិតដល់ពេលកម្មង់'], out: ['Out of stock', 'អស់ស្តុក'], all: ['All', 'ទាំងអស់'], ok: ['Enough', 'គ្រប់គ្រាន់'], way: ['On order', 'កំពុងមក'], dead: ['No sales 90 days', 'មិនលក់ 90 ថ្ងៃ'], none: ['Out of stock, no sales 90 days', 'អស់ស្តុក, មិនលក់ 90 ថ្ងៃ'],
   stock: ['Stock', 'ស្តុក'], perDay: ['a day', 'ក្នុងមួយថ្ងៃ'], sells: ['Sells', 'លក់'], daysLeft: ['days left', 'ថ្ងៃទៀតអស់'], coming: ['coming', 'កំពុងមក'],
   sug: ['Suggested', 'ណែនាំ'], request: ['Request', 'ស្នើកម្មង់'], requested: ['Requested', 'បានស្នើ'],
   ctn: ['ctn', 'កេស'], pcs: ['pcs', 'ដុំ'],
@@ -742,7 +742,7 @@ const stDot = st => ({draft: 'prog', sent: 'blu', approved: 'blu', back_staff: '
 
 /* ---------- Low stock ---------- */
 const reqMine = pid => REQ.filter(q => q.pid === pid && q.br === OUT && q.st !== 'done').sort((a, b) => b.at - a.at)[0] || null;
-const stTag = r => r.st === 'now' && r.s <= 0 ? '<span class="tg now"><i></i>' + T('out') + '</span>' : '<span class="tg ' + (r.st === 'dead' ? 'mut' : r.st) + '"><i></i>' + T(r.st) + '</span>';
+const stTag = r => r.st === 'now' && r.s <= 0 ? '<span class="tg now"><i></i>' + T('out') + '</span>' : '<span class="tg ' + (r.st === 'dead' || r.st === 'none' ? 'mut' : r.st) + '"><i></i>' + T(r.st) + '</span>';
 function tagsH(r) {
   const q = reqMine(r.pid), e = r.exp;
   const L = curL(), ln = L && L.lines[r.pid];
@@ -758,7 +758,8 @@ function catN(g) {
 function lowList() {
   const R = rows(); if (!R) return null;
   const q = norm(LF.q).trim().split(/\s+/).filter(Boolean);
-  let L = R.filter(r => r.st !== 'skip' && spOk(r));
+  /* a search finds every product of HangPopok, also the ones this shop has no stock and no sales of */
+  let L = (q.length ? R.concat(rows.none || []) : R).filter(r => r.st !== 'skip' && spOk(r));
   if (q.length) L = L.filter(r => q.every(w => norm(r.it.name + ' ' + r.it.bc + ' ' + r.it.bc2).includes(w)));
   else L = L.filter(r => LF.st === 'all' ? r.st !== 'dead' || r.s > 0 : LF.st === 'out' ? r.s <= 0 && r.q90 > 0 : r.st === LF.st);
   lowList.base = L; if (LF.g) L = L.filter(r => grpOf(r) === LF.g);
@@ -870,7 +871,7 @@ $('#dlg').addEventListener('click', e => { if (e.target.closest('[data-sa]')) op
 document.addEventListener('keydown', e => { if (e.key !== 'Enter' || e.target.id !== 'lQ') return; const v = e.target.value.trim(), p = /^\S{4,}$/.test(v) ? byCode(v) : null; if (!p || !rowOf(p.pid)) return; e.preventDefault(); clearTimeout(rT); LF.q = ''; e.target.value = ''; renderLow(); pdaList = [p.pid]; openProd(p.pid, true) });
 
 /* ---------- send a request ---------- */
-const rowOf = pid => (rows() || []).find(r => r.pid === pid);
+const rowOf = pid => { const R = rows(); return R ? R.find(r => r.pid === pid) || (rows.none || []).find(r => r.pid === pid) : undefined };
 /* pieces that still fit at this shop, or null when no storage limit is set (Order rules → Storage limits, set in cartons) */
 function roomOf(r) {
   const p = r.parts[0], k = r.pack > 1 ? r.pack : 1; let room = null;
