@@ -106,7 +106,7 @@ body.modal .toast{top:calc(14px + env(safe-area-inset-top));bottom:auto}
 /* Low stock on a phone: one short card for a product */
 .lwl{overflow:hidden}.lw{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:3px 12px;padding:13px 14px;cursor:pointer}.lw+.lw{border-top:1px solid #EEF2F5}.lw>.pic{grid-row:1/5;width:60px;height:60px;border-radius:14px}.lw>.pic img{object-fit:contain;background:#fff}.lw>b{grid-column:2/4;font-size:15.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .lwb{grid-column:2/4;font-size:14px;line-height:1.4;color:var(--ink2);font-variant-numeric:tabular-nums}.lwb small{font-size:13.5px;color:var(--mut)}.lwb span{white-space:nowrap}
-.lwm{grid-column:2/4;font-size:13.5px;line-height:1.45;color:var(--mut)}.lwm .nw{white-space:nowrap}.lwm .st{font-weight:800}.lwm .st.now,.lwm .st.exg{color:#B42318}.lwm .st.near,.lwm .st.ex{color:#B54708}.lwm .st.ok{color:#1F7A4D}.lwm .st.way{color:var(--blu)}.lwm b{color:var(--ink2)}.lwm .hint,.lwm .blu{margin:0;font-size:13.5px}
+.lwm{grid-column:2/4;font-size:13.5px;line-height:1.45;color:var(--mut)}.lwm .nw{white-space:nowrap}.lwm .st{font-weight:800}.lwm .st.now,.lwm .st.exg{color:#B42318}.lwm .st.near,.lwm .st.ex{color:#B54708}.lwm .st.ok{color:#1F7A4D}.lwm .st.way,.st.ask{color:var(--blu)}.st.ask{font-weight:800}.nnl{margin-top:3px;font-size:13px;line-height:1.45;color:var(--mut)}.nnl b{display:inline!important;font-size:inherit!important;color:var(--ink2)}.nnl .nw{white-space:nowrap}.si.nn>i{background:#98A2B3}.lwm b{color:var(--ink2)}.lwm .hint,.lwm .blu{margin:0;font-size:13.5px}
 .lws{align-self:center;font-size:14px;line-height:1.4;color:var(--mut)}.lws b{font-size:16px;color:var(--ink)}.lws.inl b,.lws.inl{color:#1F7A4D;font-weight:800}.lws.inl .i{vertical-align:-4px}.lw>.btn{align-self:center;height:42px;padding:0 18px}
 .stp{display:grid;grid-template-columns:56px 1fr 56px;gap:8px;align-items:center}
 .stp button{height:52px;border-radius:14px;border:1px solid var(--line);background:#f9fafb;font-size:26px;font-weight:700}
@@ -374,6 +374,7 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
   .lay:not(.pe)>.fp>.fs>#lC{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0;padding:4px;border-radius:16px;background:#EDF1F4;overflow:visible}
   .lay:not(.pe)>.fp #lC .si{display:grid;align-content:start;justify-items:center;gap:0;width:100%;min-height:54px;padding:6px 2px;border:0;border-radius:12px;background:none;white-space:normal;text-align:center;line-height:1.25}#lC .si>i{display:none}#lC .si>em{order:-1;font-size:18px;font-weight:800;line-height:1.25;color:var(--ink)}#lC .si>span{font-size:12.5px}
   .lay:not(.pe)>.fp #lC .si[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px rgba(16,24,40,.16)}#lC .si[aria-pressed=true]>span{color:#145456}#lCnt.p0{display:none}
+  .lay:not(.pe)>.fp #lC .si.nn{grid-column:1/-1;display:flex;justify-content:center;align-items:baseline;gap:8px;min-height:40px;padding:8px}#lC .si.nn>span{flex:none;font-size:13.5px}#lC .si.nn>em{font-size:16px}
   .lay:not(.pe)>.fp .si{border-radius:999px;background:#fff}.lay:not(.pe)>.fp .si[aria-pressed=true]{background:#E6F7F7}.lay:not(.pe)>.fp>.fs>#lC .si{border-radius:12px;background:none}.lay:not(.pe)>.fp>.fs>#lC .si[aria-pressed=true]{background:#fff}
 }
 /* Low stock, tablets: search and Filter in one row, then the status buttons, like on phones */
@@ -382,6 +383,7 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
   .lowp>.fp>.fs{grid-column:1/-1;padding:0}.lowp>.fp>.fs.fqb{grid-column:1}.lowp>.fp>.fs>h4{display:none}.lowp>.fp .qs{height:46px;background:#fff}
   .lowp>.fp #lC{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:16px;background:#EDF1F4}
   .lowp>.fp #lC .si{justify-content:center;width:100%;min-height:44px;border:0;border-radius:12px;font-size:15px}.lowp>.fp #lC .si>i{display:none}.lowp>.fp #lC .si>span{flex:none}.lowp>.fp #lC .si>em{font-size:14px}
+  .lowp>.fp #lC .si.nn{grid-column:1/-1}
   .lowp>.fp #lC .si[aria-pressed=true]{background:#fff;color:#145456;box-shadow:0 1px 4px rgba(16,24,40,.16)}
 }
 /* Low stock filter. Phones and tablets: a Filter button opens a window. The title and the two buttons stay, only the middle scrolls */
@@ -528,7 +530,7 @@ const W = {
   scan: ['Scan', 'ស្កេន'], scanT: ['Scan the barcode', 'ស្កេនបាកូដ'], scanN: ['Scan the next product', 'ស្កេនទំនិញបន្ទាប់'], scanA: ['Scan again', 'ស្កេនម្តងទៀត'], svS: ['Save & scan next', 'រក្សាទុក · ស្កេនបន្ទាប់'], byName: ['Search by name', 'ស្វែងរកតាមឈ្មោះ'], notBc: ['No product has this barcode', 'គ្មានទំនិញដែលមានបាកូដនេះទេ'], notSl: ['This product is not ordered any more', 'ទំនិញនេះមិនកម្មង់ទៀតទេ'],
   noCam: ['The camera could not be opened. Allow the camera for this page.', 'មិនអាចបើកកាមេរ៉ាបានទេ។ សូមអនុញ្ញាតកាមេរ៉ាសម្រាប់ទំព័រនេះ។'], rdLoad: ['Preparing the scanner…', 'កំពុងរៀបចំម៉ាស៊ីនស្កេន…'], rdHint: ['Put the barcode in the frame', 'ដាក់បាកូដក្នុងស៊ុម'], rdErr: ['The scanner could not load. Check the internet and try again.', 'ម៉ាស៊ីនស្កេនមិនអាចផ្ទុកបានទេ។ សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្តងទៀត។'],
   search: ['Search name or barcode', 'ស្វែងរកឈ្មោះ ឬបាកូដ'],
-  now: ['Order now', 'ត្រូវកម្មង់'], near: ['Order soon', 'ជិតដល់ពេលកម្មង់'], out: ['Out of stock', 'អស់ស្តុក'], all: ['All', 'ទាំងអស់'], ok: ['Enough', 'គ្រប់គ្រាន់'], way: ['On order', 'កំពុងមក'], dead: ['No sales 90 days', 'មិនលក់ 90 ថ្ងៃ'], none: ['Out of stock, no sales 90 days', 'អស់ស្តុក, មិនលក់ 90 ថ្ងៃ'],
+  now: ['Order now', 'ត្រូវកម្មង់'], near: ['Order soon', 'ជិតដល់ពេលកម្មង់'], out: ['Out of stock', 'អស់ស្តុក'], all: ['All', 'ទាំងអស់'], ok: ['Enough', 'គ្រប់គ្រាន់'], way: ['On order', 'កំពុងមក'], dead: ['No sales 90 days', 'មិនលក់ 90 ថ្ងៃ'], none: ['Out of stock, no sales 90 days', 'អស់ស្តុក, មិនលក់ 90 ថ្ងៃ'], soldAt: ['sold', 'លក់បាន'], in90: ['pcs in 90 days', 'ដុំ ក្នុង 90 ថ្ងៃ'], lastBuy: ['Last bought', 'ទិញចូលចុងក្រោយ'], custAsk: ['A customer asked', 'អតិថិជនសួររក'],
   stock: ['Stock', 'ស្តុក'], perDay: ['a day', 'ក្នុងមួយថ្ងៃ'], sells: ['Sells', 'លក់'], daysLeft: ['days left', 'ថ្ងៃទៀតអស់'], coming: ['coming', 'កំពុងមក'],
   sug: ['Suggested', 'ណែនាំ'], request: ['Request', 'ស្នើកម្មង់'], requested: ['Requested', 'បានស្នើ'],
   ctn: ['ctn', 'កេស'], pcs: ['pcs', 'ដុំ'],
@@ -755,19 +757,31 @@ function catN(g) {
   const m = /^\s*([A-Za-z]{1,2}\d{0,2})\s*[:.]\s*(.+)$/.exec(g), P = (m ? m[2] : g).split(/\s+[-–]\s+/).map(x => x.trim()).filter(Boolean), k = P.filter(x => /[ក-៿]/.test(x)).join(' - '), e = P.filter(x => !/[ក-៿]/.test(x)).join(' - '), a = LANG === 'km' ? k || e : e || k;
   return [m ? m[1] : '', a || g, a === k ? e : k];
 }
+/* a product this shop has no stock and no sales of: why it may be worth ordering. A customer asked, the other shop sells it, when it was last bought */
+let asN = null, asO = '', asW = [];
+const askW = () => { if (asN !== ASK || asO !== OUT) { asN = ASK; asO = OUT; asW = ASK.filter(a => a.br === OUT && a.st !== 'done' && Date.now() - a.at < 60 * 864e5).map(a => ({a, w: norm(a.txt || '').trim().split(/\s+/).filter(x => x.length > 1)})).filter(x => x.w.length > 1 || /\d{6}/.test(x.w[0] || '')) } return asW };
+function noneI(r) {
+  if (r.nI && r.nA === ASK) return r.nI;
+  const S = X.sales, C = S.cols.length, v = S.j[r.pid], n = norm(r.it.name + ' ' + r.it.bc + ' ' + (r.it.bc2 || '')), b = buyOf(r.pid);
+  const sold = S.cols.map((c, i) => [c, v ? Math.round(+v[C + i] || 0) : 0]).filter(x => x[0] !== OUT && x[0] !== 'Warehouse' && x[1] > 0), ask = askW().some(x => x.w.every(w => n.includes(w))), buy = b && b[2] > 0 ? b[2] : 0;
+  r.nA = ASK; return (r.nI = {sold, ask, buy, v: (ask ? 1e9 : 0) + sold.reduce((a, x) => a + x[1], 0)});
+}
+const noneTx = r => { if (r.st !== 'none') return []; const i = noneI(r); return [i.ask ? '<span class="st ask">' + T('custAsk') + '</span>' : ''].concat(i.sold.map(x => esc(x[0]) + ' ' + T('soldAt') + ' <b>' + nf(x[1]) + '</b> ' + T('in90')), i.buy ? T('lastBuy') + ' <b>' + dmy2(ymd(i.buy)) + '</b>' : '').filter(Boolean) };
+const noneH = r => { const L = noneTx(r); return L.length ? '<div class="nnl">' + L.map((x, i) => '<span class="nw">' + x + (i < L.length - 1 ? ' ·' : '') + '</span>').join(' ') + '</div>' : '' };
 function lowList() {
   const R = rows(); if (!R) return null;
   const q = norm(LF.q).trim().split(/\s+/).filter(Boolean);
   /* a search finds every product of HangPopok, also the ones this shop has no stock and no sales of */
-  let L = (q.length ? R.concat(rows.none || []) : R).filter(r => r.st !== 'skip' && spOk(r));
+  let L = (q.length ? R.concat(rows.none || []) : LF.st === 'none' ? rows.none || [] : R).filter(r => r.st !== 'skip' && spOk(r));
   if (q.length) L = L.filter(r => q.every(w => norm(r.it.name + ' ' + r.it.bc + ' ' + r.it.bc2).includes(w)));
   else L = L.filter(r => LF.st === 'all' ? r.st !== 'dead' || r.s > 0 : LF.st === 'out' ? r.s <= 0 && r.q90 > 0 : r.st === LF.st);
   lowList.base = L; if (LF.g) L = L.filter(r => grpOf(r) === LF.g);
   const v = r => r.ads * (r.it.price || 1);
-  return L.sort((a, b) => (LF.o === 'cat' ? grpOf(a).localeCompare(grpOf(b)) : 0) || (RANK[a.st] ?? 9) - (RANK[b.st] ?? 9) || Math.floor(a.days ?? 1e9) - Math.floor(b.days ?? 1e9) || v(b) - v(a) || a.it.name.localeCompare(b.it.name));
+  const nn = (a, b) => { if (a.st !== 'none' || b.st !== 'none') return 0; const x = noneI(a), y = noneI(b); return y.v - x.v || y.buy - x.buy };
+  return L.sort((a, b) => (LF.o === 'cat' ? grpOf(a).localeCompare(grpOf(b)) : 0) || (RANK[a.st] ?? 9) - (RANK[b.st] ?? 9) || nn(a, b) || Math.floor(a.days ?? 1e9) - Math.floor(b.days ?? 1e9) || v(b) - v(a) || a.it.name.localeCompare(b.it.name));
 }
 function renderLow() {
-  const R = rows(), L = lowList(), cnt = k => R ? R.filter(r => r.st !== 'skip' && spOk(r) && (k === 'out' ? r.s <= 0 && r.q90 > 0 : k === 'all' ? r.st !== 'dead' || r.s > 0 : r.st === k)).length : 0, foc = document.activeElement && document.activeElement.id === 'lQ';
+  const R = rows(), L = lowList(), cnt = k => R ? (k === 'none' ? rows.none || [] : R).filter(r => r.st !== 'skip' && spOk(r) && (k === 'out' ? r.s <= 0 && r.q90 > 0 : k === 'all' ? r.st !== 'dead' || r.s > 0 : r.st === k)).length : 0, foc = document.activeElement && document.activeElement.id === 'lQ';
   if (!$('#lQ')) $('#main').innerHTML = layH(fsH(T('searchH'), '<div class="qrw"><label class="qs">' + ic('search') + '<input type="search" id="lQ" autocomplete="off" enterkeyhint="search"></label>' + (canScan() ? '<button type="button" class="scb" id="lScan" aria-label="' + esc(T('scanT')) + '">' + ic('scan') + '<span></span></button>' : '') + '</div>', 'fq fqb') +
       '<button type="button" class="fbtn" id="fBtn">' + ic('set') + '<span id="fBt"></span><em id="fN"></em></button>' + fsH(T('status'), '<div class="sl" id="lC"></div>') +
       '<div class="fmw"><div class="fmh"><b id="fHt"></b><button type="button" class="mb" data-fx aria-label="' + esc(T('close')) + '">' + ic('x') + '</button></div><div class="fmb">' + fsH(T('supH'), '<div class="sl" id="lSl"></div>') + fsH(T('sortBy'), '<div class="sl" id="lOl"></div>', 'fso') + fsH(T('category'), '<div class="sl sc" id="lGl"></div>') +
@@ -783,7 +797,7 @@ function renderLow() {
     {i: 'warn', l: T('now'), v: R ? nf(cnt('now')) : '–', u: T('products'), s: R ? '<b>' + nf(cnt('near')) + '</b> ' + T('nearMore') : '', at: 'data-st="now"', on: !LF.q && LF.st === 'now'},
     {i: 'ban', l: T('out'), v: R ? nf(cnt('out')) : '–', u: T('products'), s: T('outSub'), at: 'data-st="out"', on: !LF.q && LF.st === 'out'},
     {i: 'list', l: T('week'), v: nf(nL), u: T('products'), s: Lc ? wkTx(Lc.mon) + ' · <b>' + lsTx(listSt(Lc)) + '</b>' : T('noList'), href: can('sh.approve') ? '#week' : ''}]);
-  $('#lC').innerHTML = [['now', 'bad'], ['near', 'warn'], ['out', 'out'], ['all', 'idle']].map(x => siH('data-st="' + x[0] + '"', !LF.q && LF.st === x[0], T(x[0]), R ? cnt(x[0]) : null, x[1])).join('');
+  $('#lC').innerHTML = [['now', 'bad'], ['near', 'warn'], ['out', 'out'], ['all', 'idle'], ['none', 'nn']].map(x => siH('data-st="' + x[0] + '"', !LF.q && LF.st === x[0], T(x[0]), R ? cnt(x[0]) : null, x[1])).join('');
   $('#lGl').innerHTML = siH('data-g=""', !LF.g, T('allCat'), B.length, 'prog') + G.map(g => { const c = catN(g); return siH('data-g="' + esc(g) + '"', g === LF.g, '<b>' + esc(c[1]) + '</b>' + (c[0] || c[2] ? '<small>' + esc([c[0], c[2]].filter(Boolean).join(' · ')) + '</small>' : ''), cn[g], 'idle ctg') }).join('');
   $('#lSl').innerHTML = [['', T('all')], ['no', T('supNo')], ['tbw', T('supTbw')]].map(x => siH('data-sp="' + x[0] + '"', LF.sp === x[0], x[1], null, 'rad')).join('');
   $('#lOl').innerHTML = [['urg', T('sortUrg')], ['cat', T('sortCat')]].map(x => siH('data-o="' + x[0] + '"', LF.o === x[0], x[1], null, 'rad')).join('');
@@ -796,7 +810,7 @@ function renderLow() {
   const more = L.length > show.length ? '<button type="button" class="btn more" id="lMore">' + T('more') + ' (' + nf(L.length - show.length) + ')</button>' : '';
   if (lowNar()) { $('#lL').innerHTML = '<div class="tw lwl">' + show.map(r => lowC(r, rq, gm)).join('') + '</div>' + more; return }
   $('#lL').innerHTML = tblH([[T('prodsH')], gm ? [T('stock'), 'n'] : null, [T('thSells'), 'n'], [T('top'), 'n'], gm ? [T('thDays'), 'n'] : null, [T('status')], [T('sug'), 'n'], ['']].filter(Boolean),
-    show.map(r => '<tr data-p="' + r.pid + '"><td>' + pcH(r.it, esc(r.it.bc) + (r.pack > 1 ? ' · 1 ' + T('ctn') + ' = ' + r.pack + ' ' + T('pcs') : ''), (gm ? '' : comingH(r)) + noH(r)) + '</td>' +
+    show.map(r => '<tr data-p="' + r.pid + '"><td>' + pcH(r.it, esc(r.it.bc) + (r.pack > 1 ? ' · 1 ' + T('ctn') + ' = ' + r.pack + ' ' + T('pcs') : ''), (gm ? '' : comingH(r)) + noneH(r) + noH(r)) + '</td>' +
       (gm ? '<td class="n"><b class="' + (r.s <= 0 ? 'red' : '') + '">' + nf(r.s) + '</b>' + comingH(r) + '</td>' : '') + '<td class="n">' + n2(r.ads) + '</td><td class="n">' + (r.top ? nf(r.top) : '–') + '</td>' + (gm ? '<td class="n"><b>' + (r.days == null ? '–' : r.days >= 999 ? '999+' : n1(r.days)) + '</b></td>' : '') +
       '<td><div class="tags">' + tagsH(r) + '</div></td><td class="n"><b>' + (r.sug > 0 ? ctnTx(r, r.sug) : '–') + '</b></td><td class="ac">' + (rq ? '<button type="button" class="btn ' + (r.sug > 0 ? 'pri' : '') + '" data-rq>' + T('orderO') + '</button>' : '') + '</td></tr>')) + more;
 }
@@ -806,7 +820,8 @@ window.addEventListener('resize', () => { if (tab === 'low' && $('#lL') && lowW 
 /* one product: what it is, why it is here, and how many to order. Stock and days left only for the General Manager */
 function lowC(r, rq, gm) {
   const L = curL(), ln = L && L.lines[r.pid], inL = ln && ln.q > 0, q = reqMine(r.pid), e = r.exp, st = r.st === 'now' && r.s <= 0 ? ['now', T('out')] : [r.st, T(r.st)];
-  const m = ['<span class="st ' + st[0] + '">' + st[1] + '</span>', r.ads > 0 ? '<b>' + n2(r.ads) + '</b> ' + T('perDay') : '', gm ? T('stock') + ' <b>' + nf(r.s) + '</b>' : '', gm && r.days != null && r.s > 0 ? '<b>' + (r.days >= 999 ? '999+' : n1(r.days)) + '</b> ' + T('daysLeft') : '', r.top ? T('top') + ' ' + nf(r.top) : '',
+  const m = [r.st === 'none' && LF.st === 'none' && !LF.q ? '' : '<span class="st ' + st[0] + '">' + st[1] + '</span>', r.ads > 0 ? '<b>' + n2(r.ads) + '</b> ' + T('perDay') : '', gm && r.st !== 'none' ? T('stock') + ' <b>' + nf(r.s) + '</b>' : '', gm && r.days != null && r.s > 0 ? '<b>' + (r.days >= 999 ? '999+' : n1(r.days)) + '</b> ' + T('daysLeft') : '', r.top ? T('top') + ' ' + nf(r.top) : '',
+    ...noneTx(r),
     q && (q.st !== 'no' || Date.now() - (q.upd || q.at) < 7 * 864e5) ? '<span class="st way">' + T('requested') + ': ' + T('st_' + q.st) + '</span>' : '', e ? '<span class="st ' + (e.days < 0 ? 'exg' : 'ex') + '">' + (e.days < 0 ? T('expired') : T('expires')) + ' ' + dmy2(e.d) + '</span>' : '', r.capped ? T('full') : ''].filter(Boolean).map((x, i, a) => '<span class="nw">' + x + (i < a.length - 1 ? ' ·' : '') + '</span>').join(' ');
   return '<div class="lw" data-p="' + r.pid + '">' + picH(r.it) + '<b>' + esc(r.it.name) + '</b>' + (r.it.bc || r.pack > 1 ? '<div class="lwb">' + (r.it.bc ? '<span>' + esc(r.it.bc) + '</span>' : '') + (r.pack > 1 ? '<small>' + (r.it.bc ? ' · ' : '') + '<span>1 ' + T('ctn') + ' = ' + r.pack + ' ' + T('pcs') + '</span></small>' : '') + '</div>' : '') + '<div class="lwm">' + m + comingH(r) + noH(r) + '</div>' +
     (inL ? '<div class="lws inl">' + ic('ok', 18) + ' ' + T('inList') + ' <b>' + ctnN(ln.q) + '</b></div>' : '<div class="lws">' + (r.sug > 0 ? T('sug') + ' <b>' + nf(r.sug) + ' ' + T('pcs') + '</b>' + (r.pack > 1 ? ' · ' + n1(r.sug / r.pack) + ' ' + T('ctn') : '') : '') + '</div>') +
@@ -904,7 +919,7 @@ function openProd(pid, focus, scan) {
     '<div class="odc"><div class="odh"><b>' + T('weeks') + '</b></div><div class="od4">' + [3, 2, 1, 0].map(i => { const x = v ? +v[11 + i] || 0 : 0; return '<div><small>' + wk(i) + '</small><b>' + (v ? nf(v[7 + i]) : '–') + '</b>' + (REC && REC.out && REC.out[i] && x > 0 ? '<span>' + T('outP') + ' ' + n1(x) + '%</span>' : '') + '</div>' }).join('') + '</div></div>' : '<div class="hint">' + T('noRecent') + '</div>';
   const dl = [[T('priceL'), 'P', +r.it.price ? usd(r.it.price) : '–'], [T('packL'), 'PK', nf(k)], [T('sizeL'), '', esc(sz)], [T('ioL'), 'Io', nf(Io)], gm ? [T('iL'), 'I', nf(I), I <= 0 ? 'red' : ''] : null, gm ? [T('fL'), 'F', nf(F)] : null, [T('mL'), 'M', nf(M)], [T('gL'), 'F+M−I', (G < 0 ? '−' : '') + nf(Math.abs(G))]].filter(Boolean);
   const inp = canList || canUrg, sug = r.sug > 0 ? r.sug : 0;
-  box('<form id="oF" class="od"><div class="odt">' + picH(r.it) + '<b>' + esc(r.it.name) + '</b></div><div class="ods"><div class="hint">' + esc(r.it.bc || '') + (k > 1 ? ' · 1 ' + T('ctn') + ' = ' + k + ' ' + T('pcs') : '') + '</div><div class="tags">' + tags + '</div></div>' +
+  box('<form id="oF" class="od"><div class="odt">' + picH(r.it) + '<b>' + esc(r.it.name) + '</b></div><div class="ods"><div class="hint">' + esc(r.it.bc || '') + (k > 1 ? ' · 1 ' + T('ctn') + ' = ' + k + ' ' + T('pcs') : '') + '</div><div class="tags">' + tags + '</div>' + noneH(r) + '</div>' +
     (inp ? '<div class="odq">' + (sug ? '<button type="button" class="odu" data-use><span>' + T('sug') + ' <b>' + nf(sug) + ' ' + T('pcs') + '</b>' + (k > 1 ? ' · ' + n1(sug / k) + ' ' + T('ctn') : '') + '</span><em>' + T('useS') + '</em></button>' : '') +
       '<div class="stp"><button type="button" data-st="-1" aria-label="−">−</button><input name="q" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="' + esc(T('qty')) + '" value="' + o0 + '"><button type="button" data-st="1" aria-label="+">+</button></div><div class="odk"></div></div>' : '') +
     (ln && ln.q > 0 && !mine ? '<div class="hint">' + T('inList') + ' · <b>' + ctnN(ln.q, ln.k || 1) + '</b>' + (ln.add ? ' · ' + T('addedBy') + ' ' + esc(ln.add) : '') + '</div>' : '') +
