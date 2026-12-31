@@ -550,9 +550,9 @@ body.modal #undo{bottom:auto;top:calc(12px + env(safe-area-inset-top));transform
 <script src="lib/firebase-firestore-compat.js"></script>
 <script>(window.firebase && firebase.firestore) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"><\/script>')</script>
 <script src="lib/keep-place.js?v=1"></script>
-<script src="lib/receive.js?v=5"></script>
+<script src="lib/receive.js?v=6"></script>
 <script src="lib/order-core.js?v=7"></script>
-<script src="lib/promo-core.js?v=2"></script>
+<script src="lib/promo-core.js?v=3"></script>
 <script>
 'use strict';
 /* Baby Town · Shop app, for the staff of one shop.
@@ -1064,7 +1064,7 @@ function wayOf(pid) {
   L.sort((x, y) => x.d < y.d ? -1 : 1);
   LISTS.filter(l => l.br === OUT && l.st === 'approved' && l.lines[pid] && l.lines[pid].q > 0 && !l.lines[pid].oid).forEach(l => L.push({k: 'list', q: l.lines[pid].q, mon: l.mon}));
   return {q, L} }
-const fil = (k, n, d) => T(k).replace('{n}', n).replace('{d}', d), dm = d => d.slice(8) + '/' + d.slice(5, 7), poN = no => /^\d/.test(no) ? 'PO ' + no : no;
+const fil = (k, n, d) => T(k).replace('{n}', n).replace('{d}', d), dm = d => d.slice(8) + '/' + d.slice(5, 7), poS = (no, b) => XP.poNo(no, b || OUT), poN = (no, b) => /^\d/.test(no) ? 'PO ' + poS(no, b) : no;
 const isLate = x => x.k === 'po' && !!x.exp && x.exp < today() && x.exp >= x.d;
 /* in words: "4 pcs coming" and below "Ordered 20 pcs on 26/12 · 16 pcs came · PO 260007" */
 const wayTx = w => (w.L.length ? w.L : [{k: '', q: w.q}]).map(x => {
@@ -1078,16 +1078,16 @@ function needH(r, w) {
 }
 /* what happened to one product of a list that went to Lee: [colour, text, detail] */
 function lnSt(L, l) {
-  const n = noL(l), dt = o => o.no + (o.exp ? ' · ' + T('thDlvBy') + ' ' + dmy2(o.exp) : '');
+  const n = noL(l), po = o => poS(o.no, L.br), dt = o => po(o) + (o.exp ? ' · ' + T('thDlvBy') + ' ' + dmy2(o.exp) : '');
   /* Lee had ordered it before: show that order, not a refusal */
   if (n && n.r === 'way') { const O = [...ORD.values()].filter(o => (n.po || '').split(', ').includes(o.no)), a = O.find(o => o.st === 'draft' || o.st === 'ordered') || O.find(o => o.st === 'done') || O[0], more = n.t ? ' · ' + n.t : '';
-    return a && a.st === 'cancel' ? ['now', T('poCan'), a.no] : a && a.st === 'done' ? ['ok', lsTx('received'), a.no + more] : ['way', noTx({r: 'way'}, LANG === 'km'), (a ? dt(a) : n.po || (n.by || '') + ' ' + at(n.at)) + more] }
+    return a && a.st === 'cancel' ? ['now', T('poCan'), po(a)] : a && a.st === 'done' ? ['ok', lsTx('received'), po(a) + more] : ['way', noTx({r: 'way'}, LANG === 'km'), (a ? dt(a) : n.po ? n.po.split(', ').map(x => poS(x, L.br)).join(', ') : (n.by || '') + ' ' + at(n.at)) + more] }
   if (n) return ['now', T('st_no'), noTx(n, LANG === 'km') + ' · ' + (n.by || '') + ' ' + at(n.at)];
   if (!['approved', 'ordered'].includes(L.st)) return null; if (!l.oid) return L.st === 'approved' ? ['way', T('waitLee'), ''] : null; if (!ordOk) return null;
-  const o = ORD.get(l.oid), x = o && (o.lines || []).find(x => x.pid === l.pid); if (!o || o.st === 'cancel') return L.at < Date.now() - 150 * 864e5 ? null : ['now', T('poCan'), o ? o.no : ''];
-  if (!(((x || {}).q || {})[L.br] > 0)) return ['now', T('poOut'), o.no];
+  const o = ORD.get(l.oid), x = o && (o.lines || []).find(x => x.pid === l.pid); if (!o || o.st === 'cancel') return L.at < Date.now() - 150 * 864e5 ? null : ['now', T('poCan'), o ? po(o) : ''];
+  if (!(((x || {}).q || {})[L.br] > 0)) return ['now', T('poOut'), po(o)];
   /* a PO can be closed while a product of it never came */
-  return o.st === 'draft' ? ['way', T('leeDraft'), o.no] : o.st === 'done' && o.got && !(o.got[l.pid] > 0) ? ['now', T('notCame'), o.no] : o.st === 'done' ? ['ok', lsTx('received'), o.no] : ['ok', lsTx('ordered'), dt(o)];
+  return o.st === 'draft' ? ['way', T('leeDraft'), po(o)] : o.st === 'done' && o.got && !(o.got[l.pid] > 0) ? ['now', T('notCame'), po(o)] : o.st === 'done' ? ['ok', lsTx('received'), po(o)] : ['ok', lsTx('ordered'), dt(o)];
 }
 /* the last "Not ordered" answer for a product at this shop: shown for 14 days, until the shop asks again or it is coming */
 function noOf(pid) {
@@ -1262,7 +1262,7 @@ const shopOrders = () => [...ORD.values()].filter(o => (o.st === 'ordered' || o.
 const dlvBtn = (g, o) => g === 'todo' ? (can('sh.dlv') ? '<button type="button" class="btn pri" data-dc="' + o.id + '">' + T('checkDlv') + '</button>' : '') : '<button type="button" class="btn" data-dv="' + o.id + '">' + T('seeNote') + '</button>' + (g === 'wait' && can('sh.dlv') ? '<button type="button" class="btn dang" data-dr="' + o.id + '">' + T('returnedAll') + '</button><button type="button" class="btn pri" data-dx="' + o.id + '">' + T('exchanged') + '</button>' : '');
 /* supplier orders as a table on computers */
 const dlvT = (M, g) => tblH([[T('thSup')], [T('thPO')], [T('prodsH'), 'n'], [T('thDlvBy')], [T('status')], [T('thChecked')], ['']], M.map(o => { const d = dlvOf(o), n = o.lines.filter(l => (l.q || {})[OUT] > 0).length, late = o.exp && o.exp < today() && !d;
-  return '<tr data-k="' + esc(o.id) + '"><td><b>' + esc(o.sup || '–') + '</b>' + (x => x ? '<div class="tags" style="margin:4px 0 0">' + x + '</div>' : '')(freeTg(o)) + '</td><td>' + esc(o.no || '') + '</td><td class="n">' + n + '</td><td>' + (o.exp ? dmy2(o.exp) : '–') + '</td>' +
+  return '<tr data-k="' + esc(o.id) + '"><td><b>' + esc(o.sup || '–') + '</b>' + (x => x ? '<div class="tags" style="margin:4px 0 0">' + x + '</div>' : '')(freeTg(o)) + '</td><td>' + esc(poS(o.no)) + '</td><td class="n">' + n + '</td><td>' + (o.exp ? dmy2(o.exp) : '–') + '</td>' +
     '<td>' + (d ? '<span class="tg ' + DST[d.st][2] + '"><i></i>' + dsTx(d.st) + '</span>' : late ? '<span class="tg now"><i></i>' + T('late') + '</span>' : '–') + '</td><td>' + (d ? esc(d.by) + '<div class="hint">' + at(d.upd || d.at) + '</div>' : '–') + '</td><td class="ac">' + dlvBtn(g, o) + '</td></tr>' }));
 let DF = '';
 function renderDlv() {
@@ -1281,7 +1281,7 @@ const frC = (f, i) => { const it = f.pid && X.byId.get(f.pid); return '<div clas
 /* the count screen: every line OK by default; staff type what is damaged, expired or missing */
 function openCheck(o) {
   const L = o.lines.filter(l => (l.q || {})[OUT] > 0), cn = (q, k) => k > 1 && q % k === 0 ? nf(q / k) + ' ' + T('ctn') + ' (' + nf(q) + ' ' + T('pcs') + ')' : nf(q) + ' ' + T('pcs'), FR = freeOf(o);
-  box('<h3>' + T('checkDlv') + '</h3><div class="hint">' + esc(o.sup || '') + ' · ' + esc(o.no) + '</div><p class="hint">' + T('checkHint') + '</p><form id="dF">' + XP.under(FR, L, xpEnv()).map(({l, f, j}) => { if (f) return frC(f, j); const q = l.q[OUT], it = X.byId.get(l.pid) || {name: l.n, pid: l.pid};
+  box('<h3>' + T('checkDlv') + '</h3><div class="hint">' + esc(o.sup || '') + ' · ' + esc(poS(o.no)) + '</div><p class="hint">' + T('checkHint') + '</p><form id="dF">' + XP.under(FR, L, xpEnv()).map(({l, f, j}) => { if (f) return frC(f, j); const q = l.q[OUT], it = X.byId.get(l.pid) || {name: l.n, pid: l.pid};
     return '<div class="cd" style="grid-template-columns:48px 1fr;margin-top:10px" data-dp="' + l.pid + '">' + picH(it, '') + '<div class="tx"><b class="n">' + esc(l.n) + '</b><span class="bc">' + T('ordered') + ': <b>' + cn(q, l.k || 1) + '</b></span>' +
       '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px">' + [['ok', T('gotOk'), q], ['dmg', T('damaged'), 0], ['exp', T('expiredQ'), 0]].map(x => '<label class="fld" style="margin:0;font-size:12px">' + x[1] + '<input class="in" style="height:42px;padding:0 6px" type="number" inputmode="numeric" min="0" name="' + x[0] + '_' + l.pid + '" value="' + x[2] + '"></label>').join('') + '</div><div class="hint" data-sh="' + l.pid + '"></div></div></div>' }).join('') +
     '<div class="dact"><button type="button" class="btn" data-close>' + T('cancel') + '</button><button class="btn pri">' + T('next') + '</button></div></form>');
@@ -1296,7 +1296,7 @@ function openCheck(o) {
 /* the shortage note, signed by the staff and the delivery person; the invoice stays not signed */
 function openNote(o, R) {
   const bad = R.filter(x => x.short || x.dmg || x.exp);
-  box('<h3>' + T('shortNote') + '</h3><div class="hint">' + esc(o.sup || '') + ' · ' + esc(o.no) + ' · ' + esc(OUT) + ' · ' + dmy2(today()) + '</div>' + noteTbl(bad) + freeH(R.free) +
+  box('<h3>' + T('shortNote') + '</h3><div class="hint">' + esc(o.sup || '') + ' · ' + esc(poS(o.no)) + ' · ' + esc(OUT) + ' · ' + dmy2(today()) + '</div>' + noteTbl(bad) + freeH(R.free) +
     '<div class="note" style="margin-top:10px">' + ic('warn') + '<span>' + T('noSign') + '</span></div><form id="sF"><label class="fld">' + T('driverName') + '<input class="in" name="dn" required maxlength="60" autocomplete="off"></label>' +
     '<div class="fld">' + T('sigStaff') + ' (' + esc(ME.name) + ')' + padH('s') + '</div><div class="fld">' + T('sigDriver') + padH('d') + '</div>' +
     '<div class="dact"><button type="button" class="btn" data-back>' + T('back') + '</button><button class="btn pri">' + T('saveNote') + '</button></div></form>');
@@ -1332,7 +1332,7 @@ async function moveDlv(o, st) {
 }
 function viewDlv(o) {
   const d = dlvOf(o); if (!d) return; const bad = Object.values(d.lines || {}).filter(x => x.short || x.dmg || x.exp);
-  box('<h3>' + T('shortNote') + '</h3><div class="hint">' + esc(d.sup) + ' · ' + esc(d.no) + ' · ' + esc(d.br) + ' · ' + at(d.at) + '</div><div class="tags"><span class="tg ' + DST[d.st][2] + '"><i></i>' + dsTx(d.st) + '</span><span class="tg ' + (d.inv === 'signed' ? 'ok' : 'near') + '">' + T(d.inv === 'signed' ? 'invSigned' : 'invNot') + '</span></div>' +
+  box('<h3>' + T('shortNote') + '</h3><div class="hint">' + esc(d.sup) + ' · ' + esc(poS(d.no, d.br)) + ' · ' + esc(d.br) + ' · ' + at(d.at) + '</div><div class="tags"><span class="tg ' + DST[d.st][2] + '"><i></i>' + dsTx(d.st) + '</span><span class="tg ' + (d.inv === 'signed' ? 'ok' : 'near') + '">' + T(d.inv === 'signed' ? 'invSigned' : 'invNot') + '</span></div>' +
     (bad.length ? noteTbl(bad) : '<p class="hint">' + T('allOk') + '</p>') + freeH(d.free, can('sh.dlv')) + (d.sig ? '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px"><div class="hint">' + T('sigStaff') + '<br><img alt="" style="width:100%;border:1px solid var(--line);border-radius:10px" src="' + esc(d.sig.s) + '"><br>' + esc(d.by) + '</div><div class="hint">' + T('sigDriver') + '<br><img alt="" style="width:100%;border:1px solid var(--line);border-radius:10px" src="' + esc(d.sig.d) + '"><br>' + esc(d.dn) + '</div></div>' : '') +
     '<div class="grp"><span>' + T('history') + '</span></div>' + (d.log || []).map(x => '<div class="hint"><b>' + dsTx(x.st) + '</b> · ' + esc(x.by) + ' · ' + at(x.at) + (x.note ? ' · “' + esc(x.note) + '”' : '') + '</div>').join('') +
     '<div class="dact"><button type="button" class="btn" data-close>' + T('close') + '</button></div>');
