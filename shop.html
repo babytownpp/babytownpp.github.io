@@ -377,6 +377,17 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
   .lay:not(.pe)>.fp #lC .si.nn{grid-column:1/-1;display:flex;justify-content:center;align-items:baseline;gap:8px;min-height:40px;padding:8px}#lC .si.nn>span{flex:none;font-size:13.5px}#lC .si.nn>em{font-size:16px}
   .lay:not(.pe)>.fp .si{border-radius:999px;background:#fff}.lay:not(.pe)>.fp .si[aria-pressed=true]{background:#E6F7F7}.lay:not(.pe)>.fp>.fs>#lC .si{border-radius:12px;background:none}.lay:not(.pe)>.fp>.fs>#lC .si[aria-pressed=true]{background:#fff}
 }
+/* the tab "Stopped" stands beside "Out of stock, but BT2 sells" */
+@media(max-width:1023px){.lay:not(.pe)>.fp #lC .si.nn:has(+.sp),.lowp>.fp #lC .si.nn:has(+.sp){grid-column:1/4}.lay:not(.pe)>.fp #lC .si.nn.sp,.lowp>.fp #lC .si.nn.sp{grid-column:4}}
+@media(max-width:600px){.lay:not(.pe)>.fp #lC .si.nn:has(+.sp){gap:6px;padding:8px 4px}.lay:not(.pe)>.fp #lC .si.nn.sp{flex-direction:row;gap:5px;padding:8px 2px}.lay:not(.pe)>.fp #lC .si.nn:has(+.sp)>span,.lay:not(.pe)>.fp #lC .si.nn.sp>span{font-size:12.5px;flex:0 1 auto}}
+.lwx{grid-column:2/4;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:4px}.lwx .btn{height:42px;padding:0 16px}
+.btn.stx{color:#667085;gap:6px}.btn.stx .i{color:#98A2B3}@media(hover:hover){.btn.stx:hover{color:#B42318;border-color:#FDA29B}.btn.stx:hover .i{color:#B42318}}
+.btn.odr.sto{color:#475467}
+#undo{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));z-index:62;display:flex;align-items:center;gap:14px;width:max-content;max-width:min(94vw,560px);padding:10px 10px 10px 18px;border-radius:18px;background:#101828;color:#fff;font-size:14px;line-height:1.4;box-shadow:0 16px 32px -8px rgba(16,24,40,.45);transform:translate(-50%,30px);opacity:0;pointer-events:none;transition:.2s}
+#undo.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+#undo span{min-width:0;color:#D0D5DD}#undo b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(60vw,400px);color:#fff}
+#undo button{flex:none;min-height:42px;padding:0 18px;border:0;border-radius:12px;background:#7FD4D5;color:#0E3637;font:inherit;font-weight:800;cursor:pointer}#undo button[hidden]{display:none}
+body.modal #undo{bottom:auto;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-20px)}body.modal #undo.on{transform:translate(-50%,0)}
 /* Low stock, tablets: search and Filter in one row, then the status buttons, like on phones */
 @media(min-width:601px) and (max-width:1023px){
   .lowp>.fp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:0;border:0;background:none;box-shadow:none;border-radius:0}
@@ -503,6 +514,7 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
 <div class="zoom" id="zoom" hidden><img id="zImg" alt=""></div>
 <div class="login" id="login"><div><img src="img/bunny.png" alt=""><h2>Shop · Baby Town</h2><p id="lgMsg">Checking your sign-in…</p><a class="btn pri" id="lgHome" href="index.html" hidden>Back to Home</a></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="undo" role="status" aria-live="polite"></div>
 <script src="lib/menu-fold.js?v=1"></script>
 <script src="lib/firebase-app-compat.js"></script>
 <script>window.firebase || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"><\/script>')</script>
@@ -510,7 +522,7 @@ a.hc,button.hc{cursor:pointer}a.hc:hover,button.hc:hover{box-shadow:0 6px 16px -
 <script>(window.firebase && firebase.auth) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"><\/script>')</script>
 <script src="lib/firebase-firestore-compat.js"></script>
 <script>(window.firebase && firebase.firestore) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"><\/script>')</script>
-<script src="lib/order-core.js?v=6"></script>
+<script src="lib/order-core.js?v=7"></script>
 <script src="lib/promo-core.js?v=2"></script>
 <script>
 'use strict';
@@ -530,7 +542,7 @@ const W = {
   scan: ['Scan', 'ស្កេន'], scanT: ['Scan the barcode', 'ស្កេនបាកូដ'], scanN: ['Scan the next product', 'ស្កេនទំនិញបន្ទាប់'], scanA: ['Scan again', 'ស្កេនម្តងទៀត'], svS: ['Save & scan next', 'រក្សាទុក · ស្កេនបន្ទាប់'], byName: ['Search by name', 'ស្វែងរកតាមឈ្មោះ'], notBc: ['No product has this barcode', 'គ្មានទំនិញដែលមានបាកូដនេះទេ'], notSl: ['This product is not ordered any more', 'ទំនិញនេះមិនកម្មង់ទៀតទេ'],
   noCam: ['The camera could not be opened. Allow the camera for this page.', 'មិនអាចបើកកាមេរ៉ាបានទេ។ សូមអនុញ្ញាតកាមេរ៉ាសម្រាប់ទំព័រនេះ។'], rdLoad: ['Preparing the scanner…', 'កំពុងរៀបចំម៉ាស៊ីនស្កេន…'], rdHint: ['Put the barcode in the frame', 'ដាក់បាកូដក្នុងស៊ុម'], rdErr: ['The scanner could not load. Check the internet and try again.', 'ម៉ាស៊ីនស្កេនមិនអាចផ្ទុកបានទេ។ សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្តងទៀត។'],
   search: ['Search name or barcode', 'ស្វែងរកឈ្មោះ ឬបាកូដ'],
-  now: ['Order now', 'ត្រូវកម្មង់'], near: ['Order soon', 'ជិតដល់ពេលកម្មង់'], out: ['Out of stock', 'អស់ស្តុក'], all: ['All', 'ទាំងអស់'], ok: ['Enough', 'គ្រប់គ្រាន់'], way: ['On order', 'កំពុងមក'], dead: ['No sales 90 days', 'មិនលក់ 90 ថ្ងៃ'], none: ['Out of stock, no sales 90 days', 'អស់ស្តុក, មិនលក់ 90 ថ្ងៃ'], soldAt: ['sold', 'លក់បាន'], in90: ['pcs in 90 days', 'ដុំ ក្នុង 90 ថ្ងៃ'], lastBuy: ['Last bought', 'ទិញចូលចុងក្រោយ'], custAsk: ['A customer asked', 'អតិថិជនសួររក'],
+  now: ['Order now', 'ត្រូវកម្មង់'], near: ['Order soon', 'ជិតដល់ពេលកម្មង់'], out: ['Out of stock', 'អស់ស្តុក'], all: ['All', 'ទាំងអស់'], ok: ['Enough', 'គ្រប់គ្រាន់'], way: ['On order', 'កំពុងមក'], dead: ['No sales 90 days', 'មិនលក់ 90 ថ្ងៃ'], none: ['Out of stock, no sales 90 days', 'អស់ស្តុក, មិនលក់ 90 ថ្ងៃ'], soldAt: ['sold', 'លក់បាន'], in90: ['pcs in 90 days', 'ដុំ ក្នុង 90 ថ្ងៃ'], lastBuy: ['Last bought', 'ទិញចូលចុងក្រោយ'], custAsk: ['A customer asked', 'អតិថិជនសួររក'], stopB: ['Stop ordering', 'ឈប់កម្មង់'], stopT: ['Stopped', 'បានឈប់កម្មង់'], stopD: ['Stopped at', 'បានឈប់កម្មង់នៅ'], againB: ['Order again', 'កម្មង់វិញ'], undoB: ['Undo', 'មិនឈប់វិញ'], stillL: ['Still in the weekly list', 'នៅក្នុងបញ្ជីប្រចាំសប្តាហ៍'],
   stock: ['Stock', 'ស្តុក'], perDay: ['a day', 'ក្នុងមួយថ្ងៃ'], sells: ['Sells', 'លក់'], daysLeft: ['days left', 'ថ្ងៃទៀតអស់'], coming: ['coming', 'កំពុងមក'],
   sug: ['Suggested', 'ណែនាំ'], request: ['Request', 'ស្នើកម្មង់'], requested: ['Requested', 'បានស្នើ'],
   ctn: ['ctn', 'កេស'], pcs: ['pcs', 'ដុំ'],
@@ -744,7 +756,12 @@ const stDot = st => ({draft: 'prog', sent: 'blu', approved: 'blu', back_staff: '
 
 /* ---------- Low stock ---------- */
 const reqMine = pid => REQ.filter(q => q.pid === pid && q.br === OUT && q.st !== 'done').sort((a, b) => b.at - a.at)[0] || null;
-const stTag = r => r.st === 'now' && r.s <= 0 ? '<span class="tg now"><i></i>' + T('out') + '</span>' : '<span class="tg ' + (r.st === 'dead' || r.st === 'none' ? 'mut' : r.st) + '"><i></i>' + T(r.st) + '</span>';
+/* the shops that sell what this shop does not have: "BT2" */
+const othSh = () => (X.sales ? X.sales.cols : []).filter(c => c !== OUT && c !== 'Warehouse').map(c => c.split('-')[0]).join(', ');
+const noneL = () => { const o = othSh(); return !o ? T('none') : LANG === 'km' ? 'អស់ស្តុក តែ ' + o + ' លក់' : 'Out of stock, but ' + o + ' sells' };
+/* the tab: products without stock and sales here that another shop sells. The others are found by a search */
+const noneR = () => (rows.none || []).filter(r => r.st === 'none' && noneI(r).sold.length > 0);
+const stTag = r => r.stop ? '<span class="tg mut"><i></i>' + T('stopT') + '</span>' : r.st === 'now' && r.s <= 0 ? '<span class="tg now"><i></i>' + T('out') + '</span>' : '<span class="tg ' + (r.st === 'dead' || r.st === 'none' ? 'mut' : r.st) + '"><i></i>' + T(r.st) + '</span>';
 function tagsH(r) {
   const q = reqMine(r.pid), e = r.exp;
   const L = curL(), ln = L && L.lines[r.pid];
@@ -772,16 +789,17 @@ function lowList() {
   const R = rows(); if (!R) return null;
   const q = norm(LF.q).trim().split(/\s+/).filter(Boolean);
   /* a search finds every product of HangPopok, also the ones this shop has no stock and no sales of */
-  let L = (q.length ? R.concat(rows.none || []) : LF.st === 'none' ? rows.none || [] : R).filter(r => r.st !== 'skip' && spOk(r));
+  const sto = LF.st === 'stop' || q.length > 0; let L = (q.length ? R.concat(rows.none || []) : LF.st === 'none' ? noneR() : R).filter(r => (r.st !== 'skip' || sto && r.stop) && spOk(r));
   if (q.length) L = L.filter(r => q.every(w => norm(r.it.name + ' ' + r.it.bc + ' ' + r.it.bc2).includes(w)));
-  else L = L.filter(r => LF.st === 'all' ? r.st !== 'dead' || r.s > 0 : LF.st === 'out' ? r.s <= 0 && r.q90 > 0 : r.st === LF.st);
+  else L = L.filter(r => LF.st === 'stop' ? r.stop : LF.st === 'all' ? r.st !== 'dead' || r.s > 0 : LF.st === 'out' ? r.s <= 0 && r.q90 > 0 : r.st === LF.st);
   lowList.base = L; if (LF.g) L = L.filter(r => grpOf(r) === LF.g);
   const v = r => r.ads * (r.it.price || 1);
   const nn = (a, b) => { if (a.st !== 'none' || b.st !== 'none') return 0; const x = noneI(a), y = noneI(b); return y.v - x.v || y.buy - x.buy };
   return L.sort((a, b) => (LF.o === 'cat' ? grpOf(a).localeCompare(grpOf(b)) : 0) || (RANK[a.st] ?? 9) - (RANK[b.st] ?? 9) || nn(a, b) || Math.floor(a.days ?? 1e9) - Math.floor(b.days ?? 1e9) || v(b) - v(a) || a.it.name.localeCompare(b.it.name));
 }
 function renderLow() {
-  const R = rows(), L = lowList(), cnt = k => R ? (k === 'none' ? rows.none || [] : R).filter(r => r.st !== 'skip' && spOk(r) && (k === 'out' ? r.s <= 0 && r.q90 > 0 : k === 'all' ? r.st !== 'dead' || r.s > 0 : r.st === k)).length : 0, foc = document.activeElement && document.activeElement.id === 'lQ';
+  if (LF.st === 'stop' && (!isGM() || rows() && !rows().some(r => r.stop))) LF.st = 'none';
+  const R = rows(), L = lowList(), cnt = k => R ? k === 'stop' ? R.filter(r => r.stop && spOk(r)).length : (k === 'none' ? noneR() : R).filter(r => r.st !== 'skip' && spOk(r) && (k === 'out' ? r.s <= 0 && r.q90 > 0 : k === 'all' ? r.st !== 'dead' || r.s > 0 : r.st === k)).length : 0, foc = document.activeElement && document.activeElement.id === 'lQ';
   if (!$('#lQ')) $('#main').innerHTML = layH(fsH(T('searchH'), '<div class="qrw"><label class="qs">' + ic('search') + '<input type="search" id="lQ" autocomplete="off" enterkeyhint="search"></label>' + (canScan() ? '<button type="button" class="scb" id="lScan" aria-label="' + esc(T('scanT')) + '">' + ic('scan') + '<span></span></button>' : '') + '</div>', 'fq fqb') +
       '<button type="button" class="fbtn" id="fBtn">' + ic('set') + '<span id="fBt"></span><em id="fN"></em></button>' + fsH(T('status'), '<div class="sl" id="lC"></div>') +
       '<div class="fmw"><div class="fmh"><b id="fHt"></b><button type="button" class="mb" data-fx aria-label="' + esc(T('close')) + '">' + ic('x') + '</button></div><div class="fmb">' + fsH(T('supH'), '<div class="sl" id="lSl"></div>') + fsH(T('sortBy'), '<div class="sl" id="lOl"></div>', 'fso') + fsH(T('category'), '<div class="sl sc" id="lGl"></div>') +
@@ -797,7 +815,7 @@ function renderLow() {
     {i: 'warn', l: T('now'), v: R ? nf(cnt('now')) : '–', u: T('products'), s: R ? '<b>' + nf(cnt('near')) + '</b> ' + T('nearMore') : '', at: 'data-st="now"', on: !LF.q && LF.st === 'now'},
     {i: 'ban', l: T('out'), v: R ? nf(cnt('out')) : '–', u: T('products'), s: T('outSub'), at: 'data-st="out"', on: !LF.q && LF.st === 'out'},
     {i: 'list', l: T('week'), v: nf(nL), u: T('products'), s: Lc ? wkTx(Lc.mon) + ' · <b>' + lsTx(listSt(Lc)) + '</b>' : T('noList'), href: can('sh.approve') ? '#week' : ''}]);
-  $('#lC').innerHTML = [['now', 'bad'], ['near', 'warn'], ['out', 'out'], ['all', 'idle'], ['none', 'nn']].map(x => siH('data-st="' + x[0] + '"', !LF.q && LF.st === x[0], T(x[0]), R ? cnt(x[0]) : null, x[1])).join('');
+  $('#lC').innerHTML = [['now', 'bad'], ['near', 'warn'], ['out', 'out'], ['all', 'idle'], ['none', 'nn']].concat(isGM() && cnt('stop') ? [['stop', 'nn sp']] : []).map(x => siH('data-st="' + x[0] + '"', !LF.q && LF.st === x[0], x[0] === 'none' ? noneL() : x[0] === 'stop' ? T('stopT') : T(x[0]), R ? cnt(x[0]) : null, x[1])).join('');
   $('#lGl').innerHTML = siH('data-g=""', !LF.g, T('allCat'), B.length, 'prog') + G.map(g => { const c = catN(g); return siH('data-g="' + esc(g) + '"', g === LF.g, '<b>' + esc(c[1]) + '</b>' + (c[0] || c[2] ? '<small>' + esc([c[0], c[2]].filter(Boolean).join(' · ')) + '</small>' : ''), cn[g], 'idle ctg') }).join('');
   $('#lSl').innerHTML = [['', T('all')], ['no', T('supNo')], ['tbw', T('supTbw')]].map(x => siH('data-sp="' + x[0] + '"', LF.sp === x[0], x[1], null, 'rad')).join('');
   $('#lOl').innerHTML = [['urg', T('sortUrg')], ['cat', T('sortCat')]].map(x => siH('data-o="' + x[0] + '"', LF.o === x[0], x[1], null, 'rad')).join('');
@@ -812,20 +830,32 @@ function renderLow() {
   $('#lL').innerHTML = tblH([[T('prodsH')], gm ? [T('stock'), 'n'] : null, [T('thSells'), 'n'], [T('top'), 'n'], gm ? [T('thDays'), 'n'] : null, [T('status')], [T('sug'), 'n'], ['']].filter(Boolean),
     show.map(r => '<tr data-p="' + r.pid + '"><td>' + pcH(r.it, esc(r.it.bc) + (r.pack > 1 ? ' · 1 ' + T('ctn') + ' = ' + r.pack + ' ' + T('pcs') : ''), (gm ? '' : comingH(r)) + noneH(r) + noH(r)) + '</td>' +
       (gm ? '<td class="n"><b class="' + (r.s <= 0 ? 'red' : '') + '">' + nf(r.s) + '</b>' + comingH(r) + '</td>' : '') + '<td class="n">' + n2(r.ads) + '</td><td class="n">' + (r.top ? nf(r.top) : '–') + '</td>' + (gm ? '<td class="n"><b>' + (r.days == null ? '–' : r.days >= 999 ? '999+' : n1(r.days)) + '</b></td>' : '') +
-      '<td><div class="tags">' + tagsH(r) + '</div></td><td class="n"><b>' + (r.sug > 0 ? ctnTx(r, r.sug) : '–') + '</b></td><td class="ac">' + (rq ? '<button type="button" class="btn ' + (r.sug > 0 ? 'pri' : '') + '" data-rq>' + T('orderO') + '</button>' : '') + '</td></tr>')) + more;
+      '<td><div class="tags">' + tagsH(r) + '</div></td><td class="n"><b>' + (r.sug > 0 ? ctnTx(r, r.sug) : '–') + '</b></td><td class="ac">' + (rq && !r.stop ? '<button type="button" class="btn ' + (r.sug > 0 ? 'pri' : '') + '" data-rq>' + T('orderO') + '</button>' : '') + stoB(r, gm) + '</td></tr>')) + more;
 }
 /* a narrow list (phone, small window) shows short cards, a wide one the table. The width is the same as for the other tables */
 let lowW = null; const lowNar = () => (lowW = $('#lL').clientWidth <= 840);
 window.addEventListener('resize', () => { if (tab === 'low' && $('#lL') && lowW !== null && lowW !== ($('#lL').clientWidth <= 840)) renderLow() });
 /* one product: what it is, why it is here, and how many to order. Stock and days left only for the General Manager */
+/* General Manager: stop ordering a product at this shop only, or order it again. In the list only in the last two tabs, else in the window of the product */
+const stoB = (r, gm) => !gm ? '' : r.stop ? '<button type="button" class="btn" data-sto="0">' + T('againB') + '</button>' : r.st === 'none' && LF.st === 'none' && !LF.q ? '<button type="button" class="btn stx" data-sto="1">' + ic('ban', 16) + T('stopB') + '</button>' : '';
+let unT = 0, stT = 0;
+async function stopAt(pid, on) {
+  if (on && Date.now() - stT < 500) return; stT = Date.now();   /* the next product moves under the finger: a double tap must not stop it too */
+  const r = rowOf(pid), it = X.byId.get(pid), br = OUT; if (!isGM() || !it) return; const t = Date.now(), p = Object.assign({}, PR[pid]), so = Object.assign({}, p.so); if (on) so[br] = t; else delete so[br]; if (Object.keys(so).length) p.so = so; else delete p.so; PR[pid] = p; dirty(); render();
+  const L = curL(), l = L && L.lines[pid], u = $('#undo'); u.innerHTML = '<span><b>' + esc(it.name) + '</b>' + (on ? T('stopD') + ' ' + esc(br) + (l && l.q > 0 && !l.oid ? ' · ' + T('stillL') + ' ' + ctnN(l.q, l.k || 1) : '') : T('againB') + ' · ' + esc(br)) + '</span><button type="button" data-un="' + pid + '" data-on="' + (on ? 0 : 1) + '">' + T('undoB') + '</button>'; u.className = 'on'; clearTimeout(unT); unT = setTimeout(() => { u.className = '' }, 7000);
+  if (!on) u.querySelector('button').hidden = true;
+  try { await fdb.collection('order').doc('products').set({p: {[pid]: {so: {[br]: on ? t : DEL()}}}}, {merge: true}) } catch (e) { dErr(e) }
+}
+document.addEventListener('click', e => { const b = e.target.closest('#undo [data-un]'); if (b) { stopAt(+b.dataset.un, b.dataset.on === '1'); $('#undo').className = '' } });
 function lowC(r, rq, gm) {
-  const L = curL(), ln = L && L.lines[r.pid], inL = ln && ln.q > 0, q = reqMine(r.pid), e = r.exp, st = r.st === 'now' && r.s <= 0 ? ['now', T('out')] : [r.st, T(r.st)];
+  const L = curL(), ln = L && L.lines[r.pid], inL = ln && ln.q > 0, q = reqMine(r.pid), e = r.exp, st = r.stop ? ['mut', T('stopT')] : r.st === 'now' && r.s <= 0 ? ['now', T('out')] : [r.st, T(r.st)];
   const m = [r.st === 'none' && LF.st === 'none' && !LF.q ? '' : '<span class="st ' + st[0] + '">' + st[1] + '</span>', r.ads > 0 ? '<b>' + n2(r.ads) + '</b> ' + T('perDay') : '', gm && r.st !== 'none' ? T('stock') + ' <b>' + nf(r.s) + '</b>' : '', gm && r.days != null && r.s > 0 ? '<b>' + (r.days >= 999 ? '999+' : n1(r.days)) + '</b> ' + T('daysLeft') : '', r.top ? T('top') + ' ' + nf(r.top) : '',
     ...noneTx(r),
     q && (q.st !== 'no' || Date.now() - (q.upd || q.at) < 7 * 864e5) ? '<span class="st way">' + T('requested') + ': ' + T('st_' + q.st) + '</span>' : '', e ? '<span class="st ' + (e.days < 0 ? 'exg' : 'ex') + '">' + (e.days < 0 ? T('expired') : T('expires')) + ' ' + dmy2(e.d) + '</span>' : '', r.capped ? T('full') : ''].filter(Boolean).map((x, i, a) => '<span class="nw">' + x + (i < a.length - 1 ? ' ·' : '') + '</span>').join(' ');
+  const B = [stoB(r, gm), rq && !r.stop ? '<button type="button" class="btn ' + (r.sug > 0 && !inL ? 'pri' : '') + '" data-rq>' + T(inL ? 'change' : 'orderO') + '</button>' : ''].filter(Boolean);
   return '<div class="lw" data-p="' + r.pid + '">' + picH(r.it) + '<b>' + esc(r.it.name) + '</b>' + (r.it.bc || r.pack > 1 ? '<div class="lwb">' + (r.it.bc ? '<span>' + esc(r.it.bc) + '</span>' : '') + (r.pack > 1 ? '<small>' + (r.it.bc ? ' · ' : '') + '<span>1 ' + T('ctn') + ' = ' + r.pack + ' ' + T('pcs') + '</span></small>' : '') + '</div>' : '') + '<div class="lwm">' + m + comingH(r) + noH(r) + '</div>' +
     (inL ? '<div class="lws inl">' + ic('ok', 18) + ' ' + T('inList') + ' <b>' + ctnN(ln.q) + '</b></div>' : '<div class="lws">' + (r.sug > 0 ? T('sug') + ' <b>' + nf(r.sug) + ' ' + T('pcs') + '</b>' + (r.pack > 1 ? ' · ' + n1(r.sug / r.pack) + ' ' + T('ctn') : '') : '') + '</div>') +
-    (rq ? '<button type="button" class="btn ' + (r.sug > 0 && !inL ? 'pri' : '') + '" data-rq>' + T(inL ? 'change' : 'orderO') + '</button>' : '') + '</div>';
+    (B.length > 1 ? '<div class="lwx">' + B.join('') + '</div>' : B.join('')) + '</div>';
 }
 document.addEventListener('input', e => { if (e.target.id === 'lQ') { clearTimeout(rT); LF.q = e.target.value; LF.n = 40; renderLow() } });
 $('#main').addEventListener('click', e => {
@@ -841,6 +871,7 @@ $('#main').addEventListener('click', e => {
   const fc = e.target.closest('[data-fc]'); if (fc) { const k = fc.dataset.fc; if (k === 'sp') lsS('bt_shop_sup', LF.sp = ''); else lsS('bt_shop_grp', LF.g = ''); LF.n = 40; return renderLow() }
   if (e.target.closest('#fClr')) { LF.sp = ''; LF.g = ''; LF.o = 'urg'; lsS('bt_shop_sup', ''); lsS('bt_shop_grp', ''); lsS('bt_shop_sort', 'urg'); LF.n = 40; return renderLow() }
   if (e.target.closest('[data-fx]') || e.target === fp && fp.classList.contains('open')) return fp.classList.remove('open');
+  const sto = e.target.closest('#lL [data-sto]'); if (sto) return void stopAt(+sto.closest('[data-p]').dataset.p, sto.dataset.sto === '1');
   /* the product screen steps through the products in the order of this list, like Prev and Next on the PDA */
   const r = e.target.closest('[data-rq]'); if (r) { pdaList = (lowList() || []).map(x => x.pid); return openProd(+r.closest('[data-p]').dataset.p, true) }
   const cd = e.target.closest('#lL [data-p]'); if (cd && !e.target.closest('button')) { pdaList = (lowList() || []).map(x => x.pid); return openProd(+cd.dataset.p) }
@@ -877,13 +908,13 @@ async function openScan(saved) {
   } catch (e) { if (v.isConnected) { closeBox(); toast(T('rdErr'), true) } } finally { end() }
 }
 function gotCode(c) {
-  const p = byCode(c), sr = p && rowOf(p.pid); if (sr && sr.st !== 'skip') { lastC = c; pdaList = [p.pid]; return openProd(p.pid, true, true) }
+  const p = byCode(c), sr = p && rowOf(p.pid); if (sr && (sr.st !== 'skip' || sr.stop && isGM())) { lastC = c; pdaList = [p.pid]; return openProd(p.pid, true, true) }
   lastC = '';
   box('<div class="srb"><i>' + ic('warn', 28) + '</i><b>' + T(p ? 'notSl' : 'notBc') + '</b>' + (p ? '<p>' + esc(p.name) + '</p>' : '') + '<em>' + esc(c) + '</em></div><div class="srf"><button type="button" class="btn pri" data-sa>' + ic('scan', 20) + T('scanA') + '</button><button type="button" class="btn" data-sn>' + ic('search', 18) + T('byName') + '</button></div>');
 }
 $('#dlg').addEventListener('click', e => { if (e.target.closest('[data-sa]')) openScan(); else if (e.target.closest('[data-sn]')) { closeBox(); setTimeout(() => { const q = $('#lQ'); if (q) q.focus() }, 60) } });
 /* a barcode scanner that works like a keyboard types the code and presses Enter */
-document.addEventListener('keydown', e => { if (e.key !== 'Enter' || e.target.id !== 'lQ') return; const v = e.target.value.trim(), p = /^\S{4,}$/.test(v) ? byCode(v) : null, sr = p && rowOf(p.pid); if (!sr || sr.st === 'skip') return; e.preventDefault(); clearTimeout(rT); LF.q = ''; e.target.value = ''; renderLow(); pdaList = [p.pid]; openProd(p.pid, true) });
+document.addEventListener('keydown', e => { if (e.key !== 'Enter' || e.target.id !== 'lQ') return; const v = e.target.value.trim(), p = /^\S{4,}$/.test(v) ? byCode(v) : null, sr = p && rowOf(p.pid); if (!sr || sr.st === 'skip' && !(sr.stop && isGM())) return; e.preventDefault(); clearTimeout(rT); LF.q = ''; e.target.value = ''; renderLow(); pdaList = [p.pid]; openProd(p.pid, true) });
 
 /* ---------- send a request ---------- */
 const rowOf = pid => { const R = rows(); return R ? R.find(r => r.pid === pid) || (rows.none || []).find(r => r.pid === pid) : undefined };
@@ -904,7 +935,7 @@ function openProd(pid, focus, scan) {
   const r = rowOf(pid); if (!r) return; const k = r.pack > 1 ? r.pack : 1, v = recOf(pid), D = (REC && REC.days) || [], p = r.parts[0], gm = isGM();
   /* F = sales until the next order arrives (lead time + order cycle), M = safety stock, I = stock, Io = ordered and on the way */
   const F = Math.round(p.target - p.ss), M = Math.round(p.ss), I = Math.max(0, Math.round(p.s)), Io = Math.round(p.coming + (p.lst || 0)), G = F + M - I;
-  const L = curL(), ln = L && L.lines[pid], inOrd = inOrdL(ln), canList = canStart() && (!L || canEditL(L)) && !inOrd, canUrg = can('sh.req'), mine = mineL(ln), room = roomOf(r);
+  const L = curL(), ln = L && L.lines[pid], inOrd = inOrdL(ln), canList = !r.stop && canStart() && (!L || canEditL(L)) && !inOrd, canUrg = !r.stop && can('sh.req'), mine = mineL(ln), room = roomOf(r);
   const seq = pdaList, ix = seq.indexOf(pid), pv = ix > 0 ? seq[ix - 1] : null, nx = ix >= 0 && ix < seq.length - 1 ? seq[ix + 1] : null;
   const o0 = ln && ln.q > 0 && mine ? ln.q : '';
   const DS = [['Sun', 'អា'], ['Mon', 'ច'], ['Tue', 'អ'], ['Wed', 'ពុ'], ['Thu', 'ព្រ'], ['Fri', 'សុ'], ['Sat', 'ស']];   /* short day names */
@@ -925,9 +956,10 @@ function openProd(pid, focus, scan) {
     (ln && ln.q > 0 && !mine ? '<div class="hint">' + T('inList') + ' · <b>' + ctnN(ln.q, ln.k || 1) + '</b>' + (ln.add ? ' · ' + T('addedBy') + ' ' + esc(ln.add) : '') + '</div>' : '') +
     noH(r) +
     (canStart() && !inOrd && wayOf(pid) ? '<div class="hint warn">' + wayTx(wayOf(pid)) + '</div>' : '') +
-    (!canList && canStart() ? '<div class="hint warn">' + (inOrd ? T('inOrder') + ' ' + esc((ORD.get(ln.oid) || {}).no || '') : T('listLocked')) + '</div>' : '') + sales +
+    (r.stop ? '<div class="hint warn">' + T('stopD') + ' ' + esc(OUT) + ' · ' + dmy2(ymd(((PR[pid] || {}).so || {})[OUT] || Date.now())) + '</div>' : !canList && canStart() ? '<div class="hint warn">' + (inOrd ? T('inOrder') + ' ' + esc((ORD.get(ln.oid) || {}).no || '') : T('listLocked')) + '</div>' : '') + sales +
     '<div class="odc odm"><div class="odh"><b>' + T('moreD') + '</b></div><dl>' + dl.map(x => '<div><dt>' + x[0] + (x[1] ? '<small>' + x[1] + '</small>' : '') + '</dt><dd' + (x[3] ? ' class="' + x[3] + '"' : '') + '>' + x[2] + '</dd></div>').join('') + '</dl></div>' +
     (canUrg ? '<button type="button" class="btn odr" data-go="urg">' + ic('alert', 18) + T('urgent') + '</button>' : '') +
+    (gm ? '<button type="button" class="btn odr sto" data-osto="' + (r.stop ? 0 : 1) + '">' + ic(r.stop ? 'ok' : 'ban', 18) + T(r.stop ? 'againB' : 'stopB') + ' · ' + esc(OUT) + '</button>' : '') +
     (scan ? '<div class="odb sc2">' + (canList ? '<button type="button" class="btn" data-sa>' + ic('scan', 20) + T('scan') + '</button><button class="btn pri">' + T('svS') + '</button>' : '<button type="button" class="btn" data-close>' + T('close') + '</button><button type="button" class="btn pri" data-sa>' + ic('scan', 20) + T('scanN') + '</button>') + '</div></form>' :
     '<div class="odb"><button type="button" class="btn ar" data-pv aria-label="' + esc(T('prev')) + '"' + (pv == null ? ' disabled' : '') + '>‹</button><span>' + (ix >= 0 ? nf(ix + 1) + ' / ' + nf(seq.length) : '') + '</span><button type="button" class="btn ar" data-nx aria-label="' + esc(T('nextP')) + '"' + (nx == null ? ' disabled' : '') + '>›</button>' +
     (canList ? '<button class="btn pri">' + T(nx == null ? 'save' : 'svN') + '</button>' : '<button type="button" class="btn" data-close>' + T('close') + '</button>') + '</div></form>'));
@@ -959,6 +991,7 @@ function openProd(pid, focus, scan) {
     if (e.target.closest('[data-use]')) return put(num() === sug ? 0 : sug);
     const st = e.target.closest('[data-st]'); if (st) { const n = num(), up = +st.dataset.st > 0; return put(up ? (Math.floor(n / k) + 1) * k : Math.max(0, (Math.ceil(n / k) - 1) * k)) }
     if (e.target.closest('[data-go="urg"]')) go('urg');
+    const os = e.target.closest('[data-osto]'); if (os) { const on = os.dataset.osto === '1'; if (scan || nx == null || !on) closeBox(); stopAt(pid, on); if (on && !scan && nx != null) openProd(nx, true) }
   });
 }
 
