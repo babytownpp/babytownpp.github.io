@@ -959,7 +959,7 @@ tr.frT .pc .x{flex:none;margin-left:auto}tr.frT .xt.pr{cursor:default}.sumr smal
 <script>(window.firebase && firebase.firestore) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"><\/script>')</script>
 <script src="lib/keep-place.js?v=1"></script>
 <script src="lib/order-core.js?v=7"></script>
-<script src="lib/promo-core.js?v=2"></script>
+<script src="lib/promo-core.js?v=3"></script>
 <script>
 'use strict';
 /* Baby Town · Order app
@@ -1403,7 +1403,7 @@ const pcsN = q => nf(q) + '\u00a0pcs';
 function openPOs(pid, B, add) {
   const got = openLines().got;
   return [...ORD.values()].filter(o => o.st === 'draft' || o.st === 'ordered').sort((a, b) => a.at - b.at).map(o => { const l = (o.lines || []).find(x => x.pid === pid); if (!l) return null;
-    const T = sumQ(l.q), q = o === add ? T : (d => Math.round(B.reduce((a, b) => a + (d[b] || 0), 0)))(dueBy(o, l, T - ((got.get(o.id) || {})[pid] || 0))); return {add: o === add, q, t: o.no + ' (' + o.st + ')'} }).filter(x => x && (x.add || x.q > 0));
+    const T = sumQ(l.q), q = o === add ? T : (d => Math.round(B.reduce((a, b) => a + (d[b] || 0), 0)))(dueBy(o, l, T - ((got.get(o.id) || {})[pid] || 0))); return {add: o === add, q, t: poNs(o) + ' (' + o.st + ')'} }).filter(x => x && (x.add || x.q > 0));
 }
 /* the approved shop lists of shops B that wait for this product */
 const openLists = (pid, B) => LISTS.filter(x => x.st === 'approved' && B.includes(x.br)).map(x => ({x, l: lLines(x).find(y => y.pid === pid)})).filter(({l}) => l && l.q > 0 && !l.oid).map(({x, l}) => ({q: l.q, t: 'Shop list ' + x.br}));
@@ -1418,7 +1418,7 @@ async function makeOrders() {
   if (by.has('')) { const v = await ask('No supplier for ' + pl(by.get('').length, 'product'), 'These products go into one order without a supplier name. You can also go back and set their supplier first.', [{v: 1, label: 'Create anyway', cls: 'pri'}, {v: 0, label: 'Go back'}]); if (!v) return }
   /* a supplier that still has a draft order: add the products to it, or make a new order */
   const dr = new Map(); by.forEach((L, sup) => { const d = [...ORD.values()].filter(o => mayO(o) && eff(o) === 'draft' && (o.sup || '') === sup).sort((a, b) => b.at - a.at)[0]; if (d) dr.set(sup, d) });
-  if (dr.size) { const D = [...dr.values()], one = D.length === 1, nm = d => d.no + ' for ' + (d.sup || 'no supplier');
+  if (dr.size) { const D = [...dr.values()], one = D.length === 1, nm = d => poNs(d) + ' for ' + (d.sup || 'no supplier');
     /* a draft that was copied or printed (or was ordered, then moved back to draft) may be at the supplier already: sent again with more products, the first ones can come two times */
     const cp = D.filter(d => d.cp || d.oat);
     const v = cp.length ? await askH(ic('warn') + (one ? 'Was ' + esc(D[0].no) + ' already sent?' : 'Were these orders already sent?'),
@@ -1479,7 +1479,7 @@ function renderOrders() {
   const L = A.filter(x => oIn(x, OF.st)).sort((a, b) => OF.st === 'ordered' ? isLate(b) - isLate(a) : 0), c = can('od.cost'); $('#oCnt').innerHTML = ordOk ? pl(L.length, 'order') + (OF.sup ? '<span class="onPh"> · ' + esc(OF.sup === '-' ? 'No supplier' : OF.sup) + '</span>' : '') : '';
   if (!L.length) { $('#oTbl').innerHTML = '<tbody><tr style="display:table-row"><td class="emp" style="cursor:default;text-align:center!important">' + (ordOk ? ic('file') + (OUT !== 'ALL' && OUTS.length > 1 ? '<b>No orders for ' + esc(OUT) + ' here</b>' + allOut() : '<b>No orders here</b>Tick products in Suggest order, then press Create order.') : ic('clock') + '<b>Loading…</b>') + '</td></tr></tbody>'; return }
   $('#oTbl').innerHTML = '<thead><tr><th>Order</th><th>Supplier</th><th>Outlet</th><th>Status</th><th>Deliver by</th><th class="n">Products</th><th class="n">Pieces</th>' + (c ? '<th class="n">Amount</th>' : '') + '</tr></thead><tbody>' +
-    L.map(x => [x, vO(x)]).map(([x, V]) => '<tr data-o="' + x.id + '"><td><span class="ono">' + esc(x.no) + '</span><small>' + at(x.at) + ' · ' + esc(x.by) + '</small>' + (x.ap ? '<span class="xt adT">Approved</span>' : '') + '</td><td><b class="v">' + esc(x.sup || 'No supplier') + '</b></td><td data-l="Outlet">' + x.br.map(b => '<span style="white-space:nowrap">' + esc(b) + '</span>').join(', ') + '</td><td>' + oPill(x) + dlvH(x) + '</td><td data-l="Deliver by">' + (dmy(x.exp) || '–') + '</td><td class="n" data-l="Products">' + V.lines.length + '</td><td class="n" data-l="Pieces">' + nf(oPcs(V)) + '</td>' + (c ? '<td class="n" data-l="Amount"><b class="v">' + (oAmt(V) ? usd(oAmt(V)) : '–') + '</b></td>' : '') + '</tr>').join('') + '</tbody>';
+    L.map(x => [x, vO(x)]).map(([x, V]) => '<tr data-o="' + x.id + '"><td><span class="ono">' + esc(poNs(x)) + '</span><small>' + at(x.at) + ' · ' + esc(x.by) + '</small>' + (x.ap ? '<span class="xt adT">Approved</span>' : '') + '</td><td><b class="v">' + esc(x.sup || 'No supplier') + '</b></td><td data-l="Outlet">' + x.br.map(b => '<span style="white-space:nowrap">' + esc(b) + '</span>').join(', ') + '</td><td>' + oPill(x) + dlvH(x) + '</td><td data-l="Deliver by">' + (dmy(x.exp) || '–') + '</td><td class="n" data-l="Products">' + V.lines.length + '</td><td class="n" data-l="Pieces">' + nf(oPcs(V)) + '</td>' + (c ? '<td class="n" data-l="Amount"><b class="v">' + (oAmt(V) ? usd(oAmt(V)) : '–') + '</b></td>' : '') + '</tr>').join('') + '</tbody>';
 }
 $('#oSt').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b) { OF.st = b.dataset.st; renderOrders(); oShut() } });
 pickOn($('#oSup'), v => { OF.sup = v; renderOrders(); oShut() });
@@ -1523,7 +1523,7 @@ function renderDet(o) {
     go1 = recv && rest.length ? gotOut(o, OUT) : null, gs = V.lines.map(l => go1 ? go1(l.pid) : null), noS = !!go1 && gs.every(x => x == null), recT = !go1 ? 'In POS' : noS ? 'In POS, all shops' : 'In POS, ' + OUT;
   const O0 = ORD.get(o.id) || o, FR = frOf(O0).filter(f => frN([f], V.br) > 0 || f.m), edF = mk && (o.st === 'draft' || o.st === 'ordered'), FT = {ed, edF, sw, multi, recv, c, go1, recT, c2}, frS = B => { const n = frN(FR, B); return n ? '<small>+ ' + nf(n) + ' pcs free</small>' : '' };
   const fo = document.activeElement && $('#oDet').contains(document.activeElement) ? document.activeElement.dataset.f : '';
-  $('#oDet').innerHTML = '<div class="bk" style="margin-bottom:14px"><a class="btn sm" href="#orders">‹ All orders</a></div>' + (rest.length ? '<p class="lsOth">' + rest.map(esc).join(' and ') + (rest.length > 1 ? ' are' : ' is') + ' also in this PO.' + allOut() + '</p>' : '') + '<div class="card gr"><div class="dh"><div><h2>' + esc(o.no) + oPill(o) + '</h2>' + dlvH(o, 1) + '<div class="meta"><span>Created <b>' + at(o.at) + '</b></span><span>By <b>' + esc(o.by) + '</b></span>' + (o.oat ? '<span>Ordered <b>' + at(o.oat) + '</b></span>' : '') + (o.dat ? '<span>Received <b>' + at(o.dat) + '</b></span>' : '') + (o.ap ? '<span>Approved <b>' + at(o.ap.t) + '</b> by <b>' + esc(o.ap.n || '') + '</b></span>' : '') + '</div></div>' +
+  $('#oDet').innerHTML = '<div class="bk" style="margin-bottom:14px"><a class="btn sm" href="#orders">‹ All orders</a></div>' + (rest.length ? '<p class="lsOth">' + rest.map(esc).join(' and ') + (rest.length > 1 ? ' are' : ' is') + ' also in this PO.' + allOut() + '</p>' : '') + '<div class="card gr"><div class="dh"><div><h2>' + esc(poNs(o)) + oPill(o) + '</h2>' + dlvH(o, 1) + '<div class="meta"><span>Created <b>' + at(o.at) + '</b></span><span>By <b>' + esc(o.by) + '</b></span>' + (o.oat ? '<span>Ordered <b>' + at(o.oat) + '</b></span>' : '') + (o.dat ? '<span>Received <b>' + at(o.dat) + '</b></span>' : '') + (o.ap ? '<span>Approved <b>' + at(o.ap.t) + '</b> by <b>' + esc(o.ap.n || '') + '</b></span>' : '') + '</div></div>' +
     '<div class="mSum"><span>' + pl(V.lines.length, 'product') + '</span><span>' + poSum(V, V.br) + '</span>' + (c && oAmt(V) ? '<span>' + usd(oAmt(V)) + '</span>' : '') + '</div>' +
     '<div class="r"><div class="moW"><button type="button" class="btn" id="moBtn" aria-expanded="' + moO + '" aria-controls="moDd">' + ic('dots') + 'More</button><div class="dd" id="moDd"' + (moO ? '' : ' hidden') + '>' + EXP3.map(mi).join('') + (acts.length ? '<hr>' + acts.map(mi).join('') : '') + '</div></div>' + acts.map(x => b(x[0], x[1], x[2], 'onPc ' + (x[3] ? 'dang' : ''))).join('') +
     '<div class="exw onPc"><button type="button" class="btn" id="exBtn" aria-expanded="' + exO + '" aria-controls="exDd">' + ic('down') + 'Export<svg class="i car"><use href="#i-car"/></svg></button><div class="dd" id="exDd"' + (exO ? '' : ' hidden') + '>' + EXP3.map(mi).join('') + '</div></div>' + b('pic', 'img', 'Picture', mk && (o.st === 'draft' || o.st === 'ordered') ? '' : 'pic1') + (apv && !o.ap ? b('appr', 'ok', 'Approve') : '') + (mk && o.st === 'draft' ? b('order', 'ok', 'Mark as ordered', 'pri') : '') + (mk && o.st === 'ordered' ? b('done', 'ok', 'Mark as received', 'pri') : '') + '</div></div>' +
@@ -1549,13 +1549,13 @@ $('#oDet').addEventListener('change', e => {
   if (t.dataset.f) saveO(o, {[t.dataset.f]: t.value.trim()});
 });
 /* the pieces saved are the pieces on the PO, so the app counts as coming what the supplier will deliver */
-function markO(o) { const L = o.lines.map(l => fullL(o, l)).filter(l => sumQ(l.q) > 0).map(l => { const c = nbOf(l.pid); l = Object.assign({}, l); if (c && c !== l.bc) l.pb = c; else delete l.pb; return l }); if (!L.length) return toast('Every quantity is 0.', true); const fr = XP.keep(xpL(), Object.assign({}, o, {lines: L}), xpEnv()); saveO(o, Object.assign({st: 'ordered', oat: Date.now(), lines: L}, Object.keys(fr).length ? {fr} : {})); doneReqs(o, L); toast(o.no + ' is ordered. Its pieces now count as coming.') }
+function markO(o) { const L = o.lines.map(l => fullL(o, l)).filter(l => sumQ(l.q) > 0).map(l => { const c = nbOf(l.pid); l = Object.assign({}, l); if (c && c !== l.bc) l.pb = c; else delete l.pb; return l }); if (!L.length) return toast('Every quantity is 0.', true); const fr = XP.keep(xpL(), Object.assign({}, o, {lines: L}), xpEnv()); saveO(o, Object.assign({st: 'ordered', oat: Date.now(), lines: L}, Object.keys(fr).length ? {fr} : {})); doneReqs(o, L); toast(poNs(o) + ' is ordered. Its pieces now count as coming.') }
 /* a draft was just copied, printed or shared (or Mark as ordered was pressed while only one of its shops is shown): ask if it went to the supplier, so a sent PO does not stay a draft */
 async function askSent(id, btn) {
   let o = ORD.get(id); if (!o || o.st !== 'draft' || !can('od.make')) return;
   const R = restB(o), al = R.length > 1 ? 'all' : 'both';
-  const v = R.length ? await askH(ic('warn') + 'Did you send ' + al + ' shops?', '<ul class="dupL"><li><b>' + esc(o.no) + '</b><span>' + esc(OUT) + ' and <b>' + R.map(esc).join(', ') + '</b> are in this PO.</span></li></ul>', [{v: 1, label: 'Yes, ' + al + ' are sent', cls: 'pri'}, {v: 0, label: 'Not yet'}], 'dup')
-    : await ask('Did you send ' + o.no + ' to ' + (o.sup || 'the supplier') + '?', 'If yes, mark it as ordered, so nobody orders it again.', [{v: 1, label: 'Yes, mark as ordered', cls: 'pri'}, {v: 0, label: 'Not yet'}]);
+  const v = R.length ? await askH(ic('warn') + 'Did you send ' + al + ' shops?', '<ul class="dupL"><li><b>' + esc(poNs(o, 1)) + '</b><span>' + esc(OUT) + ' and <b>' + R.map(esc).join(', ') + '</b> are in this PO.</span></li></ul>', [{v: 1, label: 'Yes, ' + al + ' are sent', cls: 'pri'}, {v: 0, label: 'Not yet'}], 'dup')
+    : await ask('Did you send ' + poNs(o) + ' to ' + (o.sup || 'the supplier') + '?', 'If yes, mark it as ordered, so nobody orders it again.', [{v: 1, label: 'Yes, mark as ordered', cls: 'pri'}, {v: 0, label: 'Not yet'}]);
   o = ORD.get(id); if (!o || o.st !== 'draft') return;
   if (v) markO(o); else if (!btn) saveO(o, {cp: Date.now()});
 }
@@ -1580,13 +1580,13 @@ $('#oDet').addEventListener('click', async e => {
     case 'order': if (restB(o).length) askSent(o.id, 1); else markO(o); break;
     case 'done': { const g = openLines().got.get(o.id) || {}, miss = o.lines.filter(l => (g[l.pid] || 0) < sumQ(l.q));
       const v = miss.length ? await askH(ic('warn') + 'Not in HangPopok yet', '<ul class="dupL">' + miss.map(l => '<li><b>' + esc(l.n) + '</b><span>Ordered ' + pcsN(sumQ(l.q)) + ', in HangPopok <b>' + pcsN(g[l.pid] || 0) + '</b></span></li>').join('') + '</ul><p>If you mark it now, Suggest order can suggest these products again. When the goods are entered in HangPopok, the PO becomes Received by itself.</p>', [{v: 1, label: 'Mark anyway'}, {v: 0, label: 'Go back', cls: 'pri'}], 'dup')
-        : await ask('Mark ' + o.no + ' as received?', 'All products are already in HangPopok.', [{v: 1, label: 'Mark as received', cls: 'pri'}, {v: 0, label: 'Cancel'}]); if (v) saveO(o, {st: 'done', dat: Date.now(), got: g, gotb: gotBy(o)}); break }
-    case 'cancel': { const v = await ask('Cancel ' + o.no + '?', restTx(o, 'cancelled') + 'Its products are no longer counted as coming.', [{v: 1, label: 'Cancel this order', cls: 'dang'}, {v: 0, label: 'Keep it'}]); if (v) saveO(o, {st: 'cancel'}); break }
+        : await ask('Mark ' + poNs(o, 1) + ' as received?', 'All products are already in HangPopok.', [{v: 1, label: 'Mark as received', cls: 'pri'}, {v: 0, label: 'Cancel'}]); if (v) saveO(o, {st: 'done', dat: Date.now(), got: g, gotb: gotBy(o)}); break }
+    case 'cancel': { const v = await ask('Cancel ' + poNs(o, 1) + '?', restTx(o, 'cancelled') + 'Its products are no longer counted as coming.', [{v: 1, label: 'Cancel this order', cls: 'dang'}, {v: 0, label: 'Keep it'}]); if (v) saveO(o, {st: 'cancel'}); break }
     case 'draft': if (!isGM()) return toast('Only the General Manager can move an ordered PO back to draft.', true); saveO(o, {st: 'draft'}); break;
     case 'reopen': { if (notYet()) return; const W = dupO(o);
-      if (W.length) { const v = await askH(ic('warn') + 'Already ordered', '<ul class="dupL">' + W.map(({l, q, S}) => '<li><b>' + esc(l.n) + '</b><span>' + S.map(x => esc(x.t) + ' ' + pcsN(x.q)).join(' + ') + ' + ' + esc(o.no) + ' ' + pcsN(q) + ' = <b>' + pcsN(S.reduce((a, x) => a + x.q, q)) + '</b></span></li>').join('') + '</ul>', [{v: 1, label: 'Reopen anyway'}, {v: 0, label: 'Go back', cls: 'pri'}], 'dup'); if (!v) return }
+      if (W.length) { const v = await askH(ic('warn') + 'Already ordered', '<ul class="dupL">' + W.map(({l, q, S}) => '<li><b>' + esc(l.n) + '</b><span>' + S.map(x => esc(x.t) + ' ' + pcsN(x.q)).join(' + ') + ' + ' + esc(poNs(o)) + ' ' + pcsN(q) + ' = <b>' + pcsN(S.reduce((a, x) => a + x.q, q)) + '</b></span></li>').join('') + '</ul>', [{v: 1, label: 'Reopen anyway'}, {v: 0, label: 'Go back', cls: 'pri'}], 'dup'); if (!v) return }
       saveO(o, {st: 'ordered', oat: o.oat || Date.now(), keep: 1}); break }
-    case 'del': { const v = await ask('Delete draft ' + o.no + '?', restTx(o, 'deleted') + 'It is removed for everyone.', [{v: 1, label: 'Delete', cls: 'dang'}, {v: 0, label: 'Cancel'}]); if (v) { ORD.delete(o.id); dirty(); fdb.collection('orders').doc(o.id).delete().catch(dErr); go('orders'); toast(o.no + ' deleted') } break }
+    case 'del': { const v = await ask('Delete draft ' + poNs(o, 1) + '?', restTx(o, 'deleted') + 'It is removed for everyone.', [{v: 1, label: 'Delete', cls: 'dang'}, {v: 0, label: 'Cancel'}]); if (v) { ORD.delete(o.id); dirty(); fdb.collection('orders').doc(o.id).delete().catch(dErr); go('orders'); toast(poNs(o, 1) + ' deleted') } break }
     case 'copy': if (await copyTx(msgOf(o))) askSent(o.id); break;
     case 'xls': if (xlsOrder(o)) askSent(o.id); break;
     case 'appr': approveO(o); break;
@@ -1626,6 +1626,8 @@ const lU = (o, l) => l.u || poU(o.sup);
 const fullL = (o, l) => { const k = l.k > 1 && lU(o, l) === 'ctn' ? l.k : 1, q = {}; Object.keys(l.q).forEach(b => { q[b] = Math.ceil((+l.q[b] || 0) / k - 1e-9) * k }); return Object.assign({}, l, {q}) };
 /* each shop gets its own PO: the number of the shop goes in front, 1260001 for BT1 and 2260001 for BT2. Older orders have the shop's letters at the end */
 const poNo = (o, b) => { const d = newN(o.no) && (/^BT(\d)\b/.exec(b) || [])[1]; return d ? d + o.no : o.br.length > 1 ? o.no + '-' + short(b) : o.no };
+/* the same number(s) on the screen: of the chosen shop, or of every shop in the PO */
+const poNs = (o, all) => { const br = o.br || [], B = !all && OUT !== 'ALL' && br.includes(OUT) ? [OUT] : br; return newN(o.no) ? XP.poNo(o.no, B, o.lines) : o.no };
 const poSum = (o, B) => { let c = 0, p = 0; B.forEach(b => o.lines.forEach(l => { const T = +l.q[b] || 0; if (T > 0) { if (l.k > 1 && lU(o, l) === 'ctn') c += poN(T, l.k, 'ctn'); else p += T } }));
   return [c ? nf(c) + ' ctn' : '', p ? nf(p) + ' pcs' : ''].filter(Boolean).join(' + ') || '0' };
 const poTot = (o, b) => poSum(o, [b]);
@@ -1664,7 +1666,7 @@ function footH(o) {
 async function approveO(o) {
   if (!isGM()) return;
   if (!SIGNS.has(ME.id)) { if (await ask('Add your signature first', 'It is saved once in Order rules, under PO signatures. Then you can approve POs.', [{v: 1, label: 'Open Order rules', cls: 'pri'}, {v: 0, label: 'Cancel'}])) go('rules'); return }
-  saveO(o, {ap: {i: ME.id, n: uid(), t: Date.now()}}); toast(o.no + ' approved. Your signature is on the PO') }
+  saveO(o, {ap: {i: ME.id, n: uid(), t: Date.now()}}); toast(poNs(o) + ' approved. Your signature is on the PO') }
 /* a photo or picture of a signature: the paper becomes transparent, the ink dark blue, and the empty edges are cut off */
 function signPic(f) { return new Promise((ok, no) => { const u = URL.createObjectURL(f), im = new Image(), bad = m => { URL.revokeObjectURL(u); no(new Error(m)) };
   im.onerror = () => bad('This file is not a picture. Use a PNG or JPG.');
@@ -1739,7 +1741,7 @@ function poPages(o) {
 function printO(o, after) {
   $('#pr').innerHTML = poPages(o).map(x => x[1]).join('');
   /* print once the logo, the signatures and the product photos have loaded, or they can be missing on the first print. A slow photo is waited for 10 seconds at most */
-  const t = document.title, go = () => { document.title = o.no + (o.sup ? ' ' + o.sup : ''); window.print(); document.title = t; if (after) setTimeout(after, 300) };
+  const t = document.title, go = () => { document.title = poNs(o) + (o.sup ? ' ' + o.sup : ''); window.print(); document.title = t; if (after) setTimeout(after, 300) };
   const W = [...$('#pr').querySelectorAll('img')].filter(i => !i.complete); if (!W.length) return go();
   Promise.race([Promise.all(W.map(i => new Promise(r => { i.onload = i.onerror = r }))), new Promise(r => setTimeout(r, 10000))]).then(go);
 }
@@ -1806,7 +1808,7 @@ async function picO(o) {
     const c = e.target.closest('[data-pc]'), d = e.target.closest('[data-pd]'), s = e.target.closest('[data-ps]'), a = e.target.closest('[data-pa]');
     /* all pictures at once: a browser can copy only one picture at a time, so these download or share them together */
     if (a && a.dataset.pa === 'd') { P.forEach((x, i) => setTimeout(() => dl(i), i * 400)); toast('Downloading ' + P.length + ' pictures. If the browser asks, allow it to download several files.') }
-    if (a && a.dataset.pa === 's') { try { const F = await Promise.all(P.map(async (x, i) => new File([await B[i]], nm(i), {type: 'image/png'}))); if (!navigator.canShare({files: F})) throw 0; await navigator.share({files: F, title: o.no + (o.sup ? ' · ' + o.sup : '')}); used = true } catch (er) { if (er && er.name === 'AbortError') return; toast('Sharing does not work here. Press Download all instead.', true) } }
+    if (a && a.dataset.pa === 's') { try { const F = await Promise.all(P.map(async (x, i) => new File([await B[i]], nm(i), {type: 'image/png'}))); if (!navigator.canShare({files: F})) throw 0; await navigator.share({files: F, title: poNs(o) + (o.sup ? ' · ' + o.sup : '')}); used = true } catch (er) { if (er && er.name === 'AbortError') return; toast('Sharing does not work here. Press Download all instead.', true) } }
     if (c) { const i = +c.dataset.pc;
       try { if (!window.ClipboardItem || !navigator.clipboard || !navigator.clipboard.write) throw 0; await navigator.clipboard.write([new ClipboardItem({'image/png': B[i]})]); used = true;
         c.innerHTML = ic('ok') + 'Copied'; setTimeout(() => { if (c.isConnected) c.innerHTML = ic('file') + 'Copy picture' }, 2500); toast(tl(P[i]) + ' copied. Paste it in Telegram with Ctrl+V.') }
@@ -1844,7 +1846,7 @@ $('#sXls').addEventListener('click', () => {
 });
 function xlsOrder(o) {
   if (!window.XLSX) return toast('The Excel library did not load. Check the internet.', true);
-  const no = oneB(o) ? poNo(o, OUT) : o.no, FR = frOf(o); o = vO(o);
+  const no = poNs(o), FR = frOf(o); o = vO(o);
   const c = can('od.cost'), m = o.br.length > 1, N = '#,##0', L = o.lines.map(l => fullL(o, l)).filter(l => sumQ(l.q) > 0);
   const cols = [['No.', 6, N], ['Barcode', 17], ['Product', 48]].concat(m ? o.br.map(b => [b, 10, N]) : [], [['Pieces', 10, N], ['Pcs per carton', 10, N], ['Cartons', 10, '#,##0.##']], c ? [['Last cost', 11, '$#,##0.00'], ['Amount', 13, '$#,##0.00']] : []);
   const F = FR.filter(f => frN([f], o.br) > 0), data = frMix(F, L).map(({l, f}, i) => { if (f) return [i + 1, 'FREE', f.name + (f.p ? ' (' + XP.rule(f.p) + ')' : '')].concat(m ? o.br.map(b => +f.q[b] || 0) : [], [frN([f], o.br), '', ''], c ? [0, 0] : []); const T = sumQ(l.q); return [i + 1, poBc(o, l), l.n].concat(m ? o.br.map(b => +l.q[b] || 0) : [], [T, l.k || 1, l.k > 1 && l.u !== 'pcs' ? T / l.k : ''], c ? [l.c || '', l.c ? T * l.c : ''] : []) });
@@ -2228,7 +2230,7 @@ async function setOut(v) {
   if (SEL.size) { const a = await ask('Change outlet?', 'The ' + pl(SEL.size, 'ticked product') + ' will be unticked, because quantities are different per outlet.', [{v: 1, label: 'Change to ' + (v === 'ALL' ? 'all outlets' : v), cls: 'pri'}, {v: 0, label: 'Stay here'}]); if (!a) return }
   OUT = v; lsS('bt_outlet', v); clearSel(); dirty(); F.n = 100; renderTop();
   /* a PO that has nothing for this shop is open: back to the list, with this shop's orders */
-  const o = tab === 'orders' && oid && v !== 'ALL' && ORD.get(oid); if (o && !forB(o, v)) { go('orders'); return toast(o.no + ' is only for ' + o.br.filter(b => b !== v).join(' + ') + '. Here are the orders for ' + v + '.') }
+  const o = tab === 'orders' && oid && v !== 'ALL' && ORD.get(oid); if (o && !forB(o, v)) { go('orders'); return toast(poNs(o, 1) + ' is only for ' + o.br.filter(b => b !== v).join(' + ') + '. Here are the orders for ' + v + '.') }
   render(); toast(v === 'ALL' ? 'Showing all outlets' : 'Showing ' + v);
 }
 document.addEventListener('mousedown', e => { if (exO && !e.target.closest('.exw')) exSet(false); if (moO && !e.target.closest('.moW')) moSet(false); if (!e.target.closest('#outW')) closeOut(); if (hpEl && !hpEl.contains(e.target) && !e.target.closest('#hamBtn')) closeHP() }, true);
