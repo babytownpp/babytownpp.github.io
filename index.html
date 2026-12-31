@@ -963,6 +963,10 @@ const PERMS = [
   ['sh.req',       'Send urgent requests', 'Shop app: send one item that cannot wait straight to Lee'],
   ['sh.exp',       'Enter expiry dates', 'Shop app: type the nearest expiry date of products on the shelf'],
   ['sh.ask',       'Customer asked', 'Shop app: note products customers asked for that the shop did not have'],
+  ['rv.count',     'Receive goods: count', 'Shop app: scan and count the goods of a supplier with the PDA, take the photo of the invoice'],
+  ['rv.ok',        'Receive goods: confirm', 'Shop app: check the count of the staff and send it to the price check (Store Manager). No prices are shown'],
+  ['rv.price',     'Receive goods: check prices', 'Check the prices, discounts and total of the invoice, then approve it for payment. Sees all prices. The Shop app does not have to be open'],
+  ['rv.pay',       'Receive goods: pay', 'For Accounting: see what must be paid and when, choose the payment method and add the screenshot'],
   ['ph.take',      'Take photos', 'Photos app: see the products without a picture by group and take their photos'],
   ['ph.up',        'Upload photos', 'Photos app: download the photos, mark them as uploaded to HangPopok or send them back to be taken again'],
   ['ph.rep',       'Progress page', 'Photos app: photos of each day by person, and what is left in each product group'],
@@ -981,11 +985,11 @@ const RR_PAGES = ['rr.dash','rr.ng','rr.sup','rr.good'];
 const DEFAULT_ROLES = [
   { id: 'gm',   name: 'General Manager',   perms: PERMS.map(p => p[0]), locked: true },
   { id: 'wh',   name: 'Warehouse Officer', v: 4, perms: ['app.returns',...RR_PAGES,'ng.add','ng.edit','ng.return','sup.settle','good.receive','good.send','export','app.cycle','cc.scan','cc.report'] },
-  { id: 'sm',   name: 'Store Manager',     v: 4, perms: ['app.returns',...RR_PAGES,'ng.add','ng.edit','export','app.cycle','cc.scan','cc.report','app.shop','sh.list','sh.approve','sh.dlv','sh.req','sh.exp','sh.ask'] },
-  { id: 'acc',  name: 'Accounting',        v: 4, perms: ['app.returns',...RR_PAGES,'cn.deduct','export'] },
+  { id: 'sm',   name: 'Store Manager',     v: 4, perms: ['app.returns',...RR_PAGES,'ng.add','ng.edit','export','app.cycle','cc.scan','cc.report','app.shop','sh.list','sh.approve','sh.dlv','sh.req','sh.exp','sh.ask','rv.count','rv.ok'] },
+  { id: 'acc',  name: 'Accounting',        v: 4, perms: ['app.returns',...RR_PAGES,'cn.deduct','export','rv.pay'] },
   { id: 'cc',   name: 'Cycle Counter',     v: 4, perms: ['app.cycle','cc.scan'] },
   { id: 'view', name: 'Viewer',            v: 4, perms: ['app.returns',...RR_PAGES] },
-  { id: 'shop', name: 'Shop Staff',        v: 4, perms: ['app.shop','sh.list','sh.dlv','sh.req','sh.exp','sh.ask'] },
+  { id: 'shop', name: 'Shop Staff',        v: 4, perms: ['app.shop','sh.list','sh.dlv','sh.req','sh.exp','sh.ask','rv.count'] },
   { id: 'phtake', name: 'Photo Taker',     v: 4, perms: ['app.photo','ph.take'] },
   { id: 'phup', name: 'Photo Uploader',    v: 4, perms: ['app.photo','ph.up'] },
 ];
@@ -1292,9 +1296,9 @@ window.addEventListener('hashchange', () => { const h = location.hash.slice(1), 
 
 const CC_SUB = [['scan', 'scan', 'Scan'], ['report', 'chart', 'Report'], ['setup', 'gear', 'Setup']];   /* the Dashboard is inside Setup */
 const OD_SUB = [['suggest', 'target', 'Suggest order'], ['orders', 'receipt', 'Orders'], ['req', 'alert', 'Shop lists'], ['rules', 'gear', 'Order rules']];   /* order.html */
-const SH_SUB = [['low', 'box', 'Low stock', ['app.shop']], ['week', 'receipt', 'Weekly order', ['sh.approve', 'sh.req']], ['dlv', 'truck', 'Deliveries', ['sh.dlv']], ['exp', 'clock', 'Expiry', ['sh.exp']], ['ask', 'user', 'Customer asked', ['sh.ask']]];   /* shop.html */
+const SH_SUB = [['low', 'box', 'Low stock', ['app.shop']], ['week', 'receipt', 'Weekly order', ['sh.approve', 'sh.req']], ['rcv', 'truck', 'Receive goods', ['rv.count', 'rv.ok', 'rv.price', 'rv.pay']], ['dlv', 'truck', 'Deliveries', ['sh.dlv']], ['exp', 'clock', 'Expiry', ['sh.exp']], ['ask', 'user', 'Customer asked', ['sh.ask']]];   /* shop.html */
 /* the weekly list is for the Store Manager; on that tab staff only see their urgent requests */
-const shItems = () => can('app.shop') ? SH_SUB.filter(x => !SHOP_OFF.has(x[0]) && x[3].some(can)).map(x => x[0] === 'week' && !can('sh.approve') ? [x[0], x[1], 'Urgent', x[3]] : x) : [];
+const shItems = () => SH_SUB.filter(x => (x[0] === 'rcv' || can('app.shop')) && !SHOP_OFF.has(x[0]) && x[3].some(can)).map(x => x[0] === 'week' && !can('sh.approve') ? [x[0], x[1], 'Urgent', x[3]] : x);
 const odItems = () => OD_SUB.filter(x => can('app.order') && can('od.' + x[0]));
 const SC_SUB = [['list', 'gift', 'Schemes'], ['camp', 'mega', 'Campaign control'], ['rewards', 'receipt', 'Rewards'], ['ben', 'store', 'Benefit Receive'], ['xp', 'tag', 'Additional Promotion']];   /* scheme.html */
 const scItems = () => SC_SUB.filter(x => (x[0] === 'xp' && can('od.make')) || can('app.scheme') && (x[0] === 'rewards' ? can('sc.rewards') || can('sc.ok') : can('sc.' + x[0])));
@@ -1572,7 +1576,7 @@ TABS.home = {
     }
     if (ts.includes('shop')) {
       out.push(card('t-sh', 'box', 'shop.html', 'Shop', 'កម្មវិធីសម្រាប់បុគ្គលិកហាង',
-        st(ic('box', 22), 'Low stock at my shop', 'shop.html#low') + (can('sh.approve') ? st(ic('receipt', 22), 'Weekly order list', 'shop.html#week') : can('sh.req') ? st(ic('receipt', 22), 'Urgent requests', 'shop.html#week') : '') + (can('sh.exp') && !SHOP_OFF.has('exp') ? st(ic('clock', 22), 'Expiry dates', 'shop.html#exp') : ''),
+        (can('app.shop') ? st(ic('box', 22), 'Low stock at my shop', 'shop.html#low') : '') + (!can('app.shop') ? '' : can('sh.approve') ? st(ic('receipt', 22), 'Weekly order list', 'shop.html#week') : can('sh.req') ? st(ic('receipt', 22), 'Urgent requests', 'shop.html#week') : '') + (can('sh.exp') && !SHOP_OFF.has('exp') ? st(ic('clock', 22), 'Expiry dates', 'shop.html#exp') : '') + (['rv.count','rv.ok','rv.price','rv.pay'].some(can) ? st(ic('truck', 22), 'Receive goods', 'shop.html#rcv') : ''),
         shItems().map(x => lk('shop.html#' + x[0], x[1], x[2])).join('')));
     }
     if (ts.includes('photo')) {
@@ -2573,7 +2577,7 @@ const STO_APPS = [
   ['cc', 'Cycle Count', 'scan', 't-bl', { days: 'Counts of each day', countItems: 'Count lists', allItems: 'Product lists', counts: 'Current counts', cyclecount: 'Outlets' }],
   ['od', 'Order', 'target', 't-od', { orders: 'Purchase orders', order: 'Order rules', posigns: 'Signatures' }],
   ['sc', 'Scheme', 'gift', 't-sc', { schemepics: 'Scheme photos', schemes: 'Schemes and campaigns', benefits: 'Benefit Receive', xpromos: 'Additional Promotion' }],
-  ['sh', 'Shop', 'box', 't-sh', { shoplists: 'Weekly orders', requests: 'Urgent requests', deliveries: 'Deliveries', expiry: 'Expiry dates', asks: 'Customer asked' }],
+  ['sh', 'Shop', 'box', 't-sh', { receivepics: 'Invoice photos', receives: 'Receive goods', shoplists: 'Weekly orders', requests: 'Urgent requests', deliveries: 'Deliveries', expiry: 'Expiry dates', asks: 'Customer asked' }],
   ['ph', 'Photos', 'cam', 't-ph', { photopics: 'Product photos', photojobs: 'Photo list' }],
   ['hp', 'HangPopok data', 'db', 't-ink', { pos: 'Products, stock and sales', posdaily: 'Sales of each day' }],
   ['us', 'Users and settings', 'user', 't-ink', { users: 'Users', roles: 'Privileges', members: 'Sign-ins', logins: 'User IDs', settings: 'Settings' }],
@@ -2809,8 +2813,8 @@ async function cycleBackup() {
 }
 /* Order: saved orders, and the order rules with each product's supplier and carton size */
 async function orderBackup() {
-  const q = await FS.collection('orders').get(), r = await FS.collection('order').get();
-  return { orders: q.docs.map(d => ({ id: d.id, data: d.data() })), rules: r.docs.map(d => ({ id: d.id, data: d.data() })) };
+  const q = await FS.collection('orders').get(), r = await FS.collection('order').get(), v = await FS.collection('receives').get();
+  return { receives: v.docs.map(d => ({ id: d.id, data: d.data() })), orders: q.docs.map(d => ({ id: d.id, data: d.data() })), rules: r.docs.map(d => ({ id: d.id, data: d.data() })) };
 }
 /* Scheme: the schemes, the contracts of Benefit Receive and the photos of both */
 async function schemeBackup() {
@@ -2834,7 +2838,7 @@ function bkSummary() {
   const cc = CYC ? [...CYC.entries()].filter(([, d]) => d && d.countMeta) : [];
   return `<span><b>Returns &amp; replacement:</b> ${plural(S.ng.size,'Not Good line')}, ${plural(S.good.size,'good stock line')}, ${plural(S.suppliers.size,'supplier')}</span>
     <span><b>Cycle Count:</b> ${!FS ? 'kept on each device in this mode, not in the backup' : CYC ? (cc.length ? cc.map(([id, d]) => `${esc(id)} ${plural(d.countMeta.n, 'product')}`).join(', ') + ', with all counts' : 'no count list yet') : 'checking…'}</span>
-    <span><b>Order:</b> saved orders, order rules and suppliers of products</span>
+    <span><b>Order:</b> saved orders, order rules, suppliers of products and Receive goods (without its photos)</span>
     <span><b>Scheme:</b> schemes, received rewards, Benefit Receive contracts, additional promotions and photos</span>
     <span><b>Users and settings:</b> ${plural(S.users.size,'user')}, ${plural(roles().length,'privilege')}, company and branches</span>
     ${cfg().lastBackupAt ? `<span>Last backup downloaded ${fmtD(new Date(cfg().lastBackupAt).toISOString().slice(0,10))}</span>` : ''}`;
@@ -2859,7 +2863,7 @@ async function restoreBackup(o) {
   }
   if (FS && o.order) {   /* Order: saved orders and order rules */
     try {
-      const L = [...(o.order.orders || []).map(d => ['orders', d]), ...(o.order.rules || []).map(d => ['order', d])].filter(x => x[1] && x[1].id && x[1].data);
+      const L = [...(o.order.orders || []).map(d => ['orders', d]), ...(o.order.rules || []).map(d => ['order', d]), ...(o.order.receives || []).map(d => ['receives', d])].filter(x => x[1] && x[1].id && x[1].data);
       for (let i = 0; i < L.length; i += 400) { const bt = FS.batch(); L.slice(i, i + 400).forEach(([c, d]) => bt.set(FS.collection(c).doc(d.id), d.data)); await bt.commit(); }
     } catch (e) { writeErr(e); }
     odrAt = 0; ODR = null;
@@ -2940,6 +2944,11 @@ function signIn(u) {
     ['shop', 'sm'].forEach(id => { const r = S.roles.get(id); if (r) put('roles', { ...clone(r), perms: [...new Set([...(r.perms || []), 'sh.dlv'])] }); });
     putCfg({ dlvRoles: true });
   }
+  /* Receive goods: staff count, the Store Manager confirms, who creates orders checks the prices, Accounting pays (added once) */
+  if (ME.role === 'gm' && !readOnly && S.roles.size && !cfg().rvRoles) {
+    [...S.roles.values()].forEach(r => { if (r.id === 'gm' || r.locked) return; const p = r.perms || [], ps = [...(r.id === 'shop' ? ['rv.count'] : []), ...(r.id === 'sm' ? ['rv.count', 'rv.ok'] : []), ...(p.includes('od.make') ? ['rv.price'] : []), ...(r.id === 'acc' || p.includes('sc.ok') ? ['rv.pay'] : [])]; if (ps.some(x => !p.includes(x))) put('roles', { ...clone(r), perms: [...new Set([...p, ...ps])] }); });
+    putCfg({ rvRoles: true });
+  }
   /* the Shop Staff privilege is added once, for the Shop app; a General Manager can change or delete it after */
   if (ME.role === 'gm' && !readOnly && S.roles.size && !S.roles.has('shop') && !cfg().shopRole) {
     const r = DEFAULT_ROLES.find(x => x.id === 'shop');
@@ -3004,6 +3013,7 @@ const PGROUPS = [
   ['Order: orders and prices', 't-od', ['od.make','od.sup','od.cost']],
   ['Order: shop requests', 't-od', ['od.req']],
   ['Shop app (shop staff)', 't-good', ['sh.list','sh.approve','sh.dlv','sh.req','sh.exp','sh.ask']],
+  ['Shop: Receive goods', 't-good', ['rv.count','rv.ok','rv.price','rv.pay']],
   ['Photos app', 't-ph', ['ph.take','ph.up','ph.rep','ph.off']],
   ['Scheme: menus', 't-sc', ['sc.list','sc.camp','sc.rewards','sc.ben','sc.xp']],
   ['Scheme: changes', 't-sc', ['sc.edit','sc.buy','sc.get','sc.ok']],
