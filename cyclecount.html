@@ -1297,6 +1297,7 @@ main{padding:8px 8px 16px}
 body.ccwait .tb::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:28%;border-radius:1px;background:#7FD4D5;animation:ccBar 1s ease-in-out infinite}
 @keyframes ccBar{0%{left:-28%}100%{left:100%}}
 body.ccwait .tb-in{pointer-events:none}
+body.ccwait:not(.mnok) .tb-nav{visibility:hidden}
 /* ---------- full-screen layout (computers and tablets) ---------- */
 @media(min-width:601px){
   .topin,main{max-width:1880px;padding-left:24px;padding-right:24px}
@@ -3984,6 +3985,12 @@ scanEl.addEventListener('focus', () => $('#scanCard').classList.add('ready'));
 let ME = null, ACC = null;   // ACC: null = no check (this device only), otherwise the set of allowed menus
 const canTab = t => !ACC || ACC.has(t);
 const noListTx = () => canTab('setup') ? 'Upload the list of products to count, then start scanning. Or use Free count: every product you scan is counted.' : 'Ask a manager to upload the list of products to count. Or use Free count: every product you scan is counted.';
+/* the menus at the top, as this person saw them the last time: shown at once, until the access rights are read again */
+const MENUS = () => [...document.querySelectorAll('#tbNav .tmn, #tbNav [data-rr], #tbNav [data-ccm], #tbNav [data-od], #tbNav [data-sc], #tbNav [data-sh], #tbNav [data-ph]')];
+const mnKey = e => e.id || Object.keys(e.dataset).map(k => k + '=' + e.dataset[k]).join();
+function menusKeep() { lsS('cc_menus', JSON.stringify(Object.fromEntries(MENUS().map(e => [mnKey(e), e.hidden ? 0 : 1])))); document.body.classList.add('mnok') }
+function menusBack() { let m = null; try { m = JSON.parse(lsG('cc_menus') || 'null') } catch (e) {} if (!m) return; MENUS().forEach(e => { const v = m[mnKey(e)]; if (v != null) e.hidden = !v }); document.body.classList.add('mnok') }
+function menusDrop() { try { localStorage.removeItem('cc_menus') } catch (e) {} }
 function applyMenus() {
   ['scan', 'report', 'setup'].forEach(t => {
     $('#t-' + t).hidden = !canTab(t); document.querySelector('[data-ccm="' + t + '"]').hidden = !canTab(t);
@@ -4003,8 +4010,24 @@ function showTab(t) {
   tab = t; document.body.dataset.tab = t; $('#pmenu').hidden = true; if (t === 'report') RS = modeFree() ? 'free' : 'list';
   ['scan', 'report', 'setup'].forEach(x => { $('#v-' + x).hidden = x !== t; $('#t-' + x).classList.toggle('on', x === t); const m = document.querySelector('[data-ccm="' + x + '"]'); if (m) m.classList.toggle('on', x === t) });
   $('#pTitle').textContent = TITLES[t][0]; $('#pSub').textContent = TITLES[t][1];
-  renderAll(); window.scrollTo(0, 0); focusScan();
+  renderAll(); keepPage(); window.scrollTo(0, 0); focusScan();
 }
+/* the address keeps the page that is open (#report, #report/<saved day>, #report/adj, #setup/list), so a refresh opens it again */
+let dayWait = '', rvWait = '';
+function keepPage() {
+  if (RP) return;
+  const h = tab === 'report' ? 'report' + (DAY || dayWait ? '/' + (DAY ? DAY.id : dayWait) : RV === 'adj' || rvWait ? '/adj' : '') : tab === 'setup' ? 'setup/' + sxTab : tab;
+  if (location.hash.slice(1) !== h) history.replaceState(null, '', '#' + h);
+}
+function openPage(h) {
+  const [t, sub] = h.split('/'); dayWait = rvWait = '';
+  if (t === 'dash') sxTab = 'ov'; else if (t === 'setup' && PAGE[sub]) sxTab = sub;
+  if (t === 'report') { if (sub === 'adj') rvWait = 'adj'; else if (/^\d{4}-\d\d-\d\d_/.test(sub || '')) dayWait = sub }
+  showTab(t === 'dash' ? 'setup' : ['scan', 'report', 'setup'].includes(t) ? t : 'scan'); dayBack();
+}
+/* the saved day of the address, as soon as the list of saved days is here */
+function dayBack(all) { if (!dayWait || tab !== 'report') return; const d = dayWait; if (DAYS[d]) { dayWait = ''; pickDay(d) } else if (all) { dayWait = ''; keepPage() } }
+window.addEventListener('hashchange', () => { if (RP) return; if (rpHash()) { location.reload(); return } const h = location.hash.slice(1); if (h && h.split('/')[0] !== tab) openPage(h) });
 $('#nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.tab) { if (b.dataset.sx) sxTab = b.dataset.sx; showTab(b.dataset.tab) } });
 const PAGE = {ov: 'Dashboard', list: 'Count list', sess: 'Session & scanner', more: 'Account'};
 let sxLast = 'list';
@@ -4295,6 +4318,7 @@ const ST = {none: ['To count', ''], partial: ['In progress', 'partial'], counted
 let RF = null, RS = 'list', RFF = 'all';
 let neWait = false;
 function renderReport(now) {
+  if (tab === 'report') keepPage();
   const f = document.activeElement; if (now !== 1 && f && f.dataset && f.dataset.ne != null) { neWait = true; return }   /* somebody types in a box: wait */
   neWait = false; renderDaySel(); const r = withDay(renderReport0); adjView(); return r }
 function renderReport0_v1() {
@@ -4382,7 +4406,7 @@ const SX = {list: 'stList', ov: 'stStatus', sess: 'stSess', more: 'stMore'};   /
 let sxTab = 'list', sxSrc = '';
 function sxShow(t, focus) {
   if (!SX[t]) t = 'list';
-  sxTab = t; if (t !== 'ov') sxLast = t;
+  sxTab = t; if (t !== 'ov') sxLast = t; if (tab === 'setup') keepPage();
   document.querySelectorAll('#sxTabs [data-sx]').forEach(b => { const on = b.dataset.sx === t; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus() });
   Object.keys(SX).forEach(k => { $('#' + SX[k]).hidden = k !== t });
   const sel = $('#sxTabs [aria-selected=true]'); if (sel && sel.scrollIntoView && innerWidth <= 1100) sel.scrollIntoView({block: 'nearest', inline: 'nearest'});
@@ -5505,7 +5529,7 @@ function attach() {
   const opened = () => { if (OPENING && live() && gotB && gotC && fresh && !run) { OPENING = false; renderAll(); focusScan() } };
   if (!fresh) tmo(Promise.all([ref.get({source: 'server'}), ref.collection('counts').get({source: 'server'})]), 10000).catch(() => {}).then(() => { fresh = true; opened() });
   const failed = e => { cloudErr(e); if (live()) { gotB = gotC = fresh = true; opened() } };
-  unsubs.push(ref.collection('days').doc('_index').onSnapshot(x => { DAYS = x.exists ? x.data() || {} : {}; if (tab === 'report') renderDaySel() }, cloudErr));
+  unsubs.push(ref.collection('days').doc('_index').onSnapshot(x => { DAYS = x.exists ? x.data() || {} : {}; if (tab === 'report') { renderDaySel(); dayBack(!(x.metadata && x.metadata.fromCache)) } }, cloudErr));
   unsubs.push(ref.collection('days').doc('_inv').onSnapshot(x => { const d = x.exists ? x.data() || {} : {}; INV = {}; NEI = null; Object.keys(d).forEach(k => { try { const v = JSON.parse(d[k]); if (v && v.L) INV[k] = v } catch (e) {} }); if (tab === 'report') { renderReport(); ivRender() } setTimeout(ivCheck, 1500) }, cloudErr));
   unsubs.push(ref.onSnapshot(async snap => {
     const d = snap.exists ? snap.data() : {};
@@ -5567,7 +5591,7 @@ async function cloudStart() {
     let anySH = false; document.querySelectorAll('#tmSH [data-sh]').forEach(m => { const k = m.dataset.sh; m.hidden = !(has('app.shop') && SHP[k].some(has)); if (k === 'week') m.querySelector('span').textContent = has('sh.approve') ? 'Weekly order' : 'Urgent'; anySH = anySH || !m.hidden }); $('#tmSH').hidden = !anySH;
     let anyPH = false; document.querySelectorAll('#tmPH [data-ph]').forEach(m => { m.hidden = !(has('app.photo') && has('ph.' + m.dataset.ph)); anyPH = anyPH || !m.hidden }); $('#tmPH').hidden = !anyPH;
     $('#login').hidden = true; document.body.classList.remove('ccwait'); S.settings.counter = me.name; save();
-    applyMenus();
+    applyMenus(); menusKeep();
     if (!attached) { attached = true; attach() }
     renderAll(); focusScan();
   };
@@ -5580,7 +5604,7 @@ async function cloudStart() {
   };
   firebase.auth().onAuthStateChanged(u => {
     user = u;
-    if (!u) { attached = false; detach(); location.replace('index.html'); return }   /* not signed in: sign in on the Home page */
+    if (!u) { attached = false; detach(); menusDrop(); location.replace('index.html'); return }   /* not signed in: sign in on the Home page */
     watch(); decide();
   });
   $('#signOut2').addEventListener('click', logOut);
@@ -5830,6 +5854,7 @@ function calMonth(step) {
   const f = $('#rDayPop .rd-nav[data-mon="' + step + '"]:not(:disabled)') || $('#rDayPop .rd-nav:not(:disabled)'); if (f) f.focus({preventScroll: true});
 }
 async function pickDay(id) {
+  dayWait = rvWait = '';
   if (!id) { if (DAY) { DAY = null; renderReport() } return }
   if (DAY && DAY.id === id) return;
   const btn = $('#rDayBtn'), nm0 = dayName(id); btn.disabled = true; $('#rDayVal').textContent = 'Opening ' + nm0 + '…';
@@ -6384,7 +6409,7 @@ const adjAvail = () => !DAY && (RS === 'free' ? !!posStock() : !!P.count && P.co
 const agoTxt = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min ago' };
 function adjView() {
   const ok = adjAvail();
-  if (!ok) RV = 'res';
+  if (!ok) RV = 'res'; else if (rvWait) { RV = rvWait; rvWait = '' }
   if (ok && !MV && !mvTried) { mvTried = true; sget('posMoves').then(m => { if (m && m.br === S.settings.branch && !MV) { mvSet(m); if (tab === 'report') renderReport() } }) }
   ivBtn(); $('#rViewS').hidden = !ok; $('#mvBtn').hidden = !ok || RV === 'adj';
   const todo = ok ? adjEntries().filter(e => { const pl = adjPlan(e); return pl && (pl.st === 'todo' || pl.st === 'wrong') }).length : 0;
@@ -6531,7 +6556,7 @@ function renderAdj() {
     (miss ? '<p class="ad-miss">' + nf0(miss) + (miss === 1 ? ' counted product has' : ' counted products have') + ' no POS stock saved at count time (counted before this update, or without internet). Compare them in Count result.</p>' : '') +
     '<div class="wr-tw"><table class="wr-t ad-t">' + th + '<tbody>' + (body || empty(7, AF === 'todo' ? ['Nothing to adjust', 'Every counted product matches the POS, or is done.'] : null)) + '</tbody></table></div>';
 }
-$('#rView').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; RV = b.dataset.v; renderReport() });
+$('#rView').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; RV = b.dataset.v; rvWait = ''; renderReport() });
 $('#mvBtn').addEventListener('click', () => { if (posBusy) return; $('#posRefresh').click(); adjView() });
 $('#hpBtn').addEventListener('click', hpExport);
 $('#rAdj').addEventListener('click', e => {
@@ -6592,7 +6617,8 @@ async function start() {
   document.body.classList.toggle('mode-free', modeFree());
   document.querySelector('meta[name=theme-color]').content = modeRec() ? '#b54708' : modeFree() ? '#3A6EA5' : '#7FD4D5';
   if (RP) { document.body.classList.add('rmode'); $('#rpage').hidden = false; if (RP.br) S.settings.branch = RP.br; rpRender() }
-  const h0 = location.hash.slice(1); if (h0 === 'dash' && canTab('setup')) { sxTab = 'ov'; showTab('setup') } else showTab(['scan', 'report', 'setup'].includes(h0) ? h0 : 'scan');   /* shortcuts from the Home page and the Returns app menu */
+  if (CLOUD) menusBack();
+  openPage(location.hash.slice(1));   /* a refresh, or a shortcut from the Home page and the menus of the other apps */
   if (CLOUD && !posDev) posDev = posFromDevice();   /* POS products from this device while signing in */
   if (CLOUD) { document.body.classList.add('ccwait'); setTimeout(() => { if (document.body.classList.contains('ccwait')) $('#login').hidden = false }, 3000); cloudStart() }
 }
