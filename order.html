@@ -714,6 +714,7 @@ table.t tbody tr td:first-child{box-shadow:none!important}
 @media(max-width:959px){.tb-live{width:34px;height:34px}}
 .adT{background:#EAF7EF;color:#1F6B40}
 .xt{display:inline-block;margin:4px 4px 0 0;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.xt.sto{background:#F1F3F6;color:#475467}.stoH{display:block;font-weight:600;color:#B54708}.stoF{display:flex;flex-wrap:wrap;gap:4px 22px;margin:16px 0 0;padding:0;border:0}.stoF legend{padding:0;margin-bottom:6px;font-size:14px;font-weight:700}.stoF .tg{margin:0}
 .xt.rq{background:#eef4ff;color:#3538cd}.xt.ex{background:#fff4e5;color:#b54708}.xt.ex.gone{background:#fef3f2;color:#b42318}.xt.cp{background:#f2f4f7;color:#344054}
 .rqL{display:grid;gap:10px;padding:14px 18px 18px}.rqI{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff}
 .rqI{flex-wrap:wrap}.rqI .tx{flex:1 1 220px}.rqI .tx b{display:block}.rqI .tx small{display:block;color:var(--mut)}.rqI .ac{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
@@ -956,7 +957,7 @@ tr.frT .pc .x{flex:none;margin-left:auto}tr.frT .xt.pr{cursor:default}.sumr smal
 <script>(window.firebase && firebase.auth) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"><\/script>')</script>
 <script src="lib/firebase-firestore-compat.js"></script>
 <script>(window.firebase && firebase.firestore) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"><\/script>')</script>
-<script src="lib/order-core.js?v=6"></script>
+<script src="lib/order-core.js?v=7"></script>
 <script src="lib/promo-core.js?v=2"></script>
 <script>
 'use strict';
@@ -1077,7 +1078,7 @@ const abcH = r => { const L = r.parts.map(p => p.cls), one = L.every(c => c === 
 /* "+30%" beside the Top number; "+30/20%" when the outlets differ */
 const exH = r => { const L = r.parts.map(p => p.ex); if (r.st === 'skip' || !L.some(x => x)) return ''; const one = L.every(x => x === L[0]); return '<span class="ex" title="' + (one ? L[0] + '% more safety stock' : 'More safety stock: ' + r.parts.map((p, i) => short(outs()[i]) + ' +' + p.ex + '%').join(' · ')) + '">+' + (one ? L[0] : L.join('/')) + '%</span>' };
 /* small tags from the Shop app and the storage limits */
-const xtH = r => (r.req ? '<span class="xt rq" title="' + pl(r.req.n, 'open request') + ' from the shop">Shop asked ' + askU(r.req.q, r.pack) + '</span>' : '') +
+const xtH = r => (r.stop ? '' : r.parts.map((p, i) => p.stop ? '<span class="xt sto" title="Stop ordering is on for this outlet">' + esc(outs()[i].split('-')[0]) + ' stopped</span>' : '').join('')) + (r.req ? '<span class="xt rq" title="' + pl(r.req.n, 'open request') + ' from the shop">Shop asked ' + askU(r.req.q, r.pack) + '</span>' : '') +
   (r.exp ? '<span class="xt ex' + (r.exp.days < 0 ? ' gone' : '') + '" title="Typed by the shop staff' + (r.exp.un ? ': about ' + nf(r.exp.un) + ' pcs may not sell before this date' : '') + '">' + (r.exp.days < 0 ? 'Expired ' : 'Expires ') + dmy(r.exp.d) + (r.exp.un ? ' · ' + nf(r.exp.un) + ' pcs at risk' : '') + '</span>' : '') +
   (r.capped && r.st !== 'skip' ? '<span class="xt cp" title="The storage limit cuts this order">Storage full</span>' : '');
 let xpTl = [];   /* the promotions of today, for the tags of the rows */
@@ -1221,7 +1222,7 @@ function openProd(pid) {
   const tr = (l, f, c) => '<tr class="' + (c || '') + '"><td>' + l + '</td>' + P.map(p => '<td>' + f(p) + '</td>').join('') + '</tr>';
   box('<div style="display:flex;gap:14px;align-items:center">' + picH(r.it) + '<div><h3 style="margin:0">' + esc(r.it.name) + '</h3><span class="bc">' + bcsH(r.pid, r.it.bc) + '</span></div></div>' +
     (N ? '<div class="npi"><b>' + (r.npd ? 'NPD · day ' + N.day + ' of ' + NPD.days : 'NPD ended') + '</b><span>Launched ' + dmy(N.d) + ' · ' + (r.npd ? 'ends ' : 'ended ') + dmy(N.end) + '</span></div>' : '') +
-    '<table class="calc"><thead><tr><th>Calculation</th>' + O.map(b => '<th>' + esc(b) + '</th>').join('') + '</tr></thead><tbody>' +
+    '<table class="calc"><thead><tr><th>Calculation</th>' + O.map((b, i) => '<th>' + esc(b) + (P[i].stop ? '<small class="stoH">stopped</small>' : '') + '</th>').join('') + '</tr></thead><tbody>' +
     tr('Top and ABC class', p => '<b>' + (p.top ? 'Top ' + p.top : '–') + '</b> <span class="abc c' + p.cls + '">' + p.cls + '</span>') +
     tr('Average 30 days <small>(sold ÷ ' + n30 + wk + ')</small>', p => nf(p.q30) + ' ÷ ' + n30 + ' = ' + n2(p.a30)) + tr('Average 90 days <small>(sold ÷ ' + n90 + wk + ')</small>', p => nf(p.q90) + ' ÷ ' + n90 + ' = ' + n2(p.a90)) +
     tr('Average per day <small>(' + d.w + '% + ' + (100 - d.w) + '%)</small>', p => n2(p.ads), 'k') + tr('Safety stock <small>(' + (own != null ? 'own days' : r.npd ? 'NPD uses class B' : P.some(p => p.ex) ? 'days of its class + extra for Top' : 'days of its class') + ')</small>', p => '<small>' + p.sd + ' days' + (p.ex ? ' + ' + p.ex + '%' : '') + ' → </small>' + f2(p.ss)) +
@@ -1233,13 +1234,15 @@ function openProd(pid) {
       '<div class="g2" style="align-items:end"><label class="fld">Launch date' + (pl0 ? ' <span style="font-weight:400;color:var(--mut)">first received ' + dmy(pl0) + '</span>' : '') + '<input class="in" name="ld" type="date" max="' + today() + '" value="' + (ld === 'no' ? '' : ld || pl0) + '"' + (ld === 'no' ? ' disabled' : '') + '></label><label class="fld">Safety days<input class="in" name="sd" type="number" min="0" max="120" inputmode="numeric" value="' + (own != null ? own : '') + '" placeholder="' + [...new Set(P.map(p => def()['s' + p.cls]))].join(' / ') + ' by ABC"></label></div>' +
       (N || ld === 'no' ? '<label class="tg"><input type="checkbox" name="no"' + (ld === 'no' ? ' checked' : '') + '>This is not a new product (no NPD)</label>' : '') +
       (r.it.ls ? '<div style="margin-top:14px;font-size:13px;color:var(--mut)">HangPopok does not list this product · last seen ' + dmy(r.it.ls) + (goneOf(r.it, outs()) ? '. It is not suggested any more' : '') + '</div>' : '') +
-      '<label class="tg"><input type="checkbox" name="x"' + (skipOf(r.it) ? ' checked' : '') + '>Do not suggest this product any more</label><div class="dact"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri">Save</button></div></form>' : '<div class="dact"><button type="button" class="btn" data-close>Close</button></div>'), 'w');
+      '<fieldset class="stoF"><legend>Stop ordering at</legend>' + OUTS.map(b => '<label class="tg"><input type="checkbox" name="so" value="' + esc(b) + '"' + (skipOf(r.it) || stopOf(pid, b) ? ' checked' : '') + '>' + esc(b) + '</label>').join('') + '</fieldset><div class="dact"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri">Save</button></div></form>' : '<div class="dact"><button type="button" class="btn" data-close>Close</button></div>'), 'w');
   fillDl();
   if (ed && $('#pF').no) $('#pF').no.addEventListener('change', e => { const f = $('#pF'); f.ld.disabled = e.target.checked; if (!e.target.checked && !f.ld.value) f.ld.value = pl0 });
   if (ed) $('#pF').addEventListener('submit', async e => {
     e.preventDefault(); const f = e.target, s = f.s.value.trim(), k = Math.max(1, Math.round(+f.k.value || 1)), b = buyOf(pid), posSup = b && b[0] >= 0 ? X.buy.s[b[0]] || '' : '', v = {};
-    v.s = s && s !== posSup ? s : DEL(); v.k = k !== (r.it.k || 1) ? k : DEL(); const au = AUTO_SKIP.test(r.it.name), on = f.x.checked; v.x = on === au ? DEL() : on ? 1 : 0;
-    const loc = {}; if (s && s !== posSup) loc.s = s; if (k !== (r.it.k || 1)) loc.k = k; if (on !== au) loc.x = on ? 1 : 0;
+    v.s = s && s !== posSup ? s : DEL(); v.k = k !== (r.it.k || 1) ? k : DEL(); const au = AUTO_SKIP.test(r.it.name), C0 = [...f.querySelectorAll('[name=so]')], same = C0.every(c => c.checked === c.defaultChecked), o1 = PR[pid] || {}, SH = [...new Set(OUTS.concat((X.sales ? X.sales.cols : []).filter(c => c !== 'Warehouse')))], tk = b => { const c = C0.find(c => c.value === b); return c ? c.checked : skipOf(r.it) || stopOf(pid, b) }, all = SH.every(tk), on = same ? skipOf(r.it) : all;
+    /* a product that was stopped everywhere can go on at one shop: then the ticks per outlet count */
+    let so = o1.so || {}; if (!same) { so = {}; v.so = {}; SH.forEach(b => { if (tk(b) && !(au && all)) so[b] = v.so[b] = (o1.so || {})[b] || Date.now(); else v.so[b] = DEL() }); v.x = au ? all ? DEL() : 0 : DEL() }
+    const loc = {}; if (s && s !== posSup) loc.s = s; if (k !== (r.it.k || 1)) loc.k = k; if (same ? o1.x != null : au && !all) loc.x = same ? o1.x : 0; if (Object.keys(so).length) loc.so = so;
     const o0 = PR[pid] || {}, nl = f.no && f.no.checked ? 'no' : f.ld.value && f.ld.value !== pl0 ? f.ld.value : ''; if (nl) loc.ld = nl; v.ld = nl || DEL();
     if (f.sd.value !== '') v.sd = loc.sd = clampN(+f.sd.value, 0, 120); else v.sd = DEL();
     if (nl === (o0.ld || '') && o0.nd && !(o0.nd === 'stop' && !on)) loc.nd = o0.nd; else if (o0.nd) v.nd = DEL(); if (o0.nb) loc.nb = o0.nb;   /* a new launch date, or ordering again: the old decision is over */
