@@ -2,6 +2,7 @@ The files in this folder are free software of other people. They run inside the 
 
 1. ort.wasm.min.js, ort-wasm-simd-threaded.mjs, ort-wasm-simd-threaded.wasm.gz: onnxruntime-web 1.31.1, https://github.com/microsoft/onnxruntime
 2. isnet8.onnx.gz: IS-Net "general use" (isnet-general-use.onnx) from rembg, https://github.com/danielgatis/rembg (MIT). IS-Net (DIS): https://github.com/xuebinqin/DIS (Apache License 2.0). Changed: weights stored in 8 bits, only the first output kept, photos of any size
+3. ppocr4-det.onnx.gz, ppocr4-rec.onnx.gz: PP-OCRv4 (ch_PP-OCRv4_det_infer.onnx, ch_PP-OCRv4_rec_infer.onnx) by PaddlePaddle, https://github.com/PaddlePaddle/PaddleOCR (Apache License 2.0), as ONNX files from RapidOCR, https://github.com/RapidAI/RapidOCR (Apache License 2.0). Changed: weights stored in 8 and 16 bits
 
 ==================== onnxruntime ====================
 MIT License

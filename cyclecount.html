@@ -2569,6 +2569,140 @@ input[type=checkbox],input[type=radio]{accent-color:#344054}
 .tb-live[data-mode=slow] .tdot,.tb-live[data-mode=error] .tdot{background:#F4919A}
 .tb-live[data-mode=readonly]{background:#F3F5F8;color:#475467}
 @media(max-width:959px){.tb-live{width:34px;height:34px}}
+/* ---------- not entered yet: the box in the table, and the window with the invoices ---------- */
+.iv-b em{font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--btP,#F4919A);color:#4a0f1a;font-size:12px;font-weight:800;display:inline-grid;place-items:center}
+.iv-b em[hidden]{display:none}
+.wr-neh{line-height:1.35}
+.wr-neh .km{display:block;font-style:normal;font-weight:600;letter-spacing:0;text-transform:none}
+.wr-t td.wr-ne input{width:78px;height:38px;padding:0 10px;border:1px solid var(--ln);border-radius:11px;background:#fff;font:inherit;font-size:15px;font-weight:600;text-align:right;color:var(--ink);-moz-appearance:textfield}
+.wr-ne input::-webkit-outer-spin-button,.wr-ne input::-webkit-inner-spin-button,.iv-q input::-webkit-outer-spin-button,.iv-q input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.wr-t td.wr-ne input::placeholder{color:#c5ccd6;font-weight:500}
+.wr-t td.wr-ne input:hover{border-color:#b9c2cd}
+.wr-t td.wr-ne input:focus,.iv input:focus{outline:0;border-color:#6ACBCC;box-shadow:0 0 0 3px rgba(127,212,213,.35)}
+.wr-t td.wr-ne input.on{background:#FFF7E8;border-color:#F8E3B5}
+.wr-t td.wr-ne small{display:block;margin-top:4px;font-size:12px;color:var(--mut)}
+.ad-ne{display:block;color:#86560F!important}
+.ivo{align-items:center;padding:24px 16px;z-index:24}
+.ivo[hidden]{display:none}
+.iv{display:flex;flex-direction:column;width:100%;max-width:760px;max-height:calc(100dvh - 48px);background:#fff;border-radius:24px;box-shadow:0 24px 48px -12px rgba(16,24,40,.3);overflow:hidden;animation:pop .18s ease-out}
+.iv-hd{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid var(--ln)}
+.iv-hi{width:40px;height:40px;flex:none;border-radius:13px;background:var(--brand2);color:#145456;display:grid;place-items:center}
+.iv-hi .i{width:20px;height:20px}
+.iv-hd h3{flex:1;min-width:0;margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font-size:20px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.iv-hd h3 .km{font-size:15px;font-weight:600;color:var(--mut)}
+.iv-cl{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:var(--line2);color:var(--ink2);display:grid;place-items:center;cursor:pointer}
+.iv-cl:hover{background:var(--line)}
+.iv-b2{flex:1;min-height:0;overflow-y:auto;padding:20px}
+.iv-ft{display:flex;gap:10px;justify-content:flex-end;padding:14px 20px;border-top:1px solid var(--ln)}
+.iv-ft:empty{display:none}
+.iv-ft .btn{min-height:46px;padding:0 24px;font-size:15px}
+.iv-ft .iv-d{margin-right:auto;padding:0 16px;color:#b42318}
+.iv-add{display:flex;flex-direction:column;align-items:center;gap:2px;padding:28px 16px;border:2px dashed var(--d3);border-radius:20px;background:#F6FCFC;text-align:center;cursor:pointer;transition:background .15s,border-color .15s}
+.iv-add:hover,.iv-add:focus{background:var(--brand2);border-color:var(--brand);outline:0}
+.iv-add .i{width:30px;height:30px;margin-bottom:8px;color:#145456}
+.iv-add b{font-size:17px;font-weight:800}
+.iv-add .km{font-size:14.5px;color:var(--mut)}
+.iv input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.iv-l{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.iv-r{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1px solid var(--ln);border-radius:18px;background:#fff;font:inherit;text-align:left;color:var(--ink);cursor:pointer}
+.iv-r:hover{border-color:var(--d3);background:#FBFEFE}
+.iv-ri{width:40px;height:40px;flex:none;border-radius:12px;background:var(--line2);color:var(--ink2);display:grid;place-items:center}
+.iv-ri .i{width:19px;height:19px}
+.iv-rt{flex:1;min-width:0}
+.iv-rt b{display:block;font-size:16px;font-weight:800;overflow-wrap:anywhere}
+.iv-rt small{display:block;font-size:14px;color:var(--mut);line-height:1.5}
+.iv-r>.i{width:18px;height:18px;flex:none;color:#98a2b3;transform:rotate(-90deg)}
+.iv .wr-pill{height:28px;padding:0 11px 0 9px;font-size:13px}
+.iv .spin{width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:ivspin .8s linear infinite}
+@keyframes ivspin{to{transform:rotate(1turn)}}
+.iv-rd{padding:26px 6px 34px;text-align:center}
+.iv-th{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:24px}
+.iv-th span{position:relative;width:88px;height:116px;border-radius:14px;overflow:hidden;opacity:.45;box-shadow:0 0 0 1px var(--ln)}
+.iv-th img{width:100%;height:100%;object-fit:cover;display:block}
+.iv-th .on{opacity:1;box-shadow:0 0 0 3px var(--brand)}
+.iv-th .ok{opacity:1}
+.iv-th .er{opacity:1;box-shadow:0 0 0 3px #f04438}
+.iv-th .i{position:absolute;right:6px;bottom:6px;width:26px;height:26px;padding:5px;border-radius:50%;background:#12b76a;color:#fff;stroke-width:3}
+.iv-pb{height:10px;max-width:420px;margin:0 auto 14px;border-radius:999px;background:var(--line);overflow:hidden}
+.iv-pb i{display:block;height:100%;border-radius:999px;background:var(--brand);transition:width .3s}
+.iv-rd>b{font-size:16px}
+.iv-h{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.iv-h label span{display:block;margin-bottom:6px;font-size:14px;font-weight:700;color:var(--ink2)}
+.iv-h label .km{font-style:normal;font-weight:500;color:var(--mut)}
+.iv-h input{width:100%;height:46px;padding:0 14px;border:1px solid #d0d5dd;border-radius:13px;background:#fff;font:inherit;font-size:16px;font-weight:600;color:var(--ink)}
+.iv input:disabled{background:var(--line2);border-color:var(--ln);color:var(--ink);opacity:1;-webkit-text-fill-color:var(--ink)}
+.iv-c{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.iv-c span{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 13px;border-radius:999px;background:var(--line2);font-size:14.5px;color:var(--ink2)}
+.iv-c b{color:var(--ink);font-weight:800}
+.iv-c .i{width:16px;height:16px}
+.iv-c .g{background:var(--ok2);color:var(--ok);font-weight:700}
+.iv-c .w{background:var(--wn2);color:var(--wn);font-weight:700}
+.iv-g{display:flex;align-items:center;gap:10px;margin:12px 0 4px;padding:10px 12px 10px 14px;border-radius:16px;background:var(--wn2);color:var(--wn);font-weight:700}
+.iv-g .i{width:18px;height:18px;flex:none}
+.iv-g span{flex:1}
+.iv-ht{display:flex;align-items:center;gap:8px;margin:20px 0 4px;font-size:15px;font-weight:800;color:var(--ink)}
+.iv-ht .km{font-style:normal;font-weight:600;color:var(--mut)}
+.iv-ht em{font-style:normal;min-width:24px;height:24px;padding:0 8px;border-radius:999px;background:var(--line2);font-size:13px;display:inline-grid;place-items:center}
+.iv-ht.w em{background:#F7C86B;color:#4d2f05}
+.iv-w{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;padding:12px 0;border-bottom:1px solid var(--ln2)}
+.iv-w.chk,.iv-w.no{margin:8px 0;padding:12px;border:1px solid #F8E3B5;border-radius:18px;background:#FFFBF2}
+.iv-w.bad{margin:8px 0;padding:12px;border:1px solid #FFD9DF;border-radius:18px;background:#FFF7F8}
+.iv-cv{flex:0 0 100%;width:100%;border-radius:10px;border:1px solid var(--ln);background:#fff}
+.pic.iv-p{width:52px;height:52px;flex:none;border-radius:12px}
+.iv-n{flex:1 1 200px;min-width:0}
+.iv-n b{display:block;font-size:15px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.iv-n small{display:block;margin-top:2px;font-size:13.5px;color:var(--mut);overflow-wrap:anywhere}
+.iv-n .iv-hp{font-weight:800;color:#b42318}
+.iv-q{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--mut)}
+.iv-q input{width:84px;height:44px;padding:0 12px;border:1px solid #d0d5dd;border-radius:12px;background:#fff;font:inherit;font-size:17px;font-weight:700;text-align:right;color:var(--ink);-moz-appearance:textfield}
+.iv-qv{font-size:16px}
+.iv-x{width:40px;height:40px;border:0;border-radius:50%;background:none;color:#98a2b3;display:grid;place-items:center;cursor:pointer}
+.iv-x:hover{background:#fef3f2;color:#b42318}
+.iv-x .i{width:18px;height:18px}
+.iv-k{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--brand);color:var(--brand-on);font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.iv-k .i{width:17px;height:17px}
+.iv-m{margin-top:16px;min-height:44px}
+.iv-s{position:relative}
+.iv-s input{width:100%;height:44px;padding:0 13px;border:1px solid #d0d5dd;border-radius:12px;background:#fff;font:inherit;font-size:15.5px}
+.iv-sl{margin-top:6px;border:1px solid var(--ln);border-radius:14px;background:#fff;overflow:hidden}
+.iv-sl button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;border-bottom:1px solid var(--ln2);background:none;font:inherit;text-align:left;cursor:pointer}
+.iv-sl button:last-child{border-bottom:0}
+.iv-sl button:hover{background:var(--brand2)}
+.iv-sl .pic.iv-p{width:40px;height:40px}
+.iv-sl span{min-width:0}
+/* the tables stay inside their card on smaller computers */
+@media(min-width:601px) and (max-width:1500px){
+  .ad-t .wr-pill{height:auto;min-height:24px;padding-top:3px;padding-bottom:3px;white-space:normal;text-align:left}
+  .wr-t.ad-t th,.wr-t.ad-t td{padding-left:8px;padding-right:8px}
+  .wr-t.ad-t th:first-child,.wr-t.ad-t td:first-child{padding-left:16px}
+  .wr-t.ad-t th{white-space:normal}
+  .wr-t.ad-t td.pn{min-width:190px}
+  .ad-t .ad-mvc{min-width:0}
+}
+@media(min-width:601px) and (max-width:1300px){
+  .wr-t th,.wr-t td{padding-left:8px;padding-right:8px}
+  .wr-t td.pn{min-width:180px}
+  .wr-t td.wr-ne input{width:62px;padding:0 8px}
+  .wr-t .pic.wr-pic{width:44px;height:44px}
+}
+@media(max-width:600px){
+  .ivo{padding:0;align-items:stretch}
+  .iv{max-width:none;max-height:none;height:100dvh;border-radius:0}
+  .iv-hd{padding:12px 14px}
+  .iv-b2{padding:14px}
+  .iv-ft{padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+  .iv-ft .btn{flex:1;padding:0 12px}
+  .iv-ft .iv-d{flex:none;margin-right:0}
+  .iv-h{gap:10px}
+  .iv-h input{padding:0 10px;font-size:15px}
+  .iv-r{flex-wrap:wrap;row-gap:8px}
+  .iv-r>.i{display:none}
+  .iv-r .wr-pill{margin-left:52px}
+  .iv-rt{flex:1 1 calc(100% - 64px)}
+  .iv-n{flex:1 1 calc(100% - 64px)}
+  .iv-q{margin-left:auto}
+  .wr-t td.wr-ne input{width:100%;max-width:110px;height:42px;text-align:left}
+}
 </style>
 <link rel="icon" type="image/png" href="img/bunny.png">
 </head>
@@ -2805,7 +2939,7 @@ input[type=checkbox],input[type=radio]{accent-color:#344054}
             <div class="wr-fsec wr-fsort"><h4>Sort by</h4><div class="wr-dd" id="rSortW"><button type="button" class="wr-ddb" id="rSortB" aria-haspopup="listbox" aria-expanded="false" aria-controls="rSortP"><svg class="i"><use href="#i-sort"/></svg><span id="rSortV">Count list order</span><svg class="i car"><use href="#i-car"/></svg></button><div class="wr-ddp" id="rSortP" role="listbox" aria-label="Sort by" hidden></div></div></div>
           </aside>
           <div class="wr-main">
-            <header class="wr-head"><div class="wr-doc" id="rDoc"></div><div class="rd-right"><div class="rd-act" id="rDayAct"></div><div class="rd-exp"><button class="btn" id="mvBtn" hidden><svg class="i"><use href="#i-rec"/></svg><span>Refresh stock</span></button><button class="btn rd-hp" id="hpBtn" hidden title="Excel file for the HangPopok stocktake import (CODE, NAME, ACTUAL_QTY). It refreshes stock and sales first."><svg class="i"><use href="#i-down"/></svg><span>Export for HangPopok</span></button><button class="btn pri" id="exp"><svg class="i"><use href="#i-down"/></svg>Export Excel</button></div></div></header>
+            <header class="wr-head"><div class="wr-doc" id="rDoc"></div><div class="rd-right"><div class="rd-act" id="rDayAct"></div><div class="rd-exp"><button type="button" class="btn iv-b" id="ivBtn" hidden><svg class="i"><use href="#i-receipt"/></svg><span>Not entered yet</span><em hidden></em></button><button class="btn" id="mvBtn" hidden><svg class="i"><use href="#i-rec"/></svg><span>Refresh stock</span></button><button class="btn rd-hp" id="hpBtn" hidden title="Excel file for the HangPopok stocktake import (CODE, NAME, ACTUAL_QTY). It refreshes stock and sales first."><svg class="i"><use href="#i-down"/></svg><span>Export for HangPopok</span></button><button class="btn pri" id="exp"><svg class="i"><use href="#i-down"/></svg>Export Excel</button></div></div></header>
             <section class="card wr-adj" id="rAdj" hidden aria-label="Adjust stock in POS"></section>
             <div class="wr-hero" id="rHero"></div>
             <div class="card wr-subs" id="rTiles"></div>
@@ -2968,6 +3102,7 @@ input[type=checkbox],input[type=radio]{accent-color:#344054}
   </div>
 </div>
 
+<div class="ov ivo" id="ivO" role="dialog" aria-modal="true" aria-labelledby="ivT" hidden><div class="iv"><header class="iv-hd"><span class="iv-hi"><svg class="i"><use href="#i-receipt"/></svg></span><h3 id="ivT"></h3><button type="button" class="iv-cl" id="ivX" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></header><div class="iv-b2" id="ivB"></div><footer class="iv-ft" id="ivF"></footer></div></div>
 <div class="ov sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sName" hidden>
   <div class="sbox">
     <div class="shead"><span class="hic"><svg class="i"><use href="#i-scan"/></svg></span><div><b id="sTitle">Count stock</b><span class="km" id="sTitleKm">រាប់ស្តុក</span></div><em id="sRound" hidden></em><button id="sClose"><svg class="i"><use href="#i-x"/></svg>Cancel</button></div>
@@ -3209,7 +3344,22 @@ function adjOf(it, r) {
   ADJ.set(key, out);
   return out;
 }
-const sysR = (it, r) => { const a = adjOf(it, r); return a ? a.sc : it.sys };   /* system stock to compare with a count */
+/* ---------- not entered yet: goods that were in the shop when it was counted, but whose invoice was not in HangPopok yet ----------
+   INV = the invoices added in the Report (one list per outlet): {id, no, d: the day the goods came, at, by, L: [[product, pieces]], U: [[code, name, qty]], ent: {d, t, by, bad, more}}
+   ent = the stock order in HangPopok, once the invoice is entered: it counts for counts made before that moment only.
+   A number typed in the box (ne of a count) goes before the invoices. */
+let INV = {}, NEI = null;
+const invL = () => Object.keys(INV).map(k => INV[k]).sort((a, b) => b.at - a.at);
+function neIdx() { if (NEI) return NEI; NEI = new Map(); invL().forEach(x => x.L.forEach(l => { const k = String(l[0]); if (!NEI.has(k)) NEI.set(k, []); NEI.get(k).push({x, q: l[1]}) })); return NEI }
+/* {q: pieces, by: 1 typed, L: the invoices} of one counted product */
+function neOf(it, r) {
+  r = r || lastR(it.bc) || zeroR(it); if (!r || it.unknown) return {q: 0, L: []};
+  let m = r; if (!r.fbc && !r.zero && r.ne == null) { const R = S.counts[it.bc] ? S.counts[it.bc].rounds : []; for (let i = R.indexOf(r); i >= 0; i--) if (R[i].ne != null) { m = R[i]; break } }
+  const L = [], g = it.pid != null && neIdx().get(String(it.pid));
+  if (g) { const a = adjOf(it, r), tc = r.zero ? r.at : tcOf(r), day = ymd(tc), t0 = a ? (a.N != null ? a.tc : a.ps.at) : tc; if (tc) g.forEach(y => { if (y.x.d <= day && (!y.x.ent || y.x.ent.t > t0)) L.push(y) }) }
+  return m.ne != null ? {q: m.ne, by: 1, L} : {q: q3(L.reduce((s, y) => s + y.q, 0)), L};
+}
+const sysR = (it, r) => { const a = adjOf(it, r), s = a ? a.sc : it.sys; return s == null ? s : q3(s + neOf(it, r).q) };   /* stock to compare with a count: the system stock, and what is not entered yet */
 const sysOf = it => sysR(it, lastR(it.bc));
 /* what to type in HangPopok for one product */
 /* the products the Adjust view works on: the count list, or Free count */
@@ -3220,23 +3370,26 @@ function adjEntries(src) {
 function adjPlan(e) {
   const it = e.it, a = adjOf(it, e.r);
   if (!a) return null;
-  const D = q3(e.tot - a.sc), tk = a.r.tk || {};
+  const ne = neOf(it, e.r), D = q3(e.tot - a.sc - ne.q), INVD = new Set(ne.L.map(y => y.x.ent && y.x.ent.d).filter(Boolean)), own1 = d => ne.q > 0 && (INVD.has(d) || ne.by), tk = {};
+  if (a.r.tk) Object.keys(a.r.tk).forEach(d => { if (!own1(d)) tk[d] = 1 });
   const after = a.mv.filter(x => x.t > a.tc && x.k !== 'S');
   const grp = new Map();      /* one row per document */
   after.forEach(x => { const k = x.k + '|' + x.d; if (!grp.has(k)) grp.set(k, Object.assign({}, x, {q: 0, n: 0})); const g = grp.get(k); g.q = q3(g.q + x.q); g.n++; if (x.mine === false) g.mine = false; else if (x.mine === null && g.mine !== false) g.mine = null });
-  const docs = [...grp.values()].map(g => Object.assign(g, {tick: !!tk[g.d] && g.k !== 'A' && g.mine !== false}));
+  const docs = [...grp.values()].map(g => Object.assign(g, {tick: !!tk[g.d] && g.k !== 'A' && g.mine !== false, inv: g.k === 'R' && own1(g.d)}));
   /* what should be in the POS at time t: what was counted, plus everything that physically moved since the count
      (sales, and this outlet's documents not ticked "Before count"). It does not use the POS stock read at the count
      or now, which HangPopok's BT1 stock list sometimes leaves out (shown as 0). */
-  const should = t => q3(e.tot + a.mv.reduce((s, x) => s + (x.t > a.tc && x.t <= t && x.k !== 'A' && x.mine === true && !(x.k !== 'S' && tk[x.d]) ? x.q : 0), 0));
+  const should = t => q3(e.tot - ne.q + a.mv.reduce((s, x) => s + (x.t > a.tc && x.t <= t && x.k !== 'A' && x.mine === true && !(x.k !== 'S' && tk[x.d]) ? x.q : 0), 0));
   const adjs = docs.filter(g => g.k === 'A').sort((x, y) => x.t - y.t), adj = adjs[adjs.length - 1] || null;   /* the latest adjustment */
-  const out = {a, D, docs, adj, tot: e.tot, set: a.N == null ? null : should(a.nAt)};
+  const out = {a, D, ne, docs, adj, tot: e.tot, set: a.N == null ? null : should(a.nAt)};
   if (adj && a.N != null) {
     out.exp = should(adj.t);
-    out.st = Math.abs(out.exp - adj.set) < 0.01 ? 'done' : 'wrong';
+    /* an invoice entered later with an older date changes the numbers of the stock check in HangPopok: then the stock now decides */
+    out.st = Math.abs(out.exp - adj.set) < 0.01 || Math.abs(out.set - a.N) < 0.01 ? 'done' : 'wrong';
     if (out.st === 'wrong') out.fix = out.set;
   } else out.st = a.N == null ? 'wait' : Math.abs(out.set - a.N) < 0.001 && a.ok23 !== false ? 'none' : 'todo';
-  out.check = docs.some(g => g.k !== 'A' && g.mine !== false) || (a.during && a.during.length > 0) || a.ok23 === false;
+  if (ne.q && out.set != null && out.set < 0 && out.st !== 'done') out.st = 'hold';   /* less than nothing without the invoice: HangPopok can't be right before it is entered */
+  out.check = docs.some(g => g.k !== 'A' && g.mine !== false && !g.inv) || (a.during && a.during.length > 0) || a.ok23 === false;
   return out;
 }
 /* counting the Display shelf: ask the POS sync for fresh stock (at most once a minute) */
@@ -3566,8 +3719,8 @@ const fT = f => Math.max(0, ...LK.map(l => own(f.loc[l]) ? Math.max(...f.loc[l].
 function freeRows(fl) {
   return fl.map(f => {
     const it = fItem(f.fbc), p = ppcOf(it), tot = LK.reduce((s, l) => s + sumL(f.loc[l], p), 0), a = !it.unknown && it.pid != null ? adjOf(it, f) : null;
-    const sys = a ? a.sc : !it.unknown && it.sys != null ? it.sys : null;
-    return {f, it, p, tot, sys, a, d: sys == null ? null : q3(tot - sys), inList: !!cLook(f.fbc), first: f.first || f.at || 0};
+    const raw = a ? a.sc : !it.unknown && it.sys != null ? it.sys : null, ne = neOf(it, f), sys = raw == null ? null : q3(raw + ne.q);
+    return {f, it, p, tot, sys, raw, ne, a, d: sys == null ? null : q3(tot - sys), inList: !!cLook(f.fbc), first: f.first || f.at || 0};
   }).sort((a, b) => a.first - b.first);
 }
 function freeOther(r, k, p) {
@@ -4140,7 +4293,10 @@ function chipsHTML(defs, cur) { return defs.map(d => '<button class="chip" data-
 const ST = {none: ['To count', ''], partial: ['In progress', 'partial'], counted: ['Counted', 'counted'], recount: ['Recount', 'recount']};
 
 let RF = null, RS = 'list', RFF = 'all';
-function renderReport() { renderDaySel(); const r = withDay(renderReport0); adjView(); return r }
+let neWait = false;
+function renderReport(now) {
+  const f = document.activeElement; if (now !== 1 && f && f.dataset && f.dataset.ne != null) { neWait = true; return }   /* somebody types in a box: wait */
+  neWait = false; renderDaySel(); const r = withDay(renderReport0); adjView(); return r }
 function renderReport0_v1() {
   const fl = freeList(), hasL = items().length > 0;
   if (!hasL && fl.length) RS = 'free';
@@ -4159,7 +4315,7 @@ function renderReport0_v1() {
   if (sys) defs.push(['short', 'Short', c.short], ['over', 'Over', c.over], ['equal', 'Equal', c.match]);
   defs.push(['partial', 'In progress', c.partial], ['none', 'Not counted', c.none], ['recount', 'Waiting recount', c.recount], ['recd', 'Recounted', c.recDone]);
   $('#rf').innerHTML = chipsHTML(defs, RF);
-  const flt = it => { const d = diffOf(it); switch (RF) { case 'all': return true; case 'short': return d != null && d < 0; case 'over': return d != null && d > 0; case 'equal': return d === 0; case 'recd': return isRec(it) && status(it) === 'counted'; case 'recount': return pendRec(it); default: return status(it) === RF } };
+  const flt = it => { const d = diffOf(it); switch (RF) { case 'all': return true; case 'short': return d != null && d < 0; case 'over': return d != null && d > 0; case 'equal': return d === 0; case 'recd': return isRec(it) && status(it) === 'counted'; case 'recount': return pendRec(it); case 'ne': return !!neOf(it).q; default: return status(it) === RF } };
   const rows = items().filter(flt);
   const ph = LK.map((k, i) => '<th' + (i ? '' : ' class="sep"') + '>' + PLACES[k].s + '</th>').join('') + '<th class="n">Total</th>';
   const head = '<thead><tr><th rowspan="2">Product</th><th class="grp" colspan="4">Count</th><th class="grp rc" colspan="4">Recount</th>' + (sys ? '<th class="n sep" rowspan="2">System</th><th class="n" rowspan="2">Diff.</th>' : '') + '<th rowspan="2">Status</th></tr><tr>' + ph + ph + '</tr></thead>';
@@ -4191,7 +4347,7 @@ function renderFreeReport_v1(fl) {
   if (unk) defs.push(['unk', 'Not in files', unk]);
   if (sysAny) defs.push(['short', 'Short', short], ['over', 'Over', over], ['equal', 'Equal', eq]);
   $('#rf').innerHTML = chipsHTML(defs, RFF);
-  const rows = R.filter(x => RFF === 'all' || (RFF === 'unk' ? x.it.unknown : x.d != null && (RFF === 'short' ? x.d < 0 : RFF === 'over' ? x.d > 0 : x.d === 0)));
+  const rows = R.filter(x => RFF === 'all' || (RFF === 'unk' ? x.it.unknown : RFF === 'ne' ? !!x.ne.q : x.d != null && (RFF === 'short' ? x.d < 0 : RFF === 'over' ? x.d > 0 : x.d === 0)));
   const head = '<thead><tr><th>Product</th>' + LK.map((k, i) => '<th' + (i ? '' : ' class="sep"') + '>' + PLACES[k].s + '</th>').join('') + '<th class="n">Total</th>' + (sysAny ? '<th class="n sep">System</th><th class="n">Diff.</th>' : '') + '<th>Note</th></tr></thead>';
   const cell = (x, k, i) => { const l = x.f.loc[k]; return '<td class="' + (i ? '' : 'sep') + '" data-l="' + PLACES[k].s + '">' + (own(l) ? '<span class="ev">' + esc(entryTxt(sumC(l), sumP(l), x.p)) + '<small>' + hm(Math.max(...l.e.map(e => e.t))) + '</small></span>' : '') + '</td>' };
   const note = x => x.it.unknown ? '<span class="pill diff">Not in files</span>' : hasL ? (x.inList ? '<span class="pill">On count list</span>' : '<span class="pill partial">Not on count list</span>') : '';
@@ -4417,6 +4573,7 @@ function foldFree() {
     const ps = L.map(x => { const q = x.f.ps ? x.f.ps : (m => m && m.pid === x.k.pid && m.sys != null ? {q: m.sys, at: x.f.at || 0} : null)(lookup(idxA, x.key)); return q && {q: kidPcs(q.q, x.k.x), at: q.at, tc: tcOf(x.f)} }).concat(o && o.ps ? [{q: +o.ps.q, at: o.ps.at, tc: tcOf(o), o: 1}] : []).filter(Boolean).sort((a, b) => b.tc - a.tc);
     if (ps.length) { const y = ps.find(z => z.o && z.at === ps[0].at) || ps[0]; out.ps = {q: y.q, at: y.at} }
     const tk = Object.assign({}, ...L.map(x => x.f.tk || {}), (o && o.tk) || {}); if (Object.keys(tk).length) out.tk = tk;
+    const nx = [o].concat(L.map(x => x.f)).find(f => f && f.ne != null); if (nx) out.ne = nx.ne;
     L.forEach(x => { delete S.free[x.key] }); S.free[bk] = out; if (live) FOLDED.add(bk);
   });
   ADJ.clear();
@@ -5185,13 +5342,13 @@ function exportXlsx0() {
   saveFile((demo ? 'DEMO_' : '') + (items().length ? 'CycleCount_' : 'FreeCount_') + S.settings.branch.replace(/[^\w-]+/g, '') + '_' + S.session.date + '.xlsx', out);
 }
 function listSheet(demo) {
-  const sys = hasSys();
+  const sys = hasSys(), NE = sys && items().some(it => neOf(it).q) ? 1 : 0;
   const H = ['No', 'BARCODES', 'BARCODE 1', 'NAME', 'Group Product', 'Pcs/Ctn'];
   ['Count', 'Recount'].forEach(g => { LK.forEach(k => { const n = g + ' ' + PLACES[k].s; H.push(n + '\nកេស Ctn', n + '\nដុំ Pcs', n + '\nTime') }); H.push(g + '\ntotal pcs') });
   H.push('Final pcs\nសរុប', 'Final\nctn + pcs');
-  if (sys) H.push('System stock\nស្តុកប្រព័ន្ធ', 'Difference\nខុសគ្នា');
+  if (sys) { H.push('System stock\nស្តុកប្រព័ន្ធ'); if (NE) H.push('Not entered yet\n' + NE_KM); H.push('Difference\nខុសគ្នា') }
   H.push('Count #', 'Status', 'Counter\nអ្នកឆែក');
-  const FIN = 26, DIF = 29;
+  const FIN = 26, DIF = 29 + NE;
   const fills = H.map((h, i) => i >= 6 && i <= 15 ? '2563EB' : i >= 16 && i <= 25 ? 'B54708' : i === FIN || i === FIN + 1 ? '101828' : '475467');
   const aoa = [['របាយការណ៍ឆែកស្តុក · Stock Counting Report' + (demo ? ' (DEMO)' : '')], ['ទីតាំង / Branch: ' + S.settings.branch, '', '', 'អ្នកឆែក / Counter: ' + (S.settings.counter || '')], ['ថ្ងៃទី / Date: ' + dmy(S.session.date), '', '', 'Exported: ' + dmy(today()) + ' ' + hm(Date.now())], H];
   const when = t => (ymd(t) === S.session.date ? '' : dmy(ymd(t)).slice(0, 5) + ' ') + hm(t);
@@ -5203,13 +5360,13 @@ function listSheet(demo) {
     const who = [];
     rec0(it).forEach(rd => LK.forEach(l => { if (own(rd.loc[l])) rd.loc[l].e.forEach(e => { if (e.by && who.indexOf(e.by) < 0) who.push(e.by) }) }));
     const row = [i + 1, it.bc, it.bc2 || '', nm(it), grpOf(it), p, ...rv(r1, 'c', r1Counted(it)), ...(rr ? rv(rr, 'r', roundFinal(rr, 'r')) : rv(null, 'r', false)), cnt ? totalOf(it) : '', cnt ? cp(totalOf(it), p) : ''];
-    if (sys) { const sy = sysOf(it); row.push(sy == null ? '' : sy, d == null ? '' : d) }
+    if (sys) { const sy = sysOf(it), ne = neOf(it).q; row.push(sy == null ? '' : q3(sy - ne)); if (NE) row.push(ne || ''); row.push(d == null ? '' : d) }
     const stx = s === 'counted' ? (d ? (d > 0 ? 'Over' : 'Short') : sys && sysOf(it) != null ? 'Equal' : 'Counted') : s === 'recount' ? 'Waiting for recount' + (roundDone(rr) ? ' – ' + missing(rr, 'r').map(k => PLACES[k].s).join(', ') : '') : s === 'partial' ? 'In progress – waiting: ' + missing(r1, 'c').map(k => PLACES[k].s).join(', ') : 'Not counted';
     row.push(s !== 'none' && r ? r.no : '', stx + (rr && s === 'counted' ? ' (recounted)' : needsRec(it) ? ' – needs recount' : ''), roundDone(r1) ? (who.join(', ') || S.settings.counter || '') : '');
     aoa.push(row);
   });
   const pw = [8, 8, 9, 8, 8, 9, 8, 8, 9, 10];
-  const widths = [5, 16, 16, 40, 22, 8].concat(pw, pw, [11, 15], sys ? [12, 12] : [], [8, 30, 14]);
+  const widths = [5, 16, 16, 40, 22, 8].concat(pw, pw, [11, 15], sys ? (NE ? [12, 12, 12] : [12, 12]) : [], [8, 30, 14]);
   const ws = sheetFrom(aoa, widths, 3, fills);
   ws['!merges'] = [{s: {r: 0, c: 0}, e: {r: 0, c: widths.length - 1}}, {s: {r: 1, c: 0}, e: {r: 1, c: 2}}, {s: {r: 2, c: 0}, e: {r: 2, c: 2}}];
   ws['!rows'] = [{hpt: 30}, {hpt: 20}, {hpt: 20}, {hpt: 40}];
@@ -5224,13 +5381,13 @@ function listSheet(demo) {
   return ws;
 }
 function freeSheet(fl) {
-  const R = freeRows(fl), sysAny = R.some(x => x.sys != null), hasL = items().length > 0;
+  const R = freeRows(fl), sysAny = R.some(x => x.sys != null), hasL = items().length > 0, NE = sysAny && R.some(x => x.ne.q) ? 1 : 0;
   const H = ['No', 'BARCODES', 'Scanned code', 'NAME', 'Group Product', 'Pcs/Ctn'];
   LK.forEach(k => { const n = PLACES[k].s; H.push(n + '\nកេស Ctn', n + '\nដុំ Pcs', n + '\nTime') });
   H.push('Total pcs\nសរុប', 'Total\nctn + pcs');
-  if (sysAny) H.push('System stock\nស្តុកប្រព័ន្ធ', 'Difference\nខុសគ្នា');
+  if (sysAny) { H.push('System stock\nស្តុកប្រព័ន្ធ'); if (NE) H.push('Not entered yet\n' + NE_KM); H.push('Difference\nខុសគ្នា') }
   H.push('Note', 'Counter\nអ្នកឆែក');
-  const TOT = 15, DIF = 18;
+  const TOT = 15, DIF = 18 + NE;
   const fills = H.map((h, i) => i >= 6 && i <= 14 ? '0E7490' : i === TOT || i === TOT + 1 ? '101828' : '475467');
   const aoa = [['របាយការណ៍រាប់សេរី · Free Count Report'], ['ទីតាំង / Branch: ' + S.settings.branch, '', '', 'អ្នកឆែក / Counter: ' + (S.settings.counter || '')], ['ថ្ងៃទី / Date: ' + dmy(S.session.date), '', '', 'Exported: ' + dmy(today()) + ' ' + hm(Date.now())], H];
   const when = t => (ymd(t) === S.session.date ? '' : dmy(ymd(t)).slice(0, 5) + ' ') + hm(t);
@@ -5240,12 +5397,12 @@ function freeSheet(fl) {
     LK.forEach(k => { const l = x.f.loc[k]; if (own(l)) l.e.forEach(e => { if (e.by && who.indexOf(e.by) < 0) who.push(e.by) }) });
     const code = x.f.code && keyOf(x.f.code) !== keyOf(x.it.bc) ? x.f.code : '';
     const row = [i + 1, x.it.bc, code, nm(x.it), x.it.unknown ? '' : grpOf(x.it), x.p, ...[].concat(...LK.map(ent)), x.tot, cp(x.tot, x.p)];
-    if (sysAny) row.push(x.sys == null ? '' : x.sys, x.d == null ? '' : x.d);
+    if (sysAny) { row.push(x.sys == null ? '' : x.raw); if (NE) row.push(x.ne.q || ''); row.push(x.d == null ? '' : x.d) }
     row.push(x.it.unknown ? 'Not in product files' : hasL ? (x.inList ? 'On count list' : 'Not on count list') : '', who.join(', ') || S.settings.counter || '');
     aoa.push(row);
   });
   const pw = [8, 8, 9];
-  const widths = [5, 16, 16, 40, 22, 8].concat(pw, pw, pw, [11, 15], sysAny ? [12, 12] : [], [22, 14]);
+  const widths = [5, 16, 16, 40, 22, 8].concat(pw, pw, pw, [11, 15], sysAny ? (NE ? [12, 12, 12] : [12, 12]) : [], [22, 14]);
   const ws = sheetFrom(aoa, widths, 3, fills);
   ws['!merges'] = [{s: {r: 0, c: 0}, e: {r: 0, c: widths.length - 1}}, {s: {r: 1, c: 0}, e: {r: 1, c: 2}}, {s: {r: 2, c: 0}, e: {r: 2, c: 2}}];
   ws['!rows'] = [{hpt: 30}, {hpt: 20}, {hpt: 20}, {hpt: 40}];
@@ -5291,7 +5448,7 @@ function cloudPutFree(bc, k) {
   if (!f) { if (RAWF) delete RAWF[bc]; ref.delete().catch(cloudErr); return }
   const kd = f.kids && f.kids.length ? f.kids : null; if (kd) { delete f.kids; k = '' }   /* from now on it is saved under its product only */
   const d = {free: true, fbc: bc, code: f.code || bc, name: f.name || '', ppc: f.ppc || null, first: f.first || Date.now(), at: f.at || Date.now(), by: uid()};
-  d.ps = f.ps || null; d.tk = f.tk || null;
+  d.ps = f.ps || null; d.tk = f.tk || null; d.ne = f.ne == null ? null : f.ne;
   d.loc = k ? {[k]: f.loc[k] || null} : f.loc;
   if (RAWF) { RAWF[bc] = f; if (kd) kd.forEach(x => delete RAWF[x]) }
   if (!kd) { ref.set(d, {merge: true}).catch(cloudErr); return }
@@ -5338,7 +5495,7 @@ async function syncList(ref, live, kind, meta) {
   return true;
 }
 let attN = 0;
-function detach() { attN++; RAWF = null; FOLDED.clear(); unsubs.forEach(f => { try { f() } catch (e) {} }); unsubs = [] }
+function detach() { INV = {}; NEI = null; ivCheckT = 0; attN++; RAWF = null; FOLDED.clear(); unsubs.forEach(f => { try { f() } catch (e) {} }); unsubs = [] }
 function attach() {
   detach(); DAY = null; DAYS = {}; STARTED_OK = false; startW = false; startPend = 0; rpRdy = {br: false, cnt: false};
   const ref = bRef(), me = attN, live = () => me === attN;
@@ -5349,6 +5506,7 @@ function attach() {
   if (!fresh) tmo(Promise.all([ref.get({source: 'server'}), ref.collection('counts').get({source: 'server'})]), 10000).catch(() => {}).then(() => { fresh = true; opened() });
   const failed = e => { cloudErr(e); if (live()) { gotB = gotC = fresh = true; opened() } };
   unsubs.push(ref.collection('days').doc('_index').onSnapshot(x => { DAYS = x.exists ? x.data() || {} : {}; if (tab === 'report') renderDaySel() }, cloudErr));
+  unsubs.push(ref.collection('days').doc('_inv').onSnapshot(x => { const d = x.exists ? x.data() || {} : {}; INV = {}; NEI = null; Object.keys(d).forEach(k => { try { const v = JSON.parse(d[k]); if (v && v.L) INV[k] = v } catch (e) {} }); if (tab === 'report') { renderReport(); ivRender() } setTimeout(ivCheck, 1500) }, cloudErr));
   unsubs.push(ref.onSnapshot(async snap => {
     const d = snap.exists ? snap.data() : {};
     if (d.date) S.session.date = d.date;
@@ -5367,7 +5525,7 @@ function attach() {
   let first = true;
   unsubs.push(ref.collection('counts').onSnapshot(qs => {
     const isF = (id, x) => !!(x && (x.free || /^free_/.test(id)));
-    const putF = x => { if (x && x.fbc) RAWF[x.fbc] = S.free[x.fbc] = Object.assign({fbc: x.fbc, code: x.code || x.fbc, name: x.name || '', ppc: x.ppc || null, first: x.first || x.at || 0, at: x.at || 0, loc: Object.assign({U: null, D: null, B: null}, x.loc || {})}, x.ps ? {ps: x.ps} : {}, x.tk ? {tk: x.tk} : {}) };
+    const putF = x => { if (x && x.fbc) RAWF[x.fbc] = S.free[x.fbc] = Object.assign({fbc: x.fbc, code: x.code || x.fbc, name: x.name || '', ppc: x.ppc || null, first: x.first || x.at || 0, at: x.at || 0, loc: Object.assign({U: null, D: null, B: null}, x.loc || {})}, x.ps ? {ps: x.ps} : {}, x.tk ? {tk: x.tk} : {}, x.ne != null ? {ne: x.ne} : {}) };
     if (first) { first = false; const got = {}; S.free = {}; RAWF = {}; qs.docs.forEach(d => { const x = d.data(); if (isF(d.id, x)) putF(x); else got[x.bc || d.id] = {rounds: x.rounds || []} }); S.counts = got; foldFree(); rpRdy.cnt = true; gotC = true; save(); renderAll(); opened(); return }
     qs.docChanges().forEach(c => { const d = c.doc.data(), bc = d.bc || c.doc.id; if (isF(c.doc.id, d)) { if (c.type === 'removed') { if (d.fbc) { delete S.free[d.fbc]; delete RAWF[d.fbc] } } else putF(d) } else if (c.type === 'removed') delete S.counts[bc]; else S.counts[bc] = {rounds: d.rounds || []} });
     foldFree(); save(); renderAll();
@@ -5830,11 +5988,18 @@ function zoneTd(l1, lr, p, fin1, finr, z, showRec) {
 /* System at count: the stock the count is compared with; below it the list stock and the sales up to the count */
 function sysTd(it) {
   const sy = sysOf(it), a = adjOf(it);
-  if (sy == null) return '<td class="n sep" data-l="System at count">' + dash + '</td>';
-  let sub = '';
+  if (sy == null) return '<td class="n sep" data-l="System at count">' + dash + '</td>' + neTd(it, null, neOf(it));
+  let sub = ''; const ne = neOf(it);
   if (a && a.p1) sub = '<small class="wr-sat">' + nf0(a.sys0) + ' at ' + hm(a.s0) + (a.sold1 ? ' · sold ' + nf0(a.sold1) : '') + (a.r.tk && Object.keys(a.r.tk).length ? '' : '') + '</small>';
   else if (a) sub = '<small class="wr-sat">at ' + hm(a.tc) + (a.ok ? '' : ' · ≈') + '</small>';
-  return '<td class="n sep" data-l="System at count"><b class="wr-sys">' + nf0(sy) + '</b>' + sub + (a && a.p1 && a.ok1 === false ? '<small class="wr-sat wn" title="The stock does not add up with the POS documents">check</small>' : '') + '</td>';
+  return '<td class="n sep" data-l="System at count"><b class="wr-sys">' + nf0(q3(sy - ne.q)) + '</b>' + sub + (a && a.p1 && a.ok1 === false ? '<small class="wr-sat wn" title="The stock does not add up with the POS documents">check</small>' : '') + '</td>' + neTd(it, lastR(it.bc), ne);
+}
+/* the box "Not entered yet": filled by the invoices, or typed. A saved count is read only */
+const NE_KM = 'មិនទាន់បញ្ចូល', neTh = '<th class="n wr-neh">Not entered yet<i class="km">' + NE_KM + '</i></th>';
+const neNo = n => [...new Set(n.L.map(y => y.x.no || 'Invoice'))].join(', ');
+function neTd(it, r, n) {
+  const live = !DAY && r && !r.zero && !it.unknown, no = !n.by && n.L.length ? neNo(n) : '';
+  return '<td class="n wr-ne" data-l="Not entered yet">' + (live ? '<input type="number" inputmode="numeric" min="0" step="1" data-ne="' + esc(it.bc) + '" value="' + (n.q || '') + '" placeholder="0" aria-label="' + esc('Not entered yet, ' + nm(it)) + '"' + (n.q ? ' class="on"' : '') + '>' : n.q ? '<b>' + nf0(n.q) + '</b>' : dash) + (no ? '<small>' + esc(no) + '</small>' : '') + '</td>';
 }
 const varTd = (d, sys) => { const pv = d != null && sys ? Math.round(d / sys * 1000) / 10 : null; return '<td class="n wr-var ' + (d == null ? '' : d < 0 ? 'neg' : d > 0 ? 'pos' : 'zero') + '" data-l="Variance">' + (d == null ? dash : '<b>' + sgn(d) + '</b>' + (pv != null ? '<small>' + pctTxt(pv) + '</small>' : '') + (d ? '<span class="wr-vb"><i style="width:' + Math.max(4, Math.round(Math.abs(d) / VMAX * 100)) + '%"></i></span>' : '')) + '</td>' };
 function wrSortRows(rows, v) {
@@ -5856,8 +6021,8 @@ function renderReport0() {
   const c = counts(), sys = hasSys();
   if (!RF || (!sys && ['short', 'over', 'equal'].indexOf(RF) >= 0)) RF = 'all';
   if (!sys && ['short', 'over', 'pct', 'sys'].indexOf(RSORT) >= 0) RSORT = '';
-  let sysPcs = 0, cntPcs = 0, net = 0, shortPcs = 0, overPcs = 0, withD = 0;
-  items().forEach(it => { const d = diffOf(it); if (d != null) { withD++; sysPcs += sysOf(it); cntPcs += totalOf(it); net += d; if (d < 0) shortPcs += d; else overPcs += d } });
+  let sysPcs = 0, cntPcs = 0, net = 0, shortPcs = 0, overPcs = 0, withD = 0, nePcs = 0;
+  items().forEach(it => { const d = diffOf(it); if (d != null) { withD++; sysPcs += sysOf(it); nePcs += neOf(it).q; cntPcs += totalOf(it); net += d; if (d < 0) shortPcs += d; else overPcs += d } });
   const state = !hasL ? ['No count list', 'idle'] : c.counted + c.partial === 0 && !c.recAll ? ['Not started', 'idle'] : c.recount > 0 ? ['Recount pending', 'warn'] : c.counted < c.all ? ['In progress', 'prog'] : ['Completed', 'done'];
   wrDoc(state, 'list');
   const prog = pct(c.counted, c.all), acc = sys ? pct(c.match, withD) : null, disc = c.short + c.over;
@@ -5871,7 +6036,7 @@ function renderReport0() {
       sub: disc ? '<span class="d s"></span><b>' + nf0(c.short) + '</b> short <span class="wr-pc2">' + sgn(shortPcs) + ' pcs</span> · <span class="d o"></span><b>' + nf0(c.over) + '</b> over <span class="wr-pc2">' + sgn(overPcs) + ' pcs</span>' : withD ? 'Every counted product matches' : 'Shows once products are fully counted'}
       : {icon: 'clock', label: 'Not counted yet', value: nf0(c.all - c.counted), unit: 'products', cls: c.all - c.counted ? 'warn' : 'good', sub: nf0(c.partial) + ' in progress'}
   ], [
-    ['Net variance', withD ? sgn(net) + ' pcs' : '–', withD ? 'System ' + nf0(sysPcs) + ' · Counted ' + nf0(cntPcs) : '', net < 0 ? 'bad' : net > 0 ? 'warn' : ''],
+    ['Net variance', withD ? sgn(net) + ' pcs' : '–', withD ? 'System ' + nf0(q3(sysPcs - nePcs)) + (nePcs ? ' · Not entered yet ' + nf0(nePcs) : '') + ' · Counted ' + nf0(cntPcs) : '', net < 0 ? 'bad' : net > 0 ? 'warn' : ''],
     ['Pieces counted', nf0(items().reduce((t, it) => t + (r1Counted(it) ? totalOf(it) : 0), 0)), 'in ' + nf0(c.counted) + ' counted products'],
     ['Recount', c.recAll ? nf0(c.recDone) + ' / ' + nf0(c.recAll) : 'None', c.recAll ? (c.recount ? nf0(c.recount) + ' waiting' : 'All done') : 'No differences to recheck', c.recount ? 'warn' : ''],
     ['Zones closed', LK.filter(z => finOf('c', z)).length + ' / 3', LK.filter(z => !finOf('c', z)).map(z => PLACES[z].s).join(', ') ? 'Open: ' + LK.filter(z => !finOf('c', z)).map(z => PLACES[z].s).join(', ') : 'All zones finished']
@@ -5893,15 +6058,16 @@ function renderReport0() {
   if (sys) defs.push(['short', 'Short', c.short, 'bad'], ['over', 'Over', c.over, 'warn'], ['equal', 'Equal', c.match, 'good']);
   defs.push(['partial', 'In progress', c.partial, 'prog'], ['none', 'Not counted', c.none, 'idle']);
   if (showRec) defs.push(['recount', 'Waiting recount', c.recount, 'warn'], ['recd', 'Recounted', c.recDone, 'good']);
+  const neN = sys ? items().filter(it => neOf(it).q).length : 0; if (neN) defs.push(['ne', 'Not entered yet', neN, 'warn']); else if (RF === 'ne') RF = 'all';
   zc[''] = items().length;
   wrPanel(defs, RF, srcOn, zc);
-  const flt = it => { const d = diffOf(it); switch (RF) { case 'all': return true; case 'short': return d != null && d < 0; case 'over': return d != null && d > 0; case 'equal': return d === 0; case 'recd': return isRec(it) && status(it) === 'counted'; case 'recount': return pendRec(it); default: return status(it) === RF } };
+  const flt = it => { const d = diffOf(it); switch (RF) { case 'all': return true; case 'short': return d != null && d < 0; case 'over': return d != null && d > 0; case 'equal': return d === 0; case 'recd': return isRec(it) && status(it) === 'counted'; case 'recount': return pendRec(it); case 'ne': return !!neOf(it).q; default: return status(it) === RF } };
   const inZ = it => { if (!RZ) return true; const r1 = rec0(it)[0], rr = isRec(it) ? lastR(it.bc) : null; return own(r1 && r1.loc[RZ]) || own(rr && rr.loc[RZ]) };
   const all = items(), rowsF = all.filter(it => flt(it) && inZ(it) && qHit(it));
   const V = new Map(), v = it => { if (!V.has(it)) { const p = ppcOf(it), r1 = rec0(it)[0], rr = isRec(it) ? lastR(it.bc) : null, d = diffOf(it); const sy = sysOf(it); V.set(it, {name: nm(it).toLowerCase(), d, pv: d != null && sy ? d / sy : null, sys: sy == null ? null : sy, cnt: r1Counted(it) ? roundTot(r1, p) : null, t: wrLastT(LK.map(z => r1 && r1.loc[z]).concat(rr ? LK.map(z => rr.loc[z]) : []))}) } return V.get(it) };
   const rows = wrSortRows(rowsF, v);
   wrChips(defs, RF);
-  const head = '<thead><tr><th class="pn">Product</th>' + LK.map(z => '<th class="n wr-zh"><span><svg class="i"><use href="#i-' + ZI[z] + '"/></svg>' + PLACES[z].s + '</span></th>').join('') + '<th class="n">Total</th>' + (sys ? '<th class="n sep">System at count</th><th class="n">Variance</th>' : '') + '<th class="sep">Status</th></tr></thead>';
+  const head = '<thead><tr><th class="pn">Product</th>' + LK.map(z => '<th class="n wr-zh"><span><svg class="i"><use href="#i-' + ZI[z] + '"/></svg>' + PLACES[z].s + '</span></th>').join('') + '<th class="n">Total</th>' + (sys ? '<th class="n sep">System at count</th>' + neTh + '<th class="n">Variance</th>' : '') + '<th class="sep">Status</th></tr></thead>';
   const body = rows.map(it => {
     const s = status(it), p = ppcOf(it), d = diffOf(it), r1 = rec0(it)[0], rr = isRec(it) ? lastR(it.bc) : null, f1 = r1Counted(it), fr = rr && roundFinal(rr, 'r');
     const t = v(it).t, who = (() => { let w = '', tt = 0; LK.forEach(z => [r1 && r1.loc[z], rr && rr.loc[z]].forEach(l => { if (own(l)) l.e.forEach(e => { if (e.t >= tt) { tt = e.t; w = e.by || '' } }) })); return w })();
@@ -5912,7 +6078,7 @@ function renderReport0() {
       (sys ? sysTd(it) + varTd(d, sysOf(it)) : '') + '<td class="sep wr-stc" data-l="Status"><div class="wr-pills">' + pills + '</div></td></tr>';
   }).join('');
   $('#rTbl').className = 'wr-t' + (RDEN === 'compact' ? ' compact' : '');
-  $('#rTbl').innerHTML = head + '<tbody>' + (body || empty(6 + (sys ? 2 : 0), all.length ? null : ['No count list yet', 'Upload a count list in Setup to start counting.'])) + '</tbody>';
+  $('#rTbl').innerHTML = head + '<tbody>' + (body || empty(6 + (sys ? 3 : 0), all.length ? null : ['No count list yet', 'Upload a count list in Setup to start counting.'])) + '</tbody>';
   wrCount(rows.length, all.length);
 }
 function renderFreeReport(fl, srcOn) {
@@ -5921,7 +6087,7 @@ function renderFreeReport(fl, srcOn) {
   if ((!sysAny && ['short', 'over', 'equal'].indexOf(RFF) >= 0) || (!unk && RFF === 'unk')) RFF = 'all';
   if (!sysAny && ['short', 'over', 'pct', 'sys'].indexOf(RSORT) >= 0) RSORT = '';
   wrDoc(R.length ? ['Free count', 'prog'] : ['Not started', 'idle'], 'free');
-  const withD = R.filter(x => x.d != null), net = withD.reduce((s, x) => s + x.d, 0), sysPcs = withD.reduce((s, x) => s + x.sys, 0);
+  const withD = R.filter(x => x.d != null), net = withD.reduce((s, x) => s + x.d, 0), sysPcs = withD.reduce((s, x) => s + x.sys, 0), nePcs = withD.reduce((s, x) => s + x.ne.q, 0);
   const acc = sysAny ? pct(eq, withD.length) : null, disc = short.length + over.length, sp = short.reduce((t, x) => t + x.d, 0), op = over.reduce((t, x) => t + x.d, 0);
   setHero([
     {icon: 'list', label: 'Products counted', value: nf0(R.length), unit: R.length === 1 ? 'product' : 'products', sub: '<b>' + nf0(pcs) + '</b> pieces in total'},
@@ -5930,7 +6096,7 @@ function renderFreeReport(fl, srcOn) {
     {icon: 'warn', label: 'Discrepancies', value: nf0(disc), unit: disc === 1 ? 'product' : 'products', cls: disc ? 'bad' : withD.length ? 'good' : '', bar: splitBar(short.length, over.length),
       sub: disc ? '<span class="d s"></span><b>' + nf0(short.length) + '</b> short <span class="wr-pc2">' + sgn(sp) + ' pcs</span> · <span class="d o"></span><b>' + nf0(over.length) + '</b> over <span class="wr-pc2">' + sgn(op) + ' pcs</span>' : withD.length ? 'Every product matches' : 'No system stock to compare'}
   ], [
-    ['Net variance', withD.length ? sgn(net) + ' pcs' : '–', withD.length ? 'System ' + nf0(sysPcs) + ' · Counted ' + nf0(sysPcs + net) : '', net < 0 ? 'bad' : net > 0 ? 'warn' : ''],
+    ['Net variance', withD.length ? sgn(net) + ' pcs' : '–', withD.length ? 'System ' + nf0(q3(sysPcs - nePcs)) + (nePcs ? ' · Not entered yet ' + nf0(nePcs) : '') + ' · Counted ' + nf0(sysPcs + net) : '', net < 0 ? 'bad' : net > 0 ? 'warn' : ''],
     ['Not in files', nf0(unk), unk ? 'Barcode not in any product file' : 'All barcodes known', unk ? 'warn' : ''],
     ['No system stock', nf0(R.length - withD.length - unk), 'Known products without a system quantity']
   ]);
@@ -5942,19 +6108,20 @@ function renderFreeReport(fl, srcOn) {
   const defs = [['all', 'All products', R.length]];
   if (unk) defs.push(['unk', 'Not in files', unk, 'warn']);
   if (sysAny) defs.push(['short', 'Short', short.length, 'bad'], ['over', 'Over', over.length, 'warn'], ['equal', 'Equal', eq, 'good']);
+  const neN = R.filter(x => x.ne.q).length; if (neN) defs.push(['ne', 'Not entered yet', neN, 'warn']); else if (RFF === 'ne') RFF = 'all';
   wrPanel(defs, RFF, srcOn, zc);
-  const rowsF = R.filter(x => (RFF === 'all' || (RFF === 'unk' ? x.it.unknown : x.d != null && (RFF === 'short' ? x.d < 0 : RFF === 'over' ? x.d > 0 : x.d === 0))) && (!RZ || own(x.f.loc[RZ])) && qHit(x.it));
+  const rowsF = R.filter(x => (RFF === 'all' || (RFF === 'unk' ? x.it.unknown : RFF === 'ne' ? !!x.ne.q : x.d != null && (RFF === 'short' ? x.d < 0 : RFF === 'over' ? x.d > 0 : x.d === 0))) && (!RZ || own(x.f.loc[RZ])) && qHit(x.it));
   const rows = wrSortRows(rowsF, x => ({name: nm(x.it).toLowerCase(), d: x.d, pv: x.d != null && x.sys ? x.d / x.sys : null, sys: x.sys == null ? null : x.sys, cnt: x.tot, t: wrLastT(LK.map(z => x.f.loc[z]))}));
   wrChips(defs, RFF);
-  const head = '<thead><tr><th class="pn">Product</th>' + LK.map(z => '<th class="n wr-zh"><span><svg class="i"><use href="#i-' + ZI[z] + '"/></svg>' + PLACES[z].s + '</span></th>').join('') + '<th class="n">Total</th>' + (sysAny ? '<th class="n sep">System at count</th><th class="n">Variance</th>' : '') + '<th class="sep">Note</th></tr></thead>';
+  const head = '<thead><tr><th class="pn">Product</th>' + LK.map(z => '<th class="n wr-zh"><span><svg class="i"><use href="#i-' + ZI[z] + '"/></svg>' + PLACES[z].s + '</span></th>').join('') + '<th class="n">Total</th>' + (sysAny ? '<th class="n sep">System at count</th>' + neTh + '<th class="n">Variance</th>' : '') + '<th class="sep">Note</th></tr></thead>';
   const body = rows.map(x => {
     const t = wrLastT(LK.map(z => x.f.loc[z]));
     const note = x.it.unknown ? wrPill('Not in files') : hasL ? wrPill(x.inList ? 'On count list' : 'Not on count list') : '';
     return '<tr class="' + (x.d ? (x.d < 0 ? 'r-short' : 'r-over') : '') + '">' + picTd(x.it, x.p, t, '', x.f) + LK.map(z => zoneTd(x.f.loc[z], null, x.p, false, false, z, false)).join('') + '<td class="n wr-tt" data-l="Total"><b>' + nf0(x.tot) + '</b></td>' +
-      (sysAny ? '<td class="n sep" data-l="System at count">' + (x.sys == null ? dash : '<b class="wr-sys">' + nf0(x.sys) + '</b>' + (x.a ? '<small class="wr-sat">at ' + hm(x.a.tc) + (x.a.ok ? '' : ' · ≈') + '</small>' : '')) + '</td>' + varTd(x.d, x.sys) : '') + '<td class="sep wr-stc" data-l="Note"><div class="wr-pills">' + note + '</div></td></tr>';
+      (sysAny ? '<td class="n sep" data-l="System at count">' + (x.sys == null ? dash : '<b class="wr-sys">' + nf0(x.raw) + '</b>' + (x.a ? '<small class="wr-sat">at ' + hm(x.a.tc) + (x.a.ok ? '' : ' · ≈') + '</small>' : '')) + '</td>' + neTd(x.it, x.f, x.ne) + varTd(x.d, x.sys) : '') + '<td class="sep wr-stc" data-l="Note"><div class="wr-pills">' + note + '</div></td></tr>';
   }).join('');
   $('#rTbl').className = 'wr-t' + (RDEN === 'compact' ? ' compact' : '');
-  $('#rTbl').innerHTML = head + '<tbody>' + (body || empty(6 + (sysAny ? 2 : 0), R.length ? null : ['Nothing counted in Free count yet', 'Free count results show here as products are scanned.'])) + '</tbody>';
+  $('#rTbl').innerHTML = head + '<tbody>' + (body || empty(6 + (sysAny ? 3 : 0), R.length ? null : ['Nothing counted in Free count yet', 'Free count results show here as products are scanned.'])) + '</tbody>';
   wrCount(rows.length, R.length);
 }
 /* panel events */
@@ -6024,6 +6191,192 @@ function zoneList(zc) {
   $('#rZl').innerHTML = [['', 'All zones', 'apps']].concat(LK.map(z => [z, PLACES[z].en, ZI[z]])).map(z => '<button type="button" role="radio" class="wr-si wr-zi" data-z="' + z[0] + '" aria-checked="' + (RZ === z[0]) + '"><svg class="i"><use href="#i-' + z[2] + '"/></svg><span>' + esc(z[1]) + '</span><em>' + nf0(zc[z[0]] || 0) + '</em></button>').join('');
 }
 $('#rZl').addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (b) { RZ = b.dataset.z; renderReport() } });
+/* ============================ Not entered yet: the window with the invoices ============================
+   Add the photos of an invoice: lib/invoice-read.js reads the codes and the quantities on this device (nothing is sent to another company).
+   Saved in cyclecount/<outlet>/days/_inv, one line of text per invoice. The photos and the prices are not saved. */
+let IV = null, ivW = null, ivN = 0, ivCheckT = 0, ivBusy = false;
+const IVQ = new Map();
+const ivKey = t => String(t || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+function ivBtn() { const b = $('#ivBtn'), n = invL().filter(x => !x.ent).length; b.hidden = !CLOUD || !POSX.prods; b.querySelector('em').hidden = !n; b.querySelector('em').textContent = n }
+function ivPut(x) { INV[x.id] = x; NEI = null; const ch = {[x.id]: JSON.stringify(x)}, old = Date.now() - 365 * 864e5; invL().forEach(y => { if (y.at < old) { ch[y.id] = firebase.firestore.FieldValue.delete(); delete INV[y.id] } }); bRef().collection('days').doc('_inv').set(ch, {merge: true}).catch(cloudErr) }
+function ivDel(id) { delete INV[id]; NEI = null; bRef().collection('days').doc('_inv').update({[id]: firebase.firestore.FieldValue.delete()}).catch(cloudErr) }
+
+/* ---------- is it entered in HangPopok now? The stock order with this invoice number in its note, or with the same products and quantities ---------- */
+const ivD = t => { const d = ymd(t); return d.slice(8) + '/' + d.slice(5, 7) };
+function ivSame(x, g, any) {
+  const same = x.L.filter(l => Math.abs((g.q.get(+l[0]) || 0) - l[1]) < .01).length, has = x.L.filter(l => g.q.has(+l[0])).length, no = ivKey(x.no);
+  if (no.length > 4 && ivKey(g.note).includes(no) && (has || !x.L.length)) return 1000 + same;
+  return !any && x.L.length && same >= x.L.length * .6 && has >= g.q.size * .5 ? same : 0;
+}
+async function ivCheck(force) {
+  const L = invL().filter(x => !x.ent).sort((a, b) => a.at - b.at), br = S.settings.branch, k = 'cc_iv_' + br;
+  if (!L.length || ivBusy || !CLOUD || !fdb || !user || !POS_SYNC_URL || !navigator.onLine) return;
+  if (force !== true && Date.now() - Math.max(ivCheckT, +lsG(k) || 0) < 9e5) return;
+  ivBusy = true; ivCheckT = Date.now(); lsS(k, String(ivCheckT)); ivRender();
+  try {
+    const idToken = await firebase.auth().currentUser.getIdToken(), ac = new AbortController(), tm = setTimeout(() => ac.abort(), 180000);
+    let j; try { j = await (await fetch(POS_SYNC_URL, {method: 'POST', body: JSON.stringify({idToken, branch: br, what: 'moves', from: Date.now() - 3 * 864e5, pids: []}), signal: ac.signal})).json() } finally { clearTimeout(tm) }
+    if (br !== S.settings.branch) return;
+    if (j && j.moves) ivMatch(L, j.moves.filter(m => m.k === 'R'));
+    /* entered more than 3 days ago: the list of all stock orders (no moment there, so: before the next one) */
+    const old = L.filter(x => !x.ent && INV[x.id] && x.at < Date.now() - 2.5 * 864e5);
+    if (old.length) {
+      const d = await fdb.collection('pos').doc('recv').get(), V = d.exists ? JSON.parse(d.data().j || '{}').v || [] : [], n = c => +String(c).replace(/\D/g, '');
+      const M = []; V.forEach(v => { const after = V.filter(z => n(z[2]) > n(v[2])).map(z => z[0]); const t = after.length ? Math.max(v[0], Math.min(...after)) : v[0]; if (v[0] > Date.now() - 40 * 864e5) v[3].forEach(l => M.push({k: 'R', d: v[2], t, p: l[0], q: l[1]})) }); ivMatch(old, M, true);
+    }
+  } catch (e) { ivCheckT = Date.now() - 8e5; lsS(k, String(ivCheckT)) }
+  finally { ivBusy = false; ivRender() }
+}
+function ivMatch(L, moves, old) {
+  const G = new Map(), used = new Set(invL().map(x => x.ent && x.ent.d).filter(Boolean)); let ch = 0;
+  moves.forEach(m => { let g = G.get(m.d); if (!g) G.set(m.d, g = {d: m.d, t: m.t, by: m.by || '', note: m.note || '', q: new Map()}); g.q.set(+m.p, q3((g.q.get(+m.p) || 0) + m.q)) });
+  L.forEach(x => {
+    let b = null, bv = 0; const d0 = Date.parse(x.d + 'T00:00:00') - 3 * 864e5; G.forEach(g => { if (used.has(g.d) || g.t < d0) return; const v = ivSame(x, g); if (v > bv) { bv = v; b = g } }); if (!b) return;
+    const P = new Set(x.L.map(l => +l[0])); used.add(b.d); ch++;
+    ivPut(Object.assign({}, x, {ent: {d: b.d, t: b.t, by: b.by, old: old ? 1 : 0, bad: x.L.filter(l => Math.abs((b.q.get(+l[0]) || 0) - l[1]) > .01).map(l => [l[0], b.q.get(+l[0]) || 0]), more: [...b.q.keys()].filter(p => !P.has(p)).map(p => [p, b.q.get(p)])}}));
+  });
+  if (ch && tab === 'report') renderReport();
+}
+
+/* ---------- window ---------- */
+const ivIc = n => '<svg class="i"><use href="#i-' + n + '"/></svg>';
+const ivPr = pid => POSX.byId.get(+pid) || {bc: '', name: 'Not in HangPopok any more', pid: +pid};
+function ivOpen(id) { IV = {v: 'list'}; if (id && INV[id]) ivEdit(id); $('#ivO').hidden = false; document.body.classList.add('modal'); ivRender(); ivCheck() }
+function ivClose() { if (ivW) { ivW.terminate(); ivW = null } IVQ.clear(); if (IV && IV.pics) IV.pics.forEach(p => p.url && URL.revokeObjectURL(p.url)); IV = null; $('#ivO').hidden = true; document.body.classList.remove('modal') }
+async function ivTryClose() { if (IV && IV.v === 'edit' && IV.dirty && !await ask('Close without saving?', '', [{v: 1, label: 'Close', cls: 'x'}, {v: null, label: 'Go back'}])) return; if (IV && IV.v !== 'list' && !(IV.v === 'read' && !invL().length)) { const w = IV; ivClose(); if (w.v === 'edit') ivOpen(); return } ivClose() }
+const ivPill = x => !x.ent ? '<span class="wr-pill warn"><svg class="i"><use href="#i-clock"/></svg>Not entered yet</span>' : x.ent.bad.length || x.ent.more.length ? '<span class="wr-pill bad">' + ivIc('warn') + nf0(x.ent.bad.length + x.ent.more.length) + ' different</span>' : '<span class="wr-pill good">' + ivIc('ok') + 'Entered, same</span>';
+const ivSum = x => nf0(x.L.length) + (x.L.length === 1 ? ' product' : ' products') + ' · ' + nf0(x.L.reduce((s, l) => s + l[1], 0)) + ' pcs';
+function ivRender() {
+  if (tab === 'report') ivBtn(); const w = $('#ivO'); if (!IV || w.hidden) return; const b = $('#ivB'), f = $('#ivF');
+  if (IV.v === 'edit' && IV.on) return; w.dataset.v = IV.v;
+  if (IV.v === 'list') {
+    $('#ivT').innerHTML = 'Not entered yet <span class="km">' + NE_KM + '</span>'; f.innerHTML = '';
+    b.innerHTML = '<label class="iv-add" tabindex="0">' + ivIc('cam') + '<b>Add invoice photos</b><span class="km">បន្ថែមរូបវិក្កយបត្រ</span><input type="file" accept="image/*" multiple data-ivf></label>' + (invL().length ? '<div class="iv-l">' + invL().map(x => '<button type="button" class="iv-r" data-ivo="' + x.id + '"><span class="iv-ri">' + ivIc('receipt') + '</span><span class="iv-rt"><b>' + esc(x.no || 'Invoice') + '</b><small>' + dmy(x.d) + ' · ' + ivSum(x) + '</small>' + (x.ent ? '<small>' + esc(x.ent.d) + ' · ' + (x.ent.old ? '' : 'saved ') + ivD(x.ent.t) + (x.ent.old ? '' : ' ' + hm(x.ent.t)) + (x.ent.by ? ' · ' + esc(x.ent.by) : '') + '</small>' : '') + '</span>' + (!x.ent && ivBusy ? '<span class="wr-pill prog"><i class="spin"></i>Checking…</span>' : ivPill(x)) + ivIc('car') + '</button>').join('') + '</div>' : '');
+  } else if (IV.v === 'read') {
+    $('#ivT').innerHTML = 'Reading the invoice <span class="km">កំពុងអាន</span>'; f.innerHTML = '';
+    const n = IV.pics.length, dn = IV.pics.filter(p => p.pg || p.err).length, cur = IV.pics.find(p => !p.pg && !p.err), pc = Math.round(((dn + (cur ? cur.st || 0 : 0)) / n) * 100);
+    b.innerHTML = '<div class="iv-rd"><div class="iv-th">' + IV.pics.map(p => '<span class="' + (p.pg ? 'ok' : p.err ? 'er' : p === cur ? 'on' : '') + '"><img alt="" src="' + p.url + '">' + (p.pg ? ivIc('ok') : '') + '</span>').join('') + '</div><div class="iv-pb"><i style="width:' + (IV.dl != null && IV.dl < 1 ? 0 : pc) + '%"></i></div><b>' + (IV.dl != null && IV.dl < 1 ? 'Getting ready… ' + Math.round(IV.dl * 100) + '%' : 'Page ' + Math.min(n, dn + 1) + ' of ' + n) + '</b></div>';
+  } else ivForm(b, f);
+}
+/* one line to check or to change: {n, pid, q, st: '' | 'chk' | 'no', cv: picture of the line, t: what was read, u: "5 ctn × 24"} */
+function ivForm(b, f) {
+  const x = IV.x, R = IV.rows, chk = R.filter(z => z.st), ok = R.filter(z => !z.st), e = x.ent, bad = new Map(e ? e.bad : []);
+  $('#ivT').innerHTML = esc(x.no || 'New invoice') + (e ? ' ' + ivPill(x) : '');
+  const row = (z, i) => { const p = z.pid ? ivPr(z.pid) : null; return '<div class="iv-w' + (z.st ? ' ' + z.st : '') + (bad.has(z.pid) ? ' bad' : '') + '" data-i="' + i + '">' + (z.st && z.cv ? '<img class="iv-cv" alt="Line on the invoice" src="' + z.cv + '">' : '') +
+    (p ? zpic(p, 'iv-p') : '<span class="pic iv-p np">' + ivIc('search') + '</span>') + '<div class="iv-n">' + (p ? '<b>' + esc(p.name) + '</b><small>' + esc(p.bc) + (z.u ? ' · ' + esc(z.u) : '') + '</small>' : '<div class="iv-s"><input type="text" data-ivs="' + i + '" placeholder="Product or barcode" autocomplete="off" aria-label="Product"><div class="iv-sl" hidden></div></div><small>' + esc(z.t || '') + '</small>') + (bad.has(z.pid) ? '<small class="iv-hp">HangPopok ' + nf0(bad.get(z.pid)) + '</small>' : '') + '</div>' +
+    '<label class="iv-q"><input type="number" inputmode="numeric" min="0" step="1" data-ivq="' + i + '" value="' + (z.q == null ? '' : z.q) + '"' + (e ? ' disabled' : '') + ' aria-label="Pieces"><span>pcs</span></label>' +
+    (e ? '' : (z.st === 'chk' && p ? '<button type="button" class="iv-k" data-ivk="' + i + '">' + ivIc('ok') + 'Correct</button>' : '') + '<button type="button" class="iv-x" data-ivx="' + i + '" aria-label="Remove">' + ivIc('x') + '</button>') + '</div>' };
+  const miss = IV.miss || [], gaps = []; miss.forEach(n => { const g = gaps[gaps.length - 1]; if (g && g[1] === n - 1) g[1] = n; else gaps.push([n, n]) });
+  b.innerHTML = '<div class="iv-h"><label><span>Invoice no.</span><input type="text" id="ivNo" value="' + esc(x.no || '') + '" maxlength="40" autocomplete="off"' + (e ? ' disabled' : '') + '></label><label><span>Goods came <i class="km">ថ្ងៃទំនិញមកដល់</i></span><input type="date" id="ivDt" value="' + esc(x.d) + '" max="' + today() + '"' + (e ? ' disabled' : '') + '></label></div>' +
+    '<div class="iv-c"><span><b>' + nf0(new Set(R.filter(z => z.pid).map(z => z.pid)).size) + '</b> products</span><span><b>' + nf0(R.reduce((s, z) => s + (z.pid ? +z.q || 0 : 0), 0)) + '</b> pcs</span>' + (IV.sum === 1 ? '<span class="g">' + ivIc('ok') + 'Same total as the invoice</span>' : IV.sum === 0 && !miss.length ? '<span class="w">' + ivIc('warn') + 'Total is not the same as the invoice</span>' : '') + (e ? '<span>' + esc(e.d) + ' · ' + ivD(e.t) + (e.old ? '' : ' ' + hm(e.t)) + (e.by ? ' · ' + esc(e.by) : '') + '</span>' : '') + '</div>' +
+    (gaps.length ? '<div class="iv-g">' + ivIc('warn') + '<span>Line ' + gaps.map(g => g[0] === g[1] ? g[0] : g[0] + '–' + g[1]).join(', ') + ' not read</span><label class="btn">Add photo<input type="file" accept="image/*" multiple data-ivf></label></div>' : '') +
+    (e && e.more.length ? '<h4 class="iv-ht">Only in HangPopok <em>' + e.more.length + '</em></h4>' + e.more.map(m => { const p = ivPr(m[0]); return '<div class="iv-w bad">' + zpic(p, 'iv-p') + '<div class="iv-n"><b>' + esc(p.name) + '</b><small>' + esc(p.bc) + '</small></div><b class="iv-qv">' + nf0(m[1]) + ' pcs</b></div>' }).join('') : '') +
+    (chk.length ? '<h4 class="iv-ht w">Please check <i class="km">សូមពិនិត្យ</i><em>' + chk.length + '</em></h4>' + chk.map(z => row(z, R.indexOf(z))).join('') : '') +
+    (ok.length ? (chk.length ? '<h4 class="iv-ht">Products <em>' + ok.length + '</em></h4>' : '') + (e ? ok.slice().sort((a, c) => bad.has(c.pid) - bad.has(a.pid)) : ok).map(z => row(z, R.indexOf(z))).join('') : '') +
+    (e ? '' : '<button type="button" class="btn iv-m" data-iva>' + ivIc('plus') + 'Add product</button>');
+  f.innerHTML = (IV.id ? '<button type="button" class="btn iv-d" data-ivd>' + ivIc('trash') + 'Delete</button>' : '') + '<button type="button" class="btn" data-ivc>' + (e ? 'Close' : 'Cancel') + '</button>' + (e ? '' : '<button type="button" class="btn pri" data-ivz>Save</button>');
+}
+const ivNew = () => ({id: 'i' + Date.now().toString(36), no: '', d: today(), at: Date.now(), by: uid(), L: [], U: []});
+function ivEdit(id) { const x = INV[id]; IV = {v: 'edit', id, x: Object.assign({}, x), rows: x.L.map(l => ({pid: +l[0], q: l[1], st: '', u: l[2] || ''})).concat((x.U || []).map(u => ({pid: 0, q: u[2], st: 'no', t: u[0] + ' ' + u[1]}))), miss: [], pics: []} }
+
+/* ---------- photos ---------- */
+async function ivPic(file) {
+  let im; try { im = await createImageBitmap(file, {imageOrientation: 'from-image'}) } catch (e) { im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = URL.createObjectURL(file) }) }
+  const w = im.width || im.naturalWidth, h = im.height || im.naturalHeight, k = Math.min(1, 2400 / Math.max(w, h)), c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k); c.getContext('2d', {willReadFrequently: true}).drawImage(im, 0, 0, c.width, c.height); if (im.close) im.close(); return c;
+}
+function ivAsk(c, on) {
+  if (!ivW) { ivW = new Worker('lib/invoice-read.js?v=1'); ivW.onmessage = e => { const m = e.data; if (m.prog != null) { if (IV) { IV.dl = m.prog; ivRender() } return } const q = IVQ.get(m.id); if (!q) return; if (m.step != null) { q.on(m.step); return } IVQ.delete(m.id); m.err ? q.no(new Error(m.err)) : q.ok(m.page) }; ivW.onerror = () => { IVQ.forEach(q => q.no(new Error('worker'))); IVQ.clear(); if (ivW) ivW.terminate(); ivW = null } }
+  const id = ++ivN, d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data.buffer, codes = []; POSX.prods.forEach(p => { codes.push(p.bc); if (p.bc2) codes.push(p.bc2) });
+  return new Promise((ok, no) => { IVQ.set(id, {ok, no, on}); ivW.postMessage({id, buf: d, w: c.width, h: c.height, codes: codes.join('\n')}, [d]) });
+}
+async function ivRead(files) {
+  files = [...files].filter(f => /^image\//.test(f.type) || !f.type); if (!files.length) return;
+  const prev = IV && IV.v === 'edit' ? IV : null, me = IV = {v: 'read', pics: files.map(f => ({f, url: URL.createObjectURL(f)})), back: prev}; ivRender();
+  for (const p of me.pics) {
+    try { p.c = await ivPic(p.f); p.pg = await ivAsk(p.c, s => { p.st = s; if (IV === me) ivRender() }) } catch (e) { p.err = e.message === 'net' ? 'net' : 'err' }
+    if (IV !== me) return; ivRender();
+  }
+  const good = me.pics.filter(p => p.pg && p.pg.rows.length);
+  if (!good.length) { const net = me.pics.some(p => p.err === 'net'); me.pics.forEach(p => URL.revokeObjectURL(p.url)); IV = prev || {v: 'list'}; ivRender(); toast(net ? 'No internet. Try again.' : 'No products found in this photo. Take it closer and straight.', true); return }
+  const nos = [...new Set(good.map(p => p.pg.no).filter(Boolean).concat(prev && prev.x.no ? [prev.x.no] : []))];
+  if (nos.length > 1) { me.pics.forEach(p => URL.revokeObjectURL(p.url)); IV = prev || {v: 'list'}; ivRender(); toast('These are 2 invoices (' + nos.join(', ') + '). Add one invoice at a time.', true); return }
+  const same = !prev && nos[0] && invL().find(x => ivKey(x.no) === ivKey(nos[0]));
+  if (same) { me.pics.forEach(p => URL.revokeObjectURL(p.url)); ivEdit(same.id); ivRender(); toast(nos[0] + ' is already added'); return }
+  ivBuild(good, prev, nos[0] || '');
+}
+/* the line of the invoice, straight, as a small picture */
+function ivCut(c, b, tn) { const o = document.createElement('canvas'), k = Math.min(2, 1100 / b.w); o.width = Math.round(b.w * k); o.height = Math.round(b.h * k); const g = o.getContext('2d'), s = Math.atan(b.a), mid = b.x + b.w / 2, y = b.y + (mid - (tn ? tn.w : c.width) / 2) * b.a; g.fillStyle = '#fff'; g.fillRect(0, 0, o.width, o.height); g.translate(o.width / 2, o.height / 2); g.scale(k, k); g.rotate(-s); g.translate(-mid, -y); if (tn) { g.translate(tn.w / 2, tn.h / 2); g.rotate(-tn.a); g.translate(-c.width / 2, -c.height / 2) } g.drawImage(c, 0, 0); return o.toDataURL('image/jpeg', .8) }
+/* does the name on the paper look like the name of the product? Only asked for codes without a check digit (P0003400) */
+function ivLike(t, name) { const A = ivKey(t), W = [...new Set((String(name).match(/[A-Za-z0-9]{3,}/g) || []).map(ivKey))]; if (W.length < 2 || A.length < 6) return true; return W.filter(w => A.includes(w) || w.length > 5 && [...Array(w.length - 3).keys()].some(i => A.includes(w.slice(i, i + 4)))).length >= Math.min(2, W.length * .25) }
+function ivBuild(good, prev, no) {
+  const x = prev ? prev.x : ivNew(), seen = new Set(), all = (prev && prev.all) || []; let amt = 0, sum = prev ? prev.total : null;
+  good.forEach(p => { const g = p.pg; if (g.sum != null) sum = g.sum; g.rows.forEach(r => { const k = r.n != null ? r.n + '|' + r.code : ''; if (k && all.some(z => z.k === k)) return; all.push({k, r, c: p.c, tn: g.turn}) }) });
+  if (!x.no) x.no = no; const pick = k => good.map(p => p.pg[k]).filter(d => d && d <= today()).sort()[0]; if (!prev) x.d = pick('came') || pick('date') || today();
+  all.sort((a, b) => (a.r.n == null ? 1e6 : a.r.n) - (b.r.n == null ? 1e6 : b.r.n));
+  const old = prev ? prev.rows.filter(z => z.hand) : [], rows = all.map(({r, c, k, tn}) => {
+    const was = prev && k && prev.rows.find(z => z.k === k); amt += r.amt; if (was) return was; if (prev && prev.gone && prev.gone.has(k)) return null;
+    const p = r.code && lookup(POSX.idx, r.code), bp = p && p.bp && POSX.byId.has(p.bp), mul = bp ? p.x || 1 : r.x, z = {k, n: r.n, pid: p ? (bp ? p.bp : p.pid) : 0, q: r.q == null ? null : q3(r.q * mul), u: mul > 1 && r.q != null ? nf0(r.q) + ' × ' + nf0(mul) : '', t: [r.code, r.name].filter(Boolean).join(' ').slice(0, 90), st: ''};
+    if (!p) z.st = 'no'; else if (!r.ok || !r.sure || r.q == null || !eanLike(p.bc) && !ivLike(r.name, p.name)) z.st = 'chk';
+    if (z.st) try { z.cv = ivCut(c, r.box, tn) } catch (e) {} return z;
+  }).filter(Boolean).concat(old);
+  const N = all.map(z => z.r.n).filter(n => n != null), mx = Math.max(0, ...N), have = new Set(N), miss = []; for (let n = 1; n <= mx; n++) if (!have.has(n)) miss.push(n);
+  good.forEach(p => URL.revokeObjectURL(p.url));
+  IV = {v: 'edit', x, id: prev ? prev.id : '', rows, miss, all, total: sum, sum: sum == null || !amt ? null : Math.abs(sum - amt) < .02 ? 1 : 0, gone: (prev && prev.gone) || new Set(), dirty: 1, pics: []}; ivRender();
+}
+const eanLike = c => /^\d{8,14}$/.test(c);
+function ivSave() {
+  const x = IV.x, open = IV.rows.filter(z => z.st === 'chk'); if (open.length) { const e = $('#ivB .iv-w.chk'); if (e) e.scrollIntoView({block: 'center', behavior: 'smooth'}); toast('Check ' + open.length + (open.length === 1 ? ' line' : ' lines') + ' first', true); return }
+  if (IV.rows.some(z => z.pid && !(+z.q > 0))) { toast('Type the pieces of every product', true); return }
+  const M = new Map(); IV.rows.forEach(z => { if (!z.pid) return; const o = M.get(z.pid); if (o) o[1] = q3(o[1] + +z.q); else M.set(z.pid, [z.pid, +z.q].concat(z.u ? [z.u] : [])) });
+  if (!M.size) { toast('Add a product first', true); return }
+  x.no = $('#ivNo').value.trim().toUpperCase(); x.d = $('#ivDt').value || today(); x.L = [...M.values()]; x.U = IV.rows.filter(z => !z.pid && z.t).map(z => { const i = z.t.indexOf(' '); return [i > 0 ? z.t.slice(0, i) : z.t, i > 0 ? z.t.slice(i + 1, 70) : '', z.q || 0] });
+  delete x.ent; ivPut(x); ivClose(); renderReport(1); ivOpen(); ivCheck(true);
+}
+$('#ivBtn').addEventListener('click', () => ivOpen());
+$('#ivO').addEventListener('click', async e => {
+  if (e.target.id === 'ivO' && IV && IV.v === 'list') { ivClose(); return }
+  const t = e.target.closest('button'); if (!t || !IV) return; const d = t.dataset, R = IV.rows;
+  if (t.id === 'ivX' || d.ivc != null) { if (IV.back) { IV = IV.back; ivRender() } else ivTryClose(); return }
+  if (d.ivo) { ivEdit(d.ivo); ivRender(); $('#ivB').scrollTop = 0; return }
+  if (d.ivz != null) { ivSave(); return }
+  if (d.ivk != null) { ivKeep(); const z = R[+d.ivk]; if (!(+z.q > 0)) { toast('Type the pieces', true); return } z.st = ''; IV.dirty = 1; ivRender(); return }
+  if (d.ivx != null) { ivKeep(); const z = R[+d.ivx]; if (z.k) (IV.gone = IV.gone || new Set()).add(z.k); R.splice(+d.ivx, 1); IV.dirty = 1; ivRender(); return }
+  if (d.iva != null) { ivKeep(); R.push({pid: 0, q: null, st: '', hand: 1, t: ''}); IV.dirty = 1; ivRender(); const i = $('#ivB [data-ivs="' + (R.length - 1) + '"]'); if (i) { i.scrollIntoView({block: 'center'}); i.focus() } return }
+  if (d.ivp != null) { ivKeep(); const z = R[+t.closest('.iv-w').dataset.i]; z.pid = +d.ivp; z.st = z.st === 'no' && z.q ? '' : z.st === 'no' ? 'chk' : z.st; IV.dirty = 1; ivRender(); const q = $('#ivB [data-ivq="' + R.indexOf(z) + '"]'); if (q && !z.q) q.focus(); return }
+  if (d.ivd != null) { const id = IV.id, n = IV.x.no || 'this invoice'; if (!await ask('Delete ' + n + '?', '', [{v: 1, label: 'Delete', cls: 'x'}, {v: null, label: 'Cancel'}])) return; ivDel(id); ivClose(); renderReport(1); ivOpen() }
+});
+/* what is typed at the top stays when the window is drawn again */
+function ivKeep() { if (IV && IV.v === 'edit' && $('#ivNo')) { IV.x.no = $('#ivNo').value.trim().toUpperCase(); if ($('#ivDt').value) IV.x.d = $('#ivDt').value } }
+$('#ivO').addEventListener('change', e => { const t = e.target; if (t.dataset.ivf != null) { ivKeep(); const f = [...t.files]; t.value = ''; ivRead(f); return } if (t.id === 'ivNo' || t.id === 'ivDt') { IV.dirty = 1; ivKeep() } });
+$('#ivO').addEventListener('input', e => {
+  const t = e.target, R = IV && IV.rows; if (!R) return;
+  if (t.dataset.ivq != null) { const z = R[+t.dataset.ivq]; z.q = t.value === '' ? null : Math.max(0, +t.value || 0); z.u = ''; IV.dirty = 1; return }
+  if (t.dataset.ivs != null) {
+    const q = t.value.trim().toLowerCase(), l = t.parentNode.querySelector('.iv-sl'), W = q.split(/\s+/), hit = q.length < 2 ? [] : POSX.prods.filter(p => !p.bp && !p.off && W.every(w => (p.name + ' ' + p.bc + ' ' + (p.bc2 || '') + ' ' + kidBcs(p).join(' ')).toLowerCase().includes(w))).slice(0, 8);
+    l.hidden = !hit.length; l.innerHTML = hit.map(p => '<button type="button" data-ivp="' + p.pid + '">' + zpic(p, 'iv-p') + '<span><b>' + esc(p.name) + '</b><small>' + esc(p.bc) + '</small></span></button>').join('');
+  }
+});
+$('#ivO').addEventListener('keydown', e => {
+  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); ivTryClose(); return }
+  if (e.key === 'Enter' && e.target.dataset.ivs != null) { e.preventDefault(); const b = e.target.parentNode.querySelector('[data-ivp]'); if (b) b.click() }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('iv-add')) { e.preventDefault(); e.target.querySelector('input').click() }
+  e.stopPropagation();
+});
+['dragover', 'drop'].forEach(k => $('#ivO').addEventListener(k, e => { e.preventDefault(); if (k === 'drop' && IV && IV.v !== 'read' && e.dataTransfer.files.length) ivRead(e.dataTransfer.files) }));
+
+/* ---------- the box in the table ---------- */
+function neSet(bc, v) {
+  const fr = RS === 'free', r = fr ? S.free[bc] : lastR(bc); if (!r) return; const it = fr ? fItem(bc) : items().find(x => x.bc === bc); if (!it) return;
+  delete r.ne; if (!fr && S.counts[bc]) S.counts[bc].rounds.forEach(x => { delete x.ne }); const auto = neOf(it, r).q; if (v !== auto) r.ne = v;   /* the same as the invoices: nothing typed */
+  ADJ.clear(); if (fr) cloudPutFree(bc); else cloudPut(bc); save();
+}
+$('#rTbl').addEventListener('change', e => {
+  const t = e.target; if (t.dataset.ne == null) return; neSet(t.dataset.ne, t.value.trim() === '' ? 0 : Math.max(0, Math.round((+t.value || 0) * 1000) / 1000));
+  setTimeout(() => { const f = document.activeElement, bc = f && f.dataset && f.dataset.ne; renderReport(1); if (bc != null) { const i = [...document.querySelectorAll('#rTbl [data-ne]')].find(x => x.dataset.ne === bc); if (i) { i.focus(); i.select() } } }, 0);
+});
+$('#rTbl').addEventListener('focusin', e => { if (e.target.dataset.ne != null) e.target.select() });
+$('#rTbl').addEventListener('keydown', e => { if (e.target.dataset.ne != null && e.key === 'Enter') { e.preventDefault(); e.target.blur() } });
+$('#rTbl').addEventListener('focusout', e => { if (e.target.dataset.ne != null) setTimeout(() => { if (neWait) renderReport() }, 30) });
 /* ---------- Report: Adjust in POS (counting while the shop sells) ---------- */
 let RV = 'res', AF = 'todo', mvBusy = false, mvTried = false;
 const AOPEN = new Set();
@@ -6033,7 +6386,7 @@ function adjView() {
   const ok = adjAvail();
   if (!ok) RV = 'res';
   if (ok && !MV && !mvTried) { mvTried = true; sget('posMoves').then(m => { if (m && m.br === S.settings.branch && !MV) { mvSet(m); if (tab === 'report') renderReport() } }) }
-  $('#rViewS').hidden = !ok; $('#mvBtn').hidden = !ok || RV === 'adj';
+  ivBtn(); $('#rViewS').hidden = !ok; $('#mvBtn').hidden = !ok || RV === 'adj';
   const todo = ok ? adjEntries().filter(e => { const pl = adjPlan(e); return pl && (pl.st === 'todo' || pl.st === 'wrong') }).length : 0;
   document.querySelectorAll('#rView [data-v]').forEach(b => { const on = b.dataset.v === RV; b.setAttribute('aria-checked', String(on)); b.setAttribute('aria-pressed', String(on)) });
   $('#rViewN').textContent = todo ? nf0(todo) : '';
@@ -6058,7 +6411,8 @@ async function hpExport() {
     await mvLoad();
     if (!MV || MV.to === t0) return;            /* the refresh did not work: mvLoad said why */
     const all = adjEntries().map(e => Object.assign({}, e, {pl: adjPlan(e)})).filter(x => x.pl && (x.pl.st === 'todo' || x.pl.st === 'wrong'));
-    if (!all.length) { toast('Nothing to adjust: every counted product matches the POS, or is done'); return }
+    const hold = adjEntries().filter(e => (adjPlan(e) || {}).st === 'hold').length, holdT = hold ? nf0(hold) + (hold === 1 ? ' product waits' : ' products wait') + ' for the invoice' : '';
+    if (!all.length) { toast(holdT || 'Nothing to adjust: every counted product matches the POS, or is done'); return }
     const rec = x => !x.fr && pendRec(x.it), chk = x => !!x.pl.check;
     const nRec = all.filter(rec).length, nChk = all.filter(chk).length, ready = all.filter(x => !rec(x) && !chk(x));
     let rows = all;
@@ -6079,7 +6433,7 @@ async function hpExport() {
     const d = new Date(MV.to), z = n => String(n).padStart(2, '0');
     saveFile('HangPopok stocktake ' + S.settings.branch.replace(/[^\w-]+/g, '') + (RS === 'free' ? ' Free count' : '') + ' ' + d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + ' ' + z(d.getHours()) + z(d.getMinutes()) + '.xlsx',
       XLSX.write(wb, {type: 'array', bookType: 'xlsx'}));
-    toast('HangPopok file ready · ' + nf0(rows.length) + (rows.length === 1 ? ' product' : ' products') + ' · POS stock at ' + hm(MV.at));
+    toast('HangPopok file ready · ' + nf0(rows.length) + (rows.length === 1 ? ' product' : ' products') + ' · POS stock at ' + hm(MV.at) + (holdT ? ' · ' + holdT : ''));
   } finally { hpBusy = false; adjView() }
 }
 async function mvLoad() {
@@ -6115,7 +6469,7 @@ const mvSign = q => (q > 0 ? '+' : q < 0 ? '−' : '') + nf0(Math.abs(q3(q)));
 function mvLine(g, bc, canTick) {
   const lab = g.k === 'A' ? 'Adjusted to <b>' + nf0(g.set) + '</b>' + (g.was != null ? ' <small>(HangPopok had ' + nf0(g.was) + ')</small>' : '') : '<b class="' + (g.q < 0 ? 'neg' : 'pos') + '">' + mvSign(g.q) + '</b> ' + MVK[g.k];
   const who = g.mine === false ? '<span class="ad-oth">other outlet</span>' : g.mine === null && g.k !== 'A' ? '<span class="ad-may">maybe other outlet</span>' : '';
-  const tick = canTick && g.k !== 'A' && g.mine !== false ? '<label class="ad-tk"><input type="checkbox" data-tk="' + esc(bc) + '|' + esc(g.d) + '"' + (g.tick ? ' checked' : '') + '>Before count</label>' : '';
+  const tick = canTick && g.k !== 'A' && g.mine !== false && !g.inv ? '<label class="ad-tk"><input type="checkbox" data-tk="' + esc(bc) + '|' + esc(g.d) + '"' + (g.tick ? ' checked' : '') + '>Before count</label>' : '';
   return '<div class="ad-mv' + (g.mine === false ? ' off' : '') + '"><span class="ad-mt">' + hm(g.t) + '</span><span class="ad-ml">' + lab + ' <small>' + esc(g.d) + (g.note ? ' · ' + esc(g.note) : '') + '</small>' + who + '</span>' + tick + '</div>';
 }
 /* every step of one product, in time order */
@@ -6129,7 +6483,7 @@ function adjTimeline(it, pl) {
   a.mv.filter(m => m.k !== 'S' && m.t <= a.tc && (!a.p1 ? m.t > a.ps.at : m.t > a.s0)).forEach(m => ev.push([m.t, MVK[m.k] + (m.mine === false ? ' (other outlet)' : ''), (m.k === 'A' ? 'to <b>' + nf0(m.set) + '</b>' : '<b>' + mvSign(m.q) + '</b>') + ' <small>' + esc(m.d) + '</small>', a.during.indexOf(m) >= 0 ? 'wn' : '']));
   if (a.r.zero) ev.push([a.tc, 'Display shelf finished: not found', 'counted <b>0</b>']);
   LK.forEach(k => { const l = a.r.loc[k]; if (own(l)) l.e.forEach(e => ev.push([e.t, 'Counted ' + PLACES[k].en, '<b>' + nf0(e.c * p + e.p) + '</b>' + (e.by ? ' <small>' + esc(e.by) + '</small>' : '')])) });
-  ev.push([a.tc + 1, 'Count time', 'POS <b>' + nf0(a.sc) + '</b> · counted <b>' + nf0(pl.tot) + '</b> · difference <b class="' + (pl.D < 0 ? 'neg' : pl.D > 0 ? 'pos' : '') + '">' + sgn(pl.D) + '</b>', 'key']);
+  ev.push([a.tc + 1, 'Count time', 'POS <b>' + nf0(a.sc) + '</b>' + (pl.ne.q ? ' · not entered yet <b>' + nf0(pl.ne.q) + '</b>' : '') + ' · counted <b>' + nf0(pl.tot) + '</b> · difference <b class="' + (pl.D < 0 ? 'neg' : pl.D > 0 ? 'pos' : '') + '">' + sgn(pl.D) + '</b>', 'key']);
   soldEv(sold(a.tc, a.nAt));
   pl.docs.forEach(g => ev.push([g.t, MVK[g.k] + (g.mine === false ? ' (other outlet)' : g.tick ? ' (before count)' : ''), (g.k === 'A' ? 'to <b>' + nf0(g.set) + '</b>' : '<b>' + mvSign(g.q) + '</b>') + ' <small>' + esc(g.d) + '</small>']));
   ev.push([a.nAt + 1, 'POS now', '<b>' + nf0(a.N) + '</b>' + (pl.adj ? '' : ' → set POS to <b>' + nf0(pl.set) + '</b>'), 'key']);
@@ -6148,24 +6502,24 @@ function renderAdj() {
     return;
   }
   const n = {todo: 0, done: 0, none: 0, all: all.length};
-  all.forEach(x => { const s = x.pl.st; if (s === 'todo' || s === 'wrong' || s === 'wait') n.todo++; else if (s === 'done') n.done++; else n.none++ });
+  all.forEach(x => { const s = x.pl.st; if (s === 'todo' || s === 'wrong' || s === 'wait' || s === 'hold') n.todo++; else if (s === 'done') n.done++; else n.none++ });
   if (!n[AF] && AF !== 'all') AF = n.todo ? 'todo' : 'all';
-  const show = all.filter(x => (AF === 'all' || (AF === 'todo' ? ['todo', 'wrong', 'wait'].indexOf(x.pl.st) >= 0 : AF === 'done' ? x.pl.st === 'done' : x.pl.st === 'none')) && qHit(x.it))
+  const show = all.filter(x => (AF === 'all' || (AF === 'todo' ? ['todo', 'wrong', 'wait', 'hold'].indexOf(x.pl.st) >= 0 : AF === 'done' ? x.pl.st === 'done' : x.pl.st === 'none')) && qHit(x.it))
     .sort((x, y) => (y.pl.st === 'wrong') - (x.pl.st === 'wrong') || Math.abs(y.pl.D) - Math.abs(x.pl.D));
   const F = [['todo', 'To adjust', n.todo], ['done', 'Done', n.done], ['none', 'No difference', n.none], ['all', 'All counted', n.all]];
   const filt = '<div class="ad-f" role="group" aria-label="Show">' + F.map(f => '<button type="button" data-af="' + f[0] + '" aria-pressed="' + (AF === f[0]) + '">' + f[1] + '<em>' + nf0(f[2]) + '</em></button>').join('') + '</div>';
   const th = '<thead><tr><th class="pn">Product</th><th class="n">Counted</th><th class="n">System at count</th><th class="n">Difference</th><th>Since the count</th><th class="n">POS now</th><th class="n ad-sh">Set POS to</th></tr></thead>';
   const body = show.map(x => {
     const it = x.it, pl = x.pl, a = pl.a, p = ppcOf(it), open = AOPEN.has(it.bc);
-    const pill = pl.st === 'wait' ? '<span class="wr-pill prog"><i></i>Counted after the last refresh</span>' : pl.st === 'done' ? wrPill('Done') : pl.st === 'wrong' ? '<span class="wr-pill bad"><i></i>Adjusted ' + nf0(pl.adj.set) + ', expected ' + nf0(pl.exp) + '</span>' : pl.st === 'none' ? '<span class="wr-pill good"><i></i>No difference</span>' : '<span class="wr-pill warn"><i></i>To adjust</span>';
+    const pill = pl.st === 'hold' ? '<span class="wr-pill prog"><svg class="i"><use href="#i-clock"/></svg>Wait for the invoice</span>' : pl.st === 'wait' ? '<span class="wr-pill prog"><i></i>Counted after the last refresh</span>' : pl.st === 'done' ? wrPill('Done') : pl.st === 'wrong' ? '<span class="wr-pill bad"><i></i>' + (pl.ne.q ? 'POS ' + nf0(a.N) + ', expected ' + nf0(pl.set) : 'Adjusted ' + nf0(pl.adj.set) + ', expected ' + nf0(pl.exp)) + '</span>' : pl.st === 'none' ? '<span class="wr-pill good"><i></i>No difference</span>' : '<span class="wr-pill warn"><i></i>To adjust</span>';
     const chk = (pl.check && pl.st !== 'done' ? '<span class="wr-pill ad-chk"><i></i>Check</span>' : '') + (pl.st !== 'done' && !x.fr && pendRec(it) ? wrPill('Recount') : '');
-    const set = pl.st === 'wait' ? '<b class="ad-no">Refresh</b>' : pl.st === 'done' ? '<b class="ad-ok">✓ ' + nf0(pl.adj.set) + '</b><small>' + hm(pl.adj.t) + ' · ' + esc(pl.adj.d) + '</small>' : pl.st === 'wrong' ? '<b class="ad-bad">' + nf0(pl.fix != null ? pl.fix : pl.exp) + '</b><small>type this now · set ' + nf0(pl.adj.set) + ' at ' + hm(pl.adj.t) + '</small>' : '<b class="ad-set">' + nf0(pl.set) + '</b>';
+    const set = pl.st === 'hold' ? '<b class="ad-no">–</b>' : pl.st === 'wait' ? '<b class="ad-no">Refresh</b>' : pl.st === 'done' ? '<b class="ad-ok">✓ ' + nf0(pl.adj.set) + '</b><small>' + hm(pl.adj.t) + ' · ' + esc(pl.adj.d) + '</small>' : pl.st === 'wrong' ? '<b class="ad-bad">' + nf0(pl.fix != null ? pl.fix : pl.exp) + '</b><small>type this now · set ' + nf0(pl.adj.set) + ' at ' + hm(pl.adj.t) + '</small>' : '<b class="ad-set">' + nf0(pl.set) + '</b>';
     const docs = a.N == null ? '<span class="ad-no">Press Refresh stock &amp; sales</span>' : '<div class="ad-mv ad-sold"><span class="ad-mt"></span><span class="ad-ml"><b class="' + (a.sold2 ? 'neg' : '') + '">' + (a.sold2 ? '−' + nf0(a.sold2) : '0') + '</b> Sold</span></div>' + pl.docs.sort((g, h) => g.t - h.t).map(g => mvLine(g, it.bc, !a.r.zero)).join('');
     const warn = (a.during && a.during.length ? '<div class="ad-w">' + a.during.map(m => mvSign(m.q) + ' ' + MVK[m.k].toLowerCase() + ' at ' + hm(m.t) + ' (' + esc(m.d) + ')').join(', ') + ' while counting: check</div>' : '') +
       (a.ok23 === false ? '<div class="ad-w">The POS stock does not add up with its documents: check before typing</div>' : '');
     return '<tr class="ad-row' + (open ? ' open' : '') + '" data-bc="' + esc(it.bc) + '"><td class="pn" data-l="Product"><div class="wr-pc">' + zpic(it, 'wr-pic') + '<div class="wr-pn"><b title="' + esc(nm(it)) + '">' + esc(nm(it)) + '</b><span class="wr-bc">' + esc(it.bc) + (p > 1 ? '<i>1 ctn = ' + p + ' pcs</i>' : '') + '</span>' + (a.N == null ? '' : '<button type="button" class="ad-more" data-tl aria-expanded="' + open + '">' + (open ? 'Hide steps' : 'Show steps') + '</button>') + '</div></div></td>' +
       '<td class="n" data-l="Counted"><b>' + nf0(x.tot) + '</b><small>' + hm(a.tc) + '</small></td>' +
-      '<td class="n" data-l="System at count"><b>' + nf0(a.sc) + '</b>' + (a.p1 ? '<small>' + nf0(a.sys0) + ' at ' + hm(a.s0) + (a.sold1 ? ' · sold ' + nf0(a.sold1) : '') + '</small>' : '') + '</td>' +
+      '<td class="n" data-l="System at count"><b>' + nf0(a.sc) + '</b>' + (pl.ne.q ? '<small class="ad-ne">+' + nf0(pl.ne.q) + ' not entered yet</small>' : '') + (a.p1 ? '<small>' + nf0(a.sys0) + ' at ' + hm(a.s0) + (a.sold1 ? ' · sold ' + nf0(a.sold1) : '') + '</small>' : '') + '</td>' +
       '<td class="n ' + (pl.D < 0 ? 'neg' : pl.D > 0 ? 'pos' : 'zero') + '" data-l="Difference"><b>' + sgn(pl.D) + '</b></td>' +
       '<td class="ad-mvc" data-l="Since the count">' + docs + warn + '</td>' +
       '<td class="n" data-l="POS now">' + (a.N == null ? dash : '<b>' + nf0(a.N) + '</b><small>' + hm(a.nAt) + '</small>') + '</td>' +
