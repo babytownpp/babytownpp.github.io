@@ -517,7 +517,7 @@ body.modal #undo{bottom:auto;top:calc(12px + env(safe-area-inset-top));transform
 <div class="login" id="login"><div><img src="img/bunny.png" alt=""><h2>Shop · Baby Town</h2><p id="lgMsg">Checking your sign-in…</p><a class="btn pri" id="lgHome" href="index.html" hidden>Back to Home</a></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="undo" role="status" aria-live="polite"></div>
-<script src="lib/menu-fold.js?v=1"></script>
+<script src="lib/menu-fold.js?v=2"></script>
 <script src="lib/firebase-app-compat.js"></script>
 <script>window.firebase || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"><\/script>')</script>
 <script src="lib/firebase-auth-compat.js"></script>
@@ -624,7 +624,7 @@ function setMain(h) { const m = $('#main'); if (m._tab === tab) KP.patch(m, h); 
 const ic2 = (n, s) => ic(n, s);
 const TABS = [['low', 'box', ['app.shop']], ['week', 'list', ['sh.approve', 'sh.req']], ['urg', 'alert', ['sh.req']], ['dlv', 'truck', ['sh.dlv']], ['exp', 'clock', ['sh.exp']], ['ask', 'user', ['sh.ask']]];
 /* the Store Manager has Urgent requests as its own page; staff see their requests on the Urgent tab */
-const tabs = () => TABS.filter(t => t[2].some(can) && (t[0] !== 'urg' || can('sh.approve')));
+const tabs = () => TABS.filter(t => !SHOP_OFF.has(t[0]) && t[2].some(can) && (t[0] !== 'urg' || can('sh.approve')));
 /* the weekly list is for the Store Manager; staff only see their urgent requests on that tab */
 const tabN = t => T(t === 'urg' ? 'urgentTitle' : t === 'week' && !can('sh.approve') ? 'tabUrg' : t);
 
