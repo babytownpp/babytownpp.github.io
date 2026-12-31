@@ -957,6 +957,7 @@ tr.frT .pc .x{flex:none;margin-left:auto}tr.frT .xt.pr{cursor:default}.sumr smal
 <script>(window.firebase && firebase.auth) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"><\/script>')</script>
 <script src="lib/firebase-firestore-compat.js"></script>
 <script>(window.firebase && firebase.firestore) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"><\/script>')</script>
+<script src="lib/keep-place.js?v=1"></script>
 <script src="lib/order-core.js?v=7"></script>
 <script src="lib/promo-core.js?v=2"></script>
 <script>
@@ -2267,9 +2268,9 @@ function route() {
 window.addEventListener('hashchange', route);
 let rT = 0;
 const later = () => { clearTimeout(rT); rT = setTimeout(render, 90) };
-function render() {
-  if (!ME) return;
-  if (tab === 'suggest') { const a = document.activeElement; if (a && a.matches && a.matches('#sTbl [data-q]')) { const p = a.closest('tr').dataset.p; renderSuggest(); const n = $('#sTbl tr[data-p="' + p + '"] [data-q]'); if (n) n.focus() } else renderSuggest() }
+function render() { if (ME) KP.hold(draw) }   /* the list does not jump to the top when new data comes (lib/keep-place.js) */
+function draw() {
+  if (tab === 'suggest') { const a = document.activeElement; if (a && a.matches && a.matches('#sTbl [data-q]')) { const p = a.closest('tr').dataset.p; renderSuggest(); const n = $('#sTbl tr[data-p="' + p + '"] [data-q]'); if (n) n.focus({preventScroll: true}) } else renderSuggest() }
   else if (tab === 'orders') renderOrders(); else if (tab === 'req') renderReq(); else renderRules();
   if (tab !== 'suggest') renderBar();
 }

@@ -479,6 +479,7 @@ body.modal .toast:not(.on){transition:none}
 <script>(window.firebase && firebase.auth) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"><\/script>')</script>
 <script src="lib/firebase-firestore-compat.js"></script>
 <script>(window.firebase && firebase.firestore) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"><\/script>')</script>
+<script src="lib/keep-place.js?v=1"></script>
 <script src="lib/order-core.js?v=7"></script>
 <script>
 'use strict';
@@ -533,7 +534,7 @@ let tab = 'take', mineId = '', JOBS = new Map(), jobsOk = false, prodLive = fals
 const TF = {g: '', q: '', st: 'todo', d: today(), n: 30}, UF = {st: 'taken', g: '', q: '', n: 12}, RF = {d: today(), st: 'run'};
 const TABS = [['take', 'cam', 'ph.take'], ['up', 'up', 'ph.up'], ['rep', 'chart', 'ph.rep']];
 const tabs = () => TABS.filter(t => can('app.photo') && can(t[2]));
-let rT = 0; const later = () => { clearTimeout(rT); rT = setTimeout(render, 90) };
+let rT = 0; const later = () => { clearTimeout(rT); rT = setTimeout(() => KP.busy() ? later() : render(), 90) };
 const shard = pid => 's' + String(Math.abs(+pid || 0) % SHARDS).padStart(2, '0');
 
 /* ---------- the status of a product ---------- */
@@ -644,12 +645,12 @@ window.addEventListener('hashchange', route);
 function render() {
   if (!ME) return; renderTop(); document.title = T(tab) + ' · Photos · Baby Town';
   const fo = document.activeElement, fid = fo && fo.id && $('#main').contains(fo) && fo.tagName === 'INPUT' ? fo.id : '', fs = fid && fo.type === 'text' ? fo.selectionStart : 0;
-  if (!tabs().length) $('#main').innerHTML = empH('lock', 'Your privilege does not open any page here. Ask a General Manager.');
+  KP.hold(() => { if (!tabs().length) $('#main').innerHTML = empH('lock', 'Your privilege does not open any page here. Ask a General Manager.');
   else if (X.err && !X.prods) $('#main').innerHTML = empH('warn', esc(X.err));
   else if (!X.prods || !jobsOk) $('#main').innerHTML = empH('rec', T('loading'));
-  else if (tab === 'take') renderTake(); else if (tab === 'up') renderUp(); else renderRep();
+  else if (tab === 'take') renderTake(); else if (tab === 'up') renderUp(); else renderRep() });   /* the list does not jump to the top (lib/keep-place.js) */
   /* typing in a search box keeps going after the page is drawn again */
-  const f2 = fid && $('#' + fid); if (f2 && f2 !== document.activeElement) { f2.focus(); if (f2.type === 'text') try { f2.setSelectionRange(fs, fs) } catch (e) {} }
+  const f2 = fid && $('#' + fid); if (f2 && f2 !== document.activeElement) { f2.focus({preventScroll: true}); if (f2.type === 'text') try { f2.setSelectionRange(fs, fs) } catch (e) {} }
 }
 
 /* ---------- every screen: filters on the left (on top on phones), title and summary cards on top, like Cycle count and Scheme ---------- */

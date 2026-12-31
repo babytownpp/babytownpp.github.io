@@ -3158,6 +3158,7 @@ input[type=checkbox],input[type=radio]{accent-color:#344054}
 
 <!-- libraries: the copies in lib/ first, the internet only if they are missing -->
 <script src="lib/menu-fold.js?v=1"></script>
+<script src="lib/keep-place.js?v=1"></script>
 <script src="lib/xlsx-js-style.bundle.js"></script>
 <script>window.XLSX || document.write('<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"><\/script>')</script>
 <script src="lib/jszip.min.js"></script>
@@ -5219,7 +5220,7 @@ function renderPos() {
     : '<button type="button" class="cl-empty" data-pact="new"' + dis + '><svg class="i"><use href="#i-fplus"/></svg><b>No saved plans yet</b><span>Press here to make one for groups you count together.</span></button>';
 }
 
-function renderAll() { if (RP) { rpRender(); return } renderHead(); if (tab === 'scan') renderScan(); if (tab === 'report') renderReport(); if (tab === 'setup') renderSetup() }
+function renderAll() { if (RP) { rpRender(); return } renderHead(); if (tab === 'scan') renderScan(); if (tab === 'report') renderReport(); if (tab === 'setup') KP.hold(renderSetup) }
 
 function fillBranches(list) {
   const sel = $('#setBranch'), cur = S.settings.branch;
