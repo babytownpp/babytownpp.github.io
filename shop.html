@@ -524,6 +524,7 @@ body.modal #undo{bottom:auto;top:calc(12px + env(safe-area-inset-top));transform
 <script>(window.firebase && firebase.auth) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"><\/script>')</script>
 <script src="lib/firebase-firestore-compat.js"></script>
 <script>(window.firebase && firebase.firestore) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"><\/script>')</script>
+<script src="lib/keep-place.js?v=1"></script>
 <script src="lib/order-core.js?v=7"></script>
 <script src="lib/promo-core.js?v=2"></script>
 <script>
@@ -616,7 +617,10 @@ let REC = null, recUn = null, pdaList = [];
 const recOf = pid => REC && REC.j ? REC.j[pid] || null : null;
 const grpOf = r => r.it.group || T('noGroup');
 function dirty() { ROWS = null; LINES = null }
-let rT = 0; const later = () => { clearTimeout(rT); rT = setTimeout(render, 90) };
+let rT = 0; /* new data is drawn when the finger is off the screen and the page stands still */
+const later = () => { clearTimeout(rT); rT = setTimeout(() => KP.busy() ? later() : render(), 90) };
+/* one page is drawn: only what changed is replaced, so the list does not move (lib/keep-place.js) */
+function setMain(h) { const m = $('#main'); if (m._tab === tab) KP.patch(m, h); else { m.innerHTML = h; m._tab = tab } }
 const ic2 = (n, s) => ic(n, s);
 const TABS = [['low', 'box', ['app.shop']], ['week', 'list', ['sh.approve', 'sh.req']], ['urg', 'alert', ['sh.req']], ['dlv', 'truck', ['sh.dlv']], ['exp', 'clock', ['sh.exp']], ['ask', 'user', ['sh.ask']]];
 /* the Store Manager has Urgent requests as its own page; staff see their requests on the Urgent tab */
@@ -627,6 +631,14 @@ const tabN = t => T(t === 'urg' ? 'urgentTitle' : t === 'week' && !can('sh.appro
 /* ---------- dialogs ---------- */
 /* popups: a ✕ button closes them, and so does the phone's Back button (a history step is added while a popup is open) */
 let bxBack = false;
+try { history.scrollRestoration = 'manual' } catch (e) {}   /* closing a popup is a step back: the list stays where it is now */
+/* the order window goes from product to product (OP: the first and the last one): when it closes, the list shows the last one */
+let OP = null;
+function seeP(pid) {
+  const row = () => document.querySelector('#main [data-p="' + pid + '"],#main [data-lp="' + pid + '"]');
+  if (tab === 'low' && !row()) { const i = (lowList() || []).findIndex(r => r.pid === pid); if (i < LF.n) return; LF.n = 40 + 60 * Math.ceil((i - 39) / 60); KP.hold(renderLow) }
+  KP.show(row());
+}
 const bxPush = () => { try { history.pushState({bx: 1}, '') } catch (e) {} };   /* some embedded views do not allow history steps: then only Back is skipped */
 function box(h) {
   const was = !$('#dlg').hidden;
@@ -636,8 +648,9 @@ function box(h) {
   if (!was && !(history.state && history.state.bx)) bxPush();
 }
 function closeBox(fromBack) {
-  const was = !$('#dlg').hidden;
+  const was = !$('#dlg').hidden, o = OP; OP = null;
   $('#dlg').hidden = true; $('#dlg').innerHTML = ''; document.body.classList.remove('modal');
+  if (was && o && o.a !== o.b) seeP(o.b);
   if (was && !fromBack && history.state && history.state.bx) { bxBack = true; history.back() }
 }
 window.addEventListener('popstate', () => {
@@ -730,9 +743,9 @@ function render() {
   if (!ME) return; renderTop();
   document.title = tabN(tab) + ' · Shop · Baby Town';
   const fo = document.activeElement, fid = fo && fo.id && $('#main').contains(fo) && fo.tagName === 'INPUT' ? fo.id : '', fs = fid ? fo.selectionStart : 0, fv = /^l[nq]_/.test(fid) ? fo.value : null;
-  if (tab === 'low') renderLow(); else if (tab === 'week') renderWeek(); else if (tab === 'urg') renderUrg(); else if (tab === 'dlv') renderDlv(); else if (tab === 'exp') renderExp(); else renderAsk();
+  KP.hold(() => { if (tab === 'low') renderLow(); else if (tab === 'week') renderWeek(); else if (tab === 'urg') renderUrg(); else if (tab === 'dlv') renderDlv(); else if (tab === 'exp') renderExp(); else renderAsk() });
   /* typing in a search box keeps going after the page is drawn again */
-  const f2 = fid && $('#' + fid); if (f2 && f2 !== document.activeElement) { if (fv != null) f2.value = fv; f2.focus(); try { f2.setSelectionRange(fs, fs) } catch (e) {} }
+  const f2 = fid && $('#' + fid); if (f2 && f2 !== document.activeElement) { if (fv != null) f2.value = fv; f2.focus({preventScroll: true}); try { f2.setSelectionRange(fs, fs) } catch (e) {} }
 }
 
 /* ---------- every screen: filters on the left (on top on phones), title and summary cards on top, like Cycle count and Scheme ---------- */
@@ -803,11 +816,11 @@ function lowList() {
 function renderLow() {
   if (LF.st === 'stop' && (!isGM() || rows() && !rows().some(r => r.stop))) LF.st = 'none';
   const R = rows(), L = lowList(), cnt = k => R ? k === 'stop' ? R.filter(r => r.stop && spOk(r)).length : (k === 'none' ? noneR() : R).filter(r => r.st !== 'skip' && spOk(r) && (k === 'out' ? r.s <= 0 && r.q90 > 0 : k === 'all' ? r.st !== 'dead' || r.s > 0 : r.st === k)).length : 0, foc = document.activeElement && document.activeElement.id === 'lQ';
-  if (!$('#lQ')) $('#main').innerHTML = layH(fsH(T('searchH'), '<div class="qrw"><label class="qs">' + ic('search') + '<input type="search" id="lQ" autocomplete="off" enterkeyhint="search"></label>' + (canScan() ? '<button type="button" class="scb" id="lScan" aria-label="' + esc(T('scanT')) + '">' + ic('scan') + '<span></span></button>' : '') + '</div>', 'fq fqb') +
+  if (!$('#lQ')) setMain(layH(fsH(T('searchH'), '<div class="qrw"><label class="qs">' + ic('search') + '<input type="search" id="lQ" autocomplete="off" enterkeyhint="search"></label>' + (canScan() ? '<button type="button" class="scb" id="lScan" aria-label="' + esc(T('scanT')) + '">' + ic('scan') + '<span></span></button>' : '') + '</div>', 'fq fqb') +
       '<button type="button" class="fbtn" id="fBtn">' + ic('set') + '<span id="fBt"></span><em id="fN"></em></button>' + fsH(T('status'), '<div class="sl" id="lC"></div>') +
       '<div class="fmw"><div class="fmh"><b id="fHt"></b><button type="button" class="mb" data-fx aria-label="' + esc(T('close')) + '">' + ic('x') + '</button></div><div class="fmb">' + fsH(T('supH'), '<div class="sl" id="lSl"></div>') + fsH(T('sortBy'), '<div class="sl" id="lOl"></div>', 'fso') + fsH(T('category'), '<div class="sl sc" id="lGl"></div>') +
       '</div><div class="fmf"><button type="button" class="btn" id="fClr">' + T('clear') + '</button><button type="button" class="btn pri" data-fx id="fGo"></button></div></div>',
-      '<div id="lHd"></div><div id="lHero"></div><div id="lN"></div><div id="lCnt"></div><div class="list" id="lL"></div>', 'lowp');
+      '<div id="lHd"></div><div id="lHero"></div><div id="lN"></div><div id="lCnt"></div><div class="list" id="lL"></div>', 'lowp'));
   $('#lQ').placeholder = T(canScan() && innerWidth <= 600 ? 'searchH' : 'search'); if ($('#lScan')) $('#lScan span').textContent = T('scan'); if (!foc) $('#lQ').value = LF.q;
   const nF = (LF.sp ? 1 : 0) + (LF.g ? 1 : 0); $('#fBt').textContent = $('#fHt').textContent = T('filterH'); $('#fN').textContent = nF || ''; $('#fClr').disabled = !nF && LF.o !== 'cat'; $('#fGo').textContent = !L ? T('showProds') : LANG === 'km' ? 'បង្ហាញទំនិញ ' + nf(L.length) : 'Show ' + nf(L.length) + (L.length === 1 ? ' product' : ' products');
   const B = lowList.base || [], cn = {}; B.forEach(r => { const g = grpOf(r); cn[g] = (cn[g] || 0) + 1 }); if (LF.g && !cn[LF.g]) cn[LF.g] = 0;
@@ -829,15 +842,15 @@ function renderLow() {
   const show = L.slice(0, LF.n), rq = can('sh.req') || canStart();
   const gm = isGM();
   const more = L.length > show.length ? '<button type="button" class="btn more" id="lMore">' + T('more') + ' (' + nf(L.length - show.length) + ')</button>' : '';
-  if (lowNar()) { $('#lL').innerHTML = '<div class="tw lwl">' + show.map(r => lowC(r, rq, gm)).join('') + '</div>' + more; return }
-  $('#lL').innerHTML = tblH([[T('prodsH')], gm ? [T('stock'), 'n'] : null, [T('thSells'), 'n'], [T('top'), 'n'], gm ? [T('thDays'), 'n'] : null, [T('status')], [T('sug'), 'n'], ['']].filter(Boolean),
+  if (lowNar()) { KP.patch($('#lL'), '<div class="tw lwl">' + show.map(r => lowC(r, rq, gm)).join('') + '</div>' + more); return }
+  KP.patch($('#lL'), tblH([[T('prodsH')], gm ? [T('stock'), 'n'] : null, [T('thSells'), 'n'], [T('top'), 'n'], gm ? [T('thDays'), 'n'] : null, [T('status')], [T('sug'), 'n'], ['']].filter(Boolean),
     show.map(r => '<tr data-p="' + r.pid + '"><td>' + pcH(r.it, esc(r.it.bc) + (r.pack > 1 ? ' · 1 ' + T('ctn') + ' = ' + r.pack + ' ' + T('pcs') : ''), (gm ? '' : comingH(r)) + noneH(r) + noH(r)) + '</td>' +
       (gm ? '<td class="n"><b class="' + (r.s <= 0 ? 'red' : '') + '">' + nf(r.s) + '</b>' + comingH(r) + '</td>' : '') + '<td class="n">' + n2(r.ads) + '</td><td class="n">' + (r.top ? nf(r.top) : '–') + '</td>' + (gm ? '<td class="n"><b>' + (r.days == null ? '–' : r.days >= 999 ? '999+' : n1(r.days)) + '</b></td>' : '') +
-      '<td><div class="tags">' + tagsH(r) + '</div></td><td class="n"><b>' + (r.sug > 0 ? ctnTx(r, r.sug) : '–') + '</b></td><td class="ac">' + (rq && !r.stop ? '<button type="button" class="btn ' + (r.sug > 0 ? 'pri' : '') + '" data-rq>' + T('orderO') + '</button>' : '') + stoB(r, gm) + '</td></tr>')) + more;
+      '<td><div class="tags">' + tagsH(r) + '</div></td><td class="n"><b>' + (r.sug > 0 ? ctnTx(r, r.sug) : '–') + '</b></td><td class="ac">' + (rq && !r.stop ? '<button type="button" class="btn ' + (r.sug > 0 ? 'pri' : '') + '" data-rq>' + T('orderO') + '</button>' : '') + stoB(r, gm) + '</td></tr>')) + more);
 }
 /* a narrow list (phone, small window) shows short cards, a wide one the table. The width is the same as for the other tables */
 let lowW = null; const lowNar = () => (lowW = $('#lL').clientWidth <= 840);
-window.addEventListener('resize', () => { if (tab === 'low' && $('#lL') && lowW !== null && lowW !== ($('#lL').clientWidth <= 840)) renderLow() });
+window.addEventListener('resize', () => { if (tab === 'low' && $('#lL') && lowW !== null && lowW !== ($('#lL').clientWidth <= 840)) KP.hold(renderLow) });
 /* one product: what it is, why it is here, and how many to order. Stock and days left only for the General Manager */
 /* General Manager: stop ordering a product at this shop only, or order it again. In the list only in the last two tabs, else in the window of the product */
 const stoB = (r, gm) => !gm ? '' : r.stop ? '<button type="button" class="btn" data-sto="0">' + T('againB') + '</button>' : r.st === 'none' && LF.st === 'none' && !LF.q ? '<button type="button" class="btn stx" data-sto="1">' + ic('ban', 16) + T('stopB') + '</button>' : '';
@@ -866,7 +879,7 @@ $('#main').addEventListener('click', e => {
   const sp = e.target.closest('#lSl [data-sp]'); if (sp) { LF.sp = sp.dataset.sp; lsS('bt_shop_sup', LF.sp); LF.n = 40; return renderLow() }
   const g = e.target.closest('#lGl [data-g]'); if (g) { LF.g = g.dataset.g; lsS('bt_shop_grp', LF.g); LF.n = 40; return renderLow() }
   const so = e.target.closest('#lOl [data-o]'); if (so) { LF.o = so.dataset.o; lsS('bt_shop_sort', LF.o); LF.n = 40; return renderLow() }
-  if (e.target.closest('#lMore')) { LF.n += 60; return renderLow() }
+  if (e.target.closest('#lMore')) { LF.n += 60; return KP.hold(renderLow) }
   if (e.target.closest('#lScan')) { lastC = ''; return void openScan() }
   /* phones: the Filter button opens category and sort as a sheet from the bottom */
   const fp = e.target.closest('.fp');
@@ -953,6 +966,7 @@ function openProd(pid, focus, scan) {
     '<div class="odc"><div class="odh"><b>' + T('weeks') + '</b></div><div class="od4">' + [3, 2, 1, 0].map(i => { const x = v ? +v[11 + i] || 0 : 0; return '<div><small>' + wk(i) + '</small><b>' + (v ? nf(v[7 + i]) : '–') + '</b>' + (REC && REC.out && REC.out[i] && x > 0 ? '<span>' + T('outP') + ' ' + n1(x) + '%</span>' : '') + '</div>' }).join('') + '</div></div>' : '<div class="hint">' + T('noRecent') + '</div>';
   const dl = [[T('priceL'), 'P', +r.it.price ? usd(r.it.price) : '–'], [T('packL'), 'PK', nf(k)], [T('sizeL'), '', esc(sz)], [T('ioL'), 'Io', nf(Io)], gm ? [T('iL'), 'I', nf(I), I <= 0 ? 'red' : ''] : null, gm ? [T('fL'), 'F', nf(F)] : null, [T('mL'), 'M', nf(M)], [T('gL'), 'F+M−I', (G < 0 ? '−' : '') + nf(Math.abs(G))]].filter(Boolean);
   const inp = canList || canUrg, sug = r.sug > 0 ? r.sug : 0, w9 = wayOf(pid);
+  const op0 = !$('#dlg').hidden && OP && OP.a;
   box('<form id="oF" class="od"><div class="odt">' + picH(r.it) + '<b>' + esc(r.it.name) + '</b></div><div class="ods"><div class="hint">' + esc(r.it.bc || '') + (k > 1 ? ' · 1 ' + T('ctn') + ' = ' + k + ' ' + T('pcs') : '') + '</div><div class="tags">' + tags + '</div>' + noneH(r) + '</div>' + (r.stop ? '' : needH(r, w9)) +
     (inp ? '<div class="odq">' + (sug ? '<button type="button" class="odu" data-use><span>' + T('sug') + ' <b>' + nf(sug) + ' ' + T('pcs') + '</b>' + (k > 1 ? ' · ' + n1(sug / k) + ' ' + T('ctn') : '') + '</span><em>' + T('useS') + '</em></button>' : '') +
       '<div class="stp"><button type="button" data-st="-1" aria-label="−">−</button><input name="q" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="' + esc(T('qty')) + '" value="' + o0 + '"><button type="button" data-st="1" aria-label="+">+</button></div><div class="odk"></div></div>' : '') +
@@ -965,7 +979,7 @@ function openProd(pid, focus, scan) {
     (scan ? '<div class="odb sc2">' + (canList ? '<button type="button" class="btn" data-sa>' + ic('scan', 20) + T('scan') + '</button><button class="btn pri">' + T('svS') + '</button>' : '<button type="button" class="btn" data-close>' + T('close') + '</button><button type="button" class="btn pri" data-sa>' + ic('scan', 20) + T('scanN') + '</button>') + '</div></form>' :
     '<div class="odb"><button type="button" class="btn ar" data-pv aria-label="' + esc(T('prev')) + '"' + (pv == null ? ' disabled' : '') + '>‹</button><span>' + (ix >= 0 ? nf(ix + 1) + ' / ' + nf(seq.length) : '') + '</span><button type="button" class="btn ar" data-nx aria-label="' + esc(T('nextP')) + '"' + (nx == null ? ' disabled' : '') + '>›</button>' +
     (canList ? '<button class="btn pri">' + T(nx == null ? 'save' : 'svN') + '</button>' : '<button type="button" class="btn" data-close>' + T('close') + '</button>') + '</div></form>'));
-  const f = $('#oF'); $('#dlg .shb').scrollTop = 0;
+  const f = $('#oF'); $('#dlg .shb').scrollTop = 0; OP = scan ? null : {a: op0 || pid, b: pid};
   /* the keyboard opens by itself on a computer, or when the last product was typed too; else the whole window stays in view */
   let kb = false; const put = n => { f.q.value = n > 0 ? n : ''; show() }, num = () => Math.max(0, Math.round(+f.q.value || 0));
   const show = () => { const n = num(), c = Math.floor(n / k), x = n - c * k, u = f.querySelector('.odu'); f.querySelector('.odk').textContent = k > 1 && n > 0 ? '= ' + (c ? nf(c) + ' ' + T('ctn') : '') + (c && x ? ' + ' : '') + (x ? nf(x) + ' ' + T('pcs') : '') : T('pcsN'); if (u) { u.classList.toggle('on', n === sug); u.querySelector('em').textContent = n === sug ? '✓' : T('useS') } };
@@ -1118,7 +1132,7 @@ function reqT(f) {
   const L = REQ.filter(q => q.br === OUT && Date.now() - q.at < 60 * 864e5 && (!f || f(q))).sort((a, b) => b.at - a.at);
   if (!L.length) return '<div class="list"><div class="emp" style="padding:16px">' + T('nothing') + '</div></div>';
   return tblH([[T('prodsH')], [T('thPcs'), 'n'], [T('thBy')], [T('status')], [T('thNote')], ['']], L.map(q => { const it = X.byId.get(q.pid) || {name: q.name, bc: q.bc, pid: q.pid}, cls = q.st === 'yes' || q.st === 'done' ? 'ok' : q.st === 'no' ? 'now' : q.st === 'seen' ? 'way' : 'mut';
-    return '<tr><td>' + pcH({name: it.name || q.name, img: it.img, pid: it.pid}, esc(q.bc || '')) + '</td><td class="n"><b>' + nf(q.q) + '</b></td><td>' + esc(q.by || '') + '<div class="hint">' + at(q.at) + '</div></td>' +
+    return '<tr data-k="' + esc(q.id) + '"><td>' + pcH({name: it.name || q.name, img: it.img, pid: it.pid}, esc(q.bc || '')) + '</td><td class="n"><b>' + nf(q.q) + '</b></td><td>' + esc(q.by || '') + '<div class="hint">' + at(q.at) + '</div></td>' +
       '<td><span class="tg ' + cls + '"><i></i>' + T('st_' + q.st) + (q.ono ? ' · ' + esc(q.ono) : '') + '</span></td><td class="wr">' + (q.note ? '“' + esc(q.note) + '”' : '') + (q.why ? '<div class="hint"><b>' + T('answer') + ':</b> ' + esc(q.why) + '</div>' : '') + (!q.note && !q.why ? '–' : '') + '</td>' +
       '<td class="ac">' + (q.st === 'new' && (q.byId ? q.byId === mineId : q.by === ME.name) ? '<button type="button" class="btn dang" data-cx="' + q.id + '">' + T('cancelReq') + '</button>' : '') + '</td></tr>' }));
 }
@@ -1154,17 +1168,17 @@ function renderWeek() {
   const add = c => '<a class="' + c + '" href="#low">' + ic('plus', 16) + T('addProds') + '</a>', open = !L || ed;
   if (A.length) h += '<div class="lh"><h3>' + T('prodsH') + '<em>' + nf(show.length) + ' · ' + nf(pcs) + ' ' + T('pcs') + '</em></h3><div class="wkr">' + (ed ? add('lkb') : '') + (ed && Ls.length ? '<button type="button" class="lkb dang" id="wClear">' + ic('trash', 16) + T('clearList') + '</button>' : '') + (canReopen(L) ? '<button type="button" class="lkb" id="wReopen">' + ic('undo', 16) + T('reopen') + '</button>' : '') + '</div></div><div class="tw wkl">' + show.map(x => lineC(L, x.l, ed, x.S)).join('') + '</div>';
   else h += '<div class="list"><div class="emp">' + ic('list', 28) + '<b>' + T(open ? 'noProds' : 'nothing') + '</b>' + (open ? add('btn pri') : '') + '</div></div>';
-  $('#main').innerHTML = layH(panel, h, 'pe wkp' + (L && (L.log || []).length ? '' : ' nl'));
+  setMain(layH(panel, h, 'pe wkp' + (L && (L.log || []).length ? '' : ' nl')));
 }
 /* staff: their urgent requests to Lee */
 let UF = '';
 function renderUrg() {
   const A = REQ.filter(q => q.br === OUT && Date.now() - q.at < 60 * 864e5), n = f => A.filter(f).length;
   const F = [['', T('urgAll'), () => true, 'prog'], ['wait', T('waitA'), q => q.st === 'new' || q.st === 'seen', 'blu'], ['yes', T('st_yes'), q => q.st === 'yes', 'good'], ['no', T('st_no'), q => q.st === 'no', 'bad'], ['done', T('st_done'), q => q.st === 'done', 'idle']], cur = F.find(x => x[0] === UF) || F[0];
-  $('#main').innerHTML = layH(fsH(T('status'), '<div class="sl">' + F.map(x => siH('data-uf="' + x[0] + '"', x === cur, x[1], n(x[2]), x[3])).join('') + '</div>'),
+  setMain(layH(fsH(T('status'), '<div class="sl">' + F.map(x => siH('data-uf="' + x[0] + '"', x === cur, x[1], n(x[2]), x[3])).join('') + '</div>'),
     headH(T('urgentTitle') + lvH(), [outM()], '', T('urgentSub')) +
     heroH([{i: 'clock', l: T('waitA'), v: nf(n(F[1][2])), u: T('products'), s: T('last60'), at: 'data-uf="wait"', on: UF === 'wait'}, {i: 'ok', l: T('st_yes'), v: nf(n(F[2][2])), u: T('products'), s: T('last60'), at: 'data-uf="yes"', on: UF === 'yes'}, {i: 'ban', l: T('st_no'), v: nf(n(F[3][2])), u: T('products'), s: T('last60'), at: 'data-uf="no"', on: UF === 'no'}]) +
-    lhH(cur[1], n(cur[2])) + reqT(cur[2]));
+    lhH(cur[1], n(cur[2])) + reqT(cur[2])));
 }
 $('#main').addEventListener('click', async e => {
   if (tab !== 'week') return;
@@ -1220,19 +1234,19 @@ const shopOrders = () => [...ORD.values()].filter(o => (o.st === 'ordered' || o.
 const dlvBtn = (g, o) => g === 'todo' ? (can('sh.dlv') ? '<button type="button" class="btn pri" data-dc="' + o.id + '">' + T('checkDlv') + '</button>' : '') : '<button type="button" class="btn" data-dv="' + o.id + '">' + T('seeNote') + '</button>' + (g === 'wait' && can('sh.dlv') ? '<button type="button" class="btn dang" data-dr="' + o.id + '">' + T('returnedAll') + '</button><button type="button" class="btn pri" data-dx="' + o.id + '">' + T('exchanged') + '</button>' : '');
 /* supplier orders as a table on computers */
 const dlvT = (M, g) => tblH([[T('thSup')], [T('thPO')], [T('prodsH'), 'n'], [T('thDlvBy')], [T('status')], [T('thChecked')], ['']], M.map(o => { const d = dlvOf(o), n = o.lines.filter(l => (l.q || {})[OUT] > 0).length, late = o.exp && o.exp < today() && !d;
-  return '<tr><td><b>' + esc(o.sup || '–') + '</b>' + (x => x ? '<div class="tags" style="margin:4px 0 0">' + x + '</div>' : '')(freeTg(o)) + '</td><td>' + esc(o.no || '') + '</td><td class="n">' + n + '</td><td>' + (o.exp ? dmy2(o.exp) : '–') + '</td>' +
+  return '<tr data-k="' + esc(o.id) + '"><td><b>' + esc(o.sup || '–') + '</b>' + (x => x ? '<div class="tags" style="margin:4px 0 0">' + x + '</div>' : '')(freeTg(o)) + '</td><td>' + esc(o.no || '') + '</td><td class="n">' + n + '</td><td>' + (o.exp ? dmy2(o.exp) : '–') + '</td>' +
     '<td>' + (d ? '<span class="tg ' + DST[d.st][2] + '"><i></i>' + dsTx(d.st) + '</span>' : late ? '<span class="tg now"><i></i>' + T('late') + '</span>' : '–') + '</td><td>' + (d ? esc(d.by) + '<div class="hint">' + at(d.upd || d.at) + '</div>' : '–') + '</td><td class="ac">' + dlvBtn(g, o) + '</td></tr>' }));
 let DF = '';
 function renderDlv() {
   const O = shopOrders(), todo = O.filter(o => !dlvOf(o) && o.st === 'ordered'), wait = O.filter(o => (dlvOf(o) || {}).st === 'wait'), done = O.filter(o => dlvOf(o) && dlvOf(o).st !== 'wait');
   const late = todo.filter(o => o.exp && o.exp < today()).length, lastD = done.map(dlvOf).sort((a, b) => (b.upd || b.at) - (a.upd || a.at))[0];
   const G = [['todo', T('dlvTodo'), todo, 'blu'], ['wait', T('dlvWait'), wait, 'warn'], ['done', T('dlvDone'), done, 'good']];
-  $('#main').innerHTML = layH(fsH(T('status'), '<div class="sl">' + siH('data-df=""', !DF, T('dlvAll'), todo.length + wait.length + done.length, 'prog') + G.map(g => siH('data-df="' + g[0] + '"', DF === g[0], g[1], g[2].length, g[3])).join('') + '</div>'),
+  setMain(layH(fsH(T('status'), '<div class="sl">' + siH('data-df=""', !DF, T('dlvAll'), todo.length + wait.length + done.length, 'prog') + G.map(g => siH('data-df="' + g[0] + '"', DF === g[0], g[1], g[2].length, g[3])).join('') + '</div>'),
     headH(T('dlv') + lvH(), [outM(), ['cal', T('today'), dmy2(today())]], '', T('dlvSub')) +
     heroH([{i: 'truck', l: T('dlvTodo'), v: nf(todo.length), s: late ? '<span class="warn">' + nf(late) + ' ' + T('lateN') + '</span>' : T('noneLate'), at: 'data-df="todo"', on: DF === 'todo'},
       {i: 'clock', l: T('dlvWait'), v: nf(wait.length), s: T('invNot'), at: 'data-df="wait"', on: DF === 'wait'},
       {i: 'ok', l: T('dlvDone'), v: nf(done.length), s: lastD ? T('lastOne') + ': <b>' + esc(lastD.sup || '') + '</b> · ' + at(lastD.upd || lastD.at) : '', at: 'data-df="done"', on: DF === 'done'}]) +
-    G.filter(g => !DF || DF === g[0]).map(g => { const M = g[0] === 'done' ? g[2].slice(0, DF ? 60 : 15) : g[2]; return lhH(g[1], g[2].length) + '<div class="list">' + (M.length ? dlvT(M, g[0]) : '<div class="emp" style="padding:16px">' + T('nothing') + '</div>') + '</div>' }).join(''));
+    G.filter(g => !DF || DF === g[0]).map(g => { const M = g[0] === 'done' ? g[2].slice(0, DF ? 60 : 15) : g[2]; return lhH(g[1], g[2].length) + '<div class="list">' + (M.length ? dlvT(M, g[0]) : '<div class="emp" style="padding:16px">' + T('nothing') + '</div>') + '</div>' }).join('')));
 }
 /* a free product: right under the product it comes with */
 const frC = (f, i) => { const it = f.pid && X.byId.get(f.pid); return '<div class="cd" style="grid-template-columns:48px 1fr 96px;align-items:center;margin-top:10px">' + (it && it.img ? picH(it, '') : '<span class="pic no">' + ic('gift') + '</span>') + '<div class="tx"><b class="n">' + esc(f.name) + '</b><span class="tg ok" style="justify-self:start;width:fit-content">' + T('freeP') + '</span><span class="bc">' + T('freeA') + ': <b>' + nf(f.n) + ' ' + T('pcs') + '</b></span>' + (f.rule ? '<span class="hint">' + esc(f.rule) + '</span>' : '') + '</div><label class="fld" style="margin:0;font-size:12px">' + T('freeG') + '<input class="in" style="height:46px;padding:0 6px;text-align:center" type="number" inputmode="numeric" min="0" name="fr_' + i + '" placeholder="?"></label></div>' };
@@ -1310,7 +1324,7 @@ function expRows() {
 }
 const EXG = [['g_old', x => x.d < 0, 'out'], ['g30', x => x.d >= 0 && x.d <= 30, 'bad'], ['g60', x => x.d > 30 && x.d <= 60, 'warn'], ['g90', x => x.d > 60 && x.d <= 90, 'warn'], ['gLate', x => x.d > 90, 'good']];
 /* expiry dates as a table on computers */
-const expT = M => tblH([[T('prodsH')], [T('date')], [T('thPcs'), 'n'], [T('status')], [T('thBy')], ['']], M.map(x => '<tr><td>' + pcH({name: x.it.name || x.e.name || '', img: x.it.img, pid: x.it.pid}, esc(x.it.bc || x.e.bc || '')) + '</td>' +
+const expT = M => tblH([[T('prodsH')], [T('date')], [T('thPcs'), 'n'], [T('status')], [T('thBy')], ['']], M.map(x => '<tr data-k="' + esc(x.e.id) + '"><td>' + pcH({name: x.it.name || x.e.name || '', img: x.it.img, pid: x.it.pid}, esc(x.it.bc || x.e.bc || '')) + '</td>' +
   '<td><b class="' + (x.d <= 30 ? 'red' : '') + '">' + dmy2(x.e.d) + '</b></td><td class="n"><b>' + nf(x.e.q) + '</b></td>' +
   '<td><div class="tags">' + (x.d < 0 ? '<span class="tg exg">' + T('expired') + '</span>' : x.d <= 90 ? '<span class="tg ex">' + T('sellFirst') + '</span>' : '') + (x.un > 0 && x.d >= 0 && x.d <= 90 ? '<span class="tg now">' + nf(x.un) + ' ' + T('pcs') + ' ' + T('atRisk') + '</span>' : '') + '</div></td>' +
   '<td>' + esc(x.e.by || '') + '<div class="hint">' + at(x.e.at) + '</div></td><td class="ac"><button type="button" class="btn" data-ec="' + esc(x.e.id) + '">' + T('change') + '</button><button type="button" class="btn dang" data-eg="' + esc(x.e.id) + '">' + T('gone') + '</button></td></tr>'));
@@ -1319,13 +1333,13 @@ function renderExp() {
   const A = expRows(), q = norm(EF.q).trim().split(/\s+/).filter(Boolean), L = q.length ? A.filter(x => q.every(w => norm((x.it.name || x.e.name || '') + ' ' + (x.it.bc || x.e.bc || '') + ' ' + (x.it.bc2 || '')).includes(w))) : A;
   const sum = (M, k) => M.reduce((t, x) => t + (k ? x.un : +x.e.q || 0), 0), old = A.filter(EXG[0][1]), d30 = A.filter(EXG[1][1]), d90 = A.filter(x => x.d > 30 && x.d <= 90);
   const sec = EXG.filter(g => !EF.g || EF.g === g[0]).map(g => { const M = L.filter(g[1]); return M.length ? lhH(T(g[0]), M.length) + '<div class="list">' + expT(M) + '</div>' : '' }).join('');
-  $('#main').innerHTML = layH(fsH(T('searchH'), '<label class="qs">' + ic('search') + '<input type="search" id="eQ" autocomplete="off" enterkeyhint="search" placeholder="' + esc(T('search')) + '" value="' + esc(EF.q) + '"></label>', 'fq') +
+  setMain(layH(fsH(T('searchH'), '<label class="qs">' + ic('search') + '<input type="search" id="eQ" autocomplete="off" enterkeyhint="search" placeholder="' + esc(T('search')) + '" value="' + esc(EF.q) + '"></label>', 'fq') +
       fsH(T('when'), '<div class="sl">' + siH('data-ef=""', !EF.g, T('all'), L.length, 'prog') + EXG.map(g => siH('data-ef="' + g[0] + '"', EF.g === g[0], T(g[0]), L.filter(g[1]).length, g[2])).join('') + '</div>'),
     headH(T('exp') + lvH(), [outM(), ['cal', T('today'), dmy2(today())]], '<button type="button" class="btn pri" id="eAdd">' + ic('plus', 18) + T('addExp') + '</button>', T('expSub')) +
     heroH([{i: 'ban', l: T('g_old'), v: nf(old.length), u: T('products'), s: '<b>' + nf(sum(old)) + '</b> ' + T('pcsN'), at: 'data-ef="g_old"', on: EF.g === 'g_old'},
       {i: 'warn', l: T('g30'), v: nf(d30.length), u: T('products'), s: sum(d30, 1) > 0 ? '<b>' + nf(sum(d30, 1)) + '</b> ' + T('pcsRisk') : '<b>' + nf(sum(d30)) + '</b> ' + T('pcsN'), at: 'data-ef="g30"', on: EF.g === 'g30'},
       {i: 'clock', l: T('g31_90'), v: nf(d90.length), u: T('products'), s: T('sellFirst') + ' · <b>' + nf(sum(d90)) + '</b> ' + T('pcsN')}]) +
-    (sec || '<div class="list"><div class="emp">' + ic('clock', 28) + '<b>' + T('nothing') + '</b></div></div>'));
+    (sec || '<div class="list"><div class="emp">' + ic('clock', 28) + '<b>' + T('nothing') + '</b></div></div>')));
 }
 const expById = id => [...EXP.values()].flat().find(e => e.id === id);
 $('#main').addEventListener('click', async e => {
@@ -1359,7 +1373,7 @@ function openExp(old) {
 
 /* ---------- customer asked ---------- */
 /* customer questions as a table on computers */
-const askT = A => tblH([[T('thAsk')], [T('thPcs'), 'n'], [T('thNote')], [T('thBy')], [T('status')], [T('thAns')]], A.map(a => '<tr><td><b>' + esc(a.txt) + '</b></td><td class="n">' + (a.q ? nf(a.q) : '–') + '</td><td class="wr">' + (a.note ? '“' + esc(a.note) + '”' : '–') + '</td>' +
+const askT = A => tblH([[T('thAsk')], [T('thPcs'), 'n'], [T('thNote')], [T('thBy')], [T('status')], [T('thAns')]], A.map(a => '<tr data-k="' + esc(a.id) + '"><td><b>' + esc(a.txt) + '</b></td><td class="n">' + (a.q ? nf(a.q) : '–') + '</td><td class="wr">' + (a.note ? '“' + esc(a.note) + '”' : '–') + '</td>' +
   '<td>' + esc(a.by || '') + '<div class="hint">' + at(a.at) + '</div></td><td><span class="tg ' + (a.st === 'done' ? 'ok' : 'mut') + '"><i></i>' + T(a.st === 'done' ? 'st_done' : 'st_new') + '</span></td><td class="wr">' + (a.ans ? esc(a.ans) : '–') + '</td></tr>'));
 let AF = '';
 function renderAsk() {
@@ -1367,11 +1381,11 @@ function renderAsk() {
   const F = [['', T('all'), A, 'prog'], ['new', T('waitA'), nw, 'warn'], ['done', T('st_done'), dn, 'good']], cur = F.find(x => x[0] === AF) || F[0];
   /* what is being typed stays when the page is drawn again */
   const kv = ['aT', 'aQ', 'aN'].map(id => $('#' + id) ? $('#' + id).value : '');
-  $('#main').innerHTML = layH(fsH(T('status'), '<div class="sl">' + F.map(x => siH('data-af="' + x[0] + '"', x === cur, x[1], x[2].length, x[3])).join('') + '</div>'),
+  setMain(layH(fsH(T('status'), '<div class="sl">' + F.map(x => siH('data-af="' + x[0] + '"', x === cur, x[1], x[2].length, x[3])).join('') + '</div>'),
     headH(T('ask') + lvH(), [outM()], '', T('askSub')) +
     heroH([{i: 'user', l: T('askedN'), v: nf(A.length), s: T('last60'), at: 'data-af=""', on: false}, {i: 'clock', l: T('waitA'), v: nf(nw.length), s: T('last60'), at: 'data-af="new"', on: AF === 'new'}, {i: 'ok', l: T('st_done'), v: nf(dn.length), s: T('last60'), at: 'data-af="done"', on: AF === 'done'}]) +
     '<form class="box2 af" id="aF"><label class="fld">' + T('askWhat') + '<input class="in" id="aT" name="t" required maxlength="120" autocomplete="off" value="' + esc(kv[0]) + '"></label><label class="fld">' + T('askQ') + '<input class="in" id="aQ" name="q" type="number" inputmode="numeric" min="1" value="' + esc(kv[1]) + '"></label><label class="fld">' + T('note') + '<input class="in" id="aN" name="n" maxlength="200" autocomplete="off" value="' + esc(kv[2]) + '"></label><button class="btn pri">' + ic('plus', 18) + T('askSend') + '</button></form>' +
-    lhH(cur[1], cur[2].length) + '<div class="list">' + (cur[2].length ? askT(cur[2]) : '<div class="emp" style="padding:16px">' + T('nothing') + '</div>') + '</div>');
+    lhH(cur[1], cur[2].length) + '<div class="list">' + (cur[2].length ? askT(cur[2]) : '<div class="emp" style="padding:16px">' + T('nothing') + '</div>') + '</div>'));
 }
 /* the side panel and the summary cards choose what the page shows */
 $('#main').addEventListener('click', e => {
@@ -1382,7 +1396,7 @@ $('#main').addEventListener('click', e => {
 document.addEventListener('input', e => { if (e.target.id === 'eQ') { EF.q = e.target.value; render() } });
 $('#main').addEventListener('submit', async e => { if (e.target.id !== 'aF') return; e.preventDefault(); const f = e.target, t = f.t.value.trim(); if (!t) return;
   const d = {br: OUT, txt: t, q: Math.max(0, Math.round(+f.q.value || 0)), note: f.n.value.trim(), by: ME.name, byId: mineId, at: Date.now(), st: 'new'};
-  f.reset(); try { await fdb.collection('asks').add(d); toast(T('save') + ' ✓') } catch (er) { dErr(er) } });
+  f.reset(); f.t.value = f.q.value = f.n.value = ''; try { await fdb.collection('asks').add(d); toast(T('save') + ' ✓') } catch (er) { dErr(er) } });
 
 /* ============================ Firebase ============================ */
 let idbP = null;
@@ -1425,7 +1439,7 @@ function setOuts() {
   OUTS.forEach(b => { if (NEVER[b]) return; NEVER[b] = []; fdb.collection('cyclecount').doc(b).get().then(d => { const P = d.exists ? (d.data() || {}).posNever : null; if (Array.isArray(P) && P.length) { NEVER[b] = P; dirty(); later() } }).catch(() => {}) });
   renderTop();
 }
-function setOut(b) { if (!OUTS.includes(b) || b === OUT) return; OUT = b; lsS('bt_shop_out', b); LF.n = 40; dirty(); watchOut(); render() }
+function setOut(b) { if (!OUTS.includes(b) || b === OUT) return; OUT = b; lsS('bt_shop_out', b); LF.n = 40; dirty(); watchOut(); render(); window.scrollTo(0, 0) }
 /* stock, requests, expiry dates and customer questions of the chosen shop */
 function watchOut() {
   [rUn, reqUn, askUn, expUn, lsUn, dlvUn, recUn].forEach(f => f && f()); const b = OUT;
