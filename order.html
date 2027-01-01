@@ -948,7 +948,7 @@ tr.frT .pc .x{flex:none;margin-left:auto}tr.frT .xt.pr{cursor:default}.sumr smal
 <div id="pr" class="po"></div>
 
 <!-- libraries: the copies in lib/ first, the internet only if they are missing -->
-<script src="lib/menu-fold.js?v=2"></script>
+<script src="lib/menu-fold.js?v=3"></script>
 <script src="lib/xlsx-js-style.bundle.js"></script>
 <script>window.XLSX || document.write('<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"><\/script>')</script>
 <script src="lib/firebase-app-compat.js"></script>
@@ -958,7 +958,7 @@ tr.frT .pc .x{flex:none;margin-left:auto}tr.frT .xt.pr{cursor:default}.sumr smal
 <script src="lib/firebase-firestore-compat.js"></script>
 <script>(window.firebase && firebase.firestore) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"><\/script>')</script>
 <script src="lib/keep-place.js?v=1"></script>
-<script src="lib/order-core.js?v=7"></script>
+<script src="lib/order-core.js?v=8"></script>
 <script src="lib/promo-core.js?v=3"></script>
 <script>
 'use strict';
@@ -1212,7 +1212,7 @@ function xNote(r) {
   const O = outs(), L = [];
   r.parts.forEach((p, i) => { if (p.capMax) L.push('Storage limit at ' + esc(O[i]) + ': ' + nf(p.capMax) + ' ctn for this product' + (p.capped ? ', the order was cut to fit' : '')) });
   O.forEach(b => { const g = r.it.group, c = g && GCAP[b] && GCAP[b][g]; if (c) L.push('Storage limit for ' + esc(g) + ' at ' + esc(b) + ': ' + nf(c.cap) + ' ctn, ' + n1(c.used) + ' ctn in stock or coming' + (r.capped ? ', the order was cut to fit' : '')) });
-  (EXP.get(r.pid) || []).filter(e => O.includes(e.br)).sort((x, y) => x.d < y.d ? -1 : 1).forEach(e => L.push('Expiry ' + dmy(e.d) + ' at ' + esc(e.br) + ': ' + nf(e.q) + ' pcs (typed by ' + esc(e.by || 'shop') + ')'));
+  O.flatMap(b => expIn(r.pid, b)).sort((x, y) => x.d < y.d ? -1 : 1).forEach(e => L.push('Expiry ' + dmy(e.d) + ' at ' + esc(e.br) + ': ' + nf(e.left) + ' pcs (typed by ' + esc(e.by || 'shop') + ')'));
   REQ.filter(q => q.pid === r.pid && O.includes(q.br) && q.st !== 'no' && q.st !== 'done').forEach(q => L.push('Shop request from ' + esc(q.br) + ': ' + askU(q.q, r.pack) + ' by ' + esc(q.by || '') + ' on ' + at(q.at) + (q.note ? ' · “' + esc(q.note) + '”' : '')));
   return L.length ? '<div class="npi" style="display:block;margin-top:12px">' + L.map(x => '<div>' + x + '</div>').join('') + '</div>' : '';
 }
@@ -2205,7 +2205,7 @@ function nav() {
   const cc = [['scan', 'scan', 'Scan'], ['report', 'chart', 'Report'], ['setup', 'set', 'Setup']].filter(x => can('app.cycle') && can('cc.' + x[0])).map(x => ['cyclecount.html#' + x[0], x[1], x[2]]);
   const od = PAGES.filter(x => ACC.has(x[0])).map(x => ['#' + x[0], x[1], x[2], x[0] === tab]);
   const sc = [['list', 'gift', 'Schemes'], ['camp', 'mega', 'Campaign control'], ['rewards', 'receipt', 'Rewards'], ['ben', 'store', 'Benefit Receive'], ['xp', 'tag', 'Additional Promotion']].filter(x => (can('app.scheme') && can('sc.' + x[0])) || (x[0] === 'xp' && can('od.make'))).map(x => ['scheme.html#' + x[0], x[1], x[2]]);
-  const sh = [['low', 'box', 'Low stock', ['app.shop']], ['week', 'receipt', 'Weekly order', ['sh.approve', 'sh.req']], ['rcv', 'truck', 'Receive goods', ['rv.count', 'rv.ok', 'rv.price', 'rv.pay']], ['dlv', 'truck', 'Deliveries', ['sh.dlv']], ['exp', 'clock', 'Expiry', ['sh.exp']], ['ask', 'user', 'Customer asked', ['sh.ask']]].filter(x => (x[0] === 'rcv' || can('app.shop')) && !SHOP_OFF.has(x[0]) && x[3].some(can)).map(x => ['shop.html#' + x[0], x[1], x[0] === 'week' && !can('sh.approve') ? 'Urgent' : x[2]]);
+  const sh = [['low', 'box', 'Low stock', ['app.shop']], ['week', 'receipt', 'Weekly order', ['sh.approve', 'sh.req']], ['rcv', 'truck', 'Receive goods', ['rv.count', 'rv.ok', 'rv.price', 'rv.pay']], ['dlv', 'truck', 'Deliveries', ['sh.dlv']], ['exp', 'clock', 'Expiry', ['sh.exp', 'rv.ok']], ['ask', 'user', 'Customer asked', ['sh.ask']]].filter(x => (x[0] === 'rcv' || can('app.shop')) && !SHOP_OFF.has(x[0]) && x[3].some(can)).map(x => ['shop.html#' + x[0], x[1], x[0] === 'week' && !can('sh.approve') ? 'Urgent' : x[2]]);
   const ph = [['take', 'cam', 'Take photos'], ['up', 'up', 'Upload'], ['rep', 'chart', 'Progress']].filter(x => can('app.photo') && can('ph.' + x[0])).map(x => ['photos.html#' + x[0], x[1], x[2]]);
   return [['rr', 'swap', 'Returns', 'tg-ng', rr], ['cc', 'scan', 'Cycle Count', 'tg-bl', cc], ['od', 'target', 'Order', 'tg-tl', od], ['sc', 'gift', 'Scheme', 'tg-sc', sc], ['sh', 'box', 'Shop', 'tg-sh', sh], ['ph', 'cam', 'Photos', 'tg-ph', ph]].filter(m => m[4].length);
 }
@@ -2309,7 +2309,7 @@ async function start() {
   un.push(R.doc('rules').onSnapshot(d => { const x = d.exists ? d.data() : {}; RULES = {def: x.def || {}, sup: x.sup || {}, cap: x.cap || {}, wk: x.wk || {}}; dirty(); later() }, dErr));
   /* from the Shop app: expiry dates, requests and what customers asked for (quiet if this user may not read them) */
   const qErr = () => {};
-  un.push(fdb.collection('expiry').onSnapshot(q => { EXP = new Map(); q.docs.forEach(d => { const e = Object.assign({id: d.id}, d.data()); if (!e.pid || !e.d) return; if (!EXP.has(e.pid)) EXP.set(e.pid, []); EXP.get(e.pid).push(e) }); dirty(); later() }, qErr));
+  un.push(fdb.collection('expiry').where('on', '==', 1).onSnapshot(q => { EXP = new Map(); q.docs.forEach(d => { const e = Object.assign({id: d.id}, d.data()); if (!e.pid || !e.d) return; if (!EXP.has(e.pid)) EXP.set(e.pid, []); EXP.get(e.pid).push(e) }); dirty(); later() }, qErr));
   un.push(fdb.collection('requests').where('at', '>=', Date.now() - 90 * 864e5).onSnapshot(q => { REQ = q.docs.map(d => Object.assign({id: d.id}, d.data())); dirty(); later(); renderTop() }, qErr));
   un.push(fdb.collection('asks').where('at', '>=', Date.now() - 90 * 864e5).onSnapshot(q => { ASK = q.docs.map(d => Object.assign({id: d.id}, d.data())); later(); renderTop() }, qErr));
   un.push(fdb.collection('deliveries').where('at', '>=', Date.now() - 180 * 864e5).onSnapshot(q => { DLV = q.docs.map(d => Object.assign({id: d.id}, d.data())); xpE = null; later() }, qErr));

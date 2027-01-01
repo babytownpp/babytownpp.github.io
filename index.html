@@ -813,7 +813,7 @@ input[type=checkbox],input[type=radio]{accent-color:#344054}
 <div id="print"></div>
 <datalist id="supList"></datalist>
 
-<script src="lib/menu-fold.js?v=2"></script>
+<script src="lib/menu-fold.js?v=3"></script>
 <script>
 /* ================= helpers ================= */
 const $ = s => document.querySelector(s);
@@ -1298,7 +1298,7 @@ window.addEventListener('hashchange', () => { const h = location.hash.slice(1), 
 
 const CC_SUB = [['scan', 'scan', 'Scan'], ['report', 'chart', 'Report'], ['setup', 'gear', 'Setup']];   /* the Dashboard is inside Setup */
 const OD_SUB = [['suggest', 'target', 'Suggest order'], ['orders', 'receipt', 'Orders'], ['req', 'alert', 'Shop lists'], ['rules', 'gear', 'Order rules']];   /* order.html */
-const SH_SUB = [['low', 'box', 'Low stock', ['app.shop']], ['week', 'receipt', 'Weekly order', ['sh.approve', 'sh.req']], ['rcv', 'truck', 'Receive goods', ['rv.count', 'rv.ok', 'rv.price', 'rv.pay']], ['dlv', 'truck', 'Deliveries', ['sh.dlv']], ['exp', 'clock', 'Expiry', ['sh.exp']], ['ask', 'user', 'Customer asked', ['sh.ask']]];   /* shop.html */
+const SH_SUB = [['low', 'box', 'Low stock', ['app.shop']], ['week', 'receipt', 'Weekly order', ['sh.approve', 'sh.req']], ['rcv', 'truck', 'Receive goods', ['rv.count', 'rv.ok', 'rv.price', 'rv.pay']], ['dlv', 'truck', 'Deliveries', ['sh.dlv']], ['exp', 'clock', 'Expiry', ['sh.exp', 'rv.ok']], ['ask', 'user', 'Customer asked', ['sh.ask']]];   /* shop.html */
 /* the weekly list is for the Store Manager; on that tab staff only see their urgent requests */
 const shItems = () => SH_SUB.filter(x => (x[0] === 'rcv' || can('app.shop')) && !SHOP_OFF.has(x[0]) && x[3].some(can)).map(x => x[0] === 'week' && !can('sh.approve') ? [x[0], x[1], 'Urgent', x[3]] : x);
 const odItems = () => OD_SUB.filter(x => can('app.order') && can('od.' + x[0]));
@@ -1578,7 +1578,7 @@ TABS.home = {
     }
     if (ts.includes('shop')) {
       out.push(card('t-sh', 'box', 'shop.html', 'Shop', 'កម្មវិធីសម្រាប់បុគ្គលិកហាង',
-        (can('app.shop') ? st(ic('box', 22), 'Low stock at my shop', 'shop.html#low') : '') + (!can('app.shop') ? '' : can('sh.approve') ? st(ic('receipt', 22), 'Weekly order list', 'shop.html#week') : can('sh.req') ? st(ic('receipt', 22), 'Urgent requests', 'shop.html#week') : '') + (can('sh.exp') && !SHOP_OFF.has('exp') ? st(ic('clock', 22), 'Expiry dates', 'shop.html#exp') : '') + (['rv.count','rv.ok','rv.price','rv.pay'].some(can) ? st(ic('truck', 22), 'Receive goods', 'shop.html#rcv') : ''),
+        (can('app.shop') ? st(ic('box', 22), 'Low stock at my shop', 'shop.html#low') : '') + (!can('app.shop') ? '' : can('sh.approve') ? st(ic('receipt', 22), 'Weekly order list', 'shop.html#week') : can('sh.req') ? st(ic('receipt', 22), 'Urgent requests', 'shop.html#week') : '') + (can('app.shop') && (can('sh.exp') || can('rv.ok')) && !SHOP_OFF.has('exp') ? st(ic('clock', 22), 'Expiry dates', 'shop.html#exp') : '') + (['rv.count','rv.ok','rv.price','rv.pay'].some(can) ? st(ic('truck', 22), 'Receive goods', 'shop.html#rcv') : ''),
         shItems().map(x => lk('shop.html#' + x[0], x[1], x[2])).join('')));
     }
     if (ts.includes('photo')) {
