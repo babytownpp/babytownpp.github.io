@@ -569,7 +569,7 @@ body.modal #undo{bottom:auto;top:calc(12px + env(safe-area-inset-top));transform
 <script src="lib/firebase-firestore-compat.js"></script>
 <script>(window.firebase && firebase.firestore) || document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"><\/script>')</script>
 <script src="lib/keep-place.js?v=1"></script>
-<script src="lib/receive.js?v=13"></script>
+<script src="lib/receive.js?v=14"></script>
 <script src="lib/order-core.js?v=7"></script>
 <script src="lib/promo-core.js?v=3"></script>
 <script>
@@ -782,7 +782,7 @@ function renderTop() {
   renderNav(); renderLive();
 }
 function route() {
-  const h0 = location.hash.slice(1).split('/')[0], t = h0 === 'req' ? 'week' : h0, ok = tabs().map(x => x[0]); tab = ok.includes(t) ? t : t === 'urg' && ok.includes('week') ? 'week' : ok[0] || 'low'; openL = ''; if (rvId) rvFlush(); rvId = tab === 'rcv' ? location.hash.slice(1).split('/')[1] || '' : ''; if (!rvId || rvId === 'prices') rvLoadPics('');
+  const h0 = location.hash.slice(1).split('/')[0], t = h0 === 'req' ? 'week' : h0, ok = tabs().map(x => x[0]); tab = ok.includes(t) ? t : t === 'urg' && ok.includes('week') ? 'week' : ok[0] || 'low'; openL = ''; if (rvId) rvFlush(); rvId = tab === 'rcv' ? location.hash.slice(1).split('/')[1] || '' : ''; rvId = rvAl.get(rvId) || rvId; if (!rvId || rvId === 'prices') rvLoadPics('');
   if (tab === (ok.includes('urg') ? 'urg' : 'week')) { lastReq = Date.now(); lsS('bt_shop_req', String(lastReq)) }
   render(); window.scrollTo(0, 0);
 }
