@@ -2930,6 +2930,7 @@ function showAuth(mode) {
 function signIn(u) {
   endBoot();
   ME = u; ssSet('rc_uid', u.id); lsSet('rc_last', u.id);
+  const nx = ssGet('bt_next'); if (nx) { ssSet('bt_next', null); if (/^#rcv\/\w+\/inv$/.test(nx)) return location.replace('shop.html' + nx); }   /* a phone that opened the code of a PDA: on to the photo */
   $('#auth').hidden = true; $('#auth').innerHTML = '';
   go(tab); toast(`Signed in as ${esc(u.name)}`); laterArchive();
   if (ME.role === 'gm' && !readOnly && S.roles.size && !S.roles.has('cc') && !cfg().ccRole) {
