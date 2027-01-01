@@ -1469,7 +1469,7 @@ function setProds(L, t) { const seen = new Set(); L = L.filter(i => !seen.has(i.
 async function loadProds(m) {
   const base = m.imgBase || POS_IMG, ds = await Promise.all(Array.from({length: m.prodChunks || 0}, (_, i) => fdb.collection('pos').doc('prod_' + String(i).padStart(4, '0')).get())), L = [], pk = {};
   ds.forEach(d => J(d.exists ? d.data().j : '[]', []).forEach(p => { if (!p || !p.c) return; if (p.bp && p.x > 1) pk[p.bp] = Math.max(pk[p.bp] || 0, p.x);
-    L.push({pid: p.i, bc: String(p.c), bc2: p.b ? String(p.b) : '', name: p.n || '', group: p.g || '', k: p.k || 0, img: p.m ? (/^https?:/i.test(p.m) ? p.m : base + p.m) : '', price: +p.p || 0, u: p.u || '', bp: p.bp || 0, off: p.off ? 1 : 0, ls: p.ls || ''}) }));
+    L.push({pid: p.i, bc: String(p.c), bc2: p.b ? String(p.b) : '', name: p.n || '', group: p.g || '', k: p.k || 0, img: p.m ? (/^https?:/i.test(p.m) ? p.m : base + p.m) : '', price: +p.p || 0, u: p.u || '', bp: p.bp || 0, x: p.bp && p.x > 1 ? p.x : 0, off: p.off ? 1 : 0, ls: p.ls || ''}) }));
   L.forEach(i => { if (!i.k && pk[i.pid]) i.k = pk[i.pid] });
   setProds(L, m.prodAt); kSet('prods', {at: m.prodAt, L, v: 2});
 }
