@@ -965,6 +965,7 @@ const PERMS = [
   ['sh.ask',       'Customer asked', 'Shop app: note products customers asked for that the shop did not have'],
   ['rv.count',     'Receive goods: count', 'Shop app: scan and count the goods of a supplier with the PDA, take the photo of the invoice'],
   ['rv.ok',        'Receive goods: confirm', 'Shop app: check the count of the staff and send it to the price check (Store Manager). No prices are shown'],
+  ['rv.back',      'Receive goods: backup', 'Shop app: confirm a count when the Store Manager is busy or has a day off. Never a count they helped with. No prices are shown. Tick Receive goods: count too'],
   ['rv.price',     'Receive goods: check prices', 'Check the prices, discounts and total of the invoice, then approve it for payment. Sees all prices. The Shop app does not have to be open'],
   ['rv.pay',       'Receive goods: pay', 'For Accounting: see what must be paid and when, choose the payment method and add the screenshot'],
   ['ph.take',      'Take photos', 'Photos app: see the products without a picture by group and take their photos'],
@@ -990,6 +991,7 @@ const DEFAULT_ROLES = [
   { id: 'cc',   name: 'Cycle Counter',     v: 4, perms: ['app.cycle','cc.scan'] },
   { id: 'view', name: 'Viewer',            v: 4, perms: ['app.returns',...RR_PAGES] },
   { id: 'shop', name: 'Shop Staff',        v: 4, perms: ['app.shop','sh.list','sh.dlv','sh.req','sh.exp','sh.ask','rv.count'] },
+  { id: 'shopb', name: 'Shop Staff + backup', v: 4, perms: ['app.shop','sh.list','sh.dlv','sh.req','sh.exp','sh.ask','rv.count','rv.back'] },
   { id: 'phtake', name: 'Photo Taker',     v: 4, perms: ['app.photo','ph.take'] },
   { id: 'phup', name: 'Photo Uploader',    v: 4, perms: ['app.photo','ph.up'] },
 ];
@@ -2954,6 +2956,11 @@ function signIn(u) {
     const r = DEFAULT_ROLES.find(x => x.id === 'shop');
     put('roles', { ...clone(r), order: S.roles.size }); putCfg({ shopRole: true });
   }
+  /* the backup person of a shop: everything of Shop Staff, and confirms a count when the Store Manager is busy or off (added once; a General Manager gives it to one person per shop) */
+  if (ME.role === 'gm' && !readOnly && S.roles.size && !cfg().backRole) {
+    if (!S.roles.has('shopb')) { const r = DEFAULT_ROLES.find(x => x.id === 'shopb'), a = S.roles.get('shop'); put('roles', { ...clone(r), perms: [...new Set([...(a ? a.perms || [] : r.perms), 'rv.count', 'rv.back'])], order: S.roles.size }); }
+    putCfg({ backRole: true });
+  }
   /* the two privileges of the Photos app are added once; a General Manager can change or delete them after */
   if (ME.role === 'gm' && !readOnly && S.roles.size && !cfg().photoRoles) {
     ['phtake', 'phup'].forEach((id, i) => { if (!S.roles.has(id)) put('roles', { ...clone(DEFAULT_ROLES.find(x => x.id === id)), order: S.roles.size + i }); });
@@ -3013,7 +3020,7 @@ const PGROUPS = [
   ['Order: orders and prices', 't-od', ['od.make','od.sup','od.cost']],
   ['Order: shop requests', 't-od', ['od.req']],
   ['Shop app (shop staff)', 't-good', ['sh.list','sh.approve','sh.dlv','sh.req','sh.exp','sh.ask']],
-  ['Shop: Receive goods', 't-good', ['rv.count','rv.ok','rv.price','rv.pay']],
+  ['Shop: Receive goods', 't-good', ['rv.count','rv.ok','rv.back','rv.price','rv.pay']],
   ['Photos app', 't-ph', ['ph.take','ph.up','ph.rep','ph.off']],
   ['Scheme: menus', 't-sc', ['sc.list','sc.camp','sc.rewards','sc.ben','sc.xp']],
   ['Scheme: changes', 't-sc', ['sc.edit','sc.buy','sc.get','sc.ok']],
