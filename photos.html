@@ -852,14 +852,14 @@ function openCam(pid, file) { if (keptMB() > KEEP_MB) return toast(T('fullT'), t
 function shrink(f) { return new Promise((ok, no) => { const u = URL.createObjectURL(f), im = new Image(); im.onload = () => { URL.revokeObjectURL(u); let w = 1400, q = .82, d = ''; for (let i = 0; i < 7; i++) { const k = Math.min(1, w / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); d = c.toDataURL('image/jpeg', q); if (d.length < 550000) break; w *= .85; q -= .04 } d.length < 900000 ? ok(d) : no(new Error(T('badF'))) }; im.onerror = () => { URL.revokeObjectURL(u); no(new Error(T('badF'))) }; im.src = u }) }
 
 /* ---------- the professional photo: an AI inside this phone or computer (lib/photo-pro.js) ---------- */
-/* av: which AI made a photo. 1 (before 29 Dec 2026) lost parts of products, 2 and 3 (29 Dec) did not make every box straight, or lost a white part or kept a reflection, so those photos can be made again from the originals. 4 (30 Dec) lost the pack on pictures from a website that have no wall around the product: only its photos with a warning are made again. A photo that a person edited stays as it is */
-const AIV = 5, oldAI = j => !!j && j.pro === 1 && j.av !== AIV && (j.av !== 4 || j.ck === 1) && !j.ed && !j.done && j.st === 'taken', noAI = j => j.pro == null || oldAI(j), ckOf = i => i && (i.cut || i.sure < .93) ? 1 : DEL();
+/* av: which AI made a photo. 1 (before 29 Dec 2026) lost parts of products, 2 and 3 (29 Dec) did not make every box straight, or lost a white part or kept a reflection, so those photos can be made again from the originals. 4 (30 Dec) lost the pack on pictures from a website that have no wall around the product. 4 and 5 lost white sides and white trays of a pack in front of the white wall: their photos up to AI6 (1 Jan 2027) were looked at and are right, only those with a warning are made again. A photo that a person edited stays as it is */
+const AIV = 6, AI6 = 1798821000000, oldAI = j => !!j && j.pro === 1 && j.av !== AIV && (!(j.av >= 4) || j.ck === 1 || j.at > AI6) && !j.ed && !j.done && j.st === 'taken', noAI = j => j.pro == null || oldAI(j), ckOf = i => i && (i.cut || i.sure < .93) ? 1 : DEL();
 const SIZE = .76;   /* how much of the photo the long side of a product takes: 12% white on both ends (FILL in lib/photo-pro.js) */
 const AI_OK = 'Worker' in window && 'DecompressionStream' in window, AIQ = new Map();
 let AIW = null, aiId = 0, aiP = null, aiN = 0, aiAt = 0, aiTm = 0, ALL = null;
 function aiEnd(msg) { clearInterval(aiTm); if (AIW) AIW.terminate(); AIW = null; aiP = null; const L = [...AIQ.values()]; AIQ.clear(); L.forEach(q => q.no(new Error(msg))); aiBar() }
 function aiGo() {
-  if (AIW) return AIW; AIW = new Worker('lib/photo-pro.js?v=9');
+  if (AIW) return AIW; AIW = new Worker('lib/photo-pro.js?v=10');
   AIW.onmessage = e => { const x = e.data; aiAt = Date.now(); if ('prog' in x) { aiP = x.prog; aiBar(); AIQ.forEach(q => q.onP && q.onP()); return } const q = AIQ.get(x.id); AIQ.delete(x.id); if (!q) return; x.err ? q.no(new Error(x.err)) : q.ok(x) };
   AIW.onerror = () => aiEnd('worker');
   /* no answer for three minutes: the phone has too little memory, or no internet for the first download */
